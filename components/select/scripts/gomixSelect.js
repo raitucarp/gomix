@@ -36,6 +36,9 @@ function gomixSelect(options) {
       ":aria-expanded"() { return this.open ? "true" : "false"; },
       ":aria-activedescendant"() { return this.open ? this.activeDescendant() : null; },
       "@keydown"(event) { this.onTriggerKeydown(event); },
+      // The click a key press may cause comes right after the key is
+      // released; after that, clicks are the mouse's again.
+      "@keyup"() { requestAnimationFrame(() => { this.keyboard = false; }); },
       "@click"() {
         if (this.keyboard) { this.keyboard = false; return; }
         this.open ? this.hide() : this.show();
