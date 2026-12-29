@@ -36,7 +36,7 @@ func loadReference(root string) ([]referencePackage, error) {
 		if relative == "." {
 			relative = ""
 		}
-		if skippedDirectories[entry.Name()] || strings.HasPrefix(entry.Name(), ".") || strings.HasPrefix(relative, "cmd") ||
+		if skippedDirectories[entry.Name()] || (relative != "" && strings.HasPrefix(entry.Name(), ".")) || strings.HasPrefix(relative, "cmd") ||
 			(strings.HasPrefix(relative, "icons/") && relative != "icons") {
 			return filepath.SkipDir
 		}
