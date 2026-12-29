@@ -4,8 +4,8 @@ package marquee
 // animations/marquee.css. Apps can extend it.
 var recipe = NewRecipe("marquee",
 	RecipeBase(
-		RootStyle(Relative(), WFull(), MaxWFull()),
-		PartStyle(partViewport, Flex(), WFull(), OverflowHidden(), MotionReduce(OverflowAuto())),
+		RootStyle(Relative(), WFull(), MaxWFull(), MinW(0)),
+		PartStyle(partViewport, Flex(), WFull(), MinW(0), OverflowHidden(), MotionReduce(OverflowAuto())),
 		PartStyle(partContent, Flex(), FlexNone(), MinWMax()),
 		PartStyle(partGroup, Flex(), FlexNone(), ItemsCenter(),
 			CssData(SelectorParam("clone"), MotionReduce(Hidden())),
