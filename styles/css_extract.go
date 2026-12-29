@@ -30,7 +30,7 @@ func ExtractCSSFromStyle(variantClassMap map[string][]string, variantPropsMap ma
 
 		var rules []string
 		for _, selector := range variantClassMap[name] {
-			declarations := variantPropsMap[name][selector]
+			declarations := orderDeclarations(variantPropsMap[name][selector])
 			if declarations == "" {
 				continue
 			}
