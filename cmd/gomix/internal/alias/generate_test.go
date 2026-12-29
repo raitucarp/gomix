@@ -46,7 +46,7 @@ func Home(page *Page) IsComponent {
 		return Text(item)
 	})
 	return Div(Text("Hello"), items.Element()).Element().
-		Style(Flex(), FlexCol(), WScreen(), JustifyCenter())
+		Style(CssFlex(), FlexCol(), WScreen(), JustifyCenter())
 }
 
 // Generic helpers are wrapped, since Go can't alias them with var.

@@ -7,7 +7,7 @@ var shownPalettes = []Palette{PaletteBrand, PaletteTeal, PalettePink, PaletteGra
 // PaletteRows shows the same three buttons in each palette. SetPalette
 // is the only difference between the rows.
 func PaletteRows() IsComponent {
-	rows := Div().Element().Style(Flex(), FlexCol(), Gap(3))
+	rows := Div().Element().Style(CssFlex(), FlexCol(), Gap(3))
 	for _, palette := range shownPalettes {
 		row := Div(
 			Span(Text(string(palette))).Element().Style(paletteLabel...),

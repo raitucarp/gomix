@@ -8,11 +8,11 @@ func inviteForm() IsComponent {
 	form.Children(
 		Label(Div(
 			Text("Email address"),
-			Input().Type(EmailInputType).Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),
+			HtmlInput().Type(EmailInputType).Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),
 		).Element().Style(fieldStyle...)),
 		Label(Div(
 			Text("Role"),
-			Select(
+			HtmlSelect(
 				Option(Text("Viewer")).Value("viewer"),
 				Option(Text("Editor")).Value("editor"),
 				Option(Text("Administrator")).Value("administrator"),

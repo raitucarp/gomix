@@ -70,7 +70,7 @@ func BlogHomePage(page *Page) IsComponent {
 		).Element().Id("response-div"),
 		Text("Welcome to the blog!"),
 		Htmx(
-			Button(Text("testa")).Autofocus().Element().Id("button-good"),
+			HtmlButton(Text("testa")).Autofocus().Element().Id("button-good"),
 		).Get("/blog/doyouwant").Target("#response-div"),
 		Slot(),
 		StyledText("whoopa").

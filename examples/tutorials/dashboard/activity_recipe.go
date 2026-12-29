@@ -11,7 +11,7 @@ const activityTime = "time"
 // the list, so the fresh list looks the same.
 var activityRecipe = NewRecipe("activity",
 	RecipeBase(
-		RootStyle(ListNone(), Flex(), FlexCol(), Gap(2), TextSm(), Mb(4)),
+		RootStyle(ListNone(), CssFlex(), FlexCol(), Gap(2), TextSm(), Mb(4)),
 		PartStyle(activityTime, TextXs(), TextColor(TokenFgMuted)),
 	),
 )
