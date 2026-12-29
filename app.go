@@ -37,7 +37,13 @@ type Application struct {
 type LocationPath string
 type AppParam func(app *Application) (scope Scope, fn func(params ...any))
 
+// App configures the application from params and runs it: it generates a
+// static site when Static is set, otherwise it starts the HTTP server.
 func App(params ...AppParam) {
+	newApplication(params...).run()
+}
+
+func newApplication(params ...AppParam) *Application {
 	app := &Application{
 		host: "0.0.0.0",
 		port: 3000,
@@ -61,6 +67,10 @@ func App(params ...AppParam) {
 		}
 	}
 
+	return app
+}
+
+func (app *Application) run() {
 	if app.static != "" && app.portSetByUser {
 		log.Fatal("Conflict: Cannot use both Static generation and Port (Server) simultaneously. Please configure either Static() or Port().")
 	}
@@ -174,7 +184,17 @@ func (app *Application) defaultLayout() pageComponent {
 	return func(page *Page) components.IsComponent { return app.web.layout }
 }
 
-func (app *Application) flattenPages() (pages []*Page) {
+// flattenPages resolves the page tree into a flat list, applying inherited
+// titles, layouts, assets and themes. Resolution mutates the pages, so it runs
+// once and the result is reused by the router and the static generator.
+func (app *Application) flattenPages() []*Page {
+	if app.web.flattenedPages == nil {
+		app.web.flattenedPages = app.resolvePages()
+	}
+	return app.web.flattenedPages
+}
+
+func (app *Application) resolvePages() (pages []*Page) {
 	for _, p := range app.web.pages {
 		p.flattened = true
 
@@ -220,19 +240,12 @@ func (app *Application) favicon(w http.ResponseWriter, r *http.Request) {
 func (app *Application) getMuxRouter() *mux.Router {
 	r := mux.NewRouter()
 
-	allPages := app.flattenPages()
-
-	for _, page := range allPages {
+	for _, page := range app.flattenPages() {
 		switch page.kind {
 		case pageNotFound:
 			r.NotFoundHandler = http.HandlerFunc(page.handler)
-			continue
-		case pageError:
-			r.NotFoundHandler = http.HandlerFunc(page.handler)
-			continue
 		case pageNormal:
 			r.HandleFunc(string(page.path), page.handler)
-			continue
 		}
 	}
 
@@ -287,7 +300,6 @@ func (app *Application) generateSSG() {
 						}
 					}
 
-
 					err := os.WriteFile(dirPath, w.Body.Bytes(), 0644)
 					if err != nil {
 						log.Printf("Failed to write file %s: %v\n", dirPath, err)
@@ -308,7 +320,7 @@ func (app *Application) generateSSG() {
 	for _, page := range allPages {
 		if page.kind == pageNotFound {
 			r.ServeHTTP(w, req)
-			if w.Result().StatusCode == http.StatusOK || w.Result().StatusCode == http.StatusNotFound {
+			if w.Result().StatusCode == http.StatusNotFound {
 				dirPath := filepath.Join(app.static, "404.html")
 				err := os.WriteFile(dirPath, w.Body.Bytes(), 0644)
 				if err != nil {
