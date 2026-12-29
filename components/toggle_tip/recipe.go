@@ -1,0 +1,42 @@
+package toggle_tip
+
+// recipe is the toggle tip's default look. Apps can extend it.
+var recipe = NewRecipe("toggle-tip",
+	RecipeBase(
+		RootStyle(Contents()),
+		PartStyle(partTrigger,
+			InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(1), CssP(1), Border(Number(0)), RoundedFull(),
+			BgTransparent(), TextColor(TokenFgMuted), CursorPointer(), AlignMiddle(),
+			Hover(TextColor(TokenFg), BgColor(TokenBgSubtle)),
+			FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+		),
+		PartStyle(partPositioner,
+			Border(Number(0)), CssP(2), BgTransparent(), OverflowVisible(), InsetAuto(),
+			TransitionOpacity(), Duration(100),
+			Starting(Open(Opacity(Number(0)))),
+		),
+		PartStyle(partContent,
+			Relative(), RoundedMd(), ShadowMd(),
+			BgColor(TokenBgInverted), BorderColor(TokenBgInverted), TextColor(TokenFgInverted), FontMedium(),
+		),
+	),
+
+	RecipeVariant(KeySize, string(SizeXs),
+		PartStyle(partTrigger, TextXs()),
+		PartStyle(partContent, MaxW3xs(), Px(2), Py(1), TextXs()),
+	),
+	RecipeVariant(KeySize, string(SizeSm),
+		PartStyle(partTrigger, TextSm()),
+		PartStyle(partContent, MaxW2xs(), Px(2), Py(1), TextXs()),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		PartStyle(partTrigger, TextBase()),
+		PartStyle(partContent, MaxWXs(), Px(3), Py(2), TextSm()),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		PartStyle(partTrigger, TextLg()),
+		PartStyle(partContent, MaxWSm(), Px(4), Py(3), TextBase()),
+	),
+
+	RecipeDefault(KeySize, string(SizeMd)),
+)
