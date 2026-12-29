@@ -6,8 +6,11 @@ import (
 	"github.com/raitucarp/gomix/addons/htmx"
 	modern_normalize "github.com/raitucarp/gomix/addons/modern-normalize"
 	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/disclosure"
 	layoutComponent "github.com/raitucarp/gomix/components/layout"
-	 "github.com/raitucarp/gomix/components/disclosure"
+	"github.com/raitucarp/gomix/components/media_and_icons"
+	"github.com/raitucarp/gomix/components/typography"
+	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	fa5 "github.com/raitucarp/gomix/icons/fontawesome-5"
 
@@ -62,7 +65,7 @@ var div = element.Div
 var aside = element.Aside
 var Main = element.Main
 var text = element.Text
-var slot = components.Slot
+var slot = utility.Slot
 var el = element.Element
 var button = element.Button
 var a = element.A
@@ -95,13 +98,13 @@ var overflowY_scroll = styles.OverflowYScroll
 // components
 var HStack = layoutComponent.HStack
 var VStack = layoutComponent.VStack
-var Text = components.Text
-var Icon = components.Icon
-var List = components.List
-var Link = components.Link
-var ListItem = components.ListItem
-var ForEachComponentLink = components.ForEach[ComponentLink]
-var ForComponentGroup = components.ForEach[ComponentGroup]
+var Text = typography.Text
+var Icon = media_and_icons.Icon
+var List = typography.List
+var Link = typography.Link
+var ListItem = typography.ListItem
+var ForEachComponentLink = utility.ForEach[ComponentLink]
+var ForComponentGroup = utility.ForEach[ComponentGroup]
 
 var Accordion = disclosure.Accordion
 var AccordionItem = disclosure.AccordionItem

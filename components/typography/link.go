@@ -1,16 +1,17 @@
-package components
+package typography
 
 import (
+	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 )
 
 type link struct {
-	component *Comp
+	component *components.Comp
 }
 
-func Link(children ...IsComponent) *link {
+func Link(children ...components.IsComponent) *link {
 	l := &link{
-		component: &Comp{
+		component: &components.Comp{
 			El: element.A().Element(),
 		},
 	}
@@ -24,7 +25,7 @@ func (l *link) Element() *element.HtmlElement {
 	return l.component.El
 }
 
-func (l *link) Component() *Comp {
+func (l *link) Component() *components.Comp {
 	return l.component
 }
 

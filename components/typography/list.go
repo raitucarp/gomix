@@ -1,15 +1,16 @@
-package components
+package typography
 
 import (
+	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 )
 
 type listComponent struct {
-	component *Comp
+	component *components.Comp
 	variant   string
 }
 
-func (l *listComponent) Ordered(items ...IsComponent) *listComponent {
+func (l *listComponent) Ordered(items ...components.IsComponent) *listComponent {
 	l.component.El.ChangeTagName("ol")
 
 	for _, item := range items {
@@ -18,7 +19,7 @@ func (l *listComponent) Ordered(items ...IsComponent) *listComponent {
 	return l
 }
 
-func (l *listComponent) Unordered(items ...IsComponent) *listComponent {
+func (l *listComponent) Unordered(items ...components.IsComponent) *listComponent {
 	l.component.El.ChangeTagName("ul")
 
 	for _, item := range items {
@@ -440,7 +441,7 @@ func (l *listComponent) Unstyled() *listComponent {
 	return l
 }
 
-func (l *listComponent) Component() *Comp {
+func (l *listComponent) Component() *components.Comp {
 	return l.component
 }
 
@@ -450,7 +451,7 @@ func (l *listComponent) Element() *element.HtmlElement {
 
 func List() *listComponent {
 	c := &listComponent{
-		component: &Comp{
+		component: &components.Comp{
 			El: element.Ol().Element(),
 		},
 		variant: "marker",
@@ -462,10 +463,10 @@ func List() *listComponent {
 }
 
 type listItemComponent struct {
-	component *Comp
+	component *components.Comp
 }
 
-func (l *listItemComponent) Component() *Comp {
+func (l *listItemComponent) Component() *components.Comp {
 	return l.component
 }
 func (l *listItemComponent) IsListItem() {}
@@ -474,9 +475,9 @@ func (l *listItemComponent) Element() *element.HtmlElement {
 	return l.component.El
 }
 
-func ListItem(children ...IsComponent) *listItemComponent {
+func ListItem(children ...components.IsComponent) *listItemComponent {
 	el := &listItemComponent{
-		component: &Comp{
+		component: &components.Comp{
 			El: element.Li().Element(),
 		},
 	}

@@ -1,21 +1,22 @@
-package components
+package utility
 
 import (
+	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 )
 
 type forEachComponent[T any] struct {
 	items      []T
-	fallback   IsComponent
-	component  *Comp
-	components []IsComponent
+	fallback   components.IsComponent
+	component  *components.Comp
+	components []components.IsComponent
 }
 
 func ForEach[T any](items ...T) *forEachComponent[T] {
 	f := &forEachComponent[T]{
 		items:    items,
 		fallback: element.Fragment().Element(),
-		component: &Comp{
+		component: &components.Comp{
 			El: element.Fragment().Element(),
 		},
 	}
@@ -23,12 +24,12 @@ func ForEach[T any](items ...T) *forEachComponent[T] {
 	return f
 }
 
-func (f *forEachComponent[T]) Fallback(fallback IsComponent) *forEachComponent[T] {
+func (f *forEachComponent[T]) Fallback(fallback components.IsComponent) *forEachComponent[T] {
 	f.fallback = fallback
 	return f
 }
 
-func (f *forEachComponent[T]) Map(mapFn func(item T, index int) IsComponent) *forEachComponent[T] {
+func (f *forEachComponent[T]) Map(mapFn func(item T, index int) components.IsComponent) *forEachComponent[T] {
 	for index, item := range f.items {
 		f.components = append(f.components, mapFn(item, index))
 	}

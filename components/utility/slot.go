@@ -1,17 +1,18 @@
-package components
+package utility
 
 import (
+	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 	"golang.org/x/net/html"
 )
 
 type slot struct {
-	component *Comp
+	component *components.Comp
 }
 
 func Slot() *slot {
 	slot := &slot{
-		component: &Comp{
+		component: &components.Comp{
 			El: element.CreateElementByNode(&html.Node{
 				Type: html.ElementNode,
 				Data: "slot",
