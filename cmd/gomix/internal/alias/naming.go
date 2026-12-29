@@ -150,15 +150,11 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 	// Second pass: losers get their package prefix, then a longer
 	// path-derived prefix if that is taken too.
 	for _, s := range losers {
-		candidates := []string{prefix(s.pkg) + s.desired, pathPrefix(s.pkg.ImportPath) + s.desired}
-		if s.pkg.prefix != "" {
-			candidates = []string{pathPrefix(s.pkg.ImportPath) + s.name}
-		}
-		for _, c := range candidates {
-			if !taken[c] {
-				s.alias = c
-				taken[c] = true
-				res.Renamed[qualified(s)] = c
+		for _, candidate := range loserNames(s) {
+			if !taken[candidate] {
+				s.alias = candidate
+				taken[candidate] = true
+				res.Renamed[qualified(s)] = candidate
 				break
 			}
 		}
@@ -182,6 +178,20 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 	return out
 }
 
+// loserNames lists the names a loser may take, best first: its package
+// prefix, then a longer prefix made from the import path. A name that
+// already starts with the prefix is not given it twice; the plain
+// concatenation comes after, for names that are the prefix itself
+// (theme.Theme -> ThemeTheme).
+func loserNames(s *symbol) []string {
+	path := pathPrefix(s.pkg.ImportPath)
+	if s.pkg.prefix != "" {
+		return []string{prefixed(path, s.name), path + s.name}
+	}
+	own := prefix(s.pkg)
+	return []string{prefixed(own, s.desired), prefixed(path, s.desired), own + s.desired, path + s.desired}
+}
+
 // optionalPrefix picks the prefix for an optional package: its directive,
 // else the first word every exported name shares (icon sets: fa5.FaBrand…,
 // lu.Lu…), else the package name.
@@ -192,14 +202,14 @@ func optionalPrefix(p *pkgInfo, names []string) string {
 	if len(names) >= 10 {
 		common := ""
 		for i, n := range names {
-			w := words(n)
-			if len(w) < 2 {
+			word := leadingWord(n)
+			if len(word) == len(n) {
 				common = ""
 				break
 			}
 			if i == 0 {
-				common = w[0]
-			} else if w[0] != common {
+				common = word
+			} else if word != common {
 				common = ""
 				break
 			}
