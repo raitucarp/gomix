@@ -136,7 +136,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		}
 	}
 	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, want := range []string{"scroll-snap-type:x var(--scroll-snap-strictness)", `.gomix-carousel[data-orientation="vertical"] .gomix-carousel__item-group{flex:1;flex-direction:column;min-height:calc(var(--spacing) * 0)`, "scroll-snap-align:start", "calc(calc(100% - calc(var(--gomix-carousel-slides) - 1) * var(--gomix-carousel-spacing)) / var(--gomix-carousel-slides))"} {
+	for _, want := range []string{"scroll-snap-type:x var(--scroll-snap-strictness)", `:is(.gomix-carousel[data-orientation="vertical"] .gomix-carousel__item-group,.gomix-carousel__item-group[data-orientation="vertical"]){flex:1;flex-direction:column;min-height:calc(var(--spacing) * 0)`, "scroll-snap-align:start", "calc(calc(100% - calc(var(--gomix-carousel-slides) - 1) * var(--gomix-carousel-spacing)) / var(--gomix-carousel-slides))"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}

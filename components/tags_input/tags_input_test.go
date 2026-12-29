@@ -86,7 +86,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	rules := recipe.CSS(ThemeDefault)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
-	for _, want := range []string{`.gomix-tags-input__control[data-variant="outline"]:is(.gomix-tags-input[data-invalid] > :focus-within)`, ".gomix-tags-input__item[data-highlighted]", ".gomix-tags-input__item-delete-trigger:is([hidden])"} {
+	for _, want := range []string{`.gomix-tags-input__control[data-variant="outline"]):is(.gomix-tags-input[data-invalid] > :focus-within)`, ".gomix-tags-input__item[data-highlighted]", ".gomix-tags-input__item-delete-trigger:is([hidden])"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
