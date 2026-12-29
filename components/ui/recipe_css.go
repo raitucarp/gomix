@@ -21,15 +21,18 @@ func (r *Recipe) ClassOf(part string) string {
 // compound variants, each in declaration order, so that later rules win
 // over earlier ones of equal specificity.
 //
-// Variant keys are set on the root element only, so a variant's style for
-// another part selects that part inside a root with the key's value.
+// A component usually sets its variant keys on the root element, and some
+// set them on a part itself (a group marks each item with its position), so
+// a variant's style for another part selects that part either inside a root
+// with the key's value or carrying the value itself.
 func (r *Recipe) CSS(t *theme.Theme) []string {
 	var rules []string
 	add := func(parts []PartProps, condition string) {
 		for _, p := range parts {
 			selector := "." + r.ClassOf(p.part) + condition
 			if condition != "" && p.part != RootPart {
-				selector = "." + r.ClassOf(RootPart) + condition + " ." + r.ClassOf(p.part)
+				part := "." + r.ClassOf(p.part)
+				selector = ":is(." + r.ClassOf(RootPart) + condition + " " + part + "," + part + condition + ")"
 			}
 			rules = append(rules, styles.Rules(t, selector, p.props...)...)
 		}
