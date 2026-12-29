@@ -8,10 +8,13 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	blockquote "github.com/raitucarp/gomix/components/blockquote"
+	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
+	carousel "github.com/raitucarp/gomix/components/carousel"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
+	collapsible "github.com/raitucarp/gomix/components/collapsible"
 	em "github.com/raitucarp/gomix/components/em"
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
@@ -24,12 +27,17 @@ import (
 	list "github.com/raitucarp/gomix/components/list"
 	mark "github.com/raitucarp/gomix/components/mark"
 	native_select "github.com/raitucarp/gomix/components/native_select"
+	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
+	pagination "github.com/raitucarp/gomix/components/pagination"
 	prose "github.com/raitucarp/gomix/components/prose"
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
+	steps "github.com/raitucarp/gomix/components/steps"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
+	tabs "github.com/raitucarp/gomix/components/tabs"
 	text "github.com/raitucarp/gomix/components/text"
 	textarea "github.com/raitucarp/gomix/components/textarea"
+	tour "github.com/raitucarp/gomix/components/tour"
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
@@ -67,6 +75,12 @@ type (
 	BlockquoteIconComponent          = blockquote.IconComponent
 	BlockquoteRootComponent          = blockquote.RootComponent
 	BlockquoteVariant                = blockquote.Variant
+	BreadcrumbItemComponent          = breadcrumb.ItemComponent
+	BreadcrumbRootComponent          = breadcrumb.RootComponent
+	BreadcrumbSize                   = breadcrumb.Size
+	BreadcrumbVariant                = breadcrumb.Variant
+	CarouselItemComponent            = carousel.ItemComponent
+	CarouselRootComponent            = carousel.RootComponent
 	CheckboxGroupComponent           = checkbox.GroupComponent
 	CheckboxRootComponent            = checkbox.RootComponent
 	CheckboxSize                     = checkbox.Size
@@ -85,6 +99,10 @@ type (
 	CodeBlockRootComponent           = code_block.RootComponent
 	CodeBlockSize                    = code_block.Size
 	CodeBlockVariant                 = code_block.Variant
+	CollapsibleContentComponent      = collapsible.ContentComponent
+	CollapsibleIndicatorComponent    = collapsible.IndicatorComponent
+	CollapsibleRootComponent         = collapsible.RootComponent
+	CollapsibleTriggerComponent      = collapsible.TriggerComponent
 	EmRootComponent                  = em.RootComponent
 	FieldErrorIconComponent          = field.ErrorIconComponent
 	FieldErrorTextComponent          = field.ErrorTextComponent
@@ -130,6 +148,16 @@ type (
 	NativeSelectRootComponent        = native_select.RootComponent
 	NativeSelectSize                 = native_select.Size
 	NativeSelectVariant              = native_select.Variant
+	NavigationMenuContentComponent   = navigationmenu.ContentComponent
+	NavigationMenuItemComponent      = navigationmenu.ItemComponent
+	NavigationMenuLinkComponent      = navigationmenu.LinkComponent
+	NavigationMenuRootComponent      = navigationmenu.RootComponent
+	NavigationMenuSize               = navigationmenu.Size
+	NavigationMenuTriggerComponent   = navigationmenu.TriggerComponent
+	NavigationMenuVariant            = navigationmenu.Variant
+	PaginationRootComponent          = pagination.RootComponent
+	PaginationSize                   = pagination.Size
+	PaginationVariant                = pagination.Variant
 	ProseRootComponent               = prose.RootComponent
 	ProseSize                        = prose.Size
 	RadioGroupComponent              = radio.GroupComponent
@@ -143,9 +171,26 @@ type (
 	RadioCardRootComponent           = radio_card.RootComponent
 	RadioCardSize                    = radio_card.Size
 	RadioCardVariant                 = radio_card.Variant
+	StepsCompletedContentComponent   = steps.CompletedContentComponent
+	StepsContentComponent            = steps.ContentComponent
+	StepsDescriptionComponent        = steps.DescriptionComponent
+	StepsItemComponent               = steps.ItemComponent
+	StepsListComponent               = steps.ListComponent
+	StepsNextTriggerComponent        = steps.NextTriggerComponent
+	StepsPrevTriggerComponent        = steps.PrevTriggerComponent
+	StepsRootComponent               = steps.RootComponent
+	StepsSize                        = steps.Size
+	StepsTitleComponent              = steps.TitleComponent
+	StepsVariant                     = steps.Variant
 	SwitchRootComponent              = switchcontrol.RootComponent
 	SwitchSize                       = switchcontrol.Size
 	SwitchVariant                    = switchcontrol.Variant
+	TabsContentComponent             = tabs.ContentComponent
+	TabsListComponent                = tabs.ListComponent
+	TabsRootComponent                = tabs.RootComponent
+	TabsSize                         = tabs.Size
+	TabsTriggerComponent             = tabs.TriggerComponent
+	TabsVariant                      = tabs.Variant
 	StyledTextRootComponent          = text.RootComponent
 	StyledTextSize                   = text.Size
 	StyledTextTag                    = text.Tag
@@ -155,6 +200,13 @@ type (
 	TextareaRootComponent            = textarea.RootComponent
 	TextareaSize                     = textarea.Size
 	TextareaVariant                  = textarea.Variant
+	TourDescriptionComponent         = tour.DescriptionComponent
+	TourPlacement                    = tour.Placement
+	TourRootComponent                = tour.RootComponent
+	TourSize                         = tour.Size
+	TourStepComponent                = tour.StepComponent
+	TourTitleComponent               = tour.TitleComponent
+	TourTriggerComponent             = tour.TriggerComponent
 	ComponentSize                    = ui.ComponentSize
 	GlyphIcon                        = ui.GlyphIcon
 	GlyphName                        = ui.GlyphName
@@ -266,6 +318,14 @@ const (
 	BlockquotePlain                                 = blockquote.Plain
 	BlockquoteSolid                                 = blockquote.Solid
 	BlockquoteSubtle                                = blockquote.Subtle
+	BreadcrumbPlain                                 = breadcrumb.Plain
+	BreadcrumbSizeLarge                             = breadcrumb.SizeLarge
+	BreadcrumbSizeLg                                = breadcrumb.SizeLg
+	BreadcrumbSizeMd                                = breadcrumb.SizeMd
+	BreadcrumbSizeMedium                            = breadcrumb.SizeMedium
+	BreadcrumbSizeSm                                = breadcrumb.SizeSm
+	BreadcrumbSizeSmall                             = breadcrumb.SizeSmall
+	BreadcrumbUnderlined                            = breadcrumb.Underlined
 	CheckboxOutline                                 = checkbox.Outline
 	CheckboxSizeExtraSmall                          = checkbox.SizeExtraSmall
 	CheckboxSizeLarge                               = checkbox.SizeLarge
@@ -443,6 +503,24 @@ const (
 	NativeSelectSizeXl                              = native_select.SizeXl
 	NativeSelectSizeXs                              = native_select.SizeXs
 	NativeSelectSubtle                              = native_select.Subtle
+	NavigationMenuPlain                             = navigationmenu.Plain
+	NavigationMenuSizeLarge                         = navigationmenu.SizeLarge
+	NavigationMenuSizeLg                            = navigationmenu.SizeLg
+	NavigationMenuSizeMd                            = navigationmenu.SizeMd
+	NavigationMenuSizeMedium                        = navigationmenu.SizeMedium
+	NavigationMenuSizeSm                            = navigationmenu.SizeSm
+	NavigationMenuSizeSmall                         = navigationmenu.SizeSmall
+	NavigationMenuSolid                             = navigationmenu.Solid
+	NavigationMenuSubtle                            = navigationmenu.Subtle
+	PaginationOutline                               = pagination.Outline
+	PaginationSizeLarge                             = pagination.SizeLarge
+	PaginationSizeLg                                = pagination.SizeLg
+	PaginationSizeMd                                = pagination.SizeMd
+	PaginationSizeMedium                            = pagination.SizeMedium
+	PaginationSizeSm                                = pagination.SizeSm
+	PaginationSizeSmall                             = pagination.SizeSmall
+	PaginationSolid                                 = pagination.Solid
+	PaginationSubtle                                = pagination.Subtle
 	ProseSizeExtraLarge                             = prose.SizeExtraLarge
 	ProseSizeLarge                                  = prose.SizeLarge
 	ProseSizeLg                                     = prose.SizeLg
@@ -472,6 +550,14 @@ const (
 	RadioCardSolid                                  = radio_card.Solid
 	RadioCardSubtle                                 = radio_card.Subtle
 	RadioCardSurface                                = radio_card.Surface
+	StepsSizeLarge                                  = steps.SizeLarge
+	StepsSizeLg                                     = steps.SizeLg
+	StepsSizeMd                                     = steps.SizeMd
+	StepsSizeMedium                                 = steps.SizeMedium
+	StepsSizeSm                                     = steps.SizeSm
+	StepsSizeSmall                                  = steps.SizeSmall
+	StepsSolid                                      = steps.Solid
+	StepsSubtle                                     = steps.Subtle
 	SwitchRaised                                    = switchcontrol.Raised
 	SwitchSizeExtraSmall                            = switchcontrol.SizeExtraSmall
 	SwitchSizeLarge                                 = switchcontrol.SizeLarge
@@ -482,6 +568,17 @@ const (
 	SwitchSizeSmall                                 = switchcontrol.SizeSmall
 	SwitchSizeXs                                    = switchcontrol.SizeXs
 	SwitchSolid                                     = switchcontrol.Solid
+	TabsEnclosed                                    = tabs.Enclosed
+	TabsLine                                        = tabs.Line
+	TabsOutline                                     = tabs.Outline
+	TabsPlain                                       = tabs.Plain
+	TabsSizeLarge                                   = tabs.SizeLarge
+	TabsSizeLg                                      = tabs.SizeLg
+	TabsSizeMd                                      = tabs.SizeMd
+	TabsSizeMedium                                  = tabs.SizeMedium
+	TabsSizeSm                                      = tabs.SizeSm
+	TabsSizeSmall                                   = tabs.SizeSmall
+	TabsSubtle                                      = tabs.Subtle
 	StyledTextLabel                                 = text.Label
 	StyledTextParagraph                             = text.Paragraph
 	StyledTextSize2xl                               = text.Size2xl
@@ -527,6 +624,24 @@ const (
 	TextareaSizeXs                                  = textarea.SizeXs
 	TextareaSubtle                                  = textarea.Subtle
 	TextareaVertical                                = textarea.Vertical
+	TourPlacementBottom                             = tour.PlacementBottom
+	TourPlacementBottomEnd                          = tour.PlacementBottomEnd
+	TourPlacementBottomStart                        = tour.PlacementBottomStart
+	TourPlacementLeft                               = tour.PlacementLeft
+	TourPlacementLeftEnd                            = tour.PlacementLeftEnd
+	TourPlacementLeftStart                          = tour.PlacementLeftStart
+	TourPlacementRight                              = tour.PlacementRight
+	TourPlacementRightEnd                           = tour.PlacementRightEnd
+	TourPlacementRightStart                         = tour.PlacementRightStart
+	TourPlacementTop                                = tour.PlacementTop
+	TourPlacementTopEnd                             = tour.PlacementTopEnd
+	TourPlacementTopStart                           = tour.PlacementTopStart
+	TourSizeLarge                                   = tour.SizeLarge
+	TourSizeLg                                      = tour.SizeLg
+	TourSizeMd                                      = tour.SizeMd
+	TourSizeMedium                                  = tour.SizeMedium
+	TourSizeSm                                      = tour.SizeSm
+	TourSizeSmall                                   = tour.SizeSmall
 	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
@@ -1144,6 +1259,13 @@ var (
 	BlockquoteCaption            = blockquote.Caption
 	BlockquoteContent            = blockquote.Content
 	BlockquoteIcon               = blockquote.Icon
+	Breadcrumb                   = breadcrumb.Root
+	BreadcrumbCurrentLink        = breadcrumb.CurrentLink
+	BreadcrumbEllipsis           = breadcrumb.Ellipsis
+	BreadcrumbItem               = breadcrumb.Item
+	BreadcrumbLink               = breadcrumb.Link
+	Carousel                     = carousel.Root
+	CarouselItem                 = carousel.Item
 	Checkbox                     = checkbox.Root
 	CheckboxGroup                = checkbox.Group
 	CheckboxCard                 = checkbox_card.Root
@@ -1153,6 +1275,10 @@ var (
 	CheckboxCardLabel            = checkbox_card.Label
 	Code                         = code.Root
 	CodeBlock                    = code_block.Root
+	Collapsible                  = collapsible.Root
+	CollapsibleContent           = collapsible.Content
+	CollapsibleIndicator         = collapsible.Indicator
+	CollapsibleTrigger           = collapsible.Trigger
 	Em                           = em.Root
 	Field                        = field.Root
 	FieldErrorIcon               = field.ErrorIcon
@@ -1182,6 +1308,12 @@ var (
 	NativeSelect                 = native_select.Root
 	NativeSelectOption           = native_select.Option
 	NativeSelectOptionGroup      = native_select.OptionGroup
+	NavigationMenu               = navigationmenu.Root
+	NavigationMenuContent        = navigationmenu.Content
+	NavigationMenuItem           = navigationmenu.Item
+	NavigationMenuLink           = navigationmenu.Link
+	NavigationMenuTrigger        = navigationmenu.Trigger
+	Pagination                   = pagination.Root
 	Prose                        = prose.Root
 	Radio                        = radio.Root
 	RadioGroup                   = radio.Group
@@ -1190,9 +1322,27 @@ var (
 	RadioCardDescription         = radio_card.Description
 	RadioCardGroup               = radio_card.Group
 	RadioCardLabel               = radio_card.Label
+	Steps                        = steps.Root
+	StepsCompletedContent        = steps.CompletedContent
+	StepsContent                 = steps.Content
+	StepsDescription             = steps.Description
+	StepsItem                    = steps.Item
+	StepsList                    = steps.List
+	StepsNextTrigger             = steps.NextTrigger
+	StepsPrevTrigger             = steps.PrevTrigger
+	StepsTitle                   = steps.Title
 	Switch                       = switchcontrol.Root
+	Tabs                         = tabs.Root
+	TabsContent                  = tabs.Content
+	TabsList                     = tabs.List
+	TabsTrigger                  = tabs.Trigger
 	StyledText                   = text.Root
 	Textarea                     = textarea.Root
+	Tour                         = tour.Root
+	TourDescription              = tour.Description
+	TourStep                     = tour.Step
+	TourTitle                    = tour.Title
+	TourTrigger                  = tour.Trigger
 	NewRecipe                    = ui.NewRecipe
 	OutlineWidth                 = ui.OutlineWidth
 	PartStyle                    = ui.PartStyle

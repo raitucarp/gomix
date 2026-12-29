@@ -79,7 +79,7 @@ func RoundedNone() ApplyProp {
 func RoundedFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderRadiusProp): "calc(infinity+1px)",
+			string(borderRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -176,8 +176,8 @@ func RoundedSNone() ApplyProp {
 func RoundedSFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderStartStartRadiusProp): "calc(infinity+1px)",
-			string(borderEndStartRadiusProp):   "calc(infinity+1px)",
+			string(borderStartStartRadiusProp): "calc(infinity * 1px)",
+			string(borderEndStartRadiusProp):   "calc(infinity * 1px)",
 		}
 	}
 }
@@ -278,8 +278,8 @@ func RoundedENone() ApplyProp {
 func RoundedEFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderStartEndRadiusProp): "calc(infinity+1px)",
-			string(borderEndEndRadiusProp):   "calc(infinity+1px)",
+			string(borderStartEndRadiusProp): "calc(infinity * 1px)",
+			string(borderEndEndRadiusProp):   "calc(infinity * 1px)",
 		}
 	}
 }
@@ -379,8 +379,8 @@ func RoundedTNone() ApplyProp {
 func RoundedTFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderTopLeftRadiusProp):  "calc(infinity+1px)",
-			string(borderTopRightRadiusProp): "calc(infinity+1px)",
+			string(borderTopLeftRadiusProp):  "calc(infinity * 1px)",
+			string(borderTopRightRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -480,8 +480,8 @@ func RoundedRNone() ApplyProp {
 func RoundedRFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderTopRightRadiusProp):    "calc(infinity+1px)",
-			string(borderBottomRightRadiusProp): "calc(infinity+1px)",
+			string(borderTopRightRadiusProp):    "calc(infinity * 1px)",
+			string(borderBottomRightRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -581,8 +581,8 @@ func RoundedBNone() ApplyProp {
 func RoundedBFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderBottomRightRadiusProp): "calc(infinity+1px)",
-			string(borderBottomLeftRadiusProp):  "calc(infinity+1px)",
+			string(borderBottomRightRadiusProp): "calc(infinity * 1px)",
+			string(borderBottomLeftRadiusProp):  "calc(infinity * 1px)",
 		}
 	}
 }
@@ -682,8 +682,8 @@ func RoundedLNone() ApplyProp {
 func RoundedLFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderTopLeftRadiusProp):    "calc(infinity+1px)",
-			string(borderBottomLeftRadiusProp): "calc(infinity+1px)",
+			string(borderTopLeftRadiusProp):    "calc(infinity * 1px)",
+			string(borderBottomLeftRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -773,7 +773,7 @@ func RoundedSsNone() ApplyProp {
 func RoundedSsFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderStartStartRadiusProp): "calc(infinity+1px)",
+			string(borderStartStartRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -863,7 +863,7 @@ func RoundedSeNone() ApplyProp {
 func RoundedSeFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderStartEndRadiusProp): "calc(infinity+1px)",
+			string(borderStartEndRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -953,7 +953,7 @@ func RoundedEeNone() ApplyProp {
 func RoundedEeFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderEndEndRadiusProp): "calc(infinity+1px)",
+			string(borderEndEndRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -1043,7 +1043,7 @@ func RoundedEsNone() ApplyProp {
 func RoundedEsFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderEndStartRadiusProp): "calc(infinity+1px)",
+			string(borderEndStartRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -1133,7 +1133,7 @@ func RoundedTlNone() ApplyProp {
 func RoundedTlFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderTopLeftRadiusProp): "calc(infinity+1px)",
+			string(borderTopLeftRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -1223,7 +1223,7 @@ func RoundedTrNone() ApplyProp {
 func RoundedTrFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderTopRightRadiusProp): "calc(infinity+1px)",
+			string(borderTopRightRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -1313,7 +1313,7 @@ func RoundedBrNone() ApplyProp {
 func RoundedBrFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderBottomRightRadiusProp): "calc(infinity+1px)",
+			string(borderBottomRightRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
@@ -1403,7 +1403,7 @@ func RoundedBlNone() ApplyProp {
 func RoundedBlFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(borderBottomLeftRadiusProp): "calc(infinity+1px)",
+			string(borderBottomLeftRadiusProp): "calc(infinity * 1px)",
 		}
 	}
 }
