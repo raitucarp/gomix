@@ -7,19 +7,24 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
+	avatar "github.com/raitucarp/gomix/components/avatar"
+	badge "github.com/raitucarp/gomix/components/badge"
 	blockquote "github.com/raitucarp/gomix/components/blockquote"
 	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
 	calendar "github.com/raitucarp/gomix/components/calendar"
+	card "github.com/raitucarp/gomix/components/card"
 	carousel "github.com/raitucarp/gomix/components/carousel"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
 	checkmark "github.com/raitucarp/gomix/components/checkmark"
 	clientonly "github.com/raitucarp/gomix/components/client_only"
+	clipboard "github.com/raitucarp/gomix/components/clipboard"
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
 	collapsible "github.com/raitucarp/gomix/components/collapsible"
 	combobox "github.com/raitucarp/gomix/components/combobox"
 	command "github.com/raitucarp/gomix/components/command"
+	data_list "github.com/raitucarp/gomix/components/data_list"
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
 	dialog "github.com/raitucarp/gomix/components/dialog"
@@ -34,6 +39,8 @@ import (
 	heading "github.com/raitucarp/gomix/components/heading"
 	highlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
+	icon "github.com/raitucarp/gomix/components/icon"
+	image "github.com/raitucarp/gomix/components/image"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
@@ -41,6 +48,7 @@ import (
 	list "github.com/raitucarp/gomix/components/list"
 	listbox "github.com/raitucarp/gomix/components/listbox"
 	mark "github.com/raitucarp/gomix/components/mark"
+	marquee "github.com/raitucarp/gomix/components/marquee"
 	menu "github.com/raitucarp/gomix/components/menu"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
@@ -49,18 +57,23 @@ import (
 	portal "github.com/raitucarp/gomix/components/portal"
 	presence "github.com/raitucarp/gomix/components/presence"
 	prose "github.com/raitucarp/gomix/components/prose"
+	qr_code "github.com/raitucarp/gomix/components/qr_code"
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
 	radiomark "github.com/raitucarp/gomix/components/radiomark"
 	selectbox "github.com/raitucarp/gomix/components/select"
 	show "github.com/raitucarp/gomix/components/show"
 	skipnav "github.com/raitucarp/gomix/components/skip_nav"
+	stat "github.com/raitucarp/gomix/components/stat"
 	steps "github.com/raitucarp/gomix/components/steps"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
+	table "github.com/raitucarp/gomix/components/table"
 	tabs "github.com/raitucarp/gomix/components/tabs"
+	tag "github.com/raitucarp/gomix/components/tag"
 	text "github.com/raitucarp/gomix/components/text"
 	textarea "github.com/raitucarp/gomix/components/textarea"
 	themescope "github.com/raitucarp/gomix/components/theme_scope"
+	timeline "github.com/raitucarp/gomix/components/timeline"
 	toggle_tip "github.com/raitucarp/gomix/components/toggle_tip"
 	tooltip "github.com/raitucarp/gomix/components/tooltip"
 	tour "github.com/raitucarp/gomix/components/tour"
@@ -101,6 +114,16 @@ type (
 	ActionBarSelectionComponent        = action_bar.SelectionComponent
 	ActionBarSelectionCountComponent   = action_bar.SelectionCountComponent
 	ActionBarSeparatorComponent        = action_bar.SeparatorComponent
+	AvatarGroupComponent               = avatar.GroupComponent
+	AvatarRootComponent                = avatar.RootComponent
+	AvatarShape                        = avatar.Shape
+	AvatarSize                         = avatar.Size
+	AvatarStacking                     = avatar.Stacking
+	AvatarStatus                       = avatar.Status
+	AvatarVariant                      = avatar.Variant
+	BadgeRootComponent                 = badge.RootComponent
+	BadgeSize                          = badge.Size
+	BadgeVariant                       = badge.Variant
 	BlockquoteAlignment                = blockquote.Alignment
 	BlockquoteCaptionComponent         = blockquote.CaptionComponent
 	BlockquoteContentComponent         = blockquote.ContentComponent
@@ -115,6 +138,15 @@ type (
 	CalendarRootComponent              = calendar.RootComponent
 	CalendarSize                       = calendar.Size
 	CalendarVariant                    = calendar.Variant
+	CardBodyComponent                  = card.BodyComponent
+	CardDescriptionComponent           = card.DescriptionComponent
+	CardFooterComponent                = card.FooterComponent
+	CardHeaderComponent                = card.HeaderComponent
+	CardMediaComponent                 = card.MediaComponent
+	CardRootComponent                  = card.RootComponent
+	CardSize                           = card.Size
+	CardTitleComponent                 = card.TitleComponent
+	CardVariant                        = card.Variant
 	CarouselItemComponent              = carousel.ItemComponent
 	CarouselRootComponent              = carousel.RootComponent
 	CheckboxGroupComponent             = checkbox.GroupComponent
@@ -132,6 +164,14 @@ type (
 	CheckmarkSize                      = checkmark.Size
 	CheckmarkVariant                   = checkmark.Variant
 	ClientOnlyRootComponent            = clientonly.RootComponent
+	ClipboardControlComponent          = clipboard.ControlComponent
+	ClipboardIndicatorComponent        = clipboard.IndicatorComponent
+	ClipboardInputComponent            = clipboard.InputComponent
+	ClipboardLabelComponent            = clipboard.LabelComponent
+	ClipboardRootComponent             = clipboard.RootComponent
+	ClipboardSize                      = clipboard.Size
+	ClipboardTriggerComponent          = clipboard.TriggerComponent
+	ClipboardValueTextComponent        = clipboard.ValueTextComponent
 	CodeRootComponent                  = code.RootComponent
 	CodeSize                           = code.Size
 	CodeVariant                        = code.Variant
@@ -161,6 +201,12 @@ type (
 	CommandSeparatorComponent          = command.SeparatorComponent
 	CommandSize                        = command.Size
 	CommandVariant                     = command.Variant
+	DataListItemComponent              = data_list.ItemComponent
+	DataListItemLabelComponent         = data_list.ItemLabelComponent
+	DataListItemValueComponent         = data_list.ItemValueComponent
+	DataListRootComponent              = data_list.RootComponent
+	DataListSize                       = data_list.Size
+	DataListVariant                    = data_list.Variant
 	DateInputOrder                     = dateinput.Order
 	DateInputRootComponent             = dateinput.RootComponent
 	DateInputSize                      = dateinput.Size
@@ -252,6 +298,15 @@ type (
 	HoverCardRootComponent             = hover_card.RootComponent
 	HoverCardSize                      = hover_card.Size
 	HoverCardTriggerComponent          = hover_card.TriggerComponent
+	IconColor                          = icon.Color
+	IconFlip                           = icon.Flip
+	IconRootComponent                  = icon.RootComponent
+	IconRotation                       = icon.Rotation
+	IconSize                           = icon.Size
+	ImageAspectRatio                   = image.AspectRatio
+	ImageFit                           = image.Fit
+	ImageRootComponent                 = image.RootComponent
+	ImageShape                         = image.Shape
 	InputAddonComponent                = input.AddonComponent
 	InputEndElementComponent           = input.EndElementComponent
 	InputGroupComponent                = input.GroupComponent
@@ -280,6 +335,9 @@ type (
 	ListboxVariant                     = listbox.Variant
 	MarkRootComponent                  = mark.RootComponent
 	MarkVariant                        = mark.Variant
+	MarqueeItemComponent               = marquee.ItemComponent
+	MarqueeRootComponent               = marquee.RootComponent
+	MarqueeSpacing                     = marquee.Spacing
 	MenuCheckboxItemComponent          = menu.CheckboxItemComponent
 	MenuContentComponent               = menu.ContentComponent
 	MenuItemCommandComponent           = menu.ItemCommandComponent
@@ -329,6 +387,10 @@ type (
 	PresenceState                      = presence.State
 	ProseRootComponent                 = prose.RootComponent
 	ProseSize                          = prose.Size
+	QRCodeDownloadTriggerComponent     = qr_code.DownloadTriggerComponent
+	QRCodeErrorCorrection              = qr_code.ErrorCorrection
+	QRCodeRootComponent                = qr_code.RootComponent
+	QRCodeSize                         = qr_code.Size
 	RadioGroupComponent                = radio.GroupComponent
 	RadioRootComponent                 = radio.RootComponent
 	RadioSize                          = radio.Size
@@ -355,6 +417,15 @@ type (
 	ShowToggleComponent                = show.ToggleComponent
 	SkipNavContentComponent            = skipnav.ContentComponent
 	SkipNavRootComponent               = skipnav.RootComponent
+	StatGroupComponent                 = stat.GroupComponent
+	StatHelpTextComponent              = stat.HelpTextComponent
+	StatIndicatorComponent             = stat.IndicatorComponent
+	StatLabelComponent                 = stat.LabelComponent
+	StatRootComponent                  = stat.RootComponent
+	StatSize                           = stat.Size
+	StatValueComponent                 = stat.ValueComponent
+	StatValueTextComponent             = stat.ValueTextComponent
+	StatValueUnitComponent             = stat.ValueUnitComponent
 	StepsCompletedContentComponent     = steps.CompletedContentComponent
 	StepsContentComponent              = steps.ContentComponent
 	StepsDescriptionComponent          = steps.DescriptionComponent
@@ -369,12 +440,30 @@ type (
 	SwitchRootComponent                = switchcontrol.RootComponent
 	SwitchSize                         = switchcontrol.Size
 	SwitchVariant                      = switchcontrol.Variant
+	TableAlign                         = table.Align
+	TableCaptionComponent              = table.CaptionComponent
+	TableCellComponent                 = table.CellComponent
+	TableColumnHeaderComponent         = table.ColumnHeaderComponent
+	TableRootComponent                 = table.RootComponent
+	TableRowComponent                  = table.RowComponent
+	TableScrollAreaComponent           = table.ScrollAreaComponent
+	TableSectionComponent              = table.SectionComponent
+	TableSize                          = table.Size
+	TableSort                          = table.Sort
+	TableVariant                       = table.Variant
 	TabsContentComponent               = tabs.ContentComponent
 	TabsListComponent                  = tabs.ListComponent
 	TabsRootComponent                  = tabs.RootComponent
 	TabsSize                           = tabs.Size
 	TabsTriggerComponent               = tabs.TriggerComponent
 	TabsVariant                        = tabs.Variant
+	TagCloseTriggerComponent           = tag.CloseTriggerComponent
+	TagEndElementComponent             = tag.EndElementComponent
+	TagLabelComponent                  = tag.LabelComponent
+	TagRootComponent                   = tag.RootComponent
+	TagSize                            = tag.Size
+	TagStartElementComponent           = tag.StartElementComponent
+	TagVariant                         = tag.Variant
 	StyledTextRootComponent            = text.RootComponent
 	StyledTextSize                     = text.Size
 	StyledTextTag                      = text.Tag
@@ -386,6 +475,14 @@ type (
 	TextareaVariant                    = textarea.Variant
 	ThemeScopeColorScheme              = themescope.ColorScheme
 	ThemeScopeRootComponent            = themescope.RootComponent
+	TimelineContentComponent           = timeline.ContentComponent
+	TimelineDescriptionComponent       = timeline.DescriptionComponent
+	TimelineIndicatorComponent         = timeline.IndicatorComponent
+	TimelineItemComponent              = timeline.ItemComponent
+	TimelineRootComponent              = timeline.RootComponent
+	TimelineSize                       = timeline.Size
+	TimelineTitleComponent             = timeline.TitleComponent
+	TimelineVariant                    = timeline.Variant
 	ToggleTipContentComponent          = toggle_tip.ContentComponent
 	ToggleTipRootComponent             = toggle_tip.RootComponent
 	ToggleTipSize                      = toggle_tip.Size
@@ -504,6 +601,46 @@ const (
 	ActionBarPlacementBottom                        = action_bar.PlacementBottom
 	ActionBarPlacementBottomEnd                     = action_bar.PlacementBottomEnd
 	ActionBarPlacementBottomStart                   = action_bar.PlacementBottomStart
+	AvatarOutline                                   = avatar.Outline
+	AvatarShapeFull                                 = avatar.ShapeFull
+	AvatarShapeRounded                              = avatar.ShapeRounded
+	AvatarShapeSquare                               = avatar.ShapeSquare
+	AvatarSize2xl                                   = avatar.Size2xl
+	AvatarSize2xs                                   = avatar.Size2xs
+	AvatarSizeExtraExtraLarge                       = avatar.SizeExtraExtraLarge
+	AvatarSizeExtraExtraSmall                       = avatar.SizeExtraExtraSmall
+	AvatarSizeExtraLarge                            = avatar.SizeExtraLarge
+	AvatarSizeExtraSmall                            = avatar.SizeExtraSmall
+	AvatarSizeFull                                  = avatar.SizeFull
+	AvatarSizeLarge                                 = avatar.SizeLarge
+	AvatarSizeLg                                    = avatar.SizeLg
+	AvatarSizeMd                                    = avatar.SizeMd
+	AvatarSizeMedium                                = avatar.SizeMedium
+	AvatarSizeSm                                    = avatar.SizeSm
+	AvatarSizeSmall                                 = avatar.SizeSmall
+	AvatarSizeXl                                    = avatar.SizeXl
+	AvatarSizeXs                                    = avatar.SizeXs
+	AvatarSolid                                     = avatar.Solid
+	AvatarStackingFirstOnTop                        = avatar.StackingFirstOnTop
+	AvatarStackingLastOnTop                         = avatar.StackingLastOnTop
+	AvatarStatusAway                                = avatar.StatusAway
+	AvatarStatusBusy                                = avatar.StatusBusy
+	AvatarStatusOffline                             = avatar.StatusOffline
+	AvatarStatusOnline                              = avatar.StatusOnline
+	AvatarSubtle                                    = avatar.Subtle
+	BadgeOutline                                    = badge.Outline
+	BadgePlain                                      = badge.Plain
+	BadgeSizeExtraSmall                             = badge.SizeExtraSmall
+	BadgeSizeLarge                                  = badge.SizeLarge
+	BadgeSizeLg                                     = badge.SizeLg
+	BadgeSizeMd                                     = badge.SizeMd
+	BadgeSizeMedium                                 = badge.SizeMedium
+	BadgeSizeSm                                     = badge.SizeSm
+	BadgeSizeSmall                                  = badge.SizeSmall
+	BadgeSizeXs                                     = badge.SizeXs
+	BadgeSolid                                      = badge.Solid
+	BadgeSubtle                                     = badge.Subtle
+	BadgeSurface                                    = badge.Surface
 	BlockquoteAlignCenter                           = blockquote.AlignCenter
 	BlockquoteAlignEnd                              = blockquote.AlignEnd
 	BlockquoteAlignStart                            = blockquote.AlignStart
@@ -527,6 +664,15 @@ const (
 	CalendarSizeSmall                               = calendar.SizeSmall
 	CalendarSolid                                   = calendar.Solid
 	CalendarSubtle                                  = calendar.Subtle
+	CardElevated                                    = card.Elevated
+	CardOutline                                     = card.Outline
+	CardSizeLarge                                   = card.SizeLarge
+	CardSizeLg                                      = card.SizeLg
+	CardSizeMd                                      = card.SizeMd
+	CardSizeMedium                                  = card.SizeMedium
+	CardSizeSm                                      = card.SizeSm
+	CardSizeSmall                                   = card.SizeSmall
+	CardSubtle                                      = card.Subtle
 	CheckboxOutline                                 = checkbox.Outline
 	CheckboxSizeExtraSmall                          = checkbox.SizeExtraSmall
 	CheckboxSizeLarge                               = checkbox.SizeLarge
@@ -561,6 +707,14 @@ const (
 	CheckmarkSizeXs                                 = checkmark.SizeXs
 	CheckmarkSolid                                  = checkmark.Solid
 	CheckmarkSubtle                                 = checkmark.Subtle
+	ClipboardSizeExtraSmall                         = clipboard.SizeExtraSmall
+	ClipboardSizeLarge                              = clipboard.SizeLarge
+	ClipboardSizeLg                                 = clipboard.SizeLg
+	ClipboardSizeMd                                 = clipboard.SizeMd
+	ClipboardSizeMedium                             = clipboard.SizeMedium
+	ClipboardSizeSm                                 = clipboard.SizeSm
+	ClipboardSizeSmall                              = clipboard.SizeSmall
+	ClipboardSizeXs                                 = clipboard.SizeXs
 	CodeOutline                                     = code.Outline
 	CodePlain                                       = code.Plain
 	CodeSizeExtraSmall                              = code.SizeExtraSmall
@@ -622,6 +776,14 @@ const (
 	CommandSizeMedium                               = command.SizeMedium
 	CommandSizeSm                                   = command.SizeSm
 	CommandSizeSmall                                = command.SizeSmall
+	DataListBold                                    = data_list.Bold
+	DataListSizeLarge                               = data_list.SizeLarge
+	DataListSizeLg                                  = data_list.SizeLg
+	DataListSizeMd                                  = data_list.SizeMd
+	DataListSizeMedium                              = data_list.SizeMedium
+	DataListSizeSm                                  = data_list.SizeSm
+	DataListSizeSmall                               = data_list.SizeSmall
+	DataListSubtle                                  = data_list.Subtle
 	DateInputDayMonthYear                           = dateinput.DayMonthYear
 	DateInputFlushed                                = dateinput.Flushed
 	DateInputMonthDayYear                           = dateinput.MonthDayYear
@@ -843,6 +1005,46 @@ const (
 	HoverCardSizeSm                                 = hover_card.SizeSm
 	HoverCardSizeSmall                              = hover_card.SizeSmall
 	HoverCardSizeXs                                 = hover_card.SizeXs
+	IconColorError                                  = icon.ColorError
+	IconColorInfo                                   = icon.ColorInfo
+	IconColorInherit                                = icon.ColorInherit
+	IconColorMuted                                  = icon.ColorMuted
+	IconColorPalette                                = icon.ColorPalette
+	IconColorSubtle                                 = icon.ColorSubtle
+	IconColorSuccess                                = icon.ColorSuccess
+	IconColorWarning                                = icon.ColorWarning
+	IconFlipBoth                                    = icon.FlipBoth
+	IconFlipHorizontal                              = icon.FlipHorizontal
+	IconFlipVertical                                = icon.FlipVertical
+	IconRotate180                                   = icon.Rotate180
+	IconRotate270                                   = icon.Rotate270
+	IconRotate90                                    = icon.Rotate90
+	IconSize2xl                                     = icon.Size2xl
+	IconSizeExtraExtraLarge                         = icon.SizeExtraExtraLarge
+	IconSizeExtraLarge                              = icon.SizeExtraLarge
+	IconSizeExtraSmall                              = icon.SizeExtraSmall
+	IconSizeInherit                                 = icon.SizeInherit
+	IconSizeLarge                                   = icon.SizeLarge
+	IconSizeLg                                      = icon.SizeLg
+	IconSizeMd                                      = icon.SizeMd
+	IconSizeMedium                                  = icon.SizeMedium
+	IconSizeSm                                      = icon.SizeSm
+	IconSizeSmall                                   = icon.SizeSmall
+	IconSizeXl                                      = icon.SizeXl
+	IconSizeXs                                      = icon.SizeXs
+	ImageAspectRatioLandscape                       = image.AspectRatioLandscape
+	ImageAspectRatioPortrait                        = image.AspectRatioPortrait
+	ImageAspectRatioSquare                          = image.AspectRatioSquare
+	ImageAspectRatioVideo                           = image.AspectRatioVideo
+	ImageAspectRatioWide                            = image.AspectRatioWide
+	ImageFitContain                                 = image.FitContain
+	ImageFitCover                                   = image.FitCover
+	ImageFitFill                                    = image.FitFill
+	ImageFitNone                                    = image.FitNone
+	ImageFitScaleDown                               = image.FitScaleDown
+	ImageShapeCircle                                = image.ShapeCircle
+	ImageShapeRounded                               = image.ShapeRounded
+	ImageShapeSquare                                = image.ShapeSquare
 	InputFlushed                                    = input.Flushed
 	InputOutline                                    = input.Outline
 	InputSizeExtraLarge                             = input.SizeExtraLarge
@@ -916,6 +1118,14 @@ const (
 	MarkSolid                                       = mark.Solid
 	MarkSubtle                                      = mark.Subtle
 	MarkTextOnly                                    = mark.TextOnly
+	MarqueeSpacingExtraLarge                        = marquee.SpacingExtraLarge
+	MarqueeSpacingLarge                             = marquee.SpacingLarge
+	MarqueeSpacingLg                                = marquee.SpacingLg
+	MarqueeSpacingMd                                = marquee.SpacingMd
+	MarqueeSpacingMedium                            = marquee.SpacingMedium
+	MarqueeSpacingSm                                = marquee.SpacingSm
+	MarqueeSpacingSmall                             = marquee.SpacingSmall
+	MarqueeSpacingXl                                = marquee.SpacingXl
 	MenuSizeMd                                      = menu.SizeMd
 	MenuSizeMedium                                  = menu.SizeMedium
 	MenuSizeSm                                      = menu.SizeSm
@@ -980,6 +1190,25 @@ const (
 	ProseSizeSm                                     = prose.SizeSm
 	ProseSizeSmall                                  = prose.SizeSmall
 	ProseSizeXl                                     = prose.SizeXl
+	QRCodeErrorCorrectionHigh                       = qr_code.ErrorCorrectionHigh
+	QRCodeErrorCorrectionLow                        = qr_code.ErrorCorrectionLow
+	QRCodeErrorCorrectionMedium                     = qr_code.ErrorCorrectionMedium
+	QRCodeErrorCorrectionQuartile                   = qr_code.ErrorCorrectionQuartile
+	QRCodeSize2xl                                   = qr_code.Size2xl
+	QRCodeSize2xs                                   = qr_code.Size2xs
+	QRCodeSizeExtraExtraLarge                       = qr_code.SizeExtraExtraLarge
+	QRCodeSizeExtraExtraSmall                       = qr_code.SizeExtraExtraSmall
+	QRCodeSizeExtraLarge                            = qr_code.SizeExtraLarge
+	QRCodeSizeExtraSmall                            = qr_code.SizeExtraSmall
+	QRCodeSizeFull                                  = qr_code.SizeFull
+	QRCodeSizeLarge                                 = qr_code.SizeLarge
+	QRCodeSizeLg                                    = qr_code.SizeLg
+	QRCodeSizeMd                                    = qr_code.SizeMd
+	QRCodeSizeMedium                                = qr_code.SizeMedium
+	QRCodeSizeSm                                    = qr_code.SizeSm
+	QRCodeSizeSmall                                 = qr_code.SizeSmall
+	QRCodeSizeXl                                    = qr_code.SizeXl
+	QRCodeSizeXs                                    = qr_code.SizeXs
 	RadioOutline                                    = radio.Outline
 	RadioSizeExtraSmall                             = radio.SizeExtraSmall
 	RadioSizeLarge                                  = radio.SizeLarge
@@ -1025,6 +1254,12 @@ const (
 	SelectSizeXs                                    = selectbox.SizeXs
 	SelectSubtle                                    = selectbox.Subtle
 	SkipNavDefaultTarget                            = skipnav.DefaultTarget
+	StatSizeLarge                                   = stat.SizeLarge
+	StatSizeLg                                      = stat.SizeLg
+	StatSizeMd                                      = stat.SizeMd
+	StatSizeMedium                                  = stat.SizeMedium
+	StatSizeSm                                      = stat.SizeSm
+	StatSizeSmall                                   = stat.SizeSmall
 	StepsSizeLarge                                  = steps.SizeLarge
 	StepsSizeLg                                     = steps.SizeLg
 	StepsSizeMd                                     = steps.SizeMd
@@ -1043,6 +1278,21 @@ const (
 	SwitchSizeSmall                                 = switchcontrol.SizeSmall
 	SwitchSizeXs                                    = switchcontrol.SizeXs
 	SwitchSolid                                     = switchcontrol.Solid
+	TableAlignCenter                                = table.AlignCenter
+	TableAlignEnd                                   = table.AlignEnd
+	TableAlignStart                                 = table.AlignStart
+	TableLine                                       = table.Line
+	TableOutline                                    = table.Outline
+	TableSizeLarge                                  = table.SizeLarge
+	TableSizeLg                                     = table.SizeLg
+	TableSizeMd                                     = table.SizeMd
+	TableSizeMedium                                 = table.SizeMedium
+	TableSizeSm                                     = table.SizeSm
+	TableSizeSmall                                  = table.SizeSmall
+	TableSortAscending                              = table.SortAscending
+	TableSortDescending                             = table.SortDescending
+	TableSortNone                                   = table.SortNone
+	TableSortOther                                  = table.SortOther
 	TabsEnclosed                                    = tabs.Enclosed
 	TabsLine                                        = tabs.Line
 	TabsOutline                                     = tabs.Outline
@@ -1054,6 +1304,18 @@ const (
 	TabsSizeSm                                      = tabs.SizeSm
 	TabsSizeSmall                                   = tabs.SizeSmall
 	TabsSubtle                                      = tabs.Subtle
+	TagOutline                                      = tag.Outline
+	TagSizeExtraLarge                               = tag.SizeExtraLarge
+	TagSizeLarge                                    = tag.SizeLarge
+	TagSizeLg                                       = tag.SizeLg
+	TagSizeMd                                       = tag.SizeMd
+	TagSizeMedium                                   = tag.SizeMedium
+	TagSizeSm                                       = tag.SizeSm
+	TagSizeSmall                                    = tag.SizeSmall
+	TagSizeXl                                       = tag.SizeXl
+	TagSolid                                        = tag.Solid
+	TagSubtle                                       = tag.Subtle
+	TagSurface                                      = tag.Surface
 	StyledTextLabel                                 = text.Label
 	StyledTextParagraph                             = text.Paragraph
 	StyledTextSize2xl                               = text.Size2xl
@@ -1101,6 +1363,18 @@ const (
 	TextareaVertical                                = textarea.Vertical
 	ThemeScopeColorSchemeDark                       = themescope.ColorSchemeDark
 	ThemeScopeColorSchemeLight                      = themescope.ColorSchemeLight
+	TimelineOutline                                 = timeline.Outline
+	TimelinePlain                                   = timeline.Plain
+	TimelineSizeExtraLarge                          = timeline.SizeExtraLarge
+	TimelineSizeLarge                               = timeline.SizeLarge
+	TimelineSizeLg                                  = timeline.SizeLg
+	TimelineSizeMd                                  = timeline.SizeMd
+	TimelineSizeMedium                              = timeline.SizeMedium
+	TimelineSizeSm                                  = timeline.SizeSm
+	TimelineSizeSmall                               = timeline.SizeSmall
+	TimelineSizeXl                                  = timeline.SizeXl
+	TimelineSolid                                   = timeline.Solid
+	TimelineSubtle                                  = timeline.Subtle
 	ToggleTipSizeExtraSmall                         = toggle_tip.SizeExtraSmall
 	ToggleTipSizeLarge                              = toggle_tip.SizeLarge
 	ToggleTipSizeLg                                 = toggle_tip.SizeLg
@@ -1311,6 +1585,7 @@ const (
 	GetFormMethod                                   = element.GetFormMethod
 	Help                                            = element.Help
 	HiddenInputType                                 = element.HiddenInputType
+	HtmlTag                                         = element.Tag
 	IframeReferrerPolicyNoReferrer                  = element.IframeReferrerPolicyNoReferrer
 	IframeReferrerPolicyNoReferrerWhenDowngrade     = element.IframeReferrerPolicyNoReferrerWhenDowngrade
 	IframeReferrerPolicyOrigin                      = element.IframeReferrerPolicyOrigin
@@ -1680,7 +1955,6 @@ const (
 	SearchInputType                                 = element.SearchInputType
 	SearchRel                                       = element.SearchRel
 	SubmitInputType                                 = element.SubmitInputType
-	Tag                                             = element.Tag
 	TargetActionHide                                = element.TargetActionHide
 	TargetActionShow                                = element.TargetActionShow
 	TargetActionToggle                              = element.TargetActionToggle
@@ -1756,6 +2030,10 @@ var (
 	ActionBarSelection           = action_bar.Selection
 	ActionBarSelectionCount      = action_bar.SelectionCount
 	ActionBarSeparator           = action_bar.Separator
+	Avatar                       = avatar.Root
+	AvatarGroup                  = avatar.Group
+	AvatarInitials               = avatar.Initials
+	Badge                        = badge.Root
 	Blockquote                   = blockquote.Root
 	BlockquoteCaption            = blockquote.Caption
 	BlockquoteContent            = blockquote.Content
@@ -1772,6 +2050,13 @@ var (
 	CalendarIndonesian           = calendar.Indonesian
 	CalendarJapanese             = calendar.Japanese
 	CalendarSpanish              = calendar.Spanish
+	Card                         = card.Root
+	CardBody                     = card.Body
+	CardDescription              = card.Description
+	CardFooter                   = card.Footer
+	CardHeader                   = card.Header
+	CardMedia                    = card.Media
+	CardTitle                    = card.Title
 	Carousel                     = carousel.Root
 	CarouselItem                 = carousel.Item
 	Checkbox                     = checkbox.Root
@@ -1783,6 +2068,13 @@ var (
 	CheckboxCardLabel            = checkbox_card.Label
 	Checkmark                    = checkmark.Root
 	ClientOnly                   = clientonly.Root
+	Clipboard                    = clipboard.Root
+	ClipboardControl             = clipboard.Control
+	ClipboardIndicator           = clipboard.Indicator
+	ClipboardInput               = clipboard.Input
+	ClipboardLabel               = clipboard.Label
+	ClipboardTrigger             = clipboard.Trigger
+	ClipboardValueText           = clipboard.ValueText
 	Code                         = code.Root
 	CodeBlock                    = code_block.Root
 	Collapsible                  = collapsible.Root
@@ -1798,6 +2090,10 @@ var (
 	CommandModal                 = command.Modal
 	CommandModalTrigger          = command.ModalTrigger
 	CommandSeparator             = command.Separator
+	DataList                     = data_list.Root
+	DataListItem                 = data_list.Item
+	DataListItemLabel            = data_list.ItemLabel
+	DataListItemValue            = data_list.ItemValue
 	DateInput                    = dateinput.Root
 	DatePicker                   = datepicker.Root
 	Dialog                       = dialog.Root
@@ -1851,6 +2147,9 @@ var (
 	HoverCardArrow               = hover_card.Arrow
 	HoverCardContent             = hover_card.Content
 	HoverCardTrigger             = hover_card.Trigger
+	Icon                         = icon.Root
+	IconGlyph                    = icon.Glyph
+	Image                        = image.Root
 	Input                        = input.Root
 	InputAddon                   = input.Addon
 	InputEndElement              = input.EndElement
@@ -1867,6 +2166,8 @@ var (
 	ListboxItem                  = listbox.Item
 	ListboxItemGroup             = listbox.ItemGroup
 	Mark                         = mark.Root
+	Marquee                      = marquee.Root
+	MarqueeItem                  = marquee.Item
 	Menu                         = menu.Root
 	MenuCheckboxItem             = menu.CheckboxItem
 	MenuContent                  = menu.Content
@@ -1902,6 +2203,8 @@ var (
 	Portal                       = portal.Root
 	Presence                     = presence.Root
 	Prose                        = prose.Root
+	QRCode                       = qr_code.Root
+	QRCodeDownloadTrigger        = qr_code.DownloadTrigger
 	Radio                        = radio.Root
 	RadioGroup                   = radio.Group
 	RadioCard                    = radio_card.Root
@@ -1918,6 +2221,15 @@ var (
 	ShowToggle                   = show.Toggle
 	SkipNav                      = skipnav.Root
 	SkipNavContent               = skipnav.Content
+	Stat                         = stat.Root
+	StatDownIndicator            = stat.DownIndicator
+	StatGroup                    = stat.Group
+	StatHelpText                 = stat.HelpText
+	StatLabel                    = stat.Label
+	StatUpIndicator              = stat.UpIndicator
+	StatValue                    = stat.Value
+	StatValueText                = stat.ValueText
+	StatValueUnit                = stat.ValueUnit
 	Steps                        = steps.Root
 	StepsCompletedContent        = steps.CompletedContent
 	StepsContent                 = steps.Content
@@ -1928,13 +2240,33 @@ var (
 	StepsPrevTrigger             = steps.PrevTrigger
 	StepsTitle                   = steps.Title
 	Switch                       = switchcontrol.Root
+	Table                        = table.Root
+	TableBody                    = table.Body
+	TableCaption                 = table.Caption
+	TableCell                    = table.Cell
+	TableColumnHeader            = table.ColumnHeader
+	TableFooter                  = table.Footer
+	TableHeader                  = table.Header
+	TableRow                     = table.Row
+	TableScrollArea              = table.ScrollArea
 	Tabs                         = tabs.Root
 	TabsContent                  = tabs.Content
 	TabsList                     = tabs.List
 	TabsTrigger                  = tabs.Trigger
+	Tag                          = tag.Root
+	TagCloseTrigger              = tag.CloseTrigger
+	TagEndElement                = tag.EndElement
+	TagLabel                     = tag.Label
+	TagStartElement              = tag.StartElement
 	StyledText                   = text.Root
 	Textarea                     = textarea.Root
 	ThemeScope                   = themescope.Root
+	Timeline                     = timeline.Root
+	TimelineContent              = timeline.Content
+	TimelineDescription          = timeline.Description
+	TimelineIndicator            = timeline.Indicator
+	TimelineItem                 = timeline.Item
+	TimelineTitle                = timeline.Title
 	ToggleTip                    = toggle_tip.Root
 	ToggleTipContent             = toggle_tip.Content
 	ToggleTipTrigger             = toggle_tip.Trigger
@@ -2003,7 +2335,6 @@ var (
 	ColGroup                     = element.ColGroup
 	CreateElementByNode          = element.CreateElementByNode
 	Data                         = element.Data
-	DataList                     = element.DataList
 	Dd                           = element.Dd
 	Del                          = element.Del
 	Details                      = element.Details
@@ -2030,6 +2361,7 @@ var (
 	Html                         = element.Html
 	HtmlBlockquote               = element.Blockquote
 	HtmlCode                     = element.Code
+	HtmlDataList                 = element.DataList
 	HtmlDialog                   = element.Dialog
 	HtmlEm                       = element.Em
 	HtmlFragment                 = element.Fragment
@@ -2040,6 +2372,7 @@ var (
 	HtmlMenu                     = element.Menu
 	HtmlSelect                   = element.Select
 	HtmlStyle                    = element.Style
+	HtmlTable                    = element.Table
 	I                            = element.I
 	Iframe                       = element.Iframe
 	Img                          = element.Img
@@ -2084,7 +2417,6 @@ var (
 	TBody                        = element.TBody
 	TFoot                        = element.TFoot
 	THead                        = element.THead
-	Table                        = element.Table
 	Td                           = element.Td
 	Template                     = element.Template
 	Text                         = element.Text
@@ -3986,6 +4318,9 @@ var (
 	CssP                         = styles.P
 	CssStatic                    = styles.Static
 	CssTable                     = styles.Table
+	CssTableCaption              = styles.TableCaption
+	CssTableCell                 = styles.TableCell
+	CssTableRow                  = styles.TableRow
 	Cursor                       = styles.Cursor
 	CursorAlias                  = styles.CursorAlias
 	CursorAllScroll              = styles.CursorAllScroll
@@ -6393,14 +6728,11 @@ var (
 	SubPixelAntialiazed          = styles.SubPixelAntialiazed
 	Supports                     = styles.Supports
 	TableAuto                    = styles.TableAuto
-	TableCaption                 = styles.TableCaption
-	TableCell                    = styles.TableCell
 	TableColumn                  = styles.TableColumn
 	TableColumnGroup             = styles.TableColumnGroup
 	TableFixed                   = styles.TableFixed
 	TableFooterGroup             = styles.TableFooterGroup
 	TableHeaderGroup             = styles.TableHeaderGroup
-	TableRow                     = styles.TableRow
 	TableRowGroup                = styles.TableRowGroup
 	TabularNums                  = styles.TabularNums
 	Target                       = styles.Target
