@@ -10,7 +10,7 @@ type ItemComponent struct {
 // The control keeps its own parts and look.
 func Item(control IsComponent) *ItemComponent {
 	element := control.Element()
-	element.Class(recipe.ClassOf(partItem))
+	addClass(element, recipe.ClassOf(partItem))
 	RovingItem(element)
 	return &ItemComponent{element: element}
 }
