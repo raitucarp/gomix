@@ -5,15 +5,17 @@ import (
 	"github.com/raitucarp/gomix/element"
 )
 
-type forEachComponent[T any] struct {
+// ForEachComponent renders a component for each item, or a fallback when
+// there are no items.
+type ForEachComponent[T any] struct {
 	items      []T
 	fallback   components.IsComponent
 	component  *components.Comp
 	components []components.IsComponent
 }
 
-func ForEach[T any](items ...T) *forEachComponent[T] {
-	f := &forEachComponent[T]{
+func ForEach[T any](items ...T) *ForEachComponent[T] {
+	f := &ForEachComponent[T]{
 		items:    items,
 		fallback: element.Fragment().Element(),
 		component: &components.Comp{
@@ -24,19 +26,19 @@ func ForEach[T any](items ...T) *forEachComponent[T] {
 	return f
 }
 
-func (f *forEachComponent[T]) Fallback(fallback components.IsComponent) *forEachComponent[T] {
+func (f *ForEachComponent[T]) Fallback(fallback components.IsComponent) *ForEachComponent[T] {
 	f.fallback = fallback
 	return f
 }
 
-func (f *forEachComponent[T]) Map(mapFn func(item T, index int) components.IsComponent) *forEachComponent[T] {
+func (f *ForEachComponent[T]) Map(mapFn func(item T, index int) components.IsComponent) *ForEachComponent[T] {
 	for index, item := range f.items {
 		f.components = append(f.components, mapFn(item, index))
 	}
 	return f
 }
 
-func (f *forEachComponent[T]) Element() *element.HtmlElement {
+func (f *ForEachComponent[T]) Element() *element.HtmlElement {
 	if len(f.items) <= 0 {
 		return f.fallback.Element()
 	}
