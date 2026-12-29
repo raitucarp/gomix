@@ -95,18 +95,3 @@ func catalogueTable(fonts []CatalogueFont) *HtmlElement {
 	}
 	return catalogueRecipe.Part(Table(THead(head), body).Element(), RootPart)
 }
-
-// unquotableFamilies are the families with a word that starts with a
-// digit: CSS reads such a name only in quotes.
-func unquotableFamilies() []string {
-	var families []string
-	for _, font := range fontCatalogue {
-		for _, word := range strings.Fields(font.Family) {
-			if unicode.IsDigit([]rune(word)[0]) {
-				families = append(families, font.Family)
-				break
-			}
-		}
-	}
-	return families
-}

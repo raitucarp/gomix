@@ -25,6 +25,8 @@ var (
 	htmxInstallSnippet string
 	//go:embed snippets/htmx_fragment.txt
 	htmxFragmentSnippet string
+	//go:embed snippets/hyperscript_install.txt
+	hyperscriptInstallSnippet string
 	//go:embed snippets/normalize_install.txt
 	normalizeInstallSnippet string
 	//go:embed snippets/normalize_layers.txt

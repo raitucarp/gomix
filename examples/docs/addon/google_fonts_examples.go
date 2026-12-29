@@ -15,3 +15,11 @@ func monoWeight() IsComponent {
 		Span(Text("0123456789")).Element().Style(GoogleFontJetBrainsMono(), FontBold(), Text2xl()),
 	)
 }
+
+func digitFamily() IsComponent {
+	mPlus := UseGoogleFontMPlus1P().DisplaySwap().Text("M PLUS 1p, a family with a digit")
+	return Div(
+		HtmlLink().Rel(RelStylesheet).Href(mPlus.Link()),
+		P(Text("M PLUS 1p, a family with a digit")).Element().Style(GoogleFontMPlus1P(), TextXl()),
+	)
+}
