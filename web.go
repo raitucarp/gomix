@@ -2,6 +2,7 @@ package gomix
 
 import (
 	"fmt"
+	"io/fs"
 	"maps"
 	"slices"
 	"strings"
@@ -33,9 +34,11 @@ type webPage struct {
 	// flattenedPages caches the resolved page tree; see flattenPages.
 	flattenedPages []*Page
 	fragments      []*Fragment
-	theme          *theme.Theme
-	scripts        []script
-	stylesheets    []string
+	// assets are the file systems whose files the app serves; see Assets.
+	assets      []fs.FS
+	theme       *theme.Theme
+	scripts     []script
+	stylesheets []string
 	// resetStylesheets are imported into the reset cascade layer.
 	resetStylesheets []string
 	css              string
