@@ -1,0 +1,13 @@
+func main() {
+	lora := UseGoogleFontLora().DisplaySwap()
+	App(
+		Name("journal"),
+		Web(
+			// The theme's serif stack starts with Lora and falls back to Georgia.
+			Theme(ThemeExtend(ThemeDefault, ThemeFontSerif(lora.FamilyName(), "Georgia", "serif"))),
+			// Install links Lora's stylesheet on every page.
+			WebAddons(Use(), lora.Install()),
+			PageAt("/", PageTitle("Home"), PageComponent(Home)),
+		),
+	)
+}

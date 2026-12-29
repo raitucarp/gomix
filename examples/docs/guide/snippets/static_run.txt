@@ -1,0 +1,5 @@
+# Serve while writing, with live data on every request.
+go run .
+
+# Write the whole site into ./dist.
+go run . -ssg

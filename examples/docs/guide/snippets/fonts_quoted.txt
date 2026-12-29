@@ -1,0 +1,6 @@
+pixel := UseGoogleFontPressStart2P().DisplaySwap()
+Web(
+	// "Press Start 2P", quoted: a word that starts with a digit needs quotes in CSS.
+	Theme(ThemeExtend(ThemeDefault, ThemeFontSans(strconv.Quote(pixel.FamilyName()), "monospace"))),
+	WebAddons(Use(), pixel.Install()),
+)

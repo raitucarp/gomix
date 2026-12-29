@@ -1,0 +1,1 @@
+WebAddons(HtmxAddon("2.0.4"))

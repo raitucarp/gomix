@@ -1,0 +1,17 @@
+// x-collapse.duration.300ms (collapse plugin)
+Alpine(details).Show("open").Collapse().Duration("300ms").Attribute()
+
+// x-intersect.once="reveal" (intersect plugin)
+Alpine(section).Intersect("reveal").Once().Attribute()
+
+// x-mask="99/99/9999" (mask plugin)
+Alpine(dateField).Mask("99/99/9999").Attribute()
+
+// x-trap.noscroll="open" (focus plugin)
+Alpine(dialog).Trap("open").NoScroll().Attribute()
+
+// x-sort (sort plugin)
+Alpine(list).Sort().Attribute()
+
+// x-anchor.bottom-start="$refs.button" (anchor plugin)
+Alpine(menu).Anchor("button").BottomStart().Attribute()

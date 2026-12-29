@@ -1,0 +1,6 @@
+# Netlify, Cloudflare Pages and similar hosts: a build command and a folder.
+build command:      go run . -ssg
+publish directory:  dist
+
+# Any web server or bucket: copy the folder.
+rsync -a dist/ server:/var/www/docs/

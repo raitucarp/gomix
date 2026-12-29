@@ -9,8 +9,10 @@ import (
 	"flag"
 
 	// The site's pages, each package registering its own.
+	_ "github.com/raitucarp/gomix/examples/docs/addon"
 	_ "github.com/raitucarp/gomix/examples/docs/component"
 	_ "github.com/raitucarp/gomix/examples/docs/guide"
+	_ "github.com/raitucarp/gomix/examples/docs/icon"
 	_ "github.com/raitucarp/gomix/examples/docs/page"
 	_ "github.com/raitucarp/gomix/examples/docs/reference"
 	_ "github.com/raitucarp/gomix/examples/docs/tutorial"

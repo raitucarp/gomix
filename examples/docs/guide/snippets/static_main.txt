@@ -1,0 +1,18 @@
+func main() {
+	static := flag.Bool("ssg", false, "generate the static site into ./dist")
+	flag.Parse()
+
+	App(
+		Name("shop"),
+		Web(Routes()...),
+		serve(*static),
+	)
+}
+
+// serve generates the static site into ./dist, or serves it on port 8080.
+func serve(static bool) AppParam {
+	if static {
+		return Static("./dist")
+	}
+	return Port(8080)
+}
