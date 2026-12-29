@@ -924,7 +924,11 @@ var (
 	Paragraph                    = site.Paragraph
 	Reference                    = site.Reference
 	Register                     = site.Register
+	RegisterSubpage              = site.RegisterSubpage
+	RegisterWebParameters        = site.RegisterWebParameters
 	Routes                       = site.Routes
+	SourceExcerpt                = site.SourceExcerpt
+	SourceFile                   = site.SourceFile
 	Subheading                   = site.Subheading
 	Tutorials                    = site.Tutorials
 	Absolute                     = styles.Absolute
