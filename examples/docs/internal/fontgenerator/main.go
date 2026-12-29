@@ -1,6 +1,6 @@
 // Command fontgenerator lists every font of the google-fonts addon for the
 // docs site's font catalogue, so the catalogue can never miss a font or
-// name one that does not exist. It writes addon/zz_fonts.go: each family's
+// name one that does not exist. It writes addon/font_catalogue.go: each family's
 // name and the two Go names that load it and apply it, as the addon
 // package's alias.go names them, so gomix alias runs first.
 package main
@@ -28,7 +28,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := writeGoFile(filepath.Join(*output, "zz_fonts.go"), source); err != nil {
+	if err := writeGoFile(filepath.Join(*output, "font_catalogue.go"), source); err != nil {
 		log.Fatal(err)
 	}
 }

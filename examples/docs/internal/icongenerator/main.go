@@ -1,7 +1,7 @@
 // Command icongenerator lists the icons of every icon set in the
 // repository for the docs site's galleries, so a gallery can never miss an
 // icon or name one that does not exist. For each set it writes
-// icon/zz_icons_<set>.go, which registers the set's icon functions by Go
+// icon/<set>_gallery.go, which registers the set's icon functions by Go
 // name and the size of its SVG files, from which the gallery's pages are
 // cut. It refers to the functions through the icon package's alias.go, so
 // gomix alias runs first.
@@ -27,7 +27,7 @@ func main() {
 	if err != nil {
 		log.Fatal("run gomix alias first: ", err)
 	}
-	stale, err := filepath.Glob(filepath.Join(*output, generatedPrefix+"*.go"))
+	stale, err := filepath.Glob(filepath.Join(*output, "*"+generatedSuffix))
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		if err := writeGoFile(filepath.Join(*output, generatedPrefix+fileName(set.directory)+".go"), source); err != nil {
+		if err := writeGoFile(filepath.Join(*output, fileName(set.directory)+generatedSuffix), source); err != nil {
 			log.Fatal(err)
 		}
 	}

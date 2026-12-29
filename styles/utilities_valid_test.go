@@ -17,7 +17,7 @@ var (
 )
 
 // TestUtilitiesProduceValidCSS renders every utility listed in
-// zz_utilities_test.go (go generate ./styles) and checks the CSS.
+// utilities_test.go (go generate ./styles) and checks the CSS.
 func TestUtilitiesProduceValidCSS(t *testing.T) {
 	if len(utilities) < 1000 {
 		t.Fatalf("only %d utilities listed; run go generate ./styles", len(utilities))

@@ -25,7 +25,7 @@ func ownComponent() IsComponent {
 			[]string{"parts.go", "The names of the component's parts."},
 			[]string{"recipe.go", "The recipe: every style the component has."},
 			[]string{"root.go, item.go, ...", "One constructor per part, with its options."},
-			[]string{"zz_shortcuts.go", "Written by gomix shortcuts."},
+			[]string{"shortcuts.go", "Written by gomix shortcuts."},
 			[]string{"alias.go", "Written by gomix alias, so the package is written without qualifiers."},
 			[]string{"accordion_test.go", "Markup, behaviour and CSS tests."},
 		),
