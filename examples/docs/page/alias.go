@@ -25,6 +25,8 @@ import (
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
 	collapsible "github.com/raitucarp/gomix/components/collapsible"
+	color_picker "github.com/raitucarp/gomix/components/color_picker"
+	color_swatch "github.com/raitucarp/gomix/components/color_swatch"
 	combobox "github.com/raitucarp/gomix/components/combobox"
 	command "github.com/raitucarp/gomix/components/command"
 	data_list "github.com/raitucarp/gomix/components/data_list"
@@ -33,10 +35,12 @@ import (
 	dialog "github.com/raitucarp/gomix/components/dialog"
 	download_trigger "github.com/raitucarp/gomix/components/download_trigger"
 	drawer "github.com/raitucarp/gomix/components/drawer"
+	editable "github.com/raitucarp/gomix/components/editable"
 	em "github.com/raitucarp/gomix/components/em"
 	empty_state "github.com/raitucarp/gomix/components/empty_state"
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
+	file_upload "github.com/raitucarp/gomix/components/file_upload"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
@@ -59,7 +63,10 @@ import (
 	meter "github.com/raitucarp/gomix/components/meter"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
+	number_input "github.com/raitucarp/gomix/components/number_input"
 	pagination "github.com/raitucarp/gomix/components/pagination"
+	password_input "github.com/raitucarp/gomix/components/password_input"
+	pin_input "github.com/raitucarp/gomix/components/pin_input"
 	popover "github.com/raitucarp/gomix/components/popover"
 	portal "github.com/raitucarp/gomix/components/portal"
 	presence "github.com/raitucarp/gomix/components/presence"
@@ -70,10 +77,13 @@ import (
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
 	radiomark "github.com/raitucarp/gomix/components/radiomark"
+	rating "github.com/raitucarp/gomix/components/rating"
+	segmented_control "github.com/raitucarp/gomix/components/segmented_control"
 	selectbox "github.com/raitucarp/gomix/components/select"
 	show "github.com/raitucarp/gomix/components/show"
 	skeleton "github.com/raitucarp/gomix/components/skeleton"
 	skipnav "github.com/raitucarp/gomix/components/skip_nav"
+	slider "github.com/raitucarp/gomix/components/slider"
 	spinner "github.com/raitucarp/gomix/components/spinner"
 	stat "github.com/raitucarp/gomix/components/stat"
 	status "github.com/raitucarp/gomix/components/status"
@@ -82,6 +92,7 @@ import (
 	table "github.com/raitucarp/gomix/components/table"
 	tabs "github.com/raitucarp/gomix/components/tabs"
 	tag "github.com/raitucarp/gomix/components/tag"
+	tags_input "github.com/raitucarp/gomix/components/tags_input"
 	text "github.com/raitucarp/gomix/components/text"
 	textarea "github.com/raitucarp/gomix/components/textarea"
 	themescope "github.com/raitucarp/gomix/components/theme_scope"
@@ -215,6 +226,12 @@ type (
 	CollapsibleIndicatorComponent      = collapsible.IndicatorComponent
 	CollapsibleRootComponent           = collapsible.RootComponent
 	CollapsibleTriggerComponent        = collapsible.TriggerComponent
+	ColorPickerFormat                  = color_picker.Format
+	ColorPickerRootComponent           = color_picker.RootComponent
+	ColorPickerSize                    = color_picker.Size
+	ColorSwatchRootComponent           = color_swatch.RootComponent
+	ColorSwatchShape                   = color_swatch.Shape
+	ColorSwatchSize                    = color_swatch.Size
 	ComboboxEntry                      = combobox.Entry
 	ComboboxFilter                     = combobox.Filter
 	ComboboxItemComponent              = combobox.ItemComponent
@@ -281,6 +298,15 @@ type (
 	DrawerSize                         = drawer.Size
 	DrawerTitleComponent               = drawer.TitleComponent
 	DrawerTriggerComponent             = drawer.TriggerComponent
+	EditableActivation                 = editable.Activation
+	EditableControlComponent           = editable.ControlComponent
+	EditableInputComponent             = editable.InputComponent
+	EditablePreviewComponent           = editable.PreviewComponent
+	EditableRootComponent              = editable.RootComponent
+	EditableSize                       = editable.Size
+	EditableSubmit                     = editable.Submit
+	EditableTextareaComponent          = editable.TextareaComponent
+	EditableTriggerComponent           = editable.TriggerComponent
 	EmRootComponent                    = em.RootComponent
 	EmptyStateActionsComponent         = empty_state.ActionsComponent
 	EmptyStateDescriptionComponent     = empty_state.DescriptionComponent
@@ -299,6 +325,13 @@ type (
 	FieldsetLegendComponent            = fieldset.LegendComponent
 	FieldsetRootComponent              = fieldset.RootComponent
 	FieldsetSize                       = fieldset.Size
+	FileUploadCapture                  = file_upload.Capture
+	FileUploadClearTriggerComponent    = file_upload.ClearTriggerComponent
+	FileUploadDropzoneComponent        = file_upload.DropzoneComponent
+	FileUploadItemGroupComponent       = file_upload.ItemGroupComponent
+	FileUploadLabelComponent           = file_upload.LabelComponent
+	FileUploadRootComponent            = file_upload.RootComponent
+	FileUploadTriggerComponent         = file_upload.TriggerComponent
 	FloatingPanelBodyComponent         = floating_panel.BodyComponent
 	FloatingPanelCloseTriggerComponent = floating_panel.CloseTriggerComponent
 	FloatingPanelContentComponent      = floating_panel.ContentComponent
@@ -416,9 +449,21 @@ type (
 	NavigationMenuSize                 = navigationmenu.Size
 	NavigationMenuTriggerComponent     = navigationmenu.TriggerComponent
 	NavigationMenuVariant              = navigationmenu.Variant
+	NumberInputLayout                  = number_input.Layout
+	NumberInputRootComponent           = number_input.RootComponent
+	NumberInputSize                    = number_input.Size
+	NumberInputVariant                 = number_input.Variant
 	PaginationRootComponent            = pagination.RootComponent
 	PaginationSize                     = pagination.Size
 	PaginationVariant                  = pagination.Variant
+	PasswordInputAutoComplete          = password_input.AutoComplete
+	PasswordInputRootComponent         = password_input.RootComponent
+	PasswordInputSize                  = password_input.Size
+	PasswordInputVariant               = password_input.Variant
+	PinInputRootComponent              = pin_input.RootComponent
+	PinInputSize                       = pin_input.Size
+	PinInputType                       = pin_input.Type
+	PinInputVariant                    = pin_input.Variant
 	PopoverArrowComponent              = popover.ArrowComponent
 	PopoverBodyComponent               = popover.BodyComponent
 	PopoverCloseTriggerComponent       = popover.CloseTriggerComponent
@@ -466,6 +511,11 @@ type (
 	RadiomarkRootComponent             = radiomark.RootComponent
 	RadiomarkSize                      = radiomark.Size
 	RadiomarkVariant                   = radiomark.Variant
+	RatingRootComponent                = rating.RootComponent
+	RatingSize                         = rating.Size
+	SegmentedControlItemComponent      = segmented_control.ItemComponent
+	SegmentedControlRootComponent      = segmented_control.RootComponent
+	SegmentedControlSize               = segmented_control.Size
 	SelectEntry                        = selectbox.Entry
 	SelectItemComponent                = selectbox.ItemComponent
 	SelectItemGroupComponent           = selectbox.ItemGroupComponent
@@ -483,6 +533,9 @@ type (
 	SkeletonVariant                    = skeleton.Variant
 	SkipNavContentComponent            = skipnav.ContentComponent
 	SkipNavRootComponent               = skipnav.RootComponent
+	SliderRootComponent                = slider.RootComponent
+	SliderSize                         = slider.Size
+	SliderVariant                      = slider.Variant
 	SpinnerRootComponent               = spinner.RootComponent
 	SpinnerSize                        = spinner.Size
 	StatGroupComponent                 = stat.GroupComponent
@@ -534,6 +587,9 @@ type (
 	TagSize                            = tag.Size
 	TagStartElementComponent           = tag.StartElementComponent
 	TagVariant                         = tag.Variant
+	TagsInputRootComponent             = tags_input.RootComponent
+	TagsInputSize                      = tags_input.Size
+	TagsInputVariant                   = tags_input.Variant
 	StyledTextRootComponent            = text.RootComponent
 	StyledTextSize                     = text.Size
 	StyledTextTag                      = text.Tag
@@ -902,6 +958,32 @@ const (
 	CodeBlockSizeSm                                 = code_block.SizeSm
 	CodeBlockSizeSmall                              = code_block.SizeSmall
 	CodeBlockSubtle                                 = code_block.Subtle
+	ColorPickerFormatHexadecimal                    = color_picker.FormatHexadecimal
+	ColorPickerFormatHsl                            = color_picker.FormatHsl
+	ColorPickerFormatRgb                            = color_picker.FormatRgb
+	ColorPickerSizeLarge                            = color_picker.SizeLarge
+	ColorPickerSizeLg                               = color_picker.SizeLg
+	ColorPickerSizeMd                               = color_picker.SizeMd
+	ColorPickerSizeMedium                           = color_picker.SizeMedium
+	ColorPickerSizeSm                               = color_picker.SizeSm
+	ColorPickerSizeSmall                            = color_picker.SizeSmall
+	ColorSwatchCircle                               = color_swatch.Circle
+	ColorSwatchRounded                              = color_swatch.Rounded
+	ColorSwatchSize2xl                              = color_swatch.Size2xl
+	ColorSwatchSize2xs                              = color_swatch.Size2xs
+	ColorSwatchSizeExtraExtraLarge                  = color_swatch.SizeExtraExtraLarge
+	ColorSwatchSizeExtraExtraSmall                  = color_swatch.SizeExtraExtraSmall
+	ColorSwatchSizeExtraLarge                       = color_swatch.SizeExtraLarge
+	ColorSwatchSizeExtraSmall                       = color_swatch.SizeExtraSmall
+	ColorSwatchSizeLarge                            = color_swatch.SizeLarge
+	ColorSwatchSizeLg                               = color_swatch.SizeLg
+	ColorSwatchSizeMd                               = color_swatch.SizeMd
+	ColorSwatchSizeMedium                           = color_swatch.SizeMedium
+	ColorSwatchSizeSm                               = color_swatch.SizeSm
+	ColorSwatchSizeSmall                            = color_swatch.SizeSmall
+	ColorSwatchSizeXl                               = color_swatch.SizeXl
+	ColorSwatchSizeXs                               = color_swatch.SizeXs
+	ColorSwatchSquare                               = color_swatch.Square
 	ComboboxFilterContains                          = combobox.FilterContains
 	ComboboxFilterStartsWith                        = combobox.FilterStartsWith
 	ComboboxFilterWords                             = combobox.FilterWords
@@ -1028,6 +1110,20 @@ const (
 	DrawerSizeXs                                    = drawer.SizeXs
 	DrawerVariantOutline                            = drawer.VariantOutline
 	DrawerVariantSolid                              = drawer.VariantSolid
+	EditableActivationClick                         = editable.ActivationClick
+	EditableActivationDoubleClick                   = editable.ActivationDoubleClick
+	EditableActivationFocus                         = editable.ActivationFocus
+	EditableActivationNone                          = editable.ActivationNone
+	EditableSizeLarge                               = editable.SizeLarge
+	EditableSizeLg                                  = editable.SizeLg
+	EditableSizeMd                                  = editable.SizeMd
+	EditableSizeMedium                              = editable.SizeMedium
+	EditableSizeSm                                  = editable.SizeSm
+	EditableSizeSmall                               = editable.SizeSmall
+	EditableSubmitBlur                              = editable.SubmitBlur
+	EditableSubmitBoth                              = editable.SubmitBoth
+	EditableSubmitEnter                             = editable.SubmitEnter
+	EditableSubmitNone                              = editable.SubmitNone
 	EmptyStateSizeLarge                             = empty_state.SizeLarge
 	EmptyStateSizeLg                                = empty_state.SizeLg
 	EmptyStateSizeMd                                = empty_state.SizeMd
@@ -1040,6 +1136,8 @@ const (
 	FieldsetSizeMedium                              = fieldset.SizeMedium
 	FieldsetSizeSm                                  = fieldset.SizeSm
 	FieldsetSizeSmall                               = fieldset.SizeSmall
+	FileUploadCaptureEnvironment                    = file_upload.CaptureEnvironment
+	FileUploadCaptureUser                           = file_upload.CaptureUser
 	FloatingPanelSizeMd                             = floating_panel.SizeMd
 	FloatingPanelSizeMedium                         = floating_panel.SizeMedium
 	FloatingPanelSizeSm                             = floating_panel.SizeSm
@@ -1380,6 +1478,19 @@ const (
 	NavigationMenuSizeSmall                         = navigationmenu.SizeSmall
 	NavigationMenuSolid                             = navigationmenu.Solid
 	NavigationMenuSubtle                            = navigationmenu.Subtle
+	NumberInputFlushed                              = number_input.Flushed
+	NumberInputOutline                              = number_input.Outline
+	NumberInputSizeExtraSmall                       = number_input.SizeExtraSmall
+	NumberInputSizeLarge                            = number_input.SizeLarge
+	NumberInputSizeLg                               = number_input.SizeLg
+	NumberInputSizeMd                               = number_input.SizeMd
+	NumberInputSizeMedium                           = number_input.SizeMedium
+	NumberInputSizeSm                               = number_input.SizeSm
+	NumberInputSizeSmall                            = number_input.SizeSmall
+	NumberInputSizeXs                               = number_input.SizeXs
+	NumberInputStacked                              = number_input.Stacked
+	NumberInputStepper                              = number_input.Stepper
+	NumberInputSubtle                               = number_input.Subtle
 	PaginationOutline                               = pagination.Outline
 	PaginationSizeLarge                             = pagination.SizeLarge
 	PaginationSizeLg                                = pagination.SizeLg
@@ -1389,6 +1500,33 @@ const (
 	PaginationSizeSmall                             = pagination.SizeSmall
 	PaginationSolid                                 = pagination.Solid
 	PaginationSubtle                                = pagination.Subtle
+	PasswordInputCurrentPassword                    = password_input.CurrentPassword
+	PasswordInputFlushed                            = password_input.Flushed
+	PasswordInputNewPassword                        = password_input.NewPassword
+	PasswordInputOutline                            = password_input.Outline
+	PasswordInputSizeExtraSmall                     = password_input.SizeExtraSmall
+	PasswordInputSizeLarge                          = password_input.SizeLarge
+	PasswordInputSizeLg                             = password_input.SizeLg
+	PasswordInputSizeMd                             = password_input.SizeMd
+	PasswordInputSizeMedium                         = password_input.SizeMedium
+	PasswordInputSizeSm                             = password_input.SizeSm
+	PasswordInputSizeSmall                          = password_input.SizeSmall
+	PasswordInputSizeXs                             = password_input.SizeXs
+	PasswordInputSubtle                             = password_input.Subtle
+	PinInputAlphabetic                              = pin_input.Alphabetic
+	PinInputAlphanumeric                            = pin_input.Alphanumeric
+	PinInputFlushed                                 = pin_input.Flushed
+	PinInputNumeric                                 = pin_input.Numeric
+	PinInputOutline                                 = pin_input.Outline
+	PinInputSizeExtraSmall                          = pin_input.SizeExtraSmall
+	PinInputSizeLarge                               = pin_input.SizeLarge
+	PinInputSizeLg                                  = pin_input.SizeLg
+	PinInputSizeMd                                  = pin_input.SizeMd
+	PinInputSizeMedium                              = pin_input.SizeMedium
+	PinInputSizeSm                                  = pin_input.SizeSm
+	PinInputSizeSmall                               = pin_input.SizeSmall
+	PinInputSizeXs                                  = pin_input.SizeXs
+	PinInputSubtle                                  = pin_input.Subtle
 	PopoverSizeExtraSmall                           = popover.SizeExtraSmall
 	PopoverSizeLarge                                = popover.SizeLarge
 	PopoverSizeLg                                   = popover.SizeLg
@@ -1492,6 +1630,22 @@ const (
 	RadiomarkSizeXs                                 = radiomark.SizeXs
 	RadiomarkSolid                                  = radiomark.Solid
 	RadiomarkSubtle                                 = radiomark.Subtle
+	RatingSizeExtraSmall                            = rating.SizeExtraSmall
+	RatingSizeLarge                                 = rating.SizeLarge
+	RatingSizeLg                                    = rating.SizeLg
+	RatingSizeMd                                    = rating.SizeMd
+	RatingSizeMedium                                = rating.SizeMedium
+	RatingSizeSm                                    = rating.SizeSm
+	RatingSizeSmall                                 = rating.SizeSmall
+	RatingSizeXs                                    = rating.SizeXs
+	SegmentedControlSizeExtraSmall                  = segmented_control.SizeExtraSmall
+	SegmentedControlSizeLarge                       = segmented_control.SizeLarge
+	SegmentedControlSizeLg                          = segmented_control.SizeLg
+	SegmentedControlSizeMd                          = segmented_control.SizeMd
+	SegmentedControlSizeMedium                      = segmented_control.SizeMedium
+	SegmentedControlSizeSm                          = segmented_control.SizeSm
+	SegmentedControlSizeSmall                       = segmented_control.SizeSmall
+	SegmentedControlSizeXs                          = segmented_control.SizeXs
 	SelectGhost                                     = selectbox.Ghost
 	SelectOutline                                   = selectbox.Outline
 	SelectSizeExtraSmall                            = selectbox.SizeExtraSmall
@@ -1517,6 +1671,14 @@ const (
 	SkeletonSizeXs                                  = skeleton.SizeXs
 	SkeletonStill                                   = skeleton.Still
 	SkipNavDefaultTarget                            = skipnav.DefaultTarget
+	SliderOutline                                   = slider.Outline
+	SliderSizeLarge                                 = slider.SizeLarge
+	SliderSizeLg                                    = slider.SizeLg
+	SliderSizeMd                                    = slider.SizeMd
+	SliderSizeMedium                                = slider.SizeMedium
+	SliderSizeSm                                    = slider.SizeSm
+	SliderSizeSmall                                 = slider.SizeSmall
+	SliderSolid                                     = slider.Solid
 	SpinnerSizeExtraLarge                           = spinner.SizeExtraLarge
 	SpinnerSizeExtraSmall                           = spinner.SizeExtraSmall
 	SpinnerSizeInherit                              = spinner.SizeInherit
@@ -1596,6 +1758,17 @@ const (
 	TagSolid                                        = tag.Solid
 	TagSubtle                                       = tag.Subtle
 	TagSurface                                      = tag.Surface
+	TagsInputFlushed                                = tags_input.Flushed
+	TagsInputOutline                                = tags_input.Outline
+	TagsInputSizeExtraSmall                         = tags_input.SizeExtraSmall
+	TagsInputSizeLarge                              = tags_input.SizeLarge
+	TagsInputSizeLg                                 = tags_input.SizeLg
+	TagsInputSizeMd                                 = tags_input.SizeMd
+	TagsInputSizeMedium                             = tags_input.SizeMedium
+	TagsInputSizeSm                                 = tags_input.SizeSm
+	TagsInputSizeSmall                              = tags_input.SizeSmall
+	TagsInputSizeXs                                 = tags_input.SizeXs
+	TagsInputSubtle                                 = tags_input.Subtle
 	StyledTextLabel                                 = text.Label
 	StyledTextParagraph                             = text.Paragraph
 	StyledTextSize2xl                               = text.Size2xl
@@ -2390,6 +2563,8 @@ var (
 	CollapsibleContent           = collapsible.Content
 	CollapsibleIndicator         = collapsible.Indicator
 	CollapsibleTrigger           = collapsible.Trigger
+	ColorPicker                  = color_picker.Root
+	ColorSwatch                  = color_swatch.Root
 	Combobox                     = combobox.Root
 	ComboboxItem                 = combobox.Item
 	ComboboxItemGroup            = combobox.ItemGroup
@@ -2428,6 +2603,14 @@ var (
 	DrawerHeader                 = drawer.Header
 	DrawerTitle                  = drawer.Title
 	DrawerTrigger                = drawer.Trigger
+	Editable                     = editable.Root
+	EditableCancelTrigger        = editable.CancelTrigger
+	EditableControl              = editable.Control
+	EditableEditTrigger          = editable.EditTrigger
+	EditableInput                = editable.Input
+	EditablePreview              = editable.Preview
+	EditableSubmitTrigger        = editable.SubmitTrigger
+	EditableTextarea             = editable.Textarea
 	Em                           = em.Root
 	EmptyState                   = empty_state.Root
 	EmptyStateActions            = empty_state.Actions
@@ -2444,6 +2627,14 @@ var (
 	FieldsetErrorText            = fieldset.ErrorText
 	FieldsetHelperText           = fieldset.HelperText
 	FieldsetLegend               = fieldset.Legend
+	FileUpload                   = file_upload.Root
+	FileUploadClearTrigger       = file_upload.ClearTrigger
+	FileUploadDropzone           = file_upload.Dropzone
+	FileUploadDropzoneHint       = file_upload.DropzoneHint
+	FileUploadDropzoneText       = file_upload.DropzoneText
+	FileUploadItemGroup          = file_upload.ItemGroup
+	FileUploadLabel              = file_upload.Label
+	FileUploadTrigger            = file_upload.Trigger
 	FloatingPanel                = floating_panel.Root
 	FloatingPanelBody            = floating_panel.Body
 	FloatingPanelCloseTrigger    = floating_panel.CloseTrigger
@@ -2508,7 +2699,10 @@ var (
 	NavigationMenuItem           = navigationmenu.Item
 	NavigationMenuLink           = navigationmenu.Link
 	NavigationMenuTrigger        = navigationmenu.Trigger
+	NumberInput                  = number_input.Root
 	Pagination                   = pagination.Root
+	PasswordInput                = password_input.Root
+	PinInput                     = pin_input.Root
 	Popover                      = popover.Root
 	PopoverArrow                 = popover.Arrow
 	PopoverBody                  = popover.Body
@@ -2538,6 +2732,9 @@ var (
 	RadioCardGroup               = radio_card.Group
 	RadioCardLabel               = radio_card.Label
 	Radiomark                    = radiomark.Root
+	Rating                       = rating.Root
+	SegmentedControl             = segmented_control.Root
+	SegmentedControlItem         = segmented_control.Item
 	Select                       = selectbox.Root
 	SelectItem                   = selectbox.Item
 	SelectItemGroup              = selectbox.ItemGroup
@@ -2549,6 +2746,7 @@ var (
 	SkeletonText                 = skeleton.Text
 	SkipNav                      = skipnav.Root
 	SkipNavContent               = skipnav.Content
+	Slider                       = slider.Root
 	Spinner                      = spinner.Root
 	Stat                         = stat.Root
 	StatDownIndicator            = stat.DownIndicator
@@ -2588,6 +2786,7 @@ var (
 	TagEndElement                = tag.EndElement
 	TagLabel                     = tag.Label
 	TagStartElement              = tag.StartElement
+	TagsInput                    = tags_input.Root
 	StyledText                   = text.Root
 	Textarea                     = textarea.Root
 	ThemeScope                   = themescope.Root

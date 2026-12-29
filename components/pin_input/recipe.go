@@ -1,0 +1,51 @@
+package pin_input
+
+// recipe is the pin input's default look.
+var recipe = NewRecipe("pin-input",
+	RecipeBase(
+		RootStyle(InlineFlex(), Gap(2), ItemsCenter(), CssData(SelectorParam("attached"), Gap(0))),
+		PartStyle(partInput,
+			FlexNone(), AppearanceNone(), RoundedMd(), BgTransparent(), CssP(0),
+			TextCenter(), FontMedium(), TabularNums(), TextColor(TokenFg),
+			OutlineNone(), TransitionColors(),
+			Placeholder(TextColor(TokenFgSubtle)),
+			Focus(Z(1)),
+			Disabled(Opacity(Number(0.5)), CursorNotAllowed()),
+			StateInvalid(BorderColor(TokenBorderError)),
+			// Attached cells form one bar: square inner corners, shared borders.
+			In(SelectorParam("[data-attached]"),
+				RoundedNone(), First(RoundedSMd()), Last(RoundedEMd()),
+				Not(SelectorParam(":first-child"), MsBy(ValuePx(-1))),
+			),
+		),
+	),
+
+	RecipeVariant(KeySize, string(SizeXs), PartStyle(partInput, W(8), H(8), TextXs())),
+	RecipeVariant(KeySize, string(SizeSm), PartStyle(partInput, W(9), H(9), TextSm())),
+	RecipeVariant(KeySize, string(SizeMd), PartStyle(partInput, W(10), H(10), TextBase())),
+	RecipeVariant(KeySize, string(SizeLg), PartStyle(partInput, W(12), H(12), TextLg())),
+
+	RecipeVariant(KeyVariant, string(Outline),
+		PartStyle(partInput,
+			Border(), BorderColor(TokenBorder), BgColor(TokenBg),
+			Focus(BorderColor(TokenPaletteFocusRing), Shadow(focusRing)),
+			StateInvalid(Focus(BorderColor(TokenBorderError), Shadow(errorRing))),
+		),
+	),
+	RecipeVariant(KeyVariant, string(Subtle),
+		PartStyle(partInput,
+			Border(), BorderTransparent(), BgColor(TokenBgMuted),
+			Focus(BorderColor(TokenPaletteFocusRing), Shadow(focusRing)),
+			StateInvalid(Focus(BorderColor(TokenBorderError), Shadow(errorRing))),
+		),
+	),
+	RecipeVariant(KeyVariant, string(Flushed),
+		PartStyle(partInput,
+			BorderB(), BorderColor(TokenBorder), RoundedNone(),
+			Focus(BorderColor(TokenPaletteFocusRing)),
+		),
+	),
+
+	RecipeDefault(KeyVariant, string(Outline)),
+	RecipeDefault(KeySize, string(SizeMd)),
+)
