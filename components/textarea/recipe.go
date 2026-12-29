@@ -4,7 +4,7 @@ package textarea
 var recipe = NewRecipe("textarea",
 	RecipeBase(
 		RootStyle(
-			Block(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
+			Block(), BoxBorder(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
 			TextColor(TokenFg), TransitionColors(), ResizeY(),
 			Placeholder(TextColor(TokenFgSubtle)),
 			CssData(SelectorParam("resize=none"), ResizeNone()),
