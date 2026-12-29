@@ -251,6 +251,9 @@ func (app *Application) getMuxRouter() *mux.Router {
 	}
 
 	for _, fragment := range app.web.fragments {
+		if fragment.theme == nil {
+			fragment.theme = app.web.theme
+		}
 		r.HandleFunc(string(fragment.path), fragment.handler)
 	}
 
