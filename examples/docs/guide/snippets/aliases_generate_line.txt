@@ -1,0 +1,4 @@
+// Package shop is the shop's web app.
+package shop
+
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias

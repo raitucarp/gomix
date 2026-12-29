@@ -1,0 +1,12 @@
+//go:embed behaviour
+var behaviour embed.FS
+
+func main() {
+	Web(
+		WebAddons(
+			Use(), // the components' Alpine.js; or AlpineCore("3.x.x") without components
+			AlpineGlobalsEmbed(behaviour),
+		),
+		// ... pages
+	)
+}

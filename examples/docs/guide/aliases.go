@@ -1,0 +1,105 @@
+package guide
+
+import "strconv"
+
+func init() {
+	Register(DocumentationPage{
+		Section: Guides,
+		Order:   5,
+		Slug:    "aliases-and-shortcuts",
+		Title:   "Aliases and shortcuts in depth",
+		Summary: "Every flag and naming rule of gomix alias and gomix shortcuts.",
+		Content: aliasesAndShortcuts,
+	})
+}
+
+func aliasesAndShortcuts() IsComponent {
+	return Content(
+		Headline("Aliases and shortcuts in depth"),
+		Lead("gomix alias writes a file that re-exports the gomix API into your package; gomix shortcuts writes one method per value of a component's options. This guide covers both commands completely."),
+		ExternalLink("The short version is in Getting started", "/aliases"),
+
+		Subheading("Where the command goes"),
+		Paragraph("Put a go:generate line in any file of the package that should use the aliases, usually its doc.go or main.go. The command runs in that package's folder and writes alias.go next to it, in the same package."),
+		CodeSample(aliasesGenerateLineSnippet),
+		Paragraph("go generate runs it, reports what it wrote and lists any name it left to your own code:"),
+		CodeSample(aliasesRunSnippet),
+		Paragraph("The file is ordinary Go: type aliases for types, and variables or constants for functions and values, so App, Div and Accordion are exactly gomix.App, element.Div and accordion.Root. Generic functions are written as small wrapper functions, because Go cannot alias them. Commit the file; it is part of your source."),
+		CodeSample(aliasesExcerptSnippet),
+
+		Subheading("Flags"),
+		CodeSample(aliasesFlagsSnippet),
+		Paragraph("Package patterns are comma-separated. A pattern without a dot in its first element is a gomix package, so theme means github.com/raitucarp/gomix/theme; give the full import path for packages of other modules, including your own. A pattern ending in /... in -exclude also leaves out every package below it."),
+		Paragraph("-tidy is on by default: after writing, the command runs go mod tidy, so the packages the new file imports are in go.mod and go.sum. Turn it off in a workspace or a module whose requirements you manage by hand."),
+		CodeSample(aliasesExamplesSnippet),
+
+		Subheading("The default scope"),
+		Paragraph("Without -scope, the command covers the core API, which is all most apps need. -include adds to that list; -scope replaces it."),
+		CodeSample(aliasesDefaultScopeSnippet),
+		Paragraph("Some packages are never aliased: a main package, the package being written to, packages with internal in their path unless the scope names them, and test helper packages."),
+
+		Subheading("How component names are flattened"),
+		Paragraph("A component package that exports Root or New holds one compound component. Its names are flattened under the package name: Root becomes the package's own name, and every other name that does not already start with it gets it in front. Names already starting with the package name keep theirs."),
+		DataTable([]string{"In the package", "In your package"},
+			[]string{"accordion.Root", "Accordion"},
+			[]string{"accordion.Item", "AccordionItem"},
+			[]string{"accordion.Subtle", "AccordionSubtle"},
+			[]string{"accordion.Variant (a type)", "AccordionVariant"},
+			[]string{"accordion.RootComponent", "AccordionRootComponent"},
+		),
+		Paragraph("Packages of shared pieces, such as components/ui with its tokens and recipes, are not flattened: TokenFg, NewRecipe and PaletteBlue keep their names."),
+
+		Subheading("Conflicts and prefixes"),
+		Paragraph("When two packages want the same name, the one earlier in this order keeps it: the gomix package, then components, element, styles, and value. The others get their package's prefix; if that name is taken too, a longer prefix made from the import path."),
+		DataTable([]string{"Package", "Prefix when it loses", "Example"},
+			[]string{"github.com/raitucarp/gomix", "Gomix", "GomixPages, when your own Pages wins"},
+			[]string{"element", "Html", "HtmlFragment, because gomix.Fragment is the htmx fragment"},
+			[]string{"styles", "Css", "CssP, because element.P is the paragraph"},
+			[]string{"value", "Value", "ValueSmall, because element.Small is the small element"},
+			[]string{"anything else", "its name, in camel case", "ThemeTheme, because gomix.Theme is the app parameter"},
+		),
+		Paragraph("The command lists every renamed name when it runs. When a name you need comes out prefixed, use the prefixed name: P is the paragraph element, so the padding utility styles.P is CssP, though most code writes Px, Py or Pt instead."),
+
+		Subheading("Optional packages"),
+		Paragraph("Packages outside the core API (addons, icon sets, theme presets, the theme package) are optional, and all of their names carry a prefix, so they never claim a common word. The prefix is, in order: the package's //gomix:alias directive; else the first word every one of its names already shares, for packages with at least ten names, as icon sets do (LuInfo, LuHouse); else the package name. A name that already contains the prefix as a whole word is not prefixed twice: alpinejs.Alpine stays Alpine. Two optional packages never own a name they share, so htmx.Addon and the normalize addon's Addon both stay prefixed."),
+		CodeSample(aliasesDirectiveSnippet),
+
+		Subheading("Your own packages and your own names"),
+		Paragraph("Packages of your own module, added with -include, are your app's vocabulary: they win every conflict and are never prefixed. This site's guide package includes the site package, so Headline and Content need no qualifier and the site's own Pages beats gomix's, which becomes GomixPages."),
+		Paragraph("A name your package already declares is never aliased; your declaration wins, and the command says so. Rename yours, or use the gomix name qualified with its package in that one place."),
+
+		Subheading("After upgrading gomix"),
+		Paragraph("The alias file is a snapshot of the gomix API you build against. After upgrading, run go generate again: new components and utilities appear, and anything removed fails to compile where you use it rather than at run time."),
+
+		Subheading("gomix shortcuts"),
+		Paragraph("gomix shortcuts is for component packages, gomix's own and yours. It reads the package and finds every option: an exported method that takes one value of a named type and returns its own receiver, so calls chain. For each exported constant of that type it writes a method with no arguments that calls the option with that constant."),
+		CodeSample(aliasesShortcutsExcerptSnippet),
+		Bullets(
+			"A constant whose name starts with the option's name keeps that name: SizeMd gives SizeMd(). Others get the option's name in front: Subtle gives VariantSubtle().",
+			"Long names are shortcuts too, so a package that declares SizeMedium = SizeMd gets SizeMedium() beside SizeMd(). Another name for a value that already has a shortcut, and that does not start with the option's name, gets none.",
+			"A method the type already declares is never replaced.",
+			"Test files and the output file itself are not read.",
+		),
+		CodeSample(aliasesShortcutsFlagsSnippet),
+		Paragraph("A component package runs both commands, aliases first, because the options are written with the aliased names: gomix alias with a -scope of what the package needs, and gomix shortcuts."),
+		CodeSample(aliasesShortcutsLineSnippet),
+		Paragraph("A shortcut is the same call as the option, so the two render identical markup:"),
+		Example("A shortcut and the option it calls", shortcutMatchesOption),
+	)
+}
+
+func shortcutMatchesOption() IsComponent {
+	questions := func() *AccordionRootComponent {
+		return Accordion(
+			AccordionItem("delivery", AccordionTrigger(Text("When will it arrive?")), AccordionContent(Text("Within two working days."))),
+			AccordionItem("returns", AccordionTrigger(Text("Can I return it?")), AccordionContent(Text("Yes, within 30 days."))),
+		)
+	}
+	shortcut := questions().VariantSubtle().Element()
+	option := questions().Variant(AccordionSubtle).Element()
+	identical := shortcut.Render() == option.Render()
+	return Div(
+		shortcut,
+		Small(Text("VariantSubtle() and Variant(AccordionSubtle) render the same markup: "+strconv.FormatBool(identical))),
+	).Element().Style(Flex(), FlexCol(), Gap(3))
+}

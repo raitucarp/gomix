@@ -1,0 +1,27 @@
+// guidesPath answers the Load more button with the next page of guides.
+const guidesPath = FragmentPath("/fragments/guides")
+
+func Routes() []AppParam {
+	return []AppParam{
+		WebAddons(Use(), HtmxAddon("2.0.4")),
+		PageAt("/", PageTitle("Guides"), PageComponent(guides)),
+		FragmentAt(guidesPath, FragmentComponent(moreGuides)),
+	}
+}
+
+// moreGuides reads the page number from the request and sends that page
+// of guides, with a button for the page after it.
+func moreGuides(fragment *Fragment) IsComponent {
+	page, _ := strconv.Atoi(fragment.Request().URL.Query().Get("page"))
+	return guideList(page)
+}
+
+// guideList (not shown) builds one page of guides followed by
+// loadMoreButton(page + 1).
+
+func loadMoreButton(nextPage int) IsComponent {
+	more := Button(Text("Load more")).Element()
+	Htmx(more).Get(string(guidesPath) + "?page=" + strconv.Itoa(nextPage)).Target("this")
+	more.AddAttribute("hx-swap", "outerHTML")
+	return more
+}
