@@ -9,7 +9,7 @@ import (
 )
 
 // SourceFile returns a file of files, such as the embedded sources of a
-// tutorial module, for CodeSample. It panics if the file is missing, so a
+// tutorial module, for CodeListing. It panics if the file is missing, so a
 // renamed file fails the build of the site rather than a reader.
 func SourceFile(files fs.FS, name string) string {
 	content, err := fs.ReadFile(files, name)

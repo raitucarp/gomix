@@ -22,7 +22,7 @@ func googleFontsPage() IsComponent {
 		Lead("The google-fonts addon knows every Google Fonts family by name. For each it has a loader, which builds the stylesheet address, and a style, which sets an element's font family."),
 		Subheading("Install"),
 		Paragraph("Each family has a loader named UseGoogleFont and the family, such as UseGoogleFontInter. Its methods choose what to download; Install links the stylesheet on every page."),
-		CodeSample(fontsInstallSnippet),
+		CodeListing(fontsInstallSnippet),
 		googleFontOptions(),
 		Note("A link loads one style. Weight wins over Bold, and Bold over Italic; BoldItalic currently loads the bold style only."),
 		Subheading("Apply"),
