@@ -1,9 +1,6 @@
 package addon
 
-import (
-	"strconv"
-	"strings"
-)
+import "strconv"
 
 func init() {
 	Register(DocumentationPage{
@@ -24,9 +21,9 @@ func googleFontsPage() IsComponent {
 		Paragraph("Each family has a loader named UseGoogleFont and the family, such as UseGoogleFontInter. Its methods choose what to download; Install links the stylesheet on every page."),
 		CodeSample(fontsInstallSnippet),
 		googleFontOptions(),
-		Note("A link loads one style. Weight wins over Bold, and Bold over Italic; BoldItalic currently loads the bold style only."),
+		Note("A link loads one style. Weight wins over Bold; Italic combines with either, so Weight(300).Italic() loads the light italic and BoldItalic the bold italic."),
 		Subheading("Apply"),
-		Paragraph("Each family's style is named GoogleFont and the family, such as GoogleFontLora. It sets font-family to the family's name alone, with no fallback; the fonts guide shows how to add one through the theme."),
+		Paragraph("Each family's style is named GoogleFont and the family, such as GoogleFontLora. It sets font-family to the family's name, quoted, with no fallback; the fonts guide shows how to add one through the theme."),
 		Example("Load a font on one page and apply it", loraHeading),
 		Paragraph("Text limits the download to the characters you name, which suits a logo or a row of figures:"),
 		Example("A weight, for a few characters", monoWeight),
@@ -37,8 +34,8 @@ func googleFontsPage() IsComponent {
 		Subheading("Catalogue"),
 		Paragraph("The addon has "+strconv.Itoa(len(fontCatalogue))+" families. The catalogue lists each with its style and loader, by first letter:"),
 		catalogueNavigation(),
-		Paragraph("CSS reads a family name without quotes only if no word in it starts with a digit. The style functions write names without quotes, so for these "+strconv.Itoa(len(unquotableFamilies()))+" families the browser drops the declaration; use a theme font variable with the name quoted instead, as the fonts guide shows:"),
-		Paragraph(strings.Join(unquotableFamilies(), ", ")+"."),
+		Paragraph("Every style quotes the family's name, so families with a word that starts with a digit, which CSS reads only in quotes, work like any other:"),
+		Example("A family whose name has a digit", digitFamily),
 		pageLinks(pageLink{"Guide: fonts", "/guides/fonts"}),
 	)
 }
@@ -47,9 +44,9 @@ func googleFontsPage() IsComponent {
 func googleFontOptions() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "What it does"},
-		[]string{"Bold, Italic, BoldItalic", "load the bold or italic style instead of the regular one"},
-		[]string{"Weight", "load one weight, such as 300 or 700"},
-		[]string{"DisplaySwap, DisplayAuto, DisplayBlock, DisplayOptional", "set font-display: how text shows while the font downloads"},
+		[]string{"Bold, Italic, BoldItalic", "load the bold, italic or bold italic style instead of the regular one"},
+		[]string{"Weight", "load one weight, such as 300 or 700; with Italic, its italic"},
+		[]string{"Display, DisplaySwap, DisplayAuto, DisplayBlock, DisplayFallback, DisplayOptional", "set font-display, how text shows while the font downloads; Display takes a GoogleFontDisplay value"},
 		[]string{"Subset", "limit the download to scripts, such as latin or cyrillic"},
 		[]string{"Text", "limit the download to the given characters"},
 		[]string{"Install", "link the stylesheet on every page"},

@@ -25,6 +25,7 @@ func modernNormalizePage() IsComponent {
 		),
 		Subheading("Install"),
 		CodeSample(normalizeInstallSnippet),
+		Paragraph("ModernNormalizeAddon takes no arguments and records ModernNormalizeAddonName on the app, for app.IsAddonActivated."),
 		Paragraph("This site installs it for every page, alongside the components' Alpine.js."),
 		Subheading("How gomix loads it"),
 		Paragraph("ModernNormalizeAddon adds the stylesheet with ResetStylesheets. Reset stylesheets are not linked like other stylesheets: each page's CSS starts by declaring gomix's cascade layers and imports them into the first one, the reset layer."),

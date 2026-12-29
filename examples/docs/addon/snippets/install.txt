@@ -4,6 +4,7 @@ Web(
 			ModernNormalizeAddon(),
 			AlpineCore("3.x.x"),
 			HtmxAddon("2.0.4"),
+			HyperScriptAddon("0.9.14"),
 			UseGoogleFontInter().DisplaySwap().Install(),
 		),
 	)...,
