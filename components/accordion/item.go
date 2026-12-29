@@ -5,6 +5,7 @@ type ItemComponent struct {
 	value   string
 	element *HtmlElement
 	trigger *TriggerComponent
+	content *ContentComponent
 }
 
 // Item renders an item. Its value names it for DefaultValue.
@@ -12,7 +13,7 @@ func Item(value string, trigger *TriggerComponent, content *ContentComponent) *I
 	element := Details(trigger.element, content.element).Element()
 	recipe.Part(element, partItem)
 	element.AddAttribute("data-value", value)
-	return &ItemComponent{value: value, element: element, trigger: trigger}
+	return &ItemComponent{value: value, element: element, trigger: trigger, content: content}
 }
 
 // Disabled keeps the item from being opened or closed: its heading is

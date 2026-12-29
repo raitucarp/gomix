@@ -9,6 +9,7 @@ type ContentComponent struct {
 func Content(children ...IsComponent) *ContentComponent {
 	element := Div().Element()
 	recipe.Part(element, partContent)
+	element.AddAttribute("role", "region")
 	for _, child := range children {
 		element.Children(child.Element())
 	}
