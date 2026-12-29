@@ -49,6 +49,66 @@ func (component *RootComponent) PaletteYellow() *RootComponent {
 	return component.Palette(PaletteYellow)
 }
 
+// PlacementBottom is Placement(PlacementBottom).
+func (component *RootComponent) PlacementBottom() *RootComponent {
+	return component.Placement(PlacementBottom)
+}
+
+// PlacementBottomEnd is Placement(PlacementBottomEnd).
+func (component *RootComponent) PlacementBottomEnd() *RootComponent {
+	return component.Placement(PlacementBottomEnd)
+}
+
+// PlacementBottomStart is Placement(PlacementBottomStart).
+func (component *RootComponent) PlacementBottomStart() *RootComponent {
+	return component.Placement(PlacementBottomStart)
+}
+
+// PlacementLeft is Placement(PlacementLeft).
+func (component *RootComponent) PlacementLeft() *RootComponent {
+	return component.Placement(PlacementLeft)
+}
+
+// PlacementLeftEnd is Placement(PlacementLeftEnd).
+func (component *RootComponent) PlacementLeftEnd() *RootComponent {
+	return component.Placement(PlacementLeftEnd)
+}
+
+// PlacementLeftStart is Placement(PlacementLeftStart).
+func (component *RootComponent) PlacementLeftStart() *RootComponent {
+	return component.Placement(PlacementLeftStart)
+}
+
+// PlacementRight is Placement(PlacementRight).
+func (component *RootComponent) PlacementRight() *RootComponent {
+	return component.Placement(PlacementRight)
+}
+
+// PlacementRightEnd is Placement(PlacementRightEnd).
+func (component *RootComponent) PlacementRightEnd() *RootComponent {
+	return component.Placement(PlacementRightEnd)
+}
+
+// PlacementRightStart is Placement(PlacementRightStart).
+func (component *RootComponent) PlacementRightStart() *RootComponent {
+	return component.Placement(PlacementRightStart)
+}
+
+// PlacementTop is Placement(PlacementTop).
+func (component *RootComponent) PlacementTop() *RootComponent {
+	return component.Placement(PlacementTop)
+}
+
+// PlacementTopEnd is Placement(PlacementTopEnd).
+func (component *RootComponent) PlacementTopEnd() *RootComponent {
+	return component.Placement(PlacementTopEnd)
+}
+
+// PlacementTopStart is Placement(PlacementTopStart).
+func (component *RootComponent) PlacementTopStart() *RootComponent {
+	return component.Placement(PlacementTopStart)
+}
+
 // SizeSm is Size(SizeSm).
 func (component *RootComponent) SizeSm() *RootComponent { return component.Size(SizeSm) }
 

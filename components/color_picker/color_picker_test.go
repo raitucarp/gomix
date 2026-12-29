@@ -150,3 +150,11 @@ func assertValidCSS(t *testing.T, rules []string) {
 		}
 	}
 }
+
+func TestPlacementShortcutsMoveThePopover(t *testing.T) {
+	long := render(Root().Placement(PlacementTopEnd))
+	short := render(Root().PlacementTopEnd())
+	if long != short || !strings.Contains(short, `data-placement="top-end"`) {
+		t.Errorf("placement shortcut differs or is missing:\n%s\n%s", long, short)
+	}
+}
