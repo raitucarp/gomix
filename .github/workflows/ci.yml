@@ -48,7 +48,7 @@ jobs:
       - name: Check generated code
         run: |
           go generate ./styles ./components/...
-          for dir in examples/docs examples/simple; do
+          for dir in examples/docs examples/simple examples/tutorials/*; do
             (cd "$dir" && go generate ./...)
           done
           git diff --exit-code -- components examples styles
