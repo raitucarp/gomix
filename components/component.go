@@ -129,6 +129,10 @@ func ExtractCSS(c IsComponent) string {
 				if variantPropsMap[variantStyleName] == nil {
 					variantPropsMap[variantStyleName] = make(map[string]string)
 				}
+				// Elements styled alike share a class: write its rule once.
+				if _, written := variantPropsMap[variantStyleName][className]; written {
+					continue
+				}
 				variantPropsMap[variantStyleName][className] = attr.Val
 				variantClassMap[variantStyleName] = append(
 					variantClassMap[variantStyleName], className,

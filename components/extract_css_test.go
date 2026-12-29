@@ -33,3 +33,13 @@ func TestExtractCSSRuleOrder(t *testing.T) {
 		t.Errorf("want base, then sm, then md rules:\n%s", css)
 	}
 }
+
+func TestExtractCSSWritesSharedClassOnce(t *testing.T) {
+	red := func() *element.HtmlElement { return element.Span().Element().Style(styles.CSSProperty("color", "red")) }
+	list := element.Div(red(), red(), red()).Element()
+	css := ExtractCSS(Component(list))
+
+	if count := strings.Count(css, "color:red"); count != 1 {
+		t.Errorf("color:red appears %d times, want once:\n%s", count, css)
+	}
+}
