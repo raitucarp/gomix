@@ -13,7 +13,7 @@ func Content(children ...IsComponent) *ContentComponent {
 	recipe.Part(element, partContent)
 	element.AddAttribute("popover", "auto")
 	element.AddAttribute("data-state", "closed")
-	AttachBinding(element, contentBinding)
+	contentBinding.Bind(element)
 
 	// The links are a focus group of their own, on an element of their own,
 	// since the panel already takes the content binding.

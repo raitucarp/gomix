@@ -1,8 +1,6 @@
 package listbox
 
 import (
-	"io/fs"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -98,19 +96,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheEngineAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixListbox.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+listboxData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+listboxData.Name()+`", `+listboxData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", listboxData.Name())
-	}
-	for _, binding := range []RegisteredBinding{listBinding, optionBinding, hiddenInputsBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, listboxData, listBinding, optionBinding, hiddenInputsBinding); err != nil {
+		t.Error(err)
 	}
 }
 

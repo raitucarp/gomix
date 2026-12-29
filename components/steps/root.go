@@ -51,7 +51,7 @@ func (steps *RootComponent) update() {
 			setFlag(part, "disabled", current >= count)
 		}
 	})
-	AttachData(steps.element, stepsData, steps.options)
+	stepsData.Attach(steps.element, steps.options)
 }
 
 // eachPart calls visit with every part of these steps below node, leaving
@@ -113,7 +113,7 @@ func (steps *RootComponent) Clickable() *RootComponent {
 		trigger := item.trigger
 		trigger.ChangeTagName("button")
 		trigger.AddAttribute("type", "button")
-		AttachBinding(trigger, triggerBinding)
+		triggerBinding.Bind(trigger)
 	}
 	return steps
 }

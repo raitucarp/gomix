@@ -50,7 +50,7 @@ func Root(name string) *RootComponent {
 		today:      time.Now(),
 	}
 	recipe.Part(picker.element, RootPart)
-	rootBinding.Apply(picker.element)
+	rootBinding.Bind(picker.element)
 	picker.update()
 	return picker
 }
@@ -98,7 +98,7 @@ func (picker *RootComponent) update() {
 	content.AddAttribute("popover", "auto")
 	content.Role("dialog")
 	content.Aria("label", map[bool]string{true: "Choose dates", false: "Choose a date"}[picker.isRange])
-	contentBinding.Apply(content)
+	contentBinding.Bind(content)
 	if len(picker.presets) > 0 {
 		content.Children(picker.presetList())
 	}
@@ -106,7 +106,7 @@ func (picker *RootComponent) update() {
 
 	hidden := Input().Type(HiddenInputType).Name(picker.name).Value(picker.serialized()).Element()
 	recipe.Part(hidden, partHiddenInput)
-	hiddenInputBinding.Apply(hidden)
+	hiddenInputBinding.Bind(hidden)
 	if picker.disabled {
 		hidden.AddAttributeBool("disabled")
 	}
@@ -191,7 +191,7 @@ func (picker *RootComponent) presetList() *HtmlElement {
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
 		button.Aria("pressed", map[bool]string{true: "true", false: "false"}[value == current])
-		presetBinding.Apply(button)
+		presetBinding.Bind(button)
 		list.Children(button)
 	}
 	return list

@@ -46,21 +46,21 @@ func Root(name string) *RootComponent {
 	}
 	calendar.month = calendar.today
 	recipe.Part(calendar.element, RootPart)
-	rootBinding.Apply(calendar.element)
+	rootBinding.Bind(calendar.element)
 	id := calendar.identifier
 
 	header := Div().Element()
 	recipe.Part(header, partHeader)
 	recipe.Part(calendar.previous, partPrevious)
 	calendar.previous.Aria("label", "Previous month")
-	previousBinding.Apply(calendar.previous)
+	previousBinding.Bind(calendar.previous)
 	recipe.Part(calendar.heading, partHeading)
 	calendar.heading.Id(id + "-heading")
 	calendar.heading.Aria("live", "polite")
-	headingBinding.Apply(calendar.heading)
+	headingBinding.Bind(calendar.heading)
 	recipe.Part(calendar.next, partNext)
 	calendar.next.Aria("label", "Next month")
-	nextBinding.Apply(calendar.next)
+	nextBinding.Bind(calendar.next)
 	header.Children(calendar.previous, calendar.heading, calendar.next)
 
 	recipe.Part(calendar.grid, partGrid)
@@ -84,11 +84,11 @@ func Root(name string) *RootComponent {
 			recipe.Part(cell, partCell)
 			cell.Role("gridcell")
 			cell.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
-			cellBinding.Apply(cell)
+			cellBinding.Bind(cell)
 			button := Button().Type(ButtonTypeButton).Element()
 			recipe.Part(button, partDay)
 			button.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
-			dayBinding.Apply(button)
+			dayBinding.Bind(button)
 			cell.Children(button)
 			row.Children(cell)
 			calendar.cells = append(calendar.cells, cell)
@@ -101,7 +101,7 @@ func Root(name string) *RootComponent {
 	recipe.Part(calendar.hiddenInputs, partHiddenInputs)
 	calendar.hiddenInputs.AddAttribute("data-name", name)
 	calendar.hiddenInputs.Hidden()
-	hiddenInputsBinding.Apply(calendar.hiddenInputs)
+	hiddenInputsBinding.Bind(calendar.hiddenInputs)
 
 	calendar.element.Children(header, calendar.grid, calendar.hiddenInputs)
 	calendar.update()

@@ -25,7 +25,7 @@ func Item(value string, label string) *ItemComponent {
 	element.AddAttribute("data-value", value)
 	element.AddAttribute("data-label", label)
 	element.Aria("selected", "false")
-	optionBinding.Apply(element)
+	optionBinding.Bind(element)
 
 	text := Span(Text(label)).Element()
 	recipe.Part(text, partItemText)

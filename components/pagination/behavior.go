@@ -9,15 +9,15 @@ func init() { RegisterScripts("pagination", scripts) }
 
 // paginationData is the data object of scripts/gomixPagination.js, on the
 // root of a pagination without links.
-const paginationData ComponentData = "gomixPagination"
+const paginationData ScriptData = "gomixPagination"
 
 // The bind objects of gomixPagination.
 const (
-	pageBinding     ComponentBinding = "pageItem"
-	ellipsisBinding ComponentBinding = "ellipsis"
-	previousBinding ComponentBinding = "previous"
-	nextBinding     ComponentBinding = "next"
-	pageTextBinding ComponentBinding = "pageText"
+	pageBinding     ScriptBinding = "pageItem"
+	ellipsisBinding ScriptBinding = "ellipsis"
+	previousBinding ScriptBinding = "previous"
+	nextBinding     ScriptBinding = "next"
+	pageTextBinding ScriptBinding = "pageText"
 )
 
 // paginationOptions is the options object gomixPagination takes.

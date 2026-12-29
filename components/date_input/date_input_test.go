@@ -1,7 +1,6 @@
 package dateinput
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -82,19 +81,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixDateInput.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+dateInputData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+dateInputData.Name()+`", `+dateInputData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", dateInputData.Name())
-	}
-	for _, binding := range []RegisteredBinding{rootBinding, segmentBinding, hiddenInputBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, dateInputData, rootBinding, segmentBinding, hiddenInputBinding); err != nil {
+		t.Error(err)
 	}
 }
 

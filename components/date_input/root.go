@@ -131,7 +131,7 @@ func (input *RootComponent) segments() *HtmlElement {
 			segment.TabIndex(0)
 		}
 		input.states(segment)
-		segmentBinding.Apply(segment)
+		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
 	hidden := Input().Type(HiddenInputType).Name(input.name).Value(input.value).Element()
@@ -142,9 +142,9 @@ func (input *RootComponent) segments() *HtmlElement {
 	if input.disabled {
 		hidden.AddAttributeBool("disabled")
 	}
-	hiddenInputBinding.Apply(hidden)
+	hiddenInputBinding.Bind(hidden)
 	control.Children(hidden)
-	rootBinding.Apply(input.element)
+	rootBinding.Bind(input.element)
 	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: segmentPlaceholders})
 	return control
 }

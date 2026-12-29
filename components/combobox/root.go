@@ -53,14 +53,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.input.Aria("autocomplete", "list")
 	combobox.input.Aria("expanded", "false")
 	combobox.input.Aria("controls", id+"-list")
-	inputBinding.Apply(combobox.input)
+	inputBinding.Bind(combobox.input)
 
 	clear := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
 	recipe.Part(clear, partClearTrigger)
 	clear.Aria("label", "Clear")
 	clear.TabIndex(-1)
 	clear.AddAttributeBool("hidden")
-	clearTriggerBinding.Apply(clear)
+	clearTriggerBinding.Bind(clear)
 
 	trigger := Button(GlyphRender(GlyphChevronDown)).Type(ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
@@ -68,17 +68,17 @@ func Root(name string, entries ...Entry) *RootComponent {
 	trigger.Aria("expanded", "false")
 	trigger.Aria("controls", id+"-list")
 	trigger.TabIndex(-1)
-	triggerBinding.Apply(trigger)
+	triggerBinding.Bind(trigger)
 	combobox.control.Children(combobox.input, clear, trigger)
 
 	combobox.content.AddAttribute("popover", "manual")
-	contentBinding.Apply(combobox.content)
+	contentBinding.Bind(combobox.content)
 	combobox.list.Id(id + "-list")
 	combobox.list.Role("listbox")
 	combobox.itemsHolder.Id(id + "-items")
 	combobox.empty.Role("status")
 	combobox.empty.AddAttributeBool("hidden")
-	emptyBinding.Apply(combobox.empty)
+	emptyBinding.Bind(combobox.empty)
 
 	groups := 0
 	for _, entry := range entries {
@@ -99,7 +99,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 
 	combobox.hiddenInputs.AddAttribute("data-name", name)
 	combobox.hiddenInputs.Hidden()
-	hiddenInputsBinding.Apply(combobox.hiddenInputs)
+	hiddenInputsBinding.Bind(combobox.hiddenInputs)
 
 	combobox.element.Children(combobox.control, combobox.content, combobox.hiddenInputs)
 	Anchor(combobox.control, combobox.content, id+"-control", BottomStart)
@@ -171,7 +171,7 @@ func (combobox *RootComponent) Filter(filter Filter) *RootComponent {
 // gomix-create event from the combobox, with the value in its detail.
 func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
 	text := Span().Element()
-	createTextBinding.Apply(text)
+	createTextBinding.Bind(text)
 	create := Div(
 		GlyphRender(GlyphPlus),
 		Span(Text(prompt+" “"), text, Text("”")),
@@ -184,8 +184,8 @@ func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
 	create.AddAttribute("data-value", "")
 	create.Aria("selected", "false")
 	create.AddAttributeBool("hidden")
-	optionBinding.Apply(create)
-	createBinding.Apply(create)
+	optionBinding.Bind(create)
+	createBinding.Bind(create)
 	combobox.list.Children(create)
 	combobox.options.Creatable = true
 	combobox.update()

@@ -127,3 +127,9 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		}
 	}
 }
+
+func TestScriptDefinesTheBehaviour(t *testing.T) {
+	if err := CheckScript(scripts, formatNumberData); err != nil {
+		t.Error(err)
+	}
+}

@@ -11,7 +11,7 @@ func PrevTrigger(children ...IsComponent) *PrevTriggerComponent {
 	element := Button().Element()
 	recipe.Part(element, partPrevTrigger)
 	element.AddAttribute("type", "button")
-	AttachBinding(element, previousBinding)
+	previousBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

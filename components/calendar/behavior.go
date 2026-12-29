@@ -4,17 +4,17 @@ import "time"
 
 // calendarData is the calendar's behaviour, defined in
 // scripts/gomixCalendar.js.
-const calendarData RegisteredData = "gomixCalendar"
+const calendarData ScriptData = "gomixCalendar"
 
 // The bind objects gomixCalendar defines for the parts.
 const (
-	rootBinding         RegisteredBinding = "root"
-	previousBinding     RegisteredBinding = "previous"
-	nextBinding         RegisteredBinding = "next"
-	headingBinding      RegisteredBinding = "heading"
-	cellBinding         RegisteredBinding = "cell"
-	dayBinding          RegisteredBinding = "day"
-	hiddenInputsBinding RegisteredBinding = "hiddenInputs"
+	rootBinding         ScriptBinding = "root"
+	previousBinding     ScriptBinding = "previous"
+	nextBinding         ScriptBinding = "next"
+	headingBinding      ScriptBinding = "heading"
+	cellBinding         ScriptBinding = "cell"
+	dayBinding          ScriptBinding = "day"
+	hiddenInputsBinding ScriptBinding = "hiddenInputs"
 )
 
 // engineOptions is the options object gomixCalendar takes. Dates are ISO

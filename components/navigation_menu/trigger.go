@@ -14,7 +14,7 @@ func Trigger(children ...IsComponent) *TriggerComponent {
 	element.Aria("expanded", "false")
 	element.AddAttribute("data-state", "closed")
 	RovingItem(element)
-	AttachBinding(element, triggerBinding)
+	triggerBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

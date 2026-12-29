@@ -13,7 +13,7 @@ func init() {
 }
 
 // formatDateData is the browser behaviour that formats the date again.
-const formatDateData ComponentData = "gomixFormatDate"
+const formatDateData ScriptData = "gomixFormatDate"
 
 // refresh is whether, and in which locale, the browser formats the date
 // again.

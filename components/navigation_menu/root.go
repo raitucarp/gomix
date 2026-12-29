@@ -90,7 +90,7 @@ func (menu *RootComponent) place() {
 
 // update renders the behaviour's options.
 func (menu *RootComponent) update() {
-	AttachData(menu.element, menuData, menu.options)
+	menuData.Attach(menu.element, menu.options)
 }
 
 // Viewport puts the panels in one shared box under the list, which
@@ -103,7 +103,7 @@ func (menu *RootComponent) Viewport() *RootComponent {
 	viewport := Div().Element()
 	recipe.Part(viewport, partViewport)
 	viewport.AddAttribute("popover", "auto")
-	AttachBinding(viewport, viewportBinding)
+	viewportBinding.Bind(viewport)
 	for _, item := range menu.items {
 		if item.content == nil {
 			continue
@@ -116,7 +116,7 @@ func (menu *RootComponent) Viewport() *RootComponent {
 		recipe.Part(content, partContent)
 		content.AddAttributeBool("hidden")
 		content.AddAttribute("data-state", "closed")
-		AttachBinding(content, contentBinding)
+		contentBinding.Bind(content)
 		for child := old.FirstChild; child != nil; child = old.FirstChild {
 			old.RemoveChild(child)
 			content.GetNode().AppendChild(child)

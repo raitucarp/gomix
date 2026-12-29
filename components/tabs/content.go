@@ -15,7 +15,7 @@ func Content(value string, children ...IsComponent) *ContentComponent {
 	element.Role("tabpanel")
 	element.AddAttribute("tabindex", "0")
 	element.AddAttribute("data-value", value)
-	AttachBinding(element, contentBinding)
+	contentBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
