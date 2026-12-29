@@ -18,9 +18,9 @@ func Transition(val ...value.Value) ApplyProp {
 
 		return &Properties{
 			string(transitionPropertyProp): fmt.Sprintf("color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, %s, %s, %s, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events",
-				s.theme.UseVarKey(themeCustom, "gradient-from"),
-				s.theme.UseVarKey(themeCustom, "gradient-via"),
-				s.theme.UseVarKey(themeCustom, "gradient-to"),
+				s.theme.VarKey(themeCustom, "gradient-from"),
+				s.theme.VarKey(themeCustom, "gradient-via"),
+				s.theme.VarKey(themeCustom, "gradient-to"),
 			),
 			string(transitionTimingProp):   s.theme.UseVarKey(themeCustom, "default-transition-timing-function"),
 			string(transitionDurationProp): s.theme.UseVarKey(themeCustom, "default-transition-duration"),
@@ -41,7 +41,7 @@ func TransitionAll() ApplyProp {
 func TransitionColors() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(transitionPropertyProp): fmt.Sprintf("color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, %s, %s, %s", s.theme.UseVarKey(themeCustom, "gradient-from"), s.theme.UseVarKey(themeCustom, "gradient-via"), s.theme.UseVarKey(themeCustom, "gradient-to")),
+			string(transitionPropertyProp): fmt.Sprintf("color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, %s, %s, %s", s.theme.VarKey(themeCustom, "gradient-from"), s.theme.VarKey(themeCustom, "gradient-via"), s.theme.VarKey(themeCustom, "gradient-to")),
 			string(transitionTimingProp):   s.theme.UseVarKey(themeCustom, "default-transition-timing-function"),
 			string(transitionDurationProp): s.theme.UseVarKey(themeCustom, "default-transition-duration"),
 		}

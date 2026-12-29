@@ -48,7 +48,7 @@ func MaskLinearFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(%s, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(%s, black calc(var(--spacing) * %v), transparent %s)",
 				s.theme.UseVarKey(themeCustom, "mask-linear-position"), v,
 				s.theme.UseVarKey(themeCustom, "mask-linear-to"),
 			)
@@ -85,7 +85,7 @@ func MaskLinearTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-linear-position"),
 				s.theme.UseVarKey(themeCustom, "mask-linear-from"),
 				v,
@@ -126,7 +126,7 @@ func MaskTopFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-top-to"),
 			)
@@ -163,7 +163,7 @@ func MaskTopTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-top-from"),
 				v,
 			)
@@ -201,7 +201,7 @@ func MaskRightFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-right-to"),
 			)
@@ -238,7 +238,7 @@ func MaskRightTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-right-from"),
 				v,
 			)
@@ -276,7 +276,7 @@ func MaskBottomFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to bottom, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to bottom, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
 			)
@@ -313,7 +313,7 @@ func MaskBottomTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
 				v,
 			)
@@ -351,7 +351,7 @@ func MaskLeftFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to left, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to left, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-left-to"),
 			)
@@ -388,7 +388,7 @@ func MaskLeftTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-left-from"),
 				v,
 			)
@@ -426,7 +426,7 @@ func MaskYFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %d), transparent %s), linear-gradient(to bottom, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %v), transparent %s), linear-gradient(to bottom, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-top-to"),
 				v,
@@ -473,7 +473,7 @@ func MaskYTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, %s, transparent calc(var(--spacing) * %d)), linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to top, %s, transparent calc(var(--spacing) * %v)), linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-top-from"),
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
@@ -521,7 +521,7 @@ func MaskXFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %d), transparent %s), linear-gradient(to left, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %v), transparent %s), linear-gradient(to left, black calc(var(--spacing) * %v), transparent %s)",
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-right-to"),
 				v,
@@ -568,7 +568,7 @@ func MaskXTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %d)), linear-gradient(to left, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %v)), linear-gradient(to left, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-right-from"),
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-left-from"),
@@ -641,7 +641,7 @@ func MaskRadialFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black calc(var(--spacing) * %v), transparent %s)",
 				s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
 				s.theme.UseVarKey(themeCustom, "mask-radial-size"),
 				s.theme.UseVarKey(themeCustom, "mask-radial-position"),
@@ -690,7 +690,7 @@ func MaskRadialTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
 				s.theme.UseVarKey(themeCustom, "mask-radial-size"),
 				s.theme.UseVarKey(themeCustom, "mask-radial-position"),
@@ -870,7 +870,7 @@ func MaskConicFrom(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("conic-gradient(from %s, black calc(var(--spacing) * %d), transparent %s)",
+			propValue = fmt.Sprintf("conic-gradient(from %s, black calc(var(--spacing) * %v), transparent %s)",
 				s.theme.UseVarKey(themeCustom, "mask-conic-position"),
 				v,
 				s.theme.UseVarKey(themeCustom, "mask-conic-to"),
@@ -911,7 +911,7 @@ func MaskConicTo(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent calc(var(--spacing) * %d))",
+			propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent calc(var(--spacing) * %v))",
 				s.theme.UseVarKey(themeCustom, "mask-conic-position"),
 				s.theme.UseVarKey(themeCustom, "mask-conic-from"),
 				v,
