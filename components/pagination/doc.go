@@ -1,5 +1,5 @@
 // Package pagination renders pagination: the controls that move through a
-// list split into pages. It is Chakra UI's Pagination.
+// list split into pages.
 //
 // Given the number of items, the page size and the current page, the
 // component works out on the server which page numbers to show, with

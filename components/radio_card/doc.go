@@ -1,6 +1,5 @@
 // Package radio_card renders a set of options as cards of which the user
-// picks one: Chakra UI's RadioCard, the card variant of Open UI's radio
-// button.
+// picks one: the card variant of Open UI's radio button.
 //
 // Each card is the label of a native radio input and the group gives them
 // one name, so the browser keeps one selected, moves between them with the

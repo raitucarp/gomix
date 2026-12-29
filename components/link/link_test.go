@@ -13,7 +13,7 @@ func TestRendersAnAnchorWithItsAddress(t *testing.T) {
 }
 
 func TestExternalOpensSafelyInANewTabAndSaysSo(t *testing.T) {
-	html := Root(Text("Chakra UI")).Href("https://chakra-ui.com").External().External().Element().Render()
+	html := Root(Text("Open UI")).Href("https://open-ui.org").External().External().Element().Render()
 	for _, want := range []string{`target="_blank"`, `rel="noopener noreferrer"`, `data-glyph="external-link"`, "opens in a new tab"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("external link lacks %s:\n%s", want, html)

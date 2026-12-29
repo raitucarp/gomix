@@ -1,6 +1,5 @@
 // Package drawer renders a panel that slides in from an edge of the
-// viewport over the page: Chakra UI's Drawer, also known as a sheet or
-// side panel.
+// viewport over the page, also known as a sheet or side panel.
 //
 // A drawer is a modal dialog element placed on an edge. Like Dialog, its
 // trigger opens it with an invoker command, the browser traps focus inside

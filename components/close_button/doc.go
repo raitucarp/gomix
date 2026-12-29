@@ -1,6 +1,5 @@
 // Package close_button renders the button that closes something, such as
-// a dialog, an alert or a toast: Chakra UI's CloseButton and Open UI's
-// close button.
+// a dialog, an alert or a toast: Open UI's close button.
 //
 // It is an IconButton drawing the close glyph, labelled "Close" and ghost
 // by default. As an invoker it closes a dialog without any script.

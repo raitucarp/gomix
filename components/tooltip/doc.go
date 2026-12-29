@@ -1,6 +1,5 @@
 // Package tooltip renders a short text label that appears while the user
-// hovers or focuses an element: Chakra UI's Tooltip and Open UI's
-// tooltip.
+// hovers or focuses an element: Open UI's tooltip.
 //
 // The label is a hint popover (popover="hint"), which closes other hints
 // only, and describes its trigger through aria-describedby. It shows after

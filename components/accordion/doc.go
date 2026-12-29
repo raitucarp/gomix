@@ -1,6 +1,5 @@
 // Package accordion renders a stack of headings that each show or hide a
-// section of content: Chakra UI's Accordion and Open UI's exclusive
-// accordion.
+// section of content: Open UI's exclusive accordion.
 //
 // Items are native details elements. The items of an exclusive accordion
 // share a name, so the browser keeps one open without any script; arrow

@@ -1,5 +1,5 @@
 // Package prose styles rich content it does not build itself, such as an
-// article rendered from Markdown or a CMS: Chakra UI's Prose.
+// article rendered from Markdown or a CMS.
 //
 // Its recipe is scoped to the prose element and styles the plain HTML
 // inside it (headings, paragraphs, links, lists, quotations, code, tables,

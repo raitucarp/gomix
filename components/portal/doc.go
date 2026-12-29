@@ -1,6 +1,6 @@
 // Package portal moves content to the end of the page body, or into
 // another element, while it keeps the Alpine state of the place it is
-// written: Chakra UI's Portal, drawn with Alpine's x-teleport.
+// written, drawn with Alpine's x-teleport.
 //
 // Use it for content that must escape a parent that clips or stacks it,
 // such as a toast region or a floating panel. Dialogs and popovers need

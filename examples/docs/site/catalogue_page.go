@@ -21,7 +21,7 @@ func cataloguePage() IsComponent {
 	}
 	blocks := []IsElement{
 		Headline("Components"),
-		Lead("The Chakra UI catalogue merged with every Open UI component concept: one gomix component per concept."),
+		Lead("Every Open UI component concept and the components common across UI libraries: one gomix component per concept."),
 	}
 	for _, category := range Catalogue {
 		chips := Ul().Element().Style(chipListStyle...)

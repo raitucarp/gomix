@@ -1,4 +1,4 @@
-// Package color_picker renders a colour picker: Chakra UI's ColorPicker.
+// Package color_picker renders a colour picker.
 //
 // The picker has a saturation and brightness area, hue and alpha sliders,
 // inputs for each channel of the colour in hex, rgb or hsl, an eyedropper

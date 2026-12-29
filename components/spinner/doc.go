@@ -1,5 +1,5 @@
 // Package spinner renders a small rotating ring that shows something is in
-// progress: Chakra UI's Spinner.
+// progress.
 //
 // The spinner announces itself as a status with an accessible label, which
 // defaults to "Loading". Inside another control that already says it is

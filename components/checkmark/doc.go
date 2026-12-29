@@ -1,5 +1,5 @@
-// Package checkmark draws the box and tick of a checkbox: Chakra UI's
-// Checkmark, the visual indicator that checkbox-like components share.
+// Package checkmark draws the box and tick of a checkbox: the visual
+// indicator that checkbox-like components share.
 //
 // A checkmark is decorative and hidden from assistive technology; the
 // control it decorates carries the state. It is checked, indeterminate

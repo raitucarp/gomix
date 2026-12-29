@@ -1,4 +1,4 @@
-// Package em renders stressed emphasis within text: Chakra UI's Em.
+// Package em renders stressed emphasis within text.
 //
 // It is the native em element, which changes how a sentence is read
 // aloud; for text that only looks different, style a span instead.

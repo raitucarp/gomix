@@ -1,5 +1,5 @@
-// Package radiomark draws the circle and dot of a radio button: Chakra
-// UI's Radiomark, the visual indicator that radio-like components share.
+// Package radiomark draws the circle and dot of a radio button: the
+// visual indicator that radio-like components share.
 //
 // A radiomark is decorative and hidden from assistive technology; the
 // control it decorates carries the state. It is checked by its own

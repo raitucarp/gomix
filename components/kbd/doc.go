@@ -1,5 +1,4 @@
-// Package kbd renders a key or a key combination the reader presses:
-// Chakra UI's Kbd.
+// Package kbd renders a key or a key combination the reader presses.
 //
 // A key is the native kbd element. A group nests keys inside one kbd
 // element, the HTML way of writing a combination, with a separator between

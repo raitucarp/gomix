@@ -1,5 +1,5 @@
-// Package list renders a list of items, unordered or ordered: Chakra UI's
-// List and Open UI's List.
+// Package list renders a list of items, unordered or ordered: Open UI's
+// List.
 //
 // Lists are native ul and ol elements. Marker picks the bullet or
 // numbering style; Indicator replaces the markers with an icon, for every

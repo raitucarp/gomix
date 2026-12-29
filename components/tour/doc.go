@@ -1,5 +1,5 @@
 // Package tour renders a guided tour: a series of steps, each pointing at
-// a part of the page with a short explanation. It is Chakra UI's Tour.
+// a part of the page with a short explanation.
 //
 // Each step is a dialog in a popover, placed next to its target, the
 // element its CSS selector finds, while a spotlight dims the rest of the

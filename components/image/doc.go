@@ -1,5 +1,5 @@
-// Package image renders a picture with a text alternative: Chakra UI's
-// Image and Open UI's Image.
+// Package image renders a picture with a text alternative: Open UI's
+// Image.
 //
 // The picture is a native img, loaded lazily unless Eager is set, inside
 // a frame that takes the image's size, aspect ratio and shape. Fit chooses

@@ -1,5 +1,5 @@
 // Package badge renders a short label that highlights a status or a
-// category: Chakra UI's Badge and Open UI's Badge.
+// category: Open UI's Badge.
 //
 // A badge is a span, so it sits inline in text, in table cells and next to
 // headings. It takes any content, such as text or an icon followed by text.

@@ -1,5 +1,4 @@
-// Package qr_code renders text, such as a link, as a QR code: Chakra UI's
-// QR Code.
+// Package qr_code renders text, such as a link, as a QR code.
 //
 // The code is encoded in Go when the page is built and drawn as one SVG
 // path, so it needs no script and stays sharp at any size. Text is

@@ -1,6 +1,5 @@
 // Package skipnav lets keyboard users jump past repeated navigation to the
-// main content: Chakra UI's SkipNavLink and SkipNavContent, the bypass
-// block of WCAG 2.4.1.
+// main content: the bypass block of WCAG 2.4.1.
 //
 // The link is the first focusable element of the page and stays hidden
 // until it has focus; the content is the place it moves focus to.

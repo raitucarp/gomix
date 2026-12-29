@@ -1,5 +1,5 @@
-// Package formatnumber renders a number as text for a locale: Chakra UI's
-// FormatNumber, formatted on the server.
+// Package formatnumber renders a number as text for a locale, formatted
+// on the server.
 //
 // The text is rendered in Go, so it is in the first paint and in static
 // pages; the number itself stays in the value attribute of a data

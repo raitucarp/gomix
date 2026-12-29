@@ -1,5 +1,5 @@
 // Package show renders content only when a condition holds, and a
-// fallback otherwise: Chakra UI's Show.
+// fallback otherwise.
 //
 // On the server the condition is a Go value, and only the chosen branch
 // is rendered, with no wrapper element:

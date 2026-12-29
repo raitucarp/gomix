@@ -1,5 +1,5 @@
 // Package stat renders a statistic: a label, a value and, optionally, a
-// trend and help text. It is Chakra UI's Stat.
+// trend and help text.
 //
 // A stat is a description list: the label is its term and the value and
 // help text describe it. Value formats a number on the server, as a plain

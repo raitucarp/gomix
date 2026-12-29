@@ -1,6 +1,6 @@
 // Package popover renders content in a box that floats next to its
-// trigger: Chakra UI's Popover and Open UI's popover, for small forms,
-// details and pickers that do not block the page.
+// trigger: Open UI's popover, for small forms, details and pickers
+// that do not block the page.
 //
 // The content is a native popover (the popover attribute) opened by its
 // trigger through popovertarget, so it opens, closes on Escape or a click

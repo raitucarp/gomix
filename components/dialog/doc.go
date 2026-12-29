@@ -1,6 +1,6 @@
 // Package dialog renders a window over the page that the user must deal
-// with before going back to it: Chakra UI's Dialog and Open UI's dialog,
-// including the alert dialog role.
+// with before going back to it: Open UI's dialog, including the alert
+// dialog role.
 //
 // The content is a native dialog element shown modally. Its trigger opens
 // it with an invoker command (commandfor and command="show-modal"), so it

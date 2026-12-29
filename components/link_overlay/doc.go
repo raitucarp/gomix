@@ -1,5 +1,5 @@
 // Package link_overlay makes a whole card clickable through one real link:
-// Chakra UI's LinkBox and LinkOverlay, and Open UI's link area delegation.
+// Open UI's link area delegation.
 //
 // The overlay is an ordinary anchor inside the card, usually around its
 // heading. A pseudo-element stretches it over the box, so a click anywhere
