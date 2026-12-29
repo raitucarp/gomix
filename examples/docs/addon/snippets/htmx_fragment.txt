@@ -1,0 +1,21 @@
+const greetingPath = FragmentPath("/fragments/greeting")
+
+func Routes() []AppParam {
+	return []AppParam{
+		WebAddons(HtmxAddon("2.0.4")),
+		PageAt("/", PageTitle("Home"), PageComponent(home)),
+		FragmentAt(greetingPath, FragmentComponent(greetingFragment)),
+	}
+}
+
+// home has a button that asks for the fragment and puts it in #greeting.
+func home() IsComponent {
+	load := Htmx(Button(Text("Say hello"))).Get(string(greetingPath)).Target("#greeting")
+	return Div(load, Div().Element().Id("greeting"))
+}
+
+// greetingFragment is sent on its own, without a page around it.
+func greetingFragment(fragment *Fragment) IsComponent {
+	name := fragment.Request().URL.Query().Get("name")
+	return P(Text("Hello, " + name + "!"))
+}
