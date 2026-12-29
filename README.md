@@ -16,7 +16,8 @@ Documentation: https://gomix.raitucarp.name
   scoped CSS that contains only the rules a page uses.
 - **Design tokens.** Themes (`theme`) emit CSS custom properties for colors,
   spacing, typography, breakpoints and more, with dark-mode overrides and
-  keyframes. Presets bring complete token systems, starting with
+  keyframes. The default colours are the
+  [Radix Colors](https://www.radix-ui.com/colors) scales. Presets bring complete token systems, starting with
   [Open Props](https://open-props.style) (`theme/presets/openprops`).
 - **Components.** Layout, typography, disclosure, forms, overlays and more
   (`components/...`), built from elements and styles.
@@ -158,6 +159,16 @@ cd examples/docs
 go run .         # serves on http://localhost:8080
 go run . -ssg    # generates the static site into ./dist
 ```
+
+## Credits
+
+gomix builds on the work of others:
+
+- The default colour scales are [Radix Colors](https://www.radix-ui.com/colors)
+  by WorkOS (formerly Modulz), MIT License. See [theme/NOTICE](theme/NOTICE).
+- The Open Props preset is generated from [Open Props](https://open-props.style)
+  by Adam Argyle, MIT License. See
+  [theme/presets/openprops/LICENSE](theme/presets/openprops/LICENSE).
 
 ## License
 
