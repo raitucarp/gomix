@@ -6,7 +6,7 @@ import (
 )
 
 func StyledText(message string) IsComponent {
-	return Div(HtmlText(message)).
+	return Div(Text(message)).
 		Element().
 		Style(
 			Text2xl(),
@@ -34,24 +34,21 @@ func AppLayout() IsComponent {
 func HomeLayout(page *Page) IsComponent {
 	return Div(
 		Slot(),
-		HtmlText("home layout"),
-		HStack(
-			Span(HtmlText("test")).Element().Style(
+		Text("home layout"),
+		Div(
+			Span(Text("test")).Element().Style(
 				Text3xl(),
 				GoogleFontPlaywriteDeGrund(),
 			),
 			Div(
-				Icon(FaBrandAndroid()).Size2Xl().Component().FillRed(300),
-				Span(HtmlText("Font Awesome Brand Android")),
+				FaBrandAndroid().Element().Style(Text2xl(), FillRed(300)),
+				Span(Text("Font Awesome Brand Android")),
 			).Element().Style(FlexBy(Number(1))),
 			Div(
-				Span(HtmlText("ai acount book")),
-				Icon(AiFillAccountBook()).Size3Xl().Component().FillPurple(900),
+				Span(Text("ai acount book")),
+				AiFillAccountBook().Element().Style(Text3xl(), FillPurple(900)),
 			).Element().Style(FlexBy(Number(1))),
-		).
-			Component().
-			WFull().
-			JustifyCenter(),
+		).Element().Style(Flex(), WFull(), JustifyCenter()),
 	)
 }
 
@@ -68,12 +65,12 @@ func BlogHomePage(page *Page) IsComponent {
 
 	return Div(
 		Div(
-			HtmlText("this is response div"),
-			Div(HtmlText("inner div")),
+			Text("this is response div"),
+			Div(Text("inner div")),
 		).Element().Id("response-div"),
-		HtmlText("Welcome to the blog!"),
+		Text("Welcome to the blog!"),
 		Htmx(
-			HtmlButton(HtmlText("testa")).Autofocus().Element().Id("button-good"),
+			Button(Text("testa")).Autofocus().Element().Id("button-good"),
 		).Get("/blog/doyouwant").Target("#response-div"),
 		Slot(),
 		StyledText("whoopa").
@@ -104,25 +101,25 @@ func BlogHomePage(page *Page) IsComponent {
 func BlogAboutPage(page *Page) IsComponent {
 	name := page.Request().PathValue("name")
 
-	return Div(HtmlText(name)).Element().Style(TextGreen(900))
+	return Div(Text(name)).Element().Style(TextGreen(900))
 }
 
 func BlogArticleFragment(fragment *Fragment) IsComponent {
 	permalinkValue := fragment.Request().PathValue("permalink")
 
 	raitucarpLink := A(
-		HtmlText("Raitucarp is " + permalinkValue),
+		Text("Raitucarp is " + permalinkValue),
 	).Href("https://raitucarp.xyz").Target(TargetBlank)
 
 	return Div(
-		HtmlText("what is "+permalinkValue),
-		HtmlText(" "),
+		Text("what is "+permalinkValue),
+		Text(" "),
 		raitucarpLink,
 	)
 }
 
 func ShopLayout(page *Page) IsComponent {
 	return Div(
-		HtmlText("Shop layout"),
+		Text("Shop layout"),
 	)
 }
