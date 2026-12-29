@@ -6,10 +6,10 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-func MaxH(number int) ApplyProp {
+func MaxH[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(maxHeightProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(maxHeightProp): spacing(step),
 		}
 	}
 }

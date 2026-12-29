@@ -1,15 +1,13 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
-func P(number int) ApplyProp {
+func P[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingProp): spacing(step),
 		}
 	}
 }
@@ -30,10 +28,10 @@ func PBy(val value.Value) ApplyProp {
 	}
 }
 
-func Px(number int) ApplyProp {
+func Px[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingInlineProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingInlineProp): spacing(step),
 		}
 	}
 }
@@ -54,10 +52,10 @@ func PxBy(val value.Value) ApplyProp {
 	}
 }
 
-func Py(number int) ApplyProp {
+func Py[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingBlockProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingBlockProp): spacing(step),
 		}
 	}
 }
@@ -78,10 +76,10 @@ func PyBy(val value.Value) ApplyProp {
 	}
 }
 
-func Ps(number int) ApplyProp {
+func Ps[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingInlineStartProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingInlineStartProp): spacing(step),
 		}
 	}
 }
@@ -102,10 +100,10 @@ func PsBy(val value.Value) ApplyProp {
 	}
 }
 
-func Pe(number int) ApplyProp {
+func Pe[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingInlineEndProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingInlineEndProp): spacing(step),
 		}
 	}
 }
@@ -126,10 +124,10 @@ func PeBy(val value.Value) ApplyProp {
 	}
 }
 
-func Pt(number int) ApplyProp {
+func Pt[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingTopProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingTopProp): spacing(step),
 		}
 	}
 }
@@ -150,10 +148,10 @@ func PtBy(val value.Value) ApplyProp {
 	}
 }
 
-func Pr(number int) ApplyProp {
+func Pr[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingRightProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingRightProp): spacing(step),
 		}
 	}
 }
@@ -174,10 +172,10 @@ func PrBy(val value.Value) ApplyProp {
 	}
 }
 
-func Pb(number int) ApplyProp {
+func Pb[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingBottomProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingBottomProp): spacing(step),
 		}
 	}
 }
@@ -198,10 +196,10 @@ func PbBy(val value.Value) ApplyProp {
 	}
 }
 
-func Pl(number int) ApplyProp {
+func Pl[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(paddingLeftProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(paddingLeftProp): spacing(step),
 		}
 	}
 }
