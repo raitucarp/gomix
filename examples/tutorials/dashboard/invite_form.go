@@ -1,11 +1,9 @@
 package dashboard
 
 // inviteForm invites a colleague. It is a plain HTML form: the browser
-// validates the address and sends the fields to the action. Form takes no
-// children of its own yet, so the fields are added to its element.
+// validates the address and sends the fields to the action.
 func inviteForm() IsComponent {
-	form := Form().Action("/").Method(GetFormMethod).Element().Style(formStyle...)
-	form.Children(
+	return Form(
 		Label(Div(
 			Text("Email address"),
 			HtmlInput().Type(EmailInputType).Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),
@@ -19,6 +17,5 @@ func inviteForm() IsComponent {
 			).Name("role").Element().Style(inputStyle...),
 		).Element().Style(fieldStyle...)),
 		Button(Text("Send invitation")).Type(ButtonTypeSubmit).Element().Style(buttonStyle...),
-	)
-	return form
+	).Action("/").Method(GetFormMethod).Element().Style(formStyle...)
 }
