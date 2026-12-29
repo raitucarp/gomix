@@ -182,9 +182,17 @@ func PageAt(path LocationPath, params ...AppParam) AppParam {
 	}
 }
 
+// Theme styles every page with newTheme. Given to PageAt, it styles that
+// page alone, as PageTheme does, and leaves the app's theme as it is.
 func Theme(newTheme *theme.Theme) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return WebScope, func(params ...any) {
+			if len(params) > 0 {
+				if page, ok := params[0].(*Page); ok {
+					page.theme = newTheme
+					return
+				}
+			}
 			app.web.theme = newTheme
 		}
 	}
