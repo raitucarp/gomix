@@ -1,0 +1,12 @@
+Weather Icons
+=============
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Weather Icons
+Source:  https://github.com/erikflowers/weather-icons (version 2.0.12)
+Website: https://erikflowers.github.io/weather-icons/
+Authors: Lukas Bischoff (original icon designs), Erik Flowers (icon art from v1.1)
+License: SIL OFL 1.1 (SPDX: OFL-1.1); see LICENSE
+
+The SVG files are unmodified copies of upstream svg/.

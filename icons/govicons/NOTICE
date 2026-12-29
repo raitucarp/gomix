@@ -1,0 +1,11 @@
+Gov Icons
+=========
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Gov Icons by 540 (http://540.co)
+Source:  https://github.com/540co/govicons (version 1.6.0)
+License: SIL OFL 1.1 for the icons (SPDX: OFL-1.1); see LICENSE
+
+The SVG files are unmodified copies of upstream SVGs. Upstream does not
+publish a copyright line.
