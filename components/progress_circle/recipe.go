@@ -1,0 +1,40 @@
+package progress_circle
+
+// recipe is the progress circle's default look. Apps can extend it.
+var recipe = NewRecipe("progress-circle",
+	RecipeBase(
+		RootStyle(InlineFlex(), ItemsCenter(), Gap(2)),
+		PartStyle(partCircle, Relative(), InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone()),
+		PartStyle(partSvg,
+			WFull(), HFull(),
+			In(SelectorParam("[data-state=indeterminate]"), AnimateSpin()),
+		),
+		PartStyle(partTrack, StrokeColor(TokenBgMuted)),
+		PartStyle(partRange, StrokeColor(TokenPaletteSolid), Transition(), Duration(300)),
+		PartStyle(partValueText, Absolute(), FontMedium(), TextColor(TokenFg), TabularNums()),
+		PartStyle(partLabel, FontMedium(), TextColor(TokenFg)),
+	),
+
+	RecipeVariant(KeySize, string(SizeXs),
+		RootStyle(TextXs()), PartStyle(partCircle, W(6), H(6)), PartStyle(partSvg, Stroke(14)),
+		PartStyle(partValueText, Hidden()),
+	),
+	RecipeVariant(KeySize, string(SizeSm),
+		RootStyle(TextXs()), PartStyle(partCircle, W(8), H(8)), PartStyle(partSvg, Stroke(12)),
+		PartStyle(partValueText, TextSizeBy(Rem(0.5))),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		RootStyle(TextSm()), PartStyle(partCircle, W(10), H(10)), PartStyle(partSvg, Stroke(10)),
+		PartStyle(partValueText, TextSizeBy(Rem(0.625))),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		RootStyle(TextSm()), PartStyle(partCircle, W(12), H(12)), PartStyle(partSvg, Stroke(10)),
+		PartStyle(partValueText, TextXs()),
+	),
+	RecipeVariant(KeySize, string(SizeXl),
+		RootStyle(TextBase()), PartStyle(partCircle, W(16), H(16)), PartStyle(partSvg, Stroke(9)),
+		PartStyle(partValueText, TextSm()),
+	),
+
+	RecipeDefault(KeySize, string(SizeMd)),
+)
