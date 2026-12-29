@@ -2947,11 +2947,11 @@ var (
 	SplitterPanel                  = splitter.Panel
 	SplitterResizeTrigger          = splitter.ResizeTrigger
 	Stack                          = stack.Root
+	ComponentsStat                 = stat.Root
 	StatDownIndicator              = stat.DownIndicator
 	StatGroup                      = stat.Group
 	StatHelpText                   = stat.HelpText
 	StatLabel                      = stat.Label
-	StatStat                       = stat.Root
 	StatUpIndicator                = stat.UpIndicator
 	StatValue                      = stat.Value
 	StatValueText                  = stat.ValueText

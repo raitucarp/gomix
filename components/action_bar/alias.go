@@ -17,6 +17,7 @@ type (
 	Comp                         = components.Comp
 	IsComponent                  = components.IsComponent
 	PageStyler                   = components.PageStyler
+	BehaviorPlacement            = behavior.Placement
 	CollectionOptions            = behavior.CollectionOptions
 	ComponentBinding             = behavior.ComponentBinding
 	ComponentData                = behavior.ComponentData
@@ -43,6 +44,7 @@ type (
 	RecipeOption                 = ui.RecipeOption
 	Token                        = ui.Token
 	UiOrientation                = ui.Orientation
+	UiPlacement                  = ui.Placement
 	VariantKey                   = ui.VariantKey
 	AnchorRel                    = element.AnchorRel
 	AnchorTarget                 = element.AnchorTarget
@@ -302,6 +304,9 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiPlacementBottom                               = ui.PlacementBottom
+	UiPlacementBottomEnd                            = ui.PlacementBottomEnd
+	UiPlacementBottomStart                          = ui.PlacementBottomStart
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -2838,6 +2843,7 @@ var (
 	CssLeft                        = styles.Left
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssSelection                   = styles.Selection
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor

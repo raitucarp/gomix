@@ -3,7 +3,7 @@
 package icon
 
 var _ = registerIcons("icomoon-free", 343068, []GalleryIcon{
-	{"Im500Px", ImIm500Px},
+	{"Im500Px", Im500Px},
 	{"ImAccessibility", ImAccessibility},
 	{"ImAddressBook", ImAddressBook},
 	{"ImAidKit", ImAidKit},

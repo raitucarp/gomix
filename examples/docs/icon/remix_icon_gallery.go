@@ -3,10 +3,10 @@
 package icon
 
 var _ = registerIcons("remix-icon", 1895578, []GalleryIcon{
-	{"Ri24HoursFill", RiRi24HoursFill},
-	{"Ri24HoursLine", RiRi24HoursLine},
-	{"Ri4KFill", RiRi4KFill},
-	{"Ri4KLine", RiRi4KLine},
+	{"Ri24HoursFill", Ri24HoursFill},
+	{"Ri24HoursLine", Ri24HoursLine},
+	{"Ri4KFill", Ri4KFill},
+	{"Ri4KLine", Ri4KLine},
 	{"RiAB", RiAB},
 	{"RiAccessibilityFill", RiAccessibilityFill},
 	{"RiAccessibilityLine", RiAccessibilityLine},

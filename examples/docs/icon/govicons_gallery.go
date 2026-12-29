@@ -3,9 +3,9 @@
 package icon
 
 var _ = registerIcons("govicons", 133582, []GalleryIcon{
-	{"Gvi18F", GviGvi18F},
-	{"Gvi540", GviGvi540},
-	{"Gvi540Fedapi", GviGvi540Fedapi},
+	{"Gvi18F", Gvi18F},
+	{"Gvi540", Gvi540},
+	{"Gvi540Fedapi", Gvi540Fedapi},
 	{"GviAirplane", GviAirplane},
 	{"GviAmbulance", GviAmbulance},
 	{"GviAmmo", GviAmmo},

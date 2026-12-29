@@ -303,6 +303,10 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiSizeMd                                        = ui.SizeMd
+	UiSizeMedium                                    = ui.SizeMedium
+	UiSizeSm                                        = ui.SizeSm
+	UiSizeSmall                                     = ui.SizeSmall
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -885,9 +889,12 @@ var (
 	Head                           = element.Head
 	Hr                             = element.Hr
 	Html                           = element.Html
+	HtmlBody                       = element.Body
+	HtmlHeader                     = element.Header
 	HtmlMenu                       = element.Menu
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
+	HtmlTitle                      = element.Title
 	I                              = element.I
 	Iframe                         = element.Iframe
 	Img                            = element.Img
@@ -2831,10 +2838,12 @@ var (
 	ContrastMore                   = styles.ContrastMore
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
+	CssContent                     = styles.Content
 	CssData                        = styles.Data
 	CssLeft                        = styles.Left
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssSize                        = styles.Size
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor

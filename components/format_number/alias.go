@@ -109,6 +109,7 @@ type (
 	RatioValue                   = value.RatioValue
 	RgbaColor                    = value.RgbaColor
 	Value                        = value.Value
+	ValueUnit[T value.Numeric]   = value.Unit[T]
 )
 
 const (
@@ -891,6 +892,7 @@ var (
 	Hr                             = element.Hr
 	Html                           = element.Html
 	HtmlMenu                       = element.Menu
+	HtmlMeter                      = element.Meter
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
 	I                              = element.I
@@ -6013,6 +6015,7 @@ var (
 	ValueBlur                      = value.Blur
 	ValueBrightness                = value.Brightness
 	ValueContrast                  = value.Contrast
+	ValuePercent                   = value.Percent
 	ValueSmall                     = value.Small
 	XLarge                         = value.XLarge
 	XSmall                         = value.XSmall
