@@ -197,3 +197,10 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		}
 	}
 }
+
+func TestUnsubmittedCalendarHasNoHiddenInput(t *testing.T) {
+	html := march().DefaultValue(date(time.March, 5)).Unsubmitted().Element().Render()
+	if strings.Contains(html, `type="hidden"`) || strings.Contains(html, `x-bind="hiddenInputs"`) {
+		t.Errorf("unsubmitted calendar still submits:\n%s", html)
+	}
+}
