@@ -24,7 +24,7 @@ func palettes() IsComponent {
 }
 
 func paletteSwatches() IsComponent {
-	row := Div().Element().Style(Flex(), Gap(3))
+	row := Div().Element().Style(CssFlex(), Gap(3))
 	for _, palette := range []Palette{PaletteBlue, PaletteGreen, PaletteOrange, PalettePink, PaletteYellow} {
 		swatch := Div(Text(string(palette))).Element().Style(
 			BgColor(TokenPaletteSolid),
