@@ -123,7 +123,7 @@ func (picker *RootComponent) update() {
 // input renders one segmented date input: the date, or a range's start
 // or end.
 func (picker *RootComponent) input(part string, name string, index int) *DateInputRootComponent {
-	input := DateInput(picker.name+"-"+part).Order(DateInputOrder(picker.order)).Unsubmitted().
+	input := DateInput(picker.name + "-" + part).Order(DateInputOrder(picker.order)).Unsubmitted().
 		Variant(DateInputVariant(picker.variant)).Size(DateInputSize(picker.size))
 	if picker.label != "" {
 		name = picker.label + ", " + strings.ToLower(name[:1]) + name[1:]
