@@ -9,6 +9,7 @@ import (
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
 	blockquote "github.com/raitucarp/gomix/components/blockquote"
 	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
+	calendar "github.com/raitucarp/gomix/components/calendar"
 	carousel "github.com/raitucarp/gomix/components/carousel"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
@@ -17,6 +18,10 @@ import (
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
 	collapsible "github.com/raitucarp/gomix/components/collapsible"
+	combobox "github.com/raitucarp/gomix/components/combobox"
+	command "github.com/raitucarp/gomix/components/command"
+	dateinput "github.com/raitucarp/gomix/components/date_input"
+	datepicker "github.com/raitucarp/gomix/components/date_picker"
 	dialog "github.com/raitucarp/gomix/components/dialog"
 	drawer "github.com/raitucarp/gomix/components/drawer"
 	em "github.com/raitucarp/gomix/components/em"
@@ -34,6 +39,7 @@ import (
 	link "github.com/raitucarp/gomix/components/link"
 	link_overlay "github.com/raitucarp/gomix/components/link_overlay"
 	list "github.com/raitucarp/gomix/components/list"
+	listbox "github.com/raitucarp/gomix/components/listbox"
 	mark "github.com/raitucarp/gomix/components/mark"
 	menu "github.com/raitucarp/gomix/components/menu"
 	native_select "github.com/raitucarp/gomix/components/native_select"
@@ -46,6 +52,7 @@ import (
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
 	radiomark "github.com/raitucarp/gomix/components/radiomark"
+	selectbox "github.com/raitucarp/gomix/components/select"
 	show "github.com/raitucarp/gomix/components/show"
 	skipnav "github.com/raitucarp/gomix/components/skip_nav"
 	steps "github.com/raitucarp/gomix/components/steps"
@@ -57,6 +64,7 @@ import (
 	toggle_tip "github.com/raitucarp/gomix/components/toggle_tip"
 	tooltip "github.com/raitucarp/gomix/components/tooltip"
 	tour "github.com/raitucarp/gomix/components/tour"
+	treeview "github.com/raitucarp/gomix/components/tree_view"
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
@@ -103,6 +111,10 @@ type (
 	BreadcrumbRootComponent            = breadcrumb.RootComponent
 	BreadcrumbSize                     = breadcrumb.Size
 	BreadcrumbVariant                  = breadcrumb.Variant
+	CalendarLocale                     = calendar.Locale
+	CalendarRootComponent              = calendar.RootComponent
+	CalendarSize                       = calendar.Size
+	CalendarVariant                    = calendar.Variant
 	CarouselItemComponent              = carousel.ItemComponent
 	CarouselRootComponent              = carousel.RootComponent
 	CheckboxGroupComponent             = checkbox.GroupComponent
@@ -131,6 +143,33 @@ type (
 	CollapsibleIndicatorComponent      = collapsible.IndicatorComponent
 	CollapsibleRootComponent           = collapsible.RootComponent
 	CollapsibleTriggerComponent        = collapsible.TriggerComponent
+	ComboboxEntry                      = combobox.Entry
+	ComboboxFilter                     = combobox.Filter
+	ComboboxItemComponent              = combobox.ItemComponent
+	ComboboxItemGroupComponent         = combobox.ItemGroupComponent
+	ComboboxRemoteOptions              = combobox.RemoteOptions
+	ComboboxRootComponent              = combobox.RootComponent
+	ComboboxSize                       = combobox.Size
+	ComboboxVariant                    = combobox.Variant
+	CommandEntry                       = command.Entry
+	CommandFilter                      = command.Filter
+	CommandItemComponent               = command.ItemComponent
+	CommandItemGroupComponent          = command.ItemGroupComponent
+	CommandModalComponent              = command.ModalComponent
+	CommandModalTriggerComponent       = command.ModalTriggerComponent
+	CommandRootComponent               = command.RootComponent
+	CommandSeparatorComponent          = command.SeparatorComponent
+	CommandSize                        = command.Size
+	CommandVariant                     = command.Variant
+	DateInputOrder                     = dateinput.Order
+	DateInputRootComponent             = dateinput.RootComponent
+	DateInputSize                      = dateinput.Size
+	DateInputVariant                   = dateinput.Variant
+	DatePickerOrder                    = datepicker.Order
+	DatePickerPreset                   = datepicker.Preset
+	DatePickerRootComponent            = datepicker.RootComponent
+	DatePickerSize                     = datepicker.Size
+	DatePickerVariant                  = datepicker.Variant
 	DialogActionTriggerComponent       = dialog.ActionTriggerComponent
 	DialogActionVariant                = dialog.ActionVariant
 	DialogBackdropComponent            = dialog.BackdropComponent
@@ -233,6 +272,12 @@ type (
 	ListItemComponent                  = list.ItemComponent
 	ListMarkerStyle                    = list.MarkerStyle
 	ListRootComponent                  = list.RootComponent
+	ListboxEntry                       = listbox.Entry
+	ListboxItemComponent               = listbox.ItemComponent
+	ListboxItemGroupComponent          = listbox.ItemGroupComponent
+	ListboxRootComponent               = listbox.RootComponent
+	ListboxSize                        = listbox.Size
+	ListboxVariant                     = listbox.Variant
 	MarkRootComponent                  = mark.RootComponent
 	MarkVariant                        = mark.Variant
 	MenuCheckboxItemComponent          = menu.CheckboxItemComponent
@@ -298,6 +343,12 @@ type (
 	RadiomarkRootComponent             = radiomark.RootComponent
 	RadiomarkSize                      = radiomark.Size
 	RadiomarkVariant                   = radiomark.Variant
+	SelectEntry                        = selectbox.Entry
+	SelectItemComponent                = selectbox.ItemComponent
+	SelectItemGroupComponent           = selectbox.ItemGroupComponent
+	SelectRootComponent                = selectbox.RootComponent
+	SelectSize                         = selectbox.Size
+	SelectVariant                      = selectbox.Variant
 	ShowRootComponent                  = show.RootComponent
 	ShowScopeComponent                 = show.ScopeComponent
 	ShowState                          = show.State
@@ -349,6 +400,10 @@ type (
 	TourStepComponent                  = tour.StepComponent
 	TourTitleComponent                 = tour.TitleComponent
 	TourTriggerComponent               = tour.TriggerComponent
+	TreeViewItemComponent              = treeview.ItemComponent
+	TreeViewRootComponent              = treeview.RootComponent
+	TreeViewSize                       = treeview.Size
+	TreeViewVariant                    = treeview.Variant
 	ComponentSize                      = ui.ComponentSize
 	GlyphIcon                          = ui.GlyphIcon
 	GlyphName                          = ui.GlyphName
@@ -463,6 +518,15 @@ const (
 	BreadcrumbSizeSm                                = breadcrumb.SizeSm
 	BreadcrumbSizeSmall                             = breadcrumb.SizeSmall
 	BreadcrumbUnderlined                            = breadcrumb.Underlined
+	CalendarOutline                                 = calendar.Outline
+	CalendarSizeLarge                               = calendar.SizeLarge
+	CalendarSizeLg                                  = calendar.SizeLg
+	CalendarSizeMd                                  = calendar.SizeMd
+	CalendarSizeMedium                              = calendar.SizeMedium
+	CalendarSizeSm                                  = calendar.SizeSm
+	CalendarSizeSmall                               = calendar.SizeSmall
+	CalendarSolid                                   = calendar.Solid
+	CalendarSubtle                                  = calendar.Subtle
 	CheckboxOutline                                 = checkbox.Outline
 	CheckboxSizeExtraSmall                          = checkbox.SizeExtraSmall
 	CheckboxSizeLarge                               = checkbox.SizeLarge
@@ -532,6 +596,60 @@ const (
 	CodeBlockSizeSm                                 = code_block.SizeSm
 	CodeBlockSizeSmall                              = code_block.SizeSmall
 	CodeBlockSubtle                                 = code_block.Subtle
+	ComboboxFilterContains                          = combobox.FilterContains
+	ComboboxFilterStartsWith                        = combobox.FilterStartsWith
+	ComboboxFilterWords                             = combobox.FilterWords
+	ComboboxFlushed                                 = combobox.Flushed
+	ComboboxOutline                                 = combobox.Outline
+	ComboboxSizeExtraSmall                          = combobox.SizeExtraSmall
+	ComboboxSizeLarge                               = combobox.SizeLarge
+	ComboboxSizeLg                                  = combobox.SizeLg
+	ComboboxSizeMd                                  = combobox.SizeMd
+	ComboboxSizeMedium                              = combobox.SizeMedium
+	ComboboxSizeSm                                  = combobox.SizeSm
+	ComboboxSizeSmall                               = combobox.SizeSmall
+	ComboboxSizeXs                                  = combobox.SizeXs
+	ComboboxSubtle                                  = combobox.Subtle
+	CommandElevated                                 = command.Elevated
+	CommandFilterContains                           = command.FilterContains
+	CommandFilterStartsWith                         = command.FilterStartsWith
+	CommandFilterWords                              = command.FilterWords
+	CommandOutline                                  = command.Outline
+	CommandPlain                                    = command.Plain
+	CommandSizeLarge                                = command.SizeLarge
+	CommandSizeLg                                   = command.SizeLg
+	CommandSizeMd                                   = command.SizeMd
+	CommandSizeMedium                               = command.SizeMedium
+	CommandSizeSm                                   = command.SizeSm
+	CommandSizeSmall                                = command.SizeSmall
+	DateInputDayMonthYear                           = dateinput.DayMonthYear
+	DateInputFlushed                                = dateinput.Flushed
+	DateInputMonthDayYear                           = dateinput.MonthDayYear
+	DateInputOutline                                = dateinput.Outline
+	DateInputSizeExtraSmall                         = dateinput.SizeExtraSmall
+	DateInputSizeLarge                              = dateinput.SizeLarge
+	DateInputSizeLg                                 = dateinput.SizeLg
+	DateInputSizeMd                                 = dateinput.SizeMd
+	DateInputSizeMedium                             = dateinput.SizeMedium
+	DateInputSizeSm                                 = dateinput.SizeSm
+	DateInputSizeSmall                              = dateinput.SizeSmall
+	DateInputSizeXs                                 = dateinput.SizeXs
+	DateInputSubtle                                 = dateinput.Subtle
+	DateInputYearMonthDay                           = dateinput.YearMonthDay
+	DatePickerDayMonthYear                          = datepicker.DayMonthYear
+	DatePickerFlushed                               = datepicker.Flushed
+	DatePickerMonthDayYear                          = datepicker.MonthDayYear
+	DatePickerOutline                               = datepicker.Outline
+	DatePickerSizeExtraSmall                        = datepicker.SizeExtraSmall
+	DatePickerSizeLarge                             = datepicker.SizeLarge
+	DatePickerSizeLg                                = datepicker.SizeLg
+	DatePickerSizeMd                                = datepicker.SizeMd
+	DatePickerSizeMedium                            = datepicker.SizeMedium
+	DatePickerSizeSm                                = datepicker.SizeSm
+	DatePickerSizeSmall                             = datepicker.SizeSmall
+	DatePickerSizeXs                                = datepicker.SizeXs
+	DatePickerSubtle                                = datepicker.Subtle
+	DatePickerYearMonthDay                          = datepicker.YearMonthDay
 	DialogPlacementCenter                           = dialog.PlacementCenter
 	DialogPlacementTop                              = dialog.PlacementTop
 	DialogScrollBehaviorInside                      = dialog.ScrollBehaviorInside
@@ -785,6 +903,15 @@ const (
 	ListMarkerSquare                                = list.MarkerSquare
 	ListMarkerUpperAlpha                            = list.MarkerUpperAlpha
 	ListMarkerUpperRoman                            = list.MarkerUpperRoman
+	ListboxPlain                                    = listbox.Plain
+	ListboxSizeLarge                                = listbox.SizeLarge
+	ListboxSizeLg                                   = listbox.SizeLg
+	ListboxSizeMd                                   = listbox.SizeMd
+	ListboxSizeMedium                               = listbox.SizeMedium
+	ListboxSizeSm                                   = listbox.SizeSm
+	ListboxSizeSmall                                = listbox.SizeSmall
+	ListboxSolid                                    = listbox.Solid
+	ListboxSubtle                                   = listbox.Subtle
 	MarkPlain                                       = mark.Plain
 	MarkSolid                                       = mark.Solid
 	MarkSubtle                                      = mark.Subtle
@@ -886,6 +1013,17 @@ const (
 	RadiomarkSizeXs                                 = radiomark.SizeXs
 	RadiomarkSolid                                  = radiomark.Solid
 	RadiomarkSubtle                                 = radiomark.Subtle
+	SelectGhost                                     = selectbox.Ghost
+	SelectOutline                                   = selectbox.Outline
+	SelectSizeExtraSmall                            = selectbox.SizeExtraSmall
+	SelectSizeLarge                                 = selectbox.SizeLarge
+	SelectSizeLg                                    = selectbox.SizeLg
+	SelectSizeMd                                    = selectbox.SizeMd
+	SelectSizeMedium                                = selectbox.SizeMedium
+	SelectSizeSm                                    = selectbox.SizeSm
+	SelectSizeSmall                                 = selectbox.SizeSmall
+	SelectSizeXs                                    = selectbox.SizeXs
+	SelectSubtle                                    = selectbox.Subtle
 	SkipNavDefaultTarget                            = skipnav.DefaultTarget
 	StepsSizeLarge                                  = steps.SizeLarge
 	StepsSizeLg                                     = steps.SizeLg
@@ -989,6 +1127,14 @@ const (
 	TourSizeMedium                                  = tour.SizeMedium
 	TourSizeSm                                      = tour.SizeSm
 	TourSizeSmall                                   = tour.SizeSmall
+	TreeViewSizeExtraSmall                          = treeview.SizeExtraSmall
+	TreeViewSizeMd                                  = treeview.SizeMd
+	TreeViewSizeMedium                              = treeview.SizeMedium
+	TreeViewSizeSm                                  = treeview.SizeSm
+	TreeViewSizeSmall                               = treeview.SizeSmall
+	TreeViewSizeXs                                  = treeview.SizeXs
+	TreeViewSolid                                   = treeview.Solid
+	TreeViewSubtle                                  = treeview.Subtle
 	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
@@ -1619,6 +1765,13 @@ var (
 	BreadcrumbEllipsis           = breadcrumb.Ellipsis
 	BreadcrumbItem               = breadcrumb.Item
 	BreadcrumbLink               = breadcrumb.Link
+	Calendar                     = calendar.Root
+	CalendarEnglish              = calendar.English
+	CalendarFrench               = calendar.French
+	CalendarGerman               = calendar.German
+	CalendarIndonesian           = calendar.Indonesian
+	CalendarJapanese             = calendar.Japanese
+	CalendarSpanish              = calendar.Spanish
 	Carousel                     = carousel.Root
 	CarouselItem                 = carousel.Item
 	Checkbox                     = checkbox.Root
@@ -1636,6 +1789,17 @@ var (
 	CollapsibleContent           = collapsible.Content
 	CollapsibleIndicator         = collapsible.Indicator
 	CollapsibleTrigger           = collapsible.Trigger
+	Combobox                     = combobox.Root
+	ComboboxItem                 = combobox.Item
+	ComboboxItemGroup            = combobox.ItemGroup
+	Command                      = command.Root
+	CommandItem                  = command.Item
+	CommandItemGroup             = command.ItemGroup
+	CommandModal                 = command.Modal
+	CommandModalTrigger          = command.ModalTrigger
+	CommandSeparator             = command.Separator
+	DateInput                    = dateinput.Root
+	DatePicker                   = datepicker.Root
 	Dialog                       = dialog.Root
 	DialogActionTrigger          = dialog.ActionTrigger
 	DialogBackdrop               = dialog.DialogBackdrop
@@ -1699,6 +1863,9 @@ var (
 	LinkOverlayBox               = link_overlay.Box
 	List                         = list.Root
 	ListItem                     = list.Item
+	Listbox                      = listbox.Root
+	ListboxItem                  = listbox.Item
+	ListboxItemGroup             = listbox.ItemGroup
 	Mark                         = mark.Root
 	Menu                         = menu.Root
 	MenuCheckboxItem             = menu.CheckboxItem
@@ -1743,6 +1910,9 @@ var (
 	RadioCardGroup               = radio_card.Group
 	RadioCardLabel               = radio_card.Label
 	Radiomark                    = radiomark.Root
+	Select                       = selectbox.Root
+	SelectItem                   = selectbox.Item
+	SelectItemGroup              = selectbox.ItemGroup
 	Show                         = show.Root
 	ShowScope                    = show.Scope
 	ShowToggle                   = show.Toggle
@@ -1776,6 +1946,8 @@ var (
 	TourStep                     = tour.Step
 	TourTitle                    = tour.Title
 	TourTrigger                  = tour.Trigger
+	TreeView                     = treeview.Root
+	TreeViewItem                 = treeview.Item
 	NewRecipe                    = ui.NewRecipe
 	OutlineWidth                 = ui.OutlineWidth
 	PaletteTokens                = ui.PaletteTokens
@@ -1866,6 +2038,7 @@ var (
 	HtmlLink                     = element.Link
 	HtmlMark                     = element.Mark
 	HtmlMenu                     = element.Menu
+	HtmlSelect                   = element.Select
 	HtmlStyle                    = element.Style
 	I                            = element.I
 	Iframe                       = element.Iframe
@@ -1899,7 +2072,6 @@ var (
 	Script                       = element.Script
 	Search                       = element.Search
 	Section                      = element.Section
-	Select                       = element.Select
 	Small                        = element.Small
 	Source                       = element.Source
 	Span                         = element.Span
@@ -2084,6 +2256,7 @@ var (
 	AnyPointerFine               = styles.AnyPointerFine
 	AnyPointerNone               = styles.AnyPointerNone
 	AppearanceAuto               = styles.AppearanceAuto
+	AppearanceBaseSelect         = styles.AppearanceBaseSelect
 	AppearanceNone               = styles.AppearanceNone
 	ApplyStyle                   = styles.ApplyStyle
 	Aria                         = styles.Aria
@@ -5255,6 +5428,7 @@ var (
 	OnlyOfType                   = styles.OnlyOfType
 	Opacity                      = styles.Opacity
 	Open                         = styles.Open
+	OptionCheckmark              = styles.OptionCheckmark
 	Optional                     = styles.Optional
 	Order                        = styles.Order
 	OrderBy                      = styles.OrderBy
@@ -5884,6 +6058,8 @@ var (
 	SelectAll                    = styles.SelectAll
 	SelectAuto                   = styles.SelectAuto
 	SelectNone                   = styles.SelectNone
+	SelectPicker                 = styles.SelectPicker
+	SelectPickerIcon             = styles.SelectPickerIcon
 	SelectText                   = styles.SelectText
 	Selection                    = styles.Selection
 	SelectorParam                = styles.SelectorParam
