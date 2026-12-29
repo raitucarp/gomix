@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"go/ast"
 	"go/format"
-	"go/importer"
 	"go/parser"
 	"go/token"
 	"go/types"
@@ -43,7 +42,11 @@ func Find(directory string, output string) (string, []Shortcut, error) {
 		return "", nil, fmt.Errorf("no Go files in %s", directory)
 	}
 
-	config := types.Config{Importer: importer.ForCompiler(fileSet, "source", nil)}
+	imports, err := exportImporter(fileSet, directory, files)
+	if err != nil {
+		return "", nil, err
+	}
+	config := types.Config{Importer: imports}
 	checked, err := config.Check(files[0].Name.Name, fileSet, files, nil)
 	if err != nil {
 		return "", nil, err
