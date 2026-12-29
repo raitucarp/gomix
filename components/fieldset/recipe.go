@@ -1,0 +1,43 @@
+package fieldset
+
+// recipe is the fieldset's default look. Apps can extend it.
+var recipe = NewRecipe("fieldset",
+	RecipeBase(
+		RootStyle(Flex(), FlexCol(), WFull(), MinW(0), M(0), CssP(0), Border(Number(0))),
+		PartStyle(partLegend,
+			CssP(0), FontMedium(), TextColor(TokenFg),
+			StateDisabled(Opacity(Number(0.5))),
+			In(SelectorParam("fieldset:disabled"), Opacity(Number(0.5))),
+		),
+		PartStyle(partHelperText, TextColor(TokenFgMuted)),
+		PartStyle(partErrorText,
+			InlineFlex(), ItemsCenter(), Gap(1), FontMedium(), TextColor(TokenFgError),
+			Is(SelectorParam("[hidden]"), Hidden()),
+		),
+		PartStyle(partContent, Flex(), FlexCol(), WFull()),
+	),
+
+	RecipeVariant(KeySize, string(SizeSm),
+		RootStyle(Gap(1)),
+		PartStyle(partLegend, TextSm()),
+		PartStyle(partHelperText, TextXs()),
+		PartStyle(partErrorText, TextXs()),
+		PartStyle(partContent, Gap(3), Mt(2)),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		RootStyle(Gap(1)),
+		PartStyle(partLegend, TextSm()),
+		PartStyle(partHelperText, TextSm()),
+		PartStyle(partErrorText, TextSm()),
+		PartStyle(partContent, Gap(4), Mt(3)),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		RootStyle(Gap(1)),
+		PartStyle(partLegend, TextBase()),
+		PartStyle(partHelperText, TextBase()),
+		PartStyle(partErrorText, TextBase()),
+		PartStyle(partContent, Gap(5), Mt(4)),
+	),
+
+	RecipeDefault(KeySize, string(SizeMd)),
+)

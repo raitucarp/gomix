@@ -1,0 +1,71 @@
+package radio
+
+// recipe is the radio group's default look. Apps can extend it. The base
+// styles are the solid variant, so a radio drawn outside a group still
+// looks right.
+var recipe = NewRecipe("radio",
+	RecipeBase(
+		RootStyle(
+			Flex(), FlexCol(), Gap(3),
+			CssData(SelectorParam("orientation=horizontal"), FlexRow(), FlexWrap(), GapX(6)),
+		),
+		PartStyle(partItem,
+			Relative(), InlineFlex(), ItemsCenter(), Gap(2), CursorPointer(), SelectNone(), AlignMiddle(), TextSm(),
+			Has(SelectorParam(":disabled"), Opacity(Number(0.5)), CursorNotAllowed()),
+		),
+		PartStyle(partControl,
+			Relative(), InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(), W(5), H(5),
+			Border(), Rounded(ValuePx(9999)), TransitionColors(), BorderColor(TokenBorderEmphasized),
+			Has(SelectorParam(":focus-visible"), OutlineSolid(), OutlineWidth(2), OutlineOffset(), OutlineColor(TokenPaletteFocusRing)),
+			Has(SelectorParam(":checked"), BgColor(TokenPaletteSolid), BorderColor(TokenPaletteSolid), TextColor(TokenPaletteContrast)),
+		),
+		PartStyle(partInput,
+			Absolute(), Inset(0), Z(1), M(0), WFull(), HFull(), AppearanceNone(), Opacity(Number(0)), CursorPointer(),
+			Disabled(CursorNotAllowed()),
+		),
+		PartStyle(partIndicator,
+			Hidden(), WFraction(0.4), HFraction(0.4), FillCurrent(), PointerEventsNone(),
+			In(SelectorParam(".gomix-radio__control:has(> :checked)"), Block()),
+		),
+		PartStyle(partLabel, TextColor(TokenFg)),
+	),
+
+	RecipeVariant(KeyVariant, string(Solid)),
+	RecipeVariant(KeyVariant, string(Outline),
+		PartStyle(partControl,
+			BorderColor(TokenBorder),
+			Has(SelectorParam(":checked"), BgTransparent(), BorderColor(TokenPaletteSolid), TextColor(TokenPaletteSolid)),
+		),
+	),
+	RecipeVariant(KeyVariant, string(Subtle),
+		PartStyle(partControl,
+			BgColor(TokenPaletteMuted), BorderColor(TokenPaletteMuted),
+			Has(SelectorParam(":checked"), BgColor(TokenPaletteMuted), BorderColor(TokenPaletteMuted), TextColor(TokenPaletteFg)),
+		),
+	),
+
+	RecipeVariant(KeySize, string(SizeXs),
+		PartStyle(partItem, Gap(1), TextXs()),
+		PartStyle(partControl, W(3), H(3)),
+	),
+	RecipeVariant(KeySize, string(SizeSm),
+		PartStyle(partItem, Gap(2), TextSm()),
+		PartStyle(partControl, W(4), H(4)),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		PartStyle(partItem, Gap(2), TextSm()),
+		PartStyle(partControl, W(5), H(5)),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		PartStyle(partItem, Gap(3), TextBase()),
+		PartStyle(partControl, W(6), H(6)),
+	),
+
+	// Invalid, after the variants so it wins over their border colour.
+	RecipeCompound(map[VariantKey]string{},
+		PartStyle(partControl, In(SelectorParam(".gomix-radio[aria-invalid=true]"), BorderColor(TokenBorderError))),
+	),
+
+	RecipeDefault(KeyVariant, string(Solid)),
+	RecipeDefault(KeySize, string(SizeMd)),
+)
