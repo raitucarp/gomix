@@ -1,0 +1,18 @@
+Codicons (VS Code icons)
+========================
+
+This directory embeds SVG icons from a third-party project.
+
+Project:   Codicons, the Visual Studio Code icon font
+Source:    https://github.com/microsoft/vscode-codicons (tag v0.0.41)
+Copyright: Microsoft Corporation
+License:   CC BY 4.0 for icons (SPDX: CC-BY-4.0); see LICENSE
+
+Attribution (CC BY 4.0, section 3(a)):
+
+  Icons: Codicons by Microsoft Corporation
+  (https://github.com/microsoft/vscode-codicons), licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+The SVG files are unmodified copies of upstream src/icons/. This set is not
+related to the "vscode-icons" file-icon extension project.

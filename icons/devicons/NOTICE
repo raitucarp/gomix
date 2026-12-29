@@ -1,0 +1,13 @@
+Devicons
+========
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Devicons
+Source:  https://github.com/vorillaz/devicons (legacy "master" branch, version 1.8.0)
+Author:  Theodore Vorillas
+License: MIT (SPDX: MIT), as stated in the upstream README; see LICENSE
+
+The SVG files are unmodified copies of upstream !SVG/ (version 1.8.0).
+The icons depict logos that are trademarks of their respective owners; their
+inclusion does not indicate endorsement.
