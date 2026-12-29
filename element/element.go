@@ -119,6 +119,13 @@ func (e *HtmlElement) AddAttributeBool(key string) {
 	}
 }
 
+// RemoveAttribute removes an attribute, if the element has it.
+func (e *HtmlElement) RemoveAttribute(key string) {
+	e.node.Attr = slices.DeleteFunc(e.node.Attr, func(attr html.Attribute) bool {
+		return key == attr.Key
+	})
+}
+
 func (e *HtmlElement) GetAttribute(key string) string {
 	for _, attr := range e.node.Attr {
 		if attr.Key == key {
