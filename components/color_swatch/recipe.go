@@ -24,7 +24,7 @@ var recipe = NewRecipe("color-swatch",
 
 	RecipeVariant(keyShape, string(Square), RootStyle(RoundedNone(), After(RoundedNone()))),
 	RecipeVariant(keyShape, string(Rounded), RootStyle(RoundedSm(), After(RoundedSm()))),
-	RecipeVariant(keyShape, string(Circle), RootStyle(RoundedFull(), After(RoundedFull()))),
+	RecipeVariant(keyShape, string(Circle), RootStyle(append(circle, After(circle...))...)),
 
 	RecipeDefault(KeySize, string(SizeMd)),
 	RecipeDefault(keyShape, string(Rounded)),
