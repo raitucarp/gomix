@@ -1,0 +1,150 @@
+package tabs
+
+import (
+	"hash/fnv"
+	"strconv"
+	"strings"
+)
+
+// RootComponent is a set of tabs: the element that holds the tab list and
+// the panels, and which tab is selected.
+type RootComponent struct {
+	element  *HtmlElement
+	list     *ListComponent
+	contents []*ContentComponent
+	options  tabsOptions
+}
+
+// Root renders tabs. The first tab that is not disabled is selected until
+// DefaultValue chooses another.
+func Root(list *ListComponent, contents ...*ContentComponent) *RootComponent {
+	tabs := &RootComponent{element: Div().Element(), list: list, contents: contents}
+	recipe.Part(tabs.element, RootPart)
+	Controllable(tabs.element, "value")
+	tabs.element.Children(list.element)
+	for _, content := range contents {
+		tabs.element.Children(content.element)
+	}
+	for _, trigger := range list.triggers {
+		if !trigger.disabled {
+			tabs.options.Value = trigger.value
+			break
+		}
+	}
+	tabs.identify(baseID(list.triggers))
+	tabs.update()
+	return tabs
+}
+
+// baseID names the tabs' elements. It is derived from the tab values, so it
+// is stable across renders; ID sets it when two tabs on a page share their
+// values.
+func baseID(triggers []*TriggerComponent) string {
+	values := make([]string, len(triggers))
+	for index, trigger := range triggers {
+		values[index] = trigger.value
+	}
+	hash := fnv.New32a()
+	hash.Write([]byte(strings.Join(values, "\x00")))
+	return "gomix-tabs-" + strconv.FormatUint(uint64(hash.Sum32()), 36)
+}
+
+// identify links each tab and its panel by id.
+func (tabs *RootComponent) identify(base string) {
+	for _, trigger := range tabs.list.triggers {
+		trigger.element.AddAttribute("id", base+"-trigger-"+trigger.value)
+		trigger.element.Aria("controls", base+"-content-"+trigger.value)
+	}
+	for _, content := range tabs.contents {
+		content.element.AddAttribute("id", base+"-content-"+content.value)
+		content.element.Aria("labelledby", base+"-trigger-"+content.value)
+	}
+}
+
+// update renders the selected tab and its panel, and the behaviour's
+// options, so the page is right before any script runs.
+func (tabs *RootComponent) update() {
+	for _, trigger := range tabs.list.triggers {
+		selected := trigger.value == tabs.options.Value
+		trigger.element.Aria("selected", strconv.FormatBool(selected))
+		if selected {
+			trigger.element.AddAttributeBool("data-selected")
+			trigger.element.AddAttribute("tabindex", "0")
+		} else {
+			trigger.element.RemoveAttribute("data-selected")
+			trigger.element.AddAttribute("tabindex", "-1")
+		}
+	}
+	for _, content := range tabs.contents {
+		if content.value == tabs.options.Value {
+			content.element.RemoveAttribute("hidden")
+			content.element.AddAttributeBool("data-selected")
+		} else {
+			content.element.AddAttributeBool("hidden")
+			content.element.RemoveAttribute("data-selected")
+		}
+	}
+	AttachData(tabs.element, tabsData, tabs.options)
+}
+
+// DefaultValue selects the tab with the given value when the page loads.
+func (tabs *RootComponent) DefaultValue(value string) *RootComponent {
+	tabs.options.Value = value
+	tabs.update()
+	return tabs
+}
+
+// ManualActivation selects a tab only when it is pressed (Enter, Space or
+// a click), not as soon as the arrow keys focus it. Use it when showing a
+// panel is slow.
+func (tabs *RootComponent) ManualActivation() *RootComponent {
+	tabs.options.Manual = true
+	tabs.update()
+	return tabs
+}
+
+// Vertical stacks the tabs in a column beside the panels; the Up and Down
+// arrow keys move between them.
+func (tabs *RootComponent) Vertical() *RootComponent {
+	recipe.Set(tabs.element, KeyOrientation, string(OrientationVertical))
+	tabs.list.element.Aria("orientation", string(OrientationVertical))
+	RovingFocus(tabs.list.element, RovingOptions{Orientation: OrientationVertical, NoTypeahead: true})
+	return tabs
+}
+
+// Fitted makes the tabs share the full width of the list.
+func (tabs *RootComponent) Fitted() *RootComponent {
+	recipe.Set(tabs.element, keyFitted, "true")
+	return tabs
+}
+
+// ID names the tabs' elements, which link each tab to its panel. Set it
+// when two tabs on one page have the same tab values.
+func (tabs *RootComponent) ID(id string) *RootComponent {
+	tabs.identify(id)
+	return tabs
+}
+
+// Variant sets the tabs' look.
+func (tabs *RootComponent) Variant(variant Variant) *RootComponent {
+	recipe.Set(tabs.element, KeyVariant, string(variant))
+	return tabs
+}
+
+// Size sets the tabs' size.
+func (tabs *RootComponent) Size(size Size) *RootComponent {
+	recipe.Set(tabs.element, KeySize, string(size))
+	return tabs
+}
+
+// Palette sets the colours of the selected tab and the focus ring.
+func (tabs *RootComponent) Palette(palette Palette) *RootComponent {
+	SetPalette(tabs.element, palette)
+	return tabs
+}
+
+// Element returns the tabs' element.
+func (tabs *RootComponent) Element() *HtmlElement { return tabs.element }
+
+// Component returns the tabs for utility styles.
+func (tabs *RootComponent) Component() *Comp { return &Comp{El: tabs.element} }
