@@ -27,46 +27,46 @@ var componentsGroup = []ComponentGroup{
 	},
 }
 
-func SidebarLink(link ComponentLink) isComponent {
+func SidebarLink(link ComponentLink) IsComponent {
 	return ListItem(
-		Link(text(link.label)).
+		Link(HtmlText(link.label)).
 			Href(link.url).
 			Component().
 			WFull().
 			Block().
-			StyleHover(bg_slate_alpha(200)).
+			StyleHover(BgSlateAlpha(200)).
 			NoUnderline().
 			P(2),
 	)
 }
 
-func ComponentNav(item ComponentLink, index int) isComponent {
+func ComponentNav(item ComponentLink, index int) IsComponent {
 	return SidebarLink(item)
 }
 
-func ToComponentGroup(group ComponentGroup, index int) isComponent {
+func ToComponentGroup(group ComponentGroup, index int) IsComponent {
 	return AccordionItem(
 		Text(group.label).Component().FontBold().P(2),
 		List().
 			Ordered(
-				ForEachComponentLink(group.links...).
+				ForEach(group.links...).
 					Map(ComponentNav),
 			).
 			Unstyled(),
 	)
 }
 
-func Sidebar() isComponent {
+func Sidebar() IsComponent {
 	return Accordion(
-		ForComponentGroup(componentsGroup...).
+		ForEach(componentsGroup...).
 			Map(ToComponentGroup),
 	).
 		Component().
-		// As(aside()).
+		// As(Aside()).
 		StyleHover(
-			overflowY_scroll(),
+			OverflowYScroll(),
 		).
-		MinWBy(rem(13)).
+		MinWBy(Rem(13)).
 		OverflowHidden().
 		HFull()
 }

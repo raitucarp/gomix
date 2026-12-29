@@ -13,6 +13,7 @@ require (
 
 require (
 	github.com/gorilla/mux v1.8.1 // indirect
+	github.com/raitucarp/gomix/addons/alpinejs v0.2.2 // indirect
 	github.com/raitucarp/gomix/icons v0.1.2 // indirect
 	github.com/tdewolff/minify/v2 v2.24.4 // indirect
 	github.com/tdewolff/parse/v2 v2.8.4 // indirect

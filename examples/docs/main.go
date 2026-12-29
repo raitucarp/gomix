@@ -1,109 +1,94 @@
 package main
 
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=addons/alpinejs,addons/htmx,addons/modern-normalize
+
 import (
 	"embed"
 	"flag"
-	"log"
-
-	"github.com/raitucarp/gomix"
-	"github.com/raitucarp/gomix/addons/alpinejs"
-	"github.com/raitucarp/gomix/components/disclosure"
 )
 
-func check(err error) {
-	if err != nil {
-		log.Fatal(err)
-	}
-}
-
 const (
-	homePath          = page_path("/")
-	componentListPath = page_path("/components/")
-	componentsPath    = page_path("/components/{component}")
-	tutorialsPath     = page_path("/tutorials")
+	homePath          = LocationPath("/")
+	componentListPath = LocationPath("/components/")
+	componentsPath    = LocationPath("/components/{component}")
+	tutorialsPath     = LocationPath("/tutorials")
 )
 
 //go:embed alpine
 var alpineGlobal embed.FS
 
-func webSetup() gomix.AppParam {
-	return web(
-		app_layout(
+func webSetup() AppParam {
+	return Web(
+		Layout(
 			AppLayout(),
 		),
-		web_addons(
-			// _htmx("2.0.7"),
-			_modern_normalize(),
-			alpinejs.CollapsePlugin("3.x.x"),
-			alpinejs.Core("3.x.x"),
-			alpinejs.GlobalsEmbed(alpineGlobal),
+		WebAddons(
+			// HtmxAddon("2.0.7"),
+			ModernNormalizeAddon(),
+			AlpineCollapsePlugin("3.x.x"),
+			AlpineCore("3.x.x"),
+			AlpineGlobalsEmbed(alpineGlobal),
 
-			disclosure.UseDisclosureComponents(),
+			UseDisclosureComponents(),
 		),
 
-		style_global(css{
-			"html": style(
-				bg_slate(950),
-				text_white(),
-				dark(
-					bg_slate(950),
-					text_white(),
+		StyleGlobal(CSS{
+			"html": Style(
+				BgSlate(950),
+				TextWhite(),
+				Dark(
+					BgSlate(950),
+					TextWhite(),
 				),
 			),
 		}),
 
-		// fragment_at(blogArticleFramentPath,
-		// 	fragment(BlogArticleFragment),
-		// ),
+		TitleTemplate("{title} | gomix Documentation"),
 
-		title_template("{title} | gomix Documentation"),
-
-		// page
-		page_at(homePath,
-			title_("Getting Started"),
-			component(HomeLayout),
+		PageAt(homePath,
+			PageTitle("Getting Started"),
+			PageComponent(HomeLayout),
 		),
-		page_at(componentListPath,
-			title_("Components Gallery"),
-			layout(ComponentsLayout),
-			component(ComponentsGallery),
+		PageAt(componentListPath,
+			PageTitle("Components Gallery"),
+			PageLayout(ComponentsLayout),
+			PageComponent(ComponentsGallery),
 
-			page_at(componentsPath,
-				title_("{component} Component"),
-				component(ComponentContent),
-				static_paths("/components/list", "/components/link", "/components/stack", "/components/card"),
+			PageAt(componentsPath,
+				PageTitle("{component} Component"),
+				PageComponent(ComponentContent),
+				StaticGenerationPath("/components/list", "/components/link", "/components/stack", "/components/card"),
 			),
 		),
-		page_at(tutorialsPath,
-			title_("Tutorials"),
-			component(TutorialPage),
+		PageAt(tutorialsPath,
+			PageTitle("Tutorials"),
+			PageComponent(TutorialPage),
 		),
 
-		not_found_page(
-			title_("404 Not Found"),
-			component(NotFoundPage),
+		NotFoundPage(
+			PageTitle("404 Not Found"),
+			PageComponent(NotFoundContent),
 		),
 	)
-
 }
 
 func main() {
-	isSsg := flag.Bool("ssg", false, "Enable SSG")
+	ssg := flag.Bool("ssg", false, "generate the static site into ./dist")
 	flag.Parse()
 
-	appParams := []gomix.AppParam{
-		name("gomix Documentation"),
-		features(
-			logger(),
+	params := []AppParam{
+		Name("gomix Documentation"),
+		Features(
+			Logger(),
 		),
 		webSetup(),
 	}
 
-	if *isSsg {
-		appParams = append(appParams, static("./dist"))
+	if *ssg {
+		params = append(params, Static("./dist"))
 	} else {
-		appParams = append(appParams, port(8080))
+		params = append(params, Port(8080))
 	}
 
-	app(appParams...)
+	App(params...)
 }

@@ -1,84 +1,79 @@
 package main
 
-import (
-	"github.com/raitucarp/gomix"
-	"github.com/raitucarp/gomix/value"
-)
-
-func AppLayout() isComponent {
-	return div(slot())
+func AppLayout() IsComponent {
+	return Div(Slot())
 }
 
 type DropdownData struct {
 	Open bool `json:"open"`
 }
 
-func ComponentContent(page *gomix.Page) isComponent {
-	return div(
+func ComponentContent(page *Page) IsComponent {
+	return Div(
 
-		alpine(
-			div(
-				alpine(
-					button(text("Toggle Dropdown")),
+		Alpine(
+			Div(
+				Alpine(
+					HtmlButton(HtmlText("Toggle Dropdown")),
 				).On("click", "open = ! open"),
 
-				alpine(
-					div(text("Dropdown Contents...")),
+				Alpine(
+					Div(HtmlText("Dropdown Contents...")),
 				).Show("open"),
 			),
 		).Data(&DropdownData{Open: false}),
 
 		Accordion(
 			AccordionItem(
-				div(text("baraya")),
-				div(text("Content 1")),
+				Div(HtmlText("baraya")),
+				Div(HtmlText("Content 1")),
 			),
 			AccordionItem(
-				div(text("baraya2")),
-				div(text("Content 2")),
+				Div(HtmlText("baraya2")),
+				Div(HtmlText("Content 2")),
 			),
 			AccordionItem(
-				div(text("babaa 3")),
-				div(text("Content 3")),
+				Div(HtmlText("babaa 3")),
+				Div(HtmlText("Content 3")),
 			),
 		),
 	)
 
 }
 
-func ComponentsGallery(page *gomix.Page) isComponent {
-	return div(text("Component Gallery"))
+func ComponentsGallery(page *Page) IsComponent {
+	return Div(HtmlText("Component Gallery"))
 }
 
-func ComponentsLayout(page *gomix.Page) isComponent {
+func ComponentsLayout(page *Page) IsComponent {
 	return HStack(
 		Sidebar(),
 		Main(
-			slot(),
+			Slot(),
 		).
 			Element().
-			Style(flex_1),
+			Style(FlexBy(Number(1))),
 	).
 		Component().
-		PBy(value.Rem(.8)).
-		GapBy(value.Rem(0.5)).
+		PBy(Rem(.8)).
+		GapBy(Rem(0.5)).
 		WFull().
 		HScreen().
 		JustifyCenter()
 }
 
-func HomeLayout(page *gomix.Page) isComponent {
-	return div(slot())
+func HomeLayout(page *Page) IsComponent {
+	return Div(Slot())
 }
 
-func TutorialPage(page *gomix.Page) isComponent {
-	return div(
-		text("tutorial"),
+func TutorialPage(page *Page) IsComponent {
+	return Div(
+		HtmlText("tutorial"),
 	)
 }
 
-func NotFoundPage(page *gomix.Page) isComponent {
-	return div(
-		text("Custom 404 Page Not Found"),
+func NotFoundContent(page *Page) IsComponent {
+	return Div(
+		HtmlText("Custom 404 Page Not Found"),
 	)
 }

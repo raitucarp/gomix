@@ -3,55 +3,51 @@ package main
 import (
 	"net/http"
 	"time"
-
-	"github.com/raitucarp/gomix"
-	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
-	"github.com/raitucarp/gomix/element"
 )
 
-func StyledText(message string) isComponent {
-	return div(text(message)).
+func StyledText(message string) IsComponent {
+	return Div(HtmlText(message)).
 		Element().
 		Style(
-			text_2xl(),
+			Text2xl(),
 		)
 }
 
-func MainLayout(message string) isComponent {
-	return div(
+func MainLayout(message string) IsComponent {
+	return Div(
 		StyledText(message).
 			Element().
 			Style(
-				text_blue(600),
-				dark(
-					text_red(400),
+				TextBlue(600),
+				Dark(
+					TextRed(400),
 				),
 			),
-		slot(),
+		Slot(),
 	)
 }
 
-func AppLayout() isComponent {
+func AppLayout() IsComponent {
 	return MainLayout("Welcome home")
 }
 
-func HomeLayout(page *gomix.Page) isComponent {
-	return div(
-		slot(),
-		text("home layout"),
-		Hstack(
-			span(text("test")).Element().Style(
-				text_3xl(),
-				googlefonts.FontPlaywriteDeGrund(),
+func HomeLayout(page *Page) IsComponent {
+	return Div(
+		Slot(),
+		HtmlText("home layout"),
+		HStack(
+			Span(HtmlText("test")).Element().Style(
+				Text3xl(),
+				GoogleFontPlaywriteDeGrund(),
 			),
-			div(
-				Icon(fa_brand_android()).Size2Xl().Component().FillRed(300),
-				span(text("Font Awesome Brand Android")),
-			).Element().Style(flex_1),
-			div(
-				span(text("ai acount book")),
-				Icon(ai_account_book()).Size3Xl().Component().FillPurple(900),
-			).Element().Style(flex_1),
+			Div(
+				Icon(FaBrandAndroid()).Size2Xl().Component().FillRed(300),
+				Span(HtmlText("Font Awesome Brand Android")),
+			).Element().Style(FlexBy(Number(1))),
+			Div(
+				Span(HtmlText("ai acount book")),
+				Icon(AiFillAccountBook()).Size3Xl().Component().FillPurple(900),
+			).Element().Style(FlexBy(Number(1))),
 		).
 			Component().
 			WFull().
@@ -59,7 +55,7 @@ func HomeLayout(page *gomix.Page) isComponent {
 	)
 }
 
-func BlogHomePage(page *gomix.Page) isComponent {
+func BlogHomePage(page *Page) IsComponent {
 	http.SetCookie(page.Response(), &http.Cookie{
 		Name:     "my_cookie",
 		Value:    "some_value",
@@ -70,63 +66,63 @@ func BlogHomePage(page *gomix.Page) isComponent {
 		SameSite: http.SameSiteLaxMode,
 	})
 
-	return div(
-		div(
-			text("this is response div"),
-			div(text("inner div")),
+	return Div(
+		Div(
+			HtmlText("this is response div"),
+			Div(HtmlText("inner div")),
 		).Element().Id("response-div"),
-		text("Welcome to the blog!"),
+		HtmlText("Welcome to the blog!"),
 		Htmx(
-			button(text("testa")).Autofocus().Element().Id("button-good"),
+			HtmlButton(HtmlText("testa")).Autofocus().Element().Id("button-good"),
 		).Get("/blog/doyouwant").Target("#response-div"),
-		slot(),
+		Slot(),
 		StyledText("whoopa").
 			Element().
 			PreferredClassName("thanks").
 			Style(
-				text_red(900),
-				text_2xl(),
+				TextRed(900),
+				Text2xl(),
 
-				dark(
-					text_green(900),
-					text_3xl(),
+				Dark(
+					TextGreen(900),
+					Text3xl(),
 
-					hover(
-						text_blue(900),
+					Hover(
+						TextBlue(900),
 					),
 				),
 
-				hover(
-					text_7xl(),
-					text_orange(900),
-					cursor_pointer(),
+				Hover(
+					Text7xl(),
+					TextOrange(900),
+					CursorPointer(),
 				),
 			),
 	)
 }
 
-func BlogAboutPage(page *gomix.Page) isComponent {
+func BlogAboutPage(page *Page) IsComponent {
 	name := page.Request().PathValue("name")
 
-	return div(text(name)).Element().Style(text_green(900))
+	return Div(HtmlText(name)).Element().Style(TextGreen(900))
 }
 
-func BlogArticleFragment(fragment *gomix.Fragment) isComponent {
+func BlogArticleFragment(fragment *Fragment) IsComponent {
 	permalinkValue := fragment.Request().PathValue("permalink")
 
-	raitucarpLink := a(
-		text("Raitucarp is " + permalinkValue),
-	).Href("https://raitucarp.xyz").Target(element.TargetBlank)
+	raitucarpLink := A(
+		HtmlText("Raitucarp is " + permalinkValue),
+	).Href("https://raitucarp.xyz").Target(TargetBlank)
 
-	return div(
-		text("what is "+permalinkValue),
-		text(" "),
+	return Div(
+		HtmlText("what is "+permalinkValue),
+		HtmlText(" "),
 		raitucarpLink,
 	)
 }
 
-func ShopLayout(page *gomix.Page) isComponent {
-	return div(
-		text("Shop layout"),
+func ShopLayout(page *Page) IsComponent {
+	return Div(
+		HtmlText("Shop layout"),
 	)
 }
