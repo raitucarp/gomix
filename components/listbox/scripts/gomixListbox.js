@@ -87,7 +87,8 @@ function gomixListbox(options) {
       const items = this.navigable();
       if (!items.length) return;
       const index = items.indexOf(this.highlightedOption());
-      let next = index < 0 ? (delta > 0 ? 0 : items.length - 1) : index + delta;
+      if (index < 0) { this.highlightSelected(); return; }
+      let next = index + delta;
       if (o.loop) next = (next + items.length) % items.length;
       this.highlight(items[Math.max(0, Math.min(items.length - 1, next))]);
     },
@@ -193,8 +194,12 @@ function gomixListbox(options) {
 
     clear() { this.value = o.multiple ? [] : ""; },
 
+    // selectedLabels are the chosen options' labels in the options' order,
+    // followed by any chosen value no option has.
     selectedLabels() {
-      return [].concat(this.value).filter((v) => v !== "").map((v) => this.labelOf(this.optionOf(v)) || v);
+      const values = [].concat(this.value).filter((v) => v !== "");
+      const listed = this.options().map((e) => e.dataset.value).filter((v) => values.includes(v));
+      return [...new Set([...listed, ...values])].map((v) => this.labelOf(this.optionOf(v)) || v);
     },
 
     // syncInputs keeps one hidden input per selected value in box, so
