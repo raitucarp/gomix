@@ -32,7 +32,7 @@ func recipeOptions() []RecipeOption {
 	options := []RecipeOption{
 		RecipeBase(
 			RootStyle(
-				WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
+				BoxBorder(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
 				TextColor(TokenFg), TransitionColors(),
 				Placeholder(TextColor(TokenFgSubtle)),
 				CssData(SelectorParam("attached-start"), RoundedSNone()),
