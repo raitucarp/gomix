@@ -14,7 +14,7 @@ func KeyframePing(value string) ThemeParam {
 
 func KeyframePulse(value string) ThemeParam {
 	return func(t *Theme) {
-		t.AddKeyframe("ping", value)
+		t.AddKeyframe("pulse", value)
 	}
 }
 
