@@ -15,7 +15,7 @@ func aliases() IsComponent {
 	return Content(
 		Headline("Aliases"),
 		Lead("gomix alias re-exports the gomix API into your package, so all your code reads as one vocabulary."),
-		CodeSample(aliasCommand),
+		CodeListing(aliasCommand),
 		Bullets(
 			"By default it covers the application, every component, HTML elements, styles and CSS values; add optional packages with -include.",
 			"Components are flattened: the accordion package's Root, Item and Enclosed become Accordion, AccordionItem and AccordionEnclosed.",

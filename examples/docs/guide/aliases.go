@@ -21,21 +21,21 @@ func aliasesAndShortcuts() IsComponent {
 
 		Subheading("Where the command goes"),
 		Paragraph("Put a go:generate line in any file of the package that should use the aliases, usually its doc.go or main.go. The command runs in that package's folder and writes alias.go next to it, in the same package."),
-		CodeSample(aliasesGenerateLineSnippet),
+		CodeListing(aliasesGenerateLineSnippet),
 		Paragraph("go generate runs it, reports what it wrote and lists any name it left to your own code:"),
-		CodeSample(aliasesRunSnippet),
+		CodeListing(aliasesRunSnippet),
 		Paragraph("The file is ordinary Go: type aliases for types, and variables or constants for functions and values, so App, Div and Accordion are exactly gomix.App, element.Div and accordion.Root. Generic functions are written as small wrapper functions, because Go cannot alias them. Commit the file; it is part of your source."),
-		CodeSample(aliasesExcerptSnippet),
+		CodeListing(aliasesExcerptSnippet),
 
 		Subheading("Flags"),
-		CodeSample(aliasesFlagsSnippet),
+		CodeListing(aliasesFlagsSnippet),
 		Paragraph("Package patterns are comma-separated. A pattern without a dot in its first element is a gomix package, so theme means github.com/raitucarp/gomix/theme; give the full import path for packages of other modules, including your own. A pattern ending in /... in -exclude also leaves out every package below it."),
 		Paragraph("-tidy is on by default: after writing, the command runs go mod tidy, so the packages the new file imports are in go.mod and go.sum. Turn it off in a workspace or a module whose requirements you manage by hand."),
-		CodeSample(aliasesExamplesSnippet),
+		CodeListing(aliasesExamplesSnippet),
 
 		Subheading("The default scope"),
 		Paragraph("Without -scope, the command covers the core API, which is all most apps need. -include adds to that list; -scope replaces it."),
-		CodeSample(aliasesDefaultScopeSnippet),
+		CodeListing(aliasesDefaultScopeSnippet),
 		Paragraph("Some packages are never aliased: a main package, the package being written to, packages with internal in their path unless the scope names them, and test helper packages."),
 
 		Subheading("How component names are flattened"),
@@ -62,7 +62,7 @@ func aliasesAndShortcuts() IsComponent {
 
 		Subheading("Optional packages"),
 		Paragraph("Packages outside the core API (addons, icon sets, theme presets, the theme package) are optional, and all of their names carry a prefix, so they never claim a common word. The prefix is, in order: the package's //gomix:alias directive; else the first word every one of its names already shares, for packages with at least ten names, as icon sets do (LuInfo, LuHouse); else the package name. A name that already contains the prefix as a whole word is not prefixed twice: alpinejs.Alpine stays Alpine. Two optional packages never own a name they share, so htmx.Addon and the normalize addon's Addon both stay prefixed."),
-		CodeSample(aliasesDirectiveSnippet),
+		CodeListing(aliasesDirectiveSnippet),
 
 		Subheading("Your own packages and your own names"),
 		Paragraph("Packages of your own module, added with -include, are your app's vocabulary: they win every conflict and are never prefixed. This site's guide package includes the site package, so Headline and Content need no qualifier and the site's own Pages beats gomix's, which becomes GomixPages."),
@@ -73,24 +73,24 @@ func aliasesAndShortcuts() IsComponent {
 
 		Subheading("gomix shortcuts"),
 		Paragraph("gomix shortcuts is for component packages, gomix's own and yours. It reads the package and finds every option: an exported method that takes one value of a named type and returns its own receiver, so calls chain. For each exported constant of that type it writes a method with no arguments that calls the option with that constant."),
-		CodeSample(aliasesShortcutsExcerptSnippet),
+		CodeListing(aliasesShortcutsExcerptSnippet),
 		Bullets(
 			"A constant whose name starts with the option's name keeps that name: SizeMd gives SizeMd(). Others get the option's name in front: Subtle gives VariantSubtle().",
 			"Long names are shortcuts too, so a package that declares SizeMedium = SizeMd gets SizeMedium() beside SizeMd(). Another name for a value that already has a shortcut, and that does not start with the option's name, gets none.",
 			"A method the type already declares is never replaced.",
 			"Test files and the output file itself are not read.",
 		),
-		CodeSample(aliasesShortcutsFlagsSnippet),
+		CodeListing(aliasesShortcutsFlagsSnippet),
 		Paragraph("A component package runs both commands, aliases first, because the options are written with the aliased names: gomix alias with a -scope of what the package needs, and gomix shortcuts."),
-		CodeSample(aliasesShortcutsLineSnippet),
+		CodeListing(aliasesShortcutsLineSnippet),
 		Paragraph("A shortcut is the same call as the option, so the two render identical markup:"),
 		Example("A shortcut and the option it calls", shortcutMatchesOption),
 
 		Subheading("Generating many packages at once"),
 		Paragraph("go generate ./... runs one package at a time, and for each gomix line it starts go run and then the tool. In an app with many packages, gomix generate does the same work faster: it runs several packages at once, and runs gomix alias and gomix shortcuts itself instead of starting them. The files it writes are the same."),
-		CodeSample(aliasesGenerateManySnippet),
+		CodeListing(aliasesGenerateManySnippet),
 		Paragraph("A package waits for the packages of the list that it imports, so a generator reading another package's generated code finds it current. When a package fails, the packages that import it are skipped, the rest still run, and the command lists what failed. Packages with other go:generate lines, such as a generator of your own, are handed to go generate."),
-		CodeSample(aliasesGenerateManyFlagsSnippet),
+		CodeListing(aliasesGenerateManyFlagsSnippet),
 		Paragraph("gomix generate runs the gomix lines with its own code, so run it with go run from the same module as the packages, as the lines themselves do, and both use the gomix version in your go.mod."),
 	)
 }

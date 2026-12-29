@@ -38,13 +38,13 @@ func index() IsComponent {
 func packagePage(documented ReferencePackage) IsComponent {
 	blocks := []IsElement{
 		Headline("package " + documented.Name),
-		CodeSample("import \"" + documented.ImportPath() + "\""),
+		CodeListing("import \"" + documented.ImportPath() + "\""),
 	}
 	blocks = append(blocks, comment(documented.Documentation)...)
 	for _, group := range documented.Groups {
 		blocks = append(blocks, Subheading(group.File))
 		for _, item := range group.Items {
-			blocks = append(blocks, CodeSample(item.Declaration))
+			blocks = append(blocks, CodeListing(item.Declaration))
 			blocks = append(blocks, comment(item.Documentation)...)
 		}
 	}
@@ -61,7 +61,7 @@ func comment(blocks []CommentBlock) []IsElement {
 		case BlockHeading:
 			rendered = append(rendered, Minor(block.Text))
 		case BlockCode:
-			rendered = append(rendered, CodeSample(block.Text))
+			rendered = append(rendered, CodeListing(block.Text))
 		case BlockList:
 			rendered = append(rendered, Bullets(block.Items...))
 		}

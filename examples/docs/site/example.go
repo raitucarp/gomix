@@ -12,7 +12,7 @@ func Example(title string, render func() IsComponent) *HtmlElement {
 	return Section(
 		H3(Text(title)).Element().Style(exampleTitle...),
 		Div(render().Element()).Element().Style(exampleCanvas...),
-		CodeSample(sourceOf(render)),
+		CodeListing(sourceOf(render)),
 	).Element().Style(exampleStyle...)
 }
 

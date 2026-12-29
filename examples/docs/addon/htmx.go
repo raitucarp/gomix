@@ -18,7 +18,7 @@ func htmxPage() IsComponent {
 		Lead("htmx fetches HTML when something happens on the page, a click or a form submission, and swaps it into an element. The addon loads htmx and writes its attributes."),
 		Subheading("Install"),
 		Paragraph("HtmxAddon loads a release of htmx on every page:"),
-		CodeSample(htmxInstallSnippet),
+		CodeListing(htmxInstallSnippet),
 		Note("This page alone loads htmx, with a script element in its content, so the rest of the site does not download it."),
 		Subheading("Requests and targets"),
 		Paragraph("Htmx takes an element and returns a builder. Get writes hx-get, the address to fetch; Target writes hx-target, a selector for the element that receives the response. Without a target, the response replaces the element's own content."),
@@ -30,7 +30,7 @@ func htmxPage() IsComponent {
 		pageLinks(pageLink{"Open the fetched page", htmxGreetingPath}),
 		Subheading("Fragments on a server"),
 		Paragraph("When your app runs as a server, answer htmx with a fragment: FragmentAt serves a component on its own, without the page around it, and FragmentComponent builds it from the request."),
-		CodeSample(htmxFragmentSnippet),
+		CodeListing(htmxFragmentSnippet),
 		Paragraph("A fragment answers only requests that carry the HX-Request header, which htmx sends; others get a 404. A static build writes pages, not fragments."),
 		Paragraph("A fragment comes without CSS. A page turns its elements' styles into one stylesheet; a fragment is sent as it is, its elements still carrying the data-style attributes that stylesheet would be made from, and their classes match no rule the page has. Style fragment content with recipes or classes the page already uses."),
 		pageLinks(

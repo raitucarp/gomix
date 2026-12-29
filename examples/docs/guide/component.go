@@ -33,21 +33,21 @@ func ownComponent() IsComponent {
 
 		Subheading("Option types"),
 		Paragraph("Every option takes a named type, never a bare string, so only its values compile and gomix shortcuts can find them. Sizes use the short names of the rest of gomix and add long names, which get shortcuts too."),
-		CodeSample(SourceFile(guideQuotedSources, "callout_variant.go")),
-		CodeSample(SourceFile(guideQuotedSources, "callout_size.go")),
+		CodeListing(SourceFile(guideQuotedSources, "callout_variant.go")),
+		CodeListing(SourceFile(guideQuotedSources, "callout_size.go")),
 
 		Subheading("Parts"),
 		Paragraph("A part is an element of the component that the recipe styles: the root, and here an icon, a title and a body. Marking an element as a part gives it the class gomix-guide-callout__title, a data-scope naming the component and a data-part naming the part, so the recipe and the reader's own CSS can find it."),
-		CodeSample(SourceFile(guideQuotedSources, "callout_parts.go")),
+		CodeListing(SourceFile(guideQuotedSources, "callout_parts.go")),
 
 		Subheading("The recipe"),
 		Paragraph("The recipe holds every style of the component, so the component code only builds elements. RecipeBase styles each part; RecipeVariant adds styles when the root has a given variant or size; RecipeDefault chooses what an unset option means. The recipe's CSS is written once per page that uses it, in a cascade layer below the utilities, so a utility style on one callout still overrides it."),
-		CodeSample(SourceExcerpt(guideQuotedSources, "callout_recipe.go", "calloutRecipe")),
+		CodeListing(SourceExcerpt(guideQuotedSources, "callout_recipe.go", "calloutRecipe")),
 		Paragraph("Colours are semantic tokens (TokenFg, TokenFgMuted) and palette tokens (TokenPaletteSubtle, TokenPaletteFg) only, never colour values. Semantic tokens switch in dark mode by themselves; palette tokens follow whichever palette the element or an ancestor selected. One recipe therefore covers every palette, in both colour schemes. Spacing, radii and type sizes come from the theme, so a theme change restyles the component too."),
 
 		Subheading("The constructor and its options"),
 		Paragraph("The constructor builds the elements, marks each part, and returns a component value that holds the root. Options set something and return the receiver, so they chain, and gomix shortcuts recognises them by exactly that shape. Element and Component let the callout go wherever an element goes and take utility styles."),
-		CodeSample(SourceFile(guideQuotedSources, "callout.go")),
+		CodeListing(SourceFile(guideQuotedSources, "callout.go")),
 
 		Subheading("Variants, sizes and palettes"),
 		Paragraph("Variant and Size set data-variant and data-size on the root through the recipe, and the matching variant rules apply. Palette selects a palette for the root and everything inside it."),
@@ -57,7 +57,7 @@ func ownComponent() IsComponent {
 
 		Subheading("Shortcuts"),
 		Paragraph("In a package of its own, the component adds the shortcuts line to doc.go after the alias line, and VariantSolid(), SizeLarge() and PaletteGreen() are generated from the options and types above. Here the options are written plainly, because the guide package holds many unrelated pages and their types; generating shortcuts for all of them would add methods no page needs."),
-		CodeSample(aliasesShortcutsLineSnippet),
+		CodeListing(aliasesShortcutsLineSnippet),
 		ExternalLink("How gomix shortcuts finds options", "/guides/aliases-and-shortcuts"),
 
 		Subheading("Accessibility and behaviour"),
@@ -71,7 +71,7 @@ func ownComponent() IsComponent {
 
 		Subheading("Tests"),
 		Paragraph("Test what a reader of the markup relies on: roles and attributes, that options and shortcuts set the same attributes, and that the recipe's CSS parses and has no empty declarations. Recipe.CSS compiles the recipe without a page."),
-		CodeSample(SourceFile(guideQuotedSources, "callout_test.go")),
+		CodeListing(SourceFile(guideQuotedSources, "callout_test.go")),
 	)
 }
 

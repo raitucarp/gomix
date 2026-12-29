@@ -7151,7 +7151,7 @@ var (
 	Anatomy                                    = site.Anatomy
 	Bullets                                    = site.Bullets
 	Catalogue                                  = site.Catalogue
-	CodeSample                                 = site.CodeSample
+	CodeListing                                = site.CodeListing
 	Components                                 = site.Components
 	Content                                    = site.Content
 	DataTable                                  = site.DataTable

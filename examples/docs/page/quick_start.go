@@ -17,14 +17,14 @@ func quickStart() IsComponent {
 		Lead("Install gomix, write one page, and serve it."),
 
 		Subheading("Install"),
-		CodeSample(installCommand),
+		CodeListing(installCommand),
 
 		Subheading("Write main.go"),
 		Paragraph("gomix code is written without package qualifiers: every element, style, component and option is available by its own name, through a generated alias.go."),
-		CodeSample(firstProgram),
+		CodeListing(firstProgram),
 
 		Subheading("Run"),
-		CodeSample(runCommands),
+		CodeListing(runCommands),
 		Paragraph("To generate a static site instead, replace Port(3000) with Static(\"./dist\")."),
 	)
 }
