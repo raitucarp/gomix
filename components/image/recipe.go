@@ -29,7 +29,7 @@ var recipe = NewRecipe("image",
 
 	RecipeVariant(keyShape, string(ShapeSquare), RootStyle(RoundedNone())),
 	RecipeVariant(keyShape, string(ShapeRounded), RootStyle(RoundedLg())),
-	RecipeVariant(keyShape, string(ShapeCircle), RootStyle(RoundedFull())),
+	RecipeVariant(keyShape, string(ShapeCircle), RootStyle(Rounded(ValuePx(9999)))),
 
 	RecipeDefault(keyFit, string(FitCover)),
 	RecipeDefault(keyShape, string(ShapeSquare)),
