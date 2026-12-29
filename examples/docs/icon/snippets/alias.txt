@@ -1,0 +1,1 @@
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=icons,icons/lucide
