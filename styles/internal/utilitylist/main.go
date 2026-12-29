@@ -1,4 +1,4 @@
-// Command utilitylist writes zz_utilities_test.go: every exported styles
+// Command utilitylist writes utilities_test.go: every exported styles
 // function that takes no argument or a single int, called with a sample
 // argument. TestUtilitiesProduceValidCSS renders each of them, so every
 // utility is checked for valid CSS.
@@ -21,7 +21,7 @@ import (
 
 func main() {
 	dir := flag.String("dir", ".", "styles package directory")
-	out := flag.String("out", "zz_utilities_test.go", "output file, relative to -dir")
+	out := flag.String("out", "utilities_test.go", "output file, relative to -dir")
 	flag.Parse()
 
 	fset := token.NewFileSet()

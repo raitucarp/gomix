@@ -49,10 +49,10 @@ func (component *root) Size(size Size) *root          { component.size = size; r
 func (component *root) Label(text string) *root       { return component }
 func (component *root) VariantSolid() *root           { return component.Variant(Solid) }
 `)
-	write("zz_shortcuts.go", "package badge\n\nthis file is stale and ignored\n")
+	write("shortcuts.go", "package badge\n\nthis file is stale and ignored\n")
 
 	t.Chdir(directory)
-	name, shortcuts, err := Find(".", "zz_shortcuts.go")
+	name, shortcuts, err := Find(".", "shortcuts.go")
 	if err != nil {
 		t.Fatal(err)
 	}

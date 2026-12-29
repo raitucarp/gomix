@@ -1,7 +1,7 @@
 // Command referencegenerator generates the docs site's data from Go
 // source, so neither can drift from the code: the API reference of every
-// public gomix package (reference/zz_reference.go) and the source of every
-// example function of the site's pages (site/zz_examples.go).
+// public gomix package (reference/packages.go) and the source of every
+// example function of the site's pages (site/example_sources.go).
 package main
 
 import (
@@ -19,7 +19,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := writeGoFile(*site+"/reference/zz_reference.go", emitReference(packages)); err != nil {
+	if err := writeGoFile(*site+"/reference/packages.go", emitReference(packages)); err != nil {
 		log.Fatal(err)
 	}
 
@@ -27,7 +27,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := writeGoFile(*site+"/site/zz_examples.go", emitDemos(demos)); err != nil {
+	if err := writeGoFile(*site+"/site/example_sources.go", emitDemos(demos)); err != nil {
 		log.Fatal(err)
 	}
 }

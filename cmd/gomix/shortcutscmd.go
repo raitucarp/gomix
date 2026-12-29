@@ -26,7 +26,7 @@ Flags:
 `)
 		flags.PrintDefaults()
 	}
-	output := flags.String("o", "zz_shortcuts.go", "output file name")
+	output := flags.String("o", "shortcuts.go", "output file name")
 	dry := flags.Bool("n", false, "print the file instead of writing it")
 	flags.Parse(args)
 

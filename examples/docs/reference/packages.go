@@ -9026,7 +9026,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (center *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the absolute center's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (center *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the absolute center for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisBoth", Declaration: "func (component *RootComponent) AxisBoth() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisBoth is Axis(AxisBoth)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisHorizontal", Declaration: "func (component *RootComponent) AxisHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisHorizontal is Axis(AxisHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisVertical", Declaration: "func (component *RootComponent) AxisVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisVertical is Axis(AxisVertical)."}}},
@@ -9055,21 +9055,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (accordion *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the accordion's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (accordion *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the accordion for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an accordion size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the heading that opens and closes an item."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders an item's heading, followed by its indicator."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an accordion."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Enclosed, Plain", Declaration: "const (\n\t// Outline separates the items with lines.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the open item.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Enclosed draws a box around the accordion.\n\tEnclosed\tVariant\t= \"enclosed\"\n\t// Plain draws no lines or boxes.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9090,6 +9076,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantEnclosed", Declaration: "func (component *RootComponent) VariantEnclosed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantEnclosed is Variant(Enclosed)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an accordion size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the heading that opens and closes an item."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders an item's heading, followed by its indicator."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an accordion."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Enclosed, Plain", Declaration: "const (\n\t// Outline separates the items with lines.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the open item.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Enclosed draws a box around the accordion.\n\tEnclosed\tVariant\t= \"enclosed\"\n\t// Plain draws no lines or boxes.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/action_bar", Name: "action_bar", Synopsis: "Package action_bar renders a bar of actions that rises from the bottom of the page while items are selected, such as Delete or Share for the checked rows of a list: Chakra UI's ActionBar.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package action_bar renders a bar of actions that rises from the bottom of the page while items are selected, such as Delete or Share for the checked rows of a list: Chakra UI's ActionBar."}, {Kind: BlockParagraph, Text: "The bar is a manual popover in the top layer. With Selection it follows the checkboxes of one name: it shows while any is checked, counts them in its selection count, and its close trigger or Escape unchecks them."}, {Kind: BlockCode, Text: "ActionBar(\"file-actions\",\n\tActionBarSelection(ActionBarSelectionCount(), Text(\" selected\")),\n\tActionBarSeparator(),\n\tButton(Text(\"Delete\")),\n\tActionBarCloseTrigger(),\n).Selection(\"files\")"}}, Groups: []ReferenceGroup{
@@ -9129,7 +9129,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Separator", Declaration: "func Separator() *SeparatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Separator renders a vertical line between groups of actions."}}},
 			{Kind: DeclarationMethod, Name: "SeparatorComponent.Element", Declaration: "func (separator *SeparatorComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the separator's element."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9165,25 +9165,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (alert *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the alert's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (alert *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the alert for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an alert size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "status.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Status", Declaration: "type Status string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Status is what an alert reports. It sets the alert's glyph, its palette (which Palette can override) and how urgently it is announced."}}},
-			{Kind: DeclarationConstant, Name: "StatusInfo, StatusSuccess, StatusWarning, StatusError, StatusNeutral", Declaration: "const (\n\t// StatusInfo is neutral information, in blue.\n\tStatusInfo\tStatus\t= \"info\"\n\t// StatusSuccess reports something that went well, in green.\n\tStatusSuccess\tStatus\t= \"success\"\n\t// StatusWarning asks for attention, in orange; it is announced at once.\n\tStatusWarning\tStatus\t= \"warning\"\n\t// StatusError reports a failure, in red; it is announced at once.\n\tStatusError\tStatus\t= \"error\"\n\t// StatusNeutral is a plain message, in gray.\n\tStatusNeutral\tStatus\t= \"neutral\"\n)", Documentation: nil},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is an alert's headline."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders an alert's headline."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an alert."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Surface, Outline, Solid", Declaration: "const (\n\t// Subtle tints the alert with its palette; it is the default.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the alert and gives it a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the alert with its palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9210,6 +9192,24 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an alert size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "status.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Status", Declaration: "type Status string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Status is what an alert reports. It sets the alert's glyph, its palette (which Palette can override) and how urgently it is announced."}}},
+			{Kind: DeclarationConstant, Name: "StatusInfo, StatusSuccess, StatusWarning, StatusError, StatusNeutral", Declaration: "const (\n\t// StatusInfo is neutral information, in blue.\n\tStatusInfo\tStatus\t= \"info\"\n\t// StatusSuccess reports something that went well, in green.\n\tStatusSuccess\tStatus\t= \"success\"\n\t// StatusWarning asks for attention, in orange; it is announced at once.\n\tStatusWarning\tStatus\t= \"warning\"\n\t// StatusError reports a failure, in red; it is announced at once.\n\tStatusError\tStatus\t= \"error\"\n\t// StatusNeutral is a plain message, in gray.\n\tStatusNeutral\tStatus\t= \"neutral\"\n)", Documentation: nil},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is an alert's headline."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders an alert's headline."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an alert."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Surface, Outline, Solid", Declaration: "const (\n\t// Subtle tints the alert with its palette; it is the default.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the alert and gives it a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the alert with its palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/aspect_ratio", Name: "aspect_ratio", Synopsis: "Package aspect_ratio renders AspectRatio: a frame that keeps a width to height ratio, with its child (an image, a video, a map) filling it.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package aspect_ratio renders AspectRatio: a frame that keeps a width to height ratio, with its child (an image, a video, a map) filling it."}, {Kind: BlockCode, Text: "AspectRatio(\n\tImg().Src(\"/harbour.jpg\").Alt(\"The harbour at dawn\"),\n).RatioWide()"}}, Groups: []ReferenceGroup{
 		{File: "ratio.go", Items: []ReferenceItem{
@@ -9223,7 +9223,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (frame *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the frame's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (frame *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the frame for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.RatioSquare", Declaration: "func (component *RootComponent) RatioSquare() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RatioSquare is Ratio(RatioSquare)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.RatioLandscape", Declaration: "func (component *RootComponent) RatioLandscape() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RatioLandscape is Ratio(RatioLandscape)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.RatioPortrait", Declaration: "func (component *RootComponent) RatioPortrait() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RatioPortrait is Ratio(RatioPortrait)."}}},
@@ -9263,24 +9263,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Shape", Declaration: "type Shape string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Shape is the outline of an avatar."}}},
 			{Kind: DeclarationConstant, Name: "ShapeFull, ShapeRounded, ShapeSquare", Declaration: "const (\n\t// ShapeFull makes the avatar a circle.\n\tShapeFull\tShape\t= \"full\"\n\t// ShapeRounded rounds the corners of a square.\n\tShapeRounded\tShape\t= \"rounded\"\n\t// ShapeSquare keeps sharp corners, for organisations and products.\n\tShapeSquare\tShape\t= \"square\"\n)", Documentation: nil},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an avatar size. SizeFull fills the avatar's container."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, SizeFull", Declaration: "const (\n\tSize2xs\t\tSize\t= \"2xs\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "stacking.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Stacking", Declaration: "type Stacking string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Stacking is which avatar of a group is drawn on top where they overlap."}}},
-			{Kind: DeclarationConstant, Name: "StackingLastOnTop, StackingFirstOnTop", Declaration: "const (\n\t// StackingLastOnTop draws each avatar over the one before it.\n\tStackingLastOnTop\tStacking\t= \"last-on-top\"\n\t// StackingFirstOnTop draws each avatar under the one before it.\n\tStackingFirstOnTop\tStacking\t= \"first-on-top\"\n)", Documentation: nil},
-		}},
-		{File: "status.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Status", Declaration: "type Status string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Status is a person's availability, shown as a dot on the avatar's edge."}}},
-			{Kind: DeclarationConstant, Name: "StatusOnline, StatusAway, StatusBusy, StatusOffline", Declaration: "const (\n\tStatusOnline\tStatus\t= \"online\"\n\tStatusAway\tStatus\t= \"away\"\n\tStatusBusy\tStatus\t= \"busy\"\n\tStatusOffline\tStatus\t= \"offline\"\n)", Documentation: nil},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an avatar's fallback."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline", Declaration: "const (\n\t// Solid fills the avatar with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the avatar with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws the palette's border around the avatar.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.Size2xs", Declaration: "func (component *GroupComponent) Size2xs() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size2xs is Size(Size2xs)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.SizeXs", Declaration: "func (component *GroupComponent) SizeXs() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeXs is Size(SizeXs)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.SizeSm", Declaration: "func (component *GroupComponent) SizeSm() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
@@ -9334,6 +9317,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an avatar size. SizeFull fills the avatar's container."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, SizeFull", Declaration: "const (\n\tSize2xs\t\tSize\t= \"2xs\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "stacking.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Stacking", Declaration: "type Stacking string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Stacking is which avatar of a group is drawn on top where they overlap."}}},
+			{Kind: DeclarationConstant, Name: "StackingLastOnTop, StackingFirstOnTop", Declaration: "const (\n\t// StackingLastOnTop draws each avatar over the one before it.\n\tStackingLastOnTop\tStacking\t= \"last-on-top\"\n\t// StackingFirstOnTop draws each avatar under the one before it.\n\tStackingFirstOnTop\tStacking\t= \"first-on-top\"\n)", Documentation: nil},
+		}},
+		{File: "status.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Status", Declaration: "type Status string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Status is a person's availability, shown as a dot on the avatar's edge."}}},
+			{Kind: DeclarationConstant, Name: "StatusOnline, StatusAway, StatusBusy, StatusOffline", Declaration: "const (\n\tStatusOnline\tStatus\t= \"online\"\n\tStatusAway\tStatus\t= \"away\"\n\tStatusBusy\tStatus\t= \"busy\"\n\tStatusOffline\tStatus\t= \"offline\"\n)", Documentation: nil},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an avatar's fallback."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline", Declaration: "const (\n\t// Solid fills the avatar with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the avatar with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws the palette's border around the avatar.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/badge", Name: "badge", Synopsis: "Package badge renders a short label that highlights a status or a category: Chakra UI's Badge and Open UI's Badge.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package badge renders a short label that highlights a status or a category: Chakra UI's Badge and Open UI's Badge."}, {Kind: BlockParagraph, Text: "A badge is a span, so it sits inline in text, in table cells and next to headings. It takes any content, such as text or an icon followed by text."}, {Kind: BlockCode, Text: "Badge(Text(\"New\")).VariantSolid().PaletteGreen()\nBadge(Icon(LuCheck()), Text(\"Verified\")).VariantSurface().SizeMedium()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -9345,16 +9345,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (badge *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the badge's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (badge *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the badge for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a badge size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a badge."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Solid fills the badge with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the badge with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws the palette's border around the label.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the badge and draws a soft border around it.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the label.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9378,6 +9369,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSurface", Declaration: "func (component *RootComponent) VariantSurface() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSurface is Variant(Surface)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a badge size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a badge."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Solid fills the badge with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the badge with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws the palette's border around the label.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the badge and draws a soft border around it.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the label.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/bleed", Name: "bleed", Synopsis: "Package bleed renders Bleed: content that breaks out of its container's padding with negative margins, such as an image running to the edges of a card or an article.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package bleed renders Bleed: content that breaks out of its container's padding with negative margins, such as an image running to the edges of a card or an article."}, {Kind: BlockCode, Text: "Box(\n\tBleed(Img().Src(\"/cover.jpg\").Alt(\"Book cover\")).Inline(6),\n\tText(\"A field guide to coastal birds\"),\n).Style(Px(6), Border(), RoundedLg())"}}, Groups: []ReferenceGroup{
@@ -9426,11 +9426,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (quotation *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the quotation's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (quotation *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the quotation for utility styles."}}},
 		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a quotation."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle draws a light bar in the palette's colour along its start.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid draws a strong bar in the palette's colour along its start.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain draws no bar.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignStart", Declaration: "func (component *RootComponent) AlignStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignCenter", Declaration: "func (component *RootComponent) AlignCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignEnd", Declaration: "func (component *RootComponent) AlignEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -9448,6 +9444,10 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a quotation."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle draws a light bar in the palette's colour along its start.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid draws a strong bar in the palette's colour along its start.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain draws no bar.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/box", Name: "box", Synopsis: "Package box renders Box, the plainest layout component: an element that holds children and takes utility styles.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package box renders Box, the plainest layout component: an element that holds children and takes utility styles. Chakra UI builds every other component on it; in gomix it is the element to reach for when no other layout component fits."}, {Kind: BlockCode, Text: "Box(\n\tText(\"Two bedrooms, one bathroom\"),\n).AsSection().Style(Px(4), Py(3), Border(), RoundedLg())"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -9458,11 +9458,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (box *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the box's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (box *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the box for utility styles."}}},
 		}},
-		{File: "tag.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Tag", Declaration: "type Tag string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tag is the HTML element a box renders as."}}},
-			{Kind: DeclarationConstant, Name: "Division, Section, Article, Sidebar, Header, Footer, Main, Navigation, Inline", Declaration: "const (\n\t// Division renders a div, the default.\n\tDivision\tTag\t= \"div\"\n\t// Section renders a section: a thematic group of content.\n\tSection\tTag\t= \"section\"\n\t// Article renders an article: self-contained content.\n\tArticle\tTag\t= \"article\"\n\t// Sidebar renders an aside: content beside the main content.\n\tSidebar\tTag\t= \"aside\"\n\t// Header renders a header.\n\tHeader\tTag\t= \"header\"\n\t// Footer renders a footer.\n\tFooter\tTag\t= \"footer\"\n\t// Main renders main: the page's main content.\n\tMain\tTag\t= \"main\"\n\t// Navigation renders nav: a block of navigation links.\n\tNavigation\tTag\t= \"nav\"\n\t// Inline renders a span, for a box inside a line of text.\n\tInline\tTag\t= \"span\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AsDivision", Declaration: "func (component *RootComponent) AsDivision() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsDivision is As(Division)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsSection", Declaration: "func (component *RootComponent) AsSection() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsSection is As(Section)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsArticle", Declaration: "func (component *RootComponent) AsArticle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsArticle is As(Article)."}}},
@@ -9472,6 +9468,10 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.AsMain", Declaration: "func (component *RootComponent) AsMain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsMain is As(Main)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsNavigation", Declaration: "func (component *RootComponent) AsNavigation() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsNavigation is As(Navigation)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsInline", Declaration: "func (component *RootComponent) AsInline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsInline is As(Inline)."}}},
+		}},
+		{File: "tag.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Tag", Declaration: "type Tag string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tag is the HTML element a box renders as."}}},
+			{Kind: DeclarationConstant, Name: "Division, Section, Article, Sidebar, Header, Footer, Main, Navigation, Inline", Declaration: "const (\n\t// Division renders a div, the default.\n\tDivision\tTag\t= \"div\"\n\t// Section renders a section: a thematic group of content.\n\tSection\tTag\t= \"section\"\n\t// Article renders an article: self-contained content.\n\tArticle\tTag\t= \"article\"\n\t// Sidebar renders an aside: content beside the main content.\n\tSidebar\tTag\t= \"aside\"\n\t// Header renders a header.\n\tHeader\tTag\t= \"header\"\n\t// Footer renders a footer.\n\tFooter\tTag\t= \"footer\"\n\t// Main renders main: the page's main content.\n\tMain\tTag\t= \"main\"\n\t// Navigation renders nav: a block of navigation links.\n\tNavigation\tTag\t= \"nav\"\n\t// Inline renders a span, for a box inside a line of text.\n\tInline\tTag\t= \"span\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/breadcrumb", Name: "breadcrumb", Synopsis: "Package breadcrumb renders a breadcrumb: the trail of links from the home page down to the current page.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package breadcrumb renders a breadcrumb: the trail of links from the home page down to the current page. It is Chakra UI's Breadcrumb and Open UI's breadcrumb."}, {Kind: BlockParagraph, Text: "It is plain HTML, a navigation landmark holding an ordered list, with no script. The separators between the links are drawn by the component and hidden from assistive technology; the current page is marked with aria-current."}, {Kind: BlockCode, Text: "Breadcrumb(\n\tBreadcrumbLink(\"/\", Text(\"Home\")),\n\tBreadcrumbLink(\"/docs\", Text(\"Docs\")),\n\tBreadcrumbCurrentLink(Text(\"Breadcrumb\")),\n).VariantUnderlined()"}}, Groups: []ReferenceGroup{
@@ -9501,16 +9501,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (breadcrumb *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the breadcrumb's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (breadcrumb *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the breadcrumb for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a breadcrumb size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a breadcrumb."}}},
-			{Kind: DeclarationConstant, Name: "Plain, Underlined", Declaration: "const (\n\t// Plain shows the links as muted text that darkens on hover.\n\tPlain\tVariant\t= \"plain\"\n\t// Underlined underlines the links in the palette's colour.\n\tUnderlined\tVariant\t= \"underline\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9529,6 +9520,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantUnderlined", Declaration: "func (component *RootComponent) VariantUnderlined() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantUnderlined is Variant(Underlined)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a breadcrumb size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a breadcrumb."}}},
+			{Kind: DeclarationConstant, Name: "Plain, Underlined", Declaration: "const (\n\t// Plain shows the links as muted text that darkens on hover.\n\tPlain\tVariant\t= \"plain\"\n\t// Underlined underlines the links in the palette's colour.\n\tUnderlined\tVariant\t= \"underline\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/button", Name: "button", Synopsis: "Package button renders a button that triggers an action: Chakra UI's Button and Open UI's button.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package button renders a button that triggers an action: Chakra UI's Button and Open UI's button."}, {Kind: BlockParagraph, Text: "It is a native button element, or a link styled as a button with AsLink. Loading replaces or overlays the label with a spinner and makes the button busy and disabled. CommandFor and Command make it an invoker that opens dialogs and popovers without any script."}, {Kind: BlockCode, Text: "Button(Text(\"Save\")).VariantOutline().SizeLarge().PaletteBlue()\nButton(Text(\"Delete\")).StartIcon(RenderGlyph(GlyphClose)).PaletteRed()\nButton(Text(\"Open settings\")).CommandFor(\"settings\").CommandShowModal()"}}, Groups: []ReferenceGroup{
@@ -9562,30 +9562,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (button *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the button's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (button *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the button for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a button size."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "spinner_placement.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "SpinnerPlacement", Declaration: "type SpinnerPlacement string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpinnerPlacement is the side of the loading text the spinner sits on."}}},
-			{Kind: DeclarationConstant, Name: "SpinnerPlacementStart, SpinnerPlacementEnd", Declaration: "const (\n\tSpinnerPlacementStart\tSpinnerPlacement\t= \"start\"\n\tSpinnerPlacementEnd\tSpinnerPlacement\t= \"end\"\n)", Documentation: nil},
-		}},
-		{File: "state.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (button *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from being used: a native button is disabled, a link loses its address and is marked aria-disabled."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Type", Declaration: "func (button *RootComponent) Type(buttonType Type) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type sets what the button does inside a form; it is TypeButton unless set."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Name", Declaration: "func (button *RootComponent) Name(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name names the button's value in the submitted form."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Value", Declaration: "func (button *RootComponent) Value(value string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value is the value the button submits with its form."}}},
-		}},
-		{File: "type.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Type", Declaration: "type Type string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type is what a button does inside a form."}}},
-			{Kind: DeclarationConstant, Name: "TypeButton, TypeSubmit, TypeReset", Declaration: "const (\n\t// TypeButton does nothing by itself; it is the default.\n\tTypeButton\tType\t= \"button\"\n\t// TypeSubmit submits the form.\n\tTypeSubmit\tType\t= \"submit\"\n\t// TypeReset resets the form's fields.\n\tTypeReset\tType\t= \"reset\"\n)", Documentation: nil},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a button."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is text in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandShowModal", Declaration: "func (component *RootComponent) CommandShowModal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandShowModal is Command(CommandShowModal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandClose", Declaration: "func (component *RootComponent) CommandClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandClose is Command(CommandClose)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandRequestClose", Declaration: "func (component *RootComponent) CommandRequestClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandRequestClose is Command(CommandRequestClose)."}}},
@@ -9628,6 +9605,29 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantGhost", Declaration: "func (component *RootComponent) VariantGhost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantGhost is Variant(Ghost)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a button size."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "spinner_placement.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "SpinnerPlacement", Declaration: "type SpinnerPlacement string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpinnerPlacement is the side of the loading text the spinner sits on."}}},
+			{Kind: DeclarationConstant, Name: "SpinnerPlacementStart, SpinnerPlacementEnd", Declaration: "const (\n\tSpinnerPlacementStart\tSpinnerPlacement\t= \"start\"\n\tSpinnerPlacementEnd\tSpinnerPlacement\t= \"end\"\n)", Documentation: nil},
+		}},
+		{File: "state.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (button *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from being used: a native button is disabled, a link loses its address and is marked aria-disabled."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Type", Declaration: "func (button *RootComponent) Type(buttonType Type) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type sets what the button does inside a form; it is TypeButton unless set."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Name", Declaration: "func (button *RootComponent) Name(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name names the button's value in the submitted form."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Value", Declaration: "func (button *RootComponent) Value(value string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value is the value the button submits with its form."}}},
+		}},
+		{File: "type.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Type", Declaration: "type Type string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type is what a button does inside a form."}}},
+			{Kind: DeclarationConstant, Name: "TypeButton, TypeSubmit, TypeReset", Declaration: "const (\n\t// TypeButton does nothing by itself; it is the default.\n\tTypeButton\tType\t= \"button\"\n\t// TypeSubmit submits the form.\n\tTypeSubmit\tType\t= \"submit\"\n\t// TypeReset resets the form's fields.\n\tTypeReset\tType\t= \"reset\"\n)", Documentation: nil},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a button."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is text in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/calendar", Name: "calendar", Synopsis: "Package calendar renders a month calendar to pick a date or a range of dates from: Chakra UI's DatePicker calendar, Open UI's date picker and the WAI-ARIA date picker grid.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package calendar renders a month calendar to pick a date or a range of dates from: Chakra UI's DatePicker calendar, Open UI's date picker and the WAI-ARIA date picker grid."}, {Kind: BlockParagraph, Text: "The month grid is rendered in Go: six weeks starting on the locale's first day of the week, with month and weekday names from the Locale, so the page is complete before any script runs. One day is in the tab order; the arrow keys move a day or a week, Page Up and Page Down change the month and Enter chooses. Range mode picks a start and an end; Min, Max, DisabledWeekdays and DisabledDates keep days from being chosen. Forms submit the chosen date, or the range as an ISO 8601 interval, through a hidden input named after the calendar."}, {Kind: BlockCode, Text: "Calendar(\"departure\").\n\tMonth(2026, time.March).\n\tDefaultValue(time.Date(2026, time.March, 5, 0, 0, 0, 0, time.UTC)).\n\tMin(time.Date(2026, time.March, 2, 0, 0, 0, 0, time.UTC)).\n\tDisabledWeekdays(time.Sunday)"}}, Groups: []ReferenceGroup{
 		{File: "locale.go", Items: []ReferenceItem{
@@ -9662,19 +9662,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a calendar: a header with the month and buttons to change it, the grid of days and the hidden input that submits the chosen date."}}},
 			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a calendar showing the current month. name is the field name forms submit the chosen date under; it also gives the calendar's elements their ids, so it must be unique on the page."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a calendar size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "unsubmitted.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.Unsubmitted", Declaration: "func (calendar *RootComponent) Unsubmitted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unsubmitted leaves the chosen date out of forms, for components such as a date picker that hold a calendar and submit the date themselves."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a calendar's chosen days."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline", Declaration: "const (\n\t// Solid fills chosen days with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle fills chosen days with a soft tint.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline rings chosen days with the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9694,6 +9682,18 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a calendar size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "unsubmitted.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.Unsubmitted", Declaration: "func (calendar *RootComponent) Unsubmitted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unsubmitted leaves the chosen date out of forms, for components such as a date picker that hold a calendar and submit the date themselves."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a calendar's chosen days."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline", Declaration: "const (\n\t// Solid fills chosen days with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle fills chosen days with a soft tint.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline rings chosen days with the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/card", Name: "card", Synopsis: "Package card renders a box of content about one subject, such as a product, a person or a setting: Chakra UI's Card and Open UI's Card.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package card renders a box of content about one subject, such as a product, a person or a setting: Chakra UI's Card and Open UI's Card."}, {Kind: BlockParagraph, Text: "A card stacks a header (title and description), a body and a footer, optionally after a media part such as an image. Horizontal lays the media beside the rest."}, {Kind: BlockCode, Text: "Card(\n\tCardHeader(\n\t\tCardTitle(Text(\"Team plan\")),\n\t\tCardDescription(Text(\"For up to ten people.\")),\n\t),\n\tCardBody(Text(\"Shared projects, roles and single sign-on.\")),\n\tCardFooter(Button(Text(\"Upgrade\"))),\n).VariantElevated().SizeLarge()"}}, Groups: []ReferenceGroup{
@@ -9731,6 +9731,19 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (card *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the card's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (card *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the card for utility styles."}}},
 		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.VariantElevated", Declaration: "func (component *RootComponent) VariantElevated() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantElevated is Variant(Elevated)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
 		{File: "size.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a card size: how much space surrounds its content."}}},
 			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
@@ -9745,19 +9758,6 @@ var packages = []ReferencePackage{
 		{File: "variant.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a card."}}},
 			{Kind: DeclarationConstant, Name: "Elevated, Outline, Subtle", Declaration: "const (\n\t// Elevated lifts the card off the page with a shadow.\n\tElevated\tVariant\t= \"elevated\"\n\t// Outline draws a border around the card.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the card's background.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.VariantElevated", Declaration: "func (component *RootComponent) VariantElevated() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantElevated is Variant(Elevated)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 		}},
 	}},
 	{Path: "components/carousel", Name: "carousel", Synopsis: "Package carousel renders a carousel: a row of slides the reader moves through one at a time.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package carousel renders a carousel: a row of slides the reader moves through one at a time. It is Chakra UI's Carousel and Open UI's carousel, following the WAI-ARIA carousel pattern."}, {Kind: BlockParagraph, Text: "The slides sit in a CSS scroll-snap container, so they can be swiped, scrolled and moved with the arrow keys without any script. The browser behaviour adds the previous and next buttons, the indicators, looping and autoplay, which pauses while the pointer or focus is on the carousel and has its own pause button."}, {Kind: BlockCode, Text: "Carousel(\n\tCarouselItem(Img().Src(\"/one.jpg\").Alt(\"Harbour at dawn\")),\n\tCarouselItem(Img().Src(\"/two.jpg\").Alt(\"Market street\")),\n).Label(\"Holiday photos\").Loop().Autoplay(5 * time.Second)"}}, Groups: []ReferenceGroup{
@@ -9780,7 +9780,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (carousel *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the carousel's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (carousel *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the carousel for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -9837,16 +9837,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (checkbox *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the checkbox's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (checkbox *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the checkbox for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkbox size: the size of its box and label."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkbox."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the ticked box with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline keeps the ticked box empty, with a coloured border and tick.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the box and colours the tick.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationHorizontal", Declaration: "func (component *GroupComponent) OrientationHorizontal() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationVertical", Declaration: "func (component *GroupComponent) OrientationVertical() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteBlue", Declaration: "func (component *GroupComponent) PaletteBlue() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -9891,6 +9882,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkbox size: the size of its box and label."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkbox."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the ticked box with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline keeps the ticked box empty, with a coloured border and tick.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the box and colours the tick.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/checkbox_card", Name: "checkbox_card", Synopsis: "Package checkbox_card renders an option as a card the user selects or deselects: Chakra UI's CheckboxCard.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package checkbox_card renders an option as a card the user selects or deselects: Chakra UI's CheckboxCard."}, {Kind: BlockParagraph, Text: "The whole card is the label of a native checkbox input, so clicking anywhere on it toggles the option, Space toggles it from the keyboard, and its name and value submit with a plain HTML form, without script."}, {Kind: BlockCode, Text: "CheckboxCardGroup(\n\tCheckboxCard(\n\t\tCheckboxCardLabel(Text(\"Analytics\")),\n\t\tCheckboxCardDescription(Text(\"Page views and visitors\")),\n\t).Value(\"analytics\"),\n\tCheckboxCard(CheckboxCardLabel(Text(\"Backups\"))).Value(\"backups\"),\n).Name(\"addons\").PaletteBlue()"}}, Groups: []ReferenceGroup{
@@ -9941,16 +9941,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (card *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the card's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (card *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the card for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkbox card size: its padding and text size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkbox card."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Surface, Subtle, Solid", Declaration: "const (\n\t// Outline outlines the selected card in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the selected card.\n\tSurface\tVariant\t= \"surface\"\n\t// Subtle fills every card, and the selected one with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected card with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationHorizontal", Declaration: "func (component *GroupComponent) OrientationHorizontal() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationVertical", Declaration: "func (component *GroupComponent) OrientationVertical() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteBlue", Declaration: "func (component *GroupComponent) PaletteBlue() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -9994,6 +9985,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkbox card size: its padding and text size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkbox card."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Surface, Subtle, Solid", Declaration: "const (\n\t// Outline outlines the selected card in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the selected card.\n\tSurface\tVariant\t= \"surface\"\n\t// Subtle fills every card, and the selected one with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected card with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/checkmark", Name: "checkmark", Synopsis: "Package checkmark draws the box and tick of a checkbox: Chakra UI's Checkmark, the visual indicator that checkbox-like components share.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package checkmark draws the box and tick of a checkbox: Chakra UI's Checkmark, the visual indicator that checkbox-like components share."}, {Kind: BlockParagraph, Text: "A checkmark is decorative and hidden from assistive technology; the control it decorates carries the state. It is checked, indeterminate or unchecked by its own options, or by the native checkbox right before it, so a label holding a visually hidden checkbox and a checkmark works without any script."}, {Kind: BlockCode, Text: "Label(\n\tVisuallyHiddenOf(Input().Type(\"checkbox\")),\n\tCheckmark().PaletteBlue(),\n\tText(\"Email me updates\"),\n)"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -10009,16 +10009,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (checkmark *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the checkmark's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (checkmark *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the checkmark for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkmark size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkmark."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle, Plain, Inverted", Declaration: "const (\n\t// Solid fills a checked box with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws a checked box's border and tick in the palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the box with the palette and draws the tick in it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws the tick alone.\n\tPlain\tVariant\t= \"plain\"\n\t// Inverted draws the tick in the palette on a neutral box.\n\tInverted\tVariant\t= \"inverted\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -10042,6 +10033,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantInverted", Declaration: "func (component *RootComponent) VariantInverted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantInverted is Variant(Inverted)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a checkmark size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a checkmark."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle, Plain, Inverted", Declaration: "const (\n\t// Solid fills a checked box with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws a checked box's border and tick in the palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the box with the palette and draws the tick in it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws the tick alone.\n\tPlain\tVariant\t= \"plain\"\n\t// Inverted draws the tick in the palette on a neutral box.\n\tInverted\tVariant\t= \"inverted\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/client_only", Name: "clientonly", Synopsis: "Package clientonly shows content only once Alpine has started, and a fallback until then: Chakra UI's ClientOnly, drawn with Alpine's x-cloak.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package clientonly shows content only once Alpine has started, and a fallback until then: Chakra UI's ClientOnly, drawn with Alpine's x-cloak."}, {Kind: BlockParagraph, Text: "Use it for content that means nothing without script, such as a control that reads the clock or the reader's settings. The fallback is what readers see before Alpine starts, and what they keep without JavaScript."}, {Kind: BlockCode, Text: "ClientOnly(themeToggle()).Fallback(Skeleton())"}}, Groups: []ReferenceGroup{
@@ -10088,24 +10088,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (clipboard *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the clipboard's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (clipboard *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the clipboard for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a clipboard's trigger and input."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that copies the clipboard's value."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that copies the clipboard's value, showing children, or an Indicator when there are none."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Label", Declaration: "func (trigger *TriggerComponent) Label(text string) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label names the button for assistive technology; it is \"Copy to clipboard\" by default. A trigger showing its own words needs none."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Disabled", Declaration: "func (trigger *TriggerComponent) Disabled() *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from copying."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-		}},
-		{File: "value_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows the clipboard's value as text."}}},
-			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText() *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the clipboard's value as text, such as a link or a command to copy."}}},
-			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (text *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -10124,6 +10107,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a clipboard's trigger and input."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that copies the clipboard's value."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that copies the clipboard's value, showing children, or an Indicator when there are none."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Label", Declaration: "func (trigger *TriggerComponent) Label(text string) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label names the button for assistive technology; it is \"Copy to clipboard\" by default. A trigger showing its own words needs none."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Disabled", Declaration: "func (trigger *TriggerComponent) Disabled() *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from copying."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+		}},
+		{File: "value_text.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows the clipboard's value as text."}}},
+			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText() *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the clipboard's value as text, such as a link or a command to copy."}}},
+			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (text *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
 		}},
 	}},
 	{Path: "components/close_button", Name: "close_button", Synopsis: "Package close_button renders the button that closes something, such as a dialog, an alert or a toast: Chakra UI's CloseButton and Open UI's close button.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package close_button renders the button that closes something, such as a dialog, an alert or a toast: Chakra UI's CloseButton and Open UI's close button."}, {Kind: BlockParagraph, Text: "It is an IconButton drawing the close glyph, labelled \"Close\" and ghost by default. As an invoker it closes a dialog without any script."}, {Kind: BlockCode, Text: "CloseButton().CommandFor(\"settings\").CommandClose()"}}, Groups: []ReferenceGroup{
@@ -10144,16 +10144,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (closeButton *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the button's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (closeButton *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the button for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a close button size."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a close button."}}},
-			{Kind: DeclarationConstant, Name: "Ghost, Subtle, Outline, Solid, Plain", Declaration: "const (\n\t// Ghost shows no fill until the pointer is over it; it is the default.\n\tGhost\tVariant\t= \"ghost\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain is the glyph in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandClose", Declaration: "func (component *RootComponent) CommandClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandClose is Command(CommandClose)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandRequestClose", Declaration: "func (component *RootComponent) CommandRequestClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandRequestClose is Command(CommandRequestClose)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandHidePopover", Declaration: "func (component *RootComponent) CommandHidePopover() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandHidePopover is Command(CommandHidePopover)."}}},
@@ -10185,6 +10176,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a close button size."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a close button."}}},
+			{Kind: DeclarationConstant, Name: "Ghost, Subtle, Outline, Solid, Plain", Declaration: "const (\n\t// Ghost shows no fill until the pointer is over it; it is the default.\n\tGhost\tVariant\t= \"ghost\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain is the glyph in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/code", Name: "code", Synopsis: "Package code renders a piece of code within text: Chakra UI's Code.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package code renders a piece of code within text: Chakra UI's Code."}, {Kind: BlockParagraph, Text: "It is the native code element, drawn as a small chip in the palette's colours. Inside a pre element it draws nothing of its own, so the same component also serves as the code of a preformatted block."}, {Kind: BlockCode, Text: "StyledText(Text(\"Run \"), Code(Text(\"go generate\")), Text(\" after editing.\"))"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -10196,16 +10196,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (code *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the code element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (code *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the code for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a code chip size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a code chip."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Solid fills the chip with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the chip with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border in the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the chip and draws a border.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -10230,6 +10221,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSurface", Declaration: "func (component *RootComponent) VariantSurface() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSurface is Variant(Surface)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a code chip size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a code chip."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Solid fills the chip with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the chip with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border in the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the chip and draws a border.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/code_block", Name: "code_block", Synopsis: "Package code_block renders a block of source code, highlighted on the server: Chakra UI's CodeBlock.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package code_block renders a block of source code, highlighted on the server: Chakra UI's CodeBlock."}, {Kind: BlockParagraph, Text: "The code is split into tokens by Chroma's lexer for its language and each token is coloured with the theme's semantic tokens, so the colours follow light and dark mode and the page needs no highlighting script. A block can have a title, line numbers, highlighted lines and a copy button; only the copy button uses a small script."}, {Kind: BlockCode, Text: "CodeBlock(source).LanguageGo().Title(\"main.go\").LineNumbers().\n\tHighlightLines(3, 4).CopyButton()"}}, Groups: []ReferenceGroup{
 		{File: "language.go", Items: []ReferenceItem{
@@ -10251,16 +10251,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (block *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the code block's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (block *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the code block for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a code block's text."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a code block."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Outline, Plain", Declaration: "const (\n\t// Subtle tints the block and draws a border around it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border around the block on the page's background.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain draws neither background nor border.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.LanguageGo", Declaration: "func (component *RootComponent) LanguageGo() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LanguageGo is Language(LanguageGo)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.LanguageJavaScript", Declaration: "func (component *RootComponent) LanguageJavaScript() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LanguageJavaScript is Language(LanguageJavaScript)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.LanguageTypeScript", Declaration: "func (component *RootComponent) LanguageTypeScript() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LanguageTypeScript is Language(LanguageTypeScript)."}}},
@@ -10294,6 +10285,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a code block's text."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a code block."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Outline, Plain", Declaration: "const (\n\t// Subtle tints the block and draws a border around it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border around the block on the page's background.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain draws neither background nor border.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/collapsible", Name: "collapsible", Synopsis: "Package collapsible renders a heading that shows or hides one section of content: Chakra UI's Collapsible and Open UI's disclosure.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package collapsible renders a heading that shows or hides one section of content: Chakra UI's Collapsible and Open UI's disclosure."}, {Kind: BlockParagraph, Text: "The collapsible is a native details element, so it opens and closes without any script and its content is found by the browser's find in page. Where the browser supports the details-content pseudo-element and interpolate-size, the section slides open and closed; elsewhere it appears at once."}, {Kind: BlockCode, Text: "Collapsible(\n\tCollapsibleTrigger(Text(\"Show the full changelog\"), CollapsibleIndicator()),\n\tCollapsibleContent(Text(\"Version 2.1 adds dark mode.\")),\n).DefaultOpen()"}}, Groups: []ReferenceGroup{
 		{File: "content.go", Items: []ReferenceItem{
@@ -10316,12 +10316,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (collapsible *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the collapsible's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (collapsible *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the collapsible for utility styles."}}},
 		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the heading that opens and closes the collapsible."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the collapsible's heading. Add an Indicator among the children to show a chevron that turns when the collapsible opens."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -10332,6 +10327,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the heading that opens and closes the collapsible."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the collapsible's heading. Add an Indicator among the children to show a chevron that turns when the collapsible opens."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
 		}},
 	}},
 	{Path: "components/color_picker", Name: "color_picker", Synopsis: "Package color_picker renders a colour picker: Chakra UI's ColorPicker.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package color_picker renders a colour picker: Chakra UI's ColorPicker."}, {Kind: BlockParagraph, Text: "The picker has a saturation and brightness area, hue and alpha sliders, inputs for each channel of the colour in hex, rgb or hsl, an eyedropper where the browser has one, and preset swatches. It opens from a trigger in a popover, or sits inline."}, {Kind: BlockParagraph, Text: "A native colour input underlies it, so the field submits and works without JavaScript (as a hex colour without alpha). The behaviour script hides the native input and submits the colour in the chosen format."}, {Kind: BlockCode, Text: "ColorPicker().Name(\"brand\").DefaultValue(\"#eb5e41\").Label(\"Brand colour\")\nColorPicker().Name(\"overlay\").DefaultValue(\"#00000080\").FormatRgb().Inline().\n\tSwatches(\"#ef4444\", \"#22c55e\", \"#3b82f6\")"}}, Groups: []ReferenceGroup{
@@ -10372,12 +10372,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (picker *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the colour picker's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (picker *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the colour picker for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a colour picker size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.FormatHexadecimal", Declaration: "func (component *RootComponent) FormatHexadecimal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FormatHexadecimal is Format(FormatHexadecimal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FormatRgb", Declaration: "func (component *RootComponent) FormatRgb() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FormatRgb is Format(FormatRgb)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FormatHsl", Declaration: "func (component *RootComponent) FormatHsl() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FormatHsl is Format(FormatHsl)."}}},
@@ -10410,6 +10405,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a colour picker size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
 	}},
 	{Path: "components/color_swatch", Name: "color_swatch", Synopsis: "Package color_swatch renders a chip that previews a colour: Chakra UI's ColorSwatch.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package color_swatch renders a chip that previews a colour: Chakra UI's ColorSwatch."}, {Kind: BlockParagraph, Text: "The colour is painted over a checkerboard, so a translucent colour shows its transparency. The chip is announced as an image named after the colour; give it a Label when the colour value means little to a reader."}, {Kind: BlockCode, Text: "ColorSwatch(\"#3b82f6\").SizeLarge().ShapeCircle()\nColorSwatch(\"rgb(59 130 246 / 50%)\").Label(\"Sky, half transparent\")"}}, Groups: []ReferenceGroup{
 		{File: "checkerboard.go", Items: []ReferenceItem{
@@ -10435,12 +10435,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Shape", Declaration: "type Shape string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Shape is the outline of a colour swatch."}}},
 			{Kind: DeclarationConstant, Name: "Square, Rounded, Circle", Declaration: "const (\n\t// Square has sharp corners.\n\tSquare\tShape\t= \"square\"\n\t// Rounded has slightly rounded corners.\n\tRounded\tShape\t= \"rounded\"\n\t// Circle is round.\n\tCircle\tShape\t= \"circle\"\n)", Documentation: nil},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a colour swatch size."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ShapeSquare", Declaration: "func (component *RootComponent) ShapeSquare() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ShapeSquare is Shape(Square)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ShapeRounded", Declaration: "func (component *RootComponent) ShapeRounded() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ShapeRounded is Shape(Rounded)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ShapeCircle", Declaration: "func (component *RootComponent) ShapeCircle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ShapeCircle is Shape(Circle)."}}},
@@ -10458,6 +10453,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraExtraLarge", Declaration: "func (component *RootComponent) SizeExtraExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraExtraLarge is Size(SizeExtraExtraLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a colour swatch size."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/combobox", Name: "combobox", Synopsis: "Package combobox renders a text input with a list of suggestions that narrows as the user types: Chakra UI's Combobox, Open UI's combobox and filterable select, and the WAI-ARIA combobox pattern with list autocomplete.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package combobox renders a text input with a list of suggestions that narrows as the user types: Chakra UI's Combobox, Open UI's combobox and filterable select, and the WAI-ARIA combobox pattern with list autocomplete."}, {Kind: BlockParagraph, Text: "Focus stays in the input; the arrow keys move a highlight through the visible options, announced with aria-activedescendant, Enter chooses and Escape closes the list or clears the input. The options are filtered in the browser, or, with Remote, fetched from the server by htmx as the user types. The chosen value is submitted through a hidden input named after the combobox; Creatable offers the typed text as a new value."}, {Kind: BlockCode, Text: "Combobox(\"country\",\n\tComboboxItem(\"fr\", \"France\"),\n\tComboboxItem(\"de\", \"Germany\"),\n\tComboboxItem(\"id\", \"Indonesia\"),\n).Label(\"Country\").Placeholder(\"Search countries\").Empty(\"No country matches\")"}}, Groups: []ReferenceGroup{
@@ -10507,16 +10507,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (combobox *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the combobox's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (combobox *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the combobox for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a combobox size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a combobox's input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the input.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the input with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the input.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterContains", Declaration: "func (component *RootComponent) FilterContains() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterContains is Filter(FilterContains)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterStartsWith", Declaration: "func (component *RootComponent) FilterStartsWith() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterStartsWith is Filter(FilterStartsWith)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterWords", Declaration: "func (component *RootComponent) FilterWords() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterWords is Filter(FilterWords)."}}},
@@ -10553,6 +10544,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a combobox size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a combobox's input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the input.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the input with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the input.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/command", Name: "command", Synopsis: "Package command renders a command palette: a search input over a list of commands, in groups, narrowed by every word the user types.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package command renders a command palette: a search input over a list of commands, in groups, narrowed by every word the user types. It follows Chakra UI's and cmdk's command menus and the WAI-ARIA combobox pattern with a list that is always shown."}, {Kind: BlockParagraph, Text: "Focus stays in the input. The arrow keys move the highlight, announced with aria-activedescendant, Enter runs the highlighted command and Escape empties the input. A command follows its link, when it has one, and dispatches a gomix-command event with its value. Modal puts the palette in a dialog element, which ModalTrigger and a keyboard shortcut open."}, {Kind: BlockCode, Text: "palette := Command(\"actions\",\n\tCommandItemGroup(\"Pages\",\n\t\tCommandItem(\"home\", \"Home\").Href(\"/\"),\n\t\tCommandItem(\"settings\", \"Settings\").Href(\"/settings\").Shortcut(\"Ctrl\", \",\"),\n\t),\n\tCommandItemGroup(\"Theme\",\n\t\tCommandItem(\"dark\", \"Use dark theme\").Keywords(\"night\"),\n\t),\n).Placeholder(\"Type a command or search\")\nmodal := CommandModal(palette).Hotkey(\"k\")\nDiv(CommandModalTrigger(modal, Text(\"Search\")), modal)"}}, Groups: []ReferenceGroup{
@@ -10609,16 +10609,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Separator", Declaration: "func Separator() *SeparatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Separator renders a line between commands or groups. It hides while the user is typing, since filtering leaves the groups it divides apart."}}},
 			{Kind: DeclarationMethod, Name: "SeparatorComponent.Element", Declaration: "func (separator *SeparatorComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the separator's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a command palette size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a command palette."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Elevated, Plain", Declaration: "const (\n\t// Outline draws a border around the palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Elevated lifts the palette with a shadow and no border, as in a\n\t// dialog.\n\tElevated\tVariant\t= \"elevated\"\n\t// Plain draws neither border nor shadow, for palettes inside another\n\t// surface.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterWords", Declaration: "func (component *RootComponent) FilterWords() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterWords is Filter(FilterWords)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterContains", Declaration: "func (component *RootComponent) FilterContains() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterContains is Filter(FilterContains)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.FilterStartsWith", Declaration: "func (component *RootComponent) FilterStartsWith() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FilterStartsWith is Filter(FilterStartsWith)."}}},
@@ -10642,6 +10633,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantElevated", Declaration: "func (component *RootComponent) VariantElevated() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantElevated is Variant(Elevated)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a command palette size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a command palette."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Elevated, Plain", Declaration: "const (\n\t// Outline draws a border around the palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Elevated lifts the palette with a shadow and no border, as in a\n\t// dialog.\n\tElevated\tVariant\t= \"elevated\"\n\t// Plain draws neither border nor shadow, for palettes inside another\n\t// surface.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/container", Name: "container", Synopsis: "Package container renders Container: a centred column of content whose width is capped at a size preset, with padding at the sides that grows with the screen.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package container renders Container: a centred column of content whose width is capped at a size preset, with padding at the sides that grows with the screen. Fluid containers fill the width."}, {Kind: BlockCode, Text: "Container(\n\tHeading(Text(\"Release notes\")),\n).SizeMedium()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -10653,12 +10653,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (container *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the container's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (container *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the container for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the widest a container gets."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\t// SizeSm caps the width at 48rem, for reading.\n\tSizeSm\tSize\t= \"sm\"\n\t// SizeMd caps the width at 64rem.\n\tSizeMd\tSize\t= \"md\"\n\t// SizeLg caps the width at 80rem.\n\tSizeLg\tSize\t= \"lg\"\n\t// SizeXl caps the width at 90rem, the default.\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
@@ -10667,6 +10662,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the widest a container gets."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\t// SizeSm caps the width at 48rem, for reading.\n\tSizeSm\tSize\t= \"sm\"\n\t// SizeMd caps the width at 64rem.\n\tSizeMd\tSize\t= \"md\"\n\t// SizeLg caps the width at 80rem.\n\tSizeLg\tSize\t= \"lg\"\n\t// SizeXl caps the width at 90rem, the default.\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/data_list", Name: "data_list", Synopsis: "Package data_list renders a list of labelled values, such as the details of an order or a profile: Chakra UI's DataList, a description list.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package data_list renders a list of labelled values, such as the details of an order or a profile: Chakra UI's DataList, a description list."}, {Kind: BlockParagraph, Text: "It is a native dl: each item is a div holding a dt label and its dd value. Items stack their label above their value, or put it beside the value with OrientationHorizontal."}, {Kind: BlockCode, Text: "DataList(\n\tDataListItem(DataListItemLabel(Text(\"Status\")), DataListItemValue(Text(\"Shipped\"))),\n\tDataListItem(DataListItemLabel(Text(\"Total\")), DataListItemValue(Text(\"$42.00\"))),\n).OrientationHorizontal().SizeSmall()"}}, Groups: []ReferenceGroup{
@@ -10695,16 +10695,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (list *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the data list's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (list *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the data list for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a data list size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a data list."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Bold", Declaration: "const (\n\t// Subtle mutes the labels, so the values stand out.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Bold strengthens the labels and mutes the values.\n\tBold\tVariant\t= \"bold\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
@@ -10715,6 +10706,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantBold", Declaration: "func (component *RootComponent) VariantBold() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantBold is Variant(Bold)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a data list size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a data list."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Bold", Declaration: "const (\n\t// Subtle mutes the labels, so the values stand out.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Bold strengthens the labels and mutes the values.\n\tBold\tVariant\t= \"bold\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/date_input", Name: "dateinput", Synopsis: "Package dateinput renders a field to type a date into: the browser's own date input, or day, month and year segments, as in Chakra UI's and Open UI's date fields and React Aria's DateField.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package dateinput renders a field to type a date into: the browser's own date input, or day, month and year segments, as in Chakra UI's and Open UI's date fields and React Aria's DateField."}, {Kind: BlockParagraph, Text: "The native input brings the platform's picker, validation and localisation. Segmented shows one spin button per part in the order the app chooses: the arrow keys step a segment, digits type it and move on, Backspace empties it. Either way, forms submit an ISO 8601 date (2026-03-05) named after the field."}, {Kind: BlockCode, Text: "DateInput(\"birthday\").Label(\"Birthday\").Segmented().OrderDayMonthYear()"}}, Groups: []ReferenceGroup{
@@ -10748,16 +10748,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a date input: an optional label and either the browser's date input or the segments with their hidden input."}}},
 			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a date input using the browser's own. name is the field name forms submit the date under; it also gives the input's elements their ids, so it must be unique on the page."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a date input size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a date input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderMonthDayYear", Declaration: "func (component *RootComponent) OrderMonthDayYear() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderMonthDayYear is Order(MonthDayYear)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderDayMonthYear", Declaration: "func (component *RootComponent) OrderDayMonthYear() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderDayMonthYear is Order(DayMonthYear)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderYearMonthDay", Declaration: "func (component *RootComponent) OrderYearMonthDay() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderYearMonthDay is Order(YearMonthDay)."}}},
@@ -10782,6 +10773,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a date input size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a date input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/date_picker", Name: "datepicker", Synopsis: "Package datepicker renders a field to type or pick a date, or a range of dates: segmented date inputs with a button opening a calendar in a popover, as in Chakra UI's DatePicker, Open UI's date picker and the WAI-ARIA date picker dialog.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package datepicker renders a field to type or pick a date, or a range of dates: segmented date inputs with a button opening a calendar in a popover, as in Chakra UI's DatePicker, Open UI's date picker and the WAI-ARIA date picker dialog."}, {Kind: BlockParagraph, Text: "Typing a full date shows it in the calendar; picking a day, or a preset, fills the inputs and closes the popover, which also closes when the user clicks outside it or presses Escape. Forms submit the date (2026-03-05), or the range as an ISO 8601 interval (2026-03-05/2026-03-09), named after the picker."}, {Kind: BlockCode, Text: "DatePicker(\"stay\").Label(\"Stay\").Range().\n\tMin(time.Now()).\n\tPresets(\n\t\tDatePickerPreset{Label: \"This weekend\", Start: saturday, End: sunday},\n\t)"}}, Groups: []ReferenceGroup{
@@ -10819,16 +10819,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a date picker: a label, the date inputs with the button opening the calendar, the popover holding the calendar and presets, and the hidden input that submits the value."}}},
 			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a date picker for one date. name is the field name forms submit the value under; it also gives the picker's elements their ids, so it must be unique on the page."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a date picker size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a date picker."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the date inputs.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the inputs with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the date inputs.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderMonthDayYear", Declaration: "func (component *RootComponent) OrderMonthDayYear() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderMonthDayYear is Order(MonthDayYear)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderDayMonthYear", Declaration: "func (component *RootComponent) OrderDayMonthYear() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderDayMonthYear is Order(DayMonthYear)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrderYearMonthDay", Declaration: "func (component *RootComponent) OrderYearMonthDay() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrderYearMonthDay is Order(YearMonthDay)."}}},
@@ -10865,6 +10856,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a date picker size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a date picker."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the date inputs.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the inputs with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the date inputs.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/dialog", Name: "dialog", Synopsis: "Package dialog renders a window over the page that the user must deal with before going back to it: Chakra UI's Dialog and Open UI's dialog, including the alert dialog role.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package dialog renders a window over the page that the user must deal with before going back to it: Chakra UI's Dialog and Open UI's dialog, including the alert dialog role."}, {Kind: BlockParagraph, Text: "The content is a native dialog element shown modally. Its trigger opens it with an invoker command (commandfor and command=\"show-modal\"), so it needs no script where browsers support invoker commands, and a small shared script elsewhere. The browser traps focus inside, closes it on Escape, returns focus to the trigger and, through closedby, closes it when the backdrop is clicked."}, {Kind: BlockCode, Text: "Dialog(\"rename\",\n\tDialogTrigger(Text(\"Rename\")),\n\tDialogBackdrop(),\n\tDialogContent(\n\t\tDialogHeader(DialogTitle(Text(\"Rename file\"))),\n\t\tDialogBody(Text(\"Choose a new name.\")),\n\t\tDialogFooter(DialogActionTrigger(Text(\"Cancel\"))),\n\t\tDialogCloseTrigger(),\n\t),\n).SizeSmall().PlacementCenter()"}}, Groups: []ReferenceGroup{
@@ -10942,24 +10942,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "ScrollBehavior", Declaration: "type ScrollBehavior string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ScrollBehavior is what scrolls when a dialog's content is taller than the viewport."}}},
 			{Kind: DeclarationConstant, Name: "ScrollBehaviorInside, ScrollBehaviorOutside", Declaration: "const (\n\t// ScrollBehaviorInside keeps the dialog within the viewport and scrolls its\n\t// body.\n\tScrollBehaviorInside\tScrollBehavior\t= \"inside\"\n\t// ScrollBehaviorOutside lets the dialog grow and scrolls the overlay around it.\n\tScrollBehaviorOutside\tScrollBehavior\t= \"outside\"\n)", Documentation: nil},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a dialog is."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, SizeCover, SizeFull", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\t// SizeCover fills the viewport but for a margin.\n\tSizeCover\tSize\t= \"cover\"\n\t// SizeFull fills the viewport.\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the dialog's heading, which names it."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the dialog's heading. The dialog is labelled by it."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that opens the dialog."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the dialog it is placed in. A dialog may have several."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "ActionTriggerComponent.VariantOutline", Declaration: "func (component *ActionTriggerComponent) VariantOutline() *ActionTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(VariantOutline)."}}},
 			{Kind: DeclarationMethod, Name: "ActionTriggerComponent.VariantSolid", Declaration: "func (component *ActionTriggerComponent) VariantSolid() *ActionTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(VariantSolid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -10989,6 +10972,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a dialog is."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, SizeCover, SizeFull", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\t// SizeCover fills the viewport but for a margin.\n\tSizeCover\tSize\t= \"cover\"\n\t// SizeFull fills the viewport.\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the dialog's heading, which names it."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the dialog's heading. The dialog is labelled by it."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that opens the dialog."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the dialog it is placed in. A dialog may have several."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
+		}},
 	}},
 	{Path: "components/download_trigger", Name: "download_trigger", Synopsis: "Package download_trigger renders a button that downloads a file: Chakra UI's DownloadTrigger.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package download_trigger renders a button that downloads a file: Chakra UI's DownloadTrigger."}, {Kind: BlockParagraph, Text: "It is a link with the download attribute, styled as a Button, so it needs no script: it points at a URL, or carries data generated in Go as a data URL."}, {Kind: BlockCode, Text: "DownloadTrigger(\"report.csv\", Text(\"Download CSV\")).Text(csv).MimeTypeCSV()\nDownloadTrigger(\"manual.pdf\", Text(\"Manual\")).URL(\"/files/manual.pdf\")"}}, Groups: []ReferenceGroup{
 		{File: "mime_type.go", Items: []ReferenceItem{
@@ -11007,22 +11007,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (download *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (download *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a download trigger size."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "source.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.URL", Declaration: "func (download *RootComponent) URL(url string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "URL downloads the file at url. Browsers honour the file name only for files on the page's own origin."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Data", Declaration: "func (download *RootComponent) Data(content []byte) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Data downloads content, generated in Go when the page renders. It is embedded in the page, so keep it small."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Text", Declaration: "func (download *RootComponent) Text(content string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Text downloads text, as plain text unless MimeType says otherwise."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.MimeType", Declaration: "func (download *RootComponent) MimeType(mimeType MimeType) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MimeType sets the media type of the data."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a download trigger."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is text in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.MimeTypeText", Declaration: "func (component *RootComponent) MimeTypeText() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MimeTypeText is MimeType(MimeTypeText)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.MimeTypeCSV", Declaration: "func (component *RootComponent) MimeTypeCSV() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MimeTypeCSV is MimeType(MimeTypeCSV)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.MimeTypeJSON", Declaration: "func (component *RootComponent) MimeTypeJSON() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MimeTypeJSON is MimeType(MimeTypeJSON)."}}},
@@ -11062,6 +11047,21 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantGhost", Declaration: "func (component *RootComponent) VariantGhost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantGhost is Variant(Ghost)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a download trigger size."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "source.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.URL", Declaration: "func (download *RootComponent) URL(url string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "URL downloads the file at url. Browsers honour the file name only for files on the page's own origin."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Data", Declaration: "func (download *RootComponent) Data(content []byte) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Data downloads content, generated in Go when the page renders. It is embedded in the page, so keep it small."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Text", Declaration: "func (download *RootComponent) Text(content string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Text downloads text, as plain text unless MimeType says otherwise."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.MimeType", Declaration: "func (download *RootComponent) MimeType(mimeType MimeType) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MimeType sets the media type of the data."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a download trigger."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is text in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/drawer", Name: "drawer", Synopsis: "Package drawer renders a panel that slides in from an edge of the viewport over the page: Chakra UI's Drawer, also known as a sheet or side panel.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package drawer renders a panel that slides in from an edge of the viewport over the page: Chakra UI's Drawer, also known as a sheet or side panel."}, {Kind: BlockParagraph, Text: "A drawer is a modal dialog element placed on an edge. Like Dialog, its trigger opens it with an invoker command, the browser traps focus inside and returns it to the trigger, and Escape or a click on the backdrop closes it."}, {Kind: BlockCode, Text: "Drawer(\"filters\",\n\tDrawerTrigger(Text(\"Filters\")),\n\tDrawerBackdrop(),\n\tDrawerContent(\n\t\tDrawerHeader(DrawerTitle(Text(\"Filters\"))),\n\t\tDrawerBody(Text(\"Narrow the results.\")),\n\t\tDrawerCloseTrigger(),\n\t),\n).PlacementStart().SizeSmall()"}}, Groups: []ReferenceGroup{
@@ -11133,24 +11133,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (drawer *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the drawer's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (drawer *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the drawer for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a drawer on a side edge is, or, for SizeFull, that it fills the viewport."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, SizeFull", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\t// SizeFull fills the viewport.\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the drawer's heading, which names it."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the drawer's heading. The drawer is labelled by it."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that opens the drawer."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the drawer it is placed in. A drawer may have several."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "ActionTriggerComponent.VariantOutline", Declaration: "func (component *ActionTriggerComponent) VariantOutline() *ActionTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(VariantOutline)."}}},
 			{Kind: DeclarationMethod, Name: "ActionTriggerComponent.VariantSolid", Declaration: "func (component *ActionTriggerComponent) VariantSolid() *ActionTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(VariantSolid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -11178,6 +11161,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a drawer on a side edge is, or, for SizeFull, that it fills the viewport."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, SizeFull", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\t// SizeFull fills the viewport.\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the drawer's heading, which names it."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the drawer's heading. The drawer is labelled by it."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that opens the drawer."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the drawer it is placed in. A drawer may have several."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
 	}},
 	{Path: "components/editable", Name: "editable", Synopsis: "Package editable renders text that turns into a field when the reader edits it: Chakra UI's Editable, for inline renaming.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package editable renders text that turns into a field when the reader edits it: Chakra UI's Editable, for inline renaming."}, {Kind: BlockParagraph, Text: "Enter (or leaving the field) saves the change and Escape discards it. The field is a real input or textarea, so the text submits with its form; without JavaScript the field simply stays visible."}, {Kind: BlockCode, Text: "Editable(EditablePreview(), EditableInput()).DefaultValue(\"Weekly report\").Name(\"title\")\nEditable(\n\tEditablePreview(), EditableInput(),\n\tEditableControl(EditableEditTrigger(), EditableSubmitTrigger(), EditableCancelTrigger()),\n).ActivationDoubleClick()"}}, Groups: []ReferenceGroup{
@@ -11233,16 +11233,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (editable *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the editable's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (editable *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the editable for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an editable size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "submit.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Submit", Declaration: "type Submit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submit is what saves an edit."}}},
-			{Kind: DeclarationConstant, Name: "SubmitBoth, SubmitEnter, SubmitBlur, SubmitNone", Declaration: "const (\n\t// SubmitBoth saves on Enter and when focus leaves the field.\n\tSubmitBoth\tSubmit\t= \"both\"\n\t// SubmitEnter saves only on Enter (Ctrl or Cmd with Enter in a\n\t// textarea).\n\tSubmitEnter\tSubmit\t= \"enter\"\n\t// SubmitBlur saves only when focus leaves the field.\n\tSubmitBlur\tSubmit\t= \"blur\"\n\t// SubmitNone saves only from a SubmitTrigger.\n\tSubmitNone\tSubmit\t= \"none\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ActivationFocus", Declaration: "func (component *RootComponent) ActivationFocus() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ActivationFocus is Activation(ActivationFocus)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ActivationClick", Declaration: "func (component *RootComponent) ActivationClick() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ActivationClick is Activation(ActivationClick)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ActivationDoubleClick", Declaration: "func (component *RootComponent) ActivationDoubleClick() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ActivationDoubleClick is Activation(ActivationDoubleClick)."}}},
@@ -11267,6 +11258,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SubmitEnter", Declaration: "func (component *RootComponent) SubmitEnter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SubmitEnter is Submit(SubmitEnter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SubmitBlur", Declaration: "func (component *RootComponent) SubmitBlur() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SubmitBlur is Submit(SubmitBlur)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SubmitNone", Declaration: "func (component *RootComponent) SubmitNone() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SubmitNone is Submit(SubmitNone)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an editable size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "submit.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Submit", Declaration: "type Submit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submit is what saves an edit."}}},
+			{Kind: DeclarationConstant, Name: "SubmitBoth, SubmitEnter, SubmitBlur, SubmitNone", Declaration: "const (\n\t// SubmitBoth saves on Enter and when focus leaves the field.\n\tSubmitBoth\tSubmit\t= \"both\"\n\t// SubmitEnter saves only on Enter (Ctrl or Cmd with Enter in a\n\t// textarea).\n\tSubmitEnter\tSubmit\t= \"enter\"\n\t// SubmitBlur saves only when focus leaves the field.\n\tSubmitBlur\tSubmit\t= \"blur\"\n\t// SubmitNone saves only from a SubmitTrigger.\n\tSubmitNone\tSubmit\t= \"none\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/em", Name: "em", Synopsis: "Package em renders stressed emphasis within text: Chakra UI's Em.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package em renders stressed emphasis within text: Chakra UI's Em."}, {Kind: BlockParagraph, Text: "It is the native em element, which changes how a sentence is read aloud; for text that only looks different, style a span instead."}, {Kind: BlockCode, Text: "StyledText(Text(\"Recipes are compiled \"), Em(Text(\"once\")), Text(\" per page.\"))"}}, Groups: []ReferenceGroup{
@@ -11300,6 +11300,14 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (empty *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the empty state's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (empty *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the empty state for utility styles."}}},
 		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
 		{File: "size.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an empty state size."}}},
 			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
@@ -11309,14 +11317,6 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is an empty state's heading."}}},
 			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the empty state's heading, a level-three heading."}}},
 			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 		}},
 	}},
 	{Path: "components/field", Name: "field", Synopsis: "Package field labels one form control and describes it: Chakra UI's Field and the label, hint and error parts of Open UI's text input.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package field labels one form control and describes it: Chakra UI's Field and the label, hint and error parts of Open UI's text input."}, {Kind: BlockParagraph, Text: "The field finds the control among its children, whatever component drew it: a native input, select or textarea, or any element with a widget role such as slider or radiogroup. It gives the control an id, points the label at it, links the helper and error texts with aria-describedby, and passes the field's state on: invalid sets aria-invalid, required, disabled and read-only set the native attributes or their ARIA equivalents. The error text only shows while the field is invalid. Everything is rendered on the server."}, {Kind: BlockCode, Text: "Field(\n\tFieldLabel(Text(\"Email\")),\n\tInput().TypeEmail().Name(\"email\"),\n\tFieldHelperText(Text(\"We never share your email.\")),\n\tFieldErrorText(Text(\"Enter a valid email address.\")),\n).Required().Invalid()"}}, Groups: []ReferenceGroup{
@@ -11352,7 +11352,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (field *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the field's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (field *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the field for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 		}},
@@ -11389,18 +11389,18 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (fieldset *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the fieldset's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (fieldset *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the fieldset for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a fieldset size: the size of its legend, texts and spacing."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a fieldset size: the size of its legend, texts and spacing."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/file_upload", Name: "file_upload", Synopsis: "Package file_upload renders a file field with a drop zone and a list of the chosen files: Chakra UI's FileUpload.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package file_upload renders a file field with a drop zone and a list of the chosen files: Chakra UI's FileUpload."}, {Kind: BlockParagraph, Text: "The field is a native file input, so the files submit with the form (which needs enctype=\"multipart/form-data\") and the field works without JavaScript. The behaviour script hides the native input behind the drop zone, accepts dropped files, checks them against the accepted types, the maximum count and the maximum size, lists them with a remove button, and keeps the native input's files in step."}, {Kind: BlockCode, Text: "FileUpload().Name(\"attachments\").MaximumFiles(5).Accept(\"image/*\", \".pdf\")\nFileUpload(\n\tFileUploadLabel(\"Avatar\"),\n\tFileUploadTrigger(Text(\"Choose a picture\")),\n\tFileUploadItemGroup(),\n).Name(\"avatar\").Accept(\"image/*\")"}}, Groups: []ReferenceGroup{
@@ -11445,15 +11445,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (upload *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the file upload's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (upload *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the file upload for utility styles."}}},
 		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button-like label that opens the file picker."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the file picker. Without children it shows an upload icon and \"Choose files\"."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationType, Name: "ClearTriggerComponent", Declaration: "type ClearTriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ClearTriggerComponent is a button that removes every chosen file."}}},
-			{Kind: DeclarationFunction, Name: "ClearTrigger", Declaration: "func ClearTrigger(children ...IsComponent) *ClearTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ClearTrigger renders a button, shown once files are chosen, that removes them all. Without children it reads \"Remove all\"."}}},
-			{Kind: DeclarationMethod, Name: "ClearTriggerComponent.Element", Declaration: "func (trigger *ClearTriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the clear trigger's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.CaptureUser", Declaration: "func (component *RootComponent) CaptureUser() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CaptureUser is Capture(CaptureUser)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CaptureEnvironment", Declaration: "func (component *RootComponent) CaptureEnvironment() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CaptureEnvironment is Capture(CaptureEnvironment)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -11466,6 +11458,14 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button-like label that opens the file picker."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that opens the file picker. Without children it shows an upload icon and \"Choose files\"."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationType, Name: "ClearTriggerComponent", Declaration: "type ClearTriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ClearTriggerComponent is a button that removes every chosen file."}}},
+			{Kind: DeclarationFunction, Name: "ClearTrigger", Declaration: "func ClearTrigger(children ...IsComponent) *ClearTriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ClearTrigger renders a button, shown once files are chosen, that removes them all. Without children it reads \"Remove all\"."}}},
+			{Kind: DeclarationMethod, Name: "ClearTriggerComponent.Element", Declaration: "func (trigger *ClearTriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the clear trigger's element."}}},
 		}},
 	}},
 	{Path: "components/flex", Name: "flex", Synopsis: "Package flex renders Flex: a flexbox row or column of children, with the direction, alignment, justification, wrapping and gaps as typed options.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package flex renders Flex: a flexbox row or column of children, with the direction, alignment, justification, wrapping and gaps as typed options."}, {Kind: BlockCode, Text: "Flex(\n\tText(\"Inbox\"),\n\tText(\"12 unread\"),\n).JustifyBetween().AlignCenter().Gap(4)"}}, Groups: []ReferenceGroup{
@@ -11496,7 +11496,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (flex *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the flex's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (flex *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the flex for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignStart", Declaration: "func (component *RootComponent) AlignStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignCenter", Declaration: "func (component *RootComponent) AlignCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignEnd", Declaration: "func (component *RootComponent) AlignEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -11529,7 +11529,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (float *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the float's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (float *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the float for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTopStart", Declaration: "func (component *RootComponent) PlacementTopStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopStart is Placement(PlacementTopStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTopCenter", Declaration: "func (component *RootComponent) PlacementTopCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopCenter is Placement(PlacementTopCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTopEnd", Declaration: "func (component *RootComponent) PlacementTopEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopEnd is Placement(PlacementTopEnd)."}}},
@@ -11585,6 +11585,22 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (panel *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the floating panel's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (panel *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the floating panel for utility styles."}}},
 		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
+		}},
 		{File: "size.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a floating panel's text and spacing size."}}},
 			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
@@ -11611,22 +11627,6 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
 			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
-		}},
 	}},
 	{Path: "components/format_byte", Name: "formatbyte", Synopsis: "Package formatbyte renders a size in bytes or bits as readable text for a locale: Chakra UI's FormatByte, formatted on the server.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package formatbyte renders a size in bytes or bits as readable text for a locale: Chakra UI's FormatByte, formatted on the server."}, {Kind: BlockParagraph, Text: "The size is scaled to the largest unit it reaches, in decimal units (kB, MB: powers of 1000) or binary ones (KiB, MiB: powers of 1024), and rounded to two fraction digits. The exact count stays in the value attribute of a data element."}, {Kind: BlockCode, Text: "FormatByte(1_450_000)                         // 1.45 MB\nFormatByte(1_450_000).UnitSystemBinary()      // 1.38 MiB\nFormatByte(1_450_000).UnitBit()               // 1.45 Mb\nFormatByte(1_450_000).UnitDisplayLong()       // 1.45 megabytes"}, {Kind: BlockParagraph, Text: "Numbers follow the locale with the server's FormatNumber; Refresh and ReaderLocale format the size again in the browser with Intl."}}, Groups: []ReferenceGroup{
 		{File: "locale.go", Items: []ReferenceItem{
@@ -11650,15 +11650,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (size *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the size's element, its text formatted."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (size *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the size for utility styles."}}},
 		}},
-		{File: "unit.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Unit", Declaration: "type Unit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unit is what the value counts: bytes or bits."}}},
-			{Kind: DeclarationConstant, Name: "UnitByte, UnitBit", Declaration: "const (\n\tUnitByte\tUnit\t= \"byte\"\n\tUnitBit\t\tUnit\t= \"bit\"\n)", Documentation: nil},
-			{Kind: DeclarationType, Name: "UnitSystem", Declaration: "type UnitSystem string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitSystem is the base units are scaled by."}}},
-			{Kind: DeclarationConstant, Name: "UnitSystemDecimal, UnitSystemBinary", Declaration: "const (\n\t// UnitSystemDecimal scales by powers of 1000: kB, MB, GB.\n\tUnitSystemDecimal\tUnitSystem\t= \"decimal\"\n\t// UnitSystemBinary scales by powers of 1024: KiB, MiB, GiB.\n\tUnitSystemBinary\tUnitSystem\t= \"binary\"\n)", Documentation: nil},
-			{Kind: DeclarationType, Name: "UnitDisplay", Declaration: "type UnitDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplay is how the unit is written: 1.5 kB, 1.5kB or 1.5 kilobytes."}}},
-			{Kind: DeclarationConstant, Name: "UnitDisplayShort, UnitDisplayNarrow, UnitDisplayLong", Declaration: "const (\n\tUnitDisplayShort\tUnitDisplay\t= \"short\"\n\tUnitDisplayNarrow\tUnitDisplay\t= \"narrow\"\n\tUnitDisplayLong\t\tUnitDisplay\t= \"long\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.LocaleEnglish", Declaration: "func (component *RootComponent) LocaleEnglish() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LocaleEnglish is Locale(English)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.LocaleBritishEnglish", Declaration: "func (component *RootComponent) LocaleBritishEnglish() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LocaleBritishEnglish is Locale(BritishEnglish)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.LocaleGerman", Declaration: "func (component *RootComponent) LocaleGerman() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LocaleGerman is Locale(German)."}}},
@@ -11674,6 +11666,14 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.UnitDisplayLong", Declaration: "func (component *RootComponent) UnitDisplayLong() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplayLong is UnitDisplay(UnitDisplayLong)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.UnitSystemDecimal", Declaration: "func (component *RootComponent) UnitSystemDecimal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitSystemDecimal is UnitSystem(UnitSystemDecimal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.UnitSystemBinary", Declaration: "func (component *RootComponent) UnitSystemBinary() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitSystemBinary is UnitSystem(UnitSystemBinary)."}}},
+		}},
+		{File: "unit.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Unit", Declaration: "type Unit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unit is what the value counts: bytes or bits."}}},
+			{Kind: DeclarationConstant, Name: "UnitByte, UnitBit", Declaration: "const (\n\tUnitByte\tUnit\t= \"byte\"\n\tUnitBit\t\tUnit\t= \"bit\"\n)", Documentation: nil},
+			{Kind: DeclarationType, Name: "UnitSystem", Declaration: "type UnitSystem string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitSystem is the base units are scaled by."}}},
+			{Kind: DeclarationConstant, Name: "UnitSystemDecimal, UnitSystemBinary", Declaration: "const (\n\t// UnitSystemDecimal scales by powers of 1000: kB, MB, GB.\n\tUnitSystemDecimal\tUnitSystem\t= \"decimal\"\n\t// UnitSystemBinary scales by powers of 1024: KiB, MiB, GiB.\n\tUnitSystemBinary\tUnitSystem\t= \"binary\"\n)", Documentation: nil},
+			{Kind: DeclarationType, Name: "UnitDisplay", Declaration: "type UnitDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplay is how the unit is written: 1.5 kB, 1.5kB or 1.5 kilobytes."}}},
+			{Kind: DeclarationConstant, Name: "UnitDisplayShort, UnitDisplayNarrow, UnitDisplayLong", Declaration: "const (\n\tUnitDisplayShort\tUnitDisplay\t= \"short\"\n\tUnitDisplayNarrow\tUnitDisplay\t= \"narrow\"\n\tUnitDisplayLong\t\tUnitDisplay\t= \"long\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/format_date", Name: "formatdate", Synopsis: "Package formatdate renders a date and time as text for a locale, or as a time relative to now: Gomix's companion to FormatNumber, formatted on the server.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package formatdate renders a date and time as text for a locale, or as a time relative to now: Gomix's companion to FormatNumber, formatted on the server."}, {Kind: BlockParagraph, Text: "The text is rendered in Go, so it is in the first paint and in static pages; the instant itself stays in the datetime attribute of a time element. Date and time styles follow those of the browser's Intl.DateTimeFormat, and relative times those of Intl.RelativeTimeFormat."}, {Kind: BlockCode, Text: "FormatDate(launch)                                // Dec 29, 2026\nFormatDate(launch).DateStyleFull().LocaleGerman() // Dienstag, 29. Dezember 2026\nFormatDate(launch).DateStyleShort().TimeStyleShort()\nFormatDate(comment.Posted).Relative()             // 3 hours ago"}, {Kind: BlockParagraph, Text: "The server knows the locales declared here, and other tags fall back to their language or to English. Refresh formats the date again in the browser with Intl, which knows every locale, and keeps relative times current as time passes; ReaderLocale formats it in the reader's own language and time zone."}}, Groups: []ReferenceGroup{
@@ -11700,15 +11700,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (date *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the date's element, its text formatted."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (date *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the date for utility styles."}}},
 		}},
-		{File: "style.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "DateStyle", Declaration: "type DateStyle string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DateStyle is how much of the date is written."}}},
-			{Kind: DeclarationConstant, Name: "DateStyleFull, DateStyleLong, DateStyleMedium, DateStyleShort, DateStyleNone", Declaration: "const (\n\t// DateStyleFull writes the weekday and the month's name:\n\t// Tuesday, December 29, 2026.\n\tDateStyleFull\tDateStyle\t= \"full\"\n\t// DateStyleLong writes the month's name: December 29, 2026.\n\tDateStyleLong\tDateStyle\t= \"long\"\n\t// DateStyleMedium abbreviates the month: Dec 29, 2026.\n\tDateStyleMedium\tDateStyle\t= \"medium\"\n\t// DateStyleShort writes the date in figures: 12/29/26.\n\tDateStyleShort\tDateStyle\t= \"short\"\n\t// DateStyleNone writes no date, for a time alone.\n\tDateStyleNone\tDateStyle\t= \"none\"\n)", Documentation: nil},
-			{Kind: DeclarationType, Name: "TimeStyle", Declaration: "type TimeStyle string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TimeStyle is how much of the time of day is written."}}},
-			{Kind: DeclarationConstant, Name: "TimeStyleNone, TimeStyleShort, TimeStyleMedium, TimeStyleLong", Declaration: "const (\n\t// TimeStyleNone writes no time. It is the default.\n\tTimeStyleNone\tTimeStyle\t= \"none\"\n\t// TimeStyleShort writes hours and minutes: 3:04 PM.\n\tTimeStyleShort\tTimeStyle\t= \"short\"\n\t// TimeStyleMedium adds seconds: 3:04:05 PM.\n\tTimeStyleMedium\tTimeStyle\t= \"medium\"\n\t// TimeStyleLong adds the time zone: 3:04:05 PM UTC.\n\tTimeStyleLong\tTimeStyle\t= \"long\"\n)", Documentation: nil},
-			{Kind: DeclarationType, Name: "Numeric", Declaration: "type Numeric string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Numeric is whether a relative time may use words for nearby times."}}},
-			{Kind: DeclarationConstant, Name: "NumericAuto, NumericAlways", Declaration: "const (\n\t// NumericAuto writes \"yesterday\" or \"next week\" where the locale has\n\t// a word for them. It is the default.\n\tNumericAuto\tNumeric\t= \"auto\"\n\t// NumericAlways always writes a number: \"1 day ago\", \"in 1 week\".\n\tNumericAlways\tNumeric\t= \"always\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.DateStyleFull", Declaration: "func (component *RootComponent) DateStyleFull() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DateStyleFull is DateStyle(DateStyleFull)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.DateStyleLong", Declaration: "func (component *RootComponent) DateStyleLong() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DateStyleLong is DateStyle(DateStyleLong)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.DateStyleMedium", Declaration: "func (component *RootComponent) DateStyleMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DateStyleMedium is DateStyle(DateStyleMedium)."}}},
@@ -11728,6 +11720,14 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.TimeStyleShort", Declaration: "func (component *RootComponent) TimeStyleShort() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TimeStyleShort is TimeStyle(TimeStyleShort)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.TimeStyleMedium", Declaration: "func (component *RootComponent) TimeStyleMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TimeStyleMedium is TimeStyle(TimeStyleMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.TimeStyleLong", Declaration: "func (component *RootComponent) TimeStyleLong() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TimeStyleLong is TimeStyle(TimeStyleLong)."}}},
+		}},
+		{File: "style.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "DateStyle", Declaration: "type DateStyle string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DateStyle is how much of the date is written."}}},
+			{Kind: DeclarationConstant, Name: "DateStyleFull, DateStyleLong, DateStyleMedium, DateStyleShort, DateStyleNone", Declaration: "const (\n\t// DateStyleFull writes the weekday and the month's name:\n\t// Tuesday, December 29, 2026.\n\tDateStyleFull\tDateStyle\t= \"full\"\n\t// DateStyleLong writes the month's name: December 29, 2026.\n\tDateStyleLong\tDateStyle\t= \"long\"\n\t// DateStyleMedium abbreviates the month: Dec 29, 2026.\n\tDateStyleMedium\tDateStyle\t= \"medium\"\n\t// DateStyleShort writes the date in figures: 12/29/26.\n\tDateStyleShort\tDateStyle\t= \"short\"\n\t// DateStyleNone writes no date, for a time alone.\n\tDateStyleNone\tDateStyle\t= \"none\"\n)", Documentation: nil},
+			{Kind: DeclarationType, Name: "TimeStyle", Declaration: "type TimeStyle string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TimeStyle is how much of the time of day is written."}}},
+			{Kind: DeclarationConstant, Name: "TimeStyleNone, TimeStyleShort, TimeStyleMedium, TimeStyleLong", Declaration: "const (\n\t// TimeStyleNone writes no time. It is the default.\n\tTimeStyleNone\tTimeStyle\t= \"none\"\n\t// TimeStyleShort writes hours and minutes: 3:04 PM.\n\tTimeStyleShort\tTimeStyle\t= \"short\"\n\t// TimeStyleMedium adds seconds: 3:04:05 PM.\n\tTimeStyleMedium\tTimeStyle\t= \"medium\"\n\t// TimeStyleLong adds the time zone: 3:04:05 PM UTC.\n\tTimeStyleLong\tTimeStyle\t= \"long\"\n)", Documentation: nil},
+			{Kind: DeclarationType, Name: "Numeric", Declaration: "type Numeric string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Numeric is whether a relative time may use words for nearby times."}}},
+			{Kind: DeclarationConstant, Name: "NumericAuto, NumericAlways", Declaration: "const (\n\t// NumericAuto writes \"yesterday\" or \"next week\" where the locale has\n\t// a word for them. It is the default.\n\tNumericAuto\tNumeric\t= \"auto\"\n\t// NumericAlways always writes a number: \"1 day ago\", \"in 1 week\".\n\tNumericAlways\tNumeric\t= \"always\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/format_number", Name: "formatnumber", Synopsis: "Package formatnumber renders a number as text for a locale: Chakra UI's FormatNumber, formatted on the server.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package formatnumber renders a number as text for a locale: Chakra UI's FormatNumber, formatted on the server."}, {Kind: BlockParagraph, Text: "The text is rendered in Go, so it is in the first paint and in static pages; the number itself stays in the value attribute of a data element, for scripts and machines. Percentages, currencies, units, compact and scientific notation, sign display and fraction digits follow the options of the browser's Intl.NumberFormat, with the same names."}, {Kind: BlockCode, Text: "FormatNumber(1234.5)                                  // 1,234.5\nFormatNumber(0.256).Percent()                         // 26%\nFormatNumber(1999.99).CurrencyEuro().LocaleGerman()   // 1.999,99 €\nFormatNumber(1_500_000).NotationCompact()             // 1.5M\nFormatNumber(16).UnitKilometerPerHour()               // 16 km/h"}, {Kind: BlockParagraph, Text: "The server knows the locales declared here (English, British English, German, French, Spanish, Brazilian Portuguese, Japanese, Indonesian), and other tags fall back to their language or to English; long unit names are English. Refresh formats the number again in the browser with Intl.NumberFormat, which knows every locale, and ReaderLocale formats it in the reader's own language."}}, Groups: []ReferenceGroup{
@@ -11771,17 +11771,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (number *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the number's element, its text formatted."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (number *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the number for utility styles."}}},
 		}},
-		{File: "sign.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "SignDisplay", Declaration: "type SignDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SignDisplay is when the number shows its sign."}}},
-			{Kind: DeclarationConstant, Name: "SignDisplayAuto, SignDisplayAlways, SignDisplayExceptZero, SignDisplayNegative, SignDisplayNever", Declaration: "const (\n\t// SignDisplayAuto shows the sign of negative numbers only.\n\tSignDisplayAuto\tSignDisplay\t= \"auto\"\n\t// SignDisplayAlways shows a sign on every number, zero included.\n\tSignDisplayAlways\tSignDisplay\t= \"always\"\n\t// SignDisplayExceptZero shows the sign of every number but zero.\n\tSignDisplayExceptZero\tSignDisplay\t= \"exceptZero\"\n\t// SignDisplayNegative shows the sign of negative numbers that do not\n\t// round to zero.\n\tSignDisplayNegative\tSignDisplay\t= \"negative\"\n\t// SignDisplayNever shows no sign.\n\tSignDisplayNever\tSignDisplay\t= \"never\"\n)", Documentation: nil},
-		}},
-		{File: "unit.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Unit", Declaration: "type Unit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unit is a unit of measurement Intl.NumberFormat knows, such as \"kilometer\" or \"kilometer-per-hour\"."}}},
-			{Kind: DeclarationConstant, Name: "Millimeter, Centimeter, Meter, Kilometer, Inch, Foot, Mile, Gram, Kilogram, Pound, Milliliter, Liter, Celsius, Fahrenheit, MeterPerSecond, KilometerPerHour, MilePerHour, Percent, Bit, Kilobit, Megabit, Gigabit, Terabit, Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Petabyte", Declaration: "const (\n\tMillimeter\t\tUnit\t= \"millimeter\"\n\tCentimeter\t\tUnit\t= \"centimeter\"\n\tMeter\t\t\tUnit\t= \"meter\"\n\tKilometer\t\tUnit\t= \"kilometer\"\n\tInch\t\t\tUnit\t= \"inch\"\n\tFoot\t\t\tUnit\t= \"foot\"\n\tMile\t\t\tUnit\t= \"mile\"\n\tGram\t\t\tUnit\t= \"gram\"\n\tKilogram\t\tUnit\t= \"kilogram\"\n\tPound\t\t\tUnit\t= \"pound\"\n\tMilliliter\t\tUnit\t= \"milliliter\"\n\tLiter\t\t\tUnit\t= \"liter\"\n\tCelsius\t\t\tUnit\t= \"celsius\"\n\tFahrenheit\t\tUnit\t= \"fahrenheit\"\n\tMeterPerSecond\t\tUnit\t= \"meter-per-second\"\n\tKilometerPerHour\tUnit\t= \"kilometer-per-hour\"\n\tMilePerHour\t\tUnit\t= \"mile-per-hour\"\n\tPercent\t\t\tUnit\t= \"percent\"\n\tBit\t\t\tUnit\t= \"bit\"\n\tKilobit\t\t\tUnit\t= \"kilobit\"\n\tMegabit\t\t\tUnit\t= \"megabit\"\n\tGigabit\t\t\tUnit\t= \"gigabit\"\n\tTerabit\t\t\tUnit\t= \"terabit\"\n\tByte\t\t\tUnit\t= \"byte\"\n\tKilobyte\t\tUnit\t= \"kilobyte\"\n\tMegabyte\t\tUnit\t= \"megabyte\"\n\tGigabyte\t\tUnit\t= \"gigabyte\"\n\tTerabyte\t\tUnit\t= \"terabyte\"\n\tPetabyte\t\tUnit\t= \"petabyte\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "The units the server writes."}}},
-			{Kind: DeclarationType, Name: "UnitDisplay", Declaration: "type UnitDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplay is how a unit is written: 16 km/h, 16km/h or 16 kilometers per hour."}}},
-			{Kind: DeclarationConstant, Name: "UnitDisplayShort, UnitDisplayNarrow, UnitDisplayLong", Declaration: "const (\n\tUnitDisplayShort\tUnitDisplay\t= \"short\"\n\tUnitDisplayNarrow\tUnitDisplay\t= \"narrow\"\n\tUnitDisplayLong\t\tUnitDisplay\t= \"long\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.CompactDisplayShort", Declaration: "func (component *RootComponent) CompactDisplayShort() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CompactDisplayShort is CompactDisplay(CompactDisplayShort)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CompactDisplayLong", Declaration: "func (component *RootComponent) CompactDisplayLong() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CompactDisplayLong is CompactDisplay(CompactDisplayLong)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CurrencyUnitedStatesDollar", Declaration: "func (component *RootComponent) CurrencyUnitedStatesDollar() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CurrencyUnitedStatesDollar is Currency(UnitedStatesDollar)."}}},
@@ -11849,6 +11839,16 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.UnitDisplayNarrow", Declaration: "func (component *RootComponent) UnitDisplayNarrow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplayNarrow is UnitDisplay(UnitDisplayNarrow)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.UnitDisplayLong", Declaration: "func (component *RootComponent) UnitDisplayLong() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplayLong is UnitDisplay(UnitDisplayLong)."}}},
 		}},
+		{File: "sign.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "SignDisplay", Declaration: "type SignDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SignDisplay is when the number shows its sign."}}},
+			{Kind: DeclarationConstant, Name: "SignDisplayAuto, SignDisplayAlways, SignDisplayExceptZero, SignDisplayNegative, SignDisplayNever", Declaration: "const (\n\t// SignDisplayAuto shows the sign of negative numbers only.\n\tSignDisplayAuto\tSignDisplay\t= \"auto\"\n\t// SignDisplayAlways shows a sign on every number, zero included.\n\tSignDisplayAlways\tSignDisplay\t= \"always\"\n\t// SignDisplayExceptZero shows the sign of every number but zero.\n\tSignDisplayExceptZero\tSignDisplay\t= \"exceptZero\"\n\t// SignDisplayNegative shows the sign of negative numbers that do not\n\t// round to zero.\n\tSignDisplayNegative\tSignDisplay\t= \"negative\"\n\t// SignDisplayNever shows no sign.\n\tSignDisplayNever\tSignDisplay\t= \"never\"\n)", Documentation: nil},
+		}},
+		{File: "unit.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Unit", Declaration: "type Unit string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Unit is a unit of measurement Intl.NumberFormat knows, such as \"kilometer\" or \"kilometer-per-hour\"."}}},
+			{Kind: DeclarationConstant, Name: "Millimeter, Centimeter, Meter, Kilometer, Inch, Foot, Mile, Gram, Kilogram, Pound, Milliliter, Liter, Celsius, Fahrenheit, MeterPerSecond, KilometerPerHour, MilePerHour, Percent, Bit, Kilobit, Megabit, Gigabit, Terabit, Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Petabyte", Declaration: "const (\n\tMillimeter\t\tUnit\t= \"millimeter\"\n\tCentimeter\t\tUnit\t= \"centimeter\"\n\tMeter\t\t\tUnit\t= \"meter\"\n\tKilometer\t\tUnit\t= \"kilometer\"\n\tInch\t\t\tUnit\t= \"inch\"\n\tFoot\t\t\tUnit\t= \"foot\"\n\tMile\t\t\tUnit\t= \"mile\"\n\tGram\t\t\tUnit\t= \"gram\"\n\tKilogram\t\tUnit\t= \"kilogram\"\n\tPound\t\t\tUnit\t= \"pound\"\n\tMilliliter\t\tUnit\t= \"milliliter\"\n\tLiter\t\t\tUnit\t= \"liter\"\n\tCelsius\t\t\tUnit\t= \"celsius\"\n\tFahrenheit\t\tUnit\t= \"fahrenheit\"\n\tMeterPerSecond\t\tUnit\t= \"meter-per-second\"\n\tKilometerPerHour\tUnit\t= \"kilometer-per-hour\"\n\tMilePerHour\t\tUnit\t= \"mile-per-hour\"\n\tPercent\t\t\tUnit\t= \"percent\"\n\tBit\t\t\tUnit\t= \"bit\"\n\tKilobit\t\t\tUnit\t= \"kilobit\"\n\tMegabit\t\t\tUnit\t= \"megabit\"\n\tGigabit\t\t\tUnit\t= \"gigabit\"\n\tTerabit\t\t\tUnit\t= \"terabit\"\n\tByte\t\t\tUnit\t= \"byte\"\n\tKilobyte\t\tUnit\t= \"kilobyte\"\n\tMegabyte\t\tUnit\t= \"megabyte\"\n\tGigabyte\t\tUnit\t= \"gigabyte\"\n\tTerabyte\t\tUnit\t= \"terabyte\"\n\tPetabyte\t\tUnit\t= \"petabyte\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "The units the server writes."}}},
+			{Kind: DeclarationType, Name: "UnitDisplay", Declaration: "type UnitDisplay string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "UnitDisplay is how a unit is written: 16 km/h, 16km/h or 16 kilometers per hour."}}},
+			{Kind: DeclarationConstant, Name: "UnitDisplayShort, UnitDisplayNarrow, UnitDisplayLong", Declaration: "const (\n\tUnitDisplayShort\tUnitDisplay\t= \"short\"\n\tUnitDisplayNarrow\tUnitDisplay\t= \"narrow\"\n\tUnitDisplayLong\t\tUnitDisplay\t= \"long\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/grid", Name: "grid", Synopsis: "Package grid renders Grid: a CSS grid of children, with its columns, rows, gaps and flow as options, and GridItem for children that span or start at given tracks.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package grid renders Grid: a CSS grid of children, with its columns, rows, gaps and flow as options, and GridItem for children that span or start at given tracks."}, {Kind: BlockCode, Text: "Grid(\n\tGridItem(Text(\"Header\")).ColumnSpanFull(),\n\tGridItem(Text(\"Sidebar\")),\n\tGridItem(Text(\"Content\")).ColumnSpan(2),\n).Columns(3).Gap(4)"}}, Groups: []ReferenceGroup{
 		{File: "align.go", Items: []ReferenceItem{
@@ -11888,7 +11888,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (grid *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the grid's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (grid *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the grid for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignStart", Declaration: "func (component *RootComponent) AlignStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignCenter", Declaration: "func (component *RootComponent) AlignCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignEnd", Declaration: "func (component *RootComponent) AlignEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -11912,7 +11912,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (group *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the group's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (group *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the group for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 		}},
@@ -11933,16 +11933,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (heading *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the heading's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (heading *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the heading for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a heading size, from the theme's type scale."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, Size3xl, Size4xl, Size5xl, Size6xl, Size7xl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n\tSize3xl\tSize\t= \"3xl\"\n\tSize4xl\tSize\t= \"4xl\"\n\tSize5xl\tSize\t= \"5xl\"\n\tSize6xl\tSize\t= \"6xl\"\n\tSize7xl\tSize\t= \"7xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge, SizeThreeExtraLarge, SizeFourExtraLarge, SizeFiveExtraLarge, SizeSixExtraLarge, SizeSevenExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n\tSizeThreeExtraLarge\t= Size3xl\n\tSizeFourExtraLarge\t= Size4xl\n\tSizeFiveExtraLarge\t= Size5xl\n\tSizeSixExtraLarge\t= Size6xl\n\tSizeSevenExtraLarge\t= Size7xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "weight.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Weight", Declaration: "type Weight string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Weight is the thickness of a heading's letters."}}},
-			{Kind: DeclarationConstant, Name: "WeightNormal, WeightMedium, WeightSemibold, WeightBold, WeightExtrabold", Declaration: "const (\n\tWeightNormal\tWeight\t= \"normal\"\n\tWeightMedium\tWeight\t= \"medium\"\n\tWeightSemibold\tWeight\t= \"semibold\"\n\tWeightBold\tWeight\t= \"bold\"\n\tWeightExtrabold\tWeight\t= \"extrabold\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AsLevel1", Declaration: "func (component *RootComponent) AsLevel1() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLevel1 is As(Level1)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsLevel2", Declaration: "func (component *RootComponent) AsLevel2() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLevel2 is As(Level2)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsLevel3", Declaration: "func (component *RootComponent) AsLevel3() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLevel3 is As(Level3)."}}},
@@ -11977,6 +11968,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.WeightBold", Declaration: "func (component *RootComponent) WeightBold() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "WeightBold is Weight(WeightBold)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.WeightExtrabold", Declaration: "func (component *RootComponent) WeightExtrabold() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "WeightExtrabold is Weight(WeightExtrabold)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a heading size, from the theme's type scale."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, Size3xl, Size4xl, Size5xl, Size6xl, Size7xl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n\tSize3xl\tSize\t= \"3xl\"\n\tSize4xl\tSize\t= \"4xl\"\n\tSize5xl\tSize\t= \"5xl\"\n\tSize6xl\tSize\t= \"6xl\"\n\tSize7xl\tSize\t= \"7xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge, SizeThreeExtraLarge, SizeFourExtraLarge, SizeFiveExtraLarge, SizeSixExtraLarge, SizeSevenExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n\tSizeThreeExtraLarge\t= Size3xl\n\tSizeFourExtraLarge\t= Size4xl\n\tSizeFiveExtraLarge\t= Size5xl\n\tSizeSixExtraLarge\t= Size6xl\n\tSizeSevenExtraLarge\t= Size7xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "weight.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Weight", Declaration: "type Weight string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Weight is the thickness of a heading's letters."}}},
+			{Kind: DeclarationConstant, Name: "WeightNormal, WeightMedium, WeightSemibold, WeightBold, WeightExtrabold", Declaration: "const (\n\tWeightNormal\tWeight\t= \"normal\"\n\tWeightMedium\tWeight\t= \"medium\"\n\tWeightSemibold\tWeight\t= \"semibold\"\n\tWeightBold\tWeight\t= \"bold\"\n\tWeightExtrabold\tWeight\t= \"extrabold\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/highlight", Name: "highlight", Synopsis: "Package highlight marks the parts of a text that match a query, such as a search term in its results: Chakra UI's Highlight.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package highlight marks the parts of a text that match a query, such as a search term in its results: Chakra UI's Highlight."}, {Kind: BlockParagraph, Text: "The matching happens on the server: the text is split around every match and each match becomes a mark element, so the page needs no script."}, {Kind: BlockCode, Text: "Highlight(\"Server-rendered pages with no build step\", \"server\", \"build\").\n\tIgnoreCase()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -11990,11 +11990,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (highlight *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the highlighted text's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (highlight *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the highlighted text for utility styles."}}},
 		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the matches."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, TextOnly, Plain", Declaration: "const (\n\t// Subtle tints the background with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the background with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// TextOnly colours and thickens the letters, with no background.\n\tTextOnly\tVariant\t= \"text-only\"\n\t// Plain keeps the surrounding text's look.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12009,6 +12005,10 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantTextOnly", Declaration: "func (component *RootComponent) VariantTextOnly() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantTextOnly is Variant(TextOnly)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the matches."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, TextOnly, Plain", Declaration: "const (\n\t// Subtle tints the background with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the background with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// TextOnly colours and thickens the letters, with no background.\n\tTextOnly\tVariant\t= \"text-only\"\n\t// Plain keeps the surrounding text's look.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/hover_card", Name: "hover_card", Synopsis: "Package hover_card renders a card of extra detail that appears while the pointer rests on a link: Chakra UI's HoverCard, the rich hint of Open UI's interest invokers.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package hover_card renders a card of extra detail that appears while the pointer rests on a link: Chakra UI's HoverCard, the rich hint of Open UI's interest invokers. Use it for previews a sighted pointer user may want, never for anything essential."}, {Kind: BlockParagraph, Text: "The trigger is a link with interestfor pointing at the card, a hint popover, so browsers with interest invokers show and hide it with no script; elsewhere the shared interest behaviour does, after the same delays. CSS anchor positioning places it."}, {Kind: BlockCode, Text: "HoverCard(\"profile-card\",\n\tHoverCardTrigger(\"/people/ada\", Text(\"@ada\")),\n\tHoverCardContent(\n\t\tHoverCardArrow(),\n\t\tText(\"Ada Lovelace wrote the first published program.\"),\n\t),\n).OpenDelay(600 * time.Millisecond)"}}, Groups: []ReferenceGroup{
@@ -12035,18 +12035,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (hoverCard *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the hover card's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (hoverCard *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the hover card for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a hover card is."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the link the card previews."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(address string, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a link to address. Resting the pointer on it, or focusing it, shows the card."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12078,6 +12067,17 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a hover card is."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the link the card previews."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(address string, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a link to address. Resting the pointer on it, or focusing it, shows the card."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
+		}},
 	}},
 	{Path: "components/hstack", Name: "hstack", Synopsis: "Package hstack renders HStack: a Stack laid out as a row, its children centred vertically.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package hstack renders HStack: a Stack laid out as a row, its children centred vertically."}, {Kind: BlockCode, Text: "HStack(\n\tText(\"Ada Lovelace\"),\n\tText(\"Admin\"),\n).Gap(3)"}}, Groups: []ReferenceGroup{}},
 	{Path: "components/icon", Name: "icon", Synopsis: "Package icon renders an SVG icon at a size and in a colour: Chakra UI's Icon and Open UI's Icon.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package icon renders an SVG icon at a size and in a colour: Chakra UI's Icon and Open UI's Icon."}, {Kind: BlockParagraph, Text: "Root takes an icon from any gomix icon module (an icons.IsIcon, such as LuHouse from icons/lucide or FaHouse from icons/fontawesome-6) or any other component that renders an svg element; Glyph takes one of the glyphs components draw. Icons are decorative by default, hidden from assistive technology; Label makes one meaningful."}, {Kind: BlockCode, Text: "Icon(LuHouse()).SizeLarge().ColorMuted()\nIcon(LuTriangleAlert()).PaletteOrange().Label(\"Warning\")\nIconGlyph(GlyphSpinner).Spin()"}}, Groups: []ReferenceGroup{
@@ -12107,12 +12107,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Rotation", Declaration: "type Rotation string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Rotation turns an icon by a quarter, half or three quarters of a turn."}}},
 			{Kind: DeclarationConstant, Name: "Rotate90, Rotate180, Rotate270", Declaration: "const (\n\tRotate90\tRotation\t= \"90\"\n\tRotate180\tRotation\t= \"180\"\n\tRotate270\tRotation\t= \"270\"\n)", Documentation: nil},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an icon size. SizeInherit, the default, follows the font size of the surrounding text."}}},
-			{Kind: DeclarationConstant, Name: "SizeInherit, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSizeInherit\tSize\t= \"inherit\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ColorInherit", Declaration: "func (component *RootComponent) ColorInherit() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorInherit is Color(ColorInherit)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ColorMuted", Declaration: "func (component *RootComponent) ColorMuted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorMuted is Color(ColorMuted)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ColorSubtle", Declaration: "func (component *RootComponent) ColorSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorSubtle is Color(ColorSubtle)."}}},
@@ -12151,6 +12146,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraExtraLarge", Declaration: "func (component *RootComponent) SizeExtraExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraExtraLarge is Size(SizeExtraExtraLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an icon size. SizeInherit, the default, follows the font size of the surrounding text."}}},
+			{Kind: DeclarationConstant, Name: "SizeInherit, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSizeInherit\tSize\t= \"inherit\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
 	}},
 	{Path: "components/icon_button", Name: "icon_button", Synopsis: "Package icon_button renders a button that shows only an icon: Chakra UI's IconButton and Open UI's icon-only button.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package icon_button renders a button that shows only an icon: Chakra UI's IconButton and Open UI's icon-only button."}, {Kind: BlockParagraph, Text: "It is a square Button. Since nothing visible names it, the label is required: it becomes the button's aria-label."}, {Kind: BlockCode, Text: "IconButton(\"Search orders\", RenderGlyph(GlyphSearch)).VariantOutline().SizeSmall()"}}, Groups: []ReferenceGroup{
 		{File: "command.go", Items: []ReferenceItem{
@@ -12171,22 +12171,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (icon *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the button's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (icon *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the button for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an icon button size."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "state.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (icon *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from being used."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Loading", Declaration: "func (icon *RootComponent) Loading() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Loading covers the icon with a spinner and makes the button busy and disabled."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Submit", Declaration: "func (icon *RootComponent) Submit() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submit makes the button submit its form."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.AsLink", Declaration: "func (icon *RootComponent) AsLink(href string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLink renders the button as a link to href."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an icon button."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is the icon in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandShowModal", Declaration: "func (component *RootComponent) CommandShowModal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandShowModal is Command(CommandShowModal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandClose", Declaration: "func (component *RootComponent) CommandClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandClose is Command(CommandClose)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.CommandRequestClose", Declaration: "func (component *RootComponent) CommandRequestClose() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CommandRequestClose is Command(CommandRequestClose)."}}},
@@ -12224,6 +12209,21 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantGhost", Declaration: "func (component *RootComponent) VariantGhost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantGhost is Variant(Ghost)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an icon button size."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSize2xs\tSize\t= \"2xs\"\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "state.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (icon *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the button from being used."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Loading", Declaration: "func (icon *RootComponent) Loading() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Loading covers the icon with a spinner and makes the button busy and disabled."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Submit", Declaration: "func (icon *RootComponent) Submit() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submit makes the button submit its form."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.AsLink", Declaration: "func (icon *RootComponent) AsLink(href string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLink renders the button as a link to href."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an icon button."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Surface, Outline, Ghost, Plain", Declaration: "const (\n\t// Solid fills the button with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the button with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Surface tints the button and rings it with a soft border.\n\tSurface\tVariant\t= \"surface\"\n\t// Outline draws a border and no fill.\n\tOutline\tVariant\t= \"outline\"\n\t// Ghost shows no fill until the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n\t// Plain is the icon in the palette's colour.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/image", Name: "image", Synopsis: "Package image renders a picture with a text alternative: Chakra UI's Image and Open UI's Image.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package image renders a picture with a text alternative: Chakra UI's Image and Open UI's Image."}, {Kind: BlockParagraph, Text: "The picture is a native img, loaded lazily unless Eager is set, inside a frame that takes the image's size, aspect ratio and shape. Fit chooses how the picture fills the frame. A fallback, such as a placeholder icon, shows when the picture fails to load."}, {Kind: BlockCode, Text: "Image(\"/photos/harbour.jpg\", \"Boats in the harbour at dusk\").\n\tAspectRatioWide().FitCover().ShapeRounded().Fallback()"}}, Groups: []ReferenceGroup{
 		{File: "aspect_ratio.go", Items: []ReferenceItem{
@@ -12251,7 +12251,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Shape", Declaration: "type Shape string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Shape is the outline of an image's frame."}}},
 			{Kind: DeclarationConstant, Name: "ShapeSquare, ShapeRounded, ShapeCircle", Declaration: "const (\n\t// ShapeSquare keeps sharp corners.\n\tShapeSquare\tShape\t= \"square\"\n\t// ShapeRounded rounds the corners.\n\tShapeRounded\tShape\t= \"rounded\"\n\t// ShapeCircle makes the image round, or a pill if it is not square.\n\tShapeCircle\tShape\t= \"circle\"\n)", Documentation: nil},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AspectRatioSquare", Declaration: "func (component *RootComponent) AspectRatioSquare() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AspectRatioSquare is AspectRatio(AspectRatioSquare)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AspectRatioPortrait", Declaration: "func (component *RootComponent) AspectRatioPortrait() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AspectRatioPortrait is AspectRatio(AspectRatioPortrait)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AspectRatioLandscape", Declaration: "func (component *RootComponent) AspectRatioLandscape() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AspectRatioLandscape is AspectRatio(AspectRatioLandscape)."}}},
@@ -12305,25 +12305,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (input *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the input's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (input *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the input for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an input size: its height, padding and text size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "start_element.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "StartElementComponent", Declaration: "type StartElementComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElementComponent is content drawn inside the input, at its start."}}},
-			{Kind: DeclarationFunction, Name: "StartElement", Declaration: "func StartElement(children ...IsComponent) *StartElementComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElement renders an icon or short text inside the input, before the value; the input's padding makes room for it. Clicks pass through to the input unless they land on a button or link."}}},
-			{Kind: DeclarationMethod, Name: "StartElementComponent.Element", Declaration: "func (start *StartElementComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the element's element."}}},
-		}},
-		{File: "type.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Type", Declaration: "type Type string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type is the kind of text an input takes. It picks the keyboard on phones, what autofill offers and how the browser validates the value."}}},
-			{Kind: DeclarationConstant, Name: "TypeText, TypeEmail, TypePassword, TypeSearch, TypeTelephone, TypeUrl, TypeNumber, TypeDate, TypeTime, TypeDateTimeLocal, TypeMonth, TypeWeek", Declaration: "const (\n\tTypeText\t\tType\t= \"text\"\n\tTypeEmail\t\tType\t= \"email\"\n\tTypePassword\t\tType\t= \"password\"\n\tTypeSearch\t\tType\t= \"search\"\n\tTypeTelephone\t\tType\t= \"tel\"\n\tTypeUrl\t\t\tType\t= \"url\"\n\tTypeNumber\t\tType\t= \"number\"\n\tTypeDate\t\tType\t= \"date\"\n\tTypeTime\t\tType\t= \"time\"\n\tTypeDateTimeLocal\tType\t= \"datetime-local\"\n\tTypeMonth\t\tType\t= \"month\"\n\tTypeWeek\t\tType\t= \"week\"\n)", Documentation: nil},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12360,6 +12342,24 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is an input size: its height, padding and text size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "start_element.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "StartElementComponent", Declaration: "type StartElementComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElementComponent is content drawn inside the input, at its start."}}},
+			{Kind: DeclarationFunction, Name: "StartElement", Declaration: "func StartElement(children ...IsComponent) *StartElementComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElement renders an icon or short text inside the input, before the value; the input's padding makes room for it. Clicks pass through to the input unless they land on a button or link."}}},
+			{Kind: DeclarationMethod, Name: "StartElementComponent.Element", Declaration: "func (start *StartElementComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the element's element."}}},
+		}},
+		{File: "type.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Type", Declaration: "type Type string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type is the kind of text an input takes. It picks the keyboard on phones, what autofill offers and how the browser validates the value."}}},
+			{Kind: DeclarationConstant, Name: "TypeText, TypeEmail, TypePassword, TypeSearch, TypeTelephone, TypeUrl, TypeNumber, TypeDate, TypeTime, TypeDateTimeLocal, TypeMonth, TypeWeek", Declaration: "const (\n\tTypeText\t\tType\t= \"text\"\n\tTypeEmail\t\tType\t= \"email\"\n\tTypePassword\t\tType\t= \"password\"\n\tTypeSearch\t\tType\t= \"search\"\n\tTypeTelephone\t\tType\t= \"tel\"\n\tTypeUrl\t\t\tType\t= \"url\"\n\tTypeNumber\t\tType\t= \"number\"\n\tTypeDate\t\tType\t= \"date\"\n\tTypeTime\t\tType\t= \"time\"\n\tTypeDateTimeLocal\tType\t= \"datetime-local\"\n\tTypeMonth\t\tType\t= \"month\"\n\tTypeWeek\t\tType\t= \"week\"\n)", Documentation: nil},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of an input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/kbd", Name: "kbd", Synopsis: "Package kbd renders a key or a key combination the reader presses: Chakra UI's Kbd.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package kbd renders a key or a key combination the reader presses: Chakra UI's Kbd."}, {Kind: BlockParagraph, Text: "A key is the native kbd element. A group nests keys inside one kbd element, the HTML way of writing a combination, with a separator between them."}, {Kind: BlockCode, Text: "KbdGroup(Kbd(Text(\"Ctrl\")), Kbd(Text(\"K\"))).VariantOutline()"}}, Groups: []ReferenceGroup{
 		{File: "group.go", Items: []ReferenceItem{
@@ -12380,16 +12380,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (key *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the key's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (key *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the key for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a key size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a key."}}},
-			{Kind: DeclarationConstant, Name: "Raised, Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Raised draws a key cap with a thicker bottom edge.\n\tRaised\tVariant\t= \"raised\"\n\t// Solid fills the key with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the key with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border in the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the key and draws a border.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteBlue", Declaration: "func (component *GroupComponent) PaletteBlue() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteCyan", Declaration: "func (component *GroupComponent) PaletteCyan() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteGray", Declaration: "func (component *GroupComponent) PaletteGray() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12435,6 +12426,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSurface", Declaration: "func (component *RootComponent) VariantSurface() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSurface is Variant(Surface)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a key size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a key."}}},
+			{Kind: DeclarationConstant, Name: "Raised, Solid, Subtle, Outline, Surface, Plain", Declaration: "const (\n\t// Raised draws a key cap with a thicker bottom edge.\n\tRaised\tVariant\t= \"raised\"\n\t// Solid fills the key with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the key with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a border in the palette's colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the key and draws a border.\n\tSurface\tVariant\t= \"surface\"\n\t// Plain colours only the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/link", Name: "link", Synopsis: "Package link renders a hyperlink: Chakra UI's Link.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package link renders a hyperlink: Chakra UI's Link."}, {Kind: BlockParagraph, Text: "A link is a native anchor, so it keeps the browser's behaviour: middle click, the context menu, and visited state. External opens it in a new tab, safely, and says so to every reader."}, {Kind: BlockCode, Text: "Link(Text(\"Read the guide\")).Href(\"/guides/styling\").VariantUnderlined()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -12448,11 +12448,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (link *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the link's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (link *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the link for utility styles."}}},
 		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a link."}}},
-			{Kind: DeclarationConstant, Name: "Plain, Underlined", Declaration: "const (\n\t// Plain underlines the link only while the pointer is over it.\n\tPlain\tVariant\t= \"plain\"\n\t// Underlined always underlines the link, for links within prose.\n\tUnderlined\tVariant\t= \"underlined\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12465,6 +12461,10 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantUnderlined", Declaration: "func (component *RootComponent) VariantUnderlined() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantUnderlined is Variant(Underlined)."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a link."}}},
+			{Kind: DeclarationConstant, Name: "Plain, Underlined", Declaration: "const (\n\t// Plain underlines the link only while the pointer is over it.\n\tPlain\tVariant\t= \"plain\"\n\t// Underlined always underlines the link, for links within prose.\n\tUnderlined\tVariant\t= \"underlined\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/link_overlay", Name: "link_overlay", Synopsis: "Package link_overlay makes a whole card clickable through one real link: Chakra UI's LinkBox and LinkOverlay, and Open UI's link area delegation.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package link_overlay makes a whole card clickable through one real link: Chakra UI's LinkBox and LinkOverlay, and Open UI's link area delegation."}, {Kind: BlockParagraph, Text: "The overlay is an ordinary anchor inside the card, usually around its heading. A pseudo-element stretches it over the box, so a click anywhere on the card follows the link, while other links and buttons inside the box stay above it and keep working. Screen readers and the keyboard meet a single link with a meaningful name, not a card-sized one."}, {Kind: BlockCode, Text: "LinkOverlayBox(\n\tHeading(LinkOverlay(Text(\"Release notes\")).Href(\"/blog/release\")),\n\tStyledText(Text(\"Everything new in this version.\")),\n)"}}, Groups: []ReferenceGroup{
@@ -12511,7 +12511,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (list *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the list's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (list *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the list for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "ItemComponent.IndicatorCheck", Declaration: "func (component *ItemComponent) IndicatorCheck() *ItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "IndicatorCheck is Indicator(IndicatorCheck)."}}},
 			{Kind: DeclarationMethod, Name: "ItemComponent.IndicatorChevron", Declaration: "func (component *ItemComponent) IndicatorChevron() *ItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "IndicatorChevron is Indicator(IndicatorChevron)."}}},
 			{Kind: DeclarationMethod, Name: "ItemComponent.IndicatorDot", Declaration: "func (component *ItemComponent) IndicatorDot() *ItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "IndicatorDot is Indicator(IndicatorDot)."}}},
@@ -12590,16 +12590,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (listbox *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the listbox's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (listbox *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the listbox for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a listbox size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a listbox."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle tints the selected options.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected options with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain draws no box around the list.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12620,6 +12611,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a listbox size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a listbox."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle tints the selected options.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected options with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain draws no box around the list.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/mark", Name: "mark", Synopsis: "Package mark highlights text for its relevance, such as a search match: Chakra UI's Mark.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package mark highlights text for its relevance, such as a search match: Chakra UI's Mark."}, {Kind: BlockParagraph, Text: "It is the native mark element, tinted with a palette, yellow unless Palette chooses another."}, {Kind: BlockCode, Text: "StyledText(Text(\"Pages are \"), Mark(Text(\"rendered on the server\")), Text(\".\"))"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -12630,11 +12630,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (mark *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the mark element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (mark *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the mark for utility styles."}}},
 		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of marked text."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, TextOnly, Plain", Declaration: "const (\n\t// Subtle tints the background with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the background with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// TextOnly colours and thickens the letters, with no background.\n\tTextOnly\tVariant\t= \"text-only\"\n\t// Plain keeps the surrounding text's look.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12649,6 +12645,10 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantTextOnly", Declaration: "func (component *RootComponent) VariantTextOnly() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantTextOnly is Variant(TextOnly)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of marked text."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, TextOnly, Plain", Declaration: "const (\n\t// Subtle tints the background with the palette's light colour.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the background with the palette's strong colour.\n\tSolid\tVariant\t= \"solid\"\n\t// TextOnly colours and thickens the letters, with no background.\n\tTextOnly\tVariant\t= \"text-only\"\n\t// Plain keeps the surrounding text's look.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/marquee", Name: "marquee", Synopsis: "Package marquee renders content that scrolls past continuously, such as a row of logos or a news ticker: Chakra UI's Marquee.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package marquee renders content that scrolls past continuously, such as a row of logos or a news ticker: Chakra UI's Marquee."}, {Kind: BlockParagraph, Text: "The content is rendered twice on the server, the copy hidden from assistive technology, and a CSS animation moves the track by one copy per loop, so the scrolling has no seam and needs no script. It pauses while the pointer is over it or focus is inside it, and it does not move for readers who prefer reduced motion: they can scroll it instead."}, {Kind: BlockCode, Text: "Marquee(Text(\"Acme\"), Text(\"Globex\"), Text(\"Initech\")).\n\tLabel(\"Our customers\").Duration(30 * time.Second).Edges()"}}, Groups: []ReferenceGroup{
@@ -12671,12 +12671,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (marquee *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the marquee for utility styles."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Viewport", Declaration: "func (marquee *RootComponent) Viewport() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Viewport returns the viewport for utility styles, such as the height of a vertical marquee."}}},
 		}},
-		{File: "spacing.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Spacing", Declaration: "type Spacing string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Spacing is the space between a marquee's items."}}},
-			{Kind: DeclarationConstant, Name: "SpacingSm, SpacingMd, SpacingLg, SpacingXl", Declaration: "const (\n\tSpacingSm\tSpacing\t= \"sm\"\n\tSpacingMd\tSpacing\t= \"md\"\n\tSpacingLg\tSpacing\t= \"lg\"\n\tSpacingXl\tSpacing\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SpacingSmall, SpacingMedium, SpacingLarge, SpacingExtraLarge", Declaration: "const (\n\tSpacingSmall\t\t= SpacingSm\n\tSpacingMedium\t\t= SpacingMd\n\tSpacingLarge\t\t= SpacingLg\n\tSpacingExtraLarge\t= SpacingXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the spacings above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SpacingSm", Declaration: "func (component *RootComponent) SpacingSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpacingSm is Spacing(SpacingSm)."}}},
@@ -12687,6 +12682,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SpacingMedium", Declaration: "func (component *RootComponent) SpacingMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpacingMedium is Spacing(SpacingMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SpacingLarge", Declaration: "func (component *RootComponent) SpacingLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpacingLarge is Spacing(SpacingLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SpacingExtraLarge", Declaration: "func (component *RootComponent) SpacingExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpacingExtraLarge is Spacing(SpacingExtraLarge)."}}},
+		}},
+		{File: "spacing.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Spacing", Declaration: "type Spacing string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Spacing is the space between a marquee's items."}}},
+			{Kind: DeclarationConstant, Name: "SpacingSm, SpacingMd, SpacingLg, SpacingXl", Declaration: "const (\n\tSpacingSm\tSpacing\t= \"sm\"\n\tSpacingMd\tSpacing\t= \"md\"\n\tSpacingLg\tSpacing\t= \"lg\"\n\tSpacingXl\tSpacing\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SpacingSmall, SpacingMedium, SpacingLarge, SpacingExtraLarge", Declaration: "const (\n\tSpacingSmall\t\t= SpacingSm\n\tSpacingMedium\t\t= SpacingMd\n\tSpacingLarge\t\t= SpacingLg\n\tSpacingExtraLarge\t= SpacingXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the spacings above."}}},
 		}},
 	}},
 	{Path: "components/menu", Name: "menu", Synopsis: "Package menu renders a list of actions or options that opens from a button: Chakra UI's Menu and Open UI's menu elements, following the WAI-ARIA menu button pattern.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package menu renders a list of actions or options that opens from a button: Chakra UI's Menu and Open UI's menu elements, following the WAI-ARIA menu button pattern."}, {Kind: BlockParagraph, Text: "The list is a native popover opened by its trigger through popovertarget, so it closes on Escape or a click outside and returns focus to the trigger. Its items form a focus group: the arrow keys, Home, End and typing move between them. Checkbox and radio items keep the menu open and track their checked state; submenus open to the side with the right arrow key, by hovering or by clicking. CSS anchor positioning places each list."}, {Kind: BlockCode, Text: "Menu(\"file\",\n\tMenuTrigger(Text(\"File\")),\n\tMenuContent(\n\t\tMenuItem(\"new\", Text(\"New file\"), MenuItemCommand(\"Ctrl N\")),\n\t\tMenuItem(\"open\", Text(\"Open\")),\n\t\tMenuSeparator(),\n\t\tMenuCheckboxItem(\"autosave\", Text(\"Save automatically\")).Checked(),\n\t),\n)"}}, Groups: []ReferenceGroup{
@@ -12755,33 +12755,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Separator", Declaration: "func Separator() *SeparatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Separator renders a line between groups of items."}}},
 			{Kind: DeclarationMethod, Name: "SeparatorComponent.Element", Declaration: "func (separator *SeparatorComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the separator's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a menu size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "submenu.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "SubmenuComponent", Declaration: "type SubmenuComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SubmenuComponent is an item that opens a further list beside it."}}},
-			{Kind: DeclarationFunction, Name: "Submenu", Declaration: "func Submenu(identifier string, trigger *TriggerItemComponent, content *ContentComponent) *SubmenuComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submenu renders a trigger item and the list it opens to its side. identifier is the id of the list and must be unique on the page. The right arrow key, a click or hovering opens it; the left arrow key or Escape closes it."}}},
-			{Kind: DeclarationMethod, Name: "SubmenuComponent.Element", Declaration: "func (submenu *SubmenuComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the submenu's element."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the menu button: it opens the menu, which is placed next to it."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the menu button. Enter, Space and the down arrow open the menu on its first item, the up arrow on its last."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "trigger_item.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerItemComponent", Declaration: "type TriggerItemComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerItemComponent is the item that opens a submenu."}}},
-			{Kind: DeclarationFunction, Name: "TriggerItem", Declaration: "func TriggerItem(children ...IsComponent) *TriggerItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerItem renders the item that opens a submenu, followed by a chevron. Use it in Submenu."}}},
-			{Kind: DeclarationMethod, Name: "TriggerItemComponent.Disabled", Declaration: "func (item *TriggerItemComponent) Disabled() *TriggerItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the submenu from opening."}}},
-			{Kind: DeclarationMethod, Name: "TriggerItemComponent.Element", Declaration: "func (item *TriggerItemComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the item's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is how a menu marks the item under focus."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid", Declaration: "const (\n\t// Subtle tints the focused item.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the focused item with the menu's palette.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12811,6 +12785,32 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a menu size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "submenu.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "SubmenuComponent", Declaration: "type SubmenuComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SubmenuComponent is an item that opens a further list beside it."}}},
+			{Kind: DeclarationFunction, Name: "Submenu", Declaration: "func Submenu(identifier string, trigger *TriggerItemComponent, content *ContentComponent) *SubmenuComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Submenu renders a trigger item and the list it opens to its side. identifier is the id of the list and must be unique on the page. The right arrow key, a click or hovering opens it; the left arrow key or Escape closes it."}}},
+			{Kind: DeclarationMethod, Name: "SubmenuComponent.Element", Declaration: "func (submenu *SubmenuComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the submenu's element."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the menu button: it opens the menu, which is placed next to it."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the menu button. Enter, Space and the down arrow open the menu on its first item, the up arrow on its last."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
+		}},
+		{File: "trigger_item.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerItemComponent", Declaration: "type TriggerItemComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerItemComponent is the item that opens a submenu."}}},
+			{Kind: DeclarationFunction, Name: "TriggerItem", Declaration: "func TriggerItem(children ...IsComponent) *TriggerItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerItem renders the item that opens a submenu, followed by a chevron. Use it in Submenu."}}},
+			{Kind: DeclarationMethod, Name: "TriggerItemComponent.Disabled", Declaration: "func (item *TriggerItemComponent) Disabled() *TriggerItemComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the submenu from opening."}}},
+			{Kind: DeclarationMethod, Name: "TriggerItemComponent.Element", Declaration: "func (item *TriggerItemComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the item's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is how a menu marks the item under focus."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid", Declaration: "const (\n\t// Subtle tints the focused item.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the focused item with the menu's palette.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/meter", Name: "meter", Synopsis: "Package meter renders a gauge of a value within a known range, such as disk usage or password strength: Open UI's meter and the native meter element.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package meter renders a gauge of a value within a known range, such as disk usage or password strength: Open UI's meter and the native meter element."}, {Kind: BlockParagraph, Text: "The gauge is a native meter element: assistive technology reads its value, and the browser judges it against Low, High and Optimum. An optimal value takes the palette's colour, a worse one the warning colour, the worst the error colour."}, {Kind: BlockCode, Text: "Meter(\n\tMeterLabel(Text(\"Storage\")),\n\tMeterValueText(Text(\"75 of 100 GB\")),\n).Value(75).High(90).Low(20).Optimum(10)"}}, Groups: []ReferenceGroup{
 		{File: "label.go", Items: []ReferenceItem{
@@ -12834,21 +12834,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (meter *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the meter's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (meter *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the meter for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a meter size: the gauge's thickness and the text's size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "value_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a meter's value as text."}}},
-			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the meter's value. Without children it shows how full the range is, such as \"75%\"; with them, what they say, such as \"75 of 100 GB\"."}}},
-			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a meter."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle", Declaration: "const (\n\t// Outline draws the track in the page's muted gray; it is the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the track with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12871,6 +12857,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a meter size: the gauge's thickness and the text's size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "value_text.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a meter's value as text."}}},
+			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the meter's value. Without children it shows how full the range is, such as \"75%\"; with them, what they say, such as \"75 of 100 GB\"."}}},
+			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a meter."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle", Declaration: "const (\n\t// Outline draws the track in the page's muted gray; it is the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the track with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/native_select", Name: "native_select", Synopsis: "Package native_select styles the browser's own select element: Chakra UI's NativeSelect.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package native_select styles the browser's own select element: Chakra UI's NativeSelect."}, {Kind: BlockParagraph, Text: "The select keeps everything the platform gives it, the system picker on phones, typeahead and form submission, and gets the look of the other form controls with a chevron indicator."}, {Kind: BlockCode, Text: "NativeSelect(\n\tNativeSelectOption(\"nl\", Text(\"Netherlands\")),\n\tNativeSelectOption(\"id\", Text(\"Indonesia\")),\n).Name(\"country\").Placeholder(\"Choose a country\").DefaultValue(\"id\")"}}, Groups: []ReferenceGroup{
@@ -12901,16 +12901,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (selection *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the select's wrapper element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (selection *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the select for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a native select size: its height, padding and text size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a native select."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Plain, Ghost", Declaration: "const (\n\t// Outline draws a border around the select.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the select with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws no border or background.\n\tPlain\tVariant\t= \"plain\"\n\t// Ghost draws a background only while the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -12935,6 +12926,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantGhost", Declaration: "func (component *RootComponent) VariantGhost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantGhost is Variant(Ghost)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a native select size: its height, padding and text size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a native select."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Plain, Ghost", Declaration: "const (\n\t// Outline draws a border around the select.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the select with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws no border or background.\n\tPlain\tVariant\t= \"plain\"\n\t// Ghost draws a background only while the pointer is over it.\n\tGhost\tVariant\t= \"ghost\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/navigation_menu", Name: "navigationmenu", Synopsis: "Package navigationmenu renders a navigation menu: a site's main links, some of them opening a panel of further links.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package navigationmenu renders a navigation menu: a site's main links, some of them opening a panel of further links. It is Chakra UI's Navigation Menu and Open UI's navigation bar."}, {Kind: BlockParagraph, Text: "It is a navigation landmark, not an ARIA menu. Each panel is a popover opened by its trigger, so panels open on click, close on Escape or a click elsewhere, and only one is open at a time, all without script. The browser behaviour adds opening on hover after a short delay, the arrow keys between the top-level entries and inside a panel, and ArrowDown to open a panel. With Viewport the panels share one box that resizes smoothly as the reader moves between them."}, {Kind: BlockCode, Text: "NavigationMenu(\n\tNavigationMenuItem(\"products\",\n\t\tNavigationMenuTrigger(Text(\"Products\")),\n\t\tNavigationMenuContent(\n\t\t\tNavigationMenuLink(\"/analytics\", Text(\"Analytics\")),\n\t\t\tNavigationMenuLink(\"/automation\", Text(\"Automation\")),\n\t\t),\n\t),\n\tNavigationMenuItem(\"pricing\", NavigationMenuLink(\"/pricing\", Text(\"Pricing\"))),\n)"}}, Groups: []ReferenceGroup{
@@ -12969,21 +12969,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (menu *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the menu's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (menu *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the menu for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a navigation menu size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that opens an entry's panel."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders an entry's button, followed by a chevron that turns while its panel is open."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a navigation menu."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle shades the hovered and open entries and tints the current\n\t// link.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the open trigger and the current link with the palette's\n\t// colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain only colours the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13003,6 +12989,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a navigation menu size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that opens an entry's panel."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders an entry's button, followed by a chevron that turns while its panel is open."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a navigation menu."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, Plain", Declaration: "const (\n\t// Subtle shades the hovered and open entries and tints the current\n\t// link.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the open trigger and the current link with the palette's\n\t// colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Plain only colours the text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/number_input", Name: "number_input", Synopsis: "Package number_input renders a field for a number with buttons that step it up and down: Chakra UI's NumberInput and Open UI's number input.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package number_input renders a field for a number with buttons that step it up and down: Chakra UI's NumberInput and Open UI's number input."}, {Kind: BlockParagraph, Text: "The server renders a native number input, which submits, validates its range and steps with the arrow keys without JavaScript. Once the page's behaviour script runs, the field becomes a spin button that shows the value formatted (as currency, a percentage or a unit), steps by PageUp/PageDown and jumps to its ends with Home and End; the form still receives the plain number."}, {Kind: BlockCode, Text: "NumberInput().Name(\"quantity\").DefaultValue(1).Minimum(1).Maximum(10)\nNumberInput().Name(\"price\").DefaultValue(19.5).Step(0.5).Currency(\"EUR\")"}}, Groups: []ReferenceGroup{
@@ -13041,16 +13041,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (number *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the number input's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (number *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the number input for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a number input size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a number input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.LayoutStacked", Declaration: "func (component *RootComponent) LayoutStacked() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutStacked is Layout(Stacked)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.LayoutStepper", Declaration: "func (component *RootComponent) LayoutStepper() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutStepper is Layout(Stepper)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -13075,6 +13066,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a number input size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a number input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/pagination", Name: "pagination", Synopsis: "Package pagination renders pagination: the controls that move through a list split into pages.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package pagination renders pagination: the controls that move through a list split into pages. It is Chakra UI's Pagination."}, {Kind: BlockParagraph, Text: "Given the number of items, the page size and the current page, the component works out on the server which page numbers to show, with ellipses standing for the pages in between. With LinkTo every page is a plain link, so paging needs no script. Without it the pages are buttons and the browser behaviour pages in place, announcing each change in a page-change event and through x-model."}, {Kind: BlockCode, Text: "Pagination(240).PageSize(20).Page(4).LinkTo(func(page int) string {\n\treturn \"/articles?page=\" + strconv.Itoa(page)\n})"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -13093,16 +13093,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (pagination *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the pagination's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (pagination *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the pagination for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a pagination size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the current page among the others."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the current page with the palette's colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws a border around the current page.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the current page.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13122,6 +13113,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a pagination size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the current page among the others."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the current page with the palette's colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws a border around the current page.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the current page.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/password_input", Name: "password_input", Synopsis: "Package password_input renders a password field with a button that shows or hides what was typed, and an optional strength meter: Chakra UI's PasswordInput.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package password_input renders a password field with a button that shows or hides what was typed, and an optional strength meter: Chakra UI's PasswordInput."}, {Kind: BlockParagraph, Text: "The field is a native password input, so it submits, autofills and validates without JavaScript; the visibility button and the meter appear once the page's behaviour script runs."}, {Kind: BlockCode, Text: "PasswordInput().Name(\"password\").Placeholder(\"Your password\")\nPasswordInput().Name(\"new-password\").AutoCompleteNewPassword().Strength()"}}, Groups: []ReferenceGroup{
@@ -13154,16 +13154,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (password *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the password input's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (password *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the password input for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a password input size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a password input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AutoCompleteCurrentPassword", Declaration: "func (component *RootComponent) AutoCompleteCurrentPassword() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AutoCompleteCurrentPassword is AutoComplete(CurrentPassword)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AutoCompleteNewPassword", Declaration: "func (component *RootComponent) AutoCompleteNewPassword() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AutoCompleteNewPassword is AutoComplete(NewPassword)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -13187,6 +13178,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a password input size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a password input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/pin_input", Name: "pin_input", Synopsis: "Package pin_input renders a row of one-character cells for a code, such as a one-time password or a PIN: Chakra UI's PinInput.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package pin_input renders a row of one-character cells for a code, such as a one-time password or a PIN: Chakra UI's PinInput."}, {Kind: BlockParagraph, Text: "Typing moves to the next cell, Backspace to the previous one, and pasting or autofilling a code spreads it over the cells. The form receives the whole code under the field's name. Without JavaScript each cell submits its character under that name, in order, so a server that joins the values of the name reads the code either way."}, {Kind: BlockCode, Text: "PinInput().Name(\"code\").Length(6).OneTimeCode().Label(\"Verification code\")\nPinInput().Name(\"pin\").Mask().Attached()"}}, Groups: []ReferenceGroup{
@@ -13221,16 +13221,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (pin *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the pin input's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (pin *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the pin input for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a pin input size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a pin input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around each cell.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills each cell with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under each cell.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13255,6 +13246,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a pin input size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a pin input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around each cell.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills each cell with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under each cell.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/popover", Name: "popover", Synopsis: "Package popover renders content in a box that floats next to its trigger: Chakra UI's Popover and Open UI's popover, for small forms, details and pickers that do not block the page.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package popover renders content in a box that floats next to its trigger: Chakra UI's Popover and Open UI's popover, for small forms, details and pickers that do not block the page."}, {Kind: BlockParagraph, Text: "The content is a native popover (the popover attribute) opened by its trigger through popovertarget, so it opens, closes on Escape or a click outside, and returns focus with no script. CSS anchor positioning puts it next to the trigger, flipping it to the other side when there is no room; browsers without anchor positioning get the shared anchor behaviour."}, {Kind: BlockCode, Text: "Popover(\"share\",\n\tPopoverTrigger(Text(\"Share\")),\n\tPopoverContent(\n\t\tPopoverArrow(),\n\t\tPopoverHeader(PopoverTitle(Text(\"Share this page\"))),\n\t\tPopoverBody(Text(\"Anyone with the link can view it.\")),\n\t\tPopoverCloseTrigger(),\n\t),\n).PlacementBottomStart().SizeSmall()"}}, Groups: []ReferenceGroup{
@@ -13309,24 +13309,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (popover *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the popover's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (popover *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the popover for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a popover is."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the popover's heading, which names it."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the popover's heading. The popover is labelled by it."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that opens and closes the popover, and that the popover is placed next to."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that toggles the popover."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13358,6 +13341,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a popover is."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is the popover's heading, which names it."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the popover's heading. The popover is labelled by it."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Component", Declaration: "func (title *TitleComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the title for utility styles."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that opens and closes the popover, and that the popover is placed next to."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that toggles the popover."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
+		}},
 	}},
 	{Path: "components/portal", Name: "portal", Synopsis: "Package portal moves content to the end of the page body, or into another element, while it keeps the Alpine state of the place it is written: Chakra UI's Portal, drawn with Alpine's x-teleport.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package portal moves content to the end of the page body, or into another element, while it keeps the Alpine state of the place it is written: Chakra UI's Portal, drawn with Alpine's x-teleport."}, {Kind: BlockParagraph, Text: "Use it for content that must escape a parent that clips or stacks it, such as a toast region or a floating panel. Dialogs and popovers need no portal: the browser's top layer already lifts them."}, {Kind: BlockCode, Text: "Portal(toastRegion())\nPortal(banner()).Container(\"#announcements\")"}, {Kind: BlockParagraph, Text: "The content moves once Alpine starts, so a portal needs ui.Use()."}}, Groups: []ReferenceGroup{
 		{File: "container.go", Items: []ReferenceItem{
@@ -13374,7 +13374,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (portal *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the portal: a root that gives the content an Alpine scope, and a template that x-teleport moves."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (portal *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the portal for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ContainerDefaultContainer", Declaration: "func (component *RootComponent) ContainerDefaultContainer() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ContainerDefaultContainer is Container(DefaultContainer)."}}},
 		}},
 	}},
@@ -13394,10 +13394,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (presence *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the content's element, with its transition."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (presence *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the content for utility styles."}}},
 		}},
-		{File: "state.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "State", Declaration: "type State string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "State is Alpine state, or an expression over it, that is true while the content is present, such as \"open\"."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AnimationFade", Declaration: "func (component *RootComponent) AnimationFade() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AnimationFade is Animation(AnimationFade)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AnimationScale", Declaration: "func (component *RootComponent) AnimationScale() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AnimationScale is Animation(AnimationScale)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AnimationSlideFromTop", Declaration: "func (component *RootComponent) AnimationSlideFromTop() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AnimationSlideFromTop is Animation(AnimationSlideFromTop)."}}},
@@ -13407,6 +13404,9 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SpeedFast", Declaration: "func (component *RootComponent) SpeedFast() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpeedFast is Speed(SpeedFast)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SpeedNormal", Declaration: "func (component *RootComponent) SpeedNormal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpeedNormal is Speed(SpeedNormal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SpeedSlow", Declaration: "func (component *RootComponent) SpeedSlow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SpeedSlow is Speed(SpeedSlow)."}}},
+		}},
+		{File: "state.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "State", Declaration: "type State string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "State is Alpine state, or an expression over it, that is true while the content is present, such as \"open\"."}}},
 		}},
 	}},
 	{Path: "components/progress", Name: "progress", Synopsis: "Package progress renders a bar showing how far a task has got: Chakra UI's Progress and the native progress element.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package progress renders a bar showing how far a task has got: Chakra UI's Progress and the native progress element."}, {Kind: BlockParagraph, Text: "The bar is a native progress element, so assistive technology reads its value with no ARIA. Without a value it is indeterminate. A label and a value text sit above the bar."}, {Kind: BlockCode, Text: "Progress(\n\tProgressLabel(Text(\"Uploading\")),\n\tProgressValueText(),\n).Value(42).PaletteBlue().Striped()"}}, Groups: []ReferenceGroup{
@@ -13434,21 +13434,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Shape", Declaration: "type Shape string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Shape is the corners of a progress bar."}}},
 			{Kind: DeclarationConstant, Name: "ShapeRounded, ShapeSquare, ShapeFull", Declaration: "const (\n\t// ShapeRounded softens the corners; it is the default.\n\tShapeRounded\tShape\t= \"rounded\"\n\t// ShapeSquare keeps the corners sharp.\n\tShapeSquare\tShape\t= \"square\"\n\t// ShapeFull rounds the ends completely.\n\tShapeFull\tShape\t= \"full\"\n)", Documentation: nil},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a progress bar size: the bar's thickness and the text's size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "value_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a progress bar's value as text."}}},
-			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the bar's value. Without children it shows the percentage done, such as \"42%\"; with them, what they say, such as \"3 of 8 files\"."}}},
-			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a progress bar."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle", Declaration: "const (\n\t// Outline draws the track in the page's muted gray; it is the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the track with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13475,6 +13461,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a progress bar size: the bar's thickness and the text's size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "value_text.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a progress bar's value as text."}}},
+			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the bar's value. Without children it shows the percentage done, such as \"42%\"; with them, what they say, such as \"3 of 8 files\"."}}},
+			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a progress bar."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle", Declaration: "const (\n\t// Outline draws the track in the page's muted gray; it is the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the track with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/progress_circle", Name: "progress_circle", Synopsis: "Package progress_circle renders a ring showing how far a task has got: Chakra UI's ProgressCircle.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package progress_circle renders a ring showing how far a task has got: Chakra UI's ProgressCircle."}, {Kind: BlockParagraph, Text: "The ring is an SVG drawn on the server; the element around it has the progressbar role and its value. Without a value it is indeterminate and spins."}, {Kind: BlockCode, Text: "ProgressCircle(ProgressCircleValueText()).Value(70).SizeLarge().PaletteGreen()"}}, Groups: []ReferenceGroup{
 		{File: "label.go", Items: []ReferenceItem{
@@ -13494,17 +13494,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (progress *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the progress circle's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (progress *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the progress circle for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a progress circle size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "value_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a progress circle's value inside the ring."}}},
-			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the value inside the ring. Without children it shows the percentage done, such as \"70%\"; with them, what they say."}}},
-			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13526,6 +13516,16 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a progress circle size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "value_text.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent shows a progress circle's value inside the ring."}}},
+			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders the value inside the ring. Without children it shows the percentage done, such as \"70%\"; with them, what they say."}}},
+			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (valueText *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value text's element."}}},
+		}},
 	}},
 	{Path: "components/prose", Name: "prose", Synopsis: "Package prose styles rich content it does not build itself, such as an article rendered from Markdown or a CMS: Chakra UI's Prose.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package prose styles rich content it does not build itself, such as an article rendered from Markdown or a CMS: Chakra UI's Prose."}, {Kind: BlockParagraph, Text: "Its recipe is scoped to the prose element and styles the plain HTML inside it (headings, paragraphs, links, lists, quotations, code, tables, figures) with the theme's tokens, in sizes relative to the prose's own, so one Size option scales the whole article. Content parsed from HTML can be wrapped with CreateElementByNode and passed as a child."}, {Kind: BlockCode, Text: "Prose(\n\tH2(Text(\"Getting started\")),\n\tP(Text(\"Install gomix, then write your first page.\")),\n).SizeLarge()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -13536,12 +13536,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (prose *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the prose's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (prose *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the prose for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a prose's body text; everything inside scales with it."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13560,6 +13555,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a prose's body text; everything inside scales with it."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/qr_code", Name: "qr_code", Synopsis: "Package qr_code renders text, such as a link, as a QR code: Chakra UI's QR Code.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package qr_code renders text, such as a link, as a QR code: Chakra UI's QR Code."}, {Kind: BlockParagraph, Text: "The code is encoded in Go when the page is built and drawn as one SVG path, so it needs no script and stays sharp at any size. Text is encoded as bytes (UTF-8) in the smallest code that holds it at the chosen error correction level. A DownloadTrigger links to the code as an SVG file."}, {Kind: BlockCode, Text: "QRCode(\"https://gomix.raitucarp.name\").\n\tSizeLarge().ErrorCorrectionHigh().Label(\"Link to the gomix site\")"}}, Groups: []ReferenceGroup{
@@ -13585,12 +13585,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (code *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the code's element, drawn with the current options."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (code *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the code for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a QR code is drawn."}}},
-			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, SizeFull", Declaration: "const (\n\tSize2xs\t\tSize\t= \"2xs\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ErrorCorrectionLow", Declaration: "func (component *RootComponent) ErrorCorrectionLow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ErrorCorrectionLow is ErrorCorrection(ErrorCorrectionLow)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ErrorCorrectionMedium", Declaration: "func (component *RootComponent) ErrorCorrectionMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ErrorCorrectionMedium is ErrorCorrection(ErrorCorrectionMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ErrorCorrectionQuartile", Declaration: "func (component *RootComponent) ErrorCorrectionQuartile() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ErrorCorrectionQuartile is ErrorCorrection(ErrorCorrectionQuartile)."}}},
@@ -13621,6 +13616,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraExtraLarge", Declaration: "func (component *RootComponent) SizeExtraExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraExtraLarge is Size(SizeExtraExtraLarge)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how wide a QR code is drawn."}}},
+			{Kind: DeclarationConstant, Name: "Size2xs, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl, SizeFull", Declaration: "const (\n\tSize2xs\t\tSize\t= \"2xs\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n\tSize2xl\t\tSize\t= \"2xl\"\n\tSizeFull\tSize\t= \"full\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraExtraSmall, SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraExtraSmall\t= Size2xs\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
 	}},
 	{Path: "components/radio", Name: "radio", Synopsis: "Package radio renders a set of options of which the user picks one: Chakra UI's RadioGroup and Open UI's radio button.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package radio renders a set of options of which the user picks one: Chakra UI's RadioGroup and Open UI's radio button."}, {Kind: BlockParagraph, Text: "Each radio is a native radio input inside its label, drawn over by a styled circle, and the group gives them one name. The browser keeps one selected, moves between them with the arrow keys and submits the chosen value with the form; no script is needed."}, {Kind: BlockCode, Text: "RadioGroup(\n\tRadio(Text(\"Standard, free\")).Value(\"standard\"),\n\tRadio(Text(\"Express, $9\")).Value(\"express\"),\n).Name(\"shipping\").DefaultValue(\"standard\").PaletteBlue()"}}, Groups: []ReferenceGroup{
 		{File: "group.go", Items: []ReferenceItem{
@@ -13648,16 +13648,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (radio *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled disables this radio: it is dimmed and skipped by the arrow keys."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (radio *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the radio's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radio size: the size of its circle and label."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radio."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the selected circle with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline keeps the selected circle empty, with a coloured ring and dot.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the circle and colours the dot.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationHorizontal", Declaration: "func (component *GroupComponent) OrientationHorizontal() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationVertical", Declaration: "func (component *GroupComponent) OrientationVertical() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteBlue", Declaration: "func (component *GroupComponent) PaletteBlue() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -13681,6 +13672,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "GroupComponent.VariantSolid", Declaration: "func (component *GroupComponent) VariantSolid() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.VariantOutline", Declaration: "func (component *GroupComponent) VariantOutline() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.VariantSubtle", Declaration: "func (component *GroupComponent) VariantSubtle() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radio size: the size of its circle and label."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radio."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Outline, Subtle", Declaration: "const (\n\t// Solid fills the selected circle with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline keeps the selected circle empty, with a coloured ring and dot.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the circle and colours the dot.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/radio_card", Name: "radio_card", Synopsis: "Package radio_card renders a set of options as cards of which the user picks one: Chakra UI's RadioCard, the card variant of Open UI's radio button.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package radio_card renders a set of options as cards of which the user picks one: Chakra UI's RadioCard, the card variant of Open UI's radio button."}, {Kind: BlockParagraph, Text: "Each card is the label of a native radio input and the group gives them one name, so the browser keeps one selected, moves between them with the arrow keys and submits the chosen value with the form, without script."}, {Kind: BlockCode, Text: "RadioCardGroup(\n\tRadioCard(RadioCardLabel(Text(\"Monthly\")), RadioCardDescription(Text(\"$12 a month\"))).Value(\"monthly\"),\n\tRadioCard(RadioCardLabel(Text(\"Yearly\")), RadioCardDescription(Text(\"$120 a year\"))).Value(\"yearly\"),\n).Name(\"plan\").DefaultValue(\"yearly\").PaletteBlue()"}}, Groups: []ReferenceGroup{
@@ -13725,16 +13725,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (card *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled disables this card: it is dimmed and skipped by the arrow keys."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (card *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the card's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radio card size: its padding and text size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radio card."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Surface, Subtle, Solid", Declaration: "const (\n\t// Outline outlines the selected card in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the selected card.\n\tSurface\tVariant\t= \"surface\"\n\t// Subtle fills every card, and the selected one with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected card with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationHorizontal", Declaration: "func (component *GroupComponent) OrientationHorizontal() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.OrientationVertical", Declaration: "func (component *GroupComponent) OrientationVertical() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.PaletteBlue", Declaration: "func (component *GroupComponent) PaletteBlue() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -13758,6 +13749,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "GroupComponent.VariantSubtle", Declaration: "func (component *GroupComponent) VariantSubtle() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.VariantSolid", Declaration: "func (component *GroupComponent) VariantSolid() *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radio card size: its padding and text size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radio card."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Surface, Subtle, Solid", Declaration: "const (\n\t// Outline outlines the selected card in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the selected card.\n\tSurface\tVariant\t= \"surface\"\n\t// Subtle fills every card, and the selected one with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected card with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/radiomark", Name: "radiomark", Synopsis: "Package radiomark draws the circle and dot of a radio button: Chakra UI's Radiomark, the visual indicator that radio-like components share.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package radiomark draws the circle and dot of a radio button: Chakra UI's Radiomark, the visual indicator that radio-like components share."}, {Kind: BlockParagraph, Text: "A radiomark is decorative and hidden from assistive technology; the control it decorates carries the state. It is checked by its own option, or by the native radio button right before it, so a label holding a visually hidden radio button and a radiomark works without any script."}, {Kind: BlockCode, Text: "Label(\n\tVisuallyHiddenOf(Input().Type(\"radio\").Name(\"plan\")),\n\tRadiomark().PaletteBlue(),\n\tText(\"Monthly\"),\n)"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -13772,16 +13772,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (radiomark *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the radiomark's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (radiomark *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the radiomark for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radiomark size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radiomark."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Inverted", Declaration: "const (\n\t// Solid fills a checked circle with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the circle with the palette and draws the dot in it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a checked circle's border and a larger dot in the\n\t// palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Inverted draws the dot in the palette on a neutral circle.\n\tInverted\tVariant\t= \"inverted\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13805,6 +13796,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantInverted", Declaration: "func (component *RootComponent) VariantInverted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantInverted is Variant(Inverted)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a radiomark size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a radiomark."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Inverted", Declaration: "const (\n\t// Solid fills a checked circle with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the circle with the palette and draws the dot in it.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a checked circle's border and a larger dot in the\n\t// palette.\n\tOutline\tVariant\t= \"outline\"\n\t// Inverted draws the dot in the palette on a neutral circle.\n\tInverted\tVariant\t= \"inverted\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/rating", Name: "rating", Synopsis: "Package rating renders a row of stars to give or show a score: Chakra UI's Rating.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package rating renders a row of stars to give or show a score: Chakra UI's Rating."}, {Kind: BlockParagraph, Text: "Each star is a native radio button, so the rating submits, takes the arrow keys and needs no JavaScript; CSS fills the stars up to the chosen one and previews the score under the pointer. With AllowHalf every star is split into two halves, each a radio of its own."}, {Kind: BlockCode, Text: "Rating().Name(\"score\").DefaultValue(4).Label(\"Rate this recipe\")\nRating().DefaultValue(3.5).AllowHalf().ReadOnly()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -13823,12 +13823,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (rating *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the rating's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (rating *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the rating for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a rating size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -13847,6 +13842,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a rating size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/scroll_area", Name: "scroll_area", Synopsis: "Package scroll_area renders ScrollArea: a region that scrolls its content natively, with a thin scrollbar in the theme's colours, space kept for the scrollbar so content does not shift, and keyboard scrolling once focused.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package scroll_area renders ScrollArea: a region that scrolls its content natively, with a thin scrollbar in the theme's colours, space kept for the scrollbar so content does not shift, and keyboard scrolling once focused. No script runs."}, {Kind: BlockCode, Text: "ScrollArea(\n\tText(\"Version 2.4 adds ...\"),\n).MaxHeight(64).Label(\"Release notes\")"}}, Groups: []ReferenceGroup{
@@ -13867,16 +13867,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (area *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the scroll area's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (area *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the scroll area for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the width of a scroll area's scrollbar."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd", Declaration: "const (\n\t// SizeSm draws a thin scrollbar, the default.\n\tSizeSm\tSize\t= \"sm\"\n\t// SizeMd draws the platform's regular scrollbar.\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is when a scroll area shows its scrollbar."}}},
-			{Kind: DeclarationConstant, Name: "OnHover, Always", Declaration: "const (\n\t// OnHover shows the scrollbar while the pointer is over the area or it\n\t// has focus, the default.\n\tOnHover\tVariant\t= \"hover\"\n\t// Always shows the scrollbar.\n\tAlways\tVariant\t= \"always\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisVertical", Declaration: "func (component *RootComponent) AxisVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisVertical is Axis(AxisVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisHorizontal", Declaration: "func (component *RootComponent) AxisHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisHorizontal is Axis(AxisHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AxisBoth", Declaration: "func (component *RootComponent) AxisBoth() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AxisBoth is Axis(AxisBoth)."}}},
@@ -13886,6 +13877,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOnHover", Declaration: "func (component *RootComponent) VariantOnHover() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOnHover is Variant(OnHover)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantAlways", Declaration: "func (component *RootComponent) VariantAlways() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantAlways is Variant(Always)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the width of a scroll area's scrollbar."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd", Declaration: "const (\n\t// SizeSm draws a thin scrollbar, the default.\n\tSizeSm\tSize\t= \"sm\"\n\t// SizeMd draws the platform's regular scrollbar.\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is when a scroll area shows its scrollbar."}}},
+			{Kind: DeclarationConstant, Name: "OnHover, Always", Declaration: "const (\n\t// OnHover shows the scrollbar while the pointer is over the area or it\n\t// has focus, the default.\n\tOnHover\tVariant\t= \"hover\"\n\t// Always shows the scrollbar.\n\tAlways\tVariant\t= \"always\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/segmented_control", Name: "segmented_control", Synopsis: "Package segmented_control renders a row of mutually exclusive options with a highlight that slides to the chosen one: Chakra UI's SegmentedControl.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package segmented_control renders a row of mutually exclusive options with a highlight that slides to the chosen one: Chakra UI's SegmentedControl."}, {Kind: BlockParagraph, Text: "The options are native radio buttons in one group, so the control submits its value, follows the radio keyboard pattern (one Tab stop, the arrow keys move and choose) and works without JavaScript, the chosen option then shaded by CSS. The behaviour script only animates the highlight between options."}, {Kind: BlockCode, Text: "SegmentedControl(\n\tSegmentedControlItem(\"list\", Text(\"List\")),\n\tSegmentedControlItem(\"board\", Text(\"Board\")),\n).Name(\"view\").DefaultValue(\"list\")"}}, Groups: []ReferenceGroup{
@@ -13912,12 +13912,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "shadow", Declaration: "type shadow", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "shadow is a box shadow: offsets, blur, spread and colour, optionally drawn inside the edge."}}},
 			{Kind: DeclarationMethod, Name: "shadow.Value", Declaration: "func (line shadow) Value() string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value renders the shadow, e.g. \"0 1px 2px 0 var(--gomix-border)\"."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a segmented control size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeXs", Declaration: "func (component *RootComponent) SizeXs() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeXs is Size(SizeXs)."}}},
@@ -13928,6 +13923,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a segmented control size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/select", Name: "selectbox", Synopsis: "Package selectbox renders a field for picking one value, or several, from a list: Chakra UI's Select and Open UI's customizable select.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package selectbox renders a field for picking one value, or several, from a list: Chakra UI's Select and Open UI's customizable select. The package is named selectbox because select is a Go keyword; its parts are aliased as Select, SelectItem and SelectItemGroup."}, {Kind: BlockParagraph, Text: "A native select element always holds the value, so the field submits with forms and works before any script runs. Where the browser supports appearance: base-select, that select is styled and used as it is. Where it does not, and whenever several values can be chosen or options carry icons or descriptions, a button and a popover listbox drawn from the same items take its place and keep the native select in sync."}, {Kind: BlockCode, Text: "Select(\"framework\",\n\tSelectItem(\"react\", \"React\"),\n\tSelectItem(\"vue\", \"Vue\"),\n\tSelectItemGroup(\"Server\",\n\t\tSelectItem(\"go\", \"Go templates\"),\n\t\tSelectItem(\"rails\", \"Rails\").Disabled(),\n\t),\n).Label(\"Framework\").Placeholder(\"Choose a framework\").Clearable()"}}, Groups: []ReferenceGroup{
@@ -13966,16 +13966,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (field *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the select's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (field *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the select for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a select size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a select's field."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Ghost", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Ghost draws nothing until the field is hovered or open.\n\tGhost\tVariant\t= \"ghost\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14010,6 +14001,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantGhost", Declaration: "func (component *RootComponent) VariantGhost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantGhost is Variant(Ghost)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a select size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a select's field."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Ghost", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Ghost draws nothing until the field is hovered or open.\n\tGhost\tVariant\t= \"ghost\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/separator", Name: "separator", Synopsis: "Package separator renders Separator (Chakra UI's Separator, also known as Divider): a line between pieces of content, horizontal or vertical, solid, dashed or dotted, optionally with a label in the middle.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package separator renders Separator (Chakra UI's Separator, also known as Divider): a line between pieces of content, horizontal or vertical, solid, dashed or dotted, optionally with a label in the middle."}, {Kind: BlockParagraph, Text: "A plain separator is an hr, so it is announced as a separator."}, {Kind: BlockCode, Text: "Separator().VariantDashed()\nSeparator().Label(Text(\"or\"))"}}, Groups: []ReferenceGroup{
 		{File: "label.go", Items: []ReferenceItem{
@@ -14024,16 +14024,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (separator *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the separator's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (separator *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the separator for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the thickness of a separator."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the line style of a separator."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Dashed, Dotted", Declaration: "const (\n\t// Solid draws a continuous line, the default.\n\tSolid\tVariant\t= \"solid\"\n\t// Dashed draws a dashed line.\n\tDashed\tVariant\t= \"dashed\"\n\t// Dotted draws a dotted line.\n\tDotted\tVariant\t= \"dotted\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeXs", Declaration: "func (component *RootComponent) SizeXs() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeXs is Size(SizeXs)."}}},
@@ -14047,6 +14038,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantDashed", Declaration: "func (component *RootComponent) VariantDashed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantDashed is Variant(Dashed)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantDotted", Declaration: "func (component *RootComponent) VariantDotted() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantDotted is Variant(Dotted)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the thickness of a separator."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the line style of a separator."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Dashed, Dotted", Declaration: "const (\n\t// Solid draws a continuous line, the default.\n\tSolid\tVariant\t= \"solid\"\n\t// Dashed draws a dashed line.\n\tDashed\tVariant\t= \"dashed\"\n\t// Dotted draws a dotted line.\n\tDotted\tVariant\t= \"dotted\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/show", Name: "show", Synopsis: "Package show renders content only when a condition holds, and a fallback otherwise: Chakra UI's Show.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package show renders content only when a condition holds, and a fallback otherwise: Chakra UI's Show."}, {Kind: BlockParagraph, Text: "On the server the condition is a Go value, and only the chosen branch is rendered, with no wrapper element:"}, {Kind: BlockCode, Text: "Show(user.Admin, adminMenu()).Fallback(Text(\"Read only\"))"}, {Kind: BlockParagraph, Text: "Bound to Alpine state, both branches are rendered and the browser switches between them as the state changes; the Go condition is the state of the first paint, so nothing flashes before Alpine starts:"}, {Kind: BlockCode, Text: "Show(false, details()).Fallback(summary()).Bind(\"expanded\")"}}, Groups: []ReferenceGroup{
@@ -14103,22 +14103,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (skeleton *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the skeleton's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (skeleton *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the skeleton for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a circle placeholder."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TextComponent", Declaration: "type TextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TextComponent is a placeholder for a paragraph."}}},
-			{Kind: DeclarationFunction, Name: "Text", Declaration: "func Text(lines int) *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Text renders a placeholder of lines of text, the last one shorter, hidden from assistive technology."}}},
-			{Kind: DeclarationMethod, Name: "TextComponent.Variant", Declaration: "func (text *TextComponent) Variant(variant Variant) *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant sets how the lines move."}}},
-			{Kind: DeclarationMethod, Name: "TextComponent.Element", Declaration: "func (text *TextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the placeholder's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is how a placeholder moves."}}},
-			{Kind: DeclarationConstant, Name: "Pulse, Shine, Still", Declaration: "const (\n\t// Pulse fades the placeholder in and out; it is the default.\n\tPulse\tVariant\t= \"pulse\"\n\t// Shine sweeps a highlight across the placeholder.\n\tShine\tVariant\t= \"shine\"\n\t// Still does not move.\n\tStill\tVariant\t= \"none\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "CircleComponent.SizeXs", Declaration: "func (component *CircleComponent) SizeXs() *CircleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeXs is Size(SizeXs)."}}},
 			{Kind: DeclarationMethod, Name: "CircleComponent.SizeSm", Declaration: "func (component *CircleComponent) SizeSm() *CircleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
 			{Kind: DeclarationMethod, Name: "CircleComponent.SizeMd", Declaration: "func (component *CircleComponent) SizeMd() *CircleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
@@ -14139,6 +14124,21 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "TextComponent.VariantShine", Declaration: "func (component *TextComponent) VariantShine() *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantShine is Variant(Shine)."}}},
 			{Kind: DeclarationMethod, Name: "TextComponent.VariantStill", Declaration: "func (component *TextComponent) VariantStill() *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantStill is Variant(Still)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is the size of a circle placeholder."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "text.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TextComponent", Declaration: "type TextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TextComponent is a placeholder for a paragraph."}}},
+			{Kind: DeclarationFunction, Name: "Text", Declaration: "func Text(lines int) *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Text renders a placeholder of lines of text, the last one shorter, hidden from assistive technology."}}},
+			{Kind: DeclarationMethod, Name: "TextComponent.Variant", Declaration: "func (text *TextComponent) Variant(variant Variant) *TextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant sets how the lines move."}}},
+			{Kind: DeclarationMethod, Name: "TextComponent.Element", Declaration: "func (text *TextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the placeholder's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is how a placeholder moves."}}},
+			{Kind: DeclarationConstant, Name: "Pulse, Shine, Still", Declaration: "const (\n\t// Pulse fades the placeholder in and out; it is the default.\n\tPulse\tVariant\t= \"pulse\"\n\t// Shine sweeps a highlight across the placeholder.\n\tShine\tVariant\t= \"shine\"\n\t// Still does not move.\n\tStill\tVariant\t= \"none\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/skip_nav", Name: "skipnav", Synopsis: "Package skipnav lets keyboard users jump past repeated navigation to the main content: Chakra UI's SkipNavLink and SkipNavContent, the bypass block of WCAG 2.4.1.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package skipnav lets keyboard users jump past repeated navigation to the main content: Chakra UI's SkipNavLink and SkipNavContent, the bypass block of WCAG 2.4.1."}, {Kind: BlockParagraph, Text: "The link is the first focusable element of the page and stays hidden until it has focus; the content is the place it moves focus to."}, {Kind: BlockCode, Text: "Body(\n\tSkipNav(),\n\tsiteHeader(),\n\tSkipNavContent(Main(article())),\n)"}, {Kind: BlockParagraph, Text: "One page can hold several pairs: give each its own target with Target and Id."}}, Groups: []ReferenceGroup{
 		{File: "content.go", Items: []ReferenceItem{
@@ -14158,7 +14158,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (link *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the link's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (link *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the link for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14199,16 +14199,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (slider *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the slider's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (slider *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the slider for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a slider size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a slider."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Solid", Declaration: "const (\n\t// Outline draws a light thumb ringed in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the thumb with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -14230,6 +14221,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a slider size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a slider."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Solid", Declaration: "const (\n\t// Outline draws a light thumb ringed in the palette colour.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid fills the thumb with the palette colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/spinner", Name: "spinner", Synopsis: "Package spinner renders a small rotating ring that shows something is in progress: Chakra UI's Spinner.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package spinner renders a small rotating ring that shows something is in progress: Chakra UI's Spinner."}, {Kind: BlockParagraph, Text: "The spinner announces itself as a status with an accessible label, which defaults to \"Loading\". Inside another control that already says it is busy, such as a loading button, the control hides it from assistive technology."}, {Kind: BlockCode, Text: "Spinner().SizeLarge().PaletteBlue().Label(\"Loading orders\")"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -14241,12 +14241,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (spinner *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the spinner's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (spinner *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the spinner for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a spinner size. SizeInherit follows the font size around it."}}},
-			{Kind: DeclarationConstant, Name: "SizeInherit, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeInherit\tSize\t= \"inherit\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14268,6 +14263,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeExtraLarge", Declaration: "func (component *RootComponent) SizeExtraLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeExtraLarge is Size(SizeExtraLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a spinner size. SizeInherit follows the font size around it."}}},
+			{Kind: DeclarationConstant, Name: "SizeInherit, SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeInherit\tSize\t= \"inherit\"\n\tSizeXs\t\tSize\t= \"xs\"\n\tSizeSm\t\tSize\t= \"sm\"\n\tSizeMd\t\tSize\t= \"md\"\n\tSizeLg\t\tSize\t= \"lg\"\n\tSizeXl\t\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/splitter", Name: "splitter", Synopsis: "Package splitter renders Splitter: panels side by side (or stacked) with a resize trigger between each pair that the user drags, or focuses and moves with the arrow keys, following the WAI-ARIA window splitter pattern.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package splitter renders Splitter: panels side by side (or stacked) with a resize trigger between each pair that the user drags, or focuses and moves with the arrow keys, following the WAI-ARIA window splitter pattern."}, {Kind: BlockParagraph, Text: "Panels are laid out by CSS from their sizes, so the page renders correctly before any script runs; the gomixSplitter behaviour only handles resizing."}, {Kind: BlockCode, Text: "Splitter(\n\tSplitterPanel(\"files\", Text(\"Files\")).DefaultSize(30).MinSize(20),\n\tSplitterResizeTrigger().Label(\"Resize files\"),\n\tSplitterPanel(\"editor\", Text(\"Editor\")),\n).Element().Style(H(80))"}}, Groups: []ReferenceGroup{
@@ -14294,7 +14294,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (splitter *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the splitter's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (splitter *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the splitter for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 		}},
@@ -14325,7 +14325,7 @@ var packages = []ReferencePackage{
 		{File: "separator.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.Separator", Declaration: "func (stack *RootComponent) Separator() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Separator draws a line between each pair of children: across a column, or down a row. Each line is an hr, so it is announced as a separator."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignStart", Declaration: "func (component *RootComponent) AlignStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignCenter", Declaration: "func (component *RootComponent) AlignCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignEnd", Declaration: "func (component *RootComponent) AlignEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -14375,6 +14375,24 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (stat *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the stat's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (stat *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the stat for utility styles."}}},
 		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteBlue", Declaration: "func (component *IndicatorComponent) PaletteBlue() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteCyan", Declaration: "func (component *IndicatorComponent) PaletteCyan() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteGray", Declaration: "func (component *IndicatorComponent) PaletteGray() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteGreen", Declaration: "func (component *IndicatorComponent) PaletteGreen() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteOrange", Declaration: "func (component *IndicatorComponent) PaletteOrange() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PalettePink", Declaration: "func (component *IndicatorComponent) PalettePink() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PalettePurple", Declaration: "func (component *IndicatorComponent) PalettePurple() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteRed", Declaration: "func (component *IndicatorComponent) PaletteRed() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteTeal", Declaration: "func (component *IndicatorComponent) PaletteTeal() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
+			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteYellow", Declaration: "func (component *IndicatorComponent) PaletteYellow() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
 		{File: "size.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a stat size."}}},
 			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
@@ -14401,24 +14419,6 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "ValueUnit", Declaration: "func ValueUnit(children ...IsComponent) *ValueUnitComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueUnit renders the unit after a stat's value. Put it in ValueText."}}},
 			{Kind: DeclarationMethod, Name: "ValueUnitComponent.Element", Declaration: "func (unit *ValueUnitComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the unit's element."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteBlue", Declaration: "func (component *IndicatorComponent) PaletteBlue() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteCyan", Declaration: "func (component *IndicatorComponent) PaletteCyan() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteGray", Declaration: "func (component *IndicatorComponent) PaletteGray() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteGreen", Declaration: "func (component *IndicatorComponent) PaletteGreen() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteOrange", Declaration: "func (component *IndicatorComponent) PaletteOrange() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PalettePink", Declaration: "func (component *IndicatorComponent) PalettePink() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PalettePurple", Declaration: "func (component *IndicatorComponent) PalettePurple() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteRed", Declaration: "func (component *IndicatorComponent) PaletteRed() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteTeal", Declaration: "func (component *IndicatorComponent) PaletteTeal() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
-			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteYellow", Declaration: "func (component *IndicatorComponent) PaletteYellow() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
-		}},
 	}},
 	{Path: "components/status", Name: "status", Synopsis: "Package status renders a coloured dot beside a label that tells the state of something, such as a server being online: Chakra UI's Status.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package status renders a coloured dot beside a label that tells the state of something, such as a server being online: Chakra UI's Status."}, {Kind: BlockParagraph, Text: "The dot is decoration; the label carries the meaning."}, {Kind: BlockCode, Text: "Status(Text(\"Online\")).PaletteGreen()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -14429,12 +14429,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (status *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the status's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (status *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the status for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a status size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14451,6 +14446,11 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a status size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 	}},
 	{Path: "components/steps", Name: "steps", Synopsis: "Package steps renders steps: the stages of a multi-step process, such as a checkout, and how far the reader has come.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package steps renders steps: the stages of a multi-step process, such as a checkout, and how far the reader has come. It is Chakra UI's Steps."}, {Kind: BlockParagraph, Text: "The current step is rendered on the server, so a process kept on the server needs no script: each step shows whether it is complete, current or still to come. Add a Content for each step and the previous and next triggers, and the browser behaviour moves through the steps in place."}, {Kind: BlockCode, Text: "Steps(\n\tStepsList(\n\t\tStepsItem(StepsTitle(Text(\"Contact\")), StepsDescription(Text(\"Email and phone\"))),\n\t\tStepsItem(StepsTitle(Text(\"Shipping\")), StepsDescription(Text(\"Address\"))),\n\t\tStepsItem(StepsTitle(Text(\"Payment\")), StepsDescription(Text(\"Card details\"))),\n\t),\n).DefaultStep(1)"}}, Groups: []ReferenceGroup{
@@ -14501,21 +14501,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (steps *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the steps' element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (steps *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the steps for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a steps size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a step's name."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders a step's name."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the step indicators."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle", Declaration: "const (\n\t// Solid fills completed steps with the palette's colour and rings the\n\t// current one.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the steps instead.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14534,6 +14520,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a steps size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a step's name."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders a step's name."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of the step indicators."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle", Declaration: "const (\n\t// Solid fills completed steps with the palette's colour and rings the\n\t// current one.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints the steps instead.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/switch", Name: "switchcontrol", Synopsis: "Package switchcontrol renders an on and off control that takes effect at once: Chakra UI's Switch and Open UI's switch.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package switchcontrol renders an on and off control that takes effect at once: Chakra UI's Switch and Open UI's switch. The package is named switchcontrol because switch is a Go keyword; its aliases are Switch."}, {Kind: BlockParagraph, Text: "It is a native checkbox input with the switch role, inside its label and drawn as a track with a sliding thumb. It submits its name and value while on, toggles with Space and needs no script."}, {Kind: BlockCode, Text: "Switch(Text(\"Email notifications\")).Name(\"notifications\").Checked().PaletteGreen()"}}, Groups: []ReferenceGroup{
@@ -14554,16 +14554,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (control *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the switch's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (control *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the switch for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a switch size: the size of its track, thumb and label."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a switch."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Raised", Declaration: "const (\n\t// Solid fills the track with the palette colour while on.\n\tSolid\tVariant\t= \"solid\"\n\t// Raised draws a slim track under a larger, shadowed thumb.\n\tRaised\tVariant\t= \"raised\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14584,6 +14575,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantRaised", Declaration: "func (component *RootComponent) VariantRaised() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantRaised is Variant(Raised)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a switch size: the size of its track, thumb and label."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a switch."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Raised", Declaration: "const (\n\t// Solid fills the track with the palette colour while on.\n\tSolid\tVariant\t= \"solid\"\n\t// Raised draws a slim track under a larger, shadowed thumb.\n\tRaised\tVariant\t= \"raised\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/table", Name: "table", Synopsis: "Package table renders data in rows and columns: Chakra UI's Table and Open UI's Table.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package table renders data in rows and columns: Chakra UI's Table and Open UI's Table."}, {Kind: BlockParagraph, Text: "Every part is the native table element, so browsers and assistive technology read the table as one: headers name their columns with scope, and a sorted column says so with aria-sort. Options add lines, stripes, hover highlighting and a sticky header; ScrollArea lets a wide or tall table scroll inside the page."}, {Kind: BlockCode, Text: "Table(\n\tTableCaption(Text(\"Orders this week\")),\n\tTableHeader(TableRow(TableColumnHeader(Text(\"Order\")), TableColumnHeader(Text(\"Total\")).Numeric())),\n\tTableBody(TableRow(TableCell(Text(\"#1042\")), TableCell(Text(\"$42.00\")).Numeric())),\n).VariantOutline().Striped()"}}, Groups: []ReferenceGroup{
@@ -14650,16 +14650,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Footer", Declaration: "func Footer(rows ...*RowComponent) *SectionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Footer renders the rows that sum up the columns, a tfoot."}}},
 			{Kind: DeclarationMethod, Name: "SectionComponent.Element", Declaration: "func (section *SectionComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the section's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a table size: how much space surrounds each cell's content."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a table."}}},
-			{Kind: DeclarationConstant, Name: "Line, Outline", Declaration: "const (\n\t// Line draws a line under each row.\n\tLine\tVariant\t= \"line\"\n\t// Outline also draws a border around the table and tints its header.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "CellComponent.AlignStart", Declaration: "func (component *CellComponent) AlignStart() *CellComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "CellComponent.AlignCenter", Declaration: "func (component *CellComponent) AlignCenter() *CellComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "CellComponent.AlignEnd", Declaration: "func (component *CellComponent) AlignEnd() *CellComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -14689,6 +14680,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantLine", Declaration: "func (component *RootComponent) VariantLine() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantLine is Variant(Line)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a table size: how much space surrounds each cell's content."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a table."}}},
+			{Kind: DeclarationConstant, Name: "Line, Outline", Declaration: "const (\n\t// Line draws a line under each row.\n\tLine\tVariant\t= \"line\"\n\t// Outline also draws a border around the table and tints its header.\n\tOutline\tVariant\t= \"outline\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/tabs", Name: "tabs", Synopsis: "Package tabs renders tabs: a list of tabs, each showing its own panel of content when selected.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package tabs renders tabs: a list of tabs, each showing its own panel of content when selected. It is Chakra UI's Tabs and Open UI's tab set, following the WAI-ARIA tabs pattern."}, {Kind: BlockParagraph, Text: "The selected tab is rendered on the server, so its panel shows before any script runs. In the browser the arrow keys, Home and End move between the tabs through the shared roving-focus behaviour; a tab is selected as soon as it is focused, or only when it is pressed with ManualActivation."}, {Kind: BlockCode, Text: "Tabs(\n\tTabsList(\n\t\tTabsTrigger(\"account\", Text(\"Account\")),\n\t\tTabsTrigger(\"password\", Text(\"Password\")),\n\t),\n\tTabsContent(\"account\", Text(\"Change your name and email.\")),\n\tTabsContent(\"password\", Text(\"Choose a new password.\")),\n).DefaultValue(\"account\").VariantEnclosed()"}}, Groups: []ReferenceGroup{
 		{File: "content.go", Items: []ReferenceItem{
@@ -14716,22 +14716,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (tabs *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tabs' element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (tabs *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tabs for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tabs size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a tab: the button that selects its panel."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(value string, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a tab. Its value pairs it with the Content of the same value."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Disabled", Declaration: "func (trigger *TriggerComponent) Disabled() *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the tab from being selected or focused."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tab's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of tabs."}}},
-			{Kind: DeclarationConstant, Name: "Line, Subtle, Enclosed, Outline, Plain", Declaration: "const (\n\t// Line underlines the selected tab on a line under the list.\n\tLine\tVariant\t= \"line\"\n\t// Subtle tints the selected tab.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Enclosed sets the tabs in a tray, the selected one raised.\n\tEnclosed\tVariant\t= \"enclosed\"\n\t// Outline joins the selected tab to its panel, like a folder tab.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain only colours the selected tab's text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14753,6 +14738,21 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantEnclosed", Declaration: "func (component *RootComponent) VariantEnclosed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantEnclosed is Variant(Enclosed)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tabs size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a tab: the button that selects its panel."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(value string, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a tab. Its value pairs it with the Content of the same value."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Disabled", Declaration: "func (trigger *TriggerComponent) Disabled() *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled keeps the tab from being selected or focused."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tab's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of tabs."}}},
+			{Kind: DeclarationConstant, Name: "Line, Subtle, Enclosed, Outline, Plain", Declaration: "const (\n\t// Line underlines the selected tab on a line under the list.\n\tLine\tVariant\t= \"line\"\n\t// Subtle tints the selected tab.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Enclosed sets the tabs in a tray, the selected one raised.\n\tEnclosed\tVariant\t= \"enclosed\"\n\t// Outline joins the selected tab to its panel, like a folder tab.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain only colours the selected tab's text.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/tag", Name: "tag", Synopsis: "Package tag renders a compact label for a category, a filter or a value someone picked: Chakra UI's Tag and Open UI's Tag.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package tag renders a compact label for a category, a filter or a value someone picked: Chakra UI's Tag and Open UI's Tag."}, {Kind: BlockParagraph, Text: "A tag holds a label and, optionally, an element before and after it, such as an icon, an avatar or a close trigger. Pressing a close trigger dispatches a cancelable \"tag-close\" event from the tag; unless a listener cancels it, the tag hides itself and focus moves to the next tag's close trigger."}, {Kind: BlockCode, Text: "Tag(\n\tTagStartElement(Icon(LuHash())),\n\tTagLabel(Text(\"design\")),\n\tTagEndElement(TagCloseTrigger().Label(\"Remove design\")),\n).VariantSubtle().PaletteBlue()"}}, Groups: []ReferenceGroup{
@@ -14782,21 +14782,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (tag *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tag's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (tag *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tag for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tag size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "start_element.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "StartElementComponent", Declaration: "type StartElementComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElementComponent is what a tag shows before its label, such as an icon or an avatar."}}},
-			{Kind: DeclarationFunction, Name: "StartElement", Declaration: "func StartElement(children ...IsComponent) *StartElementComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElement renders what a tag shows before its label."}}},
-			{Kind: DeclarationMethod, Name: "StartElementComponent.Element", Declaration: "func (start *StartElementComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the start element's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tag."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid, Outline, Surface", Declaration: "const (\n\t// Subtle tints the tag with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the tag with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws the palette's border around the tag.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the tag and draws a soft border around it.\n\tSurface\tVariant\t= \"surface\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14819,6 +14805,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSurface", Declaration: "func (component *RootComponent) VariantSurface() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSurface is Variant(Surface)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tag size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "start_element.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "StartElementComponent", Declaration: "type StartElementComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElementComponent is what a tag shows before its label, such as an icon or an avatar."}}},
+			{Kind: DeclarationFunction, Name: "StartElement", Declaration: "func StartElement(children ...IsComponent) *StartElementComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StartElement renders what a tag shows before its label."}}},
+			{Kind: DeclarationMethod, Name: "StartElementComponent.Element", Declaration: "func (start *StartElementComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the start element's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tag."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid, Outline, Surface", Declaration: "const (\n\t// Subtle tints the tag with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the tag with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Outline draws the palette's border around the tag.\n\tOutline\tVariant\t= \"outline\"\n\t// Surface tints the tag and draws a soft border around it.\n\tSurface\tVariant\t= \"surface\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/tags_input", Name: "tags_input", Synopsis: "Package tags_input renders a field that turns what is typed into a list of tags: Chakra UI's TagsInput.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package tags_input renders a field that turns what is typed into a list of tags: Chakra UI's TagsInput."}, {Kind: BlockParagraph, Text: "Enter, the delimiter (a comma by default) or pasting adds tags; Backspace in the empty field selects the last tag and deletes it on a second press; the arrow keys move between tags. Each tag submits as its own value under the field's name, like the options of a multiple select. Without JavaScript the text box submits what was typed under the same name, so split each value on the delimiter to read the tags either way."}, {Kind: BlockCode, Text: "TagsInput().Name(\"topics\").DefaultValue(\"go\", \"web\").Placeholder(\"Add a topic\")\nTagsInput().Name(\"emails\").Pattern(`[^@\\s]+@[^@\\s]+`).Maximum(5)"}}, Groups: []ReferenceGroup{
@@ -14847,16 +14847,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (tags *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tags input's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (tags *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tags input for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tags input size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tags input."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the control.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the control with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the control.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -14879,6 +14870,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tags input size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tags input."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the control.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the control with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the control.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/text", Name: "text", Synopsis: "Package text renders a run of text with a size, a weight and a tone: Chakra UI's Text and Open UI's Text.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package text renders a run of text with a size, a weight and a tone: Chakra UI's Text and Open UI's Text."}, {Kind: BlockParagraph, Text: "The component is aliased as StyledText, because Text is the text node that every component takes as a child. It renders a paragraph unless As picks another element, and inherits its size, weight and colour from the surrounding text until an option sets them."}, {Kind: BlockCode, Text: "StyledText(Text(\"Orders ship within two working days.\")).\n\tSizeSmall().WeightMedium().ToneMuted()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -14893,24 +14893,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (text *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the text's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (text *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the text for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a text size, from the theme's type scale."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "tag.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Tag", Declaration: "type Tag string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tag is the element a text renders as."}}},
-			{Kind: DeclarationConstant, Name: "Paragraph, Span, Label, Strong, Small", Declaration: "const (\n\t// Paragraph renders a paragraph, the default.\n\tParagraph\tTag\t= \"p\"\n\t// Span renders inline text within another block.\n\tSpan\tTag\t= \"span\"\n\t// Label renders the label of a form control.\n\tLabel\tTag\t= \"label\"\n\t// Strong renders text of strong importance.\n\tStrong\tTag\t= \"strong\"\n\t// Small renders side comments and fine print.\n\tSmall\tTag\t= \"small\"\n)", Documentation: nil},
-		}},
-		{File: "tone.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Tone", Declaration: "type Tone string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tone is the colour of a text, named by what the text says."}}},
-			{Kind: DeclarationConstant, Name: "ToneMuted, ToneSubtle, ToneError, ToneWarning, ToneSuccess, ToneInfo", Declaration: "const (\n\t// ToneMuted is for secondary text, such as descriptions.\n\tToneMuted\tTone\t= \"muted\"\n\t// ToneSubtle is for the least important text, such as placeholders.\n\tToneSubtle\tTone\t= \"subtle\"\n\t// ToneError is for errors.\n\tToneError\tTone\t= \"error\"\n\t// ToneWarning is for warnings.\n\tToneWarning\tTone\t= \"warning\"\n\t// ToneSuccess is for confirmations.\n\tToneSuccess\tTone\t= \"success\"\n\t// ToneInfo is for neutral information.\n\tToneInfo\tTone\t= \"info\"\n)", Documentation: nil},
-		}},
-		{File: "weight.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Weight", Declaration: "type Weight string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Weight is the thickness of a text's letters."}}},
-			{Kind: DeclarationConstant, Name: "WeightLight, WeightNormal, WeightMedium, WeightSemibold, WeightBold", Declaration: "const (\n\tWeightLight\tWeight\t= \"light\"\n\tWeightNormal\tWeight\t= \"normal\"\n\tWeightMedium\tWeight\t= \"medium\"\n\tWeightSemibold\tWeight\t= \"semibold\"\n\tWeightBold\tWeight\t= \"bold\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AsParagraph", Declaration: "func (component *RootComponent) AsParagraph() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsParagraph is As(Paragraph)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsSpan", Declaration: "func (component *RootComponent) AsSpan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsSpan is As(Span)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AsLabel", Declaration: "func (component *RootComponent) AsLabel() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AsLabel is As(Label)."}}},
@@ -14940,6 +14923,23 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.WeightSemibold", Declaration: "func (component *RootComponent) WeightSemibold() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "WeightSemibold is Weight(WeightSemibold)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.WeightBold", Declaration: "func (component *RootComponent) WeightBold() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "WeightBold is Weight(WeightBold)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a text size, from the theme's type scale."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl, Size2xl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n\tSize2xl\tSize\t= \"2xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge, SizeExtraExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t\t= SizeXs\n\tSizeSmall\t\t= SizeSm\n\tSizeMedium\t\t= SizeMd\n\tSizeLarge\t\t= SizeLg\n\tSizeExtraLarge\t\t= SizeXl\n\tSizeExtraExtraLarge\t= Size2xl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "tag.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Tag", Declaration: "type Tag string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tag is the element a text renders as."}}},
+			{Kind: DeclarationConstant, Name: "Paragraph, Span, Label, Strong, Small", Declaration: "const (\n\t// Paragraph renders a paragraph, the default.\n\tParagraph\tTag\t= \"p\"\n\t// Span renders inline text within another block.\n\tSpan\tTag\t= \"span\"\n\t// Label renders the label of a form control.\n\tLabel\tTag\t= \"label\"\n\t// Strong renders text of strong importance.\n\tStrong\tTag\t= \"strong\"\n\t// Small renders side comments and fine print.\n\tSmall\tTag\t= \"small\"\n)", Documentation: nil},
+		}},
+		{File: "tone.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Tone", Declaration: "type Tone string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Tone is the colour of a text, named by what the text says."}}},
+			{Kind: DeclarationConstant, Name: "ToneMuted, ToneSubtle, ToneError, ToneWarning, ToneSuccess, ToneInfo", Declaration: "const (\n\t// ToneMuted is for secondary text, such as descriptions.\n\tToneMuted\tTone\t= \"muted\"\n\t// ToneSubtle is for the least important text, such as placeholders.\n\tToneSubtle\tTone\t= \"subtle\"\n\t// ToneError is for errors.\n\tToneError\tTone\t= \"error\"\n\t// ToneWarning is for warnings.\n\tToneWarning\tTone\t= \"warning\"\n\t// ToneSuccess is for confirmations.\n\tToneSuccess\tTone\t= \"success\"\n\t// ToneInfo is for neutral information.\n\tToneInfo\tTone\t= \"info\"\n)", Documentation: nil},
+		}},
+		{File: "weight.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Weight", Declaration: "type Weight string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Weight is the thickness of a text's letters."}}},
+			{Kind: DeclarationConstant, Name: "WeightLight, WeightNormal, WeightMedium, WeightSemibold, WeightBold", Declaration: "const (\n\tWeightLight\tWeight\t= \"light\"\n\tWeightNormal\tWeight\t= \"normal\"\n\tWeightMedium\tWeight\t= \"medium\"\n\tWeightSemibold\tWeight\t= \"semibold\"\n\tWeightBold\tWeight\t= \"bold\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/textarea", Name: "textarea", Synopsis: "Package textarea renders a multi-line text field: Chakra UI's Textarea and the multi-line variant of Open UI's text input.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package textarea renders a multi-line text field: Chakra UI's Textarea and the multi-line variant of Open UI's text input."}, {Kind: BlockParagraph, Text: "It is a native textarea, submitted with its form. Autoresize grows it with its content through CSS field-sizing; where the browser lacks field-sizing, a small script does the same."}, {Kind: BlockCode, Text: "Textarea().Name(\"message\").Placeholder(\"Tell us more\").Autoresize()"}}, Groups: []ReferenceGroup{
 		{File: "resize.go", Items: []ReferenceItem{
@@ -14967,16 +14967,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (textarea *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the textarea's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (textarea *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the textarea for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a textarea size: its padding and text size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a textarea."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15005,6 +14996,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantFlushed", Declaration: "func (component *RootComponent) VariantFlushed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantFlushed is Variant(Flushed)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a textarea size: its padding and text size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a textarea."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Flushed", Declaration: "const (\n\t// Outline draws a border around the field.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle fills the field with a muted background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Flushed draws only a line under the field.\n\tFlushed\tVariant\t= \"flushed\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/theme_scope", Name: "themescope", Synopsis: "Package themescope applies a colour palette, a colour scheme or both to part of a page: Chakra UI's Theme, which forces a subtree into light or dark mode.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package themescope applies a colour palette, a colour scheme or both to part of a page: Chakra UI's Theme, which forces a subtree into light or dark mode."}, {Kind: BlockParagraph, Text: "Inside a dark scope the semantic tokens (TokenBg, TokenFg, ...) and every palette take their dark values whatever the reader's preference, and native controls draw dark; a light scope does the opposite. Scopes nest, the innermost winning. A palette makes the palette tokens of the whole subtree follow it, as Palette does on any component."}, {Kind: BlockCode, Text: "ThemeScope(\n\tHeading(Text(\"Night mode preview\")),\n\tButton(Text(\"Save\")),\n).ColorSchemeDark().PaletteTeal()"}}, Groups: []ReferenceGroup{
 		{File: "color_scheme.go", Items: []ReferenceItem{
@@ -15020,7 +15020,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (scope *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the scope's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (scope *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the scope for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.ColorSchemeLight", Declaration: "func (component *RootComponent) ColorSchemeLight() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorSchemeLight is ColorScheme(ColorSchemeLight)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.ColorSchemeDark", Declaration: "func (component *RootComponent) ColorSchemeDark() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorSchemeDark is ColorScheme(ColorSchemeDark)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -15068,21 +15068,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (timeline *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the timeline's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (timeline *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the timeline for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a timeline size."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent names an item's event."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the name of an item's event."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a timeline's indicators."}}},
-			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Plain", Declaration: "const (\n\t// Solid fills each indicator with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints each indicator with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a ring around each indicator.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain draws the indicator's content with no circle behind it.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15106,6 +15092,20 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a timeline size."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg, SizeXl", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n\tSizeXl\tSize\t= \"xl\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n\tSizeExtraLarge\t= SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent names an item's event."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the name of an item's event."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a timeline's indicators."}}},
+			{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline, Plain", Declaration: "const (\n\t// Solid fills each indicator with the palette's strongest colour.\n\tSolid\tVariant\t= \"solid\"\n\t// Subtle tints each indicator with a light shade of the palette.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Outline draws a ring around each indicator.\n\tOutline\tVariant\t= \"outline\"\n\t// Plain draws the indicator's content with no circle behind it.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/toast", Name: "toast", Synopsis: "Package toast renders brief messages that appear in a corner of the page and leave on their own: Chakra UI's Toast and Open UI's toast.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package toast renders brief messages that appear in a corner of the page and leave on their own: Chakra UI's Toast and Open UI's toast."}, {Kind: BlockParagraph, Text: "A page renders one Toaster, a region that assistive technology watches for new messages. Toasts get into it three ways: rendered by the server inside the Toaster (such as after a form post); created on click by a Trigger, whose toast is built in Go; or created by client code, with a gomix-toast event or the gomixToasts Alpine store. Toasts pause while the pointer or focus is on them."}, {Kind: BlockCode, Text: "Toaster(Toast(\"Signed in\").TypeSuccess())\nToastTrigger(Button(Text(\"Save\")), Toast(\"Saved\").Description(\"All changes are stored.\"))"}}, Groups: []ReferenceGroup{
 		{File: "placement.go", Items: []ReferenceItem{
@@ -15124,6 +15124,19 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (toast *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the toast's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (toast *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the toast for utility styles."}}},
 		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.TypeInfo", Declaration: "func (component *RootComponent) TypeInfo() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeInfo is Type(TypeInfo)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.TypeSuccess", Declaration: "func (component *RootComponent) TypeSuccess() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeSuccess is Type(TypeSuccess)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.TypeWarning", Declaration: "func (component *RootComponent) TypeWarning() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeWarning is Type(TypeWarning)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.TypeError", Declaration: "func (component *RootComponent) TypeError() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeError is Type(TypeError)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.TypeLoading", Declaration: "func (component *RootComponent) TypeLoading() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeLoading is Type(TypeLoading)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTopStart", Declaration: "func (component *ToasterComponent) PlacementTopStart() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopStart is Placement(PlacementTopStart)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTop", Declaration: "func (component *ToasterComponent) PlacementTop() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTop is Placement(PlacementTop)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTopEnd", Declaration: "func (component *ToasterComponent) PlacementTopEnd() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopEnd is Placement(PlacementTopEnd)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottomStart", Declaration: "func (component *ToasterComponent) PlacementBottomStart() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomStart is Placement(PlacementBottomStart)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottom", Declaration: "func (component *ToasterComponent) PlacementBottom() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottom is Placement(PlacementBottom)."}}},
+			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottomEnd", Declaration: "func (component *ToasterComponent) PlacementBottomEnd() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomEnd is Placement(PlacementBottomEnd)."}}},
+		}},
 		{File: "toaster.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "ToasterComponent", Declaration: "type ToasterComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ToasterComponent is the region of the page toasts appear in."}}},
 			{Kind: DeclarationFunction, Name: "Toaster", Declaration: "func Toaster(toasts ...*RootComponent) *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Toaster renders the region toasts appear in, at the bottom end of the page, holding toasts rendered by the server. A page needs one; toasts from triggers and client code go to the first."}}},
@@ -15141,19 +15154,6 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationType, Name: "Type", Declaration: "type Type string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Type is what a toast reports. It sets the toast's glyph, its colour and how urgently it is announced."}}},
 			{Kind: DeclarationConstant, Name: "TypeInfo, TypeSuccess, TypeWarning, TypeError, TypeLoading", Declaration: "const (\n\t// TypeInfo is neutral information; it is the default.\n\tTypeInfo\tType\t= \"info\"\n\t// TypeSuccess reports something that went well.\n\tTypeSuccess\tType\t= \"success\"\n\t// TypeWarning asks for attention.\n\tTypeWarning\tType\t= \"warning\"\n\t// TypeError reports a failure; it is announced at once.\n\tTypeError\tType\t= \"error\"\n\t// TypeLoading shows work in progress, with a spinner; it stays until\n\t// closed or replaced.\n\tTypeLoading\tType\t= \"loading\"\n)", Documentation: nil},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
-			{Kind: DeclarationMethod, Name: "RootComponent.TypeInfo", Declaration: "func (component *RootComponent) TypeInfo() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeInfo is Type(TypeInfo)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.TypeSuccess", Declaration: "func (component *RootComponent) TypeSuccess() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeSuccess is Type(TypeSuccess)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.TypeWarning", Declaration: "func (component *RootComponent) TypeWarning() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeWarning is Type(TypeWarning)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.TypeError", Declaration: "func (component *RootComponent) TypeError() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeError is Type(TypeError)."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.TypeLoading", Declaration: "func (component *RootComponent) TypeLoading() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TypeLoading is Type(TypeLoading)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTopStart", Declaration: "func (component *ToasterComponent) PlacementTopStart() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopStart is Placement(PlacementTopStart)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTop", Declaration: "func (component *ToasterComponent) PlacementTop() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTop is Placement(PlacementTop)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementTopEnd", Declaration: "func (component *ToasterComponent) PlacementTopEnd() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopEnd is Placement(PlacementTopEnd)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottomStart", Declaration: "func (component *ToasterComponent) PlacementBottomStart() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomStart is Placement(PlacementBottomStart)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottom", Declaration: "func (component *ToasterComponent) PlacementBottom() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottom is Placement(PlacementBottom)."}}},
-			{Kind: DeclarationMethod, Name: "ToasterComponent.PlacementBottomEnd", Declaration: "func (component *ToasterComponent) PlacementBottomEnd() *ToasterComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomEnd is Placement(PlacementBottomEnd)."}}},
-		}},
 	}},
 	{Path: "components/toggle", Name: "toggle", Synopsis: "Package toggle renders a press button: a button that stays pressed or not, such as bold in a text editor.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package toggle renders a press button: a button that stays pressed or not, such as bold in a text editor. It is Open UI's press button and the WAI-ARIA toggle button."}, {Kind: BlockParagraph, Text: "The button's pressed state is aria-pressed, rendered by the server and flipped on click by a small Alpine data object. A parent Alpine scope can bind the state with x-model."}, {Kind: BlockCode, Text: "Toggle(RenderGlyph(GlyphStar)).Label(\"Favourite\").DefaultPressed().VariantOutline()"}}, Groups: []ReferenceGroup{
 		{File: "root.go", Items: []ReferenceItem{
@@ -15168,16 +15168,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (toggle *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the toggle's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (toggle *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the toggle for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a toggle size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a toggle."}}},
-			{Kind: DeclarationConstant, Name: "Ghost, Outline, Solid", Declaration: "const (\n\t// Ghost shows no fill until pressed or pointed at; it is the default.\n\tGhost\tVariant\t= \"ghost\"\n\t// Outline draws a border, tinted with the palette when pressed.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid is muted when released and filled with the palette's solid\n\t// colour when pressed.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15200,6 +15191,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a toggle size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a toggle."}}},
+			{Kind: DeclarationConstant, Name: "Ghost, Outline, Solid", Declaration: "const (\n\t// Ghost shows no fill until pressed or pointed at; it is the default.\n\tGhost\tVariant\t= \"ghost\"\n\t// Outline draws a border, tinted with the palette when pressed.\n\tOutline\tVariant\t= \"outline\"\n\t// Solid is muted when released and filled with the palette's solid\n\t// colour when pressed.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/toggle_tip", Name: "toggle_tip", Synopsis: "Package toggle_tip renders a small info button that shows a short tip when pressed: Chakra UI's ToggleTip, the toggletip of Open UI's popover research.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package toggle_tip renders a small info button that shows a short tip when pressed: Chakra UI's ToggleTip, the toggletip of Open UI's popover research. It looks like a tooltip but works like a popover, so it also works on touch screens and the tip can be read by keyboard users."}, {Kind: BlockParagraph, Text: "The tip is a native popover opened by its button through popovertarget. It closes on Escape, on a click outside it or when the button is pressed again, and is placed with CSS anchor positioning. It follows its button in the document, so assistive technology reads it right after the button."}, {Kind: BlockCode, Text: "ToggleTip(\"storage-tip\",\n\tToggleTipTrigger(),\n\tToggleTipContent(Text(\"Storage is shared by all your devices.\")),\n).ShowArrow()"}}, Groups: []ReferenceGroup{
 		{File: "content.go", Items: []ReferenceItem{
@@ -15218,19 +15218,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (toggleTip *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the toggle tip's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (toggleTip *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the toggle tip for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how large a toggle tip's button and text are."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that shows and hides the tip."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that toggles the tip. With no children it shows an info glyph and is named \"More information\"."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Label", Declaration: "func (trigger *TriggerComponent) Label(label string) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label sets the button's accessible name, needed when it shows only a glyph."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15261,6 +15249,18 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is how large a toggle tip's button and text are."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the button that shows and hides the tip."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders the button that toggles the tip. With no children it shows an info glyph and is named \"More information\"."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Label", Declaration: "func (trigger *TriggerComponent) Label(label string) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label sets the button's accessible name, needed when it shows only a glyph."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
 	}},
 	{Path: "components/toolbar", Name: "toolbar", Synopsis: "Package toolbar renders Toolbar (Open UI's toolbar proposal): a row of controls that is a single Tab stop, with the arrow keys, Home and End moving between its controls through the shared roving-focus behaviour.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package toolbar renders Toolbar (Open UI's toolbar proposal): a row of controls that is a single Tab stop, with the arrow keys, Home and End moving between its controls through the shared roving-focus behaviour."}, {Kind: BlockCode, Text: "Toolbar(\n\tToolbarButton(Text(\"Bold\")),\n\tToolbarButton(Text(\"Italic\")),\n\tToolbarSeparator(),\n\tToolbarLink(\"/help\", Text(\"Help\")),\n).Label(\"Formatting\")"}}, Groups: []ReferenceGroup{
@@ -15304,16 +15304,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Separator", Declaration: "func Separator() *SeparatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Separator renders a line across the toolbar. It is not focusable."}}},
 			{Kind: DeclarationMethod, Name: "SeparatorComponent.Element", Declaration: "func (separator *SeparatorComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the separator's element."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a toolbar size: the height of its controls."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a toolbar."}}},
-			{Kind: DeclarationConstant, Name: "Outline, Subtle, Plain", Declaration: "const (\n\t// Outline draws a border around the toolbar, the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the toolbar's background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws no border or background.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationHorizontal", Declaration: "func (component *RootComponent) OrientationHorizontal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationHorizontal is Orientation(OrientationHorizontal)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.OrientationVertical", Declaration: "func (component *RootComponent) OrientationVertical() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OrientationVertical is Orientation(OrientationVertical)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -15336,6 +15327,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a toolbar size: the height of its controls."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a toolbar."}}},
+			{Kind: DeclarationConstant, Name: "Outline, Subtle, Plain", Declaration: "const (\n\t// Outline draws a border around the toolbar, the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the toolbar's background.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Plain draws no border or background.\n\tPlain\tVariant\t= \"plain\"\n)", Documentation: nil},
+		}},
 	}},
 	{Path: "components/tooltip", Name: "tooltip", Synopsis: "Package tooltip renders a short text label that appears while the user hovers or focuses an element: Chakra UI's Tooltip and Open UI's tooltip.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package tooltip renders a short text label that appears while the user hovers or focuses an element: Chakra UI's Tooltip and Open UI's tooltip."}, {Kind: BlockParagraph, Text: "The label is a hint popover (popover=\"hint\"), which closes other hints only, and describes its trigger through aria-describedby. It shows after a short delay on hover and at once on focus, stays while the pointer is over it, and hides on Escape, through the shared interest behaviour. CSS anchor positioning places it."}, {Kind: BlockCode, Text: "Tooltip(\"save-hint\",\n\tTooltipTrigger(Text(\"Save\")),\n\tTooltipContent(Text(\"Saves a draft\")),\n).PlacementTop().ShowArrow()"}}, Groups: []ReferenceGroup{
 		{File: "content.go", Items: []ReferenceItem{
@@ -15355,13 +15355,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (tooltip *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tooltip's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (tooltip *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tooltip for utility styles."}}},
 		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the element the tooltip describes."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that shows the tooltip while hovered or focused."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementBottom", Declaration: "func (component *RootComponent) PlacementBottom() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottom is Placement(PlacementBottom)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementBottomEnd", Declaration: "func (component *RootComponent) PlacementBottomEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomEnd is Placement(PlacementBottomEnd)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementBottomStart", Declaration: "func (component *RootComponent) PlacementBottomStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementBottomStart is Placement(PlacementBottomStart)."}}},
@@ -15374,6 +15368,12 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTop", Declaration: "func (component *RootComponent) PlacementTop() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTop is Placement(PlacementTop)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTopEnd", Declaration: "func (component *RootComponent) PlacementTopEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopEnd is Placement(PlacementTopEnd)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PlacementTopStart", Declaration: "func (component *RootComponent) PlacementTopStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementTopStart is Placement(PlacementTopStart)."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is the element the tooltip describes."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that shows the tooltip while hovered or focused."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
 	}},
 	{Path: "components/tour", Name: "tour", Synopsis: "Package tour renders a guided tour: a series of steps, each pointing at a part of the page with a short explanation.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package tour renders a guided tour: a series of steps, each pointing at a part of the page with a short explanation. It is Chakra UI's Tour."}, {Kind: BlockParagraph, Text: "Each step is a dialog in a popover, placed next to its target, the element its CSS selector finds, while a spotlight dims the rest of the page. The reader moves on with Next and Back or the arrow keys, and leaves with Skip or Escape; focus returns where it was. With StorageKey the reader's progress is kept in the browser, so a finished tour does not start again and an interrupted one resumes."}, {Kind: BlockCode, Text: "onboarding := Tour(\n\tTourStep(\"#search\", TourTitle(Text(\"Search\")), TourDescription(Text(\"Find any page.\"))),\n\tTourStep(\"#account\", TourTitle(Text(\"Your account\")), TourDescription(Text(\"Settings live here.\"))).PlacementLeft(),\n).StorageKey(\"onboarding\")\nDiv(TourTrigger(onboarding, Text(\"Take the tour\")), onboarding)"}}, Groups: []ReferenceGroup{
@@ -15397,28 +15397,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (tour *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tour's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (tour *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tour for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tour size: how wide its steps are."}}},
-			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "step.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "StepComponent", Declaration: "type StepComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StepComponent is one step of a tour: a dialog next to its target."}}},
-			{Kind: DeclarationFunction, Name: "Step", Declaration: "func Step(target string, children ...IsComponent) *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Step renders a step pointing at the element target selects, such as \"#search\"; an empty target centres the step on the page. Its children are usually a Title and a Description."}}},
-			{Kind: DeclarationMethod, Name: "StepComponent.Placement", Declaration: "func (step *StepComponent) Placement(placement Placement) *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Placement sets the side of the target the step sits on; below it by default. The step moves to stay within the window."}}},
-			{Kind: DeclarationMethod, Name: "StepComponent.Element", Declaration: "func (step *StepComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the step's element."}}},
-		}},
-		{File: "title.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a step's heading."}}},
-			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders a step's heading, which names its dialog."}}},
-			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
-		}},
-		{File: "trigger.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that starts a tour."}}},
-			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(tour *RootComponent, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that starts tour, from its first step. It may sit anywhere on the page: it sends the tour a command (commandfor and command), which the tour's behaviour also listens for in browsers without invoker commands."}}},
-			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15448,6 +15427,27 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "StepComponent.PlacementRightStart", Declaration: "func (component *StepComponent) PlacementRightStart() *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementRightStart is Placement(PlacementRightStart)."}}},
 			{Kind: DeclarationMethod, Name: "StepComponent.PlacementRightEnd", Declaration: "func (component *StepComponent) PlacementRightEnd() *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlacementRightEnd is Placement(PlacementRightEnd)."}}},
 		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tour size: how wide its steps are."}}},
+			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "step.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "StepComponent", Declaration: "type StepComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "StepComponent is one step of a tour: a dialog next to its target."}}},
+			{Kind: DeclarationFunction, Name: "Step", Declaration: "func Step(target string, children ...IsComponent) *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Step renders a step pointing at the element target selects, such as \"#search\"; an empty target centres the step on the page. Its children are usually a Title and a Description."}}},
+			{Kind: DeclarationMethod, Name: "StepComponent.Placement", Declaration: "func (step *StepComponent) Placement(placement Placement) *StepComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Placement sets the side of the target the step sits on; below it by default. The step moves to stay within the window."}}},
+			{Kind: DeclarationMethod, Name: "StepComponent.Element", Declaration: "func (step *StepComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the step's element."}}},
+		}},
+		{File: "title.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a step's heading."}}},
+			{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders a step's heading, which names its dialog."}}},
+			{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}},
+		}},
+		{File: "trigger.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "TriggerComponent", Declaration: "type TriggerComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TriggerComponent is a button that starts a tour."}}},
+			{Kind: DeclarationFunction, Name: "Trigger", Declaration: "func Trigger(tour *RootComponent, children ...IsComponent) *TriggerComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Trigger renders a button that starts tour, from its first step. It may sit anywhere on the page: it sends the tour a command (commandfor and command), which the tour's behaviour also listens for in browsers without invoker commands."}}},
+			{Kind: DeclarationMethod, Name: "TriggerComponent.Element", Declaration: "func (trigger *TriggerComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the trigger's element."}}},
+		}},
 	}},
 	{Path: "components/tree_view", Name: "treeview", Synopsis: "Package treeview renders a tree of nested items that open and close, such as folders and files: Chakra UI's TreeView, Open UI's tree and the WAI-ARIA tree pattern.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package treeview renders a tree of nested items that open and close, such as folders and files: Chakra UI's TreeView, Open UI's tree and the WAI-ARIA tree pattern."}, {Kind: BlockParagraph, Text: "One item at a time is in the tab order; the arrow keys move between the visible items, Right and Left open and close branches, Home and End jump to the ends, * opens every sibling branch and typing finds an item by its label. Items can be selected, one or several, or checked with tri-state checkboxes, and forms submit the selected or checked values through hidden inputs named after the tree. Levels, set sizes and positions are rendered on the server."}, {Kind: BlockCode, Text: "TreeView(\"files\",\n\tTreeViewItem(\"src\", \"src\",\n\t\tTreeViewItem(\"src/main.go\", \"main.go\"),\n\t\tTreeViewItem(\"src/routes.go\", \"routes.go\"),\n\t),\n\tTreeViewItem(\"go.mod\", \"go.mod\"),\n).Label(\"Project files\").DefaultExpanded(\"src\").DefaultValue(\"src/main.go\")"}}, Groups: []ReferenceGroup{
 		{File: "item.go", Items: []ReferenceItem{
@@ -15473,16 +15473,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (view *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the tree view's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (view *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tree view for utility styles."}}},
 		}},
-		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tree view size."}}},
-			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
-			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
-		}},
-		{File: "variant.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tree view's selected item."}}},
-			{Kind: DeclarationConstant, Name: "Subtle, Solid", Declaration: "const (\n\t// Subtle fills the selected item with a soft tint.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected item with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
-		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
@@ -15501,6 +15492,15 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}},
+		}},
+		{File: "size.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a tree view size."}}},
+			{Kind: DeclarationConstant, Name: "SizeXs, SizeSm, SizeMd", Declaration: "const (\n\tSizeXs\tSize\t= \"xs\"\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n)", Documentation: nil},
+			{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium", Declaration: "const (\n\tSizeExtraSmall\t= SizeXs\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
+		}},
+		{File: "variant.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a tree view's selected item."}}},
+			{Kind: DeclarationConstant, Name: "Subtle, Solid", Declaration: "const (\n\t// Subtle fills the selected item with a soft tint.\n\tSubtle\tVariant\t= \"subtle\"\n\t// Solid fills the selected item with the palette's solid colour.\n\tSolid\tVariant\t= \"solid\"\n)", Documentation: nil},
 		}},
 	}},
 	{Path: "components/ui", Name: "ui", Synopsis: "Package ui is the vocabulary shared by gomix components.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package ui is the vocabulary shared by gomix components."}, {Kind: BlockParagraph, Text: "It holds the sizes, colour palettes, orientations and placements that component options take, the semantic tokens and palette tokens that component styles refer to, and recipes: the default styles of a component's parts, compiled once per page and selected by class name and data attributes rather than written onto every element."}, {Kind: BlockParagraph, Text: "A page that renders recipe parts or a data-palette attribute gets, in its stylesheet, the tokens and the recipes it uses, inside cascade layers so that per-element utility styles always override them. Importing this package hooks that into page rendering (see components.PageStyles). Use installs the browser side: Alpine.js and the shared behaviours."}}, Groups: []ReferenceGroup{
@@ -15661,7 +15661,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (wrap *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the wrap's element."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (wrap *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the wrap for utility styles."}}},
 		}},
-		{File: "zz_shortcuts.go", Items: []ReferenceItem{
+		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignStart", Declaration: "func (component *RootComponent) AlignStart() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignStart is Align(AlignStart)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignCenter", Declaration: "func (component *RootComponent) AlignCenter() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignCenter is Align(AlignCenter)."}}},
 			{Kind: DeclarationMethod, Name: "RootComponent.AlignEnd", Declaration: "func (component *RootComponent) AlignEnd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlignEnd is Align(AlignEnd)."}}},
@@ -22168,7 +22168,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Theme", Declaration: "func Theme() *theme.Theme", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Theme returns a new theme containing every Open Props token, its keyframes, its conditional overrides (dark mode, @supports) and the Aliases that map gomix's own variables onto Open Props."}}},
 			{Kind: DeclarationFunction, Name: "Params", Declaration: "func Params() []theme.ThemeParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Params returns the Open Props tokens as theme params, for layering them onto another theme with theme.Extend or theme.CreateTheme. Add Aliases() as well to make that theme's utilities use Open Props values."}}},
 		}},
-		{File: "zz_generated.go", Items: []ReferenceItem{
+		{File: "variables.go", Items: []ReferenceItem{
 			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"1.7.23\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the open-props release this preset was generated from."}}},
 			{Kind: DeclarationConstant, Name: "MediaMotionOK, MediaMotionNotOK, MediaOpacityOK, MediaOpacityNotOK, MediaUseDataOK, MediaUseDataNotOK, MediaOSdark, MediaOSlight, MediaHighContrast, MediaLowContrast, MediaInvertedColors, MediaForcedColors, MediaPortrait, MediaLandscape, MediaHDcolor, MediaTouch, MediaStylus, MediaPointer, MediaMouse, MediaXxsOnly, MediaXxsNAbove, MediaXxsNBelow, MediaXxsPhone, MediaXsOnly, MediaXsNAbove, MediaXsNBelow, MediaXsPhone, MediaSmOnly, MediaSmNAbove, MediaSmNBelow, MediaSmPhone, MediaMdOnly, MediaMdNAbove, MediaMdNBelow, MediaMdPhone, MediaLgOnly, MediaLgNAbove, MediaLgNBelow, MediaLgPhone, MediaXlOnly, MediaXlNAbove, MediaXlNBelow, MediaXxlOnly, MediaXxlNAbove, MediaXxlNBelow", Declaration: "const (\n\tMediaMotionOK\t\tMedia\t= \"(prefers-reduced-motion: no-preference)\"\n\tMediaMotionNotOK\tMedia\t= \"(prefers-reduced-motion: reduce)\"\n\tMediaOpacityOK\t\tMedia\t= \"(prefers-reduced-transparency: no-preference)\"\n\tMediaOpacityNotOK\tMedia\t= \"(prefers-reduced-transparency: reduce)\"\n\tMediaUseDataOK\t\tMedia\t= \"(prefers-reduced-data: no-preference)\"\n\tMediaUseDataNotOK\tMedia\t= \"(prefers-reduced-data: reduce)\"\n\tMediaOSdark\t\tMedia\t= \"(prefers-color-scheme: dark)\"\n\tMediaOSlight\t\tMedia\t= \"(prefers-color-scheme: light)\"\n\tMediaHighContrast\tMedia\t= \"(prefers-contrast: more)\"\n\tMediaLowContrast\tMedia\t= \"(prefers-contrast: less)\"\n\tMediaInvertedColors\tMedia\t= \"(inverted-colors: inverted)\"\n\tMediaForcedColors\tMedia\t= \"(forced-colors: active)\"\n\tMediaPortrait\t\tMedia\t= \"(orientation: portrait)\"\n\tMediaLandscape\t\tMedia\t= \"(orientation: landscape)\"\n\tMediaHDcolor\t\tMedia\t= \"(dynamic-range: high) or (color-gamut: p3)\"\n\tMediaTouch\t\tMedia\t= \"(hover: none) and (pointer: coarse)\"\n\tMediaStylus\t\tMedia\t= \"(hover: none) and (pointer: fine)\"\n\tMediaPointer\t\tMedia\t= \"(hover) and (pointer: coarse)\"\n\tMediaMouse\t\tMedia\t= \"(hover) and (pointer: fine)\"\n\tMediaXxsOnly\t\tMedia\t= \"(0px <= width < 240px)\"\n\tMediaXxsNAbove\t\tMedia\t= \"(width >= 240px)\"\n\tMediaXxsNBelow\t\tMedia\t= \"(width < 240px)\"\n\tMediaXxsPhone\t\tMedia\t= \"(0px <= width < 240px) and (orientation: portrait)\"\n\tMediaXsOnly\t\tMedia\t= \"(240px <= width < 360px)\"\n\tMediaXsNAbove\t\tMedia\t= \"(width >= 360px)\"\n\tMediaXsNBelow\t\tMedia\t= \"(width < 360px)\"\n\tMediaXsPhone\t\tMedia\t= \"(240px <= width < 360px) and (orientation: portrait)\"\n\tMediaSmOnly\t\tMedia\t= \"(360px <= width < 480px)\"\n\tMediaSmNAbove\t\tMedia\t= \"(width >= 480px)\"\n\tMediaSmNBelow\t\tMedia\t= \"(width < 480px)\"\n\tMediaSmPhone\t\tMedia\t= \"(360px <= width < 480px) and (orientation: portrait)\"\n\tMediaMdOnly\t\tMedia\t= \"(480px <= width < 768px)\"\n\tMediaMdNAbove\t\tMedia\t= \"(width >= 768px)\"\n\tMediaMdNBelow\t\tMedia\t= \"(width < 768px)\"\n\tMediaMdPhone\t\tMedia\t= \"(480px <= width < 768px) and (orientation: portrait)\"\n\tMediaLgOnly\t\tMedia\t= \"(768px <= width < 1024px)\"\n\tMediaLgNAbove\t\tMedia\t= \"(width >= 1024px)\"\n\tMediaLgNBelow\t\tMedia\t= \"(width < 1024px)\"\n\tMediaLgPhone\t\tMedia\t= \"(768px <= width < 1024px) and (orientation: portrait)\"\n\tMediaXlOnly\t\tMedia\t= \"(1024px <= width < 1440px)\"\n\tMediaXlNAbove\t\tMedia\t= \"(width >= 1440px)\"\n\tMediaXlNBelow\t\tMedia\t= \"(width < 1440px)\"\n\tMediaXxlOnly\t\tMedia\t= \"(1440px <= width < 1920px)\"\n\tMediaXxlNAbove\t\tMedia\t= \"(width >= 1920px)\"\n\tMediaXxlNBelow\t\tMedia\t= \"(width < 1920px)\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Media queries, from Open Props' custom media."}}},
 			{Kind: DeclarationConstant, Name: "Gray0, Gray1, Gray2, Gray3, Gray4, Gray5, Gray6, Gray7, Gray8, Gray9, Gray10, Gray11, Gray12, Stone0, Stone1, Stone2, Stone3, Stone4, Stone5, Stone6, Stone7, Stone8, Stone9, Stone10, Stone11, Stone12, Red0, Red1, Red2, Red3, Red4, Red5, Red6, Red7, Red8, Red9, Red10, Red11, Red12, Pink0, Pink1, Pink2, Pink3, Pink4, Pink5, Pink6, Pink7, Pink8, Pink9, Pink10, Pink11, Pink12, Purple0, Purple1, Purple2, Purple3, Purple4, Purple5, Purple6, Purple7, Purple8, Purple9, Purple10, Purple11, Purple12, Violet0, Violet1, Violet2, Violet3, Violet4, Violet5, Violet6, Violet7, Violet8, Violet9, Violet10, Violet11, Violet12, Indigo0, Indigo1, Indigo2, Indigo3, Indigo4, Indigo5, Indigo6, Indigo7, Indigo8, Indigo9, Indigo10, Indigo11, Indigo12, Blue0, Blue1, Blue2, Blue3, Blue4, Blue5, Blue6, Blue7, Blue8, Blue9, Blue10, Blue11, Blue12, Cyan0, Cyan1, Cyan2, Cyan3, Cyan4, Cyan5, Cyan6, Cyan7, Cyan8, Cyan9, Cyan10, Cyan11, Cyan12, Teal0, Teal1, Teal2, Teal3, Teal4, Teal5, Teal6, Teal7, Teal8, Teal9, Teal10, Teal11, Teal12, Green0, Green1, Green2, Green3, Green4, Green5, Green6, Green7, Green8, Green9, Green10, Green11, Green12, Lime0, Lime1, Lime2, Lime3, Lime4, Lime5, Lime6, Lime7, Lime8, Lime9, Lime10, Lime11, Lime12, Yellow0, Yellow1, Yellow2, Yellow3, Yellow4, Yellow5, Yellow6, Yellow7, Yellow8, Yellow9, Yellow10, Yellow11, Yellow12, Orange0, Orange1, Orange2, Orange3, Orange4, Orange5, Orange6, Orange7, Orange8, Orange9, Orange10, Orange11, Orange12, Choco0, Choco1, Choco2, Choco3, Choco4, Choco5, Choco6, Choco7, Choco8, Choco9, Choco10, Choco11, Choco12, Brown0, Brown1, Brown2, Brown3, Brown4, Brown5, Brown6, Brown7, Brown8, Brown9, Brown10, Brown11, Brown12, Sand0, Sand1, Sand2, Sand3, Sand4, Sand5, Sand6, Sand7, Sand8, Sand9, Sand10, Sand11, Sand12, Camo0, Camo1, Camo2, Camo3, Camo4, Camo5, Camo6, Camo7, Camo8, Camo9, Camo10, Camo11, Camo12, Jungle0, Jungle1, Jungle2, Jungle3, Jungle4, Jungle5, Jungle6, Jungle7, Jungle8, Jungle9, Jungle10, Jungle11, Jungle12", Declaration: "const (\n\tGray0\t\tToken\t= \"--gray-0\"\n\tGray1\t\tToken\t= \"--gray-1\"\n\tGray2\t\tToken\t= \"--gray-2\"\n\tGray3\t\tToken\t= \"--gray-3\"\n\tGray4\t\tToken\t= \"--gray-4\"\n\tGray5\t\tToken\t= \"--gray-5\"\n\tGray6\t\tToken\t= \"--gray-6\"\n\tGray7\t\tToken\t= \"--gray-7\"\n\tGray8\t\tToken\t= \"--gray-8\"\n\tGray9\t\tToken\t= \"--gray-9\"\n\tGray10\t\tToken\t= \"--gray-10\"\n\tGray11\t\tToken\t= \"--gray-11\"\n\tGray12\t\tToken\t= \"--gray-12\"\n\tStone0\t\tToken\t= \"--stone-0\"\n\tStone1\t\tToken\t= \"--stone-1\"\n\tStone2\t\tToken\t= \"--stone-2\"\n\tStone3\t\tToken\t= \"--stone-3\"\n\tStone4\t\tToken\t= \"--stone-4\"\n\tStone5\t\tToken\t= \"--stone-5\"\n\tStone6\t\tToken\t= \"--stone-6\"\n\tStone7\t\tToken\t= \"--stone-7\"\n\tStone8\t\tToken\t= \"--stone-8\"\n\tStone9\t\tToken\t= \"--stone-9\"\n\tStone10\t\tToken\t= \"--stone-10\"\n\tStone11\t\tToken\t= \"--stone-11\"\n\tStone12\t\tToken\t= \"--stone-12\"\n\tRed0\t\tToken\t= \"--red-0\"\n\tRed1\t\tToken\t= \"--red-1\"\n\tRed2\t\tToken\t= \"--red-2\"\n\tRed3\t\tToken\t= \"--red-3\"\n\tRed4\t\tToken\t= \"--red-4\"\n\tRed5\t\tToken\t= \"--red-5\"\n\tRed6\t\tToken\t= \"--red-6\"\n\tRed7\t\tToken\t= \"--red-7\"\n\tRed8\t\tToken\t= \"--red-8\"\n\tRed9\t\tToken\t= \"--red-9\"\n\tRed10\t\tToken\t= \"--red-10\"\n\tRed11\t\tToken\t= \"--red-11\"\n\tRed12\t\tToken\t= \"--red-12\"\n\tPink0\t\tToken\t= \"--pink-0\"\n\tPink1\t\tToken\t= \"--pink-1\"\n\tPink2\t\tToken\t= \"--pink-2\"\n\tPink3\t\tToken\t= \"--pink-3\"\n\tPink4\t\tToken\t= \"--pink-4\"\n\tPink5\t\tToken\t= \"--pink-5\"\n\tPink6\t\tToken\t= \"--pink-6\"\n\tPink7\t\tToken\t= \"--pink-7\"\n\tPink8\t\tToken\t= \"--pink-8\"\n\tPink9\t\tToken\t= \"--pink-9\"\n\tPink10\t\tToken\t= \"--pink-10\"\n\tPink11\t\tToken\t= \"--pink-11\"\n\tPink12\t\tToken\t= \"--pink-12\"\n\tPurple0\t\tToken\t= \"--purple-0\"\n\tPurple1\t\tToken\t= \"--purple-1\"\n\tPurple2\t\tToken\t= \"--purple-2\"\n\tPurple3\t\tToken\t= \"--purple-3\"\n\tPurple4\t\tToken\t= \"--purple-4\"\n\tPurple5\t\tToken\t= \"--purple-5\"\n\tPurple6\t\tToken\t= \"--purple-6\"\n\tPurple7\t\tToken\t= \"--purple-7\"\n\tPurple8\t\tToken\t= \"--purple-8\"\n\tPurple9\t\tToken\t= \"--purple-9\"\n\tPurple10\tToken\t= \"--purple-10\"\n\tPurple11\tToken\t= \"--purple-11\"\n\tPurple12\tToken\t= \"--purple-12\"\n\tViolet0\t\tToken\t= \"--violet-0\"\n\tViolet1\t\tToken\t= \"--violet-1\"\n\tViolet2\t\tToken\t= \"--violet-2\"\n\tViolet3\t\tToken\t= \"--violet-3\"\n\tViolet4\t\tToken\t= \"--violet-4\"\n\tViolet5\t\tToken\t= \"--violet-5\"\n\tViolet6\t\tToken\t= \"--violet-6\"\n\tViolet7\t\tToken\t= \"--violet-7\"\n\tViolet8\t\tToken\t= \"--violet-8\"\n\tViolet9\t\tToken\t= \"--violet-9\"\n\tViolet10\tToken\t= \"--violet-10\"\n\tViolet11\tToken\t= \"--violet-11\"\n\tViolet12\tToken\t= \"--violet-12\"\n\tIndigo0\t\tToken\t= \"--indigo-0\"\n\tIndigo1\t\tToken\t= \"--indigo-1\"\n\tIndigo2\t\tToken\t= \"--indigo-2\"\n\tIndigo3\t\tToken\t= \"--indigo-3\"\n\tIndigo4\t\tToken\t= \"--indigo-4\"\n\tIndigo5\t\tToken\t= \"--indigo-5\"\n\tIndigo6\t\tToken\t= \"--indigo-6\"\n\tIndigo7\t\tToken\t= \"--indigo-7\"\n\tIndigo8\t\tToken\t= \"--indigo-8\"\n\tIndigo9\t\tToken\t= \"--indigo-9\"\n\tIndigo10\tToken\t= \"--indigo-10\"\n\tIndigo11\tToken\t= \"--indigo-11\"\n\tIndigo12\tToken\t= \"--indigo-12\"\n\tBlue0\t\tToken\t= \"--blue-0\"\n\tBlue1\t\tToken\t= \"--blue-1\"\n\tBlue2\t\tToken\t= \"--blue-2\"\n\tBlue3\t\tToken\t= \"--blue-3\"\n\tBlue4\t\tToken\t= \"--blue-4\"\n\tBlue5\t\tToken\t= \"--blue-5\"\n\tBlue6\t\tToken\t= \"--blue-6\"\n\tBlue7\t\tToken\t= \"--blue-7\"\n\tBlue8\t\tToken\t= \"--blue-8\"\n\tBlue9\t\tToken\t= \"--blue-9\"\n\tBlue10\t\tToken\t= \"--blue-10\"\n\tBlue11\t\tToken\t= \"--blue-11\"\n\tBlue12\t\tToken\t= \"--blue-12\"\n\tCyan0\t\tToken\t= \"--cyan-0\"\n\tCyan1\t\tToken\t= \"--cyan-1\"\n\tCyan2\t\tToken\t= \"--cyan-2\"\n\tCyan3\t\tToken\t= \"--cyan-3\"\n\tCyan4\t\tToken\t= \"--cyan-4\"\n\tCyan5\t\tToken\t= \"--cyan-5\"\n\tCyan6\t\tToken\t= \"--cyan-6\"\n\tCyan7\t\tToken\t= \"--cyan-7\"\n\tCyan8\t\tToken\t= \"--cyan-8\"\n\tCyan9\t\tToken\t= \"--cyan-9\"\n\tCyan10\t\tToken\t= \"--cyan-10\"\n\tCyan11\t\tToken\t= \"--cyan-11\"\n\tCyan12\t\tToken\t= \"--cyan-12\"\n\tTeal0\t\tToken\t= \"--teal-0\"\n\tTeal1\t\tToken\t= \"--teal-1\"\n\tTeal2\t\tToken\t= \"--teal-2\"\n\tTeal3\t\tToken\t= \"--teal-3\"\n\tTeal4\t\tToken\t= \"--teal-4\"\n\tTeal5\t\tToken\t= \"--teal-5\"\n\tTeal6\t\tToken\t= \"--teal-6\"\n\tTeal7\t\tToken\t= \"--teal-7\"\n\tTeal8\t\tToken\t= \"--teal-8\"\n\tTeal9\t\tToken\t= \"--teal-9\"\n\tTeal10\t\tToken\t= \"--teal-10\"\n\tTeal11\t\tToken\t= \"--teal-11\"\n\tTeal12\t\tToken\t= \"--teal-12\"\n\tGreen0\t\tToken\t= \"--green-0\"\n\tGreen1\t\tToken\t= \"--green-1\"\n\tGreen2\t\tToken\t= \"--green-2\"\n\tGreen3\t\tToken\t= \"--green-3\"\n\tGreen4\t\tToken\t= \"--green-4\"\n\tGreen5\t\tToken\t= \"--green-5\"\n\tGreen6\t\tToken\t= \"--green-6\"\n\tGreen7\t\tToken\t= \"--green-7\"\n\tGreen8\t\tToken\t= \"--green-8\"\n\tGreen9\t\tToken\t= \"--green-9\"\n\tGreen10\t\tToken\t= \"--green-10\"\n\tGreen11\t\tToken\t= \"--green-11\"\n\tGreen12\t\tToken\t= \"--green-12\"\n\tLime0\t\tToken\t= \"--lime-0\"\n\tLime1\t\tToken\t= \"--lime-1\"\n\tLime2\t\tToken\t= \"--lime-2\"\n\tLime3\t\tToken\t= \"--lime-3\"\n\tLime4\t\tToken\t= \"--lime-4\"\n\tLime5\t\tToken\t= \"--lime-5\"\n\tLime6\t\tToken\t= \"--lime-6\"\n\tLime7\t\tToken\t= \"--lime-7\"\n\tLime8\t\tToken\t= \"--lime-8\"\n\tLime9\t\tToken\t= \"--lime-9\"\n\tLime10\t\tToken\t= \"--lime-10\"\n\tLime11\t\tToken\t= \"--lime-11\"\n\tLime12\t\tToken\t= \"--lime-12\"\n\tYellow0\t\tToken\t= \"--yellow-0\"\n\tYellow1\t\tToken\t= \"--yellow-1\"\n\tYellow2\t\tToken\t= \"--yellow-2\"\n\tYellow3\t\tToken\t= \"--yellow-3\"\n\tYellow4\t\tToken\t= \"--yellow-4\"\n\tYellow5\t\tToken\t= \"--yellow-5\"\n\tYellow6\t\tToken\t= \"--yellow-6\"\n\tYellow7\t\tToken\t= \"--yellow-7\"\n\tYellow8\t\tToken\t= \"--yellow-8\"\n\tYellow9\t\tToken\t= \"--yellow-9\"\n\tYellow10\tToken\t= \"--yellow-10\"\n\tYellow11\tToken\t= \"--yellow-11\"\n\tYellow12\tToken\t= \"--yellow-12\"\n\tOrange0\t\tToken\t= \"--orange-0\"\n\tOrange1\t\tToken\t= \"--orange-1\"\n\tOrange2\t\tToken\t= \"--orange-2\"\n\tOrange3\t\tToken\t= \"--orange-3\"\n\tOrange4\t\tToken\t= \"--orange-4\"\n\tOrange5\t\tToken\t= \"--orange-5\"\n\tOrange6\t\tToken\t= \"--orange-6\"\n\tOrange7\t\tToken\t= \"--orange-7\"\n\tOrange8\t\tToken\t= \"--orange-8\"\n\tOrange9\t\tToken\t= \"--orange-9\"\n\tOrange10\tToken\t= \"--orange-10\"\n\tOrange11\tToken\t= \"--orange-11\"\n\tOrange12\tToken\t= \"--orange-12\"\n\tChoco0\t\tToken\t= \"--choco-0\"\n\tChoco1\t\tToken\t= \"--choco-1\"\n\tChoco2\t\tToken\t= \"--choco-2\"\n\tChoco3\t\tToken\t= \"--choco-3\"\n\tChoco4\t\tToken\t= \"--choco-4\"\n\tChoco5\t\tToken\t= \"--choco-5\"\n\tChoco6\t\tToken\t= \"--choco-6\"\n\tChoco7\t\tToken\t= \"--choco-7\"\n\tChoco8\t\tToken\t= \"--choco-8\"\n\tChoco9\t\tToken\t= \"--choco-9\"\n\tChoco10\t\tToken\t= \"--choco-10\"\n\tChoco11\t\tToken\t= \"--choco-11\"\n\tChoco12\t\tToken\t= \"--choco-12\"\n\tBrown0\t\tToken\t= \"--brown-0\"\n\tBrown1\t\tToken\t= \"--brown-1\"\n\tBrown2\t\tToken\t= \"--brown-2\"\n\tBrown3\t\tToken\t= \"--brown-3\"\n\tBrown4\t\tToken\t= \"--brown-4\"\n\tBrown5\t\tToken\t= \"--brown-5\"\n\tBrown6\t\tToken\t= \"--brown-6\"\n\tBrown7\t\tToken\t= \"--brown-7\"\n\tBrown8\t\tToken\t= \"--brown-8\"\n\tBrown9\t\tToken\t= \"--brown-9\"\n\tBrown10\t\tToken\t= \"--brown-10\"\n\tBrown11\t\tToken\t= \"--brown-11\"\n\tBrown12\t\tToken\t= \"--brown-12\"\n\tSand0\t\tToken\t= \"--sand-0\"\n\tSand1\t\tToken\t= \"--sand-1\"\n\tSand2\t\tToken\t= \"--sand-2\"\n\tSand3\t\tToken\t= \"--sand-3\"\n\tSand4\t\tToken\t= \"--sand-4\"\n\tSand5\t\tToken\t= \"--sand-5\"\n\tSand6\t\tToken\t= \"--sand-6\"\n\tSand7\t\tToken\t= \"--sand-7\"\n\tSand8\t\tToken\t= \"--sand-8\"\n\tSand9\t\tToken\t= \"--sand-9\"\n\tSand10\t\tToken\t= \"--sand-10\"\n\tSand11\t\tToken\t= \"--sand-11\"\n\tSand12\t\tToken\t= \"--sand-12\"\n\tCamo0\t\tToken\t= \"--camo-0\"\n\tCamo1\t\tToken\t= \"--camo-1\"\n\tCamo2\t\tToken\t= \"--camo-2\"\n\tCamo3\t\tToken\t= \"--camo-3\"\n\tCamo4\t\tToken\t= \"--camo-4\"\n\tCamo5\t\tToken\t= \"--camo-5\"\n\tCamo6\t\tToken\t= \"--camo-6\"\n\tCamo7\t\tToken\t= \"--camo-7\"\n\tCamo8\t\tToken\t= \"--camo-8\"\n\tCamo9\t\tToken\t= \"--camo-9\"\n\tCamo10\t\tToken\t= \"--camo-10\"\n\tCamo11\t\tToken\t= \"--camo-11\"\n\tCamo12\t\tToken\t= \"--camo-12\"\n\tJungle0\t\tToken\t= \"--jungle-0\"\n\tJungle1\t\tToken\t= \"--jungle-1\"\n\tJungle2\t\tToken\t= \"--jungle-2\"\n\tJungle3\t\tToken\t= \"--jungle-3\"\n\tJungle4\t\tToken\t= \"--jungle-4\"\n\tJungle5\t\tToken\t= \"--jungle-5\"\n\tJungle6\t\tToken\t= \"--jungle-6\"\n\tJungle7\t\tToken\t= \"--jungle-7\"\n\tJungle8\t\tToken\t= \"--jungle-8\"\n\tJungle9\t\tToken\t= \"--jungle-9\"\n\tJungle10\tToken\t= \"--jungle-10\"\n\tJungle11\tToken\t= \"--jungle-11\"\n\tJungle12\tToken\t= \"--jungle-12\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Colors"}}},

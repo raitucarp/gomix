@@ -39,12 +39,15 @@ func loadDemos(root string, module string) ([]demo, error) {
 		}
 		for _, path := range paths {
 			base := filepath.Base(path)
-			if strings.HasSuffix(base, "_test.go") || strings.HasPrefix(base, "zz_") || base == "alias.go" {
+			if strings.HasSuffix(base, "_test.go") {
 				continue
 			}
 			file, err := parser.ParseFile(fileSet, path, nil, parser.ParseComments)
 			if err != nil {
 				return nil, err
+			}
+			if ast.IsGenerated(file) {
+				continue // aliases, galleries and these sources hold no examples
 			}
 			for _, declaration := range file.Decls {
 				function, isFunction := declaration.(*ast.FuncDecl)

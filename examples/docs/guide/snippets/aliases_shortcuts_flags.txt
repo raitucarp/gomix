@@ -1,2 +1,2 @@
--o zz_shortcuts.go  the file to write
+-o shortcuts.go     the file to write
 -n                  print the file instead of writing it
