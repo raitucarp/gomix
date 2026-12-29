@@ -47,8 +47,8 @@ jobs:
       # reference and the list of utilities checked for valid CSS.
       - name: Check generated code
         run: |
-          go generate ./styles ./components/...
+          go run ./cmd/gomix generate ./styles ./components/...
           for dir in examples/docs examples/simple examples/tutorials/*; do
-            (cd "$dir" && go generate ./...)
+            (cd "$dir" && go run github.com/raitucarp/gomix/cmd/gomix generate ./...)
           done
           git diff --exit-code -- components examples styles

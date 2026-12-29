@@ -85,6 +85,13 @@ func aliasesAndShortcuts() IsComponent {
 		CodeSample(aliasesShortcutsLineSnippet),
 		Paragraph("A shortcut is the same call as the option, so the two render identical markup:"),
 		Example("A shortcut and the option it calls", shortcutMatchesOption),
+
+		Subheading("Generating many packages at once"),
+		Paragraph("go generate ./... runs one package at a time, and for each gomix line it starts go run and then the tool. In an app with many packages, gomix generate does the same work faster: it runs several packages at once, and runs gomix alias and gomix shortcuts itself instead of starting them. The files it writes are the same."),
+		CodeSample(aliasesGenerateManySnippet),
+		Paragraph("A package waits for the packages of the list that it imports, so a generator reading another package's generated code finds it current. When a package fails, the packages that import it are skipped, the rest still run, and the command lists what failed. Packages with other go:generate lines, such as a generator of your own, are handed to go generate."),
+		CodeSample(aliasesGenerateManyFlagsSnippet),
+		Paragraph("gomix generate runs the gomix lines with its own code, so run it with go run from the same module as the packages, as the lines themselves do, and both use the gomix version in your go.mod."),
 	)
 }
 
