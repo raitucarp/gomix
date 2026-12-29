@@ -107,3 +107,14 @@ func assertValidCSS(t *testing.T, rule string) {
 		}
 	}
 }
+
+func TestStyledItemKeepsItsUtilityClass(t *testing.T) {
+	control := Select().Element().Style(Px(3))
+	utility := control.GetData("classname")
+	toolbar := Root(Item(control))
+	ExtractCSS(toolbar.Component())
+	html := toolbar.Element().Render()
+	if !strings.Contains(html, "gomix-toolbar__item "+utility) {
+		t.Errorf("item lost its utility class %s:\n%s", utility, html)
+	}
+}
