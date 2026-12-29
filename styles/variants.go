@@ -47,7 +47,7 @@ const (
 	inRange          StyleVariant = "&:in-range { %s }"
 	outOfRange       StyleVariant = "&:out-of-range { %s }"
 	placeholderShown StyleVariant = "&:placeholder-shown { %s }"
-	detailsContent   StyleVariant = "&:details-content { %s }"
+	detailsContent   StyleVariant = "&::details-content { %s }"
 	autofill         StyleVariant = "&:autofill { %s }"
 	readOnly         StyleVariant = "&:read-only { %s }"
 	before           StyleVariant = "&::before { %s }"

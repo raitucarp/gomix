@@ -1,0 +1,25 @@
+package behavior
+
+import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/element"
+)
+
+// ComponentData names an Alpine data object that a component defines in
+// one of its own scripts (see RegisterScripts), such as "gomixTabs".
+type ComponentData string
+
+// ComponentBinding names a bind object of a component's data object, such
+// as the "trigger" binding of gomixTabs.
+type ComponentBinding string
+
+// AttachData makes target the scope of a component's data object, created
+// with options rendered as a JavaScript literal.
+func AttachData(target *element.HtmlElement, data ComponentData, options any) {
+	alpinejs.Alpine(target).Data(dataName(data).with(options))
+}
+
+// AttachBinding applies a bind object of the data object around target.
+func AttachBinding(target *element.HtmlElement, binding ComponentBinding) {
+	alpinejs.Alpine(target).BindObject(string(binding))
+}

@@ -29,7 +29,7 @@ func TestRecipeCSSOrder(t *testing.T) {
 		".gomix-test-order:hover{color:hover}",
 		".gomix-test-order__icon{color:icon}",
 		`.gomix-test-order[data-variant="solid"]{color:solid}`,
-		`.gomix-test-order__icon[data-size="sm"]{color:small}`,
+		`.gomix-test-order[data-size="sm"] .gomix-test-order__icon{color:small}`,
 		`.gomix-test-order[data-size="sm"][data-variant="solid"]{color:both}`,
 	)
 	if got := r.Keys(); len(got) != 2 || got[0] != KeyVariant || got[1] != KeySize {
