@@ -48,7 +48,7 @@ func emptyStateSizes() IsComponent {
 		inbox().SizeSmall(),
 		inbox().SizeMedium(),
 		inbox().SizeLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inbox() *EmptyStateRootComponent {

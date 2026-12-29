@@ -78,7 +78,7 @@ func codeBlockLanguages() IsComponent {
 		CodeBlock(`SELECT name, count(*) FROM pages WHERE static = true GROUP BY name;`).LanguageSql(),
 		CodeBlock(`-	Serve(page)
 +	Serve(page, ":8080")`).LanguageDiff().Title("main.go"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func codeBlockVariants() IsComponent {
@@ -86,7 +86,7 @@ func codeBlockVariants() IsComponent {
 		CodeBlock(`fmt.Println("subtle")`).LanguageGo().VariantSubtle(),
 		CodeBlock(`fmt.Println("outline")`).LanguageGo().VariantOutline(),
 		CodeBlock(`fmt.Println("plain")`).LanguageGo().VariantPlain(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func codeBlockSizes() IsComponent {
@@ -94,7 +94,7 @@ func codeBlockSizes() IsComponent {
 		CodeBlock(`size := "small"`).LanguageGo().SizeSmall(),
 		CodeBlock(`size := "medium"`).LanguageGo().SizeMedium(),
 		CodeBlock(`size := "large"`).LanguageGo().SizeLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func codeBlockWrapped() IsComponent {

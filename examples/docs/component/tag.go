@@ -42,7 +42,7 @@ func tagVariants() IsComponent {
 		Tag(TagLabel(Text("Subtle"))).VariantSubtle(),
 		Tag(TagLabel(Text("Solid"))).VariantSolid(),
 		Tag(TagLabel(Text("Outline"))).VariantOutline(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func tagSizes() IsComponent {
@@ -51,7 +51,7 @@ func tagSizes() IsComponent {
 		Tag(TagLabel(Text("Medium"))).SizeMedium(),
 		Tag(TagLabel(Text("Large"))).SizeLarge(),
 		Tag(TagLabel(Text("Extra large"))).SizeExtraLarge(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func tagPalettes() IsComponent {
@@ -61,7 +61,7 @@ func tagPalettes() IsComponent {
 		Tag(TagLabel(Text("Python"))).PaletteYellow(),
 		Tag(TagLabel(Text("Ruby"))).PaletteRed(),
 		Tag(TagLabel(Text("Elixir"))).PalettePurple(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func tagWithElements() IsComponent {
@@ -69,7 +69,7 @@ func tagWithElements() IsComponent {
 		Tag(TagStartElement(Icon(LuHash())), TagLabel(Text("announcements"))),
 		Tag(TagLabel(Text("Downloads")), TagEndElement(Text("12"))).VariantOutline(),
 		Tag(TagStartElement(Icon(LuMapPin())), TagLabel(Text("Lisbon, Portugal"))).PaletteGreen(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func removableTags() IsComponent {
@@ -78,5 +78,5 @@ func removableTags() IsComponent {
 		Tag(TagLabel(Text("Engineering")), TagCloseTrigger().Label("Remove engineering")),
 		Tag(TagLabel(Text("Marketing")), TagCloseTrigger().Label("Remove marketing")),
 		Tag(TagLabel(Text("Required")), TagCloseTrigger().Label("Remove required").Disabled()),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }

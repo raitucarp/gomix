@@ -45,7 +45,7 @@ func checkboxVariants() IsComponent {
 		Checkbox(Text("Solid")).VariantSolid().Checked(),
 		Checkbox(Text("Outline")).VariantOutline().Checked(),
 		Checkbox(Text("Subtle")).VariantSubtle().Checked(),
-	).Element().Style(Flex(), FlexWrap(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
 }
 
 func checkboxSizes() IsComponent {
@@ -54,7 +54,7 @@ func checkboxSizes() IsComponent {
 		Checkbox(Text("Small")).SizeSmall().Checked(),
 		Checkbox(Text("Medium")).SizeMedium().Checked(),
 		Checkbox(Text("Large")).SizeLarge().Checked(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
 }
 
 func indeterminateCheckbox() IsComponent {
@@ -63,8 +63,8 @@ func indeterminateCheckbox() IsComponent {
 		Div(
 			Checkbox(Text("Apples")).Name("fruit").Value("apples").Checked(),
 			Checkbox(Text("Pears")).Name("fruit").Value("pears"),
-		).Element().Style(Grid(), Gap(2), Ps(6)),
-	).Element().Style(Grid(), Gap(2))
+		).Element().Style(CssGrid(), Gap(2), Ps(6)),
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func checkboxStates() IsComponent {
@@ -74,7 +74,7 @@ func checkboxStates() IsComponent {
 		Checkbox(Text("Read-only")).ReadOnly().Checked(),
 		Checkbox(Text("Disabled")).Disabled(),
 		Checkbox(Text("Disabled and checked")).Disabled().Checked(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func checkboxPalettes() IsComponent {
@@ -83,7 +83,7 @@ func checkboxPalettes() IsComponent {
 		Checkbox(Text("Green")).PaletteGreen().Checked(),
 		Checkbox(Text("Orange")).PaletteOrange().Checked(),
 		Checkbox(Text("Pink")).PalettePink().Checked(),
-	).Element().Style(Flex(), FlexWrap(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
 }
 
 func pizzaToppings() *CheckboxGroupComponent {

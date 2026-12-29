@@ -68,7 +68,7 @@ func tagsInputVariants() IsComponent {
 		TagsInput().DefaultValue("outline").VariantOutline(),
 		TagsInput().DefaultValue("subtle").VariantSubtle(),
 		TagsInput().DefaultValue("flushed").VariantFlushed(),
-	).Element().Style(Grid(), Gap(4), MaxWMd())
+	).Element().Style(CssGrid(), Gap(4), MaxWMd())
 }
 
 func tagsInputSizes() IsComponent {
@@ -77,7 +77,7 @@ func tagsInputSizes() IsComponent {
 		TagsInput().DefaultValue("small").SizeSmall(),
 		TagsInput().DefaultValue("medium").SizeMedium(),
 		TagsInput().DefaultValue("large").SizeLarge(),
-	).Element().Style(Grid(), Gap(4), MaxWMd())
+	).Element().Style(CssGrid(), Gap(4), MaxWMd())
 }
 
 func tagsInputStates() IsComponent {
@@ -86,5 +86,5 @@ func tagsInputStates() IsComponent {
 		TagsInput().DefaultValue("disabled").Disabled(),
 		TagsInput().DefaultValue("read", "only").ReadOnly(),
 		TagsInput().DefaultValue("teal").PaletteTeal(),
-	).Element().Style(Grid(), Gap(4), MaxWMd())
+	).Element().Style(CssGrid(), Gap(4), MaxWMd())
 }

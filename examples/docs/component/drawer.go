@@ -62,7 +62,7 @@ func drawerPlacements() IsComponent {
 		edgeDrawer("drawer-end", "End").PlacementEnd(),
 		edgeDrawer("drawer-top", "Top").PlacementTop(),
 		edgeDrawer("drawer-bottom", "Bottom").PlacementBottom(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func drawerSizes() IsComponent {
@@ -73,7 +73,7 @@ func drawerSizes() IsComponent {
 		edgeDrawer("drawer-large", "Large").SizeLarge(),
 		edgeDrawer("drawer-extra-large", "Extra large").SizeExtraLarge(),
 		edgeDrawer("drawer-full", "Full").SizeFull(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func persistentDrawer() IsComponent {

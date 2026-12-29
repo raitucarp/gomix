@@ -68,7 +68,7 @@ func datePickerVariants() IsComponent {
 		DatePicker("picker-outline").Label("Outline").VariantOutline(),
 		DatePicker("picker-subtle").Label("Subtle").VariantSubtle(),
 		DatePicker("picker-flushed").Label("Flushed").VariantFlushed(),
-	).Element().Style(Flex(), FlexWrap(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
 }
 
 func datePickerSizes() IsComponent {
@@ -76,5 +76,5 @@ func datePickerSizes() IsComponent {
 		DatePicker("picker-small").Label("Small").SizeSmall(),
 		DatePicker("picker-medium").Label("Medium").SizeMedium(),
 		DatePicker("picker-large").Label("Large").SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), ItemsEnd(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsEnd(), Gap(6))
 }

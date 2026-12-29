@@ -53,7 +53,7 @@ func timelineVariants() IsComponent {
 		shipping().VariantSubtle(),
 		shipping().VariantOutline(),
 		shipping().VariantPlain(),
-	).Element().Style(Grid(), GridCols(4), Gap(6))
+	).Element().Style(CssGrid(), GridCols(4), Gap(6))
 }
 
 func timelineSizes() IsComponent {
@@ -62,7 +62,7 @@ func timelineSizes() IsComponent {
 		shipping().SizeMedium(),
 		shipping().SizeLarge(),
 		shipping().SizeExtraLarge(),
-	).Element().Style(Grid(), GridCols(4), Gap(6))
+	).Element().Style(CssGrid(), GridCols(4), Gap(6))
 }
 
 func timelineWithTimes() IsComponent {

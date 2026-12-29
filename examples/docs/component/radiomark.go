@@ -48,7 +48,7 @@ func radiomarkVariants() IsComponent {
 		radiomarkRow(Radiomark().VariantSubtle(), Radiomark().VariantSubtle().Checked()),
 		radiomarkRow(Radiomark().VariantOutline(), Radiomark().VariantOutline().Checked()),
 		radiomarkRow(Radiomark().VariantInverted(), Radiomark().VariantInverted().Checked()),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func radiomarkSizes() IsComponent {
@@ -83,7 +83,7 @@ func radiomarkWithNativeRadios() IsComponent {
 		radiomarkChoice("Standard shipping", HtmlInput().Type(RadioInputType).Name("shipping").Checked()),
 		radiomarkChoice("Express shipping", HtmlInput().Type(RadioInputType).Name("shipping")),
 		radiomarkChoice("Same day (unavailable)", HtmlInput().Type(RadioInputType).Name("shipping").Disabled()),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 // radiomarkChoice labels a native radio button, hidden from sight and
@@ -96,5 +96,5 @@ func radiomarkChoice(label string, radio IsComponent) IsComponent {
 
 // radiomarkRow lines radiomarks up.
 func radiomarkRow(marks ...IsElement) *HtmlElement {
-	return Div(marks...).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	return Div(marks...).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }

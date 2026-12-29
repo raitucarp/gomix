@@ -56,7 +56,7 @@ func tableVariants() IsComponent {
 	return Div(
 		products().VariantLine(),
 		products().VariantOutline(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func tableSizes() IsComponent {
@@ -64,7 +64,7 @@ func tableSizes() IsComponent {
 		products().SizeSmall(),
 		products().SizeMedium(),
 		products().SizeLarge(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func stripedTable() IsComponent {

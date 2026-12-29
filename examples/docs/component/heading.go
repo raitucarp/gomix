@@ -41,7 +41,7 @@ func headingSizes() IsComponent {
 		Heading(Text("5xl")).Size5xl(),
 		Heading(Text("6xl")).Size6xl(),
 		Heading(Text("7xl")).Size7xl(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func headingLevels() IsComponent {
@@ -50,7 +50,7 @@ func headingLevels() IsComponent {
 		Heading(Text("Level 2: a section")).AsLevel2().Size2xl(),
 		Heading(Text("Level 3: a subsection")).AsLevel3().SizeExtraLarge(),
 		Heading(Text("Level 4: a group of details")).AsLevel4().SizeLarge(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func headingWeights() IsComponent {
@@ -60,14 +60,14 @@ func headingWeights() IsComponent {
 		Heading(Text("Semibold")).WeightSemibold(),
 		Heading(Text("Bold")).WeightBold(),
 		Heading(Text("Extra bold")).WeightExtrabold(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func truncatedHeadings() IsComponent {
 	return Div(
 		Heading(Text("Faster recipes, dark mode for every component and a new documentation site")).SizeLarge().Truncate(),
 		Heading(Text("Faster recipes, dark mode for every component, a new documentation site and much more in this release")).SizeLarge().LineClamp(2),
-	).Element().Style(Grid(), Gap(4), MaxW(96))
+	).Element().Style(CssGrid(), Gap(4), MaxW(96))
 }
 
 func headingWithHighlight() IsComponent {
@@ -80,5 +80,5 @@ func headingComposition() IsComponent {
 	return Div(
 		Heading(Text("Typography")).AsLevel3().SizeLarge(),
 		StyledText(Text("Text, headings, links, code and the rest of the components for words on a page.")).ToneMuted(),
-	).Element().Style(Grid(), Gap(1))
+	).Element().Style(CssGrid(), Gap(1))
 }

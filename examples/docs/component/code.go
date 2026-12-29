@@ -33,7 +33,7 @@ func codeVariants() IsComponent {
 		Code(Text("outline")).VariantOutline(),
 		Code(Text("surface")).VariantSurface(),
 		Code(Text("plain")).VariantPlain(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
 }
 
 func codeSizes() IsComponent {
@@ -42,7 +42,7 @@ func codeSizes() IsComponent {
 		Code(Text("Small")).SizeSmall(),
 		Code(Text("Medium")).SizeMedium(),
 		Code(Text("Large")).SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
 }
 
 func codePalettes() IsComponent {
@@ -53,7 +53,7 @@ func codePalettes() IsComponent {
 		Code(Text("orange")).PaletteOrange(),
 		Code(Text("purple")).PalettePurple(),
 		Code(Text("pink")).PalettePink(),
-	).Element().Style(Flex(), FlexWrap(), Gap(4))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(4))
 }
 
 func codeWithinText() IsComponent {

@@ -53,10 +53,10 @@ func basicTour() IsComponent {
 		),
 	).ID("basic-tour")
 	return Div(
-		toolbar("tour-search", "tour-new", "tour-help"),
+		tourTargets("tour-search", "tour-new", "tour-help"),
 		TourTrigger(welcome, Text("Take the tour")),
 		welcome,
-	).Element().Style(Grid(), Gap(4), JustifyItemsStart())
+	).Element().Style(CssGrid(), Gap(4), JustifyItemsStart())
 }
 
 func tourPlacement() IsComponent {
@@ -72,7 +72,7 @@ func tourPlacement() IsComponent {
 		target,
 		TourTrigger(placements, Text("Show the placements")),
 		placements,
-	).Element().Style(Grid(), Gap(4), JustifyItemsCenter())
+	).Element().Style(CssGrid(), Gap(4), JustifyItemsCenter())
 }
 
 func tourSizes() IsComponent {
@@ -91,14 +91,14 @@ func tourSizes() IsComponent {
 			TourTrigger(small, Text("Small")),
 			TourTrigger(large, Text("Large")),
 			TourTrigger(green, Text("Green")),
-		).Element().Style(Flex(), Gap(2)),
+		).Element().Style(CssFlex(), Gap(2)),
 		small, large, green,
-	).Element().Style(Grid(), Gap(4), JustifyItemsStart())
+	).Element().Style(CssGrid(), Gap(4), JustifyItemsStart())
 }
 
-// toolbar is a row of buttons for the tour to point at.
-func toolbar(ids ...string) IsComponent {
-	row := Div().Element().Style(Flex(), Gap(2), CssP(2), RoundedLg(), Border(), BorderColor(TokenBorder))
+// tourTargets is a row of buttons for the tour to point at.
+func tourTargets(ids ...string) IsComponent {
+	row := Div().Element().Style(CssFlex(), Gap(2), CssP(2), RoundedLg(), Border(), BorderColor(TokenBorder))
 	for index, label := range []string{"Search", "New", "Help"} {
 		button := Button(Text(label)).Element().Style(Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted), TextColor(TokenFg), Border(Number(0)))
 		button.AddAttribute("id", ids[index])

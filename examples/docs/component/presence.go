@@ -42,7 +42,7 @@ func presenceAnimations() IsComponent {
 			Presence("visible", presenceCard("Slide from bottom")).AnimationSlideFromBottom(),
 			Presence("visible", presenceCard("Slide from start")).AnimationSlideFromStart(),
 			Presence("visible", presenceCard("Slide from end")).AnimationSlideFromEnd(),
-		).Element().Style(Grid(), GridCols(3), Gap(3)),
+		).Element().Style(CssGrid(), GridCols(3), Gap(3)),
 	)
 }
 
@@ -53,7 +53,7 @@ func presenceSpeeds() IsComponent {
 			Presence("visible", presenceCard("Fast")).SpeedFast(),
 			Presence("visible", presenceCard("Normal")).SpeedNormal(),
 			Presence("visible", presenceCard("Slow")).SpeedSlow(),
-		).Element().Style(Grid(), GridCols(3), Gap(3)),
+		).Element().Style(CssGrid(), GridCols(3), Gap(3)),
 	)
 }
 

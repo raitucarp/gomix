@@ -41,7 +41,7 @@ func basicActionBar() IsComponent {
 			Button(Text("Delete")).Type(ButtonTypeButton),
 			ActionBarCloseTrigger(),
 		).Selection("files"),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func actionBarPlacements() IsComponent {
@@ -56,7 +56,7 @@ func actionBarPlacements() IsComponent {
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarCloseTrigger(),
 		).Selection("end-files").PlacementBottomEnd(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 // fileCheckbox is a labelled checkbox the action bar follows by name.
@@ -65,6 +65,6 @@ func fileCheckbox(name string, label string) IsComponent {
 		Span(
 			HtmlInput().Type(CheckboxInputType).Name(name).Value(label),
 			Span(Text(label)),
-		).Element().Style(Flex(), ItemsCenter(), Gap(2)),
+		).Element().Style(CssFlex(), ItemsCenter(), Gap(2)),
 	)
 }

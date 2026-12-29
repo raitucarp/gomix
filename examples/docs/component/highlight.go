@@ -37,7 +37,7 @@ func highlightMatchingOptions() IsComponent {
 		Highlight("Art starts the party; art is everywhere.", "art").IgnoreCase(),
 		Highlight("Art starts the party; art is everywhere.", "art").IgnoreCase().WholeWords(),
 		Highlight("Art starts the party; art is everywhere.", "art").IgnoreCase().FirstOnly(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func highlightVariants() IsComponent {
@@ -47,7 +47,7 @@ func highlightVariants() IsComponent {
 		Highlight("Text only colours the match.", "match").VariantTextOnly(),
 		Highlight("Green and pink palettes for the match.", "match").PaletteGreen(),
 		Highlight("Green and pink palettes for the match.", "match").PalettePink().VariantSolid(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func highlightSearchResults() IsComponent {
@@ -58,5 +58,5 @@ func highlightSearchResults() IsComponent {
 		StyledText(Highlight("Every token has a light and a dark value; the page follows the reader's dark mode preference.", query).IgnoreCase()).SizeSmall(),
 		Heading(Highlight("Dark mode for every component", query).IgnoreCase()).SizeMedium(),
 		StyledText(Highlight("Recipes refer to semantic tokens, so Dark Mode works without extra CSS.", query).IgnoreCase()).SizeSmall(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }

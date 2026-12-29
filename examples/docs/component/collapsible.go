@@ -80,5 +80,5 @@ func collapsiblePalettes() IsComponent {
 		question("Blue", "The focus ring takes the palette's colour.").PaletteBlue(),
 		question("Green", "Tab to the trigger to see it.").PaletteGreen(),
 		question("Pink", "Every component takes a palette the same way.").PalettePink(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }

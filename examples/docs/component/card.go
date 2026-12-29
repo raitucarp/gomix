@@ -44,7 +44,7 @@ func cardVariants() IsComponent {
 		simpleCard("Outline").VariantOutline(),
 		simpleCard("Elevated").VariantElevated(),
 		simpleCard("Subtle").VariantSubtle(),
-	).Element().Style(Grid(), GridCols(3), Gap(4))
+	).Element().Style(CssGrid(), GridCols(3), Gap(4))
 }
 
 func cardSizes() IsComponent {
@@ -52,7 +52,7 @@ func cardSizes() IsComponent {
 		simpleCard("Small").SizeSmall(),
 		simpleCard("Medium").SizeMedium(),
 		simpleCard("Large").SizeLarge(),
-	).Element().Style(Grid(), GridCols(3), ItemsStart(), Gap(4))
+	).Element().Style(CssGrid(), GridCols(3), ItemsStart(), Gap(4))
 }
 
 func cardWithMedia() IsComponent {

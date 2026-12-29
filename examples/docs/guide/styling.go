@@ -37,7 +37,7 @@ func responsiveRow() IsComponent {
 		return Div(Text(label)).Element().Style(Px(4), Py(3), BgColor(TokenBgMuted), RoundedMd())
 	}
 	return Div(box("One"), box("Two"), box("Three")).Element().Style(
-		Grid(), Gap(3),
+		CssGrid(), Gap(3),
 		Md(GridCols(3)),
 	)
 }

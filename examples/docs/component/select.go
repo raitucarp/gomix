@@ -80,7 +80,7 @@ func selectStates() IsComponent {
 		shirtSizeSelect("required").Required(),
 		shirtSizeSelect("invalid").Invalid(),
 		shirtSizeSelect("disabled").Disabled(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func selectVariants() IsComponent {
@@ -88,7 +88,7 @@ func selectVariants() IsComponent {
 		shirtSizeSelect("outline").VariantOutline(),
 		shirtSizeSelect("subtle").VariantSubtle(),
 		shirtSizeSelect("ghost").VariantGhost(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func selectSizes() IsComponent {
@@ -97,7 +97,7 @@ func selectSizes() IsComponent {
 		shirtSizeSelect("small").SizeSmall(),
 		shirtSizeSelect("medium").SizeMedium(),
 		shirtSizeSelect("large").SizeLarge(),
-	).Element().Style(Grid(), GridCols(4), Gap(6))
+	).Element().Style(CssGrid(), GridCols(4), Gap(6))
 }
 
 // shirtSizeSelect is the select the examples above restyle; name keeps each one's

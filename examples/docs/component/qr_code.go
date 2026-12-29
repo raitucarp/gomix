@@ -38,7 +38,7 @@ func qrCodeSizes() IsComponent {
 		QRCode("https://gomix.raitucarp.name").SizeSmall(),
 		QRCode("https://gomix.raitucarp.name").SizeMedium(),
 		QRCode("https://gomix.raitucarp.name").SizeLarge(),
-	).Element().Style(Flex(), ItemsEnd(), Gap(4))
+	).Element().Style(CssFlex(), ItemsEnd(), Gap(4))
 }
 
 func qrCodeErrorCorrection() IsComponent {
@@ -47,7 +47,7 @@ func qrCodeErrorCorrection() IsComponent {
 		QRCode("https://gomix.raitucarp.name").ErrorCorrectionMedium(),
 		QRCode("https://gomix.raitucarp.name").ErrorCorrectionQuartile(),
 		QRCode("https://gomix.raitucarp.name").ErrorCorrectionHigh(),
-	).Element().Style(Flex(), ItemsEnd(), Gap(4))
+	).Element().Style(CssFlex(), ItemsEnd(), Gap(4))
 }
 
 func qrCodePalette() IsComponent {
@@ -55,7 +55,7 @@ func qrCodePalette() IsComponent {
 		QRCode("https://gomix.raitucarp.name").PaletteBlue(),
 		QRCode("https://gomix.raitucarp.name").PalettePurple(),
 		QRCode("https://gomix.raitucarp.name").PaletteGreen(),
-	).Element().Style(Flex(), Gap(4))
+	).Element().Style(CssFlex(), Gap(4))
 }
 
 func qrCodeWithOverlay() IsComponent {
@@ -68,5 +68,5 @@ func qrCodeDownload() IsComponent {
 	return Div(
 		code,
 		QRCodeDownloadTrigger(code, "gomix.svg", Icon(LuDownload()), Text("Download")),
-	).Element().Style(Flex(), FlexCol(), ItemsStart(), Gap(3))
+	).Element().Style(CssFlex(), FlexCol(), ItemsStart(), Gap(3))
 }

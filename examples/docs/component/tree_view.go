@@ -83,7 +83,7 @@ func treeViewVariants() IsComponent {
 	return Div(
 		smallTree("subtle").VariantSubtle(),
 		smallTree("solid").VariantSolid(),
-	).Element().Style(Grid(), GridCols(2), Gap(6))
+	).Element().Style(CssGrid(), GridCols(2), Gap(6))
 }
 
 func treeViewSizes() IsComponent {
@@ -91,7 +91,7 @@ func treeViewSizes() IsComponent {
 		smallTree("extra-small").SizeExtraSmall(),
 		smallTree("small").SizeSmall(),
 		smallTree("medium").SizeMedium(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 // smallTree is the tree the examples above restyle; name keeps each one's

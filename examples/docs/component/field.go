@@ -69,7 +69,7 @@ func disabledAndReadOnlyFields() IsComponent {
 			Input().Name("account").Value("GMX-20431"),
 			FieldHelperText(Text("Read-only: it is still submitted with the form.")),
 		).ReadOnly(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func horizontalFields() IsComponent {
@@ -83,7 +83,7 @@ func horizontalFields() IsComponent {
 			Input().Name("last-name"),
 			FieldHelperText(Text("As it appears on your passport.")),
 		).OrientationHorizontal(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func fieldsAroundOtherControls() IsComponent {
@@ -106,7 +106,7 @@ func fieldsAroundOtherControls() IsComponent {
 			Switch().Name("digest"),
 			FieldHelperText(Text("One email every Monday.")),
 		),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func signUpForm() IsComponent {
@@ -160,5 +160,5 @@ func signUpForm() IsComponent {
 		Field(FieldLabel(Text("Send me product news")), Switch().Name("news").Checked()),
 		Checkbox(Text("I accept the terms of service")).Name("terms").Required(),
 		submit,
-	).Style(Grid(), Gap(6), MaxWLg())
+	).Style(CssGrid(), Gap(6), MaxWLg())
 }

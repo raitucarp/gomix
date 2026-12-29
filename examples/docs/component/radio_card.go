@@ -54,7 +54,7 @@ func radioCardVariants() IsComponent {
 		pricingPlans("plan-surface").VariantSurface(),
 		pricingPlans("plan-subtle").VariantSubtle(),
 		pricingPlans("plan-solid").VariantSolid(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func radioCardSizes() IsComponent {
@@ -62,7 +62,7 @@ func radioCardSizes() IsComponent {
 		pricingPlans("plan-small").SizeSmall(),
 		pricingPlans("plan-medium").SizeMedium(),
 		pricingPlans("plan-large").SizeLarge(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func radioCardsWithAddons() IsComponent {
@@ -94,7 +94,7 @@ func radioCardStates() IsComponent {
 		pricingPlans("plan-invalid").Invalid(),
 		pricingPlans("plan-read-only").ReadOnly(),
 		pricingPlans("plan-disabled").Disabled(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func verticalRadioCards() IsComponent {

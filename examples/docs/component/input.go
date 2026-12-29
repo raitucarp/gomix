@@ -44,7 +44,7 @@ func inputVariants() IsComponent {
 		Input().VariantOutline().Placeholder("Outline"),
 		Input().VariantSubtle().Placeholder("Subtle"),
 		Input().VariantFlushed().Placeholder("Flushed"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputSizes() IsComponent {
@@ -54,7 +54,7 @@ func inputSizes() IsComponent {
 		Input().SizeMedium().Placeholder("Medium"),
 		Input().SizeLarge().Placeholder("Large"),
 		Input().SizeExtraLarge().Placeholder("Extra large"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputTypes() IsComponent {
@@ -64,7 +64,7 @@ func inputTypes() IsComponent {
 		Input().TypeNumber().Placeholder("Number"),
 		Input().TypeDate(),
 		Input().TypeTime(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputStates() IsComponent {
@@ -73,7 +73,7 @@ func inputStates() IsComponent {
 		Input().Value("Invalid value").Invalid(),
 		Input().Value("Read-only").ReadOnly(),
 		Input().Placeholder("Disabled").Disabled(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputElements() IsComponent {
@@ -91,7 +91,7 @@ func inputElements() IsComponent {
 			Input().MaxLength(80).Placeholder("Title"),
 			InputEndElement(Text("0/80")),
 		),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputAddons() IsComponent {
@@ -109,7 +109,7 @@ func inputAddons() IsComponent {
 			InputAddon(Text("@")),
 			Input().Placeholder("username").SizeLarge(),
 		),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func inputPalettes() IsComponent {
@@ -117,5 +117,5 @@ func inputPalettes() IsComponent {
 		Input().Placeholder("Blue focus ring").PaletteBlue(),
 		Input().Placeholder("Green focus ring").PaletteGreen(),
 		Input().Placeholder("Purple focus ring").PalettePurple(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }

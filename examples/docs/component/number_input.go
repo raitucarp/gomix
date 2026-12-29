@@ -42,7 +42,7 @@ func basicNumberInput() IsComponent {
 	return Div(
 		Label(Text("Guests")).For("guests"),
 		NumberInput().Id("guests").Name("guests").DefaultValue(2),
-	).Element().Style(Grid(), Gap(2), MaxWXs())
+	).Element().Style(CssGrid(), Gap(2), MaxWXs())
 }
 
 func limitedNumberInput() IsComponent {
@@ -53,14 +53,14 @@ func currencyNumberInput() IsComponent {
 	return Div(
 		NumberInput().Name("price").DefaultValue(1299.5).Currency("USD").Step(0.5),
 		NumberInput().Name("preis").DefaultValue(1299.5).Currency("EUR").Locale("de-DE").Step(0.5),
-	).Element().Style(Grid(), Gap(4), MaxWXs())
+	).Element().Style(CssGrid(), Gap(4), MaxWXs())
 }
 
 func formattedNumberInputs() IsComponent {
 	return Div(
 		NumberInput().Name("discount").DefaultValue(0.15).Percent().Step(0.05).Minimum(0).Maximum(1),
 		NumberInput().Name("distance").DefaultValue(12.5).Unit("kilometer").FractionDigits(1, 1).Step(0.5),
-	).Element().Style(Grid(), Gap(4), MaxWXs())
+	).Element().Style(CssGrid(), Gap(4), MaxWXs())
 }
 
 func stepperNumberInput() IsComponent {
@@ -72,7 +72,7 @@ func numberInputVariants() IsComponent {
 		NumberInput().Placeholder("Outline").VariantOutline(),
 		NumberInput().Placeholder("Subtle").VariantSubtle(),
 		NumberInput().Placeholder("Flushed").VariantFlushed(),
-	).Element().Style(Grid(), Gap(4), MaxWXs())
+	).Element().Style(CssGrid(), Gap(4), MaxWXs())
 }
 
 func numberInputSizes() IsComponent {
@@ -81,7 +81,7 @@ func numberInputSizes() IsComponent {
 		NumberInput().DefaultValue(2).SizeSmall(),
 		NumberInput().DefaultValue(3).SizeMedium(),
 		NumberInput().DefaultValue(4).SizeLarge(),
-	).Element().Style(Grid(), Gap(4), MaxWXs())
+	).Element().Style(CssGrid(), Gap(4), MaxWXs())
 }
 
 func numberInputStates() IsComponent {
@@ -89,5 +89,5 @@ func numberInputStates() IsComponent {
 		NumberInput().DefaultValue(120).Maximum(100).Invalid(),
 		NumberInput().DefaultValue(5).Disabled(),
 		NumberInput().DefaultValue(5).ReadOnly(),
-	).Element().Style(Grid(), Gap(4), MaxWXs())
+	).Element().Style(CssGrid(), Gap(4), MaxWXs())
 }

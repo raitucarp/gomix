@@ -44,7 +44,7 @@ func blockquoteVariants() IsComponent {
 		Blockquote(BlockquoteContent(Text("Subtle draws a light bar."))).VariantSubtle(),
 		Blockquote(BlockquoteContent(Text("Solid draws a strong bar."))).VariantSolid(),
 		Blockquote(BlockquoteContent(Text("Plain draws no bar."))).VariantPlain(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func blockquotePalettes() IsComponent {
@@ -52,7 +52,7 @@ func blockquotePalettes() IsComponent {
 		Blockquote(BlockquoteContent(Text("A little copying is better than a little dependency."))).VariantSolid().PaletteTeal(),
 		Blockquote(BlockquoteContent(Text("Don't communicate by sharing memory, share memory by communicating."))).VariantSolid().PalettePurple(),
 		Blockquote(BlockquoteContent(Text("Errors are values."))).VariantSolid().PaletteOrange(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func blockquoteAlignment() IsComponent {
@@ -60,7 +60,7 @@ func blockquoteAlignment() IsComponent {
 		Blockquote(BlockquoteContent(Text("Start")), BlockquoteCaption(Text("Aligned to the start"))).AlignStart(),
 		Blockquote(BlockquoteContent(Text("Center")), BlockquoteCaption(Text("Centred"))).AlignCenter().VariantPlain(),
 		Blockquote(BlockquoteContent(Text("End")), BlockquoteCaption(Text("Aligned to the end"))).AlignEnd(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func blockquoteWithIcon() IsComponent {

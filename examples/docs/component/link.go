@@ -37,7 +37,7 @@ func linkVariants() IsComponent {
 	return Div(
 		Link(Text("Plain: underlined on hover")).Href("#").VariantPlain(),
 		Link(Text("Underlined: always underlined")).Href("#").VariantUnderlined(),
-	).Element().Style(Flex(), Gap(6))
+	).Element().Style(CssFlex(), Gap(6))
 }
 
 func linkWithinText() IsComponent {
@@ -61,7 +61,7 @@ func linkPalettes() IsComponent {
 		Link(Text("Teal")).Href("#").PaletteTeal(),
 		Link(Text("Purple")).Href("#").PalettePurple(),
 		Link(Text("Pink")).Href("#").PalettePink(),
-	).Element().Style(Flex(), Gap(6))
+	).Element().Style(CssFlex(), Gap(6))
 }
 
 func currentPageLinks() IsComponent {
@@ -69,5 +69,5 @@ func currentPageLinks() IsComponent {
 		Link(Text("Overview")).Href("#overview"),
 		Link(Text("Components")).Href("#components").Current(),
 		Link(Text("Guides")).Href("#guides"),
-	).Element().Style(Flex(), Gap(6))
+	).Element().Style(CssFlex(), Gap(6))
 }

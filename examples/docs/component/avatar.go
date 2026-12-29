@@ -43,7 +43,7 @@ func avatarInitials() IsComponent {
 		Avatar("Grace Brewster Murray Hopper"),
 		Avatar("Linus"),
 		Avatar(""),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarImageFallback() IsComponent {
@@ -55,7 +55,7 @@ func avatarVariants() IsComponent {
 		Avatar("Ada Lovelace").VariantSubtle(),
 		Avatar("Ada Lovelace").VariantSolid(),
 		Avatar("Ada Lovelace").VariantOutline(),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarSizes() IsComponent {
@@ -67,7 +67,7 @@ func avatarSizes() IsComponent {
 		Avatar("Ada Lovelace").SizeLarge(),
 		Avatar("Ada Lovelace").SizeExtraLarge(),
 		Avatar("Ada Lovelace").SizeExtraExtraLarge(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func avatarShapes() IsComponent {
@@ -75,7 +75,7 @@ func avatarShapes() IsComponent {
 		Avatar("Ada Lovelace").ShapeFull(),
 		Avatar("Ada Lovelace").ShapeRounded(),
 		Avatar("Ada Lovelace").ShapeSquare(),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarPaletteFromName() IsComponent {
@@ -85,14 +85,14 @@ func avatarPaletteFromName() IsComponent {
 		Avatar("Alan Turing").PaletteFromName(),
 		Avatar("Katherine Johnson").PaletteFromName(),
 		Avatar("Edsger Dijkstra").PaletteFromName(),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarWithIcon() IsComponent {
 	return Div(
 		Avatar("Acme Corporation").Icon(Icon(LuBuilding())).PaletteBlue(),
 		Avatar("Support team").Icon(Icon(LuHeadphones())).VariantSolid().PaletteGreen(),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarStatuses() IsComponent {
@@ -101,7 +101,7 @@ func avatarStatuses() IsComponent {
 		Avatar("Grace Hopper").StatusAway(),
 		Avatar("Alan Turing").StatusBusy(),
 		Avatar("Edsger Dijkstra").StatusOffline(),
-	).Element().Style(Flex(), Gap(3))
+	).Element().Style(CssFlex(), Gap(3))
 }
 
 func avatarGroup() IsComponent {

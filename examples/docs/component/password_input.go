@@ -51,7 +51,7 @@ func passwordInputVariants() IsComponent {
 		PasswordInput().Placeholder("Outline").VariantOutline(),
 		PasswordInput().Placeholder("Subtle").VariantSubtle(),
 		PasswordInput().Placeholder("Flushed").VariantFlushed(),
-	).Element().Style(Grid(), Gap(4), MaxWSm())
+	).Element().Style(CssGrid(), Gap(4), MaxWSm())
 }
 
 func passwordInputSizes() IsComponent {
@@ -60,7 +60,7 @@ func passwordInputSizes() IsComponent {
 		PasswordInput().Placeholder("Small").SizeSmall(),
 		PasswordInput().Placeholder("Medium").SizeMedium(),
 		PasswordInput().Placeholder("Large").SizeLarge(),
-	).Element().Style(Grid(), Gap(4), MaxWSm())
+	).Element().Style(CssGrid(), Gap(4), MaxWSm())
 }
 
 func visiblePasswordInput() IsComponent {
@@ -72,5 +72,5 @@ func passwordInputStates() IsComponent {
 		PasswordInput().Placeholder("Invalid").Invalid(),
 		PasswordInput().Placeholder("Disabled").Disabled(),
 		PasswordInput().Placeholder("Read only").ReadOnly(),
-	).Element().Style(Grid(), Gap(4), MaxWSm())
+	).Element().Style(CssGrid(), Gap(4), MaxWSm())
 }

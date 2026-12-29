@@ -48,7 +48,7 @@ func marqueeSpeed() IsComponent {
 	return Div(
 		companies().Label("Slow").Duration(40*time.Second).SpacingExtraLarge(),
 		companies().Label("Fast").Duration(8*time.Second).SpacingSmall(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func marqueeWithEdges() IsComponent {

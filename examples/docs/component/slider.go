@@ -76,7 +76,7 @@ func verticalSliders() IsComponent {
 		Slider().Label("Middle").DefaultValue(55).OrientationVertical(),
 		Slider().Label("Treble").DefaultValue(70).OrientationVertical().Marks(0, 50, 100),
 		Slider().Label("Band").DefaultValue(25, 75).OrientationVertical(),
-	).Element().Style(Flex(), Gap(10))
+	).Element().Style(CssFlex(), Gap(10))
 }
 
 func sliderVariants() IsComponent {
@@ -84,7 +84,7 @@ func sliderVariants() IsComponent {
 		Slider().Label("Outline").DefaultValue(40).VariantOutline(),
 		Slider().Label("Solid").DefaultValue(60).VariantSolid(),
 		Slider().Label("Solid range").DefaultValue(20, 80).VariantSolid().PaletteGreen(),
-	).Element().Style(Grid(), Gap(6), MaxWMd())
+	).Element().Style(CssGrid(), Gap(6), MaxWMd())
 }
 
 func sliderSizes() IsComponent {
@@ -92,7 +92,7 @@ func sliderSizes() IsComponent {
 		Slider().Label("Small").DefaultValue(30).SizeSmall(),
 		Slider().Label("Medium").DefaultValue(50).SizeMedium(),
 		Slider().Label("Large").DefaultValue(70).SizeLarge(),
-	).Element().Style(Grid(), Gap(6), MaxWMd())
+	).Element().Style(CssGrid(), Gap(6), MaxWMd())
 }
 
 func disabledSlider() IsComponent {

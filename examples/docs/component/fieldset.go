@@ -53,7 +53,7 @@ func fieldsetSizes() IsComponent {
 		addressFieldset("small").SizeSmall(),
 		addressFieldset("medium").SizeMedium(),
 		addressFieldset("large").SizeLarge(),
-	).Element().Style(Grid(), Gap(10))
+	).Element().Style(CssGrid(), Gap(10))
 }
 
 func invalidFieldset() IsComponent {

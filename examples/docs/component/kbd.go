@@ -33,7 +33,7 @@ func kbdCombinations() IsComponent {
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))),
 		KbdGroup(Kbd(Text("⌘")), Kbd(Text("Shift")), Kbd(Text("P"))),
 		KbdGroup(Kbd(Text("G")), Kbd(Text("I"))).Separator("then"),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
 }
 
 func kbdVariants() IsComponent {
@@ -44,7 +44,7 @@ func kbdVariants() IsComponent {
 		Kbd(Text("Outline")).VariantOutline(),
 		Kbd(Text("Surface")).VariantSurface(),
 		Kbd(Text("Plain")).VariantPlain(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
 }
 
 func kbdSizes() IsComponent {
@@ -52,7 +52,7 @@ func kbdSizes() IsComponent {
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeSmall(),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeMedium(),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
 }
 
 func kbdPalettes() IsComponent {
@@ -62,7 +62,7 @@ func kbdPalettes() IsComponent {
 		Kbd(Text("Enter")).PaletteGreen(),
 		Kbd(Text("Enter")).PaletteRed(),
 		KbdGroup(Kbd(Text("Alt")), Kbd(Text("F4"))).PalettePurple(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
 }
 
 func kbdWithinText() IsComponent {

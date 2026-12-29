@@ -42,14 +42,14 @@ func dataListSizes() IsComponent {
 		orderDetails().SizeSmall(),
 		orderDetails().SizeMedium(),
 		orderDetails().SizeLarge(),
-	).Element().Style(Grid(), GridCols(3), Gap(8))
+	).Element().Style(CssGrid(), GridCols(3), Gap(8))
 }
 
 func dataListVariants() IsComponent {
 	return Div(
 		orderDetails().VariantSubtle(),
 		orderDetails().VariantBold(),
-	).Element().Style(Grid(), GridCols(2), Gap(8))
+	).Element().Style(CssGrid(), GridCols(2), Gap(8))
 }
 
 func dividedDataList() IsComponent {

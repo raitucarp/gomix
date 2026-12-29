@@ -38,7 +38,7 @@ func textSizes() IsComponent {
 		StyledText(Text("Large, for lead paragraphs")).SizeLarge(),
 		StyledText(Text("Extra large, for callouts")).SizeExtraLarge(),
 		StyledText(Text("2xl, for statements")).Size2xl(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func textWeights() IsComponent {
@@ -48,7 +48,7 @@ func textWeights() IsComponent {
 		StyledText(Text("Medium")).WeightMedium(),
 		StyledText(Text("Semibold")).WeightSemibold(),
 		StyledText(Text("Bold")).WeightBold(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func textTones() IsComponent {
@@ -59,7 +59,7 @@ func textTones() IsComponent {
 		StyledText(Text("Warning: your trial ends in three days.")).ToneWarning(),
 		StyledText(Text("Success: your changes are saved.")).ToneSuccess(),
 		StyledText(Text("Info: a new version is available.")).ToneInfo(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func textAsAnotherElement() IsComponent {

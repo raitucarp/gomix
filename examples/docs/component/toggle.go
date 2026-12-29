@@ -39,7 +39,7 @@ func toggleVariants() IsComponent {
 		Toggle(Text("Ghost")).VariantGhost(),
 		Toggle(Text("Outline")).VariantOutline(),
 		Toggle(Text("Solid")).VariantSolid().PaletteBlue(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func toggleSizes() IsComponent {
@@ -48,7 +48,7 @@ func toggleSizes() IsComponent {
 		Toggle(Text("Bold")).SizeSmall().VariantOutline(),
 		Toggle(Text("Bold")).SizeMedium().VariantOutline(),
 		Toggle(Text("Bold")).SizeLarge().VariantOutline(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func disabledToggle() IsComponent {

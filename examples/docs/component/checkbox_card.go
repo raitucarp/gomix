@@ -64,7 +64,7 @@ func checkboxCardVariants() IsComponent {
 		hostingAddons().VariantSurface(),
 		hostingAddons().VariantSubtle(),
 		hostingAddons().VariantSolid(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func checkboxCardSizes() IsComponent {
@@ -72,7 +72,7 @@ func checkboxCardSizes() IsComponent {
 		hostingAddons().SizeSmall(),
 		hostingAddons().SizeMedium(),
 		hostingAddons().SizeLarge(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func checkboxCardsWithAddons() IsComponent {

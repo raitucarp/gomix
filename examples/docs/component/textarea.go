@@ -37,7 +37,7 @@ func textareaVariants() IsComponent {
 		Textarea().VariantOutline().Placeholder("Outline"),
 		Textarea().VariantSubtle().Placeholder("Subtle"),
 		Textarea().VariantFlushed().Placeholder("Flushed"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func textareaSizes() IsComponent {
@@ -47,7 +47,7 @@ func textareaSizes() IsComponent {
 		Textarea().SizeMedium().Placeholder("Medium"),
 		Textarea().SizeLarge().Placeholder("Large"),
 		Textarea().SizeExtraLarge().Placeholder("Extra large"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func autoresizeTextarea() IsComponent {
@@ -64,7 +64,7 @@ func textareaResizeModes() IsComponent {
 		Textarea().ResizeVertical().Placeholder("Taller or shorter (the default)"),
 		Textarea().ResizeHorizontal().Placeholder("Wider or narrower"),
 		Textarea().ResizeBoth().Placeholder("Any direction"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func textareaStates() IsComponent {
@@ -74,5 +74,5 @@ func textareaStates() IsComponent {
 		Textarea().Value("Read-only text is still submitted.").ReadOnly(),
 		Textarea().Placeholder("Disabled").Disabled(),
 		Textarea().MaxLength(140).Placeholder("At most 140 characters"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
