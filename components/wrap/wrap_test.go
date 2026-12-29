@@ -1,0 +1,73 @@
+package wrap
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/tdewolff/parse/v2"
+	"github.com/tdewolff/parse/v2/css"
+)
+
+func tags() *RootComponent {
+	return Root(Text("Go"), Text("HTML"), Item(Text("CSS")))
+}
+
+func TestWrapHoldsItsChildren(t *testing.T) {
+	html := tags().Element().Render()
+	for _, want := range []string{`class="gomix-wrap"`, `class="gomix-wrap__item"`, "HTML", "CSS"} {
+		if !strings.Contains(html, want) {
+			t.Errorf("wrap lacks %s:\n%s", want, html)
+		}
+	}
+}
+
+func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
+	long := tags().Align(AlignCenter).Justify(Evenly).Element().Render()
+	short := tags().AlignCenter().JustifyEvenly().Element().Render()
+	if long != short {
+		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
+	}
+	for _, attribute := range []string{`data-align="center"`, `data-justify="evenly"`} {
+		if !strings.Contains(short, attribute) {
+			t.Errorf("missing %s in %s", attribute, short)
+		}
+	}
+}
+
+func TestGapsAreUtilityStyles(t *testing.T) {
+	style := tags().Gap(4).ColumnGap(6).RowGap(2).Element().GetData("style-default")
+	for _, want := range []string{"gap:calc(var(--spacing) * 4)", "column-gap:calc(var(--spacing) * 6)", "row-gap:calc(var(--spacing) * 2)"} {
+		if !strings.Contains(style, want) {
+			t.Errorf("style %q lacks %q", style, want)
+		}
+	}
+}
+
+func TestRecipeCSSIsValid(t *testing.T) {
+	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	for _, rule := range recipe.CSS(ThemeDefault) {
+		assertValidCSS(t, rule)
+	}
+	for _, want := range []string{"flex-wrap:wrap", "justify-content:space-evenly"} {
+		if !strings.Contains(all, want) {
+			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
+		}
+	}
+}
+
+func assertValidCSS(t *testing.T, rule string) {
+	t.Helper()
+	if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
+		t.Errorf("empty declaration in %q", rule)
+	}
+	lexer := css.NewParser(parse.NewInputString(rule), false)
+	for {
+		grammar, _, _ := lexer.Next()
+		if grammar == css.ErrorGrammar {
+			if err := lexer.Err(); err != nil && err.Error() != "EOF" {
+				t.Errorf("invalid CSS %q: %v", rule, err)
+			}
+			return
+		}
+	}
+}
