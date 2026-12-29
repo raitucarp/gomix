@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"go/token"
 	"io"
+	"maps"
 	"os"
 	"path/filepath"
 	"sort"
@@ -80,7 +81,7 @@ func Generate(o Options) (*Result, error) {
 	scope = append(append([]string{}, scope...), expand(o.Include)...)
 	exclude := expand(o.Exclude)
 
-	pkgs, err := listPackages(o.Dir, scope)
+	listed, err := listPackages(o.Dir, scope)
 	if err != nil {
 		return nil, err
 	}
@@ -89,12 +90,14 @@ func Generate(o Options) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	module, err := targetModule(o.Dir)
-	if err != nil {
-		return nil, err
+	module := listed.module
+	if !listed.target {
+		if module, err = targetModule(o.Dir); err != nil {
+			return nil, err
+		}
 	}
 	var kept []*pkgInfo
-	for _, p := range pkgs {
+	for _, p := range listed.packages {
 		p.local = module != "" && module != Module &&
 			(p.ImportPath == module || strings.HasPrefix(p.ImportPath, module+"/"))
 		if p.Name == "main" || p.Name == "" || len(p.GoFiles) == 0 ||
@@ -133,10 +136,20 @@ func Generate(o Options) (*Result, error) {
 		}
 	}
 
-	names, err := packageNames(o.Dir, importPaths)
+	// go list named every dependency; ask again only for an import it did
+	// not report, such as one behind a build constraint.
+	names := listed.names
+	missing := map[string]bool{}
+	for path := range importPaths {
+		if _, ok := names[path]; !ok {
+			missing[path] = true
+		}
+	}
+	more, err := packageNames(o.Dir, missing)
 	if err != nil {
 		return nil, err
 	}
+	maps.Copy(names, more)
 	for _, p := range kept {
 		names[p.ImportPath] = p.Name
 	}
