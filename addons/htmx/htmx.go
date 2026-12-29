@@ -1,46 +1,34 @@
 package htmx
 
 import (
-	"fmt"
-
-	"github.com/raitucarp/gomix"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 )
 
-const AddonName = "htmx"
-
-func Addon(version string) gomix.AppParam {
-	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
-		return gomix.WebScope, func(params ...any) {
-			app.InstallAddon(AddonName)
-			htmxUrl := fmt.Sprintf("https://cdn.jsdelivr.net/npm/htmx.org@%s/dist/htmx.min.js", version)
-
-			app.Apply(scope, gomix.Scripts(htmxUrl))
-		}
-	}
-}
-
+// htmx writes htmx attributes on one element. Each method writes one
+// attribute; the swap, request and trigger methods rewrite theirs with
+// every call, so their options add up.
 type htmx struct {
-	el *element.HtmlElement
+	element  *element.HtmlElement
+	swap     swapSpecification
+	request  requestConfiguration
+	sync     synchronization
+	triggers []string
 }
 
-func (h *htmx) Element() *element.HtmlElement { return h.el }
-func (h *htmx) Render() string                { return h.el.Render() }
-
-func (h *htmx) Get(url string) *htmx {
-	h.el.AddAttribute("hx-get", url)
-	return h
+// Htmx returns a builder for the htmx attributes of a component's element.
+func Htmx(component components.IsComponent) *htmx {
+	return &htmx{element: component.Element()}
 }
 
-func (h *htmx) Target(id string) *htmx {
-	h.el.AddAttribute("hx-target", id)
-	return h
-}
+// Element is the element the builder writes to.
+func (builder *htmx) Element() *element.HtmlElement { return builder.element }
 
-func Htmx(e components.IsComponent) *htmx {
-	h := htmx{
-		el: e.Element(),
-	}
-	return &h
+// Render renders the element.
+func (builder *htmx) Render() string { return builder.element.Render() }
+
+// attribute writes one attribute and returns the builder, for chaining.
+func (builder *htmx) attribute(name string, value string) *htmx {
+	builder.element.AddAttribute(name, value)
+	return builder
 }
