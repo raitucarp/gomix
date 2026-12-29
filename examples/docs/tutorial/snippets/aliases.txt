@@ -1,0 +1,5 @@
+# in the module root, for the library package
+go generate .
+
+# in cmd/blog, for the program, which also sees the library's names
+cd cmd/blog && go generate .
