@@ -15,7 +15,7 @@ func SnapNone() ApplyProp {
 func SnapX() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(scrollSnapTypeProp): fmt.Sprintf("x %s", s.theme.UseVarKey(themeCustom, "scroll-snap-strictness")),
+			string(scrollSnapTypeProp): fmt.Sprintf("x var(%s, proximity)", scrollSnapStrictnessProp),
 		}
 	}
 }
@@ -23,7 +23,7 @@ func SnapX() ApplyProp {
 func SnapY() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(scrollSnapTypeProp): fmt.Sprintf("y %s", s.theme.UseVarKey(themeCustom, "scroll-snap-strictness")),
+			string(scrollSnapTypeProp): fmt.Sprintf("y var(%s, proximity)", scrollSnapStrictnessProp),
 		}
 	}
 }
@@ -31,7 +31,7 @@ func SnapY() ApplyProp {
 func SnapBoth() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(scrollSnapTypeProp): fmt.Sprintf("both %s", s.theme.UseVarKey(themeCustom, "scroll-snap-strictness")),
+			string(scrollSnapTypeProp): fmt.Sprintf("both var(%s, proximity)", scrollSnapStrictnessProp),
 		}
 	}
 }

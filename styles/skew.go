@@ -1,62 +1,23 @@
 package styles
 
-import (
-	"fmt"
-
-	"github.com/raitucarp/gomix/value"
-)
-
+// Skew slants an element along both axes, in degrees for a number:
+// Skew(3) is skew-3.
 func Skew(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int:
-			propValue = fmt.Sprintf("skewX(%ddeg) skewY(%ddeg)", v, v)
-		case float32, float64:
-			propValue = fmt.Sprintf("skewX(%#vdeg) skewY(%#vdeg)", v, v)
-		case value.Value:
-			propValue = fmt.Sprintf("skewX(%s) skewY(%s)", v.Value(), v.Value())
-		}
-
-		return &Properties{
-			string(transformProp): propValue,
-		}
-	}
+	angle := degreesOf(val)
+	return setAxes(transformProp, transformFunctions, map[Prop]string{
+		skewXProp: "skewX(" + angle + ")",
+		skewYProp: "skewY(" + angle + ")",
+	})
 }
 
+// SkewX slants an element along its horizontal axis, in degrees for a
+// number.
 func SkewX(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("skewX(%vdeg)", v)
-
-		case value.Value:
-			propValue = fmt.Sprintf("skewX(%s)", v.Value())
-		}
-
-		return &Properties{
-			string(transformProp): propValue,
-		}
-	}
+	return setAxes(transformProp, transformFunctions, map[Prop]string{skewXProp: "skewX(" + degreesOf(val) + ")"})
 }
 
+// SkewY slants an element along its vertical axis, in degrees for a
+// number.
 func SkewY(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("skewY(%vdeg)", v)
-
-		case value.Value:
-			propValue = fmt.Sprintf("skewY(%s)", v.Value())
-		}
-
-		return &Properties{
-			string(transformProp): propValue,
-		}
-	}
+	return setAxes(transformProp, transformFunctions, map[Prop]string{skewYProp: "skewY(" + degreesOf(val) + ")"})
 }

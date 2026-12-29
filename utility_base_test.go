@@ -21,12 +21,18 @@ func TestUtilityBaseResetsBoxSizingAndHidden(t *testing.T) {
 	}
 }
 
-// The translate and ring utilities compose custom properties; registered,
-// they start empty on every element instead of inheriting a parent's.
+// The utilities compose custom properties, such as the axes of translate;
+// registered, they start at their initial value on every element instead
+// of inheriting a parent's.
 func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
 	style := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
-	for _, name := range []string{"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow"} {
+	for _, name := range []string{
+		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
+		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",
+		"--scale-x", "--scale-y", "--scale-z", "--border-spacing-x", "--border-spacing-y",
+		"--scroll-snap-strictness",
+	} {
 		if !strings.Contains(style, "@property "+name+"{") {
 			t.Errorf("page does not register %s:\n%.400s", name, style)
 		}
