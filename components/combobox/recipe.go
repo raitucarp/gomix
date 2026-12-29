@@ -7,7 +7,7 @@ var hiddenAttribute = Is(SelectorParam("[hidden]"), Hidden())
 
 // buttonStyle is the look of the clear and open buttons inside the input.
 var buttonStyle = []ApplyProp{
-	Flex(), ItemsCenter(), JustifyCenter(), Px(1), RoundedSm(), CursorPointer(),
+	Flex(), ItemsCenter(), JustifyCenter(), Px(1), RoundedSm(), CursorPointer(), BgTransparent(),
 	TextColor(TokenFgMuted), Hover(TextColor(TokenFg)),
 	hiddenAttribute,
 }
