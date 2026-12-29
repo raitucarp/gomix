@@ -39,10 +39,7 @@ func verticalGroup() IsComponent {
 		Attached().OrientationVertical().Label("Vertical alignment")
 }
 
-// outlinedButton is a plain button with a border, for the group examples.
+// outlinedButton is a small outlined button, for the group examples.
 func outlinedButton(label string) IsComponent {
-	return Button(Text(label)).Element().Style(
-		Px(3), Py(2), TextSm(), Border(), BorderColor(TokenBorder), RoundedMd(), BgColor(TokenBg),
-		Hover(BgColor(TokenBgMuted)),
-	)
+	return Button(Text(label)).VariantOutline().SizeSmall()
 }
