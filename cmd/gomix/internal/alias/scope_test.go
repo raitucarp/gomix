@@ -25,3 +25,13 @@ func TestExpandAndExclude(t *testing.T) {
 		}
 	}
 }
+
+func TestNamedMatchesOnlyExactPatterns(t *testing.T) {
+	internal := Module + "/components/internal/behavior"
+	if !named(internal, []string{Module + "/element", internal}) {
+		t.Error("an internal package listed by name was not allowed")
+	}
+	if named(internal, []string{Module + "/components/..."}) {
+		t.Error("a wildcard pattern allowed an internal package")
+	}
+}

@@ -26,6 +26,18 @@ func priority(path string) int {
 // optional is the priority of packages outside the core API.
 const optional = 5
 
+// local is the priority of the target module's own packages: an app's
+// shared vocabulary wins every name, and gets no prefix.
+const local = -1
+
+// rank is a package's priority, counting the target's own packages.
+func rank(p *pkgInfo) int {
+	if p.local {
+		return local
+	}
+	return priority(p.ImportPath)
+}
+
 // prefix is what a package's names get when they lose a conflict.
 func prefix(p *pkgInfo) string {
 	switch p.ImportPath {
@@ -68,7 +80,7 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 		byPkg[s.pkg] = append(byPkg[s.pkg], s.name)
 	}
 	for p, names := range byPkg {
-		if priority(p.ImportPath) == optional {
+		if rank(p) == optional {
 			p.prefix = optionalPrefix(p, names)
 		}
 	}
@@ -80,6 +92,9 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 		}
 		if flatten[s.pkg] {
 			base := camel(s.pkg.Name)
+			if s.pkg.directive != "" {
+				base = s.pkg.directive
+			}
 			if s.name == "Root" || s.name == "New" {
 				s.desired = base
 			} else if !strings.HasPrefix(s.name, base) {
@@ -108,7 +123,7 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 	for _, name := range desiredNames {
 		g := groups[name]
 		sort.SliceStable(g, func(i, j int) bool {
-			pi, pj := priority(g[i].pkg.ImportPath), priority(g[j].pkg.ImportPath)
+			pi, pj := rank(g[i].pkg), rank(g[j].pkg)
 			if pi != pj {
 				return pi < pj
 			}
@@ -123,7 +138,7 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 		// Optional packages (addons, icons, presets) never own a name they
 		// share only with each other: htmx.Addon and modern_normalize.Addon
 		// both get prefixes rather than one of them becoming "Addon".
-		if len(g) > 1 && priority(g[0].pkg.ImportPath) == optional {
+		if len(g) > 1 && rank(g[0].pkg) == optional {
 			losers = append(losers, g...)
 			continue
 		}

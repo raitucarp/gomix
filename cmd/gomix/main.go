@@ -2,7 +2,8 @@
 //
 // Usage:
 //
-//	gomix alias [flags]   generate alias.go for the current package
+//	gomix alias [flags]       generate alias.go for the current package
+//	gomix shortcuts [flags]   generate a method per value of every option
 //
 // Run it without installing:
 //
@@ -22,7 +23,8 @@ Usage:
 
 Commands:
 
-	alias   generate alias.go, re-exporting the gomix API into your package
+	alias       generate alias.go, re-exporting the gomix API into your package
+	shortcuts   generate one method per value of every option of a component
 
 Run "gomix <command> -h" for a command's flags.
 `
@@ -36,6 +38,8 @@ func main() {
 	switch os.Args[1] {
 	case "alias":
 		runAlias(os.Args[2:])
+	case "shortcuts":
+		runShortcuts(os.Args[2:])
 	case "-h", "-help", "--help", "help":
 		fmt.Print(usage)
 	default:

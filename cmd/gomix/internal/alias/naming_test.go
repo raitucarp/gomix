@@ -14,6 +14,11 @@ func TestResolveNames(t *testing.T) {
 	htmx := pkg(Module+"/addons/htmx", "htmx")
 	norm := pkg(Module+"/addons/modern-normalize", "modern_normalize")
 	hs := pkg(Module+"/addons/hyperscript", "hyperscript")
+	site := pkg("example.com/app/site", "site")
+	site.local = true
+	closeButton := pkg(Module+"/components/close_button", "close_button")
+	iconButton := pkg(Module+"/components/iconbutton", "iconbutton")
+	iconButton.directive = "IconButton"
 
 	sym := func(p *pkgInfo, name string, k kind) *symbol { return &symbol{pkg: p, name: name, kind: k} }
 	syms := []*symbol{
@@ -32,6 +37,12 @@ func TestResolveNames(t *testing.T) {
 		sym(hs, "Class", kindFunc),
 		sym(st, "Class", kindFunc),
 		sym(el, "Home", kindFunc),
+		sym(acc, "Enclosed", kindConst),
+		sym(site, "Title", kindFunc),
+		sym(el, "Title", kindFunc),
+		sym(closeButton, "New", kindFunc),
+		sym(iconButton, "New", kindFunc),
+		sym(iconButton, "Ghost", kindConst),
 	}
 
 	res := &Result{Renamed: map[string]string{}}
@@ -56,6 +67,12 @@ func TestResolveNames(t *testing.T) {
 		"htmx.Htmx":                "Htmx",
 		"styles.Class":             "Class",
 		"hyperscript.Class":        "HyperscriptClass",
+		"accordion.Enclosed":       "AccordionEnclosed",
+		"site.Title":               "Title",
+		"element.Title":            "HtmlTitle",
+		"close_button.New":         "CloseButton",
+		"iconbutton.New":           "IconButton",
+		"iconbutton.Ghost":         "IconButtonGhost",
 	}
 	for k, w := range want {
 		if got[k] != w {

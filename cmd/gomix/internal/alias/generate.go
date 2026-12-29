@@ -85,10 +85,21 @@ func Generate(o Options) (*Result, error) {
 		return nil, err
 	}
 
+	target, err := filepath.Abs(o.Dir)
+	if err != nil {
+		return nil, err
+	}
+	module, err := targetModule(o.Dir)
+	if err != nil {
+		return nil, err
+	}
 	var kept []*pkgInfo
 	for _, p := range pkgs {
+		p.local = module != "" && module != Module &&
+			(p.ImportPath == module || strings.HasPrefix(p.ImportPath, module+"/"))
 		if p.Name == "main" || p.Name == "" || len(p.GoFiles) == 0 ||
-			strings.Contains(p.ImportPath, "/internal") ||
+			sameDir(p.Dir, target) ||
+			(strings.Contains(p.ImportPath, "/internal") && !named(p.ImportPath, scope)) ||
 			strings.HasSuffix(p.ImportPath, "/tests") ||
 			excluded(p.ImportPath, exclude) {
 			continue
@@ -177,4 +188,11 @@ func Write(o Options, log io.Writer) (*Result, error) {
 		}
 	}
 	return res, nil
+}
+
+// sameDir reports whether a package lives in the target directory: a
+// package never aliases itself.
+func sameDir(dir string, target string) bool {
+	absolute, err := filepath.Abs(dir)
+	return err == nil && strings.EqualFold(filepath.Clean(absolute), filepath.Clean(target))
 }
