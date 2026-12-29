@@ -2,8 +2,6 @@ package element
 
 import (
 	"bytes"
-	"crypto/sha256"
-	"encoding/hex"
 	"maps"
 	"slices"
 	"strconv"
@@ -238,23 +236,6 @@ func (e *HtmlElement) Role(role string) *HtmlElement {
 	return e
 }
 
-func (e *HtmlElement) getClassSha() string {
-	hasher := sha256.New()
-	hasher.Write([]byte(e.Render()))
-	// 8 hex digits (32 bits) keeps collisions unlikely for large pages; a
-	// collision would make two elements silently share one style rule.
-	hexClassName := hex.EncodeToString(hasher.Sum(nil))[0:8]
-
-	prefix := "css"
-	if e.prefixCss != "" {
-		prefix = e.prefixCss
-	}
-
-	finalClassName := strings.Join([]string{prefix, hexClassName}, "-")
-
-	return finalClassName
-}
-
 func (e *HtmlElement) PreferredClassName(className string) *HtmlElement {
 	e.prefClassName = className
 	return e
@@ -269,7 +250,7 @@ func (e *HtmlElement) ClassName() string {
 	className := e.prefClassName
 
 	if className == "" {
-		className = e.getClassSha()
+		className = e.styleClassName()
 	}
 	return className
 }
@@ -277,9 +258,9 @@ func (e *HtmlElement) ClassName() string {
 func (e *HtmlElement) Style(props ...styles.ApplyProp) *HtmlElement {
 	e.style = styles.ApplyStyle(e.theme, props...)
 
-	// Variants and declarations are written in sorted order: the serialized
-	// attributes feed the class-name hash, so map iteration order would make
-	// class names (and the generated CSS) change from run to run.
+	// Variants and declarations are written in sorted order: the attributes
+	// feed the class-name hash, so map iteration order would make class names
+	// (and the generated CSS) change from run to run.
 	for _, variant := range slices.Sorted(maps.Keys(e.style)) {
 		props := e.style[variant]
 		styleProps := []string{}
