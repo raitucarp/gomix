@@ -1946,8 +1946,6 @@ type googleFont struct {
 	text    string
 }
 
-
-
 func (f *googleFont) FamilyName() string {
 	return string(f.kind)
 }
