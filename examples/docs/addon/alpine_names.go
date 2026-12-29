@@ -25,6 +25,17 @@ const (
 	disclosureToggle = "toggle"
 	disclosureClose  = "close"
 
+	maskedData = "addonMasked"
+	maskedDate = "date"
+
+	visibilityData    = "addonVisibility"
+	visibilityVisible = "visible"
+	visibilityShow    = "show"
+	visibilityHide    = "hide"
+
+	// anchorButton is the x-ref the anchored menu is placed against.
+	anchorButton = "addonAnchorButton"
+
 	toggleData     = "addonToggle"
 	toggleBinding  = "addonPressable"
 	togglePressed  = "pressed"
