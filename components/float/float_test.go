@@ -47,8 +47,8 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{
-		"position:absolute", `[data-placement="top-end"]`, "inset-inline-end:", "translate:50% -50%",
-		"translate:-50% -50%", "[dir=rtl]", "top:calc(0.5 * 100%)",
+		"position:absolute", `[data-placement="top-end"]`, "inset-inline-end:", "--translate-x:50%;--translate-y:-50%",
+		"--translate-x:-50%;--translate-y:-50%", "[dir=rtl]", "top:calc(0.5 * 100%)",
 	} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

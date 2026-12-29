@@ -20,5 +20,5 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeUndoesTheChipInsidePre(t *testing.T) {
-	checkRecipeCSS(t, `:where(pre) .gomix-code[data-variant="solid"]{background-color:transparent`, `[data-variant="outline"]`)
+	checkRecipeCSS(t, `:where(pre) .gomix-code[data-variant="solid"]{border-radius:0;color:inherit;padding:calc(var(--spacing) * 0);background-color:transparent`, `[data-variant="outline"]`)
 }
