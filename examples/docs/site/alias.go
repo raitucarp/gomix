@@ -137,6 +137,7 @@ type (
 	Fragment                           = gomix.Fragment
 	FragmentParam                      = gomix.FragmentParam
 	FragmentPath                       = gomix.FragmentPath
+	GomixPages                         = gomix.Pages
 	LocationPath                       = gomix.LocationPath
 	Page                               = gomix.Page
 	PageParam                          = gomix.PageParam
@@ -2637,6 +2638,7 @@ var (
 	Features                       = gomix.Features
 	FragmentAt                     = gomix.FragmentAt
 	FragmentComponent              = gomix.FragmentComponent
+	GomixAddons                    = gomix.Addons
 	JavaScripts                    = gomix.JavaScripts
 	Layout                         = gomix.Layout
 	Logger                         = gomix.Logger
@@ -5046,6 +5048,7 @@ var (
 	ContrastMore                   = styles.ContrastMore
 	CssCol                         = styles.Col
 	CssContainer                   = styles.Container
+	CssContent                     = styles.Content
 	CssData                        = styles.Data
 	CssFlex                        = styles.Flex
 	CssGrid                        = styles.Grid

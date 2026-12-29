@@ -61,7 +61,7 @@ type Result struct {
 	Aliases   int
 	Renamed   map[string]string // original qualified name -> alias name
 	Skipped   []string          // symbols left out, with the reason
-	UserNames []string          // aliases not generated because the package declares them
+	UserNames []string          // symbols renamed because the package declares their name
 }
 
 // Generate scans the configured gomix packages from the module in o.Dir and
@@ -190,11 +190,11 @@ func Write(o Options, log io.Writer) (*Result, error) {
 			fmt.Fprintf(log, ", %d renamed to avoid conflicts", len(res.Renamed))
 		}
 		if len(res.UserNames) > 0 {
-			fmt.Fprintf(log, ", %d left to your own declarations", len(res.UserNames))
+			fmt.Fprintf(log, ", %d of them because your package declares the name", len(res.UserNames))
 		}
 		fmt.Fprintln(log)
 		for _, q := range res.UserNames {
-			fmt.Fprintf(log, "  not aliased %s: your package declares the same name\n", q)
+			fmt.Fprintf(log, "  renamed %s to %s: your package declares the same name\n", q, res.Renamed[q])
 		}
 		for _, s := range res.Skipped {
 			fmt.Fprintf(log, "  skipped %s\n", s)

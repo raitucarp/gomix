@@ -199,6 +199,7 @@ type (
 	ButtonSize                         = button.Size
 	ButtonSpinnerPlacement             = button.SpinnerPlacement
 	ButtonType                         = button.Type
+	ComponentsButtonVariant            = button.Variant
 	CalendarLocale                     = calendar.Locale
 	CalendarRootComponent              = calendar.RootComponent
 	CalendarSize                       = calendar.Size
@@ -924,6 +925,9 @@ const (
 	ButtonTypeButton                                = button.TypeButton
 	ButtonTypeReset                                 = button.TypeReset
 	ButtonTypeSubmit                                = button.TypeSubmit
+	ComponentsButtonGhost                           = button.Ghost
+	ComponentsButtonOutline                         = button.Outline
+	ComponentsButtonSolid                           = button.Solid
 	CalendarOutline                                 = calendar.Outline
 	CalendarSizeLarge                               = calendar.SizeLarge
 	CalendarSizeLg                                  = calendar.SizeLg
@@ -3799,6 +3803,7 @@ var (
 	HtmlMeter                      = element.Meter
 	HtmlProgress                   = element.Progress
 	HtmlSelect                     = element.Select
+	HtmlSource                     = element.Source
 	HtmlStyle                      = element.Style
 	HtmlTable                      = element.Table
 	I                              = element.I

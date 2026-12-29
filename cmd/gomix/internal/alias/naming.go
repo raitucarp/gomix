@@ -2,6 +2,7 @@ package alias
 
 import (
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -129,10 +130,13 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 			}
 			return g[i].pkg.ImportPath < g[j].pkg.ImportPath
 		})
+		// The package's own declaration keeps the name; the gomix names
+		// that wanted it are renamed like any other loser.
 		if userNames[name] {
 			for _, s := range g {
 				res.UserNames = append(res.UserNames, qualified(s))
 			}
+			losers = append(losers, g...)
 			continue
 		}
 		// Optional packages (addons, icons, presets) never own a name they
@@ -147,24 +151,11 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 		losers = append(losers, g[1:]...)
 	}
 
-	// Second pass: losers get their package prefix, then a longer
-	// path-derived prefix if that is taken too.
+	// Second pass: every loser is renamed, never dropped.
 	for _, s := range losers {
-		candidates := []string{prefix(s.pkg) + s.desired, pathPrefix(s.pkg.ImportPath) + s.desired}
-		if s.pkg.prefix != "" {
-			candidates = []string{pathPrefix(s.pkg.ImportPath) + s.name}
-		}
-		for _, c := range candidates {
-			if !taken[c] {
-				s.alias = c
-				taken[c] = true
-				res.Renamed[qualified(s)] = c
-				break
-			}
-		}
-		if s.alias == "" {
-			res.Skipped = append(res.Skipped, qualified(s)+": no free alias name")
-		}
+		s.alias = freeName(loserNames(s), taken)
+		taken[s.alias] = true
+		res.Renamed[qualified(s)] = s.alias
 	}
 
 	var out []*symbol
@@ -182,6 +173,35 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 	return out
 }
 
+// loserNames lists the names a loser may take, best first: its package
+// prefix, then a longer prefix made from the import path. A name that
+// already starts with the prefix is not given it twice; the plain
+// concatenation comes after, for names that are the prefix itself
+// (theme.Theme -> ThemeTheme).
+func loserNames(s *symbol) []string {
+	path := pathPrefix(s.pkg.ImportPath)
+	if s.pkg.prefix != "" {
+		return []string{prefixed(path, s.name), path + s.name}
+	}
+	own := prefix(s.pkg)
+	return []string{prefixed(own, s.desired), prefixed(path, s.desired), own + s.desired, path + s.desired}
+}
+
+// freeName returns the first candidate not taken, else the first one with
+// the smallest number that makes it free.
+func freeName(candidates []string, taken map[string]bool) string {
+	for _, candidate := range candidates {
+		if !taken[candidate] {
+			return candidate
+		}
+	}
+	for number := 2; ; number++ {
+		if candidate := candidates[0] + strconv.Itoa(number); !taken[candidate] {
+			return candidate
+		}
+	}
+}
+
 // optionalPrefix picks the prefix for an optional package: its directive,
 // else the first word every exported name shares (icon sets: fa5.FaBrand…,
 // lu.Lu…), else the package name.
@@ -192,14 +212,14 @@ func optionalPrefix(p *pkgInfo, names []string) string {
 	if len(names) >= 10 {
 		common := ""
 		for i, n := range names {
-			w := words(n)
-			if len(w) < 2 {
+			word := leadingWord(n)
+			if len(word) == len(n) {
 				common = ""
 				break
 			}
 			if i == 0 {
-				common = w[0]
-			} else if w[0] != common {
+				common = word
+			} else if word != common {
 				common = ""
 				break
 			}

@@ -2836,6 +2836,7 @@ var (
 	Contrast                       = styles.Contrast
 	ContrastLess                   = styles.ContrastLess
 	ContrastMore                   = styles.ContrastMore
+	CssAlignBaseline               = styles.AlignBaseline
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
 	CssData                        = styles.Data

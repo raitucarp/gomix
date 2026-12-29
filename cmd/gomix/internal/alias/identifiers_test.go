@@ -43,9 +43,30 @@ func TestJoinPrefix(t *testing.T) {
 		{"GoogleFont", "FontAbel", "GoogleFontAbel"},
 		{"Fa", "FaBrandAndroid", "FaBrandAndroid"},
 		{"Fa", "Fade", "FaFade"},
+		// A digit ends the prefix word too: icon sets name icons Bs0Circle.
+		{"Bs", "Bs0Circle", "Bs0Circle"},
+		{"Bs", "Bs123", "Bs123"},
+		{"Ri", "Ri24HoursFill", "Ri24HoursFill"},
+		{"Bs", "Bsod", "BsBsod"},
 	} {
 		if got := joinPrefix(c[0], c[1]); got != c[2] {
 			t.Errorf("joinPrefix(%q, %q) = %q, want %q", c[0], c[1], got, c[2])
+		}
+	}
+}
+
+func TestPrefixed(t *testing.T) {
+	for _, c := range [][3]string{
+		{"Html", "Caption", "HtmlCaption"},
+		{"Html", "HtmlCaption", "HtmlCaption"},
+		{"Accordion", "AccordionItem", "AccordionItem"},
+		{"ComponentsAccordion", "AccordionItem", "ComponentsAccordionItem"},
+		{"ComponentsIcon", "Icon", "ComponentsIcon"},
+		{"Bs", "Bs0Circle", "Bs0Circle"},
+		{"Css", "Cssish", "CssCssish"},
+	} {
+		if got := prefixed(c[0], c[1]); got != c[2] {
+			t.Errorf("prefixed(%q, %q) = %q, want %q", c[0], c[1], got, c[2])
 		}
 	}
 }

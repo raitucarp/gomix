@@ -193,12 +193,12 @@ type (
 	BreadcrumbRootComponent            = breadcrumb.RootComponent
 	BreadcrumbSize                     = breadcrumb.Size
 	BreadcrumbVariant                  = breadcrumb.Variant
-	ButtonButtonVariant                = button.Variant
 	ButtonCommand                      = button.Command
 	ButtonRootComponent                = button.RootComponent
 	ButtonSize                         = button.Size
 	ButtonSpinnerPlacement             = button.SpinnerPlacement
 	ButtonType                         = button.Type
+	ComponentsButtonVariant            = button.Variant
 	CalendarLocale                     = calendar.Locale
 	CalendarRootComponent              = calendar.RootComponent
 	CalendarSize                       = calendar.Size
@@ -890,9 +890,6 @@ const (
 	BreadcrumbSizeSm                                = breadcrumb.SizeSm
 	BreadcrumbSizeSmall                             = breadcrumb.SizeSmall
 	BreadcrumbUnderlined                            = breadcrumb.Underlined
-	ButtonButtonGhost                               = button.Ghost
-	ButtonButtonOutline                             = button.Outline
-	ButtonButtonSolid                               = button.Solid
 	ButtonCommandClose                              = button.CommandClose
 	ButtonCommandHidePopover                        = button.CommandHidePopover
 	ButtonCommandRequestClose                       = button.CommandRequestClose
@@ -921,6 +918,9 @@ const (
 	ButtonTypeButton                                = button.TypeButton
 	ButtonTypeReset                                 = button.TypeReset
 	ButtonTypeSubmit                                = button.TypeSubmit
+	ComponentsButtonGhost                           = button.Ghost
+	ComponentsButtonOutline                         = button.Outline
+	ComponentsButtonSolid                           = button.Solid
 	CalendarOutline                                 = calendar.Outline
 	CalendarSizeLarge                               = calendar.SizeLarge
 	CalendarSizeLg                                  = calendar.SizeLg
