@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"golang.org/x/net/html"
 )
@@ -45,16 +46,24 @@ func newFragment(path FragmentPath) *Fragment {
 			return
 		}
 
-		fragment.request = req
-		fragment.response = w
-
 		log.Println(
 			fmt.Sprintf("Fragment [%s]:", fragment.path),
 			fmt.Sprintf("by %s#%s", req.Header.Get("HX-Trigger-Name"), req.Header.Get("HX-Trigger-Id")),
 			fmt.Sprintf("for %s", req.Header.Get("Hx-Target")),
 			fmt.Sprintf("from %s", req.Header.Get("Referer")),
 		)
-		fragment.Render()
+
+		// The registered *Fragment is shared across requests; render from a
+		// per-request copy so concurrent requests never see each other's state.
+		f := *fragment
+		f.request = req
+		f.response = w
+		for key, value := range mux.Vars(req) {
+			req.SetPathValue(key, value)
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		f.Render()
 	}
 
 	return fragment

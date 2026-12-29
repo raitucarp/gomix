@@ -81,13 +81,29 @@ func notFoundPageComponent(page *Page) components.IsComponent {
 		JustifyCenter().ItemsCenter()
 }
 
+// handler serves the page. The registered *Page is a shared definition, so
+// every request renders from its own copy that carries the request state.
 func (page *Page) handler(w http.ResponseWriter, req *http.Request) {
-	page.setReq(req)
-	for key, value := range mux.Vars(req) {
-		page.params[key] = value
+	page.forRequest(w, req).write()
+}
+
+// forRequest returns a shallow copy of the page bound to a single request.
+// Definition fields (layouts, scripts, theme, ...) are shared read-only;
+// request, response and route params belong to the copy alone.
+func (page *Page) forRequest(w http.ResponseWriter, req *http.Request) *Page {
+	p := *page
+	p.request = req
+	p.response = w
+	p.params = make(map[string]any, len(page.params))
+	for key, value := range page.params {
+		p.params[key] = value
 	}
-	page.setResp(w)
-	page.write()
+	for key, value := range mux.Vars(req) {
+		p.params[key] = value
+		// Keep Request.PathValue working for route variables matched by mux.
+		req.SetPathValue(key, value)
+	}
+	return &p
 }
 
 func (page *Page) addLayouts(layout ...pageComponent) {
@@ -115,14 +131,6 @@ func (page *Page) Inherit(path LocationPath, params ...PageParam) *Page {
 
 type Pages []*Page
 
-func (page *Page) setReq(req *http.Request) {
-	page.request = req
-}
-
-func (page *Page) setResp(res http.ResponseWriter) {
-	page.response = res
-}
-
 func (page *Page) applyTitle(defaultTitle string, titleTemplate string) {
 	if page.title == "" {
 		page.title = defaultTitle
@@ -147,7 +155,13 @@ func (page *Page) Response() http.ResponseWriter {
 }
 
 func (page *Page) write() {
-	io.WriteString(page.response, page.Render("en"))
+	body := page.Render("en")
+
+	page.response.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if page.kind == pageNotFound {
+		page.response.WriteHeader(http.StatusNotFound)
+	}
+	io.WriteString(page.response, body)
 }
 
 func (page *Page) flattenPages() (pages []*Page) {

@@ -2,8 +2,8 @@ package gomix
 
 import (
 	"fmt"
+	"maps"
 	"slices"
-	"sort"
 	"strings"
 
 	"github.com/raitucarp/gomix/components"
@@ -30,11 +30,13 @@ type webPage struct {
 	titleTemplate string
 	layout        components.IsComponent
 	pages         []*Page
-	fragments     []*Fragment
-	theme         *theme.Theme
-	scripts       []script
-	stylesheets   []string
-	css           string
+	// flattenedPages caches the resolved page tree; see flattenPages.
+	flattenedPages []*Page
+	fragments      []*Fragment
+	theme          *theme.Theme
+	scripts        []script
+	stylesheets    []string
+	css            string
 }
 
 func WebAddons(addons ...AppParam) AppParam {
@@ -53,9 +55,8 @@ func WebAddons(addons ...AppParam) AppParam {
 func Stylesheets(url ...string) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return WebScope, func(params ...any) {
-			app.web.stylesheets = append(app.web.stylesheets, url...)
-			slices.Sort(app.web.stylesheets)
-			app.web.stylesheets = slices.Compact(app.web.stylesheets)
+			// Declaration order is the cascade order: keep it, drop repeats.
+			app.web.stylesheets = appendUnique(app.web.stylesheets, url...)
 		}
 	}
 }
@@ -63,11 +64,9 @@ func Stylesheets(url ...string) AppParam {
 func newSripts(scripts ...script) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return WebScope, func(params ...any) {
-			app.web.scripts = append(app.web.scripts, scripts...)
-			sort.Slice(app.web.scripts, func(i, j int) bool {
-				return app.web.scripts[i].data < app.web.scripts[j].data
-			})
-			app.web.scripts = slices.Compact(app.web.scripts)
+			// Declaration order is the load order (e.g. Alpine plugins must
+			// load before Alpine core): keep it, drop repeats.
+			app.web.scripts = appendUnique(app.web.scripts, scripts...)
 		}
 	}
 }
@@ -229,7 +228,9 @@ func StyleGlobal(css CSS) AppParam {
 			variantClassMap := map[string][]string{}
 			variantPropsMap := map[string]map[string]string{}
 
-			for rule, props := range css {
+			// Iterate rules in a stable order so the generated CSS is deterministic.
+			for _, rule := range slices.Sorted(maps.Keys(css)) {
+				props := css[rule]
 				style := styles.ApplyStyle(app.web.theme, props...)
 
 				classes := strings.SplitSeq(rule, ",")
@@ -244,8 +245,8 @@ func StyleGlobal(css CSS) AppParam {
 						}
 
 						style := []string{}
-						for key, p := range props {
-							style = append(style, fmt.Sprintf("%s:%s", key, p))
+						for _, key := range slices.Sorted(maps.Keys(props)) {
+							style = append(style, fmt.Sprintf("%s:%s", key, props[key]))
 						}
 
 						if len(style) > 0 {
@@ -264,7 +265,19 @@ func StyleGlobal(css CSS) AppParam {
 
 			combinedCss = styles.ExtractCSSFromStyle(variantClassMap, variantPropsMap)
 
-			app.web.css = strings.Join(combinedCss, "\n")
+			// Each StyleGlobal call adds to the global stylesheet; addons
+			// (e.g. Alpine's [x-cloak] rule) rely on not being overwritten.
+			app.web.css = strings.Join(append([]string{app.web.css}, combinedCss...), "\n")
 		}
 	}
+}
+
+// appendUnique appends items to list in order, skipping any already present.
+func appendUnique[T comparable](list []T, items ...T) []T {
+	for _, item := range items {
+		if !slices.Contains(list, item) {
+			list = append(list, item)
+		}
+	}
+	return list
 }
