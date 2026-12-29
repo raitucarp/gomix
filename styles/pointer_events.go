@@ -3,7 +3,7 @@ package styles
 func PointerEventsAuto() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(pointerEventsProp): "fixed",
+			string(pointerEventsProp): "auto",
 		}
 	}
 }

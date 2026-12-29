@@ -71,7 +71,7 @@ func RotateY(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("%s rotateY(%ddeg)", s.theme.UseVarKey(themeCustom, "rotate-x"), v)
+			propValue = fmt.Sprintf("%s rotateY(%vdeg)", s.theme.UseVarKey(themeCustom, "rotate-x"), v)
 
 		case value.Value:
 			propValue = fmt.Sprintf("%s rotateY(%s)", s.theme.UseVarKey(themeCustom, "rotate-x"), v.Value())
@@ -90,7 +90,7 @@ func RotateZ(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("%s %s rotateZ(%ddeg)",
+			propValue = fmt.Sprintf("%s %s rotateZ(%vdeg)",
 				s.theme.UseVarKey(themeCustom, "rotate-x"),
 				s.theme.UseVarKey(themeCustom, "rotate-y"),
 				v)

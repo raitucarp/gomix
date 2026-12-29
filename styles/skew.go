@@ -31,7 +31,7 @@ func SkewX(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("skewX(%ddeg)", v)
+			propValue = fmt.Sprintf("skewX(%vdeg)", v)
 
 		case value.Value:
 			propValue = fmt.Sprintf("skewX(%s)", v.Value())
@@ -49,7 +49,7 @@ func SkewY(val any) ApplyProp {
 
 		switch v := val.(type) {
 		case int, float32, float64:
-			propValue = fmt.Sprintf("skewY(%ddeg)", v)
+			propValue = fmt.Sprintf("skewY(%vdeg)", v)
 
 		case value.Value:
 			propValue = fmt.Sprintf("skewY(%s)", v.Value())

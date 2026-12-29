@@ -71,7 +71,7 @@ const (
 	divideXReverseProp           Prop = "--divide-x-reverse"
 	divideYReverseProp           Prop = "--divide-y-reverse"
 	dropShadowColor              Prop = "--drop-shadow-color"
-	fieldSizingPropp             Prop = "cursor"
+	fieldSizingProp              Prop = "field-sizing"
 	filterProp                   Prop = "filter"
 	flexBasisProp                Prop = "flex-basis"
 	flexDirectionProp            Prop = "flex-direction"
