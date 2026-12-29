@@ -8,10 +8,9 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/components/layout"
-	"github.com/raitucarp/gomix/components/typography"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/minify/v2"
 	"github.com/tdewolff/minify/v2/css"
@@ -49,8 +48,10 @@ type Page struct {
 
 	scripts     []script
 	stylesheets []string
-	css         string
-	theme       *theme.Theme
+	// resetStylesheets are imported into the reset cascade layer.
+	resetStylesheets []string
+	css              string
+	theme            *theme.Theme
 
 	flattened bool
 	request   *http.Request
@@ -75,10 +76,10 @@ func newPage(path LocationPath) *Page {
 }
 
 func notFoundPageComponent(page *Page) components.IsComponent {
-	return layout.VStack(typography.Text("Not Found")).Component().
-		WScreen().
-		HScreen().
-		JustifyCenter().ItemsCenter()
+	return element.Div(element.Text("Not Found")).Element().Style(
+		styles.Flex(), styles.WScreen(), styles.HScreen(),
+		styles.JustifyCenter(), styles.ItemsCenter(),
+	)
 }
 
 // handler serves the page. The registered *Page is a shared definition, so
@@ -116,6 +117,10 @@ func (page *Page) addScripts(scripts ...script) {
 
 func (page *Page) addStylesheets(urls ...string) {
 	page.stylesheets = append(page.stylesheets, urls...)
+}
+
+func (page *Page) addResetStylesheets(urls ...string) {
+	page.resetStylesheets = appendUnique(page.resetStylesheets, urls...)
 }
 
 func (page *Page) Theme(t *theme.Theme) {
@@ -185,6 +190,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 
 		p.addLayouts(layouts...)
 		p.addStylesheets(page.stylesheets...)
+		p.addResetStylesheets(page.resetStylesheets...)
 		p.addScripts(page.scripts...)
 		p.css = page.css + p.css
 		if p.theme == nil {
@@ -230,10 +236,21 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		head = append(head, element.Link().Href(stylesheet).Rel("stylesheet"))
 	}
 
-	allStylesheet := []string{}
+	uiStyles := components.PageStyles(page.theme, theLayout.Element().GetNode())
+	allStylesheet := []string{layerPrelude(page.resetStylesheets)}
+	if base, err := m.String("text/css", utilityBaseLayer()); err == nil {
+		allStylesheet = append(allStylesheet, base)
+	}
+
 	themeVars, err := m.String("text/css", page.theme.RawCSS())
 	if err == nil {
 		allStylesheet = append(allStylesheet, themeVars)
+	}
+
+	if uiStyles != "" {
+		if minified, err := m.String("text/css", uiStyles); err == nil {
+			allStylesheet = append(allStylesheet, minified)
+		}
 	}
 
 	globalCss, err := m.String("text/css", page.css)

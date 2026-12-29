@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/components/typography"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme/presets/openprops"
 )
@@ -29,7 +29,7 @@ func TestPage_ConcurrentRequestsAreIsolated(t *testing.T) {
 		PageAt("/greet/{name}",
 			PageTitle("Hello {name}"),
 			PageComponent(func(page *Page) components.IsComponent {
-				return typography.Text("name=" + page.Request().PathValue("name"))
+				return element.Text("name=" + page.Request().PathValue("name"))
 			}),
 		),
 	))

@@ -4,8 +4,8 @@ github.com/raitucarp/gomix/addons/alpinejs v0.2.2 h1:RjsTCbcuzHJH5vRyLbQZmKVPyJs
 github.com/raitucarp/gomix/addons/alpinejs v0.2.2/go.mod h1:C/BCHfK0O87OHXpA1F4PIzsjUYI3B2sKWEqnf8WU5s8=
 github.com/raitucarp/gomix/icons v0.1.2 h1:4Yh5ZNgNyUQVqYf4eyrGYNTxeKAWdMaLJxVdstB8/4A=
 github.com/raitucarp/gomix/icons v0.1.2/go.mod h1:R/S+5AcVrmOZh/6IWdtTqzLGowyCphdqknWHGLVqxeA=
-github.com/raitucarp/gomix/icons/fontawesome-5 v0.1.1 h1:KtHOoQ5fwfs5WAW/AlPw1Sn3VmnwGVV6HCK1juYzy54=
-github.com/raitucarp/gomix/icons/fontawesome-5 v0.1.1/go.mod h1:FTRDfhI4eglqeAEdhpNxTBugwDTB/wxfwioTGa1Lj8Y=
+github.com/raitucarp/gomix/icons/lucide v0.1.1 h1:6tQyWLeX+8sHnjJayJ1UFDj9nlYzZRbP2aoFqjJqF4U=
+github.com/raitucarp/gomix/icons/lucide v0.1.1/go.mod h1:Ey0y+5iMoP+sFmCHWaBT3f6gcldX7x0K3MMBvZmi/0s=
 github.com/tdewolff/minify/v2 v2.24.4 h1:pQyr6eWDa+RXtAoZg+6wurh0jB9ojqw/qc5LlU7/z6c=
 github.com/tdewolff/minify/v2 v2.24.4/go.mod h1:iD9Qn7/brhKY9d0KLKMkZrqS8/bqxSxRKruBi7V6m+w=
 github.com/tdewolff/parse/v2 v2.8.4 h1:A6slgBLGGDPBMGA28KQZfHpaKffuNvhOe7zSag+x/rw=

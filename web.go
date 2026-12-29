@@ -36,7 +36,9 @@ type webPage struct {
 	theme          *theme.Theme
 	scripts        []script
 	stylesheets    []string
-	css            string
+	// resetStylesheets are imported into the reset cascade layer.
+	resetStylesheets []string
+	css              string
 }
 
 func WebAddons(addons ...AppParam) AppParam {

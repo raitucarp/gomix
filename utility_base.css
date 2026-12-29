@@ -1,0 +1,12 @@
+/*
+ * The base the utility styles assume. A border utility such as Border()
+ * sets only a width, so every element starts with a solid border of no
+ * width, as in Tailwind CSS.
+ */
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+  border: 0 solid;
+}

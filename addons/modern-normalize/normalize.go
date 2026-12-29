@@ -12,7 +12,7 @@ func Addon() gomix.AppParam {
 		return gomix.WebScope, func(params ...any) {
 			app.InstallAddon(AddonName)
 
-			app.Apply(scope, gomix.Stylesheets(cdnUrl))
+			app.Apply(scope, gomix.ResetStylesheets(cdnUrl))
 		}
 	}
 }
