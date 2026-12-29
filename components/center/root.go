@@ -19,8 +19,10 @@ func Root(children ...IsComponent) *RootComponent {
 }
 
 // Inline makes the center flow inside a line of text, as wide as its
-// children.
+// children. It renders a span, which a paragraph may hold, so give it
+// text and other inline children only.
 func (center *RootComponent) Inline() *RootComponent {
+	center.element.ChangeTagName("span")
 	recipe.Set(center.element, keyInline, "true")
 	return center
 }

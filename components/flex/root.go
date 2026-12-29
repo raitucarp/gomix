@@ -47,8 +47,10 @@ func (flex *RootComponent) WrapReverse() *RootComponent {
 }
 
 // Inline makes the flex flow inside a line of text, as wide as its
-// children.
+// children. It renders a span, which a paragraph may hold, so give it
+// text and other inline children only.
 func (flex *RootComponent) Inline() *RootComponent {
+	flex.element.ChangeTagName("span")
 	recipe.Set(flex.element, keyInline, "true")
 	return flex
 }

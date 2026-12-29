@@ -53,8 +53,10 @@ func (grid *RootComponent) Align(align Align) *RootComponent {
 }
 
 // Inline makes the grid flow inside a line of text, as wide as its
-// children.
+// children. It renders a span, which a paragraph may hold, so give it
+// text and other inline children only.
 func (grid *RootComponent) Inline() *RootComponent {
+	grid.element.ChangeTagName("span")
 	recipe.Set(grid.element, keyInline, "true")
 	return grid
 }
