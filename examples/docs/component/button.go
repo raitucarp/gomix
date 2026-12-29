@@ -46,7 +46,7 @@ func buttonVariants() IsComponent {
 		Button(Text("Outline")).VariantOutline(),
 		Button(Text("Ghost")).VariantGhost(),
 		Button(Text("Plain")).VariantPlain(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func buttonSizes() IsComponent {
@@ -58,7 +58,7 @@ func buttonSizes() IsComponent {
 		Button(Text("Large")).SizeLarge(),
 		Button(Text("Extra large")).SizeExtraLarge(),
 		Button(Text("2xl")).Size2xl(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func buttonPalettes() IsComponent {
@@ -69,7 +69,7 @@ func buttonPalettes() IsComponent {
 		Button(Text("Blue")).PaletteBlue(),
 		Button(Text("Teal")).PaletteTeal(),
 		Button(Text("Purple")).PalettePurple(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func buttonWithIcons() IsComponent {
@@ -77,7 +77,7 @@ func buttonWithIcons() IsComponent {
 		Button(Text("Upload")).StartIcon(RenderGlyph(GlyphUpload)),
 		Button(Text("Next")).EndIcon(RenderGlyph(GlyphChevronRight)).VariantOutline(),
 		Button(Text("Add to favourites")).StartIcon(RenderGlyph(GlyphStar)).VariantSubtle().PaletteOrange(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func loadingButtons() IsComponent {
@@ -85,7 +85,7 @@ func loadingButtons() IsComponent {
 		Button(Text("Save")).Loading(),
 		Button(Text("Save")).Loading().LoadingText("Saving…").VariantOutline(),
 		Button(Text("Continue")).Loading().LoadingText("Checking").SpinnerPlacementEnd().VariantSubtle(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func disabledButtons() IsComponent {
@@ -93,7 +93,7 @@ func disabledButtons() IsComponent {
 		Button(Text("Solid")).Disabled(),
 		Button(Text("Outline")).VariantOutline().Disabled(),
 		Button(Text("Link")).AsLink("/").VariantGhost().Disabled(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func buttonAsLink() IsComponent {
@@ -104,7 +104,7 @@ func buttonInvoker() IsComponent {
 	content := Div(
 		P(Text("Opened by the browser, with no script.")),
 		Button(Text("Close")).CommandFor("button-dialog").CommandClose().VariantOutline(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 
 	return Div(
 		Button(Text("Open dialog")).CommandFor("button-dialog").CommandShowModal(),

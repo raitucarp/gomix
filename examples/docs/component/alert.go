@@ -43,7 +43,7 @@ func alertStatuses() IsComponent {
 		Alert(AlertTitle(Text("Your storage is almost full."))).StatusWarning(),
 		Alert(AlertTitle(Text("The payment did not go through."))).StatusError(),
 		Alert(AlertTitle(Text("Maintenance is planned for Sunday."))).StatusNeutral(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func alertVariants() IsComponent {
@@ -52,7 +52,7 @@ func alertVariants() IsComponent {
 		Alert(AlertTitle(Text("Surface"))).StatusSuccess().VariantSurface(),
 		Alert(AlertTitle(Text("Outline"))).StatusSuccess().VariantOutline(),
 		Alert(AlertTitle(Text("Solid"))).StatusSuccess().VariantSolid(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func alertSizes() IsComponent {
@@ -60,7 +60,7 @@ func alertSizes() IsComponent {
 		Alert(AlertTitle(Text("Small"))).SizeSmall(),
 		Alert(AlertTitle(Text("Medium"))).SizeMedium(),
 		Alert(AlertTitle(Text("Large"))).SizeLarge(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func describedAlert() IsComponent {

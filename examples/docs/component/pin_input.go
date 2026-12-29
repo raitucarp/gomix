@@ -61,7 +61,7 @@ func pinInputVariants() IsComponent {
 		PinInput().Label("Outline").VariantOutline(),
 		PinInput().Label("Subtle").VariantSubtle(),
 		PinInput().Label("Flushed").VariantFlushed(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func pinInputSizes() IsComponent {
@@ -70,7 +70,7 @@ func pinInputSizes() IsComponent {
 		PinInput().Label("Small").SizeSmall(),
 		PinInput().Label("Medium").SizeMedium(),
 		PinInput().Label("Large").SizeLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func pinInputStates() IsComponent {
@@ -78,5 +78,5 @@ func pinInputStates() IsComponent {
 		PinInput().Label("Invalid").DefaultValue("1234").Invalid(),
 		PinInput().Label("Disabled").Disabled(),
 		PinInput().Label("Read only").DefaultValue("4821").ReadOnly(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }

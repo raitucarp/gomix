@@ -83,7 +83,7 @@ func plainCarousel() IsComponent {
 // slide is a coloured slide with a caption, standing in for a picture.
 func slide(caption string, palette Palette) *CarouselItemComponent {
 	panel := Div(Text(caption)).Element().Style(
-		Flex(), ItemsCenter(), JustifyCenter(), MinH(48), HFull(), RoundedLg(),
+		CssFlex(), ItemsCenter(), JustifyCenter(), MinH(48), HFull(), RoundedLg(),
 		BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg), TextLg(), FontSemibold(),
 	)
 	SetPalette(panel, palette)

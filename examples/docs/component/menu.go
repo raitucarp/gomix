@@ -146,7 +146,7 @@ func menuVariants() IsComponent {
 		optionsMenu("subtle-menu", "Subtle").VariantSubtle(),
 		optionsMenu("solid-menu", "Solid").VariantSolid().PaletteBlue(),
 		optionsMenu("small-menu", "Small").SizeSmall(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 // optionsMenu is the menu the variant example restyles.

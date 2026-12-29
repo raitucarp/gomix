@@ -5,21 +5,21 @@ package site
 var (
 	frameStyle       = []ApplyProp{MinHScreen(), BgColor(TokenBg), TextColor(TokenFg)}
 	headerStyle      = []ApplyProp{BorderB(), BorderColor(TokenBorder), Sticky(), Top(0), BgColor(TokenBg), Z(10)}
-	headerInnerStyle = []ApplyProp{Flex(), ItemsCenter(), JustifyBetween(), MaxW(screenWidth), MxAuto(), Px(8), Py(4)}
+	headerInnerStyle = []ApplyProp{CssFlex(), ItemsCenter(), JustifyBetween(), MaxW(screenWidth), MxAuto(), Px(8), Py(4)}
 	brandStyle       = []ApplyProp{TextXl(), FontBold(), TextColor(TokenFg), NoUnderline()}
-	navigationStyle  = []ApplyProp{Flex(), Gap(6), TextSm(), OverflowXAuto()}
+	navigationStyle  = []ApplyProp{CssFlex(), Gap(6), TextSm(), OverflowXAuto()}
 	navigationLink   = []ApplyProp{
 		TextColor(TokenFgMuted), NoUnderline(), WhitespaceNowrap(),
 		Hover(TextColor(TokenFg)),
 		Aria(SelectorParam("current=page"), TextColor(TokenFg), FontSemibold()),
 	}
-	bodyStyle         = []ApplyProp{Flex(), MaxW(screenWidth), MxAuto()}
+	bodyStyle         = []ApplyProp{CssFlex(), MaxW(screenWidth), MxAuto()}
 	sidebarStyle      = []ApplyProp{W(64), FlexNone(), Px(8), Py(10), BorderR(), BorderColor(TokenBorder), Hidden(), Md(Block())}
 	sidebarTitleStyle = []ApplyProp{TextXs(), Uppercase(), TrackingWide(), TextColor(TokenFgMuted), FontSemibold(), Mb(3)}
-	sidebarListStyle  = []ApplyProp{ListNone(), Flex(), FlexCol(), Gap(1), TextSm()}
+	sidebarListStyle  = []ApplyProp{ListNone(), CssFlex(), FlexCol(), Gap(1), TextSm()}
 	mainStyle         = []ApplyProp{Grow(), Px(8), Py(10), OverflowXAuto()}
 	articleStyle      = []ApplyProp{MaxW3xl(), WFull()}
-	pagerStyle        = []ApplyProp{Flex(), JustifyBetween(), Mt(16), Py(6), BorderT(), BorderColor(TokenBorder), TextSm()}
+	pagerStyle        = []ApplyProp{CssFlex(), JustifyBetween(), Mt(16), Py(6), BorderT(), BorderColor(TokenBorder), TextSm()}
 	footerStyle       = []ApplyProp{TextXs(), TextColor(TokenFgMuted), Mt(6)}
 
 	headlineStyle   = []ApplyProp{Text3xl(), FontBold(), TrackingTight(), Mb(2)}
@@ -42,7 +42,7 @@ var (
 	cellStyle       = []ApplyProp{Px(3), Py(2), TextSm()}
 	chipStyle       = []ApplyProp{TextSm(), Px(3), Py(1), RoundedMd(), Border(), BorderColor(TokenBorder), TextColor(TokenFgMuted)}
 	chipLinkStyle   = []ApplyProp{TextSm(), Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted), TextColor(TokenFg), NoUnderline(), Hover(BgColor(TokenBgEmphasized))}
-	chipListStyle   = []ApplyProp{Flex(), FlexWrap(), Gap(2), Mb(4)}
+	chipListStyle   = []ApplyProp{CssFlex(), FlexWrap(), Gap(2), Mb(4)}
 )
 
 // screenWidth is the widest the site gets, in spacing units.

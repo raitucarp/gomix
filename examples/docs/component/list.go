@@ -52,7 +52,7 @@ func listMarkerStyles() IsComponent {
 		List(steps()...).Ordered().MarkerLowerAlpha(),
 		List(steps()...).Ordered().MarkerUpperRoman(),
 		List(steps()...).MarkerNone(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func listWithIcons() IsComponent {

@@ -40,5 +40,5 @@ func focusableVisuallyHidden() IsComponent {
 	return Div(
 		Text("Press Tab inside this example."),
 		VisuallyHidden(A(Text("Jump to the footer")).Href("#footer")).Focusable(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }

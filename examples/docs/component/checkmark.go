@@ -51,7 +51,7 @@ func checkmarkVariants() IsComponent {
 		checkmarkRow(Checkmark().VariantSubtle(), Checkmark().VariantSubtle().Checked(), Checkmark().VariantSubtle().Indeterminate()),
 		checkmarkRow(Checkmark().VariantPlain(), Checkmark().VariantPlain().Checked(), Checkmark().VariantPlain().Indeterminate()),
 		checkmarkRow(Checkmark().VariantInverted(), Checkmark().VariantInverted().Checked(), Checkmark().VariantInverted().Indeterminate()),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func checkmarkSizes() IsComponent {
@@ -86,7 +86,7 @@ func checkmarkWithNativeCheckbox() IsComponent {
 		checkmarkChoice("Email me updates", HtmlInput().Type(CheckboxInputType).Checked()),
 		checkmarkChoice("Text me updates", HtmlInput().Type(CheckboxInputType)),
 		checkmarkChoice("Call me (unavailable)", HtmlInput().Type(CheckboxInputType).Disabled()),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 // checkmarkChoice labels a native checkbox, hidden from sight and drawn
@@ -99,5 +99,5 @@ func checkmarkChoice(label string, checkbox IsComponent) IsComponent {
 
 // checkmarkRow lines checkmarks up.
 func checkmarkRow(marks ...IsElement) *HtmlElement {
-	return Div(marks...).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	return Div(marks...).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }

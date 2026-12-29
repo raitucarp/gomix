@@ -34,10 +34,10 @@ func basicPortal() IsComponent {
 
 func portalContainer() IsComponent {
 	return Div(
-		Div(Text("The container:")).Element().Id("portal-target").Style(Grid(), Gap(2), Px(3), Py(3), Border(), RoundedMd()),
+		Div(Text("The container:")).Element().Id("portal-target").Style(CssGrid(), Gap(2), Px(3), Py(3), Border(), RoundedMd()),
 		Text("Written here, rendered above."),
 		Portal(Strong(Text("Moved into the container."))).Container("#portal-target"),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func portalOutOfClipping() IsComponent {

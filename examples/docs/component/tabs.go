@@ -56,7 +56,7 @@ func tabsVariants() IsComponent {
 		settings("enclosed-tabs").VariantEnclosed(),
 		settings("outline-tabs").VariantOutline(),
 		settings("plain-tabs").VariantPlain(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func tabsSizes() IsComponent {
@@ -64,7 +64,7 @@ func tabsSizes() IsComponent {
 		settings("small-tabs").SizeSmall(),
 		settings("medium-tabs").SizeMedium(),
 		settings("large-tabs").SizeLarge(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func indicatorTabs() IsComponent {
@@ -89,7 +89,7 @@ func indicatorTabs() IsComponent {
 			TabsContent("activity", Text("No activity this week.")),
 			TabsContent("settings", Text("Notifications are on.")),
 		).ID("enclosed-indicator-tabs").VariantEnclosed(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func fittedTabs() IsComponent {
@@ -129,7 +129,7 @@ func tabsPalettes() IsComponent {
 		settings("blue-tabs").PaletteBlue(),
 		settings("green-tabs").VariantSubtle().PaletteGreen(),
 		settings("pink-tabs").VariantEnclosed().PalettePink(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 // settings is the tabs the examples above restyle; each copy on a page

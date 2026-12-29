@@ -32,7 +32,7 @@ func spinnerSizes() IsComponent {
 		Spinner().SizeMedium(),
 		Spinner().SizeLarge(),
 		Spinner().SizeExtraLarge(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
 
 func spinnerPalettes() IsComponent {
@@ -41,7 +41,7 @@ func spinnerPalettes() IsComponent {
 		Spinner().PaletteGreen(),
 		Spinner().PaletteRed(),
 		Spinner().PalettePurple(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
 
 func inheritedSpinner() IsComponent {

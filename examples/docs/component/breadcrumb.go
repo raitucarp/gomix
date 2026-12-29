@@ -43,7 +43,7 @@ func breadcrumbVariants() IsComponent {
 	return Div(
 		trail().VariantPlain(),
 		trail().VariantUnderlined(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func breadcrumbSizes() IsComponent {
@@ -51,7 +51,7 @@ func breadcrumbSizes() IsComponent {
 		trail().SizeSmall(),
 		trail().SizeMedium(),
 		trail().SizeLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func breadcrumbSeparator() IsComponent {
@@ -59,7 +59,7 @@ func breadcrumbSeparator() IsComponent {
 		trail().Separator(Text("/")),
 		trail().Separator(Text("·")),
 		trail().Separator(Text("→")),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func longBreadcrumb() IsComponent {
@@ -81,7 +81,7 @@ func breadcrumbEntries() IsComponent {
 			BreadcrumbCurrentLink(Text("Notifications")),
 		).PaletteBlue(),
 		trail().VariantUnderlined().PaletteGreen(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 // trail is the breadcrumb the examples above restyle.

@@ -35,7 +35,7 @@ func closeButtonVariants() IsComponent {
 		CloseButton().VariantSubtle(),
 		CloseButton().VariantOutline(),
 		CloseButton().VariantSolid(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func closeButtonSizes() IsComponent {
@@ -44,7 +44,7 @@ func closeButtonSizes() IsComponent {
 		CloseButton().SizeSmall(),
 		CloseButton().SizeMedium(),
 		CloseButton().SizeLarge(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func closeButtonInDialog() IsComponent {
@@ -54,7 +54,7 @@ func closeButtonInDialog() IsComponent {
 			Div(
 				Strong(Text("Settings")),
 				CloseButton().Label("Close settings").CommandFor("close-button-dialog").CommandClose(),
-			).Element().Style(Flex(), ItemsCenter(), JustifyBetween(), Gap(8)),
+			).Element().Style(CssFlex(), ItemsCenter(), JustifyBetween(), Gap(8)),
 		).Element().Id("close-button-dialog"),
 	)
 }

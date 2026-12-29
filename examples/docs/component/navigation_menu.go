@@ -71,7 +71,7 @@ func navigationMenuVariants() IsComponent {
 		siteMenu().ID("subtle-menu").VariantSubtle(),
 		siteMenu().ID("solid-menu").VariantSolid(),
 		siteMenu().ID("plain-menu").VariantPlain(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func navigationMenuSizes() IsComponent {
@@ -79,7 +79,7 @@ func navigationMenuSizes() IsComponent {
 		siteMenu().ID("small-menu").SizeSmall(),
 		siteMenu().ID("medium-menu").SizeMedium(),
 		siteMenu().ID("large-menu").SizeLarge(),
-	).Element().Style(Grid(), Gap(6))
+	).Element().Style(CssGrid(), Gap(6))
 }
 
 func verticalNavigationMenu() IsComponent {

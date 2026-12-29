@@ -88,7 +88,7 @@ func formatByteFileList() IsComponent {
 		Span(Text("report.pdf")), FormatByte(2480000).Tabular(),
 		Span(Text("photo.jpg")), FormatByte(812000).Tabular(),
 		Span(Text("backup.zip")), FormatByte(15400000000).Tabular(),
-	).Element().Style(Grid(), GridCols(2), Gap(1), JustifyItemsStart())
+	).Element().Style(CssGrid(), GridCols(2), Gap(1), JustifyItemsStart())
 }
 
 func formatByteRefresh() IsComponent {
@@ -100,5 +100,5 @@ func formatByteRefresh() IsComponent {
 
 // formatByteList stacks formatted sizes.
 func formatByteList(sizes ...IsElement) *HtmlElement {
-	return Div(sizes...).Element().Style(Grid(), Gap(1))
+	return Div(sizes...).Element().Style(CssGrid(), Gap(1))
 }

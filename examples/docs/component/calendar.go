@@ -66,7 +66,7 @@ func localeCalendars() IsComponent {
 		Calendar("german").Month(2026, time.March).Locale(CalendarGerman).SizeSmall(),
 		Calendar("japanese").Month(2026, time.March).Locale(CalendarJapanese).SizeSmall(),
 		Calendar("saturday").Month(2026, time.March).FirstDayOfWeek(time.Saturday).HideOutsideDays().SizeSmall(),
-	).Element().Style(Flex(), FlexWrap(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
 }
 
 func calendarVariants() IsComponent {
@@ -74,7 +74,7 @@ func calendarVariants() IsComponent {
 		weekCalendar("solid").VariantSolid(),
 		weekCalendar("subtle").VariantSubtle(),
 		weekCalendar("outline").VariantOutline(),
-	).Element().Style(Flex(), FlexWrap(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
 }
 
 func calendarSizes() IsComponent {
@@ -82,7 +82,7 @@ func calendarSizes() IsComponent {
 		weekCalendar("small").SizeSmall(),
 		weekCalendar("medium").SizeMedium(),
 		weekCalendar("large").SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
 }
 
 // weekCalendar is the calendar the examples above restyle; name keeps

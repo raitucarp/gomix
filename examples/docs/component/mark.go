@@ -30,7 +30,7 @@ func markVariants() IsComponent {
 		StyledText(Text("Solid: "), Mark(Text("fills the background")).VariantSolid()),
 		StyledText(Text("Text only: "), Mark(Text("colours the letters")).VariantTextOnly()),
 		StyledText(Text("Plain: "), Mark(Text("keeps the text as it is")).VariantPlain()),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func markPalettes() IsComponent {

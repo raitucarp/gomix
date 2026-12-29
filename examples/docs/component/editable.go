@@ -80,7 +80,7 @@ func editableSizes() IsComponent {
 		Editable(EditablePreview(), EditableInput(), EditableControl(EditableEditTrigger())).DefaultValue("Small").SizeSmall(),
 		Editable(EditablePreview(), EditableInput(), EditableControl(EditableEditTrigger())).DefaultValue("Medium").SizeMedium(),
 		Editable(EditablePreview(), EditableInput(), EditableControl(EditableEditTrigger())).DefaultValue("Large").SizeLarge(),
-	).Element().Style(Grid(), Gap(3), MaxWSm())
+	).Element().Style(CssGrid(), Gap(3), MaxWSm())
 }
 
 func editableStates() IsComponent {
@@ -88,5 +88,5 @@ func editableStates() IsComponent {
 		Editable(EditablePreview(), EditableInput()).DefaultValue("Too long a name for this field").Invalid(),
 		Editable(EditablePreview(), EditableInput()).DefaultValue("Disabled").Disabled(),
 		Editable(EditablePreview(), EditableInput()).DefaultValue("Read only").ReadOnly(),
-	).Element().Style(Grid(), Gap(3), MaxWSm())
+	).Element().Style(CssGrid(), Gap(3), MaxWSm())
 }

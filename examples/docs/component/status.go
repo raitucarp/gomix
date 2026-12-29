@@ -31,7 +31,7 @@ func statusPalettes() IsComponent {
 		Status(Text("Down")).PaletteRed(),
 		Status(Text("Paused")).PaletteGray(),
 		Status(Text("Deploying")).PaletteBlue(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }
 
 func statusSizes() IsComponent {
@@ -39,5 +39,5 @@ func statusSizes() IsComponent {
 		Status(Text("Small")).SizeSmall().PaletteGreen(),
 		Status(Text("Medium")).SizeMedium().PaletteGreen(),
 		Status(Text("Large")).SizeLarge().PaletteGreen(),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }

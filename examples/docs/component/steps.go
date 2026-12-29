@@ -54,7 +54,7 @@ func interactiveSteps() IsComponent {
 		Div(
 			StepsPrevTrigger(Text("Back")),
 			StepsNextTrigger(Text("Next")),
-		).Element().Style(Flex(), Gap(2)),
+		).Element().Style(CssFlex(), Gap(2)),
 	)
 }
 
@@ -62,7 +62,7 @@ func stepsVariants() IsComponent {
 	return Div(
 		checkout().DefaultStep(1).VariantSolid(),
 		checkout().DefaultStep(1).VariantSubtle(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func stepsSizes() IsComponent {
@@ -70,7 +70,7 @@ func stepsSizes() IsComponent {
 		checkout().DefaultStep(1).SizeSmall(),
 		checkout().DefaultStep(1).SizeMedium(),
 		checkout().DefaultStep(1).SizeLarge(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func verticalSteps() IsComponent {
@@ -102,7 +102,7 @@ func stepsPalettes() IsComponent {
 		checkout().DefaultStep(2).PaletteBlue(),
 		checkout().DefaultStep(2).PaletteGreen(),
 		checkout().DefaultStep(2).VariantSubtle().PalettePurple(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 // checkout is the steps the examples above restyle.

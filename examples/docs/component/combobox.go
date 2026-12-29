@@ -93,7 +93,7 @@ func comboboxVariants() IsComponent {
 		fruitCombobox("outline").VariantOutline(),
 		fruitCombobox("subtle").VariantSubtle(),
 		fruitCombobox("flushed").VariantFlushed(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func comboboxSizes() IsComponent {
@@ -102,7 +102,7 @@ func comboboxSizes() IsComponent {
 		fruitCombobox("small").SizeSmall(),
 		fruitCombobox("medium").SizeMedium(),
 		fruitCombobox("large").SizeLarge(),
-	).Element().Style(Grid(), GridCols(4), Gap(6))
+	).Element().Style(CssGrid(), GridCols(4), Gap(6))
 }
 
 // fruitCombobox is the combobox the examples above restyle; name keeps

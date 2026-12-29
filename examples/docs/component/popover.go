@@ -60,7 +60,7 @@ func popoverPlacements() IsComponent {
 		placedPopover("popover-right", "Right").PlacementRight(),
 		placedPopover("popover-bottom-start", "Bottom start").PlacementBottomStart(),
 		placedPopover("popover-top-end", "Top end").PlacementTopEnd(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3), Py(12), JustifyCenter())
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3), Py(12), JustifyCenter())
 }
 
 func popoverSizes() IsComponent {
@@ -69,7 +69,7 @@ func popoverSizes() IsComponent {
 		placedPopover("popover-small", "Small").SizeSmall(),
 		placedPopover("popover-medium", "Medium").SizeMedium(),
 		placedPopover("popover-large", "Large").SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func formPopover() IsComponent {
@@ -82,7 +82,7 @@ func formPopover() IsComponent {
 					Span(
 						Span(Text("Name")),
 						Input().Name("file-name").Value("report.pdf"),
-					).Element().Style(Grid(), Gap(1)),
+					).Element().Style(CssGrid(), Gap(1)),
 				),
 			),
 			PopoverCloseTrigger(),

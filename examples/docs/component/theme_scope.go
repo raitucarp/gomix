@@ -36,7 +36,7 @@ func paletteThemeScope() IsComponent {
 		ThemeScope(themeScopeSample("Teal")).PaletteTeal(),
 		ThemeScope(themeScopeSample("Pink")).PalettePink(),
 		ThemeScope(themeScopeSample("Orange")).PaletteOrange(),
-	).Element().Style(Grid(), GridCols(3), Gap(3))
+	).Element().Style(CssGrid(), GridCols(3), Gap(3))
 }
 
 func paletteAndSchemeThemeScope() IsComponent {
@@ -64,6 +64,6 @@ func themeScopeSample(title string) IsComponent {
 			Checkmark().Checked().VariantSubtle(),
 			Radiomark().Checked(),
 			HtmlInput().Type(CheckboxInputType).Checked(),
-		).Element().Style(Flex(), ItemsCenter(), Gap(3)),
-	).Element().Style(Grid(), Gap(3), Px(4), Py(4), Border(), BorderColor(TokenBorder), RoundedMd())
+		).Element().Style(CssFlex(), ItemsCenter(), Gap(3)),
+	).Element().Style(CssGrid(), Gap(3), Px(4), Py(4), Border(), BorderColor(TokenBorder), RoundedMd())
 }

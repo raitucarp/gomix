@@ -48,7 +48,7 @@ func themeSegmentedControl() IsComponent {
 			SegmentedControlItem("dark", Text("Dark")),
 			SegmentedControlItem("system", Text("System")),
 		).Name("theme").Label("Appearance").DefaultValue("system").SizeSmall(),
-	).Element().Style(Flex(), ItemsCenter(), JustifyBetween(), Gap(4), MaxWMd(), TextSm())
+	).Element().Style(CssFlex(), ItemsCenter(), JustifyBetween(), Gap(4), MaxWMd(), TextSm())
 }
 
 func segmentedControlSizes() IsComponent {
@@ -57,7 +57,7 @@ func segmentedControlSizes() IsComponent {
 		viewSwitch().SizeSmall(),
 		viewSwitch().SizeMedium(),
 		viewSwitch().SizeLarge(),
-	).Element().Style(Grid(), JustifyItemsStart(), Gap(4))
+	).Element().Style(CssGrid(), JustifyItemsStart(), Gap(4))
 }
 
 func verticalSegmentedControl() IsComponent {

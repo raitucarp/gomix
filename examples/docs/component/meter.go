@@ -38,7 +38,7 @@ func meterRanges() IsComponent {
 		Meter(MeterLabel(Text("Good")), MeterValueText()).Value(20).Low(60).High(85).Optimum(10),
 		Meter(MeterLabel(Text("Getting full")), MeterValueText()).Value(70).Low(60).High(85).Optimum(10),
 		Meter(MeterLabel(Text("Almost full")), MeterValueText()).Value(95).Low(60).High(85).Optimum(10),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func meterSizes() IsComponent {
@@ -46,7 +46,7 @@ func meterSizes() IsComponent {
 		Meter().Value(40).SizeSmall().AriaLabel("Small"),
 		Meter().Value(60).SizeMedium().AriaLabel("Medium"),
 		Meter().Value(80).SizeLarge().AriaLabel("Large"),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func customMeter() IsComponent {

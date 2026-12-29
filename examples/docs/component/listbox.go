@@ -86,7 +86,7 @@ func listboxVariants() IsComponent {
 		fruitListbox("subtle").VariantSubtle(),
 		fruitListbox("solid").VariantSolid(),
 		fruitListbox("plain").VariantPlain(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func listboxSizes() IsComponent {
@@ -94,7 +94,7 @@ func listboxSizes() IsComponent {
 		fruitListbox("small").SizeSmall(),
 		fruitListbox("medium").SizeMedium(),
 		fruitListbox("large").SizeLarge(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 // fruitListbox is the listbox the examples above restyle; name keeps each one's

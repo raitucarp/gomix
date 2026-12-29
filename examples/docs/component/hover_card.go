@@ -40,7 +40,7 @@ func basicHoverCard() IsComponent {
 				Div(
 					Strong(Text("Ada Lovelace")),
 					Div(Text("Writes about engines and numbers. 1,815 followers.")),
-				).Element().Style(Grid(), Gap(1)),
+				).Element().Style(CssGrid(), Gap(1)),
 			),
 		),
 		Text(", 10 December."),
@@ -53,14 +53,14 @@ func hoverCardPlacements() IsComponent {
 		profileCard("card-right", "Right").PlacementRight(),
 		profileCard("card-bottom", "Bottom").PlacementBottom(),
 		profileCard("card-left", "Left").PlacementLeft(),
-	).Element().Style(Flex(), FlexWrap(), Gap(6), Py(16), JustifyCenter())
+	).Element().Style(CssFlex(), FlexWrap(), Gap(6), Py(16), JustifyCenter())
 }
 
 func hoverCardDelays() IsComponent {
 	return Div(
 		profileCard("card-quick", "Quick").OpenDelay(100*time.Millisecond).CloseDelay(100*time.Millisecond),
 		profileCard("card-slow", "Slow").OpenDelay(1500*time.Millisecond),
-	).Element().Style(Flex(), Gap(6))
+	).Element().Style(CssFlex(), Gap(6))
 }
 
 // profileCard is the hover card the placement and delay examples show.

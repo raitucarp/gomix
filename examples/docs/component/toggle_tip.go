@@ -42,7 +42,7 @@ func labelledToggleTip() IsComponent {
 			ToggleTipTrigger().Label("About two-factor authentication"),
 			ToggleTipContent(Text("Sign-ins need a code from your phone as well as your password.")),
 		).PlacementRight().ShowArrow(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(2))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(2))
 }
 
 func toggleTipSizes() IsComponent {
@@ -51,7 +51,7 @@ func toggleTipSizes() IsComponent {
 		ToggleTip("tip-small", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the small size, which fits a sentence or two."))).SizeSmall(),
 		ToggleTip("tip-medium", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the medium size, which fits a sentence or two."))).SizeMedium(),
 		ToggleTip("tip-large", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the large size, for a longer explanation of a setting."))).SizeLarge(),
-	).Element().Style(Flex(), Gap(4))
+	).Element().Style(CssFlex(), Gap(4))
 }
 
 func textToggleTip() IsComponent {

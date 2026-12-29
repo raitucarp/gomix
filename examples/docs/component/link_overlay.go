@@ -32,7 +32,7 @@ func articleCard() IsComponent {
 		StyledText(Text("Every component now draws its colours from Radix scales, in light and dark.")),
 		StyledText(Text("By "), Link(Text("the gomix team")).Href("#team").VariantUnderlined()).SizeSmall(),
 	).Article().Element().Style(
-		Grid(), Gap(2), MaxW(112), CssP(5),
+		CssGrid(), Gap(2), MaxW(112), CssP(5),
 		Border(), BorderColor(TokenBorder), RoundedLg(),
 		Hover(BgColor(TokenBgSubtle)),
 	)
@@ -43,11 +43,11 @@ func cardList() IsComponent {
 		return LinkOverlayBox(
 			Heading(LinkOverlay(Text(title)).Href(address)).SizeMedium(),
 			StyledText(Text(summary)).SizeSmall().ToneMuted(),
-		).Element().Style(Grid(), Gap(1), CssP(4), Border(), BorderColor(TokenBorder), RoundedLg(), Hover(BorderColor(TokenBorderEmphasized)))
+		).Element().Style(CssGrid(), Gap(1), CssP(4), Border(), BorderColor(TokenBorder), RoundedLg(), Hover(BorderColor(TokenBorderEmphasized)))
 	}
 	return Div(
 		card("Quick start", "Install gomix and serve your first page.", "#quick-start"),
 		card("Styling", "Utilities that compile to scoped CSS.", "#styling"),
 		card("Recipes", "The default look of every component.", "#recipes"),
-	).Element().Style(Grid(), Gap(3), Md(GridCols(3)))
+	).Element().Style(CssGrid(), Gap(3), Md(GridCols(3)))
 }

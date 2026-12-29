@@ -50,7 +50,7 @@ func paginationVariants() IsComponent {
 		Pagination(90).Page(4).VariantSolid(),
 		Pagination(90).Page(4).VariantOutline(),
 		Pagination(90).Page(4).VariantSubtle(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func paginationSizes() IsComponent {
@@ -58,14 +58,14 @@ func paginationSizes() IsComponent {
 		Pagination(90).Page(4).SizeSmall(),
 		Pagination(90).Page(4).SizeMedium(),
 		Pagination(90).Page(4).SizeLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func widePagination() IsComponent {
 	return Div(
 		Pagination(500).Page(25).SiblingCount(2),
 		Pagination(500).Page(25).BoundaryCount(2),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func compactPagination() IsComponent {
@@ -77,5 +77,5 @@ func paginationPalettes() IsComponent {
 		Pagination(60).Page(2).PaletteBlue(),
 		Pagination(60).Page(2).PaletteGreen(),
 		Pagination(60).Page(2).VariantSubtle().PalettePink(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }

@@ -55,7 +55,7 @@ func toastTypes() IsComponent {
 		ToastTrigger(Button(Text("Warning")).VariantOutline(), Toast("Storage almost full").TypeWarning()),
 		ToastTrigger(Button(Text("Error")).VariantOutline(), Toast("Upload failed").Description("The file is too large.").TypeError()),
 		ToastTrigger(Button(Text("Loading")).VariantOutline(), Toast("Uploading…").TypeLoading().Closable()),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func toastWithAction() IsComponent {

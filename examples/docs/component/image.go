@@ -35,7 +35,7 @@ func imageAspectRatios() IsComponent {
 		Image("https://picsum.photos/id/1025/400/400", "A pug in a blanket").AspectRatioSquare(),
 		Image("https://picsum.photos/id/1025/400/400", "A pug in a blanket").AspectRatioLandscape(),
 		Image("https://picsum.photos/id/1025/400/400", "A pug in a blanket").AspectRatioVideo(),
-	).Element().Style(Grid(), GridCols(3), ItemsStart(), Gap(4))
+	).Element().Style(CssGrid(), GridCols(3), ItemsStart(), Gap(4))
 }
 
 func imageFits() IsComponent {
@@ -43,7 +43,7 @@ func imageFits() IsComponent {
 		Image("https://picsum.photos/id/1062/400/600", "A dog in a scarf").AspectRatioSquare().FitCover(),
 		Image("https://picsum.photos/id/1062/400/600", "A dog in a scarf").AspectRatioSquare().FitContain(),
 		Image("https://picsum.photos/id/1062/400/600", "A dog in a scarf").AspectRatioSquare().FitFill(),
-	).Element().Style(Grid(), GridCols(3), Gap(4))
+	).Element().Style(CssGrid(), GridCols(3), Gap(4))
 }
 
 func imageShapes() IsComponent {
@@ -51,14 +51,14 @@ func imageShapes() IsComponent {
 		Image("https://picsum.photos/id/1074/300/300", "A lioness").AspectRatioSquare().ShapeSquare(),
 		Image("https://picsum.photos/id/1074/300/300", "A lioness").AspectRatioSquare().ShapeRounded(),
 		Image("https://picsum.photos/id/1074/300/300", "A lioness").AspectRatioSquare().ShapeCircle(),
-	).Element().Style(Grid(), GridCols(3), Gap(4), MaxW(128))
+	).Element().Style(CssGrid(), GridCols(3), Gap(4), MaxW(128))
 }
 
 func imageFallback() IsComponent {
 	return Div(
 		Image("/missing-picture.jpg", "A picture that is missing").AspectRatioLandscape().ShapeRounded().Fallback(),
 		Image("/missing-picture.jpg", "A picture that is missing").AspectRatioLandscape().ShapeRounded().Fallback(Text("No picture yet")),
-	).Element().Style(Grid(), GridCols(2), Gap(4))
+	).Element().Style(CssGrid(), GridCols(2), Gap(4))
 }
 
 func responsiveImage() IsComponent {

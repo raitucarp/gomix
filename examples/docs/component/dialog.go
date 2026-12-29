@@ -68,7 +68,7 @@ func dialogSizes() IsComponent {
 		sizedDialog("dialog-extra-large", "Extra large").SizeExtraLarge(),
 		sizedDialog("dialog-cover", "Cover").SizeCover(),
 		sizedDialog("dialog-full", "Full").SizeFull(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func centredDialog() IsComponent {
@@ -88,7 +88,7 @@ func dialogScrollBehaviors() IsComponent {
 	return Div(
 		longDialog("scroll-inside", "Scroll inside").ScrollBehaviorInside(),
 		longDialog("scroll-outside", "Scroll outside").ScrollBehaviorOutside(),
-	).Element().Style(Flex(), FlexWrap(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
 }
 
 func alertDialog() IsComponent {
@@ -158,7 +158,7 @@ func longDialog(identifier string, label string) *DialogRootComponent {
 		DialogBackdrop(),
 		DialogContent(
 			DialogHeader(DialogTitle(Text("Terms of service"))),
-			DialogBody(paragraphs...).Element().Style(Grid(), Gap(3)),
+			DialogBody(paragraphs...).Element().Style(CssGrid(), Gap(3)),
 			DialogFooter(DialogActionTrigger(Text("Agree")).VariantSolid()),
 			DialogCloseTrigger(),
 		),

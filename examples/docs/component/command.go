@@ -71,7 +71,7 @@ func commandVariants() IsComponent {
 		shortPalette("outline").VariantOutline(),
 		shortPalette("elevated").VariantElevated(),
 		shortPalette("plain").VariantPlain(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 func commandSizes() IsComponent {
@@ -79,7 +79,7 @@ func commandSizes() IsComponent {
 		shortPalette("small").SizeSmall(),
 		shortPalette("medium").SizeMedium(),
 		shortPalette("large").SizeLarge(),
-	).Element().Style(Grid(), GridCols(3), Gap(6))
+	).Element().Style(CssGrid(), GridCols(3), Gap(6))
 }
 
 // shortPalette is the palette the examples above restyle; name keeps each

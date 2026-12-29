@@ -53,7 +53,7 @@ func nativeSelectVariants() IsComponent {
 		fruitSelect().VariantSubtle(),
 		fruitSelect().VariantPlain(),
 		fruitSelect().VariantGhost(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func nativeSelectSizes() IsComponent {
@@ -63,7 +63,7 @@ func nativeSelectSizes() IsComponent {
 		fruitSelect().SizeMedium(),
 		fruitSelect().SizeLarge(),
 		fruitSelect().SizeExtraLarge(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func nativeSelectOptionGroups() IsComponent {
@@ -85,7 +85,7 @@ func nativeSelectStates() IsComponent {
 		fruitSelect().Required(),
 		fruitSelect().Invalid(),
 		fruitSelect().DefaultValue("mango").Disabled(),
-	).Element().Style(Grid(), Gap(4))
+	).Element().Style(CssGrid(), Gap(4))
 }
 
 func nativeSelectInField() IsComponent {

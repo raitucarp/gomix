@@ -126,7 +126,7 @@ func formatNumberTabular() IsComponent {
 	return Div(
 		FormatNumber(111.11).Tabular(),
 		FormatNumber(999.99).Tabular(),
-	).Element().Style(Grid(), JustifyItemsEnd(), Gap(1))
+	).Element().Style(CssGrid(), JustifyItemsEnd(), Gap(1))
 }
 
 func formatNumberRefresh() IsComponent {
@@ -138,5 +138,5 @@ func formatNumberRefresh() IsComponent {
 
 // formatNumberList stacks formatted numbers.
 func formatNumberList(numbers ...IsElement) *HtmlElement {
-	return Div(numbers...).Element().Style(Grid(), Gap(1))
+	return Div(numbers...).Element().Style(CssGrid(), Gap(1))
 }

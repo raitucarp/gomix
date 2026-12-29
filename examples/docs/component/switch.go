@@ -39,7 +39,7 @@ func switchVariants() IsComponent {
 	return Div(
 		Switch(Text("Solid")).VariantSolid().Checked(),
 		Switch(Text("Raised")).VariantRaised().Checked(),
-	).Element().Style(Flex(), FlexWrap(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
 }
 
 func switchSizes() IsComponent {
@@ -48,7 +48,7 @@ func switchSizes() IsComponent {
 		Switch(Text("Small")).SizeSmall().Checked(),
 		Switch(Text("Medium")).SizeMedium().Checked(),
 		Switch(Text("Large")).SizeLarge().Checked(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(8))
 }
 
 func switchPalettes() IsComponent {
@@ -57,7 +57,7 @@ func switchPalettes() IsComponent {
 		Switch(Text("Green")).PaletteGreen().Checked(),
 		Switch(Text("Red")).PaletteRed().Checked(),
 		Switch(Text("Purple")).PalettePurple().Checked(),
-	).Element().Style(Flex(), FlexWrap(), Gap(8))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
 }
 
 func switchStates() IsComponent {
@@ -66,7 +66,7 @@ func switchStates() IsComponent {
 		Switch(Text("Read-only")).ReadOnly().Checked(),
 		Switch(Text("Disabled")).Disabled(),
 		Switch(Text("Disabled and on")).Disabled().Checked(),
-	).Element().Style(Grid(), Gap(3))
+	).Element().Style(CssGrid(), Gap(3))
 }
 
 func switchSettings() IsComponent {

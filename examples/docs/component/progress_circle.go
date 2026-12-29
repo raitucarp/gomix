@@ -50,7 +50,7 @@ func progressCircleSizes() IsComponent {
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeMedium().AriaLabel("Medium"),
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeLarge().AriaLabel("Large"),
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeExtraLarge().AriaLabel("Extra large"),
-	).Element().Style(Flex(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
 
 func progressCirclePalettes() IsComponent {
@@ -58,5 +58,5 @@ func progressCirclePalettes() IsComponent {
 		ProgressCircle().Value(30).PaletteRed().Rounded().AriaLabel("Red"),
 		ProgressCircle().Value(55).PaletteOrange().Rounded().AriaLabel("Orange"),
 		ProgressCircle().Value(80).PaletteTeal().Rounded().AriaLabel("Teal"),
-	).Element().Style(Flex(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

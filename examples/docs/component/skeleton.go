@@ -34,9 +34,9 @@ func skeletonCard() IsComponent {
 		Div(
 			SkeletonCircle().SizeLarge(),
 			SkeletonText(2).Element().Style(Grow()),
-		).Element().Style(Flex(), ItemsCenter(), Gap(4)),
+		).Element().Style(CssFlex(), ItemsCenter(), Gap(4)),
 		Skeleton().Element().Style(H(40)),
-	).Element().Style(Grid(), Gap(4), MaxW(96))
+	).Element().Style(CssGrid(), Gap(4), MaxW(96))
 }
 
 func skeletonAroundContent() IsComponent {
@@ -52,7 +52,7 @@ func skeletonVariants() IsComponent {
 		SkeletonText(2).VariantPulse(),
 		SkeletonText(2).VariantShine(),
 		SkeletonText(2).VariantStill(),
-	).Element().Style(Grid(), Gap(6), MaxW(96))
+	).Element().Style(CssGrid(), Gap(6), MaxW(96))
 }
 
 func skeletonCircleSizes() IsComponent {
@@ -62,5 +62,5 @@ func skeletonCircleSizes() IsComponent {
 		SkeletonCircle().SizeMedium(),
 		SkeletonCircle().SizeLarge(),
 		SkeletonCircle().SizeExtraLarge(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(4))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

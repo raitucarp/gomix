@@ -68,7 +68,7 @@ func clipboardSizes() IsComponent {
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Small"), ClipboardTrigger())).SizeSmall(),
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Medium"), ClipboardTrigger())).SizeMedium(),
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Large"), ClipboardTrigger())).SizeLarge(),
-	).Element().Style(Grid(), Gap(3), MaxW(96))
+	).Element().Style(CssGrid(), Gap(3), MaxW(96))
 }
 
 func clipboardTimeout() IsComponent {

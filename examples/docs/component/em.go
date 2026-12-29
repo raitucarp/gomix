@@ -27,5 +27,5 @@ func emChangingMeaning() IsComponent {
 		StyledText(Em(Text("Static")), Text(" pages need no server.")),
 		StyledText(Text("Static pages need "), Em(Text("no")), Text(" server.")),
 		StyledText(Text("Static pages need no "), Em(Text("server")), Text(".")),
-	).Element().Style(Grid(), Gap(2))
+	).Element().Style(CssGrid(), Gap(2))
 }

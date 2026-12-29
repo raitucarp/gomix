@@ -79,5 +79,5 @@ func proseSizes() IsComponent {
 		Prose(sample("Medium")...).SizeMedium(),
 		Prose(sample("Large")...).SizeLarge(),
 		Prose(sample("Extra large")...).SizeExtraLarge(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }

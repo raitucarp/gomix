@@ -54,7 +54,7 @@ func radioVariants() IsComponent {
 		shippingSpeeds("shipping-solid").VariantSolid(),
 		shippingSpeeds("shipping-outline").VariantOutline(),
 		shippingSpeeds("shipping-subtle").VariantSubtle(),
-	).Element().Style(Flex(), FlexWrap(), Gap(10))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
 }
 
 func radioSizes() IsComponent {
@@ -63,7 +63,7 @@ func radioSizes() IsComponent {
 		shippingSpeeds("shipping-small").SizeSmall(),
 		shippingSpeeds("shipping-medium").SizeMedium(),
 		shippingSpeeds("shipping-large").SizeLarge(),
-	).Element().Style(Flex(), FlexWrap(), Gap(10))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
 }
 
 func horizontalRadioGroup() IsComponent {
@@ -87,7 +87,7 @@ func radioGroupStates() IsComponent {
 		shippingSpeeds("shipping-invalid").Invalid(),
 		shippingSpeeds("shipping-read-only").ReadOnly(),
 		shippingSpeeds("shipping-disabled").Disabled(),
-	).Element().Style(Flex(), FlexWrap(), Gap(10))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
 }
 
 func radioGroupInField() IsComponent {

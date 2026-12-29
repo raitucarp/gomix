@@ -5,17 +5,22 @@ package component
 import (
 	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
+	absolute_center "github.com/raitucarp/gomix/components/absolute_center"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
 	alert "github.com/raitucarp/gomix/components/alert"
+	aspect_ratio "github.com/raitucarp/gomix/components/aspect_ratio"
 	avatar "github.com/raitucarp/gomix/components/avatar"
 	badge "github.com/raitucarp/gomix/components/badge"
+	bleed "github.com/raitucarp/gomix/components/bleed"
 	blockquote "github.com/raitucarp/gomix/components/blockquote"
+	box "github.com/raitucarp/gomix/components/box"
 	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
 	button "github.com/raitucarp/gomix/components/button"
 	calendar "github.com/raitucarp/gomix/components/calendar"
 	card "github.com/raitucarp/gomix/components/card"
 	carousel "github.com/raitucarp/gomix/components/carousel"
+	center "github.com/raitucarp/gomix/components/center"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
 	checkmark "github.com/raitucarp/gomix/components/checkmark"
@@ -29,6 +34,7 @@ import (
 	color_swatch "github.com/raitucarp/gomix/components/color_swatch"
 	combobox "github.com/raitucarp/gomix/components/combobox"
 	command "github.com/raitucarp/gomix/components/command"
+	container "github.com/raitucarp/gomix/components/container"
 	data_list "github.com/raitucarp/gomix/components/data_list"
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
@@ -41,13 +47,18 @@ import (
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
 	file_upload "github.com/raitucarp/gomix/components/file_upload"
+	flex "github.com/raitucarp/gomix/components/flex"
+	float "github.com/raitucarp/gomix/components/float"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
 	formatnumber "github.com/raitucarp/gomix/components/format_number"
+	grid "github.com/raitucarp/gomix/components/grid"
+	group "github.com/raitucarp/gomix/components/group"
 	heading "github.com/raitucarp/gomix/components/heading"
 	highlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
+	hstack "github.com/raitucarp/gomix/components/hstack"
 	icon "github.com/raitucarp/gomix/components/icon"
 	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
@@ -78,13 +89,18 @@ import (
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
 	radiomark "github.com/raitucarp/gomix/components/radiomark"
 	rating "github.com/raitucarp/gomix/components/rating"
+	scroll_area "github.com/raitucarp/gomix/components/scroll_area"
 	segmented_control "github.com/raitucarp/gomix/components/segmented_control"
 	selectbox "github.com/raitucarp/gomix/components/select"
+	separator "github.com/raitucarp/gomix/components/separator"
 	show "github.com/raitucarp/gomix/components/show"
+	simple_grid "github.com/raitucarp/gomix/components/simple_grid"
 	skeleton "github.com/raitucarp/gomix/components/skeleton"
 	skipnav "github.com/raitucarp/gomix/components/skip_nav"
 	slider "github.com/raitucarp/gomix/components/slider"
 	spinner "github.com/raitucarp/gomix/components/spinner"
+	splitter "github.com/raitucarp/gomix/components/splitter"
+	stack "github.com/raitucarp/gomix/components/stack"
 	stat "github.com/raitucarp/gomix/components/stat"
 	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
@@ -100,12 +116,15 @@ import (
 	toast "github.com/raitucarp/gomix/components/toast"
 	toggle "github.com/raitucarp/gomix/components/toggle"
 	toggle_tip "github.com/raitucarp/gomix/components/toggle_tip"
+	toolbar "github.com/raitucarp/gomix/components/toolbar"
 	tooltip "github.com/raitucarp/gomix/components/tooltip"
 	tour "github.com/raitucarp/gomix/components/tour"
 	treeview "github.com/raitucarp/gomix/components/tree_view"
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
+	vstack "github.com/raitucarp/gomix/components/vstack"
+	wrap "github.com/raitucarp/gomix/components/wrap"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
 	lu "github.com/raitucarp/gomix/icons/lucide"
@@ -130,6 +149,8 @@ type (
 	Comp                               = components.Comp
 	IsComponent                        = components.IsComponent
 	PageStyler                         = components.PageStyler
+	AbsoluteCenterAxis                 = absolute_center.Axis
+	AbsoluteCenterRootComponent        = absolute_center.RootComponent
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
 	AccordionRootComponent             = accordion.RootComponent
@@ -148,6 +169,8 @@ type (
 	AlertStatus                        = alert.Status
 	AlertTitleComponent                = alert.TitleComponent
 	AlertVariant                       = alert.Variant
+	AspectRatioRatio                   = aspect_ratio.Ratio
+	AspectRatioRootComponent           = aspect_ratio.RootComponent
 	AvatarGroupComponent               = avatar.GroupComponent
 	AvatarRootComponent                = avatar.RootComponent
 	AvatarShape                        = avatar.Shape
@@ -158,12 +181,15 @@ type (
 	BadgeRootComponent                 = badge.RootComponent
 	BadgeSize                          = badge.Size
 	BadgeVariant                       = badge.Variant
+	BleedRootComponent                 = bleed.RootComponent
 	BlockquoteAlignment                = blockquote.Alignment
 	BlockquoteCaptionComponent         = blockquote.CaptionComponent
 	BlockquoteContentComponent         = blockquote.ContentComponent
 	BlockquoteIconComponent            = blockquote.IconComponent
 	BlockquoteRootComponent            = blockquote.RootComponent
 	BlockquoteVariant                  = blockquote.Variant
+	BoxRootComponent                   = box.RootComponent
+	BoxTag                             = box.Tag
 	BreadcrumbItemComponent            = breadcrumb.ItemComponent
 	BreadcrumbRootComponent            = breadcrumb.RootComponent
 	BreadcrumbSize                     = breadcrumb.Size
@@ -189,6 +215,7 @@ type (
 	CardVariant                        = card.Variant
 	CarouselItemComponent              = carousel.ItemComponent
 	CarouselRootComponent              = carousel.RootComponent
+	CenterRootComponent                = center.RootComponent
 	CheckboxGroupComponent             = checkbox.GroupComponent
 	CheckboxRootComponent              = checkbox.RootComponent
 	CheckboxSize                       = checkbox.Size
@@ -251,6 +278,8 @@ type (
 	CommandSeparatorComponent          = command.SeparatorComponent
 	CommandSize                        = command.Size
 	CommandVariant                     = command.Variant
+	ContainerRootComponent             = container.RootComponent
+	ContainerSize                      = container.Size
 	DataListItemComponent              = data_list.ItemComponent
 	DataListItemLabelComponent         = data_list.ItemLabelComponent
 	DataListItemValueComponent         = data_list.ItemValueComponent
@@ -333,6 +362,12 @@ type (
 	FileUploadLabelComponent           = file_upload.LabelComponent
 	FileUploadRootComponent            = file_upload.RootComponent
 	FileUploadTriggerComponent         = file_upload.TriggerComponent
+	FlexAlign                          = flex.Align
+	FlexDirection                      = flex.Direction
+	FlexJustify                        = flex.Justify
+	FlexRootComponent                  = flex.RootComponent
+	FloatPlacement                     = float.Placement
+	FloatRootComponent                 = float.RootComponent
 	FloatingPanelBodyComponent         = floating_panel.BodyComponent
 	FloatingPanelCloseTriggerComponent = floating_panel.CloseTriggerComponent
 	FloatingPanelContentComponent      = floating_panel.ContentComponent
@@ -363,6 +398,11 @@ type (
 	FormatNumberSignDisplay            = formatnumber.SignDisplay
 	FormatNumberUnit                   = formatnumber.Unit
 	FormatNumberUnitDisplay            = formatnumber.UnitDisplay
+	GridAlign                          = grid.Align
+	GridAutoFlow                       = grid.AutoFlow
+	GridItemComponent                  = grid.ItemComponent
+	GridRootComponent                  = grid.RootComponent
+	GroupRootComponent                 = group.RootComponent
 	HeadingLevel                       = heading.Level
 	HeadingRootComponent               = heading.RootComponent
 	HeadingSize                        = heading.Size
@@ -514,6 +554,10 @@ type (
 	RadiomarkVariant                   = radiomark.Variant
 	RatingRootComponent                = rating.RootComponent
 	RatingSize                         = rating.Size
+	ScrollAreaAxis                     = scroll_area.Axis
+	ScrollAreaRootComponent            = scroll_area.RootComponent
+	ScrollAreaSize                     = scroll_area.Size
+	ScrollAreaVariant                  = scroll_area.Variant
 	SegmentedControlItemComponent      = segmented_control.ItemComponent
 	SegmentedControlRootComponent      = segmented_control.RootComponent
 	SegmentedControlSize               = segmented_control.Size
@@ -523,10 +567,14 @@ type (
 	SelectRootComponent                = selectbox.RootComponent
 	SelectSize                         = selectbox.Size
 	SelectVariant                      = selectbox.Variant
+	SeparatorRootComponent             = separator.RootComponent
+	SeparatorSize                      = separator.Size
+	SeparatorVariant                   = separator.Variant
 	ShowRootComponent                  = show.RootComponent
 	ShowScopeComponent                 = show.ScopeComponent
 	ShowState                          = show.State
 	ShowToggleComponent                = show.ToggleComponent
+	SimpleGridRootComponent            = simple_grid.RootComponent
 	SkeletonCircleComponent            = skeleton.CircleComponent
 	SkeletonRootComponent              = skeleton.RootComponent
 	SkeletonSize                       = skeleton.Size
@@ -539,6 +587,13 @@ type (
 	SliderVariant                      = slider.Variant
 	SpinnerRootComponent               = spinner.RootComponent
 	SpinnerSize                        = spinner.Size
+	SplitterPanelComponent             = splitter.PanelComponent
+	SplitterResizeTriggerComponent     = splitter.ResizeTriggerComponent
+	SplitterRootComponent              = splitter.RootComponent
+	StackAlign                         = stack.Align
+	StackDirection                     = stack.Direction
+	StackJustify                       = stack.Justify
+	StackRootComponent                 = stack.RootComponent
 	StatGroupComponent                 = stat.GroupComponent
 	StatHelpTextComponent              = stat.HelpTextComponent
 	StatIndicatorComponent             = stat.IndicatorComponent
@@ -622,6 +677,14 @@ type (
 	ToggleTipRootComponent             = toggle_tip.RootComponent
 	ToggleTipSize                      = toggle_tip.Size
 	ToggleTipTriggerComponent          = toggle_tip.TriggerComponent
+	ToolbarButtonComponent             = toolbar.ButtonComponent
+	ToolbarGroupComponent              = toolbar.GroupComponent
+	ToolbarItemComponent               = toolbar.ItemComponent
+	ToolbarLinkComponent               = toolbar.LinkComponent
+	ToolbarRootComponent               = toolbar.RootComponent
+	ToolbarSeparatorComponent          = toolbar.SeparatorComponent
+	ToolbarSize                        = toolbar.Size
+	ToolbarVariant                     = toolbar.Variant
 	TooltipContentComponent            = tooltip.ContentComponent
 	TooltipRootComponent               = tooltip.RootComponent
 	TooltipTriggerComponent            = tooltip.TriggerComponent
@@ -649,6 +712,10 @@ type (
 	VariantKey                         = ui.VariantKey
 	ForEachComponent[T any]            = utility.ForEachComponent[T]
 	VisuallyHiddenRootComponent        = visuallyhidden.RootComponent
+	WrapAlign                          = wrap.Align
+	WrapItemComponent                  = wrap.ItemComponent
+	WrapJustify                        = wrap.Justify
+	WrapRootComponent                  = wrap.RootComponent
 	AnchorRel                          = element.AnchorRel
 	AnchorTarget                       = element.AnchorTarget
 	AreaShape                          = element.AreaShape
@@ -731,6 +798,9 @@ const (
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
+	AbsoluteCenterAxisBoth                          = absolute_center.AxisBoth
+	AbsoluteCenterAxisHorizontal                    = absolute_center.AxisHorizontal
+	AbsoluteCenterAxisVertical                      = absolute_center.AxisVertical
 	AccordionEnclosed                               = accordion.Enclosed
 	AccordionOutline                                = accordion.Outline
 	AccordionPlain                                  = accordion.Plain
@@ -759,6 +829,12 @@ const (
 	AlertStatusWarning                              = alert.StatusWarning
 	AlertSubtle                                     = alert.Subtle
 	AlertSurface                                    = alert.Surface
+	AspectRatioRatioGolden                          = aspect_ratio.RatioGolden
+	AspectRatioRatioLandscape                       = aspect_ratio.RatioLandscape
+	AspectRatioRatioPortrait                        = aspect_ratio.RatioPortrait
+	AspectRatioRatioSquare                          = aspect_ratio.RatioSquare
+	AspectRatioRatioUltrawide                       = aspect_ratio.RatioUltrawide
+	AspectRatioRatioWide                            = aspect_ratio.RatioWide
 	AvatarOutline                                   = avatar.Outline
 	AvatarShapeFull                                 = avatar.ShapeFull
 	AvatarShapeRounded                              = avatar.ShapeRounded
@@ -805,6 +881,15 @@ const (
 	BlockquotePlain                                 = blockquote.Plain
 	BlockquoteSolid                                 = blockquote.Solid
 	BlockquoteSubtle                                = blockquote.Subtle
+	BoxArticle                                      = box.Article
+	BoxDivision                                     = box.Division
+	BoxFooter                                       = box.Footer
+	BoxHeader                                       = box.Header
+	BoxInline                                       = box.Inline
+	BoxMain                                         = box.Main
+	BoxNavigation                                   = box.Navigation
+	BoxSection                                      = box.Section
+	BoxSidebar                                      = box.Sidebar
 	BreadcrumbPlain                                 = breadcrumb.Plain
 	BreadcrumbSizeLarge                             = breadcrumb.SizeLarge
 	BreadcrumbSizeLg                                = breadcrumb.SizeLg
@@ -1011,6 +1096,14 @@ const (
 	CommandSizeMedium                               = command.SizeMedium
 	CommandSizeSm                                   = command.SizeSm
 	CommandSizeSmall                                = command.SizeSmall
+	ContainerSizeExtraLarge                         = container.SizeExtraLarge
+	ContainerSizeLarge                              = container.SizeLarge
+	ContainerSizeLg                                 = container.SizeLg
+	ContainerSizeMd                                 = container.SizeMd
+	ContainerSizeMedium                             = container.SizeMedium
+	ContainerSizeSm                                 = container.SizeSm
+	ContainerSizeSmall                              = container.SizeSmall
+	ContainerSizeXl                                 = container.SizeXl
 	DataListBold                                    = data_list.Bold
 	DataListSizeLarge                               = data_list.SizeLarge
 	DataListSizeLg                                  = data_list.SizeLg
@@ -1139,6 +1232,30 @@ const (
 	FieldsetSizeSmall                               = fieldset.SizeSmall
 	FileUploadCaptureEnvironment                    = file_upload.CaptureEnvironment
 	FileUploadCaptureUser                           = file_upload.CaptureUser
+	FlexAlignBaseline                               = flex.AlignBaseline
+	FlexAlignCenter                                 = flex.AlignCenter
+	FlexAlignEnd                                    = flex.AlignEnd
+	FlexAlignStart                                  = flex.AlignStart
+	FlexAlignStretch                                = flex.AlignStretch
+	FlexAround                                      = flex.Around
+	FlexBetween                                     = flex.Between
+	FlexCenter                                      = flex.Center
+	FlexDirectionColumn                             = flex.DirectionColumn
+	FlexDirectionColumnReverse                      = flex.DirectionColumnReverse
+	FlexDirectionRow                                = flex.DirectionRow
+	FlexDirectionRowReverse                         = flex.DirectionRowReverse
+	FlexEnd                                         = flex.End
+	FlexEvenly                                      = flex.Evenly
+	FlexStart                                       = flex.Start
+	FloatPlacementBottomCenter                      = float.PlacementBottomCenter
+	FloatPlacementBottomEnd                         = float.PlacementBottomEnd
+	FloatPlacementBottomStart                       = float.PlacementBottomStart
+	FloatPlacementMiddleCenter                      = float.PlacementMiddleCenter
+	FloatPlacementMiddleEnd                         = float.PlacementMiddleEnd
+	FloatPlacementMiddleStart                       = float.PlacementMiddleStart
+	FloatPlacementTopCenter                         = float.PlacementTopCenter
+	FloatPlacementTopEnd                            = float.PlacementTopEnd
+	FloatPlacementTopStart                          = float.PlacementTopStart
 	FloatingPanelSizeMd                             = floating_panel.SizeMd
 	FloatingPanelSizeMedium                         = floating_panel.SizeMedium
 	FloatingPanelSizeSm                             = floating_panel.SizeSm
@@ -1246,6 +1363,16 @@ const (
 	FormatNumberUnitDisplayNarrow                   = formatnumber.UnitDisplayNarrow
 	FormatNumberUnitDisplayShort                    = formatnumber.UnitDisplayShort
 	FormatNumberUnitedStatesDollar                  = formatnumber.UnitedStatesDollar
+	GridAlignBaseline                               = grid.AlignBaseline
+	GridAlignCenter                                 = grid.AlignCenter
+	GridAlignEnd                                    = grid.AlignEnd
+	GridAlignStart                                  = grid.AlignStart
+	GridAlignStretch                                = grid.AlignStretch
+	GridAutoFlowColumn                              = grid.AutoFlowColumn
+	GridAutoFlowColumnDense                         = grid.AutoFlowColumnDense
+	GridAutoFlowDense                               = grid.AutoFlowDense
+	GridAutoFlowRow                                 = grid.AutoFlowRow
+	GridAutoFlowRowDense                            = grid.AutoFlowRowDense
 	HeadingLevel1                                   = heading.Level1
 	HeadingLevel2                                   = heading.Level2
 	HeadingLevel3                                   = heading.Level3
@@ -1639,6 +1766,15 @@ const (
 	RatingSizeSm                                    = rating.SizeSm
 	RatingSizeSmall                                 = rating.SizeSmall
 	RatingSizeXs                                    = rating.SizeXs
+	ScrollAreaAlways                                = scroll_area.Always
+	ScrollAreaAxisBoth                              = scroll_area.AxisBoth
+	ScrollAreaAxisHorizontal                        = scroll_area.AxisHorizontal
+	ScrollAreaAxisVertical                          = scroll_area.AxisVertical
+	ScrollAreaOnHover                               = scroll_area.OnHover
+	ScrollAreaSizeMd                                = scroll_area.SizeMd
+	ScrollAreaSizeMedium                            = scroll_area.SizeMedium
+	ScrollAreaSizeSm                                = scroll_area.SizeSm
+	ScrollAreaSizeSmall                             = scroll_area.SizeSmall
 	SegmentedControlSizeExtraSmall                  = segmented_control.SizeExtraSmall
 	SegmentedControlSizeLarge                       = segmented_control.SizeLarge
 	SegmentedControlSizeLg                          = segmented_control.SizeLg
@@ -1658,6 +1794,17 @@ const (
 	SelectSizeSmall                                 = selectbox.SizeSmall
 	SelectSizeXs                                    = selectbox.SizeXs
 	SelectSubtle                                    = selectbox.Subtle
+	SeparatorDashed                                 = separator.Dashed
+	SeparatorDotted                                 = separator.Dotted
+	SeparatorSizeExtraSmall                         = separator.SizeExtraSmall
+	SeparatorSizeLarge                              = separator.SizeLarge
+	SeparatorSizeLg                                 = separator.SizeLg
+	SeparatorSizeMd                                 = separator.SizeMd
+	SeparatorSizeMedium                             = separator.SizeMedium
+	SeparatorSizeSm                                 = separator.SizeSm
+	SeparatorSizeSmall                              = separator.SizeSmall
+	SeparatorSizeXs                                 = separator.SizeXs
+	SeparatorSolid                                  = separator.Solid
 	SkeletonPulse                                   = skeleton.Pulse
 	SkeletonShine                                   = skeleton.Shine
 	SkeletonSizeExtraLarge                          = skeleton.SizeExtraLarge
@@ -1691,6 +1838,21 @@ const (
 	SpinnerSizeSmall                                = spinner.SizeSmall
 	SpinnerSizeXl                                   = spinner.SizeXl
 	SpinnerSizeXs                                   = spinner.SizeXs
+	StackAlignBaseline                              = stack.AlignBaseline
+	StackAlignCenter                                = stack.AlignCenter
+	StackAlignEnd                                   = stack.AlignEnd
+	StackAlignStart                                 = stack.AlignStart
+	StackAlignStretch                               = stack.AlignStretch
+	StackAround                                     = stack.Around
+	StackBetween                                    = stack.Between
+	StackCenter                                     = stack.Center
+	StackDirectionColumn                            = stack.DirectionColumn
+	StackDirectionColumnReverse                     = stack.DirectionColumnReverse
+	StackDirectionRow                               = stack.DirectionRow
+	StackDirectionRowReverse                        = stack.DirectionRowReverse
+	StackEnd                                        = stack.End
+	StackEvenly                                     = stack.Evenly
+	StackStart                                      = stack.Start
 	StatSizeLarge                                   = stat.SizeLarge
 	StatSizeLg                                      = stat.SizeLg
 	StatSizeMd                                      = stat.SizeMd
@@ -1859,6 +2021,15 @@ const (
 	ToggleTipSizeSm                                 = toggle_tip.SizeSm
 	ToggleTipSizeSmall                              = toggle_tip.SizeSmall
 	ToggleTipSizeXs                                 = toggle_tip.SizeXs
+	ToolbarOutline                                  = toolbar.Outline
+	ToolbarPlain                                    = toolbar.Plain
+	ToolbarSizeLarge                                = toolbar.SizeLarge
+	ToolbarSizeLg                                   = toolbar.SizeLg
+	ToolbarSizeMd                                   = toolbar.SizeMd
+	ToolbarSizeMedium                               = toolbar.SizeMedium
+	ToolbarSizeSm                                   = toolbar.SizeSm
+	ToolbarSizeSmall                                = toolbar.SizeSmall
+	ToolbarSubtle                                   = toolbar.Subtle
 	TourPlacementBottom                             = tour.PlacementBottom
 	TourPlacementBottomEnd                          = tour.PlacementBottomEnd
 	TourPlacementBottomStart                        = tour.PlacementBottomStart
@@ -2014,6 +2185,17 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	WrapAlignBaseline                               = wrap.AlignBaseline
+	WrapAlignCenter                                 = wrap.AlignCenter
+	WrapAlignEnd                                    = wrap.AlignEnd
+	WrapAlignStart                                  = wrap.AlignStart
+	WrapAlignStretch                                = wrap.AlignStretch
+	WrapAround                                      = wrap.Around
+	WrapBetween                                     = wrap.Between
+	WrapCenter                                      = wrap.Center
+	WrapEnd                                         = wrap.End
+	WrapEvenly                                      = wrap.Evenly
+	WrapStart                                       = wrap.Start
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -2498,6 +2680,7 @@ var (
 	PageStyles                        = components.PageStyles
 	RegisterPageStyler                = components.RegisterPageStyler
 	Render                            = components.Render
+	AbsoluteCenter                    = absolute_center.Root
 	Accordion                         = accordion.Root
 	AccordionContent                  = accordion.Content
 	AccordionItem                     = accordion.Item
@@ -2510,14 +2693,17 @@ var (
 	Alert                             = alert.Root
 	AlertDescription                  = alert.Description
 	AlertTitle                        = alert.Title
+	AspectRatio                       = aspect_ratio.Root
 	Avatar                            = avatar.Root
 	AvatarGroup                       = avatar.Group
 	AvatarInitials                    = avatar.Initials
 	Badge                             = badge.Root
+	Bleed                             = bleed.Root
 	Blockquote                        = blockquote.Root
 	BlockquoteCaption                 = blockquote.Caption
 	BlockquoteContent                 = blockquote.Content
 	BlockquoteIcon                    = blockquote.Icon
+	Box                               = box.Root
 	Breadcrumb                        = breadcrumb.Root
 	BreadcrumbCurrentLink             = breadcrumb.CurrentLink
 	BreadcrumbEllipsis                = breadcrumb.Ellipsis
@@ -2541,6 +2727,7 @@ var (
 	CardTitle                         = card.Title
 	Carousel                          = carousel.Root
 	CarouselItem                      = carousel.Item
+	Center                            = center.Root
 	Checkbox                          = checkbox.Root
 	CheckboxGroup                     = checkbox.Group
 	CheckboxCard                      = checkbox_card.Root
@@ -2575,6 +2762,7 @@ var (
 	CommandModal                      = command.Modal
 	CommandModalTrigger               = command.ModalTrigger
 	CommandSeparator                  = command.Separator
+	Container                         = container.Root
 	DataList                          = data_list.Root
 	DataListItem                      = data_list.Item
 	DataListItemLabel                 = data_list.ItemLabel
@@ -2636,6 +2824,8 @@ var (
 	FileUploadItemGroup               = file_upload.ItemGroup
 	FileUploadLabel                   = file_upload.Label
 	FileUploadTrigger                 = file_upload.Trigger
+	Flex                              = flex.Root
+	Float                             = float.Root
 	FloatingPanel                     = floating_panel.Root
 	FloatingPanelBody                 = floating_panel.Body
 	FloatingPanelCloseTrigger         = floating_panel.CloseTrigger
@@ -2648,12 +2838,16 @@ var (
 	FormatByte                        = formatbyte.Root
 	FormatDate                        = formatdate.Root
 	FormatNumber                      = formatnumber.Root
+	Grid                              = grid.Root
+	GridItem                          = grid.Item
+	Group                             = group.Root
 	Heading                           = heading.Root
 	Highlight                         = highlight.Root
 	HoverCard                         = hover_card.Root
 	HoverCardArrow                    = hover_card.Arrow
 	HoverCardContent                  = hover_card.Content
 	HoverCardTrigger                  = hover_card.Trigger
+	HStack                            = hstack.Root
 	Icon                              = icon.Root
 	IconGlyph                         = icon.Glyph
 	IconButton                        = icon_button.Root
@@ -2734,14 +2928,17 @@ var (
 	RadioCardLabel                    = radio_card.Label
 	Radiomark                         = radiomark.Root
 	Rating                            = rating.Root
+	ScrollArea                        = scroll_area.Root
 	SegmentedControl                  = segmented_control.Root
 	SegmentedControlItem              = segmented_control.Item
 	Select                            = selectbox.Root
 	SelectItem                        = selectbox.Item
 	SelectItemGroup                   = selectbox.ItemGroup
+	Separator                         = separator.Root
 	Show                              = show.Root
 	ShowScope                         = show.Scope
 	ShowToggle                        = show.Toggle
+	SimpleGrid                        = simple_grid.Root
 	Skeleton                          = skeleton.Root
 	SkeletonCircle                    = skeleton.Circle
 	SkeletonText                      = skeleton.Text
@@ -2749,6 +2946,10 @@ var (
 	SkipNavContent                    = skipnav.Content
 	Slider                            = slider.Root
 	Spinner                           = spinner.Root
+	Splitter                          = splitter.Root
+	SplitterPanel                     = splitter.Panel
+	SplitterResizeTrigger             = splitter.ResizeTrigger
+	Stack                             = stack.Root
 	Stat                              = stat.Root
 	StatDownIndicator                 = stat.DownIndicator
 	StatGroup                         = stat.Group
@@ -2804,6 +3005,12 @@ var (
 	ToggleTip                         = toggle_tip.Root
 	ToggleTipContent                  = toggle_tip.Content
 	ToggleTipTrigger                  = toggle_tip.Trigger
+	Toolbar                           = toolbar.Root
+	ToolbarButton                     = toolbar.Button
+	ToolbarGroup                      = toolbar.Group
+	ToolbarItem                       = toolbar.Item
+	ToolbarLink                       = toolbar.Link
+	ToolbarSeparator                  = toolbar.Separator
 	Tooltip                           = tooltip.Root
 	TooltipContent                    = tooltip.Content
 	TooltipTrigger                    = tooltip.Trigger
@@ -2850,6 +3057,9 @@ var (
 	Slot                              = utility.Slot
 	VisuallyHidden                    = visuallyhidden.Root
 	VisuallyHiddenOf                  = visuallyhidden.Of
+	VStack                            = vstack.Root
+	Wrap                              = wrap.Root
+	WrapItem                          = wrap.Item
 	A                                 = element.A
 	Abbr                              = element.Abbr
 	Address                           = element.Address
@@ -6469,7 +6679,6 @@ var (
 	ColumnsSm                         = styles.ColumnsSm
 	ColumnsXl                         = styles.ColumnsXl
 	ColumnsXs                         = styles.ColumnsXs
-	Container                         = styles.Container
 	Container2xl                      = styles.Container2xl
 	Container2xs                      = styles.Container2xs
 	Container3xl                      = styles.Container3xl
@@ -6513,8 +6722,12 @@ var (
 	ContrastLess                      = styles.ContrastLess
 	ContrastMore                      = styles.ContrastMore
 	CssCol                            = styles.Col
+	CssContainer                      = styles.Container
 	CssContent                        = styles.Content
 	CssData                           = styles.Data
+	CssFlex                           = styles.Flex
+	CssGrid                           = styles.Grid
+	CssGroup                          = styles.Group
 	CssList                           = styles.List
 	CssListItem                       = styles.ListItem
 	CssP                              = styles.P
@@ -7151,7 +7364,6 @@ var (
 	FirstLine                         = styles.FirstLine
 	FirstOfType                       = styles.FirstOfType
 	Fixed                             = styles.Fixed
-	Flex                              = styles.Flex
 	FlexAuto                          = styles.FlexAuto
 	FlexBy                            = styles.FlexBy
 	FlexCol                           = styles.FlexCol
@@ -7207,8 +7419,8 @@ var (
 	GapY                              = styles.GapY
 	GapYBy                            = styles.GapYBy
 	Grayscale                         = styles.Grayscale
-	Grid                              = styles.Grid
 	GridCols                          = styles.GridCols
+	GridColsAutoFit                   = styles.GridColsAutoFit
 	GridColsBy                        = styles.GridColsBy
 	GridColsNone                      = styles.GridColsNone
 	GridColsSubgrid                   = styles.GridColsSubgrid
@@ -7221,7 +7433,6 @@ var (
 	GridRowsBy                        = styles.GridRowsBy
 	GridRowsNone                      = styles.GridRowsNone
 	GridRowsSubgrid                   = styles.GridRowsSubgrid
-	Group                             = styles.Group
 	Grow                              = styles.Grow
 	GrowNumber                        = styles.GrowNumber
 	GrowValue                         = styles.GrowValue
@@ -8592,6 +8803,15 @@ var (
 	ScrollPx                          = styles.ScrollPx
 	ScrollPy                          = styles.ScrollPy
 	ScrollSmooth                      = styles.ScrollSmooth
+	ScrollbarAuto                     = styles.ScrollbarAuto
+	ScrollbarColor                    = styles.ScrollbarColor
+	ScrollbarColorTransparent         = styles.ScrollbarColorTransparent
+	ScrollbarGutterAuto               = styles.ScrollbarGutterAuto
+	ScrollbarGutterStable             = styles.ScrollbarGutterStable
+	ScrollbarGutterStableBothEdges    = styles.ScrollbarGutterStableBothEdges
+	ScrollbarNone                     = styles.ScrollbarNone
+	ScrollbarThin                     = styles.ScrollbarThin
+	ScrollbarThumbColor               = styles.ScrollbarThumbColor
 	SelectAll                         = styles.SelectAll
 	SelectAuto                        = styles.SelectAuto
 	SelectNone                        = styles.SelectNone
@@ -9283,6 +9503,7 @@ var (
 	TranslateX                        = styles.TranslateX
 	TranslateXFull                    = styles.TranslateXFull
 	TranslateXPx                      = styles.TranslateXPx
+	TranslateXY                       = styles.TranslateXY
 	TranslateY                        = styles.TranslateY
 	TranslateYFull                    = styles.TranslateYFull
 	TranslateYPx                      = styles.TranslateYPx

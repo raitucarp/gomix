@@ -37,7 +37,7 @@ func iconButtonVariants() IsComponent {
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantSurface(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantOutline(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantGhost(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func iconButtonSizes() IsComponent {
@@ -47,14 +47,14 @@ func iconButtonSizes() IsComponent {
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeMedium(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeLarge(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeExtraLarge(),
-	).Element().Style(Flex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func iconButtonStates() IsComponent {
 	return Div(
 		IconButton("Upload", RenderGlyph(GlyphUpload)).Loading(),
 		IconButton("Upload", RenderGlyph(GlyphUpload)).VariantOutline().Disabled(),
-	).Element().Style(Flex(), ItemsCenter(), Gap(3))
+	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func iconButtonInvoker() IsComponent {

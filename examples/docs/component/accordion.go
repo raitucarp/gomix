@@ -50,7 +50,7 @@ func accordionVariants() IsComponent {
 		faq().VariantSubtle(),
 		faq().VariantEnclosed(),
 		faq().VariantPlain(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func accordionSizes() IsComponent {
@@ -58,7 +58,7 @@ func accordionSizes() IsComponent {
 		faq().SizeSmall(),
 		faq().SizeMedium(),
 		faq().SizeLarge(),
-	).Element().Style(Grid(), Gap(8))
+	).Element().Style(CssGrid(), Gap(8))
 }
 
 func multipleAccordion() IsComponent {

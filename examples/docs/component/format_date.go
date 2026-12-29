@@ -112,5 +112,5 @@ func formatDateRefresh() IsComponent {
 
 // formatDateList stacks formatted dates.
 func formatDateList(dates ...IsElement) *HtmlElement {
-	return Div(dates...).Element().Style(Grid(), Gap(1))
+	return Div(dates...).Element().Style(CssGrid(), Gap(1))
 }
