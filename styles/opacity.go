@@ -14,7 +14,7 @@ func opacityValue(val value.Value) string {
 	case *value.Unit[int], *value.Unit[float32], *value.Unit[float64]:
 		propValue = fmt.Sprintf("%#v%%", v)
 
-	case *value.CustomProperty:
+	default:
 		propValue = v.Value()
 	}
 

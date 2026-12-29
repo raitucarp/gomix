@@ -75,7 +75,7 @@ func Blur3xl() ApplyProp {
 func BlurNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): " ",
+			string(filterProp): "none",
 		}
 	}
 }

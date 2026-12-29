@@ -3,8 +3,6 @@ package styles
 import (
 	"fmt"
 	"maps"
-	"regexp"
-	"sort"
 	"strings"
 
 	"github.com/raitucarp/gomix/constants"
@@ -79,16 +77,13 @@ type atRules struct {
 	prop   Prop
 }
 
+// String renders the at-rule as a scoped property key; see routeScopedProps.
 func (r atRules) String() string {
-	return fmt.Sprintf("@%s (%s) | %s", r.name, strings.Join(r.params, ", "), r.prop)
+	return fmt.Sprintf("@%s (%s)%s%s", r.name, strings.Join(r.params, ", "), scopeSeparator, r.prop)
 }
 
 func mediaQueryProp(prop Prop, params ...string) atRules {
 	return atRules{name: "media", params: params, prop: prop}
-}
-
-func notLastChildProp(prop Prop) string {
-	return fmt.Sprintf("& > :not(:last-child) | %s", prop)
 }
 
 func CSSProperty(property string, value string) ApplyProp {
@@ -130,86 +125,20 @@ func ApplyStyle(styleTheme *theme.Theme, props ...ApplyProp) map[StyleVariant]Pr
 			allStyles[variant] = make(Props)
 		}
 
-		variantStyle := &Style{
-			props:   make(Props),
-			variant: variant,
-			theme:   defaultStyle.theme,
+		for key, value := range prop.GetProps() {
+			allStyles[variant][Prop(key)] = value
 		}
 
-		variantProps := p(variantStyle).GetProps()
-
-		for key, value := range variantProps {
-			variantStyle.addProp(Prop(key), value)
-		}
-
-		allStyles[variant] = variantStyle.props
 		if vChild, ok := prop.(*variantOf); ok {
-			if len(vChild.children) > 0 {
-				cv := combinedVariants(vChild)
-				maps.Copy(allStyles, cv)
+			for name, props := range combinedVariants(vChild) {
+				if allStyles[name] == nil {
+					allStyles[name] = make(Props)
+				}
+				maps.Copy(allStyles[name], props)
 			}
 		}
 	}
 
+	routeScopedProps(allStyles)
 	return allStyles
-}
-
-var ruleBracketsPattern = regexp.MustCompile(`\{(.*)\}`)
-var hasAtPattern = regexp.MustCompile(`@(.*)\((.*)\)`)
-var ruleCssPattern = regexp.MustCompile(`(?P<Rule>&(.*?)})`)
-
-func ExtractCSSFromStyle(variantClassMap map[string][]string, variantPropsMap map[string]map[string]string) []string {
-	css := []string{}
-
-	for variantName, classNames := range variantClassMap {
-		splittedVariant := strings.Split(variantName, ":")
-
-		var computedClassName string
-		var placeholder string = "& { %s }"
-		if len(splittedVariant) > 1 {
-			scope := []string{}
-			for _, v := range splittedVariant {
-				val := string(VariantNameOfAttr(v))
-				submatch := ruleCssPattern.FindAllStringSubmatch(val, -1)
-				if len(submatch) > 0 {
-					placeholder = submatch[0][0]
-				}
-				scope = append(scope, ruleBracketsPattern.ReplaceAllString(val, ""))
-			}
-			computedClassName = strings.Join(scope, " and ")
-			computedClassName = strings.ReplaceAll(computedClassName, " and @media", "and ")
-		} else {
-			val := string(VariantNameOfAttr(variantName))
-			submatch := ruleCssPattern.FindAllStringSubmatch(val, -1)
-			if len(submatch) > 0 {
-				placeholder = submatch[0][0]
-			}
-
-			computedClassName = ruleBracketsPattern.ReplaceAllString(string(VariantNameOfAttr(variantName)), "")
-		}
-
-		var classPlaceHolder []string
-		for _, className := range classNames {
-			p := strings.ReplaceAll(placeholder, "&", className)
-			p = fmt.Sprintf(p, variantPropsMap[variantName][className])
-			classPlaceHolder = append(classPlaceHolder, p)
-		}
-
-		var cssText string
-		if hasAtPattern.MatchString(computedClassName) {
-			cssText = fmt.Sprintf(`
-				%s {
-					%s
-				}
-			`, computedClassName, strings.Join(classPlaceHolder, "\n"))
-		} else {
-			cssText = strings.Join(classPlaceHolder, "\n")
-		}
-
-		css = append(css, cssText)
-	}
-
-	sort.Sort(sort.Reverse(sort.StringSlice(css)))
-
-	return css
 }

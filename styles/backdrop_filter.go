@@ -75,7 +75,7 @@ func BackdropBlur3xl() ApplyProp {
 func BackdropBlurNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(backdropFilterProp): " ",
+			string(backdropFilterProp): "none",
 		}
 	}
 }
