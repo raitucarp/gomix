@@ -41,9 +41,12 @@ var positionAreas = map[Placement]string{
 }
 
 // Anchor places content next to anchor at placement, giving anchor the id
-// anchorID. content becomes absolutely positioned. Browsers with CSS anchor positioning place it, flipping to the
-// other side when there is no room; elsewhere the gomixAnchor magic does.
-// content must be inside an Alpine scope.
+// anchorID. content becomes absolutely positioned, its inset and margin reset
+// so the popover defaults (inset: 0, margin: auto) do not pull it away.
+// Browsers with CSS anchor positioning place it, flipping to the other side
+// when there is no room; elsewhere the gomixAnchor magic does. content must
+// be inside an Alpine scope. Anchoring again, to change the placement,
+// replaces the earlier position rather than adding to it.
 func Anchor(anchor *element.HtmlElement, content *element.HtmlElement, anchorID string, placement Placement) {
 	area, ok := positionAreas[placement]
 	if !ok {
@@ -52,9 +55,10 @@ func Anchor(anchor *element.HtmlElement, content *element.HtmlElement, anchorID 
 	name := "--gomix-anchor-" + anchorID
 
 	anchor.AddAttribute("id", anchorID)
-	anchor.Style(styles.AnchorName(name))
-	content.Style(
+	restyle(anchor, styles.AnchorName(name))
+	restyle(content,
 		styles.Absolute(),
+		styles.InsetAuto(),
 		styles.M(0),
 		styles.PositionAnchor(name),
 		styles.PositionArea(area),
