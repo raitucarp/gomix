@@ -1,0 +1,65 @@
+package behavior
+
+import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
+// Placement is where an anchored element sits relative to its anchor.
+type Placement string
+
+const (
+	Top         Placement = "top"
+	TopStart    Placement = "top-start"
+	TopEnd      Placement = "top-end"
+	Bottom      Placement = "bottom"
+	BottomStart Placement = "bottom-start"
+	BottomEnd   Placement = "bottom-end"
+	Left        Placement = "left"
+	LeftStart   Placement = "left-start"
+	LeftEnd     Placement = "left-end"
+	Right       Placement = "right"
+	RightStart  Placement = "right-start"
+	RightEnd    Placement = "right-end"
+)
+
+// positionAreas maps each placement to its CSS position-area.
+var positionAreas = map[Placement]string{
+	Top:         "top",
+	TopStart:    "top span-right",
+	TopEnd:      "top span-left",
+	Bottom:      "bottom",
+	BottomStart: "bottom span-right",
+	BottomEnd:   "bottom span-left",
+	Left:        "left",
+	LeftStart:   "left span-bottom",
+	LeftEnd:     "left span-top",
+	Right:       "right",
+	RightStart:  "right span-bottom",
+	RightEnd:    "right span-top",
+}
+
+// Anchor places content next to anchor at placement, giving anchor the id
+// anchorID. content becomes absolutely positioned. Browsers with CSS anchor positioning place it, flipping to the
+// other side when there is no room; elsewhere the gomixAnchor magic does.
+// content must be inside an Alpine scope.
+func Anchor(anchor *element.HtmlElement, content *element.HtmlElement, anchorID string, placement Placement) {
+	area, ok := positionAreas[placement]
+	if !ok {
+		placement, area = Bottom, positionAreas[Bottom]
+	}
+	name := "--gomix-anchor-" + anchorID
+
+	anchor.AddAttribute("id", anchorID)
+	anchor.Style(styles.AnchorName(name))
+	content.Style(
+		styles.Absolute(),
+		styles.M(0),
+		styles.PositionAnchor(name),
+		styles.PositionArea(area),
+		styles.PositionTryFallbacks("flip-block", "flip-inline"),
+	)
+	content.AddAttribute("data-placement", string(placement))
+	alpinejs.Alpine(content).Init(anchorMagic.call(string(placement), anchorID))
+}

@@ -209,6 +209,7 @@ func (app *Application) resolvePages() (pages []*Page) {
 
 		p.addLayouts(layouts...)
 		p.addStylesheets(app.web.stylesheets...)
+		p.addResetStylesheets(app.web.resetStylesheets...)
 		p.addScripts(app.web.scripts...)
 		p.css = app.web.css + p.css
 		if p.theme == nil {

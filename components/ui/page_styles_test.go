@@ -1,0 +1,99 @@
+package ui
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme"
+)
+
+var accordion = NewRecipe("test-accordion",
+	RecipeBase(PartStyle("item", color("item"))),
+	RecipeVariant(KeyVariant, "enclosed", PartStyle("item", color("enclosed"))),
+	RecipeDefault(KeyVariant, "outline"),
+)
+
+// instance builds an accordion root with one item.
+func instance(variant string, children ...element.IsElement) (*element.HtmlElement, *element.HtmlElement) {
+	root := accordion.Part(element.Div().Element(), RootPart)
+	if variant != "" {
+		accordion.Set(root, KeyVariant, variant)
+	}
+	item := accordion.Part(element.Div().Element(), "item")
+	item.Children(children...)
+	root.Children(item)
+	return root, item
+}
+
+func TestPartMarksClassAndDefaults(t *testing.T) {
+	root, item := instance("")
+	if got := root.GetAttribute("class"); got != "gomix-test-accordion" {
+		t.Errorf("root class = %q", got)
+	}
+	if got := item.GetAttribute("class"); got != "gomix-test-accordion__item" {
+		t.Errorf("item class = %q", got)
+	}
+	if root.GetData("variant") != "outline" || root.GetData("scope") != "test-accordion" || root.GetData("part") != "root" {
+		t.Errorf("root attributes: %s", root.Render())
+	}
+}
+
+func TestPageStylesPropagatesVariants(t *testing.T) {
+	innerRoot, innerItem := instance("")
+	outerRoot, outerItem := instance("enclosed", innerRoot)
+
+	pageStyles(theme.Default, outerRoot.GetNode())
+
+	if got := outerItem.GetData("variant"); got != "enclosed" {
+		t.Errorf("outer item variant = %q, want enclosed", got)
+	}
+	if got := innerItem.GetData("variant"); got != "outline" {
+		t.Errorf("nested item variant = %q, want its own root's outline", got)
+	}
+}
+
+func TestPageStylesEmitsOnlyWhatIsUsed(t *testing.T) {
+	plain := element.Div().Element()
+	if got := pageStyles(theme.Default, plain.GetNode()); got != "" {
+		t.Errorf("page without recipes or palettes: got %q, want nothing", got)
+	}
+
+	root, _ := instance("")
+	page := element.Div().Element()
+	page.Children(root)
+	SetPalette(page, PaletteYellow)
+	out := pageStyles(theme.Default, page.GetNode())
+
+	assertValidCSS(t, components.LayerOrder+out)
+	assertOrder(t, out,
+		"@layer gomix.tokens{:root{",
+		"--gomix-bg:var(--color-white)",
+		"--gomix-palette-solid:var(--color-gray-700)",
+		`[data-palette="yellow"]{`,
+		"--gomix-palette-solid:var(--color-yellow-700)",
+		"--gomix-palette-contrast:var(--color-gray-950)",
+		"@media (prefers-color-scheme: dark){:root{",
+		"--gomix-bg:var(--color-gray-dark-25)",
+		"--gomix-palette-solid:var(--color-yellow-dark-700)",
+		"@layer gomix.recipes{",
+		".gomix-test-accordion__item{color:item}",
+	)
+	if strings.Contains(out, "test-order") || strings.Contains(out, `"blue"`) {
+		t.Errorf("unused recipes or palettes emitted:\n%s", out)
+	}
+}
+
+func TestPageStylesEmitsTokensUsedByElementStyles(t *testing.T) {
+	plain := element.Div().Element().Style(styles.Flex())
+	if css := pageStyles(theme.Default, plain.GetNode()); css != "" {
+		t.Fatalf("page without tokens got styles: %s", css)
+	}
+	themed := element.Div().Element().Style(styles.BgColor(TokenBg))
+	css := pageStyles(theme.Default, themed.GetNode())
+	if !strings.Contains(css, TokenBg.Property()+":") {
+		t.Errorf("token used by an element style was not defined: %s", css)
+	}
+}
