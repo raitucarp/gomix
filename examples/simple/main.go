@@ -1,81 +1,73 @@
 package main
 
-import (
-	"log"
-)
-
-func check(err error) {
-	if err != nil {
-		log.Fatal(err)
-	}
-}
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=addons/htmx,addons/modern-normalize,addons/google-fonts,icons/fontawesome-5,icons/ant-design-icons
 
 const (
-	homePath               = page_path("/")
-	blogPath               = page_path("/blog")
-	blogAboutPath          = page_path("/blog/about/{name}")
-	shopPath               = page_path("/shop")
-	blogArticleFramentPath = fragment_path("/blog/{permalink}")
+	homePath               = LocationPath("/")
+	blogPath               = LocationPath("/blog")
+	blogAboutPath          = LocationPath("/blog/about/{name}")
+	shopPath               = LocationPath("/shop")
+	blogArticleFramentPath = FragmentPath("/blog/{permalink}")
 )
 
 func main() {
-	app(
-		name("Simple App"),
-		features(
-			logger(),
+	App(
+		Name("Simple App"),
+		Features(
+			Logger(),
 		),
-		web(
-			layout(
+		Web(
+			Layout(
 				AppLayout(),
 			),
-			web_addons(
-				_htmx("2.0.7"),
-				_modern_normalize(),
-				usePlaywriteDeGrundFont().Install(),
+			WebAddons(
+				HtmxAddon("2.0.7"),
+				ModernNormalizeAddon(),
+				UseGoogleFontPlaywriteDeGrund().Install(),
 			),
 
-			fragment_at(blogArticleFramentPath,
-				fragment(BlogArticleFragment),
+			FragmentAt(blogArticleFramentPath,
+				FragmentComponent(BlogArticleFragment),
 			),
 
-			style_global(css{
-				"html": style(
-					bg_slate(900),
-					dark(
-						bg_slate(200),
+			StyleGlobal(CSS{
+				"html": Style(
+					BgSlate(900),
+					Dark(
+						BgSlate(200),
 					),
 				),
-				"div": style(
-					dark(
-						text_red(400),
-						hover(
-							text_blue(400),
+				"div": Style(
+					Dark(
+						TextRed(400),
+						Hover(
+							TextBlue(400),
 						),
 					),
 				),
 			}),
 
 			// page
-			page_at(homePath,
-				title_("Home Page"),
-				component(HomeLayout),
+			PageAt(homePath,
+				PageTitle("Home Page"),
+				PageComponent(HomeLayout),
 
-				page_at(blogPath,
-					title_("The New Blog"),
-					component(BlogHomePage),
+				PageAt(blogPath,
+					PageTitle("The New Blog"),
+					PageComponent(BlogHomePage),
 
-					page_at(blogAboutPath,
-						title_("Blog About"),
-						component(BlogAboutPage),
+					PageAt(blogAboutPath,
+						PageTitle("Blog About"),
+						PageComponent(BlogAboutPage),
 					),
 				),
 			),
-			page_at(shopPath,
-				title_("Shop Page"),
-				component(ShopLayout),
+			PageAt(shopPath,
+				PageTitle("Shop Page"),
+				PageComponent(ShopLayout),
 			),
 		),
-		port(8080),
+		Port(8080),
 	)
 
 }
