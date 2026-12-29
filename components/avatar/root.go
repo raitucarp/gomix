@@ -29,7 +29,8 @@ func Root(name string) *RootComponent {
 }
 
 // Image draws the picture at source over the initials, which keep showing
-// while it loads and if it fails to load. The picture loads lazily.
+// while it loads and if it fails to load: the avatar is then marked
+// data-state="error" and the picture hidden. The picture loads lazily.
 func (avatar *RootComponent) Image(source string) *RootComponent {
 	picture := Img(nil).Src(source).Alt("").Loading(LoadingLazy).Element()
 	picture.AddAttribute("decoding", "async")

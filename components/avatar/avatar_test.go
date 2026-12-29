@@ -146,3 +146,13 @@ func assertValidRecipe(t *testing.T, rules []string) {
 		}
 	}
 }
+
+func TestFailedPictureScriptIsEmbedded(t *testing.T) {
+	if _, err := scripts.ReadFile("scripts/avatar-image-error.js"); err != nil {
+		t.Error(err)
+	}
+	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	if !strings.Contains(all, `[data-state="error"]`) {
+		t.Errorf("recipe CSS does not hide a failed picture:\n%s", all)
+	}
+}
