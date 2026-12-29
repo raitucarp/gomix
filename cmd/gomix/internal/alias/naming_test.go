@@ -87,6 +87,29 @@ func TestResolveNames(t *testing.T) {
 	}
 }
 
+// TestIconPrefixIsNotDoubled checks icon names that start with the set's
+// prefix and a digit: bs.Bs0Circle is Bs0Circle, not BsBs0Circle.
+func TestIconPrefixIsNotDoubled(t *testing.T) {
+	bootstrap := &pkgInfo{ImportPath: Module + "/icons/bootstrap-icons", Name: "bs"}
+	remix := &pkgInfo{ImportPath: Module + "/icons/remix-icon", Name: "ri"}
+	var syms []*symbol
+	for _, name := range []string{"Bs0Circle", "Bs123", "BsAlarm", "BsAlarmFill", "BsApp", "BsArchive",
+		"BsArrowUp", "BsBag", "BsBell", "BsBook", "BsBox"} {
+		syms = append(syms, &symbol{pkg: bootstrap, name: name, kind: kindFunc})
+	}
+	for _, name := range []string{"Ri24HoursFill", "Ri4KLine", "RiAddFill", "RiAlarmFill", "RiAppsFill",
+		"RiBankFill", "RiBellFill", "RiBookFill", "RiBoxFill", "RiCakeFill"} {
+		syms = append(syms, &symbol{pkg: remix, name: name, kind: kindFunc})
+	}
+	res := &Result{Renamed: map[string]string{}}
+	out := resolveNames(syms, nil, res)
+	for _, s := range out {
+		if s.alias != s.name {
+			t.Errorf("%s -> %q, want %q", qualified(s), s.alias, s.name)
+		}
+	}
+}
+
 func TestOptionalPrefix(t *testing.T) {
 	icons := []string{"FaBrandAndroid", "FaBrandApple", "FaSolidHome", "FaRegularStar",
 		"FaBrandGithub", "FaSolidUser", "FaSolidCog", "FaRegularBell", "FaSolidX1", "FaBrandGo"}
@@ -95,6 +118,10 @@ func TestOptionalPrefix(t *testing.T) {
 	}
 	if got := optionalPrefix(&pkgInfo{Name: "modern_normalize"}, []string{"Addon", "AddonName"}); got != "ModernNormalize" {
 		t.Errorf("small package prefix = %q, want ModernNormalize", got)
+	}
+	numbered := []string{"Bs0Circle", "Bs123", "BsAlarm", "BsApp", "BsBag", "BsBell", "BsBook", "BsBox", "BsCart", "BsDash"}
+	if got := optionalPrefix(&pkgInfo{Name: "bootstrap"}, numbered); got != "Bs" {
+		t.Errorf("icon set prefix with numbered names = %q, want Bs", got)
 	}
 	if got := optionalPrefix(&pkgInfo{Name: "alpinejs", directive: "Alpine"}, icons); got != "Alpine" {
 		t.Errorf("directive prefix = %q, want Alpine", got)
