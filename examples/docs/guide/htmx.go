@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   11,
+		Order:   12,
 		Slug:    "htmx",
 		Title:   "htmx fragments",
 		Summary: "Fetch HTML from the server, or another page, and swap it in.",

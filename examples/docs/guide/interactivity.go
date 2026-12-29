@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   10,
+		Order:   11,
 		Slug:    "interactivity",
 		Title:   "Interactivity with Alpine.js",
 		Summary: "Add state and behaviour from Go, with the behaviour in JavaScript files.",

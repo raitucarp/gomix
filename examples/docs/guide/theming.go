@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section:    Guides,
-		Order:      4,
+		Order:      5,
 		Slug:       "theming",
 		Title:      "Theming and presets",
 		Summary:    "Themes, the Open Props preset, dark mode and palettes.",

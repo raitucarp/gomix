@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   8,
+		Order:   9,
 		Slug:    "icons",
 		Title:   "Icons",
 		Summary: "Choose an icon set, add it to an app, and use its icons in buttons, links and text.",

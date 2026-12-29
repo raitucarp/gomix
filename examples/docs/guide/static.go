@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   6,
+		Order:   7,
 		Slug:    "static-generation",
 		Title:   "Static generation and deployment",
 		Summary: "Write an app's pages to HTML files and publish them on any static host.",

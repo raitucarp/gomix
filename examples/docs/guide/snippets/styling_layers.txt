@@ -1,0 +1,19 @@
+/* The order of the layers, before any other rule. */
+@layer gomix.reset, gomix.tokens, gomix.recipes;
+
+/* The reset stylesheet, imported into the first layer. */
+@import url("https://cdn.jsdelivr.net/npm/modern-normalize/modern-normalize.min.css") layer(gomix.reset);
+
+/* The theme's semantic tokens, with a dark value for each. */
+@layer gomix.tokens {
+  :root { --gomix-bg: var(--color-white); --gomix-fg: var(--color-gray-950); }
+}
+
+/* The recipes of the components this page uses, once each. */
+@layer gomix.recipes {
+  .gomix-badge { display: inline-flex; border-radius: var(--radius-sm); }
+}
+
+/* Utility rules, outside every layer: one per distinct style. */
+.css-0488af62 { padding-inline: calc(var(--spacing) * 6); border-radius: var(--radius-lg); }
+@media (hover: hover) { .css-0488af62:hover { border-color: var(--gomix-border-emphasized); } }

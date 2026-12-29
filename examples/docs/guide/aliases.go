@@ -5,7 +5,7 @@ import "strconv"
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   5,
+		Order:   6,
 		Slug:    "aliases-and-shortcuts",
 		Title:   "Aliases and shortcuts in depth",
 		Summary: "Every flag and naming rule of gomix alias and gomix shortcuts.",

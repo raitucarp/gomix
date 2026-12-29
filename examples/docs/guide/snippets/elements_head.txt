@@ -1,0 +1,10 @@
+// A script and a print stylesheet that this page alone loads. The browser
+// treats them the same in the body as in the head.
+func announcements(page *Page) IsComponent {
+	return Content(
+		Script().Src("https://unpkg.com/htmx.org@2.0.4").Defer(),
+		HtmlLink().Rel(RelStylesheet).Href("/print.css").Media("print"),
+		Heading("Announcements"),
+		P(Text("The winter timetable starts on the first of November.")),
+	)
+}
