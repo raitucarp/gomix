@@ -20,11 +20,17 @@ func (r *Recipe) ClassOf(part string) string {
 // CSS compiles the recipe to CSS rules: base styles, then variants, then
 // compound variants, each in declaration order, so that later rules win
 // over earlier ones of equal specificity.
+//
+// Variant keys are set on the root element only, so a variant's style for
+// another part selects that part inside a root with the key's value.
 func (r *Recipe) CSS(t *theme.Theme) []string {
 	var rules []string
 	add := func(parts []PartProps, condition string) {
 		for _, p := range parts {
 			selector := "." + r.ClassOf(p.part) + condition
+			if condition != "" && p.part != RootPart {
+				selector = "." + r.ClassOf(RootPart) + condition + " ." + r.ClassOf(p.part)
+			}
 			rules = append(rules, styles.Rules(t, selector, p.props...)...)
 		}
 	}
