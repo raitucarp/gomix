@@ -1,0 +1,42 @@
+package htmx
+
+import "strings"
+
+// Disable stops htmx from processing the element and its children:
+// hx-disable.
+func (builder *htmx) Disable() *htmx {
+	builder.element.AddAttributeBool("hx-disable")
+	return builder
+}
+
+// Preserve keeps the element as it is when a swap replaces its parent; it
+// needs an id: hx-preserve.
+func (builder *htmx) Preserve() *htmx {
+	builder.element.AddAttributeBool("hx-preserve")
+	return builder
+}
+
+// Extensions turns on htmx extensions, by name, for the element and its
+// children: hx-ext. The extensions' scripts must be loaded.
+func (builder *htmx) Extensions(names ...string) *htmx {
+	return builder.attribute("hx-ext", strings.Join(names, ","))
+}
+
+// Inherit lets the element's children inherit the named attributes, such
+// as "hx-target", when inheritance is turned off in htmx's
+// configuration: hx-inherit.
+func (builder *htmx) Inherit(attributes ...string) *htmx {
+	return builder.attribute("hx-inherit", strings.Join(attributes, " "))
+}
+
+// InheritAll lets the children inherit every attribute.
+func (builder *htmx) InheritAll() *htmx { return builder.attribute("hx-inherit", "*") }
+
+// Disinherit stops the element's children from inheriting the named
+// attributes: hx-disinherit.
+func (builder *htmx) Disinherit(attributes ...string) *htmx {
+	return builder.attribute("hx-disinherit", strings.Join(attributes, " "))
+}
+
+// DisinheritAll stops the children from inheriting any attribute.
+func (builder *htmx) DisinheritAll() *htmx { return builder.attribute("hx-disinherit", "*") }
