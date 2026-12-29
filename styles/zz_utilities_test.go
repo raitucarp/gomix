@@ -151,6 +151,7 @@ var utilities = map[string]ApplyProp{
 	"AnimateSpin":                  AnimateSpin(),
 	"Antialiazed":                  Antialiazed(),
 	"AppearanceAuto":               AppearanceAuto(),
+	"AppearanceBaseSelect":         AppearanceBaseSelect(),
 	"AppearanceNone":               AppearanceNone(),
 	"AspectAuto":                   AspectAuto(),
 	"AspectSquare":                 AspectSquare(),
