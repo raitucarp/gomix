@@ -1,3 +1,5 @@
+//gomix:alias HyperScript
+
 package hyperscript
 
 type hs struct {
