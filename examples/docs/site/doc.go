@@ -1,0 +1,6 @@
+// Package site is the vocabulary the documentation pages are written in:
+// page types, prose blocks, live examples and the site's layout. Pages
+// register themselves; the app routes every registered page.
+package site
+
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -tidy=false

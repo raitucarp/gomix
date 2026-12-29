@@ -1,0 +1,39 @@
+package site
+
+// CatalogueCategory groups components on the catalogue page.
+type CatalogueCategory struct {
+	Title      string
+	Components []string
+}
+
+// Catalogue is every gomix component: the Chakra UI catalogue merged with
+// the Open UI component concepts, one component per concept, by category.
+// Component pages are ordered by it, and the catalogue page lists it.
+var Catalogue = []CatalogueCategory{
+	{"Layout", []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "AbsoluteCenter", "Separator", "AspectRatio", "Bleed", "Float", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
+	{"Typography", []string{"Text", "Heading", "Link", "LinkOverlay", "Code", "CodeBlock", "Kbd", "List", "Blockquote", "Em", "Highlight", "Mark", "Prose"}},
+	{"Buttons", []string{"Button", "IconButton", "CloseButton", "Toggle", "DownloadTrigger"}},
+	{"Forms", []string{"Field", "Fieldset", "Input", "Textarea", "Checkbox", "CheckboxCard", "Radio", "RadioCard", "Switch", "NativeSelect", "NumberInput", "PinInput", "PasswordInput", "Slider", "Rating", "SegmentedControl", "Editable", "TagsInput", "FileUpload", "ColorPicker", "ColorSwatch"}},
+	{"Collections", []string{"Select", "Combobox", "Listbox", "Command", "TreeView"}},
+	{"Overlays", []string{"Dialog", "Drawer", "Popover", "Tooltip", "ToggleTip", "HoverCard", "Menu", "ActionBar", "FloatingPanel"}},
+	{"Disclosure", []string{"Accordion", "Collapsible", "Tabs", "Breadcrumb", "Pagination", "Steps", "Carousel", "NavigationMenu", "Tour"}},
+	{"Feedback", []string{"Alert", "Spinner", "Progress", "ProgressCircle", "Meter", "Skeleton", "Status", "EmptyState", "Toast"}},
+	{"Data display", []string{"Badge", "Tag", "Avatar", "Card", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Stat", "Table", "Timeline"}},
+	{"Date and time", []string{"DateInput", "DatePicker", "Calendar"}},
+	{"Formatting", []string{"FormatNumber", "FormatByte", "FormatDate"}},
+	{"Utilities", []string{"Checkmark", "Radiomark", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
+}
+
+// cataloguePosition orders component pages by their place in Catalogue.
+func cataloguePosition(name string) int {
+	position := 0
+	for _, category := range Catalogue {
+		for _, component := range category.Components {
+			position++
+			if component == name {
+				return position
+			}
+		}
+	}
+	return position + 1
+}
