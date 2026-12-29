@@ -3,17 +3,17 @@ package command
 // The command palette's behaviours, defined in scripts/gomixCommand.js, on
 // top of the gomixListbox engine, and scripts/gomixCommandDialog.js.
 const (
-	commandData RegisteredData = "gomixCommand"
-	dialogData  RegisteredData = "gomixCommandDialog"
+	commandData ScriptData = "gomixCommand"
+	dialogData  ScriptData = "gomixCommandDialog"
 )
 
 // The bind objects the behaviours define for the parts.
 const (
-	rootBinding   RegisteredBinding = "root"
-	inputBinding  RegisteredBinding = "input"
-	optionBinding RegisteredBinding = "option"
-	emptyBinding  RegisteredBinding = "empty"
-	dialogBinding RegisteredBinding = "dialog"
+	rootBinding   ScriptBinding = "root"
+	inputBinding  ScriptBinding = "input"
+	optionBinding ScriptBinding = "option"
+	emptyBinding  ScriptBinding = "empty"
+	dialogBinding ScriptBinding = "dialog"
 )
 
 // engineOptions is the options object gomixCommand takes.

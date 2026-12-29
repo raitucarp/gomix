@@ -31,7 +31,7 @@ func Root(name string, items ...*ItemComponent) *RootComponent {
 	recipe.Part(view.hiddenInputs, partHiddenInputs)
 	view.tree.Id(view.identifier)
 	view.tree.Role("tree")
-	treeBinding.Apply(view.tree)
+	treeBinding.Bind(view.tree)
 	for _, item := range items {
 		view.tree.Children(item.element)
 	}
@@ -39,7 +39,7 @@ func Root(name string, items ...*ItemComponent) *RootComponent {
 
 	view.hiddenInputs.AddAttribute("data-name", name)
 	view.hiddenInputs.Hidden()
-	hiddenInputsBinding.Apply(view.hiddenInputs)
+	hiddenInputsBinding.Bind(view.hiddenInputs)
 	view.element.Children(view.tree, view.hiddenInputs)
 	view.update()
 	return view

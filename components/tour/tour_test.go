@@ -93,13 +93,8 @@ func TestScriptDefinesTheBehaviour(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !regexp.MustCompile(`\bfunction gomixTour\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixTour", gomixTour)`) {
-		t.Error("gomixTour.js does not define and register gomixTour")
-	}
-	for _, binding := range []ComponentBinding{contentBinding, previousBinding, nextBinding, closeBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixTour.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, tourData, contentBinding, previousBinding, nextBinding, closeBinding); err != nil {
+		t.Error(err)
 	}
 	if !strings.Contains(string(content), `"`+startCommand+`"`) {
 		t.Errorf("gomixTour.js does not listen for %s", startCommand)

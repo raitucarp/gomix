@@ -1,7 +1,6 @@
 package pagination
 
 import (
-	"io/fs"
 	"reflect"
 	"regexp"
 	"strconv"
@@ -115,17 +114,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixPagination.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !regexp.MustCompile(`\bfunction gomixPagination\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixPagination", gomixPagination)`) {
-		t.Error("gomixPagination.js does not define and register gomixPagination")
-	}
-	for _, binding := range []ComponentBinding{pageBinding, ellipsisBinding, previousBinding, nextBinding, pageTextBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixPagination.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, paginationData, pageBinding, ellipsisBinding, previousBinding, nextBinding, pageTextBinding); err != nil {
+		t.Error(err)
 	}
 	bundle, err := Script()
 	if err != nil || !strings.Contains(bundle, "gomixPagination") {

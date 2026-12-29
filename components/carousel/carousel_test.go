@@ -1,7 +1,6 @@
 package carousel
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -101,17 +100,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixCarousel.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !regexp.MustCompile(`\bfunction gomixCarousel\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixCarousel", gomixCarousel)`) {
-		t.Error("gomixCarousel.js does not define and register gomixCarousel")
-	}
-	for _, binding := range []ComponentBinding{itemGroupBinding, previousBinding, nextBinding, indicatorBinding, autoplayBinding, autoplayGlyphBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixCarousel.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, carouselData, itemGroupBinding, previousBinding, nextBinding, indicatorBinding, autoplayBinding, autoplayGlyphBinding); err != nil {
+		t.Error(err)
 	}
 	bundle, err := Script()
 	if err != nil || !strings.Contains(bundle, "gomixCarousel") {

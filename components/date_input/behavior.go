@@ -2,13 +2,13 @@ package dateinput
 
 // dateInputData is the segmented date input's behaviour, defined in
 // scripts/gomixDateInput.js.
-const dateInputData RegisteredData = "gomixDateInput"
+const dateInputData ScriptData = "gomixDateInput"
 
 // The bind objects gomixDateInput defines for the parts.
 const (
-	rootBinding        RegisteredBinding = "root"
-	segmentBinding     RegisteredBinding = "segment"
-	hiddenInputBinding RegisteredBinding = "hiddenInput"
+	rootBinding        ScriptBinding = "root"
+	segmentBinding     ScriptBinding = "segment"
+	hiddenInputBinding ScriptBinding = "hiddenInput"
 )
 
 // engineOptions is the options object gomixDateInput takes.

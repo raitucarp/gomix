@@ -58,7 +58,7 @@ func (tour *RootComponent) identify(base string) {
 
 // update renders the behaviour's options.
 func (tour *RootComponent) update() {
-	AttachData(tour.element, tourData, tour.options)
+	tourData.Attach(tour.element, tour.options)
 }
 
 // StorageKey keeps the reader's progress in the browser's local storage

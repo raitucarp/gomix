@@ -16,7 +16,7 @@ func Trigger(value string, children ...IsComponent) *TriggerComponent {
 	element.Role("tab")
 	element.AddAttribute("data-value", value)
 	RovingItem(element)
-	AttachBinding(element, triggerBinding)
+	triggerBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

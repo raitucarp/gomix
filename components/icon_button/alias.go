@@ -25,16 +25,12 @@ type (
 	ButtonType                   = button.Type
 	ButtonVariant                = button.Variant
 	CollectionOptions            = behavior.CollectionOptions
-	ComponentBinding             = behavior.ComponentBinding
-	ComponentData                = behavior.ComponentData
 	Expr                         = behavior.Expr
 	InterestOptions              = behavior.InterestOptions
 	InvokerCommand               = behavior.InvokerCommand
 	ModalOptions                 = behavior.ModalOptions
 	Orientation                  = behavior.Orientation
 	Placement                    = behavior.Placement
-	RegisteredBinding            = behavior.RegisteredBinding
-	RegisteredData               = behavior.RegisteredData
 	RovingOptions                = behavior.RovingOptions
 	ScriptBinding                = behavior.ScriptBinding
 	ScriptData                   = behavior.ScriptData
@@ -802,8 +798,6 @@ var (
 	Button                         = button.Root
 	ButtonCustomCommand            = button.CustomCommand
 	Anchor                         = behavior.Anchor
-	AttachBinding                  = behavior.AttachBinding
-	AttachData                     = behavior.AttachData
 	BindState                      = behavior.BindState
 	CheckScript                    = behavior.CheckScript
 	CheckableIndeterminate         = behavior.CheckableIndeterminate

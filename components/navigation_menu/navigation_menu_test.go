@@ -1,7 +1,6 @@
 package navigationmenu
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -105,17 +104,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixNavigationMenu.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !regexp.MustCompile(`\bfunction gomixNavigationMenu\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixNavigationMenu", gomixNavigationMenu)`) {
-		t.Error("gomixNavigationMenu.js does not define and register gomixNavigationMenu")
-	}
-	for _, binding := range []ComponentBinding{triggerBinding, contentBinding, viewportBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixNavigationMenu.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, menuData, triggerBinding, contentBinding, viewportBinding); err != nil {
+		t.Error(err)
 	}
 	bundle, err := Script()
 	if err != nil || !strings.Contains(bundle, "gomixNavigationMenu") {

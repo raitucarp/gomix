@@ -1,7 +1,6 @@
 package tabs
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -129,17 +128,8 @@ func TestIndicatorIsHiddenFromAssistiveTechnology(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixTabs.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !regexp.MustCompile(`\bfunction gomixTabs\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixTabs", gomixTabs)`) {
-		t.Error("gomixTabs.js does not define and register gomixTabs")
-	}
-	for _, binding := range []ComponentBinding{triggerBinding, contentBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixTabs.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, tabsData, triggerBinding, contentBinding); err != nil {
+		t.Error(err)
 	}
 	bundle, err := Script()
 	if err != nil || !strings.Contains(bundle, "gomixTabs") {

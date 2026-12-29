@@ -1,7 +1,6 @@
 package steps
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -98,17 +97,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixSteps.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !regexp.MustCompile(`\bfunction gomixSteps\(`).Match(content) || !strings.Contains(string(content), `Alpine.data("gomixSteps", gomixSteps)`) {
-		t.Error("gomixSteps.js does not define and register gomixSteps")
-	}
-	for _, binding := range []ComponentBinding{stateBinding, triggerBinding, contentBinding, completedContentBinding, previousBinding, nextBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + string(binding) + `: \{`).Match(content) {
-			t.Errorf("gomixSteps.js lacks the %s binding", binding)
-		}
+	if err := CheckScript(scripts, stepsData, stateBinding, triggerBinding, contentBinding, completedContentBinding, previousBinding, nextBinding); err != nil {
+		t.Error(err)
 	}
 	bundle, err := Script()
 	if err != nil || !strings.Contains(bundle, "gomixSteps") {

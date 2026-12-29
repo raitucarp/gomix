@@ -1,7 +1,6 @@
 package calendar
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -158,19 +157,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixCalendar.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+calendarData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+calendarData.Name()+`", `+calendarData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", calendarData.Name())
-	}
-	for _, binding := range []RegisteredBinding{rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, calendarData, rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding); err != nil {
+		t.Error(err)
 	}
 }
 

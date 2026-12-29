@@ -11,7 +11,7 @@ func NextTrigger(children ...IsComponent) *NextTriggerComponent {
 	element := Button().Element()
 	recipe.Part(element, partNextTrigger)
 	element.AddAttribute("type", "button")
-	AttachBinding(element, nextBinding)
+	nextBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

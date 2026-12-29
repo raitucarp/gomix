@@ -30,15 +30,11 @@ type (
 	CloseButtonSize              = close_button.Size
 	CloseButtonVariant           = close_button.Variant
 	CollectionOptions            = behavior.CollectionOptions
-	ComponentBinding             = behavior.ComponentBinding
-	ComponentData                = behavior.ComponentData
 	Expr                         = behavior.Expr
 	InterestOptions              = behavior.InterestOptions
 	InvokerCommand               = behavior.InvokerCommand
 	ModalOptions                 = behavior.ModalOptions
 	Orientation                  = behavior.Orientation
-	RegisteredBinding            = behavior.RegisteredBinding
-	RegisteredData               = behavior.RegisteredData
 	RovingOptions                = behavior.RovingOptions
 	ScriptBinding                = behavior.ScriptBinding
 	ScriptData                   = behavior.ScriptData
@@ -812,8 +808,6 @@ var (
 	ButtonCustomCommand            = button.CustomCommand
 	CloseButton                    = close_button.Root
 	Anchor                         = behavior.Anchor
-	AttachBinding                  = behavior.AttachBinding
-	AttachData                     = behavior.AttachData
 	BindState                      = behavior.BindState
 	CheckScript                    = behavior.CheckScript
 	CheckableIndeterminate         = behavior.CheckableIndeterminate

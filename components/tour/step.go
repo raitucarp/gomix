@@ -21,13 +21,13 @@ func Step(target string, children ...IsComponent) *StepComponent {
 	element.AddAttribute("popover", "manual")
 	element.Role("dialog")
 	element.AddAttribute("tabindex", "-1")
-	AttachBinding(element, contentBinding)
+	contentBinding.Bind(element)
 
 	closeButton := Button(GlyphRender(GlyphClose)).Element()
 	recipe.Part(closeButton, partCloseTrigger)
 	closeButton.AddAttribute("type", "button")
 	closeButton.Aria("label", "Skip tour")
-	AttachBinding(closeButton, closeBinding)
+	closeBinding.Bind(closeButton)
 	element.Children(closeButton)
 
 	step := &StepComponent{target: target, placement: PlacementBottom, element: element}
@@ -68,12 +68,12 @@ func (step *StepComponent) number(index int, count int) {
 
 // newAction renders a step button; importance is "primary" or
 // "secondary".
-func newAction(label string, binding ComponentBinding, importance string) *HtmlElement {
+func newAction(label string, binding ScriptBinding, importance string) *HtmlElement {
 	element := Button(Text(label)).Element()
 	recipe.Part(element, partActionTrigger)
 	element.AddAttribute("type", "button")
 	element.AddAttribute("data-importance", importance)
-	AttachBinding(element, binding)
+	binding.Bind(element)
 	return element
 }
 

@@ -46,3 +46,9 @@ Alpine.data("gomixTestWidget", gomixTestWidget)`)}}
 		t.Error("invalid JavaScript not reported")
 	}
 }
+
+func TestScriptDataAndBindingNameThemselves(t *testing.T) {
+	if testData.Name() != "gomixTestWidget" || testBinding.Name() != "handle" {
+		t.Errorf("names are %q and %q", testData.Name(), testBinding.Name())
+	}
+}

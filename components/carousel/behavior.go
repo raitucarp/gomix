@@ -8,16 +8,16 @@ var scripts embed.FS
 func init() { RegisterScripts("carousel", scripts) }
 
 // carouselData is the data object of scripts/gomixCarousel.js, on the root.
-const carouselData ComponentData = "gomixCarousel"
+const carouselData ScriptData = "gomixCarousel"
 
 // The bind objects of gomixCarousel.
 const (
-	itemGroupBinding     ComponentBinding = "itemGroup"
-	previousBinding      ComponentBinding = "previous"
-	nextBinding          ComponentBinding = "next"
-	indicatorBinding     ComponentBinding = "indicator"
-	autoplayBinding      ComponentBinding = "autoplayTrigger"
-	autoplayGlyphBinding ComponentBinding = "autoplayGlyph"
+	itemGroupBinding     ScriptBinding = "itemGroup"
+	previousBinding      ScriptBinding = "previous"
+	nextBinding          ScriptBinding = "next"
+	indicatorBinding     ScriptBinding = "indicator"
+	autoplayBinding      ScriptBinding = "autoplayTrigger"
+	autoplayGlyphBinding ScriptBinding = "autoplayGlyph"
 )
 
 // carouselOptions is the options object gomixCarousel takes.

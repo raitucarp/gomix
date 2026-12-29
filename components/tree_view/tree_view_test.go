@@ -1,8 +1,6 @@
 package treeview
 
 import (
-	"io/fs"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -106,19 +104,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixTreeView.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+treeViewData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+treeViewData.Name()+`", `+treeViewData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", treeViewData.Name())
-	}
-	for _, binding := range []RegisteredBinding{treeBinding, itemBinding, rowBinding, branchIndicatorBinding, checkboxBinding, groupBinding, hiddenInputsBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, treeViewData, treeBinding, itemBinding, rowBinding, branchIndicatorBinding, checkboxBinding, groupBinding, hiddenInputsBinding); err != nil {
+		t.Error(err)
 	}
 }
 
