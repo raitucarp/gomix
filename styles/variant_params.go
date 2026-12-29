@@ -37,14 +37,8 @@ type paramVariant struct {
 // parameters are joined with ", ", which forms a selector list for Has,
 // Not and In. Variants without a placeholder are returned unchanged.
 func withParams(base StyleVariant, params []selectorParam) StyleVariant {
-	placeholder := ""
-	switch {
-	case strings.Contains(string(base), "..."):
-		placeholder = "..."
-	case strings.Contains(string(base), "…"):
-		placeholder = "…"
-	}
-	if placeholder == "" || len(params) == 0 {
+	const placeholder = "..."
+	if !strings.Contains(string(base), placeholder) || len(params) == 0 {
 		return base
 	}
 
