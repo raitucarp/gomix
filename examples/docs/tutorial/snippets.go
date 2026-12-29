@@ -1,0 +1,21 @@
+package tutorial
+
+import _ "embed"
+
+// Commands the tutorials show but do not run.
+var (
+	//go:embed snippets/new_module.txt
+	newModuleCommands string
+	//go:embed snippets/aliases.txt
+	aliasCommands string
+	//go:embed snippets/fragment_request.txt
+	fragmentRequest string
+	//go:embed snippets/blog_run.txt
+	blogRunCommands string
+	//go:embed snippets/dashboard_run.txt
+	dashboardRunCommands string
+	//go:embed snippets/landing_run.txt
+	landingRunCommands string
+	//go:embed snippets/theming_run.txt
+	themingRunCommands string
+)

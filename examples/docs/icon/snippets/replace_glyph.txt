@@ -1,0 +1,7 @@
+// Font Awesome 6 in place of Lucide, for every component of the app.
+// Call it once, before the app starts serving pages.
+func init() {
+	ReplaceGlyph(GlyphChevronDown, FaSolidChevronDown)
+	ReplaceGlyph(GlyphCheck, FaSolidCheck)
+	ReplaceGlyph(GlyphClose, FaSolidXmark)
+}

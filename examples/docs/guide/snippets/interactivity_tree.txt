@@ -1,0 +1,9 @@
+behaviour/
+    data/
+        guideDisclosure.js
+        guideStepper.js
+        guideSearch.js
+        guideBell.js
+        guideInbox.js
+    store/
+        guideNotifications.js

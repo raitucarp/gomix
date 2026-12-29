@@ -1,0 +1,6 @@
+dist/
+  index.html              PageAt("/")
+  about/index.html        PageAt("/about")
+  posts/first/index.html  PageAt("/posts/{slug}") with StaticGenerationPath("/posts/first", ...)
+  posts/second/index.html
+  404.html                the not-found page

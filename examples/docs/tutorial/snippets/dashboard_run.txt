@@ -1,0 +1,7 @@
+cd examples/tutorials/dashboard
+
+# serve it on http://localhost:3000
+go run ./cmd/dashboard
+
+# or write the static site into ./dist
+go run ./cmd/dashboard -ssg

@@ -11,6 +11,9 @@ type DocumentationPage struct {
 	Title   string
 	Summary string
 	Content func() IsComponent
+	// Parameters are extra page parameters, such as a theme for this page
+	// alone.
+	Parameters []AppParam
 }
 
 // Path returns where the page is served.
