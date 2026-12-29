@@ -16080,7 +16080,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "form.Target", Declaration: "func (f *form) Target(target FormTarget) *form", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "form.Element", Declaration: "func (f *form) Element() *HtmlElement", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "form.Render", Declaration: "func (f *form) Render() string", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "Form", Declaration: "func Form(children ...IsForm) *form", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "Form", Declaration: "func Form(children ...IsElement) *form", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Form renders a form holding children: fields, fieldsets, buttons or any other element."}}},
 		}},
 		{File: "fragment.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "fragmentElement", Declaration: "type fragmentElement", Documentation: nil},

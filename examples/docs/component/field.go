@@ -114,7 +114,7 @@ func signUpForm() IsComponent {
 		H(10), Px(4), RoundedMd(), FontMedium(), TextColor(TokenPaletteContrast), BgColor(TokenPaletteSolid),
 		CursorPointer(), JustifySelfStart(),
 	)
-	return Form().Action("#sign-up").Method(GetFormMethod).Element().Children(
+	return Form(
 		Fieldset(
 			FieldsetLegend(Text("Your account")),
 			FieldsetHelperText(Text("Everything here can be changed later.")),
@@ -160,5 +160,5 @@ func signUpForm() IsComponent {
 		Field(FieldLabel(Text("Send me product news")), Switch().Name("news").Checked()),
 		Checkbox(Text("I accept the terms of service")).Name("terms").Required(),
 		submit,
-	).Style(CssGrid(), Gap(6), MaxWLg())
+	).Action("#sign-up").Method(GetFormMethod).Element().Style(CssGrid(), Gap(6), MaxWLg())
 }

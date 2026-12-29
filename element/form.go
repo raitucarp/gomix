@@ -109,7 +109,9 @@ func (f *form) Target(target FormTarget) *form {
 func (f *form) Element() *HtmlElement { return f.el }
 func (f *form) Render() string        { return f.el.Render() }
 
-func Form(children ...IsForm) *form {
+// Form renders a form holding children: fields, fieldsets, buttons or any
+// other element.
+func Form(children ...IsElement) *form {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -117,9 +119,7 @@ func Form(children ...IsForm) *form {
 		},
 	}
 
-	for _, c := range children {
-		el.Children(IsElement(c))
-	}
+	el.Children(children...)
 
 	f := &form{el: el}
 
