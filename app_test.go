@@ -14,6 +14,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/typography"
 	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme/presets/openprops"
 )
 
 func get(t *testing.T, h http.Handler, path string) *httptest.ResponseRecorder {
@@ -172,5 +173,20 @@ func assertOrderedOnce(t *testing.T, body string, items ...string) {
 			t.Errorf("%s: out of declaration order", item)
 		}
 		last = idx
+	}
+}
+
+func TestWeb_OpenPropsThemeRenders(t *testing.T) {
+	app := newApplication(Web(
+		Theme(openprops.Theme()),
+		PageAt("/"),
+	))
+
+	body := get(t, app.getMuxRouter(), "/").Body.String()
+
+	for _, want := range []string{"--gray-5:", "@keyframes fade-in", "prefers-color-scheme:dark", "@supports"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("rendered page missing %q", want)
+		}
 	}
 }
