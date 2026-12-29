@@ -10,6 +10,10 @@ import (
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
+	blog "github.com/raitucarp/gomix/examples/tutorials/blog"
+	dashboard "github.com/raitucarp/gomix/examples/tutorials/dashboard"
+	landing "github.com/raitucarp/gomix/examples/tutorials/landing"
+	theming "github.com/raitucarp/gomix/examples/tutorials/theming"
 	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
 )
@@ -97,6 +101,12 @@ type (
 	KeyBinding                   = site.KeyBinding
 	Publishable                  = site.Publishable
 	SiteSection                  = site.SiteSection
+	BlogPost                     = blog.Post
+	DashboardOrder               = dashboard.Order
+	DashboardOrderStatus         = dashboard.OrderStatus
+	DashboardStat                = dashboard.Stat
+	LandingPlan                  = landing.Plan
+	ThemingButtonVariant         = theming.ButtonVariant
 	ApplyProp                    = styles.ApplyProp
 	CssStyle                     = styles.Style
 	Prop                         = styles.Prop
@@ -709,6 +719,13 @@ const (
 	WeekInputType                                   = element.WeekInputType
 	XUACompatible                                   = element.XUACompatible
 	XWWWFormUrlEncoded                              = element.XWWWFormUrlEncoded
+	DashboardStatusPaid                             = dashboard.StatusPaid
+	DashboardStatusRefunded                         = dashboard.StatusRefunded
+	DashboardStatusShipped                          = dashboard.StatusShipped
+	ThemingButtonGhost                              = theming.ButtonGhost
+	ThemingButtonOutline                            = theming.ButtonOutline
+	ThemingButtonSolid                              = theming.ButtonSolid
+	ThemingPaletteBrand                             = theming.PaletteBrand
 )
 
 var (
@@ -924,9 +941,28 @@ var (
 	Paragraph                    = site.Paragraph
 	Reference                    = site.Reference
 	Register                     = site.Register
+	RegisterSubpage              = site.RegisterSubpage
+	RegisterWebParameters        = site.RegisterWebParameters
 	Routes                       = site.Routes
+	SourceExcerpt                = site.SourceExcerpt
+	SourceFile                   = site.SourceFile
 	Subheading                   = site.Subheading
 	Tutorials                    = site.Tutorials
+	BlogPostCard                 = blog.PostCard
+	BlogRoutes                   = blog.Routes
+	BlogSource                   = blog.Source
+	DashboardRoutes              = dashboard.Routes
+	DashboardSource              = dashboard.Source
+	DashboardStatCard            = dashboard.StatCard
+	LandingFeature               = landing.Feature
+	LandingHero                  = landing.Hero
+	LandingPlanCard              = landing.PlanCard
+	LandingRoutes                = landing.Routes
+	LandingSource                = landing.Source
+	ThemingActionButton          = theming.ActionButton
+	ThemingPaletteRows           = theming.PaletteRows
+	ThemingRoutes                = theming.Routes
+	ThemingSource                = theming.Source
 	Absolute                     = styles.Absolute
 	Accent                       = styles.Accent
 	AccentAmber                  = styles.AccentAmber
