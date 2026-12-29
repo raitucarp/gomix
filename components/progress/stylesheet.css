@@ -1,0 +1,73 @@
+/* The native progress element's own parts, coloured by the recipe's
+   --gomix-progress-range. Each vendor's pseudo-element gets its own rule:
+   a selector list holding an unknown one is dropped whole. */
+
+.gomix-progress__track {
+  --gomix-progress-stripe: color-mix(in srgb, var(--gomix-palette-contrast) 25%, transparent);
+  --gomix-progress-stripes: linear-gradient(
+    45deg,
+    var(--gomix-progress-stripe) 25%, transparent 25%, transparent 50%,
+    var(--gomix-progress-stripe) 50%, var(--gomix-progress-stripe) 75%, transparent 75%, transparent
+  );
+}
+
+.gomix-progress__track::-webkit-progress-bar {
+  background: transparent;
+}
+
+.gomix-progress__track::-webkit-progress-value {
+  background-color: var(--gomix-progress-range);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.gomix-progress__track::-moz-progress-bar {
+  background-color: var(--gomix-progress-range);
+  border-radius: inherit;
+}
+
+.gomix-progress__track[data-striped="true"]::-webkit-progress-value {
+  background-image: var(--gomix-progress-stripes);
+  background-size: 1rem 1rem;
+}
+
+.gomix-progress__track[data-striped="true"]::-moz-progress-bar {
+  background-image: var(--gomix-progress-stripes);
+  background-size: 1rem 1rem;
+}
+
+.gomix-progress__track[data-animated="true"]::-webkit-progress-value {
+  animation: gomix-progress-stripes 1s linear infinite;
+}
+
+.gomix-progress__track[data-animated="true"]::-moz-progress-bar {
+  animation: gomix-progress-stripes 1s linear infinite;
+}
+
+.gomix-progress__track:indeterminate {
+  background-image: linear-gradient(to right, transparent, var(--gomix-progress-range), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: gomix-progress-sweep 1.4s ease-in-out infinite;
+}
+
+.gomix-progress__track:indeterminate::-moz-progress-bar {
+  background: transparent;
+}
+
+@keyframes gomix-progress-stripes {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes gomix-progress-sweep {
+  from { background-position: -60% 0; }
+  to { background-position: 160% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomix-progress__track,
+  .gomix-progress__track::-webkit-progress-value {
+    animation-duration: 4s;
+  }
+}

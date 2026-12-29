@@ -25,7 +25,12 @@ func AttachData(target *element.HtmlElement, data ComponentData, options any) {
 	data.Attach(target, options)
 }
 
+// Bind applies the bind object to target: x-bind="trigger".
+func (binding ComponentBinding) Bind(target *element.HtmlElement) {
+	alpinejs.Alpine(target).BindObject(string(binding))
+}
+
 // AttachBinding applies a bind object of the data object around target.
 func AttachBinding(target *element.HtmlElement, binding ComponentBinding) {
-	alpinejs.Alpine(target).BindObject(string(binding))
+	binding.Bind(target)
 }

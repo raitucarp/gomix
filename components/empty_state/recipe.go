@@ -1,0 +1,40 @@
+package empty_state
+
+// recipe is the empty state's default look. Apps can extend it.
+var recipe = NewRecipe("empty-state",
+	RecipeBase(
+		RootStyle(BoxBorder(), WFull()),
+		PartStyle(partContent, Flex(), FlexCol(), ItemsCenter(), JustifyCenter(), TextCenter()),
+		PartStyle(partIndicator,
+			Flex(), ItemsCenter(), JustifyCenter(), TextColor(TokenFgSubtle),
+			DirectChildren(WFull(), HFull()),
+		),
+		PartStyle(partTitle, M(0), FontSemibold(), TextColor(TokenFg)),
+		PartStyle(partDescription, M(0), TextColor(TokenFgMuted), MaxW(96)),
+		PartStyle(partActions, Flex(), FlexWrap(), JustifyCenter(), Gap(2), Mt(2)),
+	),
+
+	RecipeVariant(KeySize, string(SizeSm),
+		RootStyle(Px(4), Py(6)),
+		PartStyle(partContent, Gap(3)),
+		PartStyle(partIndicator, W(8), H(8)),
+		PartStyle(partTitle, TextBase()),
+		PartStyle(partDescription, TextSm()),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		RootStyle(Px(8), Py(12)),
+		PartStyle(partContent, Gap(4)),
+		PartStyle(partIndicator, W(10), H(10)),
+		PartStyle(partTitle, TextLg()),
+		PartStyle(partDescription, TextSm()),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		RootStyle(Px(12), Py(16)),
+		PartStyle(partContent, Gap(6)),
+		PartStyle(partIndicator, W(12), H(12)),
+		PartStyle(partTitle, TextXl()),
+		PartStyle(partDescription, TextBase()),
+	),
+
+	RecipeDefault(KeySize, string(SizeMd)),
+)

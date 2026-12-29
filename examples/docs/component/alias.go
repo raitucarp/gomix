@@ -7,10 +7,12 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
+	alert "github.com/raitucarp/gomix/components/alert"
 	avatar "github.com/raitucarp/gomix/components/avatar"
 	badge "github.com/raitucarp/gomix/components/badge"
 	blockquote "github.com/raitucarp/gomix/components/blockquote"
 	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
+	button "github.com/raitucarp/gomix/components/button"
 	calendar "github.com/raitucarp/gomix/components/calendar"
 	card "github.com/raitucarp/gomix/components/card"
 	carousel "github.com/raitucarp/gomix/components/carousel"
@@ -19,6 +21,7 @@ import (
 	checkmark "github.com/raitucarp/gomix/components/checkmark"
 	clientonly "github.com/raitucarp/gomix/components/client_only"
 	clipboard "github.com/raitucarp/gomix/components/clipboard"
+	close_button "github.com/raitucarp/gomix/components/close_button"
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
 	collapsible "github.com/raitucarp/gomix/components/collapsible"
@@ -28,8 +31,10 @@ import (
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
 	dialog "github.com/raitucarp/gomix/components/dialog"
+	download_trigger "github.com/raitucarp/gomix/components/download_trigger"
 	drawer "github.com/raitucarp/gomix/components/drawer"
 	em "github.com/raitucarp/gomix/components/em"
+	empty_state "github.com/raitucarp/gomix/components/empty_state"
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
@@ -40,6 +45,7 @@ import (
 	highlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
 	icon "github.com/raitucarp/gomix/components/icon"
+	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
@@ -50,12 +56,15 @@ import (
 	mark "github.com/raitucarp/gomix/components/mark"
 	marquee "github.com/raitucarp/gomix/components/marquee"
 	menu "github.com/raitucarp/gomix/components/menu"
+	meter "github.com/raitucarp/gomix/components/meter"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
 	pagination "github.com/raitucarp/gomix/components/pagination"
 	popover "github.com/raitucarp/gomix/components/popover"
 	portal "github.com/raitucarp/gomix/components/portal"
 	presence "github.com/raitucarp/gomix/components/presence"
+	progress "github.com/raitucarp/gomix/components/progress"
+	progress_circle "github.com/raitucarp/gomix/components/progress_circle"
 	prose "github.com/raitucarp/gomix/components/prose"
 	qr_code "github.com/raitucarp/gomix/components/qr_code"
 	radio "github.com/raitucarp/gomix/components/radio"
@@ -63,8 +72,11 @@ import (
 	radiomark "github.com/raitucarp/gomix/components/radiomark"
 	selectbox "github.com/raitucarp/gomix/components/select"
 	show "github.com/raitucarp/gomix/components/show"
+	skeleton "github.com/raitucarp/gomix/components/skeleton"
 	skipnav "github.com/raitucarp/gomix/components/skip_nav"
+	spinner "github.com/raitucarp/gomix/components/spinner"
 	stat "github.com/raitucarp/gomix/components/stat"
+	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
 	table "github.com/raitucarp/gomix/components/table"
@@ -74,6 +86,8 @@ import (
 	textarea "github.com/raitucarp/gomix/components/textarea"
 	themescope "github.com/raitucarp/gomix/components/theme_scope"
 	timeline "github.com/raitucarp/gomix/components/timeline"
+	toast "github.com/raitucarp/gomix/components/toast"
+	toggle "github.com/raitucarp/gomix/components/toggle"
 	toggle_tip "github.com/raitucarp/gomix/components/toggle_tip"
 	tooltip "github.com/raitucarp/gomix/components/tooltip"
 	tour "github.com/raitucarp/gomix/components/tour"
@@ -117,6 +131,12 @@ type (
 	ActionBarSelectionComponent        = action_bar.SelectionComponent
 	ActionBarSelectionCountComponent   = action_bar.SelectionCountComponent
 	ActionBarSeparatorComponent        = action_bar.SeparatorComponent
+	AlertDescriptionComponent          = alert.DescriptionComponent
+	AlertRootComponent                 = alert.RootComponent
+	AlertSize                          = alert.Size
+	AlertStatus                        = alert.Status
+	AlertTitleComponent                = alert.TitleComponent
+	AlertVariant                       = alert.Variant
 	AvatarGroupComponent               = avatar.GroupComponent
 	AvatarRootComponent                = avatar.RootComponent
 	AvatarShape                        = avatar.Shape
@@ -137,6 +157,12 @@ type (
 	BreadcrumbRootComponent            = breadcrumb.RootComponent
 	BreadcrumbSize                     = breadcrumb.Size
 	BreadcrumbVariant                  = breadcrumb.Variant
+	ButtonCommand                      = button.Command
+	ButtonRootComponent                = button.RootComponent
+	ButtonSize                         = button.Size
+	ButtonSpinnerPlacement             = button.SpinnerPlacement
+	ButtonType                         = button.Type
+	ButtonVariant                      = button.Variant
 	CalendarLocale                     = calendar.Locale
 	CalendarRootComponent              = calendar.RootComponent
 	CalendarSize                       = calendar.Size
@@ -175,6 +201,10 @@ type (
 	ClipboardSize                      = clipboard.Size
 	ClipboardTriggerComponent          = clipboard.TriggerComponent
 	ClipboardValueTextComponent        = clipboard.ValueTextComponent
+	CloseButtonCommand                 = close_button.Command
+	CloseButtonRootComponent           = close_button.RootComponent
+	CloseButtonSize                    = close_button.Size
+	CloseButtonVariant                 = close_button.Variant
 	CodeRootComponent                  = code.RootComponent
 	CodeSize                           = code.Size
 	CodeVariant                        = code.Variant
@@ -234,6 +264,10 @@ type (
 	DialogSize                         = dialog.Size
 	DialogTitleComponent               = dialog.TitleComponent
 	DialogTriggerComponent             = dialog.TriggerComponent
+	DownloadTriggerMimeType            = download_trigger.MimeType
+	DownloadTriggerRootComponent       = download_trigger.RootComponent
+	DownloadTriggerSize                = download_trigger.Size
+	DownloadTriggerVariant             = download_trigger.Variant
 	DrawerActionTriggerComponent       = drawer.ActionTriggerComponent
 	DrawerActionVariant                = drawer.ActionVariant
 	DrawerBackdropComponent            = drawer.BackdropComponent
@@ -249,6 +283,12 @@ type (
 	DrawerTitleComponent               = drawer.TitleComponent
 	DrawerTriggerComponent             = drawer.TriggerComponent
 	EmRootComponent                    = em.RootComponent
+	EmptyStateActionsComponent         = empty_state.ActionsComponent
+	EmptyStateDescriptionComponent     = empty_state.DescriptionComponent
+	EmptyStateIndicatorComponent       = empty_state.IndicatorComponent
+	EmptyStateRootComponent            = empty_state.RootComponent
+	EmptyStateSize                     = empty_state.Size
+	EmptyStateTitleComponent           = empty_state.TitleComponent
 	FieldErrorIconComponent            = field.ErrorIconComponent
 	FieldErrorTextComponent            = field.ErrorTextComponent
 	FieldHelperTextComponent           = field.HelperTextComponent
@@ -306,6 +346,10 @@ type (
 	IconRootComponent                  = icon.RootComponent
 	IconRotation                       = icon.Rotation
 	IconSize                           = icon.Size
+	IconButtonCommand                  = icon_button.Command
+	IconButtonRootComponent            = icon_button.RootComponent
+	IconButtonSize                     = icon_button.Size
+	IconButtonVariant                  = icon_button.Variant
 	ImageAspectRatio                   = image.AspectRatio
 	ImageFit                           = image.Fit
 	ImageRootComponent                 = image.RootComponent
@@ -356,6 +400,11 @@ type (
 	MenuTriggerComponent               = menu.TriggerComponent
 	MenuTriggerItemComponent           = menu.TriggerItemComponent
 	MenuVariant                        = menu.Variant
+	MeterLabelComponent                = meter.LabelComponent
+	MeterRootComponent                 = meter.RootComponent
+	MeterSize                          = meter.Size
+	MeterValueTextComponent            = meter.ValueTextComponent
+	MeterVariant                       = meter.Variant
 	NativeSelectOptionComponent        = native_select.OptionComponent
 	NativeSelectOptionGroupComponent   = native_select.OptionGroupComponent
 	NativeSelectRootComponent          = native_select.RootComponent
@@ -388,6 +437,16 @@ type (
 	PresenceRootComponent              = presence.RootComponent
 	PresenceSpeed                      = presence.Speed
 	PresenceState                      = presence.State
+	ProgressLabelComponent             = progress.LabelComponent
+	ProgressRootComponent              = progress.RootComponent
+	ProgressShape                      = progress.Shape
+	ProgressSize                       = progress.Size
+	ProgressValueTextComponent         = progress.ValueTextComponent
+	ProgressVariant                    = progress.Variant
+	ProgressCircleLabelComponent       = progress_circle.LabelComponent
+	ProgressCircleRootComponent        = progress_circle.RootComponent
+	ProgressCircleSize                 = progress_circle.Size
+	ProgressCircleValueTextComponent   = progress_circle.ValueTextComponent
 	ProseRootComponent                 = prose.RootComponent
 	ProseSize                          = prose.Size
 	QRCodeDownloadTriggerComponent     = qr_code.DownloadTriggerComponent
@@ -418,8 +477,15 @@ type (
 	ShowScopeComponent                 = show.ScopeComponent
 	ShowState                          = show.State
 	ShowToggleComponent                = show.ToggleComponent
+	SkeletonCircleComponent            = skeleton.CircleComponent
+	SkeletonRootComponent              = skeleton.RootComponent
+	SkeletonSize                       = skeleton.Size
+	SkeletonTextComponent              = skeleton.TextComponent
+	SkeletonVariant                    = skeleton.Variant
 	SkipNavContentComponent            = skipnav.ContentComponent
 	SkipNavRootComponent               = skipnav.RootComponent
+	SpinnerRootComponent               = spinner.RootComponent
+	SpinnerSize                        = spinner.Size
 	StatGroupComponent                 = stat.GroupComponent
 	StatHelpTextComponent              = stat.HelpTextComponent
 	StatIndicatorComponent             = stat.IndicatorComponent
@@ -429,6 +495,8 @@ type (
 	StatValueComponent                 = stat.ValueComponent
 	StatValueTextComponent             = stat.ValueTextComponent
 	StatValueUnitComponent             = stat.ValueUnitComponent
+	StatusRootComponent                = status.RootComponent
+	StatusSize                         = status.Size
 	StepsCompletedContentComponent     = steps.CompletedContentComponent
 	StepsContentComponent              = steps.ContentComponent
 	StepsDescriptionComponent          = steps.DescriptionComponent
@@ -486,6 +554,14 @@ type (
 	TimelineSize                       = timeline.Size
 	TimelineTitleComponent             = timeline.TitleComponent
 	TimelineVariant                    = timeline.Variant
+	ToastPlacement                     = toast.Placement
+	ToastRootComponent                 = toast.RootComponent
+	ToastTriggerComponent              = toast.TriggerComponent
+	ToastType                          = toast.Type
+	ToasterComponent                   = toast.ToasterComponent
+	ToggleRootComponent                = toggle.RootComponent
+	ToggleSize                         = toggle.Size
+	ToggleVariant                      = toggle.Variant
 	ToggleTipContentComponent          = toggle_tip.ContentComponent
 	ToggleTipRootComponent             = toggle_tip.RootComponent
 	ToggleTipSize                      = toggle_tip.Size
@@ -522,7 +598,6 @@ type (
 	AreaShape                          = element.AreaShape
 	AudioPreload                       = element.AudioPreload
 	AutoComplete                       = element.AutoComplete
-	ButtonType                         = element.ButtonType
 	CrossOrigin                        = element.CrossOrigin
 	Direction                          = element.Direction
 	EncType                            = element.EncType
@@ -530,6 +605,7 @@ type (
 	FormMinMaxValue                    = element.FormMinMaxValue
 	FormRel                            = element.FormRel
 	FormTarget                         = element.FormTarget
+	HtmlButtonType                     = element.ButtonType
 	HtmlElement                        = element.HtmlElement
 	HtmlInputType                      = element.InputType
 	HttpEquiv                          = element.HttpEquiv
@@ -612,6 +688,21 @@ const (
 	ActionBarPlacementBottom                        = action_bar.PlacementBottom
 	ActionBarPlacementBottomEnd                     = action_bar.PlacementBottomEnd
 	ActionBarPlacementBottomStart                   = action_bar.PlacementBottomStart
+	AlertOutline                                    = alert.Outline
+	AlertSizeLarge                                  = alert.SizeLarge
+	AlertSizeLg                                     = alert.SizeLg
+	AlertSizeMd                                     = alert.SizeMd
+	AlertSizeMedium                                 = alert.SizeMedium
+	AlertSizeSm                                     = alert.SizeSm
+	AlertSizeSmall                                  = alert.SizeSmall
+	AlertSolid                                      = alert.Solid
+	AlertStatusError                                = alert.StatusError
+	AlertStatusInfo                                 = alert.StatusInfo
+	AlertStatusNeutral                              = alert.StatusNeutral
+	AlertStatusSuccess                              = alert.StatusSuccess
+	AlertStatusWarning                              = alert.StatusWarning
+	AlertSubtle                                     = alert.Subtle
+	AlertSurface                                    = alert.Surface
 	AvatarOutline                                   = avatar.Outline
 	AvatarShapeFull                                 = avatar.ShapeFull
 	AvatarShapeRounded                              = avatar.ShapeRounded
@@ -666,6 +757,37 @@ const (
 	BreadcrumbSizeSm                                = breadcrumb.SizeSm
 	BreadcrumbSizeSmall                             = breadcrumb.SizeSmall
 	BreadcrumbUnderlined                            = breadcrumb.Underlined
+	ButtonCommandClose                              = button.CommandClose
+	ButtonCommandHidePopover                        = button.CommandHidePopover
+	ButtonCommandRequestClose                       = button.CommandRequestClose
+	ButtonCommandShowModal                          = button.CommandShowModal
+	ButtonCommandShowPopover                        = button.CommandShowPopover
+	ButtonCommandTogglePopover                      = button.CommandTogglePopover
+	ButtonGhost                                     = button.Ghost
+	ButtonOutline                                   = button.Outline
+	ButtonPlain                                     = button.Plain
+	ButtonSize2xl                                   = button.Size2xl
+	ButtonSize2xs                                   = button.Size2xs
+	ButtonSizeExtraExtraLarge                       = button.SizeExtraExtraLarge
+	ButtonSizeExtraExtraSmall                       = button.SizeExtraExtraSmall
+	ButtonSizeExtraLarge                            = button.SizeExtraLarge
+	ButtonSizeExtraSmall                            = button.SizeExtraSmall
+	ButtonSizeLarge                                 = button.SizeLarge
+	ButtonSizeLg                                    = button.SizeLg
+	ButtonSizeMd                                    = button.SizeMd
+	ButtonSizeMedium                                = button.SizeMedium
+	ButtonSizeSm                                    = button.SizeSm
+	ButtonSizeSmall                                 = button.SizeSmall
+	ButtonSizeXl                                    = button.SizeXl
+	ButtonSizeXs                                    = button.SizeXs
+	ButtonSolid                                     = button.Solid
+	ButtonSpinnerPlacementEnd                       = button.SpinnerPlacementEnd
+	ButtonSpinnerPlacementStart                     = button.SpinnerPlacementStart
+	ButtonSubtle                                    = button.Subtle
+	ButtonSurface                                   = button.Surface
+	ButtonTypeButton                                = button.TypeButton
+	ButtonTypeReset                                 = button.TypeReset
+	ButtonTypeSubmit                                = button.TypeSubmit
 	CalendarOutline                                 = calendar.Outline
 	CalendarSizeLarge                               = calendar.SizeLarge
 	CalendarSizeLg                                  = calendar.SizeLg
@@ -726,6 +848,26 @@ const (
 	ClipboardSizeSm                                 = clipboard.SizeSm
 	ClipboardSizeSmall                              = clipboard.SizeSmall
 	ClipboardSizeXs                                 = clipboard.SizeXs
+	CloseButtonCommandClose                         = close_button.CommandClose
+	CloseButtonCommandHidePopover                   = close_button.CommandHidePopover
+	CloseButtonCommandRequestClose                  = close_button.CommandRequestClose
+	CloseButtonGhost                                = close_button.Ghost
+	CloseButtonOutline                              = close_button.Outline
+	CloseButtonPlain                                = close_button.Plain
+	CloseButtonSize2xs                              = close_button.Size2xs
+	CloseButtonSizeExtraExtraSmall                  = close_button.SizeExtraExtraSmall
+	CloseButtonSizeExtraLarge                       = close_button.SizeExtraLarge
+	CloseButtonSizeExtraSmall                       = close_button.SizeExtraSmall
+	CloseButtonSizeLarge                            = close_button.SizeLarge
+	CloseButtonSizeLg                               = close_button.SizeLg
+	CloseButtonSizeMd                               = close_button.SizeMd
+	CloseButtonSizeMedium                           = close_button.SizeMedium
+	CloseButtonSizeSm                               = close_button.SizeSm
+	CloseButtonSizeSmall                            = close_button.SizeSmall
+	CloseButtonSizeXl                               = close_button.SizeXl
+	CloseButtonSizeXs                               = close_button.SizeXs
+	CloseButtonSolid                                = close_button.Solid
+	CloseButtonSubtle                               = close_button.Subtle
 	CodeOutline                                     = code.Outline
 	CodePlain                                       = code.Plain
 	CodeSizeExtraSmall                              = code.SizeExtraSmall
@@ -841,6 +983,35 @@ const (
 	DialogSizeXs                                    = dialog.SizeXs
 	DialogVariantOutline                            = dialog.VariantOutline
 	DialogVariantSolid                              = dialog.VariantSolid
+	DownloadTriggerGhost                            = download_trigger.Ghost
+	DownloadTriggerMimeTypeBinary                   = download_trigger.MimeTypeBinary
+	DownloadTriggerMimeTypeCSV                      = download_trigger.MimeTypeCSV
+	DownloadTriggerMimeTypeCalendar                 = download_trigger.MimeTypeCalendar
+	DownloadTriggerMimeTypeHTML                     = download_trigger.MimeTypeHTML
+	DownloadTriggerMimeTypeJSON                     = download_trigger.MimeTypeJSON
+	DownloadTriggerMimeTypePDF                      = download_trigger.MimeTypePDF
+	DownloadTriggerMimeTypePNG                      = download_trigger.MimeTypePNG
+	DownloadTriggerMimeTypeSVG                      = download_trigger.MimeTypeSVG
+	DownloadTriggerMimeTypeText                     = download_trigger.MimeTypeText
+	DownloadTriggerOutline                          = download_trigger.Outline
+	DownloadTriggerPlain                            = download_trigger.Plain
+	DownloadTriggerSize2xl                          = download_trigger.Size2xl
+	DownloadTriggerSize2xs                          = download_trigger.Size2xs
+	DownloadTriggerSizeExtraExtraLarge              = download_trigger.SizeExtraExtraLarge
+	DownloadTriggerSizeExtraExtraSmall              = download_trigger.SizeExtraExtraSmall
+	DownloadTriggerSizeExtraLarge                   = download_trigger.SizeExtraLarge
+	DownloadTriggerSizeExtraSmall                   = download_trigger.SizeExtraSmall
+	DownloadTriggerSizeLarge                        = download_trigger.SizeLarge
+	DownloadTriggerSizeLg                           = download_trigger.SizeLg
+	DownloadTriggerSizeMd                           = download_trigger.SizeMd
+	DownloadTriggerSizeMedium                       = download_trigger.SizeMedium
+	DownloadTriggerSizeSm                           = download_trigger.SizeSm
+	DownloadTriggerSizeSmall                        = download_trigger.SizeSmall
+	DownloadTriggerSizeXl                           = download_trigger.SizeXl
+	DownloadTriggerSizeXs                           = download_trigger.SizeXs
+	DownloadTriggerSolid                            = download_trigger.Solid
+	DownloadTriggerSubtle                           = download_trigger.Subtle
+	DownloadTriggerSurface                          = download_trigger.Surface
 	DrawerPlacementBottom                           = drawer.PlacementBottom
 	DrawerPlacementEnd                              = drawer.PlacementEnd
 	DrawerPlacementStart                            = drawer.PlacementStart
@@ -858,6 +1029,12 @@ const (
 	DrawerSizeXs                                    = drawer.SizeXs
 	DrawerVariantOutline                            = drawer.VariantOutline
 	DrawerVariantSolid                              = drawer.VariantSolid
+	EmptyStateSizeLarge                             = empty_state.SizeLarge
+	EmptyStateSizeLg                                = empty_state.SizeLg
+	EmptyStateSizeMd                                = empty_state.SizeMd
+	EmptyStateSizeMedium                            = empty_state.SizeMedium
+	EmptyStateSizeSm                                = empty_state.SizeSm
+	EmptyStateSizeSmall                             = empty_state.SizeSmall
 	FieldsetSizeLarge                               = fieldset.SizeLarge
 	FieldsetSizeLg                                  = fieldset.SizeLg
 	FieldsetSizeMd                                  = fieldset.SizeMd
@@ -1043,6 +1220,32 @@ const (
 	IconSizeSmall                                   = icon.SizeSmall
 	IconSizeXl                                      = icon.SizeXl
 	IconSizeXs                                      = icon.SizeXs
+	IconButtonCommandClose                          = icon_button.CommandClose
+	IconButtonCommandHidePopover                    = icon_button.CommandHidePopover
+	IconButtonCommandRequestClose                   = icon_button.CommandRequestClose
+	IconButtonCommandShowModal                      = icon_button.CommandShowModal
+	IconButtonCommandShowPopover                    = icon_button.CommandShowPopover
+	IconButtonCommandTogglePopover                  = icon_button.CommandTogglePopover
+	IconButtonGhost                                 = icon_button.Ghost
+	IconButtonOutline                               = icon_button.Outline
+	IconButtonPlain                                 = icon_button.Plain
+	IconButtonSize2xl                               = icon_button.Size2xl
+	IconButtonSize2xs                               = icon_button.Size2xs
+	IconButtonSizeExtraExtraLarge                   = icon_button.SizeExtraExtraLarge
+	IconButtonSizeExtraExtraSmall                   = icon_button.SizeExtraExtraSmall
+	IconButtonSizeExtraLarge                        = icon_button.SizeExtraLarge
+	IconButtonSizeExtraSmall                        = icon_button.SizeExtraSmall
+	IconButtonSizeLarge                             = icon_button.SizeLarge
+	IconButtonSizeLg                                = icon_button.SizeLg
+	IconButtonSizeMd                                = icon_button.SizeMd
+	IconButtonSizeMedium                            = icon_button.SizeMedium
+	IconButtonSizeSm                                = icon_button.SizeSm
+	IconButtonSizeSmall                             = icon_button.SizeSmall
+	IconButtonSizeXl                                = icon_button.SizeXl
+	IconButtonSizeXs                                = icon_button.SizeXs
+	IconButtonSolid                                 = icon_button.Solid
+	IconButtonSubtle                                = icon_button.Subtle
+	IconButtonSurface                               = icon_button.Surface
 	ImageAspectRatioLandscape                       = image.AspectRatioLandscape
 	ImageAspectRatioPortrait                        = image.AspectRatioPortrait
 	ImageAspectRatioSquare                          = image.AspectRatioSquare
@@ -1143,6 +1346,18 @@ const (
 	MenuSizeSmall                                   = menu.SizeSmall
 	MenuSolid                                       = menu.Solid
 	MenuSubtle                                      = menu.Subtle
+	MeterOutline                                    = meter.Outline
+	MeterSizeExtraLarge                             = meter.SizeExtraLarge
+	MeterSizeExtraSmall                             = meter.SizeExtraSmall
+	MeterSizeLarge                                  = meter.SizeLarge
+	MeterSizeLg                                     = meter.SizeLg
+	MeterSizeMd                                     = meter.SizeMd
+	MeterSizeMedium                                 = meter.SizeMedium
+	MeterSizeSm                                     = meter.SizeSm
+	MeterSizeSmall                                  = meter.SizeSmall
+	MeterSizeXl                                     = meter.SizeXl
+	MeterSizeXs                                     = meter.SizeXs
+	MeterSubtle                                     = meter.Subtle
 	NativeSelectGhost                               = native_select.Ghost
 	NativeSelectOutline                             = native_select.Outline
 	NativeSelectPlain                               = native_select.Plain
@@ -1193,6 +1408,31 @@ const (
 	PresenceSpeedFast                               = presence.SpeedFast
 	PresenceSpeedNormal                             = presence.SpeedNormal
 	PresenceSpeedSlow                               = presence.SpeedSlow
+	ProgressOutline                                 = progress.Outline
+	ProgressShapeFull                               = progress.ShapeFull
+	ProgressShapeRounded                            = progress.ShapeRounded
+	ProgressShapeSquare                             = progress.ShapeSquare
+	ProgressSizeExtraLarge                          = progress.SizeExtraLarge
+	ProgressSizeExtraSmall                          = progress.SizeExtraSmall
+	ProgressSizeLarge                               = progress.SizeLarge
+	ProgressSizeLg                                  = progress.SizeLg
+	ProgressSizeMd                                  = progress.SizeMd
+	ProgressSizeMedium                              = progress.SizeMedium
+	ProgressSizeSm                                  = progress.SizeSm
+	ProgressSizeSmall                               = progress.SizeSmall
+	ProgressSizeXl                                  = progress.SizeXl
+	ProgressSizeXs                                  = progress.SizeXs
+	ProgressSubtle                                  = progress.Subtle
+	ProgressCircleSizeExtraLarge                    = progress_circle.SizeExtraLarge
+	ProgressCircleSizeExtraSmall                    = progress_circle.SizeExtraSmall
+	ProgressCircleSizeLarge                         = progress_circle.SizeLarge
+	ProgressCircleSizeLg                            = progress_circle.SizeLg
+	ProgressCircleSizeMd                            = progress_circle.SizeMd
+	ProgressCircleSizeMedium                        = progress_circle.SizeMedium
+	ProgressCircleSizeSm                            = progress_circle.SizeSm
+	ProgressCircleSizeSmall                         = progress_circle.SizeSmall
+	ProgressCircleSizeXl                            = progress_circle.SizeXl
+	ProgressCircleSizeXs                            = progress_circle.SizeXs
 	ProseSizeExtraLarge                             = prose.SizeExtraLarge
 	ProseSizeLarge                                  = prose.SizeLarge
 	ProseSizeLg                                     = prose.SizeLg
@@ -1264,13 +1504,43 @@ const (
 	SelectSizeSmall                                 = selectbox.SizeSmall
 	SelectSizeXs                                    = selectbox.SizeXs
 	SelectSubtle                                    = selectbox.Subtle
+	SkeletonPulse                                   = skeleton.Pulse
+	SkeletonShine                                   = skeleton.Shine
+	SkeletonSizeExtraLarge                          = skeleton.SizeExtraLarge
+	SkeletonSizeExtraSmall                          = skeleton.SizeExtraSmall
+	SkeletonSizeLarge                               = skeleton.SizeLarge
+	SkeletonSizeLg                                  = skeleton.SizeLg
+	SkeletonSizeMd                                  = skeleton.SizeMd
+	SkeletonSizeMedium                              = skeleton.SizeMedium
+	SkeletonSizeSm                                  = skeleton.SizeSm
+	SkeletonSizeSmall                               = skeleton.SizeSmall
+	SkeletonSizeXl                                  = skeleton.SizeXl
+	SkeletonSizeXs                                  = skeleton.SizeXs
+	SkeletonStill                                   = skeleton.Still
 	SkipNavDefaultTarget                            = skipnav.DefaultTarget
+	SpinnerSizeExtraLarge                           = spinner.SizeExtraLarge
+	SpinnerSizeExtraSmall                           = spinner.SizeExtraSmall
+	SpinnerSizeInherit                              = spinner.SizeInherit
+	SpinnerSizeLarge                                = spinner.SizeLarge
+	SpinnerSizeLg                                   = spinner.SizeLg
+	SpinnerSizeMd                                   = spinner.SizeMd
+	SpinnerSizeMedium                               = spinner.SizeMedium
+	SpinnerSizeSm                                   = spinner.SizeSm
+	SpinnerSizeSmall                                = spinner.SizeSmall
+	SpinnerSizeXl                                   = spinner.SizeXl
+	SpinnerSizeXs                                   = spinner.SizeXs
 	StatSizeLarge                                   = stat.SizeLarge
 	StatSizeLg                                      = stat.SizeLg
 	StatSizeMd                                      = stat.SizeMd
 	StatSizeMedium                                  = stat.SizeMedium
 	StatSizeSm                                      = stat.SizeSm
 	StatSizeSmall                                   = stat.SizeSmall
+	StatusSizeLarge                                 = status.SizeLarge
+	StatusSizeLg                                    = status.SizeLg
+	StatusSizeMd                                    = status.SizeMd
+	StatusSizeMedium                                = status.SizeMedium
+	StatusSizeSm                                    = status.SizeSm
+	StatusSizeSmall                                 = status.SizeSmall
 	StepsSizeLarge                                  = steps.SizeLarge
 	StepsSizeLg                                     = steps.SizeLg
 	StepsSizeMd                                     = steps.SizeMd
@@ -1386,6 +1656,28 @@ const (
 	TimelineSizeXl                                  = timeline.SizeXl
 	TimelineSolid                                   = timeline.Solid
 	TimelineSubtle                                  = timeline.Subtle
+	ToastPlacementBottom                            = toast.PlacementBottom
+	ToastPlacementBottomEnd                         = toast.PlacementBottomEnd
+	ToastPlacementBottomStart                       = toast.PlacementBottomStart
+	ToastPlacementTop                               = toast.PlacementTop
+	ToastPlacementTopEnd                            = toast.PlacementTopEnd
+	ToastPlacementTopStart                          = toast.PlacementTopStart
+	ToastTypeError                                  = toast.TypeError
+	ToastTypeInfo                                   = toast.TypeInfo
+	ToastTypeLoading                                = toast.TypeLoading
+	ToastTypeSuccess                                = toast.TypeSuccess
+	ToastTypeWarning                                = toast.TypeWarning
+	ToggleGhost                                     = toggle.Ghost
+	ToggleOutline                                   = toggle.Outline
+	ToggleSizeExtraSmall                            = toggle.SizeExtraSmall
+	ToggleSizeLarge                                 = toggle.SizeLarge
+	ToggleSizeLg                                    = toggle.SizeLg
+	ToggleSizeMd                                    = toggle.SizeMd
+	ToggleSizeMedium                                = toggle.SizeMedium
+	ToggleSizeSm                                    = toggle.SizeSm
+	ToggleSizeSmall                                 = toggle.SizeSmall
+	ToggleSizeXs                                    = toggle.SizeXs
+	ToggleSolid                                     = toggle.Solid
 	ToggleTipSizeExtraSmall                         = toggle_tip.SizeExtraSmall
 	ToggleTipSizeLarge                              = toggle_tip.SizeLarge
 	ToggleTipSizeLg                                 = toggle_tip.SizeLg
@@ -1560,9 +1852,6 @@ const (
 	Author                                          = element.Author
 	Bookmark                                        = element.Bookmark
 	ButtonInputType                                 = element.ButtonInputType
-	ButtonTypeButton                                = element.ButtonTypeButton
-	ButtonTypeReset                                 = element.ButtonTypeReset
-	ButtonTypeSubmit                                = element.ButtonTypeSubmit
 	CheckboxInputType                               = element.CheckboxInputType
 	ColorInputType                                  = element.ColorInputType
 	ContentSecurityPolicy                           = element.ContentSecurityPolicy
@@ -1596,6 +1885,9 @@ const (
 	GetFormMethod                                   = element.GetFormMethod
 	Help                                            = element.Help
 	HiddenInputType                                 = element.HiddenInputType
+	HtmlButtonTypeButton                            = element.ButtonTypeButton
+	HtmlButtonTypeReset                             = element.ButtonTypeReset
+	HtmlButtonTypeSubmit                            = element.ButtonTypeSubmit
 	HtmlTag                                         = element.Tag
 	IframeReferrerPolicyNoReferrer                  = element.IframeReferrerPolicyNoReferrer
 	IframeReferrerPolicyNoReferrerWhenDowngrade     = element.IframeReferrerPolicyNoReferrerWhenDowngrade
@@ -2042,6 +2334,9 @@ var (
 	ActionBarSelection                = action_bar.Selection
 	ActionBarSelectionCount           = action_bar.SelectionCount
 	ActionBarSeparator                = action_bar.Separator
+	Alert                             = alert.Root
+	AlertDescription                  = alert.Description
+	AlertTitle                        = alert.Title
 	Avatar                            = avatar.Root
 	AvatarGroup                       = avatar.Group
 	AvatarInitials                    = avatar.Initials
@@ -2055,6 +2350,8 @@ var (
 	BreadcrumbEllipsis                = breadcrumb.Ellipsis
 	BreadcrumbItem                    = breadcrumb.Item
 	BreadcrumbLink                    = breadcrumb.Link
+	Button                            = button.Root
+	ButtonCustomCommand               = button.CustomCommand
 	Calendar                          = calendar.Root
 	CalendarEnglish                   = calendar.English
 	CalendarFrench                    = calendar.French
@@ -2087,6 +2384,7 @@ var (
 	ClipboardLabel                    = clipboard.Label
 	ClipboardTrigger                  = clipboard.Trigger
 	ClipboardValueText                = clipboard.ValueText
+	CloseButton                       = close_button.Root
 	Code                              = code.Root
 	CodeBlock                         = code_block.Root
 	Collapsible                       = collapsible.Root
@@ -2119,6 +2417,7 @@ var (
 	DialogHeader                      = dialog.Header
 	DialogTitle                       = dialog.Title
 	DialogTrigger                     = dialog.Trigger
+	DownloadTrigger                   = download_trigger.Root
 	Drawer                            = drawer.Root
 	DrawerActionTrigger               = drawer.ActionTrigger
 	DrawerBackdrop                    = drawer.DrawerBackdrop
@@ -2131,6 +2430,11 @@ var (
 	DrawerTitle                       = drawer.Title
 	DrawerTrigger                     = drawer.Trigger
 	Em                                = em.Root
+	EmptyState                        = empty_state.Root
+	EmptyStateActions                 = empty_state.Actions
+	EmptyStateDescription             = empty_state.Description
+	EmptyStateIndicator               = empty_state.Indicator
+	EmptyStateTitle                   = empty_state.Title
 	Field                             = field.Root
 	FieldErrorIcon                    = field.ErrorIcon
 	FieldErrorText                    = field.ErrorText
@@ -2161,6 +2465,7 @@ var (
 	HoverCardTrigger                  = hover_card.Trigger
 	Icon                              = icon.Root
 	IconGlyph                         = icon.Glyph
+	IconButton                        = icon_button.Root
 	Image                             = image.Root
 	Input                             = input.Root
 	InputAddon                        = input.Addon
@@ -2193,6 +2498,9 @@ var (
 	MenuSubmenu                       = menu.Submenu
 	MenuTrigger                       = menu.Trigger
 	MenuTriggerItem                   = menu.TriggerItem
+	Meter                             = meter.Root
+	MeterLabel                        = meter.Label
+	MeterValueText                    = meter.ValueText
 	NativeSelect                      = native_select.Root
 	NativeSelectOption                = native_select.Option
 	NativeSelectOptionGroup           = native_select.OptionGroup
@@ -2214,6 +2522,12 @@ var (
 	PopoverTrigger                    = popover.Trigger
 	Portal                            = portal.Root
 	Presence                          = presence.Root
+	Progress                          = progress.Root
+	ProgressLabel                     = progress.Label
+	ProgressValueText                 = progress.ValueText
+	ProgressCircle                    = progress_circle.Root
+	ProgressCircleLabel               = progress_circle.Label
+	ProgressCircleValueText           = progress_circle.ValueText
 	Prose                             = prose.Root
 	QRCode                            = qr_code.Root
 	QRCodeDownloadTrigger             = qr_code.DownloadTrigger
@@ -2231,8 +2545,12 @@ var (
 	Show                              = show.Root
 	ShowScope                         = show.Scope
 	ShowToggle                        = show.Toggle
+	Skeleton                          = skeleton.Root
+	SkeletonCircle                    = skeleton.Circle
+	SkeletonText                      = skeleton.Text
 	SkipNav                           = skipnav.Root
 	SkipNavContent                    = skipnav.Content
+	Spinner                           = spinner.Root
 	Stat                              = stat.Root
 	StatDownIndicator                 = stat.DownIndicator
 	StatGroup                         = stat.Group
@@ -2242,6 +2560,7 @@ var (
 	StatValue                         = stat.Value
 	StatValueText                     = stat.ValueText
 	StatValueUnit                     = stat.ValueUnit
+	Status                            = status.Root
 	Steps                             = steps.Root
 	StepsCompletedContent             = steps.CompletedContent
 	StepsContent                      = steps.Content
@@ -2279,6 +2598,10 @@ var (
 	TimelineIndicator                 = timeline.Indicator
 	TimelineItem                      = timeline.Item
 	TimelineTitle                     = timeline.Title
+	Toast                             = toast.Root
+	ToastTrigger                      = toast.Trigger
+	Toaster                           = toast.Toaster
+	Toggle                            = toggle.Root
 	ToggleTip                         = toggle_tip.Root
 	ToggleTipContent                  = toggle_tip.Content
 	ToggleTipTrigger                  = toggle_tip.Trigger
@@ -2301,7 +2624,9 @@ var (
 	RecipeCompound                    = ui.RecipeCompound
 	RecipeDefault                     = ui.RecipeDefault
 	RecipeNames                       = ui.RecipeNames
+	RecipeStylesheet                  = ui.RecipeStylesheet
 	RecipeVariant                     = ui.RecipeVariant
+	RenderGlyph                       = ui.RenderGlyph
 	ReplaceGlyph                      = ui.ReplaceGlyph
 	RootStyle                         = ui.RootStyle
 	SchemeTokens                      = ui.SchemeTokens
@@ -2339,7 +2664,6 @@ var (
 	Bdo                               = element.Bdo
 	Body                              = element.Body
 	Br                                = element.Br
-	Button                            = element.Button
 	Canvas                            = element.Canvas
 	Caption                           = element.Caption
 	Cite                              = element.Cite
@@ -2372,6 +2696,7 @@ var (
 	Hr                                = element.Hr
 	Html                              = element.Html
 	HtmlBlockquote                    = element.Blockquote
+	HtmlButton                        = element.Button
 	HtmlCode                          = element.Code
 	HtmlDataList                      = element.DataList
 	HtmlDialog                        = element.Dialog
@@ -2382,6 +2707,8 @@ var (
 	HtmlLink                          = element.Link
 	HtmlMark                          = element.Mark
 	HtmlMenu                          = element.Menu
+	HtmlMeter                         = element.Meter
+	HtmlProgress                      = element.Progress
 	HtmlSelect                        = element.Select
 	HtmlStyle                         = element.Style
 	HtmlTable                         = element.Table
@@ -2395,7 +2722,6 @@ var (
 	Main                              = element.Main
 	Map                               = element.Map
 	Meta                              = element.Meta
-	Meter                             = element.Meter
 	Nav                               = element.Nav
 	NoScript                          = element.NoScript
 	Object                            = element.Object
@@ -2407,7 +2733,6 @@ var (
 	Param                             = element.Param
 	Picture                           = element.Picture
 	Pre                               = element.Pre
-	Progress                          = element.Progress
 	Q                                 = element.Q
 	Rp                                = element.Rp
 	Rt                                = element.Rt
