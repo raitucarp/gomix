@@ -25,4 +25,8 @@ var (
 	aliasesShortcutsExcerptSnippet string
 	//go:embed snippets/aliases_shortcuts_flags.txt
 	aliasesShortcutsFlagsSnippet string
+	//go:embed snippets/aliases_generate_many.txt
+	aliasesGenerateManySnippet string
+	//go:embed snippets/aliases_generate_many_flags.txt
+	aliasesGenerateManyFlagsSnippet string
 )
