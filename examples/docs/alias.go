@@ -13,6 +13,8 @@ import (
 	carousel "github.com/raitucarp/gomix/components/carousel"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
+	checkmark "github.com/raitucarp/gomix/components/checkmark"
+	clientonly "github.com/raitucarp/gomix/components/client_only"
 	code "github.com/raitucarp/gomix/components/code"
 	code_block "github.com/raitucarp/gomix/components/code_block"
 	collapsible "github.com/raitucarp/gomix/components/collapsible"
@@ -22,6 +24,9 @@ import (
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
+	formatbyte "github.com/raitucarp/gomix/components/format_byte"
+	formatdate "github.com/raitucarp/gomix/components/format_date"
+	formatnumber "github.com/raitucarp/gomix/components/format_number"
 	heading "github.com/raitucarp/gomix/components/heading"
 	highlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
@@ -36,19 +41,26 @@ import (
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
 	pagination "github.com/raitucarp/gomix/components/pagination"
 	popover "github.com/raitucarp/gomix/components/popover"
+	portal "github.com/raitucarp/gomix/components/portal"
+	presence "github.com/raitucarp/gomix/components/presence"
 	prose "github.com/raitucarp/gomix/components/prose"
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
+	radiomark "github.com/raitucarp/gomix/components/radiomark"
+	show "github.com/raitucarp/gomix/components/show"
+	skipnav "github.com/raitucarp/gomix/components/skip_nav"
 	steps "github.com/raitucarp/gomix/components/steps"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
 	tabs "github.com/raitucarp/gomix/components/tabs"
 	text "github.com/raitucarp/gomix/components/text"
 	textarea "github.com/raitucarp/gomix/components/textarea"
+	themescope "github.com/raitucarp/gomix/components/theme_scope"
 	toggle_tip "github.com/raitucarp/gomix/components/toggle_tip"
 	tooltip "github.com/raitucarp/gomix/components/tooltip"
 	tour "github.com/raitucarp/gomix/components/tour"
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
+	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
 	styles "github.com/raitucarp/gomix/styles"
@@ -107,6 +119,10 @@ type (
 	CheckboxCardRootComponent          = checkbox_card.RootComponent
 	CheckboxCardSize                   = checkbox_card.Size
 	CheckboxCardVariant                = checkbox_card.Variant
+	CheckmarkRootComponent             = checkmark.RootComponent
+	CheckmarkSize                      = checkmark.Size
+	CheckmarkVariant                   = checkmark.Variant
+	ClientOnlyRootComponent            = clientonly.RootComponent
 	CodeRootComponent                  = code.RootComponent
 	CodeSize                           = code.Size
 	CodeVariant                        = code.Variant
@@ -170,6 +186,25 @@ type (
 	FloatingPanelStageTriggerComponent = floating_panel.StageTriggerComponent
 	FloatingPanelTitleComponent        = floating_panel.TitleComponent
 	FloatingPanelTriggerComponent      = floating_panel.TriggerComponent
+	FormatByteLocale                   = formatbyte.Locale
+	FormatByteRootComponent            = formatbyte.RootComponent
+	FormatByteUnit                     = formatbyte.Unit
+	FormatByteUnitDisplay              = formatbyte.UnitDisplay
+	FormatByteUnitSystem               = formatbyte.UnitSystem
+	FormatDateDateStyle                = formatdate.DateStyle
+	FormatDateLocale                   = formatdate.Locale
+	FormatDateNumeric                  = formatdate.Numeric
+	FormatDateRootComponent            = formatdate.RootComponent
+	FormatDateTimeStyle                = formatdate.TimeStyle
+	FormatNumberCompactDisplay         = formatnumber.CompactDisplay
+	FormatNumberCurrency               = formatnumber.Currency
+	FormatNumberCurrencyDisplay        = formatnumber.CurrencyDisplay
+	FormatNumberLocale                 = formatnumber.Locale
+	FormatNumberNotation               = formatnumber.Notation
+	FormatNumberRootComponent          = formatnumber.RootComponent
+	FormatNumberSignDisplay            = formatnumber.SignDisplay
+	FormatNumberUnit                   = formatnumber.Unit
+	FormatNumberUnitDisplay            = formatnumber.UnitDisplay
 	HeadingLevel                       = heading.Level
 	HeadingRootComponent               = heading.RootComponent
 	HeadingSize                        = heading.Size
@@ -244,6 +279,12 @@ type (
 	PopoverSize                        = popover.Size
 	PopoverTitleComponent              = popover.TitleComponent
 	PopoverTriggerComponent            = popover.TriggerComponent
+	PortalContainer                    = portal.Container
+	PortalRootComponent                = portal.RootComponent
+	PresenceAnimation                  = presence.Animation
+	PresenceRootComponent              = presence.RootComponent
+	PresenceSpeed                      = presence.Speed
+	PresenceState                      = presence.State
 	ProseRootComponent                 = prose.RootComponent
 	ProseSize                          = prose.Size
 	RadioGroupComponent                = radio.GroupComponent
@@ -257,6 +298,15 @@ type (
 	RadioCardRootComponent             = radio_card.RootComponent
 	RadioCardSize                      = radio_card.Size
 	RadioCardVariant                   = radio_card.Variant
+	RadiomarkRootComponent             = radiomark.RootComponent
+	RadiomarkSize                      = radiomark.Size
+	RadiomarkVariant                   = radiomark.Variant
+	ShowRootComponent                  = show.RootComponent
+	ShowScopeComponent                 = show.ScopeComponent
+	ShowState                          = show.State
+	ShowToggleComponent                = show.ToggleComponent
+	SkipNavContentComponent            = skipnav.ContentComponent
+	SkipNavRootComponent               = skipnav.RootComponent
 	StepsCompletedContentComponent     = steps.CompletedContentComponent
 	StepsContentComponent              = steps.ContentComponent
 	StepsDescriptionComponent          = steps.DescriptionComponent
@@ -286,6 +336,8 @@ type (
 	TextareaRootComponent              = textarea.RootComponent
 	TextareaSize                       = textarea.Size
 	TextareaVariant                    = textarea.Variant
+	ThemeScopeColorScheme              = themescope.ColorScheme
+	ThemeScopeRootComponent            = themescope.RootComponent
 	ToggleTipContentComponent          = toggle_tip.ContentComponent
 	ToggleTipRootComponent             = toggle_tip.RootComponent
 	ToggleTipSize                      = toggle_tip.Size
@@ -312,6 +364,7 @@ type (
 	Token                              = ui.Token
 	VariantKey                         = ui.VariantKey
 	ForEachComponent[T any]            = utility.ForEachComponent[T]
+	VisuallyHiddenRootComponent        = visuallyhidden.RootComponent
 	AnchorRel                          = element.AnchorRel
 	AnchorTarget                       = element.AnchorTarget
 	AreaShape                          = element.AreaShape
@@ -443,6 +496,19 @@ const (
 	CheckboxCardSolid                               = checkbox_card.Solid
 	CheckboxCardSubtle                              = checkbox_card.Subtle
 	CheckboxCardSurface                             = checkbox_card.Surface
+	CheckmarkInverted                               = checkmark.Inverted
+	CheckmarkOutline                                = checkmark.Outline
+	CheckmarkPlain                                  = checkmark.Plain
+	CheckmarkSizeExtraSmall                         = checkmark.SizeExtraSmall
+	CheckmarkSizeLarge                              = checkmark.SizeLarge
+	CheckmarkSizeLg                                 = checkmark.SizeLg
+	CheckmarkSizeMd                                 = checkmark.SizeMd
+	CheckmarkSizeMedium                             = checkmark.SizeMedium
+	CheckmarkSizeSm                                 = checkmark.SizeSm
+	CheckmarkSizeSmall                              = checkmark.SizeSmall
+	CheckmarkSizeXs                                 = checkmark.SizeXs
+	CheckmarkSolid                                  = checkmark.Solid
+	CheckmarkSubtle                                 = checkmark.Subtle
 	CodeOutline                                     = code.Outline
 	CodePlain                                       = code.Plain
 	CodeSizeExtraSmall                              = code.SizeExtraSmall
@@ -526,6 +592,106 @@ const (
 	FloatingPanelStageDefault                       = floating_panel.StageDefault
 	FloatingPanelStageMaximized                     = floating_panel.StageMaximized
 	FloatingPanelStageMinimized                     = floating_panel.StageMinimized
+	FormatByteBrazilianPortuguese                   = formatbyte.BrazilianPortuguese
+	FormatByteBritishEnglish                        = formatbyte.BritishEnglish
+	FormatByteEnglish                               = formatbyte.English
+	FormatByteFrench                                = formatbyte.French
+	FormatByteGerman                                = formatbyte.German
+	FormatByteIndonesian                            = formatbyte.Indonesian
+	FormatByteJapanese                              = formatbyte.Japanese
+	FormatByteSpanish                               = formatbyte.Spanish
+	FormatByteUnitBit                               = formatbyte.UnitBit
+	FormatByteUnitByte                              = formatbyte.UnitByte
+	FormatByteUnitDisplayLong                       = formatbyte.UnitDisplayLong
+	FormatByteUnitDisplayNarrow                     = formatbyte.UnitDisplayNarrow
+	FormatByteUnitDisplayShort                      = formatbyte.UnitDisplayShort
+	FormatByteUnitSystemBinary                      = formatbyte.UnitSystemBinary
+	FormatByteUnitSystemDecimal                     = formatbyte.UnitSystemDecimal
+	FormatDateBrazilianPortuguese                   = formatdate.BrazilianPortuguese
+	FormatDateBritishEnglish                        = formatdate.BritishEnglish
+	FormatDateDateStyleFull                         = formatdate.DateStyleFull
+	FormatDateDateStyleLong                         = formatdate.DateStyleLong
+	FormatDateDateStyleMedium                       = formatdate.DateStyleMedium
+	FormatDateDateStyleNone                         = formatdate.DateStyleNone
+	FormatDateDateStyleShort                        = formatdate.DateStyleShort
+	FormatDateEnglish                               = formatdate.English
+	FormatDateFrench                                = formatdate.French
+	FormatDateGerman                                = formatdate.German
+	FormatDateIndonesian                            = formatdate.Indonesian
+	FormatDateJapanese                              = formatdate.Japanese
+	FormatDateNumericAlways                         = formatdate.NumericAlways
+	FormatDateNumericAuto                           = formatdate.NumericAuto
+	FormatDateSpanish                               = formatdate.Spanish
+	FormatDateTimeStyleLong                         = formatdate.TimeStyleLong
+	FormatDateTimeStyleMedium                       = formatdate.TimeStyleMedium
+	FormatDateTimeStyleNone                         = formatdate.TimeStyleNone
+	FormatDateTimeStyleShort                        = formatdate.TimeStyleShort
+	FormatNumberAustralianDollar                    = formatnumber.AustralianDollar
+	FormatNumberBit                                 = formatnumber.Bit
+	FormatNumberBrazilianPortuguese                 = formatnumber.BrazilianPortuguese
+	FormatNumberBrazilianReal                       = formatnumber.BrazilianReal
+	FormatNumberBritishEnglish                      = formatnumber.BritishEnglish
+	FormatNumberByte                                = formatnumber.Byte
+	FormatNumberCanadianDollar                      = formatnumber.CanadianDollar
+	FormatNumberCelsius                             = formatnumber.Celsius
+	FormatNumberCentimeter                          = formatnumber.Centimeter
+	FormatNumberChineseYuan                         = formatnumber.ChineseYuan
+	FormatNumberCompactDisplayLong                  = formatnumber.CompactDisplayLong
+	FormatNumberCompactDisplayShort                 = formatnumber.CompactDisplayShort
+	FormatNumberCurrencyDisplayCode                 = formatnumber.CurrencyDisplayCode
+	FormatNumberCurrencyDisplayNarrowSymbol         = formatnumber.CurrencyDisplayNarrowSymbol
+	FormatNumberCurrencyDisplaySymbol               = formatnumber.CurrencyDisplaySymbol
+	FormatNumberEnglish                             = formatnumber.English
+	FormatNumberEuro                                = formatnumber.Euro
+	FormatNumberFahrenheit                          = formatnumber.Fahrenheit
+	FormatNumberFoot                                = formatnumber.Foot
+	FormatNumberFrench                              = formatnumber.French
+	FormatNumberGerman                              = formatnumber.German
+	FormatNumberGigabit                             = formatnumber.Gigabit
+	FormatNumberGigabyte                            = formatnumber.Gigabyte
+	FormatNumberGram                                = formatnumber.Gram
+	FormatNumberInch                                = formatnumber.Inch
+	FormatNumberIndianRupee                         = formatnumber.IndianRupee
+	FormatNumberIndonesian                          = formatnumber.Indonesian
+	FormatNumberIndonesianRupiah                    = formatnumber.IndonesianRupiah
+	FormatNumberJapanese                            = formatnumber.Japanese
+	FormatNumberJapaneseYen                         = formatnumber.JapaneseYen
+	FormatNumberKilobit                             = formatnumber.Kilobit
+	FormatNumberKilobyte                            = formatnumber.Kilobyte
+	FormatNumberKilogram                            = formatnumber.Kilogram
+	FormatNumberKilometer                           = formatnumber.Kilometer
+	FormatNumberKilometerPerHour                    = formatnumber.KilometerPerHour
+	FormatNumberLiter                               = formatnumber.Liter
+	FormatNumberMegabit                             = formatnumber.Megabit
+	FormatNumberMegabyte                            = formatnumber.Megabyte
+	FormatNumberMeter                               = formatnumber.Meter
+	FormatNumberMeterPerSecond                      = formatnumber.MeterPerSecond
+	FormatNumberMile                                = formatnumber.Mile
+	FormatNumberMilePerHour                         = formatnumber.MilePerHour
+	FormatNumberMilliliter                          = formatnumber.Milliliter
+	FormatNumberMillimeter                          = formatnumber.Millimeter
+	FormatNumberNotationCompact                     = formatnumber.NotationCompact
+	FormatNumberNotationEngineering                 = formatnumber.NotationEngineering
+	FormatNumberNotationScientific                  = formatnumber.NotationScientific
+	FormatNumberNotationStandard                    = formatnumber.NotationStandard
+	FormatNumberPercent                             = formatnumber.Percent
+	FormatNumberPetabyte                            = formatnumber.Petabyte
+	FormatNumberPound                               = formatnumber.Pound
+	FormatNumberPoundSterling                       = formatnumber.PoundSterling
+	FormatNumberSignDisplayAlways                   = formatnumber.SignDisplayAlways
+	FormatNumberSignDisplayAuto                     = formatnumber.SignDisplayAuto
+	FormatNumberSignDisplayExceptZero               = formatnumber.SignDisplayExceptZero
+	FormatNumberSignDisplayNegative                 = formatnumber.SignDisplayNegative
+	FormatNumberSignDisplayNever                    = formatnumber.SignDisplayNever
+	FormatNumberSouthKoreanWon                      = formatnumber.SouthKoreanWon
+	FormatNumberSpanish                             = formatnumber.Spanish
+	FormatNumberSwissFranc                          = formatnumber.SwissFranc
+	FormatNumberTerabit                             = formatnumber.Terabit
+	FormatNumberTerabyte                            = formatnumber.Terabyte
+	FormatNumberUnitDisplayLong                     = formatnumber.UnitDisplayLong
+	FormatNumberUnitDisplayNarrow                   = formatnumber.UnitDisplayNarrow
+	FormatNumberUnitDisplayShort                    = formatnumber.UnitDisplayShort
+	FormatNumberUnitedStatesDollar                  = formatnumber.UnitedStatesDollar
 	HeadingLevel1                                   = heading.Level1
 	HeadingLevel2                                   = heading.Level2
 	HeadingLevel3                                   = heading.Level3
@@ -681,6 +847,16 @@ const (
 	PopoverSizeSm                                   = popover.SizeSm
 	PopoverSizeSmall                                = popover.SizeSmall
 	PopoverSizeXs                                   = popover.SizeXs
+	PortalDefaultContainer                          = portal.DefaultContainer
+	PresenceAnimationFade                           = presence.AnimationFade
+	PresenceAnimationScale                          = presence.AnimationScale
+	PresenceAnimationSlideFromBottom                = presence.AnimationSlideFromBottom
+	PresenceAnimationSlideFromEnd                   = presence.AnimationSlideFromEnd
+	PresenceAnimationSlideFromStart                 = presence.AnimationSlideFromStart
+	PresenceAnimationSlideFromTop                   = presence.AnimationSlideFromTop
+	PresenceSpeedFast                               = presence.SpeedFast
+	PresenceSpeedNormal                             = presence.SpeedNormal
+	PresenceSpeedSlow                               = presence.SpeedSlow
 	ProseSizeExtraLarge                             = prose.SizeExtraLarge
 	ProseSizeLarge                                  = prose.SizeLarge
 	ProseSizeLg                                     = prose.SizeLg
@@ -710,6 +886,19 @@ const (
 	RadioCardSolid                                  = radio_card.Solid
 	RadioCardSubtle                                 = radio_card.Subtle
 	RadioCardSurface                                = radio_card.Surface
+	RadiomarkInverted                               = radiomark.Inverted
+	RadiomarkOutline                                = radiomark.Outline
+	RadiomarkSizeExtraSmall                         = radiomark.SizeExtraSmall
+	RadiomarkSizeLarge                              = radiomark.SizeLarge
+	RadiomarkSizeLg                                 = radiomark.SizeLg
+	RadiomarkSizeMd                                 = radiomark.SizeMd
+	RadiomarkSizeMedium                             = radiomark.SizeMedium
+	RadiomarkSizeSm                                 = radiomark.SizeSm
+	RadiomarkSizeSmall                              = radiomark.SizeSmall
+	RadiomarkSizeXs                                 = radiomark.SizeXs
+	RadiomarkSolid                                  = radiomark.Solid
+	RadiomarkSubtle                                 = radiomark.Subtle
+	SkipNavDefaultTarget                            = skipnav.DefaultTarget
 	StepsSizeLarge                                  = steps.SizeLarge
 	StepsSizeLg                                     = steps.SizeLg
 	StepsSizeMd                                     = steps.SizeMd
@@ -784,6 +973,8 @@ const (
 	TextareaSizeXs                                  = textarea.SizeXs
 	TextareaSubtle                                  = textarea.Subtle
 	TextareaVertical                                = textarea.Vertical
+	ThemeScopeColorSchemeDark                       = themescope.ColorSchemeDark
+	ThemeScopeColorSchemeLight                      = themescope.ColorSchemeLight
 	ToggleTipSizeExtraSmall                         = toggle_tip.SizeExtraSmall
 	ToggleTipSizeLarge                              = toggle_tip.SizeLarge
 	ToggleTipSizeLg                                 = toggle_tip.SizeLg
@@ -843,6 +1034,7 @@ const (
 	KeyVariant                                      = ui.KeyVariant
 	OrientationHorizontal                           = ui.OrientationHorizontal
 	OrientationVertical                             = ui.OrientationVertical
+	PaletteAttribute                                = ui.PaletteAttribute
 	PaletteBlue                                     = ui.PaletteBlue
 	PaletteCyan                                     = ui.PaletteCyan
 	PaletteGray                                     = ui.PaletteGray
@@ -1450,6 +1642,8 @@ var (
 	CheckboxCardDescription      = checkbox_card.Description
 	CheckboxCardGroup            = checkbox_card.Group
 	CheckboxCardLabel            = checkbox_card.Label
+	Checkmark                    = checkmark.Root
+	ClientOnly                   = clientonly.Root
 	Code                         = code.Root
 	CodeBlock                    = code_block.Root
 	Collapsible                  = collapsible.Root
@@ -1498,6 +1692,9 @@ var (
 	FloatingPanelStageTrigger    = floating_panel.StageTrigger
 	FloatingPanelTitle           = floating_panel.Title
 	FloatingPanelTrigger         = floating_panel.Trigger
+	FormatByte                   = formatbyte.Root
+	FormatDate                   = formatdate.Root
+	FormatNumber                 = formatnumber.Root
 	Heading                      = heading.Root
 	Highlight                    = highlight.Root
 	HoverCard                    = hover_card.Root
@@ -1549,6 +1746,8 @@ var (
 	PopoverHeader                = popover.Header
 	PopoverTitle                 = popover.Title
 	PopoverTrigger               = popover.Trigger
+	Portal                       = portal.Root
+	Presence                     = presence.Root
 	Prose                        = prose.Root
 	Radio                        = radio.Root
 	RadioGroup                   = radio.Group
@@ -1557,6 +1756,12 @@ var (
 	RadioCardDescription         = radio_card.Description
 	RadioCardGroup               = radio_card.Group
 	RadioCardLabel               = radio_card.Label
+	Radiomark                    = radiomark.Root
+	Show                         = show.Root
+	ShowScope                    = show.Scope
+	ShowToggle                   = show.Toggle
+	SkipNav                      = skipnav.Root
+	SkipNavContent               = skipnav.Content
 	Steps                        = steps.Root
 	StepsCompletedContent        = steps.CompletedContent
 	StepsContent                 = steps.Content
@@ -1573,6 +1778,7 @@ var (
 	TabsTrigger                  = tabs.Trigger
 	StyledText                   = text.Root
 	Textarea                     = textarea.Root
+	ThemeScope                   = themescope.Root
 	ToggleTip                    = toggle_tip.Root
 	ToggleTipContent             = toggle_tip.Content
 	ToggleTipTrigger             = toggle_tip.Trigger
@@ -1586,6 +1792,7 @@ var (
 	TourTrigger                  = tour.Trigger
 	NewRecipe                    = ui.NewRecipe
 	OutlineWidth                 = ui.OutlineWidth
+	PaletteTokens                = ui.PaletteTokens
 	PartStyle                    = ui.PartStyle
 	RecipeBase                   = ui.RecipeBase
 	RecipeByName                 = ui.RecipeByName
@@ -1595,6 +1802,7 @@ var (
 	RecipeVariant                = ui.RecipeVariant
 	ReplaceGlyph                 = ui.ReplaceGlyph
 	RootStyle                    = ui.RootStyle
+	SchemeTokens                 = ui.SchemeTokens
 	SetPalette                   = ui.SetPalette
 	StateChecked                 = ui.StateChecked
 	StateClosed                  = ui.StateClosed
@@ -1614,6 +1822,8 @@ var (
 	StateVertical                = ui.StateVertical
 	Use                          = ui.Use
 	Slot                         = utility.Slot
+	VisuallyHidden               = visuallyhidden.Root
+	VisuallyHiddenOf             = visuallyhidden.Of
 	A                            = element.A
 	Abbr                         = element.Abbr
 	Address                      = element.Address
