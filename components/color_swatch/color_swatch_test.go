@@ -47,7 +47,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	rules := recipe.CSS(ThemeDefault)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
-	for _, want := range []string{"conic-gradient(", "background-size:8px", "::after", "background-color:currentColor", "inset 0 0 0 1px"} {
+	for _, want := range []string{"conic-gradient(", "background-size:8px", "::after", "background-color:currentColor", "inset 0 0 0 1px", "border-start-start-radius:50%"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
