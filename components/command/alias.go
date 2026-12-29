@@ -301,6 +301,12 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiSizeLarge                                     = ui.SizeLarge
+	UiSizeLg                                        = ui.SizeLg
+	UiSizeMd                                        = ui.SizeMd
+	UiSizeMedium                                    = ui.SizeMedium
+	UiSizeSm                                        = ui.SizeSm
+	UiSizeSmall                                     = ui.SizeSmall
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -778,6 +784,7 @@ var (
 	Anchor                         = behavior.Anchor
 	AttachBinding                  = behavior.AttachBinding
 	AttachData                     = behavior.AttachData
+	BehaviorModal                  = behavior.Modal
 	BindState                      = behavior.BindState
 	CheckScript                    = behavior.CheckScript
 	CheckableIndeterminate         = behavior.CheckableIndeterminate
@@ -2833,9 +2840,12 @@ var (
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
 	CssData                        = styles.Data
+	CssFilter                      = styles.Filter
 	CssLeft                        = styles.Left
+	CssOutline                     = styles.Outline
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssSize                        = styles.Size
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor

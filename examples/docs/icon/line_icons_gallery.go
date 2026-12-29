@@ -3,7 +3,7 @@
 package icon
 
 var _ = registerIcons("line-icons", 1067681, []GalleryIcon{
-	{"Li500Px", LiLi500Px},
+	{"Li500Px", Li500Px},
 	{"LiAdobe", LiAdobe},
 	{"LiAdonis", LiAdonis},
 	{"LiAeroplane1", LiAeroplane1},

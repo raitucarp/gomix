@@ -29,6 +29,7 @@ type (
 	CloseButtonRootComponent     = close_button.RootComponent
 	CloseButtonSize              = close_button.Size
 	CloseButtonVariant           = close_button.Variant
+	BehaviorPlacement            = behavior.Placement
 	CollectionOptions            = behavior.CollectionOptions
 	ComponentBinding             = behavior.ComponentBinding
 	ComponentData                = behavior.ComponentData
@@ -55,6 +56,7 @@ type (
 	RecipeOption                 = ui.RecipeOption
 	Token                        = ui.Token
 	UiOrientation                = ui.Orientation
+	UiPlacement                  = ui.Placement
 	VariantKey                   = ui.VariantKey
 	AnchorRel                    = element.AnchorRel
 	AnchorTarget                 = element.AnchorTarget
@@ -334,6 +336,12 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiPlacementBottom                               = ui.PlacementBottom
+	UiPlacementBottomEnd                            = ui.PlacementBottomEnd
+	UiPlacementBottomStart                          = ui.PlacementBottomStart
+	UiPlacementTop                                  = ui.PlacementTop
+	UiPlacementTopEnd                               = ui.PlacementTopEnd
+	UiPlacementTopStart                             = ui.PlacementTopStart
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault

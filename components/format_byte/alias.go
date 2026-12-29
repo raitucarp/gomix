@@ -119,6 +119,7 @@ type (
 	RatioValue                   = value.RatioValue
 	RgbaColor                    = value.RgbaColor
 	Value                        = value.Value
+	ValueUnit[T value.Numeric]   = value.Unit[T]
 )
 
 const (

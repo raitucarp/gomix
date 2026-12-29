@@ -354,6 +354,7 @@ const (
 	GetFormMethod                                   = element.GetFormMethod
 	Help                                            = element.Help
 	HiddenInputType                                 = element.HiddenInputType
+	HtmlTag                                         = element.Tag
 	IframeReferrerPolicyNoReferrer                  = element.IframeReferrerPolicyNoReferrer
 	IframeReferrerPolicyNoReferrerWhenDowngrade     = element.IframeReferrerPolicyNoReferrerWhenDowngrade
 	IframeReferrerPolicyOrigin                      = element.IframeReferrerPolicyOrigin
@@ -887,9 +888,14 @@ var (
 	Head                           = element.Head
 	Hr                             = element.Hr
 	Html                           = element.Html
+	HtmlArticle                    = element.Article
+	HtmlFooter                     = element.Footer
+	HtmlHeader                     = element.Header
+	HtmlMain                       = element.Main
 	HtmlMenu                       = element.Menu
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
+	HtmlSection                    = element.Section
 	I                              = element.I
 	Iframe                         = element.Iframe
 	Img                            = element.Img
@@ -2834,6 +2840,7 @@ var (
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
 	CssData                        = styles.Data
+	CssInline                      = styles.Inline
 	CssLeft                        = styles.Left
 	CssP                           = styles.P
 	CssRight                       = styles.Right

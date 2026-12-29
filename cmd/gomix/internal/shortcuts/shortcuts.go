@@ -17,6 +17,8 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 )
 
 // Header starts every generated file.
@@ -118,7 +120,7 @@ func shortcutsOf(checked *types.Package) []Shortcut {
 			// first, so a value's own name wins over other names for it.
 			ordered := slices.Clone(constants)
 			sort.SliceStable(ordered, func(i, j int) bool {
-				return strings.HasPrefix(ordered[i].Name(), method.Name()) && !strings.HasPrefix(ordered[j].Name(), method.Name())
+				return namedAfter(ordered[i].Name(), method.Name()) && !namedAfter(ordered[j].Name(), method.Name())
 			})
 			for _, constant := range ordered {
 				if !types.Identical(constant.Type(), parameter) {
@@ -126,7 +128,7 @@ func shortcutsOf(checked *types.Package) []Shortcut {
 				}
 				value := constant.Val().ExactString()
 				shortcutName := constant.Name()
-				if !strings.HasPrefix(shortcutName, method.Name()) {
+				if !namedAfter(shortcutName, method.Name()) {
 					// Another name for a value already covered, such as
 					// DefaultPalette for PaletteGray, gets no shortcut.
 					if covered[value] {
@@ -150,6 +152,21 @@ func shortcutsOf(checked *types.Package) []Shortcut {
 		return shortcuts[i].Method < shortcuts[j].Method
 	})
 	return shortcuts
+}
+
+// namedAfter reports whether a constant's name starts with the option's
+// name as a whole word: SizeMd and Size2xl are named after Size, but Aside
+// is not named after As.
+func namedAfter(constant string, option string) bool {
+	rest, found := strings.CutPrefix(constant, option)
+	if !found {
+		return false
+	}
+	if rest == "" {
+		return true
+	}
+	next, _ := utf8.DecodeRuneInString(rest)
+	return unicode.IsUpper(next) || unicode.IsDigit(next)
 }
 
 // optionParameter returns the parameter type of an option method: an
