@@ -8,21 +8,23 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element    *HtmlElement
-	label      *HtmlElement
-	field      *HtmlElement
-	name       string
-	identifier string
-	value      string
-	min        string
-	max        string
-	order      Order
-	separator  string
-	segmented  bool
-	disabled   bool
-	readOnly   bool
-	required   bool
-	invalid    bool
+	element        *HtmlElement
+	label          *HtmlElement
+	field          *HtmlElement
+	name           string
+	identifier     string
+	value          string
+	min            string
+	max            string
+	order          Order
+	separator      string
+	segmented      bool
+	submitted      bool
+	accessibleName string
+	disabled       bool
+	readOnly       bool
+	required       bool
+	invalid        bool
 }
 
 // Root renders a date input using the browser's own. name is the field
@@ -35,6 +37,7 @@ func Root(name string) *RootComponent {
 		identifier: identifier(name),
 		order:      MonthDayYear,
 		separator:  "/",
+		submitted:  true,
 	}
 	recipe.Part(input.element, RootPart)
 	input.update()
@@ -73,6 +76,12 @@ func (input *RootComponent) native() *HtmlElement {
 			field.AddAttribute(attribute, value)
 		}
 	}
+	if input.accessibleName != "" {
+		field.Aria("label", input.accessibleName)
+	}
+	if !input.submitted {
+		field.RemoveAttribute("name")
+	}
 	input.states(field)
 	return field
 }
@@ -86,6 +95,9 @@ func (input *RootComponent) segments() *HtmlElement {
 	control.Role("group")
 	if input.label != nil {
 		control.Aria("labelledby", input.identifier+"-label")
+	}
+	if input.accessibleName != "" {
+		control.Aria("label", input.accessibleName)
 	}
 	values := map[string]string{}
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
@@ -124,6 +136,9 @@ func (input *RootComponent) segments() *HtmlElement {
 	}
 	hidden := Input().Type(HiddenInputType).Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
+	if !input.submitted {
+		hidden.RemoveAttribute("name")
+	}
 	if input.disabled {
 		hidden.AddAttributeBool("disabled")
 	}
