@@ -20,6 +20,16 @@ type pkgInfo struct {
 
 	directive string // prefix from a //gomix:alias comment
 	prefix    string // prefix for the names of an optional package
+	local     bool   // part of the target's own module, which is not gomix
+}
+
+// targetModule returns the module of the package in dir.
+func targetModule(dir string) (string, error) {
+	out, err := goCmd(dir, "list", "-e", "-f", "{{if .Module}}{{.Module.Path}}{{end}}", ".")
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimSpace(string(out)), nil
 }
 
 func goCmd(dir string, args ...string) ([]byte, error) {

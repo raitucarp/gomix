@@ -35,6 +35,7 @@ Flags:
 
 	out := fs.String("o", "alias.go", "output file name")
 	pkg := fs.String("pkg", "", "package name (default: detected, or main)")
+	scope := fs.String("scope", "", "packages to alias instead of the default list, comma-separated (same syntax as -include)")
 	include := fs.String("include", "", "extra packages, comma-separated (e.g. addons/htmx,theme/presets/openprops)")
 	exclude := fs.String("exclude", "", "packages to leave out, comma-separated (\"/...\" matches sub-packages)")
 	dry := fs.Bool("n", false, "print the file instead of writing it")
@@ -45,6 +46,7 @@ Flags:
 		Dir:     ".",
 		Output:  *out,
 		Package: *pkg,
+		Scope:   expandScope(split(*scope)),
 		Include: split(*include),
 		Exclude: split(*exclude),
 	}
@@ -79,4 +81,12 @@ func split(s string) []string {
 		return nil
 	}
 	return strings.Split(s, ",")
+}
+
+// expandScope makes -scope patterns absolute like -include patterns.
+func expandScope(patterns []string) []string {
+	if len(patterns) == 0 {
+		return nil
+	}
+	return alias.ExpandPatterns(patterns)
 }

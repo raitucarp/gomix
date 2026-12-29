@@ -33,7 +33,11 @@ func TestGenerateCompiles(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	write("go.mod", "module app\n\ngo 1.25.3\n\nrequire "+Module+" v0.0.0\n\nreplace "+Module+" => "+filepath.ToSlash(repo)+"\n")
+	// The local addons/alpinejs is used too: the root module may depend on
+	// API that is not tagged yet.
+	write("go.mod", "module app\n\ngo 1.25.3\n\nrequire "+Module+" v0.0.0\n\n"+
+		"replace "+Module+" => "+filepath.ToSlash(repo)+"\n"+
+		"replace "+Module+"/addons/alpinejs => "+filepath.ToSlash(filepath.Join(repo, "addons", "alpinejs"))+"\n")
 	write("go.sum", string(goSum))
 	write("main.go", `package main
 
@@ -41,8 +45,8 @@ func Home(page *Page) IsComponent {
 	items := ForEach("a", "b").Map(func(item string, _ int) IsComponent {
 		return Text(item)
 	})
-	return VStack(Text("Hello"), items).Component().
-		WScreen().JustifyCenter().P(4)
+	return Div(Text("Hello"), items.Element()).Element().
+		Style(Flex(), FlexCol(), WScreen(), JustifyCenter())
 }
 
 // Generic helpers are wrapped, since Go can't alias them with var.
