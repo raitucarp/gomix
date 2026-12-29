@@ -1,5 +1,5 @@
-// Package steps renders steps: the stages of a multi-step process, such
-// as a checkout, and how far the reader has come. It is Chakra UI's Steps.
+// Package steps renders steps: the stages of a multi-step process, such as
+// a checkout, and how far the reader has come.
 //
 // The current step is rendered on the server, so a process kept on the
 // server needs no script: each step shows whether it is complete, current

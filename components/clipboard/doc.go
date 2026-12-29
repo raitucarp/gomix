@@ -1,5 +1,4 @@
-// Package clipboard renders a value with a button that copies it: Chakra
-// UI's Clipboard.
+// Package clipboard renders a value with a button that copies it.
 //
 // The trigger copies the root's value with the browser's clipboard, then
 // marks the root and its parts with data-copied for a moment, so the

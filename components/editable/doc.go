@@ -1,5 +1,5 @@
 // Package editable renders text that turns into a field when the reader
-// edits it: Chakra UI's Editable, for inline renaming.
+// edits it, for inline renaming.
 //
 // Enter (or leaving the field) saves the change and Escape discards it.
 // The field is a real input or textarea, so the text submits with its form;

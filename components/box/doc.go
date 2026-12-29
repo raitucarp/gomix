@@ -1,7 +1,6 @@
 // Package box renders Box, the plainest layout component: an element that
-// holds children and takes utility styles. Chakra UI builds every other
-// component on it; in gomix it is the element to reach for when no other
-// layout component fits.
+// holds children and takes utility styles. It is the element to reach for
+// when no other layout component fits.
 //
 //	Box(
 //		Text("Two bedrooms, one bathroom"),

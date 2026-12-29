@@ -1,5 +1,5 @@
 // Package radio renders a set of options of which the user picks one:
-// Chakra UI's RadioGroup and Open UI's radio button.
+// Open UI's radio button.
 //
 // Each radio is a native radio input inside its label, drawn over by a
 // styled circle, and the group gives them one name. The browser keeps one

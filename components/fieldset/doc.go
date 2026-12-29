@@ -1,5 +1,5 @@
-// Package fieldset groups related form controls under a caption: Chakra
-// UI's Fieldset, rendered as the native fieldset and legend elements.
+// Package fieldset groups related form controls under a caption,
+// rendered as the native fieldset and legend elements.
 //
 // A disabled fieldset disables every control inside it, natively, without
 // script. Its helper and error texts describe the whole group through

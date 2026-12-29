@@ -1,5 +1,5 @@
 // Package checkbox_card renders an option as a card the user selects or
-// deselects: Chakra UI's CheckboxCard.
+// deselects.
 //
 // The whole card is the label of a native checkbox input, so clicking
 // anywhere on it toggles the option, Space toggles it from the keyboard,

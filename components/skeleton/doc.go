@@ -1,6 +1,5 @@
 // Package skeleton renders placeholders that stand in for content while it
-// loads: Chakra UI's Skeleton, SkeletonCircle and SkeletonText, and Open
-// UI's skeleton.
+// loads: Open UI's skeleton.
 //
 // A skeleton around real content takes that content's size and hides it
 // until it is loaded; Loading(false) reveals it. Circle and Text draw

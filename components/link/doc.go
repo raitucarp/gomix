@@ -1,4 +1,4 @@
-// Package link renders a hyperlink: Chakra UI's Link.
+// Package link renders a hyperlink.
 //
 // A link is a native anchor, so it keeps the browser's behaviour: middle
 // click, the context menu, and visited state. External opens it in a new

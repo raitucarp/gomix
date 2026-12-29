@@ -1,6 +1,6 @@
-// Package separator renders Separator (Chakra UI's Separator, also known
-// as Divider): a line between pieces of content, horizontal or vertical,
-// solid, dashed or dotted, optionally with a label in the middle.
+// Package separator renders Separator (also known as Divider): a line
+// between pieces of content, horizontal or vertical, solid, dashed or
+// dotted, optionally with a label in the middle.
 //
 // A plain separator is an hr, so it is announced as a separator.
 //

@@ -1,5 +1,5 @@
 // Package collapsible renders a heading that shows or hides one section of
-// content: Chakra UI's Collapsible and Open UI's disclosure.
+// content: Open UI's disclosure.
 //
 // The collapsible is a native details element, so it opens and closes
 // without any script and its content is found by the browser's find in

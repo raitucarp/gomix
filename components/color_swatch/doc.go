@@ -1,5 +1,4 @@
-// Package color_swatch renders a chip that previews a colour: Chakra UI's
-// ColorSwatch.
+// Package color_swatch renders a chip that previews a colour.
 //
 // The colour is painted over a checkerboard, so a translucent colour shows
 // its transparency. The chip is announced as an image named after the

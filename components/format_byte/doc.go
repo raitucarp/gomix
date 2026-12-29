@@ -1,5 +1,5 @@
 // Package formatbyte renders a size in bytes or bits as readable text for
-// a locale: Chakra UI's FormatByte, formatted on the server.
+// a locale, formatted on the server.
 //
 // The size is scaled to the largest unit it reaches, in decimal units
 // (kB, MB: powers of 1000) or binary ones (KiB, MiB: powers of 1024), and

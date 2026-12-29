@@ -58,7 +58,7 @@ const (
 	TokenPaletteFocusRing  Token = "palette-focus-ring"
 )
 
-// Long names for the Chakra-style shortcut tokens above.
+// Long names for the short tokens above.
 const (
 	TokenBackground           = TokenBg
 	TokenBackgroundSubtle     = TokenBgSubtle

@@ -1,5 +1,5 @@
 // Package text renders a run of text with a size, a weight and a tone:
-// Chakra UI's Text and Open UI's Text.
+// Open UI's Text.
 //
 // The component is aliased as StyledText, because Text is the text node
 // that every component takes as a child. It renders a paragraph unless As

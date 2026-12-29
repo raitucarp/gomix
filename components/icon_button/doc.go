@@ -1,5 +1,5 @@
-// Package icon_button renders a button that shows only an icon: Chakra
-// UI's IconButton and Open UI's icon-only button.
+// Package icon_button renders a button that shows only an icon: Open
+// UI's icon-only button.
 //
 // It is a square Button. Since nothing visible names it, the label is
 // required: it becomes the button's aria-label.

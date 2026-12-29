@@ -1,5 +1,4 @@
-// Package progress_circle renders a ring showing how far a task has got:
-// Chakra UI's ProgressCircle.
+// Package progress_circle renders a ring showing how far a task has got.
 //
 // The ring is an SVG drawn on the server; the element around it has the
 // progressbar role and its value. Without a value it is indeterminate and

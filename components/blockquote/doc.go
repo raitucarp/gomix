@@ -1,5 +1,5 @@
 // Package blockquote renders a quotation from another source, with its
-// attribution: Chakra UI's Blockquote.
+// attribution.
 //
 // The quotation is a figure holding a native blockquote and a figcaption,
 // the HTML pattern that ties the words to who said them.

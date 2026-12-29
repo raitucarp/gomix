@@ -1,6 +1,5 @@
 // Package password_input renders a password field with a button that shows
-// or hides what was typed, and an optional strength meter: Chakra UI's
-// PasswordInput.
+// or hides what was typed, and an optional strength meter.
 //
 // The field is a native password input, so it submits, autofills and
 // validates without JavaScript; the visibility button and the meter appear

@@ -1,5 +1,5 @@
 // Package pin_input renders a row of one-character cells for a code, such
-// as a one-time password or a PIN: Chakra UI's PinInput.
+// as a one-time password or a PIN.
 //
 // Typing moves to the next cell, Backspace to the previous one, and pasting
 // or autofilling a code spreads it over the cells. The form receives the

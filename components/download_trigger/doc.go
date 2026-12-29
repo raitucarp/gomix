@@ -1,5 +1,4 @@
-// Package download_trigger renders a button that downloads a file:
-// Chakra UI's DownloadTrigger.
+// Package download_trigger renders a button that downloads a file.
 //
 // It is a link with the download attribute, styled as a Button, so it
 // needs no script: it points at a URL, or carries data generated in Go as

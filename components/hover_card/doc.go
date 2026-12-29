@@ -1,7 +1,7 @@
 // Package hover_card renders a card of extra detail that appears while
-// the pointer rests on a link: Chakra UI's HoverCard, the rich hint of
-// Open UI's interest invokers. Use it for previews a sighted pointer user
-// may want, never for anything essential.
+// the pointer rests on a link: the rich hint of Open UI's interest
+// invokers. Use it for previews a sighted pointer user may want, never
+// for anything essential.
 //
 // The trigger is a link with interestfor pointing at the card, a hint
 // popover, so browsers with interest invokers show and hide it with no

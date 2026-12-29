@@ -1,5 +1,5 @@
 // Package card renders a box of content about one subject, such as a
-// product, a person or a setting: Chakra UI's Card and Open UI's Card.
+// product, a person or a setting: Open UI's Card.
 //
 // A card stacks a header (title and description), a body and a footer,
 // optionally after a media part such as an image. Horizontal lays the

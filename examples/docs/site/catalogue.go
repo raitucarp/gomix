@@ -6,8 +6,9 @@ type CatalogueCategory struct {
 	Components []string
 }
 
-// Catalogue is every gomix component: the Chakra UI catalogue merged with
-// the Open UI component concepts, one component per concept, by category.
+// Catalogue is every gomix component: the Open UI component concepts and the
+// components common across UI libraries, one component per concept, by
+// category.
 // Component pages are ordered by it, and the catalogue page lists it.
 var Catalogue = []CatalogueCategory{
 	{"Layout", []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "AbsoluteCenter", "Separator", "AspectRatio", "Bleed", "Float", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
