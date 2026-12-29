@@ -7,6 +7,7 @@ import (
 	"github.com/raitucarp/gomix/addons/alpinejs"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/layout"
+	"github.com/raitucarp/gomix/components/media_and_icons"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/icons"
 
@@ -90,7 +91,7 @@ func (a *accordionItem) initContent() *accordionItem {
 	}
 
 	collapsedActionComponent := alpinejs.Alpine(
-		components.Icon(a.collapsedIcon).
+		media_and_icons.Icon(a.collapsedIcon).
 			Xl().
 			Element().
 			Aria("controls", "accordion_index"),
@@ -98,7 +99,7 @@ func (a *accordionItem) initContent() *accordionItem {
 		Show("!isOpen(accordion_index)")
 
 	expandedActionComponent := alpinejs.Alpine(
-		components.Icon(a.expandedIcon).
+		media_and_icons.Icon(a.expandedIcon).
 			Xl().
 			Element().
 			Aria("controls", "accordion_index"),

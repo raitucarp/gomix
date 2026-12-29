@@ -13,6 +13,7 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 )
@@ -43,7 +44,7 @@ func App(params ...AppParam) {
 		web: &webPage{
 			layout: components.Component(
 				element.Body(
-					element.Element(components.Slot()),
+					element.Element(utility.Slot()),
 				),
 			),
 			theme: theme.Default,

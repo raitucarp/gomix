@@ -5,6 +5,9 @@ import (
 	"github.com/raitucarp/gomix/addons/htmx"
 	modern_normalize "github.com/raitucarp/gomix/addons/modern-normalize"
 	"github.com/raitucarp/gomix/components"
+	layoutComponent "github.com/raitucarp/gomix/components/layout"
+	"github.com/raitucarp/gomix/components/media_and_icons"
+	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	ai "github.com/raitucarp/gomix/icons/ant-design-icons"
 	fa5 "github.com/raitucarp/gomix/icons/fontawesome-5"
@@ -51,7 +54,7 @@ var usePlaywriteDeGrundFont = googlefonts.UseGoogleFontPlaywriteDeGrund
 // element scope
 var div = element.Div
 var text = element.Text
-var slot = components.Slot
+var slot = utility.Slot
 var el = element.Element
 var button = element.Button
 var a = element.A
@@ -79,8 +82,8 @@ var flex_1 = styles.FlexBy(value.Number(1))
 var fill_red = styles.FillRed
 
 // components
-var Hstack = components.HStack
-var Icon = components.Icon
+var Hstack = layoutComponent.HStack
+var Icon = media_and_icons.Icon
 
 // font awesome
 var fa_brand_android = fa5.FaBrandAndroid

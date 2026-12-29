@@ -9,6 +9,8 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/layout"
+	"github.com/raitucarp/gomix/components/typography"
+	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/minify/v2"
@@ -73,7 +75,7 @@ func newPage(path LocationPath) *Page {
 }
 
 func notFoundPageComponent(page *Page) components.IsComponent {
-	return layout.VStack(components.Text("Not Found")).Component().
+	return layout.VStack(typography.Text("Not Found")).Component().
 		WScreen().
 		HScreen().
 		JustifyCenter().ItemsCenter()
@@ -196,7 +198,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	m.AddFunc("text/css", css.Minify)
 	m.AddFunc("text/html", html.Minify)
 
-	theLayout := components.Component(components.Slot())
+	theLayout := components.Component(utility.Slot())
 	for _, pageLayout := range page.layouts {
 		appliedLayout := pageLayout(page)
 		theLayout = components.ApplyLayout(theLayout, appliedLayout)
