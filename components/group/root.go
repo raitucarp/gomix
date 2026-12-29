@@ -13,7 +13,7 @@ func Root(children ...IsComponent) *RootComponent {
 	group.element.Role("group")
 	for index, child := range children {
 		item := child.Element()
-		item.Class(recipe.ClassOf(partItem))
+		addClass(item, recipe.ClassOf(partItem))
 		item.AddAttribute("data-"+string(keyItemPosition), position(index, len(children)))
 		item.AddAttribute("data-"+string(keyItemOrientation), string(OrientationHorizontal))
 		group.element.Children(item)
