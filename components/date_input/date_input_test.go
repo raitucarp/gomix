@@ -121,3 +121,10 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		}
 	}
 }
+
+func TestEmbeddedInputIsNamedButNotSubmitted(t *testing.T) {
+	html := Root("start").Segmented().AccessibleName("Start date").Unsubmitted().Element().Render()
+	if !strings.Contains(html, `aria-label="Start date"`) || strings.Contains(html, `name="start"`) {
+		t.Errorf("embedded date input is unnamed or submitted:\n%s", html)
+	}
+}
