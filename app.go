@@ -257,6 +257,8 @@ func (app *Application) getMuxRouter() *mux.Router {
 		r.HandleFunc(string(fragment.path), fragment.handler)
 	}
 
+	app.routeAssets(r)
+
 	r.HandleFunc("/favicon.ico", app.favicon)
 
 	return r
@@ -268,6 +270,12 @@ func (app *Application) generateSSG() {
 	err := os.MkdirAll(app.static, 0755)
 	if err != nil {
 		log.Fatalf("Failed to create static directory: %v", err)
+	}
+
+	// Pages are written after the assets, so a page wins over a file at
+	// the same path, as it does when the app serves them.
+	if err := app.copyAssets(app.static); err != nil {
+		log.Printf("Failed to copy assets: %v\n", err)
 	}
 
 	r := app.getMuxRouter()

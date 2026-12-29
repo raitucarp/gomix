@@ -1,0 +1,83 @@
+package gomix
+
+import (
+	"bytes"
+	"io"
+	"io/fs"
+	"net/http"
+	"path"
+
+	"github.com/gorilla/mux"
+)
+
+// Assets serves every file in files at its path there: favicon.ico at
+// /favicon.ico, images/logo.png at /images/logo.png. A static build (see
+// Static) copies the files into its output directory. A page at the same
+// path wins over a file, and an earlier Assets over a later one.
+//
+//	//go:embed public
+//	var public embed.FS
+//
+//	Web(Assets(public), ...) // public/logo.png at /public/logo.png
+func Assets(files fs.FS) AppParam {
+	return func(app *Application) (Scope, func(params ...any)) {
+		return WebScope, func(params ...any) {
+			app.web.assets = append(app.web.assets, files)
+		}
+	}
+}
+
+// eachAsset calls visit with every file of the app's assets and its path,
+// in the order Assets declared them.
+func (app *Application) eachAsset(visit func(files fs.FS, name string) error) error {
+	for _, files := range app.web.assets {
+		err := fs.WalkDir(files, ".", func(name string, entry fs.DirEntry, err error) error {
+			if err != nil || entry.IsDir() {
+				return err
+			}
+			return visit(files, name)
+		})
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// routeAssets routes the path of every asset to the file. Pages are routed
+// before it, so they win over a file at the same path.
+func (app *Application) routeAssets(router *mux.Router) {
+	app.eachAsset(func(files fs.FS, name string) error {
+		router.Handle("/"+name, assetHandler(files, name)).Methods(http.MethodGet, http.MethodHead)
+		return nil
+	})
+}
+
+// assetHandler serves the file name of files, with the content type of its
+// extension and support for conditional and range requests.
+func assetHandler(files fs.FS, name string) http.HandlerFunc {
+	return func(w http.ResponseWriter, req *http.Request) {
+		file, err := files.Open(name)
+		if err != nil {
+			http.NotFound(w, req)
+			return
+		}
+		defer file.Close()
+
+		info, err := file.Stat()
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		content, seekable := file.(io.ReadSeeker)
+		if !seekable {
+			data, err := io.ReadAll(file)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			content = bytes.NewReader(data)
+		}
+		http.ServeContent(w, req, path.Base(name), info.ModTime(), content)
+	}
+}
