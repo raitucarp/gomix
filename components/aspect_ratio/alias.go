@@ -6015,6 +6015,7 @@ var (
 	ValueBlur                      = value.Blur
 	ValueBrightness                = value.Brightness
 	ValueContrast                  = value.Contrast
+	ValueRatio                     = value.Ratio
 	ValueSmall                     = value.Small
 	XLarge                         = value.XLarge
 	XSmall                         = value.XSmall

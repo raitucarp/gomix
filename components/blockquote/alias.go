@@ -33,6 +33,7 @@ type (
 	ScriptData                   = behavior.ScriptData
 	TransitionClasses            = behavior.TransitionClasses
 	WiredPart                    = behavior.WiredPart
+	ComponentsInternalGlyphIcon  = glyph.Icon
 	Name                         = glyph.Name
 	ComponentSize                = ui.ComponentSize
 	GlyphIcon                    = ui.GlyphIcon
@@ -889,6 +890,7 @@ var (
 	Header                         = element.Header
 	Hr                             = element.Hr
 	Html                           = element.Html
+	HtmlCaption                    = element.Caption
 	HtmlMenu                       = element.Menu
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
@@ -2836,6 +2838,7 @@ var (
 	ContrastMore                   = styles.ContrastMore
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
+	CssContent                     = styles.Content
 	CssData                        = styles.Data
 	CssLeft                        = styles.Left
 	CssP                           = styles.P

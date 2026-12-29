@@ -109,6 +109,7 @@ type (
 	RgbaColor                    = value.RgbaColor
 	Unit[T value.Numeric]        = value.Unit[T]
 	Value                        = value.Value
+	ValueNumeric                 = value.Numeric
 )
 
 const (
@@ -298,6 +299,14 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiSizeExtraSmall                                = ui.SizeExtraSmall
+	UiSizeLarge                                     = ui.SizeLarge
+	UiSizeLg                                        = ui.SizeLg
+	UiSizeMd                                        = ui.SizeMd
+	UiSizeMedium                                    = ui.SizeMedium
+	UiSizeSm                                        = ui.SizeSm
+	UiSizeSmall                                     = ui.SizeSmall
+	UiSizeXs                                        = ui.SizeXs
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -2832,8 +2841,10 @@ var (
 	CssCol                         = styles.Col
 	CssData                        = styles.Data
 	CssLeft                        = styles.Left
+	CssOutline                     = styles.Outline
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssSize                        = styles.Size
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor

@@ -6787,6 +6787,7 @@ var (
 	TagLabel                                   = tag.Label
 	TagStartElement                            = tag.StartElement
 	TagsInput                                  = tags_input.Root
+	TextStyledText                             = text.Root
 	Textarea                                   = textarea.Root
 	ThemeScope                                 = themescope.Root
 	Timeline                                   = timeline.Root

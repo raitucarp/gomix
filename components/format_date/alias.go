@@ -119,6 +119,7 @@ type (
 	RgbaColor                    = value.RgbaColor
 	Unit[T value.Numeric]        = value.Unit[T]
 	Value                        = value.Value
+	ValueNumeric                 = value.Numeric
 )
 
 const (

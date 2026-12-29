@@ -3,7 +3,7 @@
 package icon
 
 var _ = registerIcons("icons8-line-awesome", 2034083, []GalleryIcon{
-	{"Lia500Px", LiaLia500Px},
+	{"Lia500Px", Lia500Px},
 	{"LiaAccessibleIcon", LiaAccessibleIcon},
 	{"LiaAccusoft", LiaAccusoft},
 	{"LiaAcquisitionsIncorporated", LiaAcquisitionsIncorporated},

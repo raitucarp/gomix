@@ -2944,6 +2944,7 @@ var (
 	SplitterPanel                  = splitter.Panel
 	SplitterResizeTrigger          = splitter.ResizeTrigger
 	Stack                          = stack.Root
+	ComponentsStat                 = stat.Root
 	StatDownIndicator              = stat.DownIndicator
 	StatGroup                      = stat.Group
 	StatHelpText                   = stat.HelpText
@@ -3112,6 +3113,7 @@ var (
 	HtmlMeter                      = element.Meter
 	HtmlProgress                   = element.Progress
 	HtmlSelect                     = element.Select
+	HtmlSource                     = element.Source
 	HtmlStyle                      = element.Style
 	HtmlTable                      = element.Table
 	I                              = element.I
@@ -5057,6 +5059,7 @@ var (
 	CssGroup                       = styles.Group
 	CssList                        = styles.List
 	CssListItem                    = styles.ListItem
+	CssOrder                       = styles.Order
 	CssP                           = styles.P
 	CssStatic                      = styles.Static
 	CssTable                       = styles.Table

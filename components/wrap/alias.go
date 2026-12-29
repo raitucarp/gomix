@@ -2836,12 +2836,15 @@ var (
 	Contrast                       = styles.Contrast
 	ContrastLess                   = styles.ContrastLess
 	ContrastMore                   = styles.ContrastMore
+	CssAlignBaseline               = styles.AlignBaseline
 	CssBottom                      = styles.Bottom
 	CssCol                         = styles.Col
 	CssData                        = styles.Data
+	CssEnd                         = styles.End
 	CssLeft                        = styles.Left
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssStart                       = styles.Start
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor

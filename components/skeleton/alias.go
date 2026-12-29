@@ -297,6 +297,16 @@ const (
 	TokenPaletteSolid                               = ui.TokenPaletteSolid
 	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
 	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	UiSizeExtraLarge                                = ui.SizeExtraLarge
+	UiSizeExtraSmall                                = ui.SizeExtraSmall
+	UiSizeLarge                                     = ui.SizeLarge
+	UiSizeLg                                        = ui.SizeLg
+	UiSizeMd                                        = ui.SizeMd
+	UiSizeMedium                                    = ui.SizeMedium
+	UiSizeSm                                        = ui.SizeSm
+	UiSizeSmall                                     = ui.SizeSmall
+	UiSizeXl                                        = ui.SizeXl
+	UiSizeXs                                        = ui.SizeXs
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -884,6 +894,7 @@ var (
 	HtmlMenu                       = element.Menu
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
+	HtmlText                       = element.Text
 	I                              = element.I
 	Iframe                         = element.Iframe
 	Img                            = element.Img
@@ -2832,6 +2843,7 @@ var (
 	CssLeft                        = styles.Left
 	CssP                           = styles.P
 	CssRight                       = styles.Right
+	CssSize                        = styles.Size
 	CssTable                       = styles.Table
 	CssTop                         = styles.Top
 	Cursor                         = styles.Cursor
@@ -6002,6 +6014,7 @@ var (
 	ValueAnchor                    = value.Anchor
 	ValueBlur                      = value.Blur
 	ValueBrightness                = value.Brightness
+	ValueCircle                    = value.Circle
 	ValueContrast                  = value.Contrast
 	ValueSmall                     = value.Small
 	XLarge                         = value.XLarge

@@ -3112,6 +3112,7 @@ var (
 	HtmlMeter                         = element.Meter
 	HtmlProgress                      = element.Progress
 	HtmlSelect                        = element.Select
+	HtmlSource                        = element.Source
 	HtmlStyle                         = element.Style
 	HtmlTable                         = element.Table
 	I                                 = element.I

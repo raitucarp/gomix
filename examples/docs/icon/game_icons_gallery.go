@@ -3,10 +3,10 @@
 package icon
 
 var _ = registerIcons("game-icons", 6760856, []GalleryIcon{
-	{"Gi3DGlasses", GiGi3DGlasses},
-	{"Gi3DHammer", GiGi3DHammer},
-	{"Gi3DMeeple", GiGi3DMeeple},
-	{"Gi3DStairs", GiGi3DStairs},
+	{"Gi3DGlasses", Gi3DGlasses},
+	{"Gi3DHammer", Gi3DHammer},
+	{"Gi3DMeeple", Gi3DMeeple},
+	{"Gi3DStairs", Gi3DStairs},
 	{"GiAbacus", GiAbacus},
 	{"GiAbbotMeeple", GiAbbotMeeple},
 	{"GiAbdominalArmor", GiAbdominalArmor},

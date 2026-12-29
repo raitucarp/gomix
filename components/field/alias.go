@@ -891,6 +891,7 @@ var (
 	Header                         = element.Header
 	Hr                             = element.Hr
 	Html                           = element.Html
+	HtmlLabel                      = element.Label
 	HtmlMenu                       = element.Menu
 	HtmlScript                     = element.Script
 	HtmlSearch                     = element.Search
