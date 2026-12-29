@@ -3,7 +3,7 @@ package data_list
 // recipe is the data list's default look. Apps can extend it.
 var recipe = NewRecipe("data-list",
 	RecipeBase(
-		RootStyle(Flex(), FlexCol()),
+		RootStyle(Flex(), FlexCol(), M(0)),
 		PartStyle(partItem, Flex()),
 		PartStyle(partItemLabel, Flex(), ItemsCenter(), Gap(1)),
 		PartStyle(partItemValue, Flex(), MinW(0), Grow(), M(0)),
