@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"maps"
 	"slices"
 	"strconv"
 	"strings"
@@ -233,7 +234,9 @@ func (e *HtmlElement) Role(role string) *HtmlElement {
 func (e *HtmlElement) getClassSha() string {
 	hasher := sha256.New()
 	hasher.Write([]byte(e.Render()))
-	hexClassName := hex.EncodeToString(hasher.Sum(nil))[0:5]
+	// 8 hex digits (32 bits) keeps collisions unlikely for large pages; a
+	// collision would make two elements silently share one style rule.
+	hexClassName := hex.EncodeToString(hasher.Sum(nil))[0:8]
 
 	prefix := "css"
 	if e.prefixCss != "" {
@@ -267,10 +270,14 @@ func (e *HtmlElement) ClassName() string {
 func (e *HtmlElement) Style(props ...styles.ApplyProp) *HtmlElement {
 	e.style = styles.ApplyStyle(e.theme, props...)
 
-	for variant, props := range e.style {
+	// Variants and declarations are written in sorted order: the serialized
+	// attributes feed the class-name hash, so map iteration order would make
+	// class names (and the generated CSS) change from run to run.
+	for _, variant := range slices.Sorted(maps.Keys(e.style)) {
+		props := e.style[variant]
 		styleProps := []string{}
-		for prop, value := range props {
-			styleProps = append(styleProps, strings.Join([]string{string(prop), value}, ":"))
+		for _, prop := range slices.Sorted(maps.Keys(props)) {
+			styleProps = append(styleProps, strings.Join([]string{string(prop), props[prop]}, ":"))
 		}
 
 		styleKey := "style-" + variant.Name()
