@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   7,
+		Order:   8,
 		Slug:    "your-own-component",
 		Title:   "Writing your own component",
 		Summary: "Build a component with a recipe, variants, sizes and a palette, the way gomix's own are built.",

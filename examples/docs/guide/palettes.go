@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   2,
+		Order:   3,
 		Slug:    "palettes",
 		Title:   "Colour palettes and tokens",
 		Summary: "Semantic tokens and palettes that follow light and dark mode.",

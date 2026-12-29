@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section:    Guides,
-		Order:      9,
+		Order:      10,
 		Slug:       "fonts",
 		Title:      "Fonts",
 		Summary:    "Pick a Google Fonts family, load it, apply it, and give it fallbacks.",
