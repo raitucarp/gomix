@@ -1,0 +1,6 @@
+func Article() IsComponent {
+	return Div(
+		Link().Rel(RelStylesheet).Href(UseGoogleFontLora().DisplaySwap().Link()),
+		// ... the article
+	)
+}
