@@ -1,0 +1,57 @@
+package data_list
+
+// recipe is the data list's default look. Apps can extend it.
+var recipe = NewRecipe("data-list",
+	RecipeBase(
+		RootStyle(Flex(), FlexCol(), M(0)),
+		PartStyle(partItem, Flex()),
+		PartStyle(partItemLabel, Flex(), ItemsCenter(), Gap(1)),
+		PartStyle(partItemValue, Flex(), MinW(0), Grow(), M(0)),
+	),
+
+	RecipeVariant(KeyVariant, string(Subtle),
+		PartStyle(partItemLabel, TextColor(TokenFgMuted)),
+	),
+	RecipeVariant(KeyVariant, string(Bold),
+		PartStyle(partItemLabel, FontMedium()),
+		PartStyle(partItemValue, TextColor(TokenFgMuted)),
+	),
+
+	RecipeVariant(KeyOrientation, string(OrientationVertical),
+		PartStyle(partItem, FlexCol(), Gap(1)),
+	),
+	RecipeVariant(KeyOrientation, string(OrientationHorizontal),
+		PartStyle(partItem, FlexRow(), ItemsCenter(), Gap(4)),
+		PartStyle(partItemLabel, MinWBy(Rem(7.5)), FlexNone()),
+	),
+
+	RecipeVariant(KeySize, string(SizeSm),
+		RootStyle(Gap(3)),
+		PartStyle(partItem, TextXs()),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		RootStyle(Gap(4)),
+		PartStyle(partItem, TextSm()),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		RootStyle(Gap(5)),
+		PartStyle(partItem, TextBase()),
+	),
+
+	RecipeVariant(keyDivided, dividedOn,
+		PartStyle(partItem, BorderT(), BorderColor(TokenBorderMuted), First(BorderT(Number(0)))),
+	),
+	RecipeCompound(map[VariantKey]string{KeySize: string(SizeSm), keyDivided: dividedOn},
+		PartStyle(partItem, Pt(3), First(Pt(0))),
+	),
+	RecipeCompound(map[VariantKey]string{KeySize: string(SizeMd), keyDivided: dividedOn},
+		PartStyle(partItem, Pt(4), First(Pt(0))),
+	),
+	RecipeCompound(map[VariantKey]string{KeySize: string(SizeLg), keyDivided: dividedOn},
+		PartStyle(partItem, Pt(5), First(Pt(0))),
+	),
+
+	RecipeDefault(KeyVariant, string(Subtle)),
+	RecipeDefault(KeyOrientation, string(OrientationVertical)),
+	RecipeDefault(KeySize, string(SizeMd)),
+)
