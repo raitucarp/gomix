@@ -5,7 +5,7 @@ package blog
 var (
 	pageStyle      = []ApplyProp{MinHScreen(), BgColor(TokenBg), TextColor(TokenFg)}
 	columnStyle    = []ApplyProp{MaxW2xl(), MxAuto(), Px(6)}
-	headerStyle    = []ApplyProp{Flex(), ItemsCenter(), JustifyBetween(), Py(6), BorderB(), BorderColor(TokenBorder)}
+	headerStyle    = []ApplyProp{CssFlex(), ItemsCenter(), JustifyBetween(), Py(6), BorderB(), BorderColor(TokenBorder)}
 	brandStyle     = []ApplyProp{TextXl(), FontBold(), TextColor(TokenFg), NoUnderline()}
 	navigationLink = []ApplyProp{TextSm(), TextColor(TokenFgMuted), NoUnderline(), Hover(TextColor(TokenFg))}
 	mainStyle      = []ApplyProp{Py(10)}
