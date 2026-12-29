@@ -2,6 +2,7 @@ package alias
 
 import (
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -129,10 +130,13 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 			}
 			return g[i].pkg.ImportPath < g[j].pkg.ImportPath
 		})
+		// The package's own declaration keeps the name; the gomix names
+		// that wanted it are renamed like any other loser.
 		if userNames[name] {
 			for _, s := range g {
 				res.UserNames = append(res.UserNames, qualified(s))
 			}
+			losers = append(losers, g...)
 			continue
 		}
 		// Optional packages (addons, icons, presets) never own a name they
@@ -147,20 +151,11 @@ func resolveNames(syms []*symbol, userNames map[string]bool, res *Result) []*sym
 		losers = append(losers, g[1:]...)
 	}
 
-	// Second pass: losers get their package prefix, then a longer
-	// path-derived prefix if that is taken too.
+	// Second pass: every loser is renamed, never dropped.
 	for _, s := range losers {
-		for _, candidate := range loserNames(s) {
-			if !taken[candidate] {
-				s.alias = candidate
-				taken[candidate] = true
-				res.Renamed[qualified(s)] = candidate
-				break
-			}
-		}
-		if s.alias == "" {
-			res.Skipped = append(res.Skipped, qualified(s)+": no free alias name")
-		}
+		s.alias = freeName(loserNames(s), taken)
+		taken[s.alias] = true
+		res.Renamed[qualified(s)] = s.alias
 	}
 
 	var out []*symbol
@@ -190,6 +185,21 @@ func loserNames(s *symbol) []string {
 	}
 	own := prefix(s.pkg)
 	return []string{prefixed(own, s.desired), prefixed(path, s.desired), own + s.desired, path + s.desired}
+}
+
+// freeName returns the first candidate not taken, else the first one with
+// the smallest number that makes it free.
+func freeName(candidates []string, taken map[string]bool) string {
+	for _, candidate := range candidates {
+		if !taken[candidate] {
+			return candidate
+		}
+	}
+	for number := 2; ; number++ {
+		if candidate := candidates[0] + strconv.Itoa(number); !taken[candidate] {
+			return candidate
+		}
+	}
 }
 
 // optionalPrefix picks the prefix for an optional package: its directive,

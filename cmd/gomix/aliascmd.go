@@ -33,8 +33,8 @@ By default it covers:
 %s
 When two packages export the same name, the earlier package in that list
 keeps it and the other is prefixed (element.Text becomes HtmlText,
-styles.Grid becomes CssGrid). Names your package already declares are left
-to your declarations.
+styles.Grid becomes CssGrid). Names your package already declares stay
+yours, and the gomix name is prefixed the same way.
 
 Flags:
 `, "\t"+strings.Join(alias.DefaultScope, "\n\t")+"\n")

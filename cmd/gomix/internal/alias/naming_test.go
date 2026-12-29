@@ -79,11 +79,63 @@ func TestResolveNames(t *testing.T) {
 			t.Errorf("%s -> %q, want %q", k, got[k], w)
 		}
 	}
-	if _, ok := got["element.Home"]; ok {
-		t.Errorf("element.Home was aliased although the package declares Home")
+	if got["element.Home"] != "HtmlHome" {
+		t.Errorf("element.Home -> %q, want HtmlHome: the package declares Home, so the gomix name is prefixed", got["element.Home"])
 	}
 	if len(res.UserNames) != 1 {
 		t.Errorf("UserNames = %v, want element.Home only", res.UserNames)
+	}
+}
+
+// TestEveryConflictIsRenamed checks that no exported name disappears: a
+// name the package declares, or a loser whose prefixed names are taken too,
+// still gets an alias.
+func TestEveryConflictIsRenamed(t *testing.T) {
+	pkg := func(path, name string) *pkgInfo { return &pkgInfo{ImportPath: path, Name: name} }
+	element := pkg(Module+"/element", "element")
+	styles := pkg(Module+"/styles", "styles")
+	typography := pkg(Module+"/components/typography", "typography")
+	icon := pkg(Module+"/components/icon", "icon")
+	theme := pkg(Module+"/theme", "theme")
+	root := pkg(Module, "gomix")
+	sym := func(p *pkgInfo, name string, k kind) *symbol { return &symbol{pkg: p, name: name, kind: k} }
+	syms := []*symbol{
+		sym(element, "Caption", kindFunc),
+		sym(styles, "Size", kindType),
+		sym(icon, "Root", kindFunc),
+		sym(icon, "IconSize", kindType),
+		sym(typography, "Text", kindFunc),
+		sym(element, "Text", kindFunc),
+		sym(root, "Theme", kindFunc),
+		sym(theme, "Theme", kindType),
+	}
+	// The package declares Caption, Size and Icon, and also both names
+	// element.Text would get as a loser.
+	user := map[string]bool{"Caption": true, "Size": true, "Icon": true, "HtmlText": true, "ElementText": true}
+	res := &Result{Renamed: map[string]string{}}
+	out := resolveNames(syms, user, res)
+
+	got := map[string]string{}
+	for _, s := range out {
+		got[s.pkg.Name+"."+s.name] = s.alias
+	}
+	want := map[string]string{
+		"element.Caption": "HtmlCaption",
+		"styles.Size":     "CssSize",
+		"icon.Root":       "ComponentsIcon",
+		"icon.IconSize":   "IconSize",
+		"typography.Text": "Text",
+		"element.Text":    "HtmlText2",
+		"gomix.Theme":     "Theme",
+		"theme.Theme":     "ThemeTheme",
+	}
+	for k, w := range want {
+		if got[k] != w {
+			t.Errorf("%s -> %q, want %q", k, got[k], w)
+		}
+	}
+	if len(out) != len(syms) {
+		t.Errorf("%d of %d names aliased; skipped: %v", len(out), len(syms), res.Skipped)
 	}
 }
 
