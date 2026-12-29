@@ -1,0 +1,18 @@
+package slider
+
+import "strings"
+
+// ring is a box shadow that draws a line just outside an element's edge,
+// used as the focus ring so it follows the element's rounded corners.
+type ring struct {
+	width Value
+	color Value
+}
+
+// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-focus-ring)".
+func (line ring) Value() string {
+	return strings.Join([]string{"0", "0", "0", line.width.Value(), line.color.Value()}, " ")
+}
+
+// focusRing is the ring a focused thumb shows.
+var focusRing = ring{width: ValuePx(2), color: TokenPaletteFocusRing}
