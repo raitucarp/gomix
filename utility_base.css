@@ -22,8 +22,9 @@
 }
 
 /*
- * Custom properties the translate and ring utilities compose. Registered,
- * they start empty on every element instead of inheriting a parent's.
+ * Custom properties the utilities compose, such as the axes of translate.
+ * Registered, they start at their initial value on every element instead
+ * of inheriting a parent's.
  */
 @property --translate-x {
   syntax: "*";
@@ -53,4 +54,65 @@
   syntax: "*";
   inherits: false;
   initial-value: 0 0 #0000;
+}
+
+@property --rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --skew-x {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --skew-y {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --border-spacing-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --border-spacing-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --scroll-snap-strictness {
+  syntax: "*";
+  inherits: false;
+  initial-value: proximity;
 }

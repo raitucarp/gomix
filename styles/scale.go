@@ -1,11 +1,5 @@
 package styles
 
-import (
-	"fmt"
-
-	"github.com/raitucarp/gomix/value"
-)
-
 func ScaleNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
@@ -14,178 +8,38 @@ func ScaleNone() ApplyProp {
 	}
 }
 
+// Scale resizes an element on both axes, as a percentage for a number:
+// Scale(50) is scale-50 and Scale(-50) mirrors it.
 func Scale(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%d%% * -1) calc(%d%% * -1)", v, v)
-			} else {
-				propValue = fmt.Sprintf("%d%% %d%%", v, v)
-			}
-		case float32:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%#v%% * -1) calc(%#v%% * -1)", v, v)
-			} else {
-				propValue = fmt.Sprintf("%#v%% %#v%%", v, v)
-			}
-		case float64:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%#v%% * -1) calc(%#v%% * -1)", v, v)
-			} else {
-				propValue = fmt.Sprintf("%#v%% %#v%%", v, v)
-			}
-		case value.CustomProperty:
-			propValue = fmt.Sprintf("%s %s", v.Value(), v.Value())
-		case value.LiteralValue:
-			propValue = v.Value()
-		case value.Value:
-			propValue = v.Value()
-		}
-
-		return &Properties{
-			string(scaleProp): propValue,
-		}
-	}
+	factor := percentageOf(val)
+	return setAxes(scaleProp, scaleXY, map[Prop]string{
+		scaleXProp: factor,
+		scaleYProp: factor,
+		scaleZProp: factor,
+	})
 }
 
+// ScaleX resizes an element horizontally, as a percentage for a number.
 func ScaleX(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%d%% * -1) %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			} else {
-				propValue = fmt.Sprintf("%d%% %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			}
-		case float32:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%#v%% * -1) %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			} else {
-				propValue = fmt.Sprintf("%#v%% %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			}
-		case float64:
-			if v < 0 {
-				propValue = fmt.Sprintf("calc(%#v%% * -1) %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			} else {
-				propValue = fmt.Sprintf("%#v%% %s", v, s.theme.UseVarKey(themeCustom, "scale-y"))
-			}
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s", v.Value(), s.theme.UseVarKey(themeCustom, "scale-y"))
-		}
-
-		return &Properties{
-			string(scaleProp): propValue,
-		}
-	}
+	return setAxes(scaleProp, scaleXY, map[Prop]string{scaleXProp: percentageOf(val)})
 }
 
+// ScaleY resizes an element vertically, as a percentage for a number.
 func ScaleY(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s calc(%d%% * -1)", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			} else {
-				propValue = fmt.Sprintf("%s %d%%", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			}
-		case float32:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s calc(%#v%% * -1)", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			} else {
-				propValue = fmt.Sprintf("%s %#v%%", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			}
-		case float64:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s calc(%#v%% * -1)", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			} else {
-				propValue = fmt.Sprintf("%s %#v%%", s.theme.UseVarKey(themeCustom, "scale-x"), v)
-			}
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s", s.theme.UseVarKey(themeCustom, "scale-x"), v.Value())
-		}
-
-		return &Properties{
-			string(scaleProp): propValue,
-		}
-	}
+	return setAxes(scaleProp, scaleXY, map[Prop]string{scaleYProp: percentageOf(val)})
 }
 
+// ScaleZ resizes an element along the axis facing the viewer, as a
+// percentage for a number.
 func ScaleZ(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s %s calc(%d%% * -1)",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			} else {
-				propValue = fmt.Sprintf("%s %s %d%%",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			}
-		case float32:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s %s calc(%#v%% * -1)",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			} else {
-				propValue = fmt.Sprintf("%s %s %#v%%",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			}
-		case float64:
-			if v < 0 {
-				propValue = fmt.Sprintf("%s %s calc(%#v%% * -1)",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			} else {
-				propValue = fmt.Sprintf("%s %s %#v%%",
-					s.theme.UseVarKey(themeCustom, "scale-x"),
-					s.theme.UseVarKey(themeCustom, "scale-y"),
-					v,
-				)
-			}
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s %s",
-				s.theme.UseVarKey(themeCustom, "scale-x"),
-				s.theme.UseVarKey(themeCustom, "scale-y"),
-				v.Value(),
-			)
-		}
-
-		return &Properties{
-			string(scaleProp): propValue,
-		}
-	}
+	return setAxes(scaleProp, scaleXYZ, map[Prop]string{scaleZProp: percentageOf(val)})
 }
 
+// Scale3d applies the scale of all three axes.
 func Scale3d() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(scaleProp): fmt.Sprintf("%s %s %s",
-				s.theme.UseVarKey(themeCustom, "scale-x"),
-				s.theme.UseVarKey(themeCustom, "scale-y"),
-				s.theme.UseVarKey(themeCustom, "scale-z"),
-			),
+			string(scaleProp): scaleXYZ,
 		}
 	}
 }
