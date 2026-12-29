@@ -3,13 +3,22 @@ package main
 import (
 	"flag"
 	"fmt"
+	"io"
 	"os"
+	"path/filepath"
 
 	"github.com/raitucarp/gomix/cmd/gomix/internal/shortcuts"
 )
 
 func runShortcuts(args []string) {
-	flags := flag.NewFlagSet("shortcuts", flag.ExitOnError)
+	exit("shortcuts", shortcutsCommand(".", args, os.Stdout, os.Stderr))
+}
+
+// shortcutsCommand runs gomix shortcuts in dir: it writes the file there,
+// prints a requested file to stdout and reports to stderr.
+func shortcutsCommand(dir string, args []string, stdout, stderr io.Writer) error {
+	flags := flag.NewFlagSet("shortcuts", flag.ContinueOnError)
+	flags.SetOutput(stderr)
 	flags.Usage = func() {
 		fmt.Fprint(flags.Output(), `Usage: gomix shortcuts [flags]
 
@@ -28,25 +37,26 @@ Flags:
 	}
 	output := flags.String("o", "shortcuts.go", "output file name")
 	dry := flags.Bool("n", false, "print the file instead of writing it")
-	flags.Parse(args)
+	if err := flags.Parse(args); err != nil {
+		return usageError{err}
+	}
 
-	name, found, err := shortcuts.Find(".", *output)
-	if err == nil {
-		var source []byte
-		source, err = shortcuts.Render(name, found)
-		if err == nil && *dry {
-			os.Stdout.Write(source)
-			return
-		}
-		if err == nil {
-			err = os.WriteFile(*output, source, 0o644)
-		}
-		if err == nil {
-			fmt.Fprintf(os.Stderr, "wrote %s: %d shortcuts\n", *output, len(found))
-		}
-	}
+	name, found, err := shortcuts.Find(dir, *output)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "gomix shortcuts:", err)
-		os.Exit(1)
+		return err
 	}
+	source, err := shortcuts.Render(name, found)
+	if err != nil {
+		return err
+	}
+	if *dry {
+		_, err = stdout.Write(source)
+		return err
+	}
+	path := filepath.Join(dir, *output)
+	if err := os.WriteFile(path, source, 0o644); err != nil {
+		return err
+	}
+	fmt.Fprintf(stderr, "wrote %s: %d shortcuts\n", path, len(found))
+	return nil
 }

@@ -4,13 +4,21 @@ import (
 	"flag"
 	"fmt"
 	"github.com/raitucarp/gomix/cmd/gomix/internal/alias"
+	"io"
 	"os"
 	"os/exec"
 	"strings"
 )
 
 func runAlias(args []string) {
-	fs := flag.NewFlagSet("alias", flag.ExitOnError)
+	exit("alias", aliasCommand(".", args, os.Stdout, os.Stderr))
+}
+
+// aliasCommand runs gomix alias in dir: it writes the file there, prints a
+// requested file to stdout and reports to stderr.
+func aliasCommand(dir string, args []string, stdout, stderr io.Writer) error {
+	fs := flag.NewFlagSet("alias", flag.ContinueOnError)
+	fs.SetOutput(stderr)
 	fs.Usage = func() {
 		fmt.Fprintf(fs.Output(), `Usage: gomix alias [flags]
 
@@ -40,10 +48,12 @@ Flags:
 	exclude := fs.String("exclude", "", "packages to leave out, comma-separated (\"/...\" matches sub-packages)")
 	dry := fs.Bool("n", false, "print the file instead of writing it")
 	tidy := fs.Bool("tidy", true, "run go mod tidy after writing, so new imports are in go.sum")
-	fs.Parse(args)
+	if err := fs.Parse(args); err != nil {
+		return usageError{err}
+	}
 
 	opts := alias.Options{
-		Dir:     ".",
+		Dir:     dir,
 		Output:  *out,
 		Package: *pkg,
 		Scope:   expandScope(split(*scope)),
@@ -54,26 +64,25 @@ Flags:
 	if *dry {
 		res, err := alias.Generate(opts)
 		if err != nil {
-			fmt.Fprintln(os.Stderr, "gomix alias:", err)
-			os.Exit(1)
+			return err
 		}
-		os.Stdout.Write(res.Source)
-		return
+		_, err = stdout.Write(res.Source)
+		return err
 	}
 
-	if _, err := alias.Write(opts, os.Stderr); err != nil {
-		fmt.Fprintln(os.Stderr, "gomix alias:", err)
-		os.Exit(1)
+	if _, err := alias.Write(opts, stderr); err != nil {
+		return err
 	}
 
 	if *tidy {
 		cmd := exec.Command("go", "mod", "tidy")
-		cmd.Stdout, cmd.Stderr = os.Stderr, os.Stderr
+		cmd.Dir = dir
+		cmd.Stdout, cmd.Stderr = stderr, stderr
 		if err := cmd.Run(); err != nil {
-			fmt.Fprintln(os.Stderr, "gomix alias: go mod tidy:", err)
-			os.Exit(1)
+			return fmt.Errorf("go mod tidy: %w", err)
 		}
 	}
+	return nil
 }
 
 func split(s string) []string {
