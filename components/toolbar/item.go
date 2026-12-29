@@ -1,0 +1,19 @@
+package toolbar
+
+// ItemComponent is any control placed in a toolbar, such as a select or
+// another component's button.
+type ItemComponent struct {
+	element *HtmlElement
+}
+
+// Item puts a control in the toolbar's focus order without restyling it.
+// The control keeps its own parts and look.
+func Item(control IsComponent) *ItemComponent {
+	element := control.Element()
+	element.Class(recipe.ClassOf(partItem))
+	RovingItem(element)
+	return &ItemComponent{element: element}
+}
+
+// Element returns the control's element.
+func (item *ItemComponent) Element() *HtmlElement { return item.element }
