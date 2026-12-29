@@ -53,13 +53,13 @@ func badges() IsComponent {
 		SetPalette(element, palette)
 		return element
 	}
-	rows := Div().Element().Style(Flex(), FlexCol(), Gap(3))
+	rows := Div().Element().Style(CssFlex(), FlexCol(), Gap(3))
 	for _, palette := range []Palette{PaletteBlue, PaletteGreen, PalettePink} {
 		rows.Children(Div(
 			badge(badgeSolid, palette),
 			badge(badgeSubtle, palette),
 			badge(badgeOutline, palette),
-		).Element().Style(Flex(), Gap(2)))
+		).Element().Style(CssFlex(), Gap(2)))
 	}
 	return rows
 }

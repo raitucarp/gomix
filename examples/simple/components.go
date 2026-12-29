@@ -48,7 +48,7 @@ func HomeLayout(page *Page) IsComponent {
 				Span(Text("ai acount book")),
 				AiFillAccountBook().Element().Style(Text3xl(), FillPurple(900)),
 			).Element().Style(FlexBy(Number(1))),
-		).Element().Style(Flex(), WFull(), JustifyCenter()),
+		).Element().Style(CssFlex(), WFull(), JustifyCenter()),
 	)
 }
 
