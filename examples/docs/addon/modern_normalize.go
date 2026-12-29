@@ -33,7 +33,7 @@ func modernNormalizePage() IsComponent {
 		Subheading("Another reset"),
 		Paragraph("To use a different reset stylesheet, or one you host, pass its address to ResetStylesheets; it lands in the same layer."),
 		CodeSample(normalizeOwnSnippet),
-		Note("The addon loads the latest modern-normalize release from jsDelivr; the address names no version."),
+		Note("The addon loads modern-normalize 3.0.1 from jsDelivr. The release is pinned, so pages do not change when a new one comes out."),
 		ExternalLink("modern-normalize on GitHub", "https://github.com/sindresorhus/modern-normalize"),
 	)
 }
