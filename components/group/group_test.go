@@ -91,3 +91,14 @@ func assertValidCSS(t *testing.T, rule string) {
 		}
 	}
 }
+
+func TestStyledChildKeepsItsUtilityClass(t *testing.T) {
+	child := Button(Text("Day")).Element().Style(Px(3))
+	utility := child.GetData("classname")
+	group := Root(child)
+	ExtractCSS(group.Component())
+	html := group.Element().Render()
+	if !strings.Contains(html, "gomix-group__item "+utility) {
+		t.Errorf("child lost its utility class %s:\n%s", utility, html)
+	}
+}
