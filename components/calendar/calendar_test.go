@@ -192,3 +192,15 @@ func TestUnsubmittedCalendarHasNoHiddenInput(t *testing.T) {
 		t.Errorf("unsubmitted calendar still submits:\n%s", html)
 	}
 }
+
+func TestDayStatesRenderInAFixedOrder(t *testing.T) {
+	first := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render()
+	for range 30 {
+		if html := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render(); html != first {
+			t.Fatal("a range calendar renders differently from one render to the next")
+		}
+	}
+	if !strings.Contains(first, `data-selected="" data-range-start="" data-in-range=""`) {
+		t.Errorf("range start does not list its states in order:\n%s", first)
+	}
+}
