@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # The repository holds many modules (root, addons, icons, examples).
+      # A throwaway workspace builds them all against the local sources, so a
+      # change in one module is checked against every module that uses it.
+      - name: Create workspace
+        run: go work init $(find . -name go.mod -not -path './.git/*' -exec dirname {} \; | sort)
+
+      - name: Check formatting
+        run: |
+          unformatted=$(git ls-files '*.go' | grep -v '^icons/' | xargs gofmt -l)
+          if [ -n "$unformatted" ]; then
+            echo "Run gofmt on:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Build
+        run: go build github.com/raitucarp/gomix/...
+
+      - name: Vet
+        run: go vet github.com/raitucarp/gomix/...
+
+      - name: Test
+        run: go test -race github.com/raitucarp/gomix/...
