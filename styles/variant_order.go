@@ -77,19 +77,43 @@ func rankOf(v StyleVariant) int {
 }
 
 // compareVariantNames orders variant names ("md", "dark:hover",
-// "has-1a2b3c4d") by the ranks of their parts, then by name, so that a
-// chain follows its first part ("md:hover" right after "md").
+// "has-1a2b3c4d") so that a rule whose conditions apply more narrowly
+// comes later, whatever order its variants were nested in. Like Tailwind
+// CSS, it compares the ranks of each name's parts from the highest down:
+// Md(First(...)) and First(Md(...)) both come after Sm(First(...)), and a
+// chain follows its own highest part ("md:hover" right after "md"). Names
+// with the same parts are ordered by their templates, so parameterized
+// variants follow their arguments, not their hashes.
 func compareVariantNames(a, b string) int {
-	pa, pb := strings.Split(a, ":"), strings.Split(b, ":")
-	for i := 0; i < len(pa) && i < len(pb); i++ {
-		if c := cmp.Compare(rankOf(VariantNameOfAttr(pa[i])), rankOf(VariantNameOfAttr(pb[i]))); c != 0 {
-			return c
-		}
+	ranksA, ranksB := descendingRanks(a), descendingRanks(b)
+	if c := slices.Compare(ranksA, ranksB); c != 0 {
+		return c
 	}
-	if c := cmp.Compare(len(pa), len(pb)); c != 0 {
+	if c := strings.Compare(templatesOf(a), templatesOf(b)); c != 0 {
 		return c
 	}
 	return strings.Compare(a, b)
+}
+
+// descendingRanks returns the ranks of the parts of a variant name, highest
+// first.
+func descendingRanks(name string) []int {
+	parts := strings.Split(name, ":")
+	ranks := make([]int, len(parts))
+	for i, part := range parts {
+		ranks[i] = rankOf(VariantNameOfAttr(part))
+	}
+	slices.SortFunc(ranks, func(x, y int) int { return cmp.Compare(y, x) })
+	return ranks
+}
+
+// templatesOf returns the templates of the parts of a variant name.
+func templatesOf(name string) string {
+	parts := strings.Split(name, ":")
+	for i, part := range parts {
+		parts[i] = string(VariantNameOfAttr(part))
+	}
+	return strings.Join(parts, ":")
 }
 
 // sortVariantNames sorts names in rule order.
