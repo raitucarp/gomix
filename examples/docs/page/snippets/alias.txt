@@ -1,0 +1,1 @@
+go run github.com/raitucarp/gomix/cmd/gomix alias -include=addons/alpinejs,icons/lucide

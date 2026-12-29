@@ -1,0 +1,21 @@
+package site
+
+// DocumentationPage is one page of the site.
+type DocumentationPage struct {
+	Section SiteSection
+	// Order places the page within its section; lower comes first.
+	Order int
+	// Slug is the page's path below its section; "" is the section's
+	// first page.
+	Slug    string
+	Title   string
+	Summary string
+	Content func() IsComponent
+}
+
+// Path returns where the page is served.
+func (page DocumentationPage) Path() LocationPath {
+	return page.Section.Path + LocationPath(page.Slug)
+}
+
+func (page DocumentationPage) documentationPage() DocumentationPage { return page }
