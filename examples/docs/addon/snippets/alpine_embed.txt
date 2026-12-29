@@ -1,0 +1,9 @@
+//go:embed alpine
+var alpineFiles embed.FS
+
+func main() {
+	Web(
+		WebAddons(AlpineGlobalsEmbed(alpineFiles)),
+		// ... pages
+	)
+}

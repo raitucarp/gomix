@@ -1,0 +1,8 @@
+alpine/
+    data/
+        counter.js      defines function counter()     -> Alpine.data("counter", counter)
+        dropdown.js     defines function dropdown()    -> Alpine.data("dropdown", dropdown)
+    store/
+        cart.js         defines var cart = { ... }     -> Alpine.store("cart", cart)
+    bind/
+        pressable.js    defines function pressable()   -> Alpine.bind("pressable", pressable)
