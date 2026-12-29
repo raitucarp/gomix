@@ -1,0 +1,53 @@
+/*
+ * The marquee's motion. Its track holds two copies of the content, so
+ * moving the track by half its length, one copy, brings the second copy
+ * exactly where the first began, and the loop has no seam.
+ */
+@keyframes gomix-marquee-horizontal {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gomix-marquee-vertical {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.gomix-marquee__content {
+  animation: gomix-marquee-horizontal var(--gomix-marquee-duration, 20s) linear infinite;
+}
+
+.gomix-marquee__content[data-orientation="vertical"] {
+  animation-name: gomix-marquee-vertical;
+}
+
+.gomix-marquee__content[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+/* The track runs left to right in every writing direction. */
+.gomix-marquee__content[data-orientation="horizontal"] {
+  direction: ltr;
+}
+
+.gomix-marquee:hover .gomix-marquee__content,
+.gomix-marquee:focus-within .gomix-marquee__content,
+.gomix-marquee__content[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.gomix-marquee__viewport[data-edges="true"][data-orientation="horizontal"] {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.gomix-marquee__viewport[data-edges="true"][data-orientation="vertical"] {
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomix-marquee__content {
+    animation: none;
+  }
+}
