@@ -11,7 +11,7 @@ func init() {
 			Demonstrate("Inline", inlineCenter),
 		},
 		Parts: []AnatomyPart{
-			Anatomy("Center", "div", "Centres its children horizontally and vertically."),
+			Anatomy("Center", "div or span", "Centres its children horizontally and vertically. It is a span when inline, so it can sit in a paragraph."),
 		},
 		Accessibility: []string{
 			"Center adds no role. When it frames an icon alone, give the icon or its control an accessible name.",
