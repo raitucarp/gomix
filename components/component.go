@@ -188,22 +188,3 @@ func selfAndDescendants(n *html.Node) iter.Seq[*html.Node] {
 		}
 	}
 }
-
-func Render(c IsComponent) string {
-	buffer := bytes.Buffer{}
-	html.Render(&buffer, c.Element().GetNode())
-
-	node, _ := html.Parse(&buffer)
-	removeFragment(node)
-
-	for desc := range node.Descendants() {
-		if desc.Type == html.ElementNode && desc.Data == "slot" {
-			desc.Parent.RemoveChild(desc)
-		}
-	}
-
-	buffer2 := bytes.Buffer{}
-	html.Render(&buffer2, node)
-
-	return buffer2.String()
-}
