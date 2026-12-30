@@ -1,5 +1,7 @@
 package theme
 
+import "strings"
+
 // ColorSchemeAttribute is the attribute on the root element that picks a
 // colour scheme for the page, overriding the reader's system setting:
 // data-color-scheme="light" or data-color-scheme="dark". Without it, the
@@ -20,7 +22,8 @@ const systemDarkScope = ":root:not([" + ColorSchemeAttribute + "=" + ColorScheme
 const pickedDarkScope = ":root[" + ColorSchemeAttribute + "=" + ColorSchemeDark + "]"
 
 // DarkModeScope places a selector inside a dark-mode scope: the root itself
-// for ":root", or an element below it.
+// for ":root" or a selector that starts with it, such as ":root[lang]", or
+// an element below it.
 type DarkModeScope func(selector string) string
 
 // DarkModeCSS writes dark-mode rules twice: under the system's dark
@@ -41,8 +44,8 @@ func ColorSchemeCSS() string {
 
 func scopedTo(root string) DarkModeScope {
 	return func(selector string) string {
-		if selector == ":root" {
-			return root
+		if rest, onRoot := strings.CutPrefix(selector, ":root"); onRoot && !strings.HasPrefix(rest, " ") {
+			return root + rest
 		}
 		return root + " " + selector
 	}
