@@ -1,0 +1,28 @@
+package gomix
+
+import (
+	"github.com/tdewolff/minify/v2"
+	"github.com/tdewolff/minify/v2/css"
+	"github.com/tdewolff/minify/v2/html"
+)
+
+// pageMinifier minifies a rendered page in one pass: its markup and, inside
+// it, the page stylesheet. It is safe for concurrent use.
+var pageMinifier = newPageMinifier()
+
+func newPageMinifier() *minify.M {
+	minifier := minify.New()
+	minifier.AddFunc("text/css", css.Minify)
+	minifier.AddFunc("text/html", html.Minify)
+	return minifier
+}
+
+// minifyPage returns the page markup minified, or as it is when it cannot be
+// minified.
+func minifyPage(markup string) string {
+	minified, err := pageMinifier.String("text/html", markup)
+	if err != nil {
+		return markup
+	}
+	return minified
+}

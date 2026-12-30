@@ -1,0 +1,1 @@
+curl -H "HX-Request: true" http://localhost:3000/fragments/activity

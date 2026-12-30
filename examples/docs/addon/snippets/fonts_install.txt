@@ -1,0 +1,4 @@
+WebAddons(
+	UseGoogleFontInter().DisplaySwap().Install(),
+	UseGoogleFontLora().Italic().DisplaySwap().Install(),
+)

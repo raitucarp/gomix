@@ -1,0 +1,192 @@
+package dateinput
+
+import (
+	"strconv"
+	"time"
+)
+
+// RootComponent is a date input: an optional label and either the
+// browser's date input or the segments with their hidden input.
+type RootComponent struct {
+	element        *HtmlElement
+	label          *HtmlElement
+	field          *HtmlElement
+	name           string
+	identifier     string
+	value          string
+	min            string
+	max            string
+	order          Order
+	separator      string
+	segmented      bool
+	submitted      bool
+	accessibleName string
+	disabled       bool
+	readOnly       bool
+	required       bool
+	invalid        bool
+}
+
+// Root renders a date input using the browser's own. name is the field
+// name forms submit the date under; it also gives the input's elements
+// their ids, so it must be unique on the page.
+func Root(name string) *RootComponent {
+	input := &RootComponent{
+		element:    Div().Element(),
+		name:       name,
+		identifier: identifier(name),
+		order:      MonthDayYear,
+		separator:  "/",
+		submitted:  true,
+	}
+	recipe.Part(input.element, RootPart)
+	input.update()
+	return input
+}
+
+// update renders the field for the current options.
+func (input *RootComponent) update() {
+	if input.field != nil {
+		input.element.GetNode().RemoveChild(input.field.GetNode())
+	}
+	if input.segmented {
+		input.field = input.segments()
+	} else {
+		input.field = input.native()
+	}
+	input.element.Children(input.field)
+	input.element.RemoveAttribute("data-disabled")
+	input.element.RemoveAttribute("data-invalid")
+	if input.disabled {
+		input.element.AddAttributeBool("data-disabled")
+	}
+	if input.invalid {
+		input.element.AddAttributeBool("data-invalid")
+	}
+	input.element.AddAttribute("data-mode", map[bool]string{true: "segmented", false: "native"}[input.segmented])
+}
+
+// native renders the browser's date input.
+func (input *RootComponent) native() *HtmlElement {
+	field := Input().Type(DateInputType).Name(input.name).Element()
+	recipe.Part(field, partInput)
+	field.Id(input.identifier)
+	for attribute, value := range map[string]string{"value": input.value, "min": input.min, "max": input.max} {
+		if value != "" {
+			field.AddAttribute(attribute, value)
+		}
+	}
+	if input.accessibleName != "" {
+		field.Aria("label", input.accessibleName)
+	}
+	if !input.submitted {
+		field.RemoveAttribute("name")
+	}
+	input.states(field)
+	return field
+}
+
+// segments renders the day, month and year spin buttons and the hidden
+// input holding the date.
+func (input *RootComponent) segments() *HtmlElement {
+	control := Div().Element()
+	recipe.Part(control, partControl)
+	control.Id(input.identifier)
+	control.Role("group")
+	if input.label != nil {
+		control.Aria("labelledby", input.identifier+"-label")
+	}
+	if input.accessibleName != "" {
+		control.Aria("label", input.accessibleName)
+	}
+	values := map[string]string{}
+	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
+		values = map[string]string{"year": strconv.Itoa(parsed.Year()), "month": strconv.Itoa(int(parsed.Month())), "day": strconv.Itoa(parsed.Day())}
+	}
+	for index, name := range input.order.segments() {
+		if index > 0 {
+			separator := Span(Text(input.separator)).Element()
+			recipe.Part(separator, partSeparator)
+			separator.Aria("hidden", "true")
+			control.Children(separator)
+		}
+		segment := Span().Element()
+		recipe.Part(segment, partSegment)
+		segment.Role("spinbutton")
+		segment.AddAttribute("data-segment", name)
+		segment.Aria("label", segmentLabels[name])
+		segment.Aria("valuemin", "1")
+		segment.Aria("valuemax", strconv.Itoa(segmentMaximums[name]))
+		segment.AddAttribute("inputmode", "numeric")
+		if values[name] != "" {
+			segment.Aria("valuenow", values[name])
+			segment.Aria("valuetext", values[name])
+			segment.Children(Text(padded(values[name], name)))
+		} else {
+			segment.Aria("valuetext", "Empty")
+			segment.AddAttributeBool("data-placeholder-shown")
+			segment.Children(Text(segmentPlaceholders[name]))
+		}
+		if !input.disabled {
+			segment.TabIndex(0)
+		}
+		input.states(segment)
+		segmentBinding.Bind(segment)
+		control.Children(segment)
+	}
+	hidden := Input().Type(HiddenInputType).Name(input.name).Value(input.value).Element()
+	recipe.Part(hidden, partHiddenInput)
+	if !input.submitted {
+		hidden.RemoveAttribute("name")
+	}
+	if input.disabled {
+		hidden.AddAttributeBool("disabled")
+	}
+	hiddenInputBinding.Bind(hidden)
+	control.Children(hidden)
+	rootBinding.Bind(input.element)
+	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: segmentPlaceholders})
+	return control
+}
+
+// states marks an input element, or a segment, disabled, read-only,
+// required or invalid.
+func (input *RootComponent) states(target *HtmlElement) {
+	native := !input.segmented
+	if input.disabled {
+		if native {
+			target.AddAttributeBool("disabled")
+		} else {
+			target.Aria("disabled", "true")
+		}
+	}
+	if input.readOnly {
+		if native {
+			target.AddAttributeBool("readonly")
+		} else {
+			target.Aria("readonly", "true")
+		}
+	}
+	if input.required {
+		if native {
+			target.AddAttributeBool("required")
+		} else {
+			target.Aria("required", "true")
+		}
+	}
+	if input.invalid {
+		target.Aria("invalid", "true")
+	}
+}
+
+// padded shows a segment's number with leading zeros.
+func padded(value string, segment string) string {
+	width := 2
+	if segment == "year" {
+		width = 4
+	}
+	for len(value) < width {
+		value = "0" + value
+	}
+	return value
+}

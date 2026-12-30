@@ -1,0 +1,25 @@
+package main
+
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias
+
+func Home(page *Page) IsComponent {
+	return Stack(
+		Heading("Hello from gomix"),
+		Text("Typed Go, rendered to HTML."),
+	)
+}
+
+func main() {
+	App(
+		Name("hello"),
+		Port(3000),
+		Web(
+			TitleTemplate("{title} | Hello"),
+			WebAddons(Use()),
+			PageAt("/",
+				PageTitle("Home"),
+				PageComponent(Home),
+			),
+		),
+	)
+}

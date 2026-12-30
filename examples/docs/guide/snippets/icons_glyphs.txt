@@ -1,0 +1,4 @@
+func init() {
+	ReplaceGlyph(GlyphChevronDown, PiCaretDownBold)
+	ReplaceGlyph(GlyphClose, PiXBold)
+}

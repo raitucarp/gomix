@@ -1,0 +1,15 @@
+Grommet Icons
+=============
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Grommet Icons
+Source:  https://github.com/grommet/grommet-icons (tag v4.14.0)
+License: Apache License 2.0 (SPDX: Apache-2.0); see LICENSE
+
+Copyright notice, reproduced verbatim from upstream COPYRIGHT.md
+(https://github.com/grommet/grommet-icons/blob/v4.14.0/COPYRIGHT.md):
+
+  Copyright 2017-2024 Hewlett Packard Enterprise Development LP.
+
+The SVG files are copies of upstream public/img/.

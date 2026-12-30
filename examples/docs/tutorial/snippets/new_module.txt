@@ -1,0 +1,3 @@
+mkdir blog && cd blog
+go mod init example.com/blog
+go get github.com/raitucarp/gomix

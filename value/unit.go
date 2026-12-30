@@ -2,7 +2,7 @@ package value
 
 import "fmt"
 
-type Unit[T valConstraint] struct {
+type Unit[T Numeric] struct {
 	value  T
 	suffix string
 }
@@ -15,15 +15,15 @@ func (u *Unit[T]) LiteralValue() T {
 	return u.value
 }
 
-func Rem[T valConstraint](value T) *Unit[T] {
+func Rem[T Numeric](value T) *Unit[T] {
 	return &Unit[T]{value: value, suffix: "rem"}
 }
 
-func Em[T valConstraint](value T) *Unit[T] {
+func Em[T Numeric](value T) *Unit[T] {
 	return &Unit[T]{value: value, suffix: "em"}
 }
 
-func Px[T valConstraint](value T) *Unit[T] {
+func Px[T Numeric](value T) *Unit[T] {
 	return &Unit[T]{value: value, suffix: "px"}
 }
 

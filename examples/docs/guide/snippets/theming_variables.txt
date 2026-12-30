@@ -1,0 +1,17 @@
+// A theme of your own, from nothing: CreateTheme takes a name and params.
+brand := CreateTheme("brand",
+	// --font-sans: what FontSans() and the page's default font use.
+	ThemeVariable(ThemeFont, "sans", "Inter, system-ui, sans-serif"),
+	// --radius-lg: what RoundedLg() uses.
+	ThemeVariable(ThemeRadius, "lg", "0.75rem"),
+	// --spacing: the unit of Px(4), Gap(2), W(64) and the rest.
+	ThemeVariable(ThemeSpacing, "", "0.25rem"),
+	// --surface, with a different value in dark mode.
+	ThemeVariable(ThemeCustom, "surface", "white"),
+	ThemeDarkVariable(ThemeCustom, "surface", "black"),
+	// A value that applies only inside an at-rule.
+	ThemeConditionalVariable("@media (min-width: 64rem)", ThemeSpacing, "", "0.3rem"),
+)
+
+// More often: copy the default theme and change a few variables.
+rounder := ThemeExtend(ThemeDefault, ThemeVariable(ThemeRadius, "md", "0.5rem"))

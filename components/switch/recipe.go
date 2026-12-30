@@ -1,0 +1,60 @@
+package switchcontrol
+
+// recipe is the switch's default look. Apps can extend it.
+var recipe = NewRecipe("switch",
+	RecipeBase(
+		RootStyle(
+			Relative(), InlineFlex(), ItemsCenter(), Gap(2), CursorPointer(), SelectNone(), AlignMiddle(),
+			Has(SelectorParam(":disabled"), Opacity(Number(0.5)), CursorNotAllowed()),
+		),
+		PartStyle(partControl,
+			Relative(), InlineFlex(), ItemsCenter(), FlexNone(), BoxContent(),
+			Rounded(ValuePx(9999)), Border(ValuePx(2.0)), BorderTransparent(), BgColor(TokenBgEmphasized), TransitionColors(),
+			Has(SelectorParam(":focus-visible"), OutlineSolid(), OutlineWidth(2), OutlineOffset(), OutlineColor(TokenPaletteFocusRing)),
+			// The thumb sits at the start of the track and moves to its end,
+			// which flips with the writing direction, while on.
+			JustifyStart(),
+			Has(SelectorParam(":checked"), BgColor(TokenPaletteSolid), JustifyEnd()),
+			Has(SelectorParam("[aria-invalid=true]"), BorderColor(TokenBorderError)),
+		),
+		PartStyle(partInput,
+			Absolute(), Inset(0), Z(1), M(0), WFull(), HFull(), AppearanceNone(), Opacity(Number(0)), CursorPointer(),
+			Disabled(CursorNotAllowed()),
+		),
+		PartStyle(partThumb,
+			Block(), FlexNone(), Rounded(ValuePx(9999)), BgColor(TokenBg), ShadowSm(), TransitionColors(),
+		),
+		PartStyle(partLabel, TextColor(TokenFg)),
+	),
+
+	RecipeVariant(KeyVariant, string(Solid)),
+	RecipeVariant(KeyVariant, string(Raised),
+		PartStyle(partControl, BgColor(TokenBgMuted), InsetShadowXs(), Has(SelectorParam(":checked"), BgColor(TokenPaletteMuted))),
+		PartStyle(partThumb, ShadowMd(), In(SelectorParam(".gomix-switch__control:has(> :checked)"), BgColor(TokenPaletteSolid))),
+	),
+
+	// The track is two thumbs wide.
+	RecipeVariant(KeySize, string(SizeXs),
+		RootStyle(Gap(1), TextXs()),
+		PartStyle(partControl, W(6), H(3)),
+		PartStyle(partThumb, W(3), H(3)),
+	),
+	RecipeVariant(KeySize, string(SizeSm),
+		RootStyle(Gap(2), TextSm()),
+		PartStyle(partControl, W(8), H(4)),
+		PartStyle(partThumb, W(4), H(4)),
+	),
+	RecipeVariant(KeySize, string(SizeMd),
+		RootStyle(Gap(2), TextSm()),
+		PartStyle(partControl, W(10), H(5)),
+		PartStyle(partThumb, W(5), H(5)),
+	),
+	RecipeVariant(KeySize, string(SizeLg),
+		RootStyle(Gap(3), TextBase()),
+		PartStyle(partControl, W(12), H(6)),
+		PartStyle(partThumb, W(6), H(6)),
+	),
+
+	RecipeDefault(KeyVariant, string(Solid)),
+	RecipeDefault(KeySize, string(SizeMd)),
+)

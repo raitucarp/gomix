@@ -1,15 +1,13 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
-func Gap(number int) ApplyProp {
+func Gap[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(gapProp): fmt.Sprintf("calc(var(--spacing)) * %d", number),
+			string(gapProp): spacing(step),
 		}
 	}
 }
@@ -22,10 +20,10 @@ func GapBy(val value.Value) ApplyProp {
 	}
 }
 
-func GapX(number int) ApplyProp {
+func GapX[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(gapXProp): fmt.Sprintf("calc(var(--spacing)) * %d", number),
+			string(gapXProp): spacing(step),
 		}
 	}
 }
@@ -38,10 +36,10 @@ func GapXBy(val value.Value) ApplyProp {
 	}
 }
 
-func GapY(number int) ApplyProp {
+func GapY[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(gapYProp): fmt.Sprintf("calc(var(--spacing)) * %d", number),
+			string(gapYProp): spacing(step),
 		}
 	}
 }

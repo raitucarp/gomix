@@ -1,0 +1,10 @@
+// An icon as a parameter: pass the function, and call it where the icon
+// is drawn, so every use gets its own element.
+func ToolbarButton(label string, icon func() IconsIsIcon) IsComponent {
+	return Button(
+		icon().Element().Aria("hidden", "true").Style(W(4), H(4)),
+		Text(label),
+	)
+}
+
+ToolbarButton("Save", LuSave)

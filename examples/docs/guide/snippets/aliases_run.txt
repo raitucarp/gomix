@@ -1,0 +1,3 @@
+go generate ./...
+wrote alias.go: 5654 aliases, 14 renamed to avoid conflicts, 1 left to your own declarations
+  not aliased github.com/raitucarp/gomix/element.Source: your package declares the same name

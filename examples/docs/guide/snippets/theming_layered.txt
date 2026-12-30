@@ -1,0 +1,6 @@
+// Keep gomix's default theme and add the Open Props tokens to it.
+Theme(ThemeExtend(ThemeDefault, OpenPropsParams()...))
+
+// Also let gomix utilities (FontBold, EaseOut, AnimateSpin, ...) use the
+// Open Props values for font weights, easings and animations.
+Theme(ThemeExtend(ThemeDefault, append(OpenPropsParams(), OpenPropsAliases()...)...))

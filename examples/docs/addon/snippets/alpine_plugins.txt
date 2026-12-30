@@ -1,0 +1,8 @@
+// x-sort="reorder" x-sort:group="tasks" (sort plugin)
+Alpine(list).Sort().Handle("reorder").Group("tasks").Attribute()
+
+// x-sort:item on each item of the list
+Alpine(item).Sort().Item().Attribute()
+
+// x-resize:document (resize plugin)
+Alpine(panel).Resize().Document().Attribute()

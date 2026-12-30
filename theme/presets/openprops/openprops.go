@@ -1,3 +1,5 @@
+//gomix:alias OpenProps
+
 // Package openprops is the Open Props design-token system as a gomix theme
 // preset.
 //

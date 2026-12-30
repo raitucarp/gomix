@@ -10,15 +10,17 @@ type typ interface {
 	IsType()
 }
 
-type valConstraint interface {
+// Numeric is the set of Go types a CSS number or length can be built from.
+type Numeric interface {
 	int | float32 | float64 | string
 }
 
-type number[T valConstraint] struct {
+// NumberValue is a plain CSS number.
+type NumberValue[T Numeric] struct {
 	value T
 }
 
-func (n *number[T]) Value() string {
+func (n *NumberValue[T]) Value() string {
 	return fmt.Sprintf("%#v", n.value)
 }
 
@@ -30,8 +32,8 @@ func (l *LiteralValue) Value() string {
 	return l.value
 }
 
-func Number[T valConstraint](val T) *number[T] {
-	return &number[T]{value: val}
+func Number[T Numeric](val T) *NumberValue[T] {
+	return &NumberValue[T]{value: val}
 }
 
 func Literal(v string) *LiteralValue {

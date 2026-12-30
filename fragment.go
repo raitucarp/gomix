@@ -8,7 +8,8 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
-	"golang.org/x/net/html"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 )
 
 type FragmentPath string
@@ -16,6 +17,8 @@ type FragmentPath string
 type Fragment struct {
 	path      FragmentPath
 	component fragmentComponent
+	// theme styles the components the fragment renders; it is the app's.
+	theme *theme.Theme
 
 	request  *http.Request
 	response http.ResponseWriter
@@ -29,8 +32,24 @@ type fragmentComponent func(fragment *Fragment) components.IsComponent
 // 	io.WriteString(fragment.response, fragment.Render())
 // }
 
+// Render writes the fragment's markup, led by a style element with the
+// styles it needs: those of the components it renders, in the page's cascade
+// layers, and its utility styles. The page it is swapped into has the layer
+// order and the theme's variables already.
 func (fragment *Fragment) Render() {
-	html.Render(fragment.response, fragment.component(fragment).Element().GetNode())
+	io.WriteString(fragment.response, fragment.markup())
+}
+
+func (fragment *Fragment) markup() string {
+	root := fragment.component(fragment)
+	stylesheet := joinNonBlank([]string{
+		components.PageStyles(fragment.theme, root.Element().GetNode()),
+		components.ExtractCSS(root),
+	})
+	if stylesheet == "" {
+		return minifyPage(components.Render(root))
+	}
+	return minifyPage(components.Render(element.Fragment(element.Style(stylesheet), root.Element())))
 }
 
 func (fragment *Fragment) Request() *http.Request {

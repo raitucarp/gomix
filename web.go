@@ -2,6 +2,7 @@ package gomix
 
 import (
 	"fmt"
+	"io/fs"
 	"maps"
 	"slices"
 	"strings"
@@ -33,10 +34,14 @@ type webPage struct {
 	// flattenedPages caches the resolved page tree; see flattenPages.
 	flattenedPages []*Page
 	fragments      []*Fragment
-	theme          *theme.Theme
-	scripts        []script
-	stylesheets    []string
-	css            string
+	// assets are the file systems whose files the app serves; see Assets.
+	assets      []fs.FS
+	theme       *theme.Theme
+	scripts     []script
+	stylesheets []string
+	// resetStylesheets are imported into the reset cascade layer.
+	resetStylesheets []string
+	css              string
 }
 
 func WebAddons(addons ...AppParam) AppParam {
@@ -180,9 +185,17 @@ func PageAt(path LocationPath, params ...AppParam) AppParam {
 	}
 }
 
+// Theme styles every page with newTheme. Given to PageAt, it styles that
+// page alone, as PageTheme does, and leaves the app's theme as it is.
 func Theme(newTheme *theme.Theme) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return WebScope, func(params ...any) {
+			if len(params) > 0 {
+				if page, ok := params[0].(*Page); ok {
+					page.theme = newTheme
+					return
+				}
+			}
 			app.web.theme = newTheme
 		}
 	}

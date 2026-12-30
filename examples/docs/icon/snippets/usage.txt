@@ -1,0 +1,6 @@
+func Home(page *Page) IsComponent {
+	return Div(
+		LuHouse().Element().Style(W(5), H(5)),
+		Text("Home"),
+	)
+}

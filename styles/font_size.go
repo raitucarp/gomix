@@ -13,14 +13,16 @@ func addLineHeight(s *Style, prop *Properties, size string, lineHeights ...any) 
 	}
 
 	lineHeight := lineHeights[0]
+	if step, isNumber := stepOf(lineHeight); isNumber {
+		(*prop)[string(lineHeightProp)] = "calc(var(--spacing) * " + step + ")"
+		return
+	}
 
 	switch v := lineHeight.(type) {
-	case int:
-		(*prop)[string(lineHeightProp)] = fmt.Sprintf("calc(var(--spacing) * %d)", v)
 	case string:
 		(*prop)[string(lineHeightProp)] = fmt.Sprintf("var(--%s)", v)
 	case value.Value:
-		(*prop)[string(lineHeightProp)] = fmt.Sprintf("var(--%s)", v)
+		(*prop)[string(lineHeightProp)] = v.Value()
 	}
 
 }

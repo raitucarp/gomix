@@ -30,13 +30,13 @@ func LineHeightSm(val value.Value) ThemeParam {
 
 func TextBase(size value.Value) ThemeParam {
 	return func(t *Theme) {
-		t.AddVariable(Text, "sm", size.Value())
+		t.AddVariable(Text, "base", size.Value())
 	}
 }
 
 func LineHeightBase(val value.Value) ThemeParam {
 	return func(t *Theme) {
-		t.AddVariable(Text, "sm--line-height", val.Value())
+		t.AddVariable(Text, "base--line-height", val.Value())
 	}
 }
 

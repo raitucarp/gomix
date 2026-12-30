@@ -1,0 +1,2 @@
+go generate   # writes alias.go
+go run .      # serves on http://localhost:3000
