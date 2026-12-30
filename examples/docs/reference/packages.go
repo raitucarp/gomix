@@ -21,11 +21,14 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "Application.InstallAddon", Declaration: "func (app *Application) InstallAddon(addonName string)", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "Application.IsAddonActivated", Declaration: "func (app *Application) IsAddonActivated(addonName string) bool", Documentation: nil},
 		}},
+		{File: "assets.go", Items: []ReferenceItem{
+			{Kind: DeclarationFunction, Name: "Assets", Declaration: "func Assets(files fs.FS) AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Assets serves every file in files at its path there: favicon.ico at /favicon.ico, images/logo.png at /images/logo.png. A static build (see Static) copies the files into its output directory. A page at the same path wins over a file, and an earlier Assets over a later one."}, {Kind: BlockCode, Text: "//go:embed public\nvar public embed.FS\n\nWeb(Assets(public), ...) // public/logo.png at /public/logo.png"}}},
+		}},
 		{File: "fragment.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "FragmentPath", Declaration: "type FragmentPath string", Documentation: nil},
 			{Kind: DeclarationType, Name: "Fragment", Declaration: "type Fragment struct {\n}", Documentation: nil},
 			{Kind: DeclarationType, Name: "FragmentParam", Declaration: "type FragmentParam func(fragment *Fragment)", Documentation: nil},
-			{Kind: DeclarationMethod, Name: "Fragment.Render", Declaration: "func (fragment *Fragment) Render()", Documentation: nil},
+			{Kind: DeclarationMethod, Name: "Fragment.Render", Declaration: "func (fragment *Fragment) Render()", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Render writes the fragment's markup, led by a style element with the styles it needs: those of the components it renders, in the page's cascade layers, and its utility styles. The page it is swapped into has the layer order and the theme's variables already."}}},
 			{Kind: DeclarationMethod, Name: "Fragment.Request", Declaration: "func (fragment *Fragment) Request() *http.Request", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "FragmentComponent", Declaration: "func FragmentComponent(component fragmentComponent) AppParam", Documentation: nil},
 		}},
@@ -48,6 +51,9 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "PageLayout", Declaration: "func PageLayout(layout pageComponent) AppParam", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "PageFragmentComponent", Declaration: "func PageFragmentComponent(component pageComponent) AppParam", Documentation: nil},
 		}},
+		{File: "page_theme.go", Items: []ReferenceItem{
+			{Kind: DeclarationFunction, Name: "PageTheme", Declaration: "func PageTheme(pageTheme *theme.Theme) AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PageTheme styles a page, and the pages under it, with its own theme in place of the app's (see Theme):"}, {Kind: BlockCode, Text: "PageAt(\"/print\", PageTheme(printTheme), PageComponent(printView))"}}},
+		}},
 		{File: "reset_stylesheets.go", Items: []ReferenceItem{
 			{Kind: DeclarationFunction, Name: "ResetStylesheets", Declaration: "func ResetStylesheets(url ...string) AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ResetStylesheets loads stylesheets, such as a CSS reset or normalize, into the reset cascade layer, below component styles and utilities. Unlike Stylesheets, which link them unlayered, this keeps their element rules (button, input, ...) from overriding component recipes."}}},
 		}},
@@ -65,7 +71,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "TitleTemplate", Declaration: "func TitleTemplate(title string) AppParam", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "NotFoundPage", Declaration: "func NotFoundPage(params ...AppParam) AppParam", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "PageAt", Declaration: "func PageAt(path LocationPath, params ...AppParam) AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "Theme", Declaration: "func Theme(newTheme *theme.Theme) AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "Theme", Declaration: "func Theme(newTheme *theme.Theme) AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Theme styles every page with newTheme. Given to PageAt, it styles that page alone, as PageTheme does, and leaves the app's theme as it is."}}},
 			{Kind: DeclarationFunction, Name: "FragmentAt", Declaration: "func FragmentAt(path FragmentPath, params ...AppParam) AppParam", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "Layout", Declaration: "func Layout(component components.IsComponent) AppParam", Documentation: nil},
 			{Kind: DeclarationType, Name: "CSS", Declaration: "type CSS map[string][]styles.ApplyProp", Documentation: nil},

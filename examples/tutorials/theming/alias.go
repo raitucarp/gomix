@@ -3330,6 +3330,7 @@ const (
 var (
 	Addons                               = gomix.Addons
 	App                                  = gomix.App
+	Assets                               = gomix.Assets
 	DefaultTitle                         = gomix.DefaultTitle
 	Features                             = gomix.Features
 	FragmentAt                           = gomix.FragmentAt
@@ -3344,6 +3345,7 @@ var (
 	PageComponent                        = gomix.PageComponent
 	PageFragmentComponent                = gomix.PageFragmentComponent
 	PageLayout                           = gomix.PageLayout
+	PageTheme                            = gomix.PageTheme
 	PageTitle                            = gomix.PageTitle
 	Port                                 = gomix.Port
 	ResetStylesheets                     = gomix.ResetStylesheets
