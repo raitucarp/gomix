@@ -17,6 +17,9 @@ type DocumentationPage struct {
 	// Parameters are extra page parameters, such as a theme for this page
 	// alone.
 	Parameters []AppParam
+	// SourceFile is the file that registers the page, such as
+	// "addon/math.go", which its Code button shows. Register fills it in.
+	SourceFile string
 }
 
 // Path returns where the page is served.

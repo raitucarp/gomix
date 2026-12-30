@@ -14,9 +14,10 @@ var (
 	Guides         = SiteSection{Title: "Guides", Path: "/guides/", Summary: "One topic each, in depth: elements, styles, themes, fonts, htmx, interactivity and more."}
 	Tutorials      = SiteSection{Title: "Tutorials", Path: "/tutorials/", Summary: "Build complete apps step by step, from the first line to a site you can ship."}
 	Components     = SiteSection{Title: "Components", Path: "/components/", Summary: "Every component, live: buttons, forms, overlays, data display and more."}
+	Templates      = SiteSection{Title: "Templates", Path: "/templates/", Summary: "Whole pages made of components: sign-in, pricing, a dashboard and settings, live in a frame you can resize."}
 	Icons          = SiteSection{Title: "Icons", Path: "/icons/", Summary: "Thirty-nine icon sets as typed Go functions, searchable by name."}
 	Addons         = SiteSection{Title: "Addons", Path: "/addons/", Summary: "Syntax highlighting, motion, htmx, Alpine.js, hyperscript, Google Fonts and more."}
 	Reference      = SiteSection{Title: "Reference", Path: "/reference/", Summary: "Every package, type and function, straight from the Go source."}
 )
 
-var sections = []SiteSection{GettingStarted, Guides, Tutorials, Components, Icons, Addons, Reference}
+var sections = []SiteSection{GettingStarted, Guides, Tutorials, Components, Templates, Icons, Addons, Reference}

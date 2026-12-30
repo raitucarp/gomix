@@ -9,5 +9,5 @@ var subpages []DocumentationPage
 // navigation; the page that links to it is the way in. Each page file
 // calls it from init, like Register.
 func RegisterSubpage(page Publishable) {
-	subpages = append(subpages, page.documentationPage())
+	subpages = append(subpages, withSourceFile(page.documentationPage(), 2))
 }

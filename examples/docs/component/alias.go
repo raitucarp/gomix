@@ -762,6 +762,7 @@ type (
 	KeyBinding                         = site.KeyBinding
 	Publishable                        = site.Publishable
 	SiteSection                        = site.SiteSection
+	TemplatePage                       = site.TemplatePage
 	ApplyProp                          = styles.ApplyProp
 	CssStyle                           = styles.Style
 	Prop                               = styles.Prop
@@ -3194,11 +3195,13 @@ var (
 	Reference                         = site.Reference
 	Register                          = site.Register
 	RegisterSubpage                   = site.RegisterSubpage
+	RegisterTemplate                  = site.RegisterTemplate
 	RegisterWebParameters             = site.RegisterWebParameters
 	Routes                            = site.Routes
 	SourceExcerpt                     = site.SourceExcerpt
 	SourceFile                        = site.SourceFile
 	Subheading                        = site.Subheading
+	Templates                         = site.Templates
 	Tutorials                         = site.Tutorials
 	LuAArrowDown                      = lu.LuAArrowDown
 	LuAArrowUp                        = lu.LuAArrowUp

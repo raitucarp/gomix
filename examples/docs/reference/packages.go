@@ -16310,6 +16310,7 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "Recipe.Extend", Declaration: "func (r *Recipe) Extend(opts ...RecipeOption) *Recipe", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Extend returns a copy of the recipe with opts applied and registers it in place of the original, so an app can tune a component's look without forking it."}}},
 			{Kind: DeclarationMethod, Name: "Recipe.Name", Declaration: "func (r *Recipe) Name() string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name returns the recipe's name."}}},
 			{Kind: DeclarationMethod, Name: "Recipe.Keys", Declaration: "func (r *Recipe) Keys() []VariantKey", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Keys returns the variant keys the recipe uses, in declaration order."}}},
+			{Kind: DeclarationMethod, Name: "Recipe.Values", Declaration: "func (r *Recipe) Values(key VariantKey) []string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Values returns the values a recipe styles for a variant key, in the order they were declared, each once."}}},
 			{Kind: DeclarationMethod, Name: "Recipe.Default", Declaration: "func (r *Recipe) Default(key VariantKey) string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Default returns the default value of a variant key, or \"\"."}}},
 		}},
 		{File: "recipe_css.go", Items: []ReferenceItem{

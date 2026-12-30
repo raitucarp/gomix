@@ -11,3 +11,13 @@ var colorSchemeScript string
 //
 //go:embed scripts/table_of_contents.js
 var tableOfContentsScript string
+
+// playgroundScript lets a reader pick a component's variants.
+//
+//go:embed scripts/playground.js
+var playgroundScript string
+
+// templatePreviewScript sizes a template's frame.
+//
+//go:embed scripts/template_preview.js
+var templatePreviewScript string
