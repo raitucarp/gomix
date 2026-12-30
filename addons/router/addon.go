@@ -1,0 +1,34 @@
+package router
+
+import (
+	_ "embed"
+
+	"github.com/raitucarp/gomix"
+	"github.com/raitucarp/gomix/addons/htmx"
+)
+
+// AddonName is the name the addon records on the app.
+const AddonName = "Router"
+
+// script fetches the next page and swaps its outlets.
+//
+//go:embed router.js
+var script string
+
+// Addon adds the router to every page, and htmx with it, which loads the
+// parts of a page that come later and handles their attributes after
+// each swap.
+func Addon() gomix.AppParam {
+	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
+		return gomix.WebScope, func(params ...any) {
+			if app.IsAddonActivated(AddonName) {
+				return
+			}
+			app.InstallAddon(AddonName)
+			if !app.IsAddonActivated(htmx.AddonName) {
+				app.Apply(scope, htmx.Addon())
+			}
+			app.Apply(scope, gomix.JavaScripts(script))
+		}
+	}
+}
