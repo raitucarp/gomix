@@ -13,15 +13,10 @@ func (l *label) For(elementId string) *label {
 	return l
 }
 
-func (l *label) Form(formId string) *label {
-	l.el.AddAttribute("form", formId)
-	return l
-}
-
 func (l *label) Element() *HtmlElement { return l.el }
 func (l *label) Render() string        { return l.el.Render() }
 
-func Label(children IsElement) *label {
+func Label(children ...IsElement) *label {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -29,7 +24,7 @@ func Label(children IsElement) *label {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	l := &label{el: el}
 

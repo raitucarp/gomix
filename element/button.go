@@ -100,3 +100,37 @@ func Button(children ...IsElement) *button {
 	b := &button{el: el}
 	return b
 }
+
+// ButtonCommand is an action a button performs on the element its
+// CommandFor names. A custom command starts with two dashes, such as
+// ButtonCommand("--rotate").
+type ButtonCommand string
+
+const (
+	CommandShowModal     ButtonCommand = "show-modal"
+	CommandClose         ButtonCommand = "close"
+	CommandRequestClose  ButtonCommand = "request-close"
+	CommandShowPopover   ButtonCommand = "show-popover"
+	CommandHidePopover   ButtonCommand = "hide-popover"
+	CommandTogglePopover ButtonCommand = "toggle-popover"
+)
+
+// Command sets the action the button performs on the element CommandFor
+// names, without a script.
+func (b *button) Command(command ButtonCommand) *button {
+	b.el.AddAttribute("command", string(command))
+	return b
+}
+
+// CommandFor sets the id of the element the button's command acts on.
+func (b *button) CommandFor(id string) *button {
+	b.el.AddAttribute("commandfor", id)
+	return b
+}
+
+// FormAction sets the address the form is sent to when this button sends
+// it.
+func (b *button) FormAction(url string) *button {
+	b.el.AddAttribute("formaction", url)
+	return b
+}

@@ -1,6 +1,9 @@
 package element
 
-import "golang.org/x/net/html"
+import (
+	"golang.org/x/net/html"
+	"strconv"
+)
 
 type canvas struct {
 	el *HtmlElement
@@ -21,5 +24,17 @@ func Canvas(message string) *canvas {
 
 	el.Children(Text(message))
 	c := &canvas{el: el}
+	return c
+}
+
+// Width sets the width of the canvas's drawing surface, in CSS pixels.
+func (c *canvas) Width(width int) *canvas {
+	c.el.AddAttribute("width", strconv.Itoa(width))
+	return c
+}
+
+// Height sets the height of the canvas's drawing surface, in CSS pixels.
+func (c *canvas) Height(height int) *canvas {
+	c.el.AddAttribute("height", strconv.Itoa(height))
 	return c
 }

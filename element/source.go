@@ -1,6 +1,7 @@
 package element
 
 import (
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -16,7 +17,7 @@ func (s *source) Media(media string) *source {
 }
 
 func (s *source) Sizes(size ...string) *source {
-	s.el.AddAttribute("size", strings.Join(size, ", "))
+	s.el.AddAttribute("sizes", strings.Join(size, ", "))
 	return s
 }
 
@@ -48,5 +49,17 @@ func Source() *source {
 
 	s := &source{el: el}
 
+	return s
+}
+
+// Width sets the width of the source's image, in CSS pixels.
+func (s *source) Width(width int) *source {
+	s.el.AddAttribute("width", strconv.Itoa(width))
+	return s
+}
+
+// Height sets the height of the source's image, in CSS pixels.
+func (s *source) Height(height int) *source {
+	s.el.AddAttribute("height", strconv.Itoa(height))
 	return s
 }

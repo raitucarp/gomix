@@ -11,7 +11,7 @@ type menu struct {
 func (m *menu) Element() *HtmlElement { return m.el }
 func (m *menu) Render() string        { return m.el.Render() }
 
-func Menu(children IsElement) *menu {
+func Menu(children ...IsElement) *menu {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Menu(children IsElement) *menu {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	m := &menu{el: el}
 

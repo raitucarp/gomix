@@ -37,3 +37,20 @@ func Ol(children ...IsElement) *ol {
 
 	return o
 }
+
+// OrderedListType is the kind of number an ordered list counts with.
+type OrderedListType string
+
+const (
+	OrderedListNumbers      OrderedListType = "1"
+	OrderedListLowerLetters OrderedListType = "a"
+	OrderedListUpperLetters OrderedListType = "A"
+	OrderedListLowerRoman   OrderedListType = "i"
+	OrderedListUpperRoman   OrderedListType = "I"
+)
+
+// Type sets the kind of number the list counts with.
+func (o *ol) Type(kind OrderedListType) *ol {
+	o.el.AddAttribute("type", string(kind))
+	return o
+}

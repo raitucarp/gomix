@@ -35,11 +35,6 @@ func (i *img) Loading(loading Loading) *img {
 	return i
 }
 
-func (i *img) LongDesc(url string) *img {
-	i.el.AddAttribute("longdesc", string(url))
-	return i
-}
-
 type ImageReferrerPolicy string
 
 const (
@@ -51,8 +46,10 @@ const (
 
 )
 
-func (i *img) Referrer(referrer ImageReferrerPolicy) *img {
-	i.el.AddAttribute("referrer", string(referrer))
+// ReferrerPolicy sets how much of the page's address is sent with the
+// image request.
+func (i *img) ReferrerPolicy(referrer ImageReferrerPolicy) *img {
+	i.el.AddAttribute("referrerpolicy", string(referrer))
 	return i
 }
 
@@ -84,7 +81,7 @@ func (i *img) Width(width int) *img {
 func (i *img) Element() *HtmlElement { return i.el }
 func (i *img) Render() string        { return i.el.Render() }
 
-func Img(children IsElement) *img {
+func Img() *img {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -94,5 +91,28 @@ func Img(children IsElement) *img {
 
 	i := &img{el: el}
 
+	return i
+}
+
+// ImageDecoding is whether an image is decoded with the page or apart from
+// it.
+type ImageDecoding string
+
+const (
+	DecodingSync  ImageDecoding = "sync"
+	DecodingAsync ImageDecoding = "async"
+	DecodingAuto  ImageDecoding = "auto"
+)
+
+// Decoding sets whether the image is decoded with the page or apart from
+// it.
+func (i *img) Decoding(decoding ImageDecoding) *img {
+	i.el.AddAttribute("decoding", string(decoding))
+	return i
+}
+
+// FetchPriority sets the priority of the image's fetch.
+func (i *img) FetchPriority(priority FetchPriority) *img {
+	i.el.AddAttribute("fetchpriority", string(priority))
 	return i
 }

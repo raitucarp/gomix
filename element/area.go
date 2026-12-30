@@ -35,16 +35,6 @@ func (a *area) Href(url string) *area {
 	return a
 }
 
-func (a *area) HrefLang(language_code string) *area {
-	a.el.AddAttribute("hreflang", language_code)
-	return a
-}
-
-func (a *area) Media(media_query string) *area {
-	a.el.AddAttribute("media", media_query)
-	return a
-}
-
 func (a *area) ReferrerPolicy(policy RefererPolicy) *area {
 	a.el.AddAttribute("referrerpolicy", string(policy))
 	return a
@@ -74,11 +64,6 @@ func (a *area) Target(target AnchorTarget) *area {
 	return a
 }
 
-func (a *area) Type(media_type string) *area {
-	a.el.AddAttribute("type", media_type)
-	return a
-}
-
 func (a *area) Component()            {}
 func (a *area) isHtml()               {}
 func (a *area) Element() *HtmlElement { return a.el }
@@ -94,4 +79,10 @@ func Area() *area {
 
 	ar := &area{el: el}
 	return ar
+}
+
+// Ping sets addresses the browser notifies when the link is followed.
+func (a *area) Ping(urls ...string) *area {
+	a.el.AddAttribute("ping", strings.Join(urls, " "))
+	return a
 }

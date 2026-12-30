@@ -20,11 +20,6 @@ func (i *iframe) AllowFullscreen() *iframe {
 	return i
 }
 
-func (i *iframe) AllowPaymentRequest() *iframe {
-	i.el.AddAttributeBool("allowpaymentrequest")
-	return i
-}
-
 func (i *iframe) Height(height int) *iframe {
 	i.el.AddAttribute("height", strconv.Itoa(height))
 	return i

@@ -9,7 +9,7 @@ type em struct {
 func (e *em) Element() *HtmlElement { return e.el }
 func (e *em) Render() string        { return e.el.Render() }
 
-func Em(children IsElement) *em {
+func Em(children ...IsElement) *em {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -17,7 +17,7 @@ func Em(children IsElement) *em {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	d := &em{el: el}
 

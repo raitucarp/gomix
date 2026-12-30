@@ -19,15 +19,13 @@ func (c *col) isHtml()               {}
 func (c *col) Element() *HtmlElement { return c.el }
 func (c *col) Render() string        { return c.el.Render() }
 
-func Col(child *HtmlElement) *col {
+func Col() *col {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
 			Data: "col",
 		},
 	}
-
-	el.Children(child)
 	c := &col{el: el}
 	return c
 }

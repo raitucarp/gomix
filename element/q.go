@@ -11,7 +11,7 @@ type q struct {
 func (t *q) Element() *HtmlElement { return t.el }
 func (t *q) Render() string        { return t.el.Render() }
 
-func Q(children IsElement) *q {
+func Q(children ...IsElement) *q {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,8 +19,14 @@ func Q(children IsElement) *q {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 	t := &q{el: el}
 
 	return t
+}
+
+// Cite sets the address of the quotation's source.
+func (q *q) Cite(url string) *q {
+	q.el.AddAttribute("cite", url)
+	return q
 }

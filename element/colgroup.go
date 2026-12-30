@@ -20,7 +20,7 @@ func (c *colgroup) isHtml()               {}
 func (c *colgroup) Element() *HtmlElement { return c.el }
 func (c *colgroup) Render() string        { return c.el.Render() }
 
-func ColGroup(child *HtmlElement) *colgroup {
+func ColGroup(children ...IsElement) *colgroup {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -28,7 +28,7 @@ func ColGroup(child *HtmlElement) *colgroup {
 		},
 	}
 
-	el.Children(child)
+	el.Children(children...)
 	c := &colgroup{el: el}
 	return c
 }

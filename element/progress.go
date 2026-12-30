@@ -23,7 +23,7 @@ func (p *progress) Value(value float64) *progress {
 func (p *progress) Element() *HtmlElement { return p.el }
 func (p *progress) Render() string        { return p.el.Render() }
 
-func Progress(children IsElement) *progress {
+func Progress(children ...IsElement) *progress {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -31,7 +31,7 @@ func Progress(children IsElement) *progress {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 	p := &progress{el: el}
 
 	return p
