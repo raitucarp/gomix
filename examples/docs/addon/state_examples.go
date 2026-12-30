@@ -15,9 +15,12 @@ func stateDisclosure() IsComponent {
 	return State(Stack(
 		State(Button(Text("Opening hours")).VariantOutline()).
 			OnClick(open.Toggle()).
-			Follows(StateSetAttribute(StateItself(), StateAriaExpanded, open)),
+			Follows(HyperScriptSet(HyperScriptAttribute(HyperScriptAttributeAriaExpanded), open)),
 		State(Card(CardBody(Text("Open every day from 8 in the morning to 6 in the evening.")))).
-			Follows(open.Chooses(StateShow(StateItself()), StateHide(StateItself()))),
+			Follows(open.Chooses(
+				HyperScriptShow(HyperScriptMe()).With(HyperScriptVisibilityHidden),
+				HyperScriptHide(HyperScriptMe()).With(HyperScriptVisibilityHidden),
+			)),
 	).Gap(3).AlignStart()).Holds(open)
 }
 

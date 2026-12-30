@@ -17,6 +17,7 @@ func Routes() []AppParam {
 			HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)),
 			MotionAddon(), MathAddon(), ChartAddon(), ThreeAddon(), DiagramAddon(),
 			RouterAddon(RouterViewTransitions()), StateAddon(),
+			HyperScriptAddon(HyperScriptExtensionComponent, HyperScriptExtensionWorker),
 		),
 		Layout(Frame()),
 		NotFoundPage(PageTitle("Page not found"), PageComponent(notFound)),

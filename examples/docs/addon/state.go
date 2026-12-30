@@ -55,19 +55,20 @@ func statePage() IsComponent {
 		pageLinks(pageLink{"Visit the corner shop", stateShopRoute.Href(stateShopAddress{Item: shopItems[0].slug})}),
 
 		Subheading("Commands"),
-		Paragraph("Besides changing values, a reaction can act on an element: the component itself, with StateItself, or another, with StateElement, given the component rather than its id. A component with no id is given one."),
+		Paragraph("A reaction's changes are hyperscript commands, so anything the hyperscript addon writes goes in a reaction beside a value's own changes, and a value goes wherever hyperscript reads one:"),
 		Bullets(
-			"StateShow and StateHide show and hide it, through its hidden attribute.",
-			"StateFocus moves the keyboard's focus to it.",
-			"StateSetAttribute keeps one of its attributes equal to a value, named by a constant such as StateAriaExpanded, StateAriaPressed or StateAriaValueNow.",
-			"StateSend fires an event on it, for reactions and scripts that wait for it.",
-			"StateCancelDefault keeps the browser from doing what an event would do, such as sending a form.",
+			"HyperScriptShow and HyperScriptHide show and hide an element, through its hidden attribute with HyperScriptVisibilityHidden.",
+			"HyperScriptFocus moves the keyboard's focus to it.",
+			"HyperScriptSet keeps an attribute equal to a value, named by a constant such as HyperScriptAttributeAriaExpanded or HyperScriptAttributeAriaPressed.",
+			"HyperScriptSend fires an event, made with HyperScriptNewEvent, for reactions and scripts that wait for it.",
+			"HyperScriptHaltEventDefault keeps the browser from doing what an event would do, such as sending a form.",
 		),
-		Paragraph("On waits for any event the hyperscript addon names, such as HyperScriptEventKeyDown, or for one of the page's own. StateEvent declares one, and StateSend and On are both given it, so the event cannot be sent under one name and awaited under another:"),
+		Paragraph("HyperScriptMe is the component itself and HyperScriptElement is another, given the component rather than its id; a component with no id is given one. On waits for any event the hyperscript addon names, such as HyperScriptEventKeyDown, or for one of the page's own. HyperScriptNewEvent declares one, and HyperScriptSend and On are both given it, so the event cannot be sent under one name and awaited under another:"),
 		CodeListing(stateEventsSnippet),
+		ExternalLink("Read about the hyperscript addon", "/addons/hyperscript"),
 
 		Subheading("What it compiles to"),
-		Paragraph("Each reaction is a hyperscript feature, in the component's _ attribute. A value a component holds is a hyperscript variable on that element, read by everything inside it; a value in the store is a global one. Each is named after its kind and numbered. The counter above is written as:"),
+		Paragraph("Each reaction is a hyperscript feature, in the component's _ attribute. A value a component holds is a hyperscript variable on that element, read by everything inside it; a value in the store is a global one. Each is named for it and numbered. The counter above is written as:"),
 		CodeListing(stateCompiledSnippet),
 		ExternalLink("Read about hyperscript's reactivity", "https://hyperscript.org/docs/reactivity/"),
 	)

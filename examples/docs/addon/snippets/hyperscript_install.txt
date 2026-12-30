@@ -1,1 +1,3 @@
-WebAddons(HyperScriptAddon())
+WebAddons(
+	HyperScriptAddon(HyperScriptExtensionComponent, HyperScriptExtensionWorker),
+)

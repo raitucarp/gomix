@@ -1,0 +1,18 @@
+// Declared once, for the server that sends it and the page that listens.
+const PriceChanged HyperScriptServerEvent = "price"
+
+live, _ := url.Parse("wss://example.com/live")
+prices, _ := url.Parse("/prices")
+
+socket := HyperScriptNewSocket(live).
+	Timeout(2 * time.Second).
+	OnJsonMessage(HyperScriptPut(HyperScriptIt().Property(HyperScriptPropertyValue)).Into(HyperScriptElement(ticker)))
+
+stream := HyperScriptNewEventSource(prices).
+	OnJson(PriceChanged, HyperScriptPut(HyperScriptIt()).Into(HyperScriptElement(price)))
+
+HyperScriptDefinitions(socket, stream)
+
+// Send an event to the server, or call a method it serves.
+HyperScriptSend(saved).Detail(HyperScriptNamed(HyperScriptPropertyValue, total)).To(socket)
+HyperScriptCall(socket.RemoteCall(increment, HyperScriptNumber(41)))

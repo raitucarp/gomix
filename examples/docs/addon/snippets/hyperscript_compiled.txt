@@ -1,0 +1,10 @@
+<div _="on click from elsewhere
+          add @hidden to #{"gomixElement3"}
+          then set @aria-expanded of #{"gomixElement4"} to false end">
+  <button id="gomixElement4" aria-expanded="false"
+          _="on click toggle @hidden on #{"gomixElement3"}
+             then set @aria-expanded to not #{"gomixElement3"}.hidden end">
+    Menu
+  </button>
+  <div id="gomixElement3" hidden>…</div>
+</div>
