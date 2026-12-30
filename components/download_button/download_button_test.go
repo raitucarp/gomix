@@ -1,4 +1,4 @@
-package download_trigger
+package download_button
 
 import (
 	"strings"
@@ -12,7 +12,7 @@ func TestTextIsADataURLWithTheFileName(t *testing.T) {
 	html := Root("notes.txt", Text("Download")).Text("hello").Element().Render()
 	for _, want := range []string{"<a", `download="notes.txt"`, `href="data:text/plain;charset=utf-8;base64,aGVsbG8="`, "Download"} {
 		if !strings.Contains(html, want) {
-			t.Errorf("download trigger lacks %s:\n%s", want, html)
+			t.Errorf("download button lacks %s:\n%s", want, html)
 		}
 	}
 }
@@ -35,10 +35,10 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 	}
 }
 
-func TestDisabledTriggerDownloadsNothing(t *testing.T) {
+func TestDisabledButtonDownloadsNothing(t *testing.T) {
 	html := Root("a.txt", Text("Get")).Text("a").Disabled().Element().Render()
 	if strings.Contains(html, "href") || !strings.Contains(html, `aria-disabled="true"`) {
-		t.Errorf("disabled trigger still downloads:\n%s", html)
+		t.Errorf("disabled button still downloads:\n%s", html)
 	}
 }
 

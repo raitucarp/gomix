@@ -18,7 +18,7 @@ func init() {
 			Anatomy("frame", "svg", "The code, announced as an image named by Label."),
 			Anatomy("pattern", "path", "The dark modules, drawn as one path."),
 			Anatomy("overlay", "div", "A logo over the centre of the code."),
-			Anatomy("QRCodeDownloadTrigger", "a", "Downloads the code as an SVG file."),
+			Anatomy("QRCodeDownloadButton", "a", "Downloads the code as an SVG file."),
 		},
 		Accessibility: []string{
 			"The code is an image named \"QR code\" by default; name it with what it holds, such as \"Link to the gomix site\".",
@@ -67,6 +67,6 @@ func qrCodeDownload() IsComponent {
 	code := QRCode("https://gomix.raitucarp.name").Label("Link to the gomix site")
 	return Div(
 		code,
-		QRCodeDownloadTrigger(code, "gomix.svg", Icon(LuDownload()), Text("Download")),
+		QRCodeDownloadButton(code, "gomix.svg", Icon(LuDownload()), Text("Download")),
 	).Element().Style(CssFlex(), FlexCol(), ItemsStart(), Gap(3))
 }

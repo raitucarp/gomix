@@ -5,19 +5,19 @@ import (
 	"strconv"
 )
 
-// DownloadTriggerComponent is a link that downloads a QR code as an SVG
+// DownloadButtonComponent is a link that downloads a QR code as an SVG
 // file.
-type DownloadTriggerComponent struct {
+type DownloadButtonComponent struct {
 	element *HtmlElement
 }
 
-// DownloadTrigger renders a link that downloads code as an SVG file named
+// DownloadButton renders a link that downloads code as an SVG file named
 // fileName, showing children. The file holds black modules on white,
 // with the code's error correction and quiet zone, whatever its colours
 // on the page.
-func DownloadTrigger(code *RootComponent, fileName string, children ...IsComponent) *DownloadTriggerComponent {
+func DownloadButton(code *RootComponent, fileName string, children ...IsComponent) *DownloadButtonComponent {
 	element := A().Element()
-	recipe.Part(element, partDownloadTrigger)
+	recipe.Part(element, partDownloadButton)
 	element.AddAttribute("download", fileName)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -28,11 +28,11 @@ func DownloadTrigger(code *RootComponent, fileName string, children ...IsCompone
 	} else {
 		element.AddAttribute("aria-disabled", "true")
 	}
-	return &DownloadTriggerComponent{element: element}
+	return &DownloadButtonComponent{element: element}
 }
 
-// Element returns the download trigger's element.
-func (trigger *DownloadTriggerComponent) Element() *HtmlElement { return trigger.element }
+// Element returns the download button's element.
+func (button *DownloadButtonComponent) Element() *HtmlElement { return button.element }
 
 // standaloneImage returns an SVG document of grid: black modules on a
 // white ground, with a quiet zone of margin modules.

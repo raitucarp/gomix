@@ -1,6 +1,6 @@
-package download_trigger
+package download_button
 
-// Variant is the look of a download trigger.
+// Variant is the look of a download button.
 type Variant string
 
 const (

@@ -1,4 +1,4 @@
-package download_trigger
+package download_button
 
 // MimeType is the media type of generated data (see Data and Text).
 type MimeType string

@@ -3,7 +3,7 @@
 // The code is encoded in Go when the page is built and drawn as one SVG
 // path, so it needs no script and stays sharp at any size. Text is
 // encoded as bytes (UTF-8) in the smallest code that holds it at the
-// chosen error correction level. A DownloadTrigger links to the code as
+// chosen error correction level. A DownloadButton links to the code as
 // an SVG file.
 //
 //	QRCode("https://gomix.raitucarp.name").
