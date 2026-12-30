@@ -7,4 +7,4 @@ func Frame() IsComponent {
 	return frame
 }
 
-var frameStyle = []ApplyProp{MinHScreen(), BgColor(TokenSurface), TextColor(TokenInk), FontSans()}
+var frameStyle = append([]ApplyProp{MinHScreen(), BgColor(TokenSurface), TextColor(TokenInk), FontSans()}, pageGradient()...)
