@@ -1,6 +1,6 @@
 // Package tabs renders tabs: a list of tabs, each showing its own panel of
-// content when selected. It is Chakra UI's Tabs and Open UI's tab set,
-// following the WAI-ARIA tabs pattern.
+// content when selected. It is Open UI's tab set, following the WAI-ARIA
+// tabs pattern.
 //
 // The selected tab is rendered on the server, so its panel shows before
 // any script runs. In the browser the arrow keys, Home and End move

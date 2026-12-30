@@ -2,8 +2,8 @@
 
 // Package datepicker renders a field to type or pick a date, or a range
 // of dates: segmented date inputs with a button opening a calendar in a
-// popover, as in Chakra UI's DatePicker, Open UI's date picker and the
-// WAI-ARIA date picker dialog.
+// popover, as in Open UI's date picker and the WAI-ARIA date picker
+// dialog.
 //
 // Typing a full date shows it in the calendar; picking a day, or a
 // preset, fills the inputs and closes the popover, which also closes when

@@ -1,5 +1,5 @@
-// Package progress renders a bar showing how far a task has got: Chakra
-// UI's Progress and the native progress element.
+// Package progress renders a bar showing how far a task has got, with
+// the native progress element.
 //
 // The bar is a native progress element, so assistive technology reads its
 // value with no ARIA. Without a value it is indeterminate. A label and a

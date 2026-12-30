@@ -1,6 +1,6 @@
 // Package carousel renders a carousel: a row of slides the reader moves
-// through one at a time. It is Chakra UI's Carousel and Open UI's
-// carousel, following the WAI-ARIA carousel pattern.
+// through one at a time. It is Open UI's carousel, following the
+// WAI-ARIA carousel pattern.
 //
 // The slides sit in a CSS scroll-snap container, so they can be swiped,
 // scrolled and moved with the arrow keys without any script. The browser

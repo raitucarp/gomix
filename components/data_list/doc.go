@@ -1,6 +1,5 @@
 // Package data_list renders a list of labelled values, such as the
-// details of an order or a profile: Chakra UI's DataList, a description
-// list.
+// details of an order or a profile: a description list.
 //
 // It is a native dl: each item is a div holding a dt label and its dd
 // value. Items stack their label above their value, or put it beside the

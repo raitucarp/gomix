@@ -1,8 +1,8 @@
 //gomix:alias TreeView
 
 // Package treeview renders a tree of nested items that open and close,
-// such as folders and files: Chakra UI's TreeView, Open UI's tree and the
-// WAI-ARIA tree pattern.
+// such as folders and files: Open UI's tree and the WAI-ARIA tree
+// pattern.
 //
 // One item at a time is in the tab order; the arrow keys move between the
 // visible items, Right and Left open and close branches, Home and End jump

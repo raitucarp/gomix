@@ -1,5 +1,4 @@
-// Package input renders a single-line text field: Chakra UI's Input and
-// InputGroup, and Open UI's text input.
+// Package input renders a single-line text field: Open UI's text input.
 //
 // The input is a native input element, so it submits with its form and
 // keeps every browser feature: autofill, validation, the right keyboard on

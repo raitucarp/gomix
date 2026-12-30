@@ -1,6 +1,5 @@
 // Package clientonly shows content only once Alpine has started, and a
-// fallback until then: Chakra UI's ClientOnly, drawn with Alpine's
-// x-cloak.
+// fallback until then, drawn with Alpine's x-cloak.
 //
 // Use it for content that means nothing without script, such as a
 // control that reads the clock or the reader's settings. The fallback is

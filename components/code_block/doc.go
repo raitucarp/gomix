@@ -1,5 +1,5 @@
 // Package code_block renders a block of source code, highlighted on the
-// server: Chakra UI's CodeBlock.
+// server.
 //
 // The code is split into tokens by Chroma's lexer for its language and
 // each token is coloured with the theme's semantic tokens, so the colours

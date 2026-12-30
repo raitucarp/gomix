@@ -1,5 +1,5 @@
 // Package marquee renders content that scrolls past continuously, such as
-// a row of logos or a news ticker: Chakra UI's Marquee.
+// a row of logos or a news ticker.
 //
 // The content is rendered twice on the server, the copy hidden from
 // assistive technology, and a CSS animation moves the track by one copy

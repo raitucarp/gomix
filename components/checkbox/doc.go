@@ -1,5 +1,5 @@
 // Package checkbox renders a box the user ticks to choose an option:
-// Chakra UI's Checkbox and CheckboxGroup, and Open UI's checkbox.
+// Open UI's checkbox.
 //
 // Each checkbox is a native checkbox input inside its label, drawn over by
 // a styled box with a check glyph, so it submits its name and value with a

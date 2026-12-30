@@ -1,6 +1,5 @@
 // Package visuallyhidden hides content from sight while keeping it for
-// assistive technology: Chakra UI's VisuallyHidden, the familiar
-// screen-reader-only pattern.
+// assistive technology: the familiar screen-reader-only pattern.
 //
 // Use it for labels a sighted reader gets from context, such as the name
 // of an icon-only button. A focusable visually hidden element appears

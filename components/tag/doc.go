@@ -1,5 +1,5 @@
 // Package tag renders a compact label for a category, a filter or a value
-// someone picked: Chakra UI's Tag and Open UI's Tag.
+// someone picked: Open UI's Tag.
 //
 // A tag holds a label and, optionally, an element before and after it,
 // such as an icon, an avatar or a close trigger. Pressing a close trigger

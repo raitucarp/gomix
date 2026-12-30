@@ -1,5 +1,4 @@
-// Package table renders data in rows and columns: Chakra UI's Table and
-// Open UI's Table.
+// Package table renders data in rows and columns: Open UI's Table.
 //
 // Every part is the native table element, so browsers and assistive
 // technology read the table as one: headers name their columns with

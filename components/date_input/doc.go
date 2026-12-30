@@ -1,8 +1,8 @@
 //gomix:alias DateInput
 
 // Package dateinput renders a field to type a date into: the browser's
-// own date input, or day, month and year segments, as in Chakra UI's and
-// Open UI's date fields and React Aria's DateField.
+// own date input, or day, month and year segments, as in Open UI's date
+// fields and React Aria's DateField.
 //
 // The native input brings the platform's picker, validation and
 // localisation. Segmented shows one spin button per part in the order the

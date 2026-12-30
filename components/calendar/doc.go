@@ -1,6 +1,5 @@
 // Package calendar renders a month calendar to pick a date or a range of
-// dates from: Chakra UI's DatePicker calendar, Open UI's date picker and
-// the WAI-ARIA date picker grid.
+// dates from: Open UI's date picker and the WAI-ARIA date picker grid.
 //
 // The month grid is rendered in Go: six weeks starting on the locale's
 // first day of the week, with month and weekday names from the Locale, so

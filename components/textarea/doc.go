@@ -1,5 +1,5 @@
-// Package textarea renders a multi-line text field: Chakra UI's Textarea
-// and the multi-line variant of Open UI's text input.
+// Package textarea renders a multi-line text field: the multi-line
+// variant of Open UI's text input.
 //
 // It is a native textarea, submitted with its form. Autoresize grows it
 // with its content through CSS field-sizing; where the browser lacks

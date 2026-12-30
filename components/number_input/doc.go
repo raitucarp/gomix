@@ -1,5 +1,5 @@
 // Package number_input renders a field for a number with buttons that step
-// it up and down: Chakra UI's NumberInput and Open UI's number input.
+// it up and down: Open UI's number input.
 //
 // The server renders a native number input, which submits, validates its
 // range and steps with the arrow keys without JavaScript. Once the page's

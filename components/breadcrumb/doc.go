@@ -1,6 +1,5 @@
 // Package breadcrumb renders a breadcrumb: the trail of links from the
-// home page down to the current page. It is Chakra UI's Breadcrumb and
-// Open UI's breadcrumb.
+// home page down to the current page. It is Open UI's breadcrumb.
 //
 // It is plain HTML, a navigation landmark holding an ordered list, with no
 // script. The separators between the links are drawn by the component and

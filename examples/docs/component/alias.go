@@ -5,7 +5,6 @@ package component
 import (
 	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
-	absolute_center "github.com/raitucarp/gomix/components/absolute_center"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
 	alert "github.com/raitucarp/gomix/components/alert"
@@ -23,7 +22,7 @@ import (
 	center "github.com/raitucarp/gomix/components/center"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
-	checkmark "github.com/raitucarp/gomix/components/checkmark"
+	checkbox_indicator "github.com/raitucarp/gomix/components/checkbox_indicator"
 	clientonly "github.com/raitucarp/gomix/components/client_only"
 	clipboard "github.com/raitucarp/gomix/components/clipboard"
 	close_button "github.com/raitucarp/gomix/components/close_button"
@@ -39,16 +38,14 @@ import (
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
 	dialog "github.com/raitucarp/gomix/components/dialog"
-	download_trigger "github.com/raitucarp/gomix/components/download_trigger"
+	download_button "github.com/raitucarp/gomix/components/download_button"
 	drawer "github.com/raitucarp/gomix/components/drawer"
-	editable "github.com/raitucarp/gomix/components/editable"
 	em "github.com/raitucarp/gomix/components/em"
 	empty_state "github.com/raitucarp/gomix/components/empty_state"
 	field "github.com/raitucarp/gomix/components/field"
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
 	file_upload "github.com/raitucarp/gomix/components/file_upload"
 	flex "github.com/raitucarp/gomix/components/flex"
-	float "github.com/raitucarp/gomix/components/float"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
@@ -62,10 +59,11 @@ import (
 	icon "github.com/raitucarp/gomix/components/icon"
 	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
+	indicator "github.com/raitucarp/gomix/components/indicator"
+	inline_edit "github.com/raitucarp/gomix/components/inline_edit"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
-	link_overlay "github.com/raitucarp/gomix/components/link_overlay"
 	list "github.com/raitucarp/gomix/components/list"
 	listbox "github.com/raitucarp/gomix/components/listbox"
 	mark "github.com/raitucarp/gomix/components/mark"
@@ -87,7 +85,7 @@ import (
 	qr_code "github.com/raitucarp/gomix/components/qr_code"
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
-	radiomark "github.com/raitucarp/gomix/components/radiomark"
+	radio_indicator "github.com/raitucarp/gomix/components/radio_indicator"
 	rating "github.com/raitucarp/gomix/components/rating"
 	scroll_area "github.com/raitucarp/gomix/components/scroll_area"
 	segmented_control "github.com/raitucarp/gomix/components/segmented_control"
@@ -101,9 +99,10 @@ import (
 	spinner "github.com/raitucarp/gomix/components/spinner"
 	splitter "github.com/raitucarp/gomix/components/splitter"
 	stack "github.com/raitucarp/gomix/components/stack"
-	stat "github.com/raitucarp/gomix/components/stat"
+	statistic "github.com/raitucarp/gomix/components/statistic"
 	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
+	stretched_link "github.com/raitucarp/gomix/components/stretched_link"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
 	table "github.com/raitucarp/gomix/components/table"
 	tabs "github.com/raitucarp/gomix/components/tabs"
@@ -149,8 +148,6 @@ type (
 	Comp                               = components.Comp
 	IsComponent                        = components.IsComponent
 	PageStyler                         = components.PageStyler
-	AbsoluteCenterAxis                 = absolute_center.Axis
-	AbsoluteCenterRootComponent        = absolute_center.RootComponent
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
 	AccordionRootComponent             = accordion.RootComponent
@@ -215,6 +212,7 @@ type (
 	CardVariant                        = card.Variant
 	CarouselItemComponent              = carousel.ItemComponent
 	CarouselRootComponent              = carousel.RootComponent
+	CenterAxis                         = center.Axis
 	CenterRootComponent                = center.RootComponent
 	CheckboxGroupComponent             = checkbox.GroupComponent
 	CheckboxRootComponent              = checkbox.RootComponent
@@ -227,9 +225,9 @@ type (
 	CheckboxCardRootComponent          = checkbox_card.RootComponent
 	CheckboxCardSize                   = checkbox_card.Size
 	CheckboxCardVariant                = checkbox_card.Variant
-	CheckmarkRootComponent             = checkmark.RootComponent
-	CheckmarkSize                      = checkmark.Size
-	CheckmarkVariant                   = checkmark.Variant
+	CheckboxIndicatorRootComponent     = checkbox_indicator.RootComponent
+	CheckboxIndicatorSize              = checkbox_indicator.Size
+	CheckboxIndicatorVariant           = checkbox_indicator.Variant
 	ClientOnlyRootComponent            = clientonly.RootComponent
 	ClipboardControlComponent          = clipboard.ControlComponent
 	ClipboardIndicatorComponent        = clipboard.IndicatorComponent
@@ -310,10 +308,10 @@ type (
 	DialogSize                         = dialog.Size
 	DialogTitleComponent               = dialog.TitleComponent
 	DialogTriggerComponent             = dialog.TriggerComponent
-	DownloadTriggerMimeType            = download_trigger.MimeType
-	DownloadTriggerRootComponent       = download_trigger.RootComponent
-	DownloadTriggerSize                = download_trigger.Size
-	DownloadTriggerVariant             = download_trigger.Variant
+	DownloadButtonMimeType             = download_button.MimeType
+	DownloadButtonRootComponent        = download_button.RootComponent
+	DownloadButtonSize                 = download_button.Size
+	DownloadButtonVariant              = download_button.Variant
 	DrawerActionTriggerComponent       = drawer.ActionTriggerComponent
 	DrawerActionVariant                = drawer.ActionVariant
 	DrawerBackdropComponent            = drawer.BackdropComponent
@@ -328,15 +326,6 @@ type (
 	DrawerSize                         = drawer.Size
 	DrawerTitleComponent               = drawer.TitleComponent
 	DrawerTriggerComponent             = drawer.TriggerComponent
-	EditableActivation                 = editable.Activation
-	EditableControlComponent           = editable.ControlComponent
-	EditableInputComponent             = editable.InputComponent
-	EditablePreviewComponent           = editable.PreviewComponent
-	EditableRootComponent              = editable.RootComponent
-	EditableSize                       = editable.Size
-	EditableSubmit                     = editable.Submit
-	EditableTextareaComponent          = editable.TextareaComponent
-	EditableTriggerComponent           = editable.TriggerComponent
 	EmRootComponent                    = em.RootComponent
 	EmptyStateActionsComponent         = empty_state.ActionsComponent
 	EmptyStateDescriptionComponent     = empty_state.DescriptionComponent
@@ -366,8 +355,6 @@ type (
 	FlexDirection                      = flex.Direction
 	FlexJustify                        = flex.Justify
 	FlexRootComponent                  = flex.RootComponent
-	FloatPlacement                     = float.Placement
-	FloatRootComponent                 = float.RootComponent
 	FloatingPanelBodyComponent         = floating_panel.BodyComponent
 	FloatingPanelCloseTriggerComponent = floating_panel.CloseTriggerComponent
 	FloatingPanelContentComponent      = floating_panel.ContentComponent
@@ -427,6 +414,17 @@ type (
 	ImageFit                           = image.Fit
 	ImageRootComponent                 = image.RootComponent
 	ImageShape                         = image.Shape
+	IndicatorPlacement                 = indicator.Placement
+	IndicatorRootComponent             = indicator.RootComponent
+	InlineEditActivation               = inline_edit.Activation
+	InlineEditControlComponent         = inline_edit.ControlComponent
+	InlineEditInputComponent           = inline_edit.InputComponent
+	InlineEditPreviewComponent         = inline_edit.PreviewComponent
+	InlineEditRootComponent            = inline_edit.RootComponent
+	InlineEditSize                     = inline_edit.Size
+	InlineEditSubmit                   = inline_edit.Submit
+	InlineEditTextareaComponent        = inline_edit.TextareaComponent
+	InlineEditTriggerComponent         = inline_edit.TriggerComponent
 	InputAddonComponent                = input.AddonComponent
 	InputEndElementComponent           = input.EndElementComponent
 	InputGroupComponent                = input.GroupComponent
@@ -441,8 +439,6 @@ type (
 	KbdVariant                         = kbd.Variant
 	LinkRootComponent                  = link.RootComponent
 	LinkVariant                        = link.Variant
-	LinkOverlayBoxComponent            = link_overlay.BoxComponent
-	LinkOverlayRootComponent           = link_overlay.RootComponent
 	ListIndicator                      = list.Indicator
 	ListItemComponent                  = list.ItemComponent
 	ListMarkerStyle                    = list.MarkerStyle
@@ -534,7 +530,7 @@ type (
 	ProgressCircleValueTextComponent   = progress_circle.ValueTextComponent
 	ProseRootComponent                 = prose.RootComponent
 	ProseSize                          = prose.Size
-	QRCodeDownloadTriggerComponent     = qr_code.DownloadTriggerComponent
+	QRCodeDownloadButtonComponent      = qr_code.DownloadButtonComponent
 	QRCodeErrorCorrection              = qr_code.ErrorCorrection
 	QRCodeRootComponent                = qr_code.RootComponent
 	QRCodeSize                         = qr_code.Size
@@ -549,9 +545,9 @@ type (
 	RadioCardRootComponent             = radio_card.RootComponent
 	RadioCardSize                      = radio_card.Size
 	RadioCardVariant                   = radio_card.Variant
-	RadiomarkRootComponent             = radiomark.RootComponent
-	RadiomarkSize                      = radiomark.Size
-	RadiomarkVariant                   = radiomark.Variant
+	RadioIndicatorRootComponent        = radio_indicator.RootComponent
+	RadioIndicatorSize                 = radio_indicator.Size
+	RadioIndicatorVariant              = radio_indicator.Variant
 	RatingRootComponent                = rating.RootComponent
 	RatingSize                         = rating.Size
 	ScrollAreaAxis                     = scroll_area.Axis
@@ -594,15 +590,15 @@ type (
 	StackDirection                     = stack.Direction
 	StackJustify                       = stack.Justify
 	StackRootComponent                 = stack.RootComponent
-	StatGroupComponent                 = stat.GroupComponent
-	StatHelpTextComponent              = stat.HelpTextComponent
-	StatIndicatorComponent             = stat.IndicatorComponent
-	StatLabelComponent                 = stat.LabelComponent
-	StatRootComponent                  = stat.RootComponent
-	StatSize                           = stat.Size
-	StatValueComponent                 = stat.ValueComponent
-	StatValueTextComponent             = stat.ValueTextComponent
-	StatValueUnitComponent             = stat.ValueUnitComponent
+	StatisticGroupComponent            = statistic.GroupComponent
+	StatisticHelpTextComponent         = statistic.HelpTextComponent
+	StatisticIndicatorComponent        = statistic.IndicatorComponent
+	StatisticLabelComponent            = statistic.LabelComponent
+	StatisticRootComponent             = statistic.RootComponent
+	StatisticSize                      = statistic.Size
+	StatisticValueComponent            = statistic.ValueComponent
+	StatisticValueTextComponent        = statistic.ValueTextComponent
+	StatisticValueUnitComponent        = statistic.ValueUnitComponent
 	StatusRootComponent                = status.RootComponent
 	StatusSize                         = status.Size
 	StepsCompletedContentComponent     = steps.CompletedContentComponent
@@ -616,6 +612,8 @@ type (
 	StepsSize                          = steps.Size
 	StepsTitleComponent                = steps.TitleComponent
 	StepsVariant                       = steps.Variant
+	StretchedLinkBoxComponent          = stretched_link.BoxComponent
+	StretchedLinkRootComponent         = stretched_link.RootComponent
 	SwitchRootComponent                = switchcontrol.RootComponent
 	SwitchSize                         = switchcontrol.Size
 	SwitchVariant                      = switchcontrol.Variant
@@ -799,9 +797,6 @@ const (
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
-	AbsoluteCenterAxisBoth                          = absolute_center.AxisBoth
-	AbsoluteCenterAxisHorizontal                    = absolute_center.AxisHorizontal
-	AbsoluteCenterAxisVertical                      = absolute_center.AxisVertical
 	AccordionEnclosed                               = accordion.Enclosed
 	AccordionOutline                                = accordion.Outline
 	AccordionPlain                                  = accordion.Plain
@@ -948,6 +943,9 @@ const (
 	CardSizeSm                                      = card.SizeSm
 	CardSizeSmall                                   = card.SizeSmall
 	CardSubtle                                      = card.Subtle
+	CenterAbsoluteBoth                              = center.AbsoluteBoth
+	CenterAbsoluteHorizontal                        = center.AbsoluteHorizontal
+	CenterAbsoluteVertical                          = center.AbsoluteVertical
 	CheckboxOutline                                 = checkbox.Outline
 	CheckboxSizeExtraSmall                          = checkbox.SizeExtraSmall
 	CheckboxSizeLarge                               = checkbox.SizeLarge
@@ -969,19 +967,19 @@ const (
 	CheckboxCardSolid                               = checkbox_card.Solid
 	CheckboxCardSubtle                              = checkbox_card.Subtle
 	CheckboxCardSurface                             = checkbox_card.Surface
-	CheckmarkInverted                               = checkmark.Inverted
-	CheckmarkOutline                                = checkmark.Outline
-	CheckmarkPlain                                  = checkmark.Plain
-	CheckmarkSizeExtraSmall                         = checkmark.SizeExtraSmall
-	CheckmarkSizeLarge                              = checkmark.SizeLarge
-	CheckmarkSizeLg                                 = checkmark.SizeLg
-	CheckmarkSizeMd                                 = checkmark.SizeMd
-	CheckmarkSizeMedium                             = checkmark.SizeMedium
-	CheckmarkSizeSm                                 = checkmark.SizeSm
-	CheckmarkSizeSmall                              = checkmark.SizeSmall
-	CheckmarkSizeXs                                 = checkmark.SizeXs
-	CheckmarkSolid                                  = checkmark.Solid
-	CheckmarkSubtle                                 = checkmark.Subtle
+	CheckboxIndicatorInverted                       = checkbox_indicator.Inverted
+	CheckboxIndicatorOutline                        = checkbox_indicator.Outline
+	CheckboxIndicatorPlain                          = checkbox_indicator.Plain
+	CheckboxIndicatorSizeExtraSmall                 = checkbox_indicator.SizeExtraSmall
+	CheckboxIndicatorSizeLarge                      = checkbox_indicator.SizeLarge
+	CheckboxIndicatorSizeLg                         = checkbox_indicator.SizeLg
+	CheckboxIndicatorSizeMd                         = checkbox_indicator.SizeMd
+	CheckboxIndicatorSizeMedium                     = checkbox_indicator.SizeMedium
+	CheckboxIndicatorSizeSm                         = checkbox_indicator.SizeSm
+	CheckboxIndicatorSizeSmall                      = checkbox_indicator.SizeSmall
+	CheckboxIndicatorSizeXs                         = checkbox_indicator.SizeXs
+	CheckboxIndicatorSolid                          = checkbox_indicator.Solid
+	CheckboxIndicatorSubtle                         = checkbox_indicator.Subtle
 	ClipboardSizeExtraSmall                         = clipboard.SizeExtraSmall
 	ClipboardSizeLarge                              = clipboard.SizeLarge
 	ClipboardSizeLg                                 = clipboard.SizeLg
@@ -1159,35 +1157,35 @@ const (
 	DialogSizeXs                                    = dialog.SizeXs
 	DialogVariantOutline                            = dialog.VariantOutline
 	DialogVariantSolid                              = dialog.VariantSolid
-	DownloadTriggerGhost                            = download_trigger.Ghost
-	DownloadTriggerMimeTypeBinary                   = download_trigger.MimeTypeBinary
-	DownloadTriggerMimeTypeCSV                      = download_trigger.MimeTypeCSV
-	DownloadTriggerMimeTypeCalendar                 = download_trigger.MimeTypeCalendar
-	DownloadTriggerMimeTypeHTML                     = download_trigger.MimeTypeHTML
-	DownloadTriggerMimeTypeJSON                     = download_trigger.MimeTypeJSON
-	DownloadTriggerMimeTypePDF                      = download_trigger.MimeTypePDF
-	DownloadTriggerMimeTypePNG                      = download_trigger.MimeTypePNG
-	DownloadTriggerMimeTypeSVG                      = download_trigger.MimeTypeSVG
-	DownloadTriggerMimeTypeText                     = download_trigger.MimeTypeText
-	DownloadTriggerOutline                          = download_trigger.Outline
-	DownloadTriggerPlain                            = download_trigger.Plain
-	DownloadTriggerSize2xl                          = download_trigger.Size2xl
-	DownloadTriggerSize2xs                          = download_trigger.Size2xs
-	DownloadTriggerSizeExtraExtraLarge              = download_trigger.SizeExtraExtraLarge
-	DownloadTriggerSizeExtraExtraSmall              = download_trigger.SizeExtraExtraSmall
-	DownloadTriggerSizeExtraLarge                   = download_trigger.SizeExtraLarge
-	DownloadTriggerSizeExtraSmall                   = download_trigger.SizeExtraSmall
-	DownloadTriggerSizeLarge                        = download_trigger.SizeLarge
-	DownloadTriggerSizeLg                           = download_trigger.SizeLg
-	DownloadTriggerSizeMd                           = download_trigger.SizeMd
-	DownloadTriggerSizeMedium                       = download_trigger.SizeMedium
-	DownloadTriggerSizeSm                           = download_trigger.SizeSm
-	DownloadTriggerSizeSmall                        = download_trigger.SizeSmall
-	DownloadTriggerSizeXl                           = download_trigger.SizeXl
-	DownloadTriggerSizeXs                           = download_trigger.SizeXs
-	DownloadTriggerSolid                            = download_trigger.Solid
-	DownloadTriggerSubtle                           = download_trigger.Subtle
-	DownloadTriggerSurface                          = download_trigger.Surface
+	DownloadButtonGhost                             = download_button.Ghost
+	DownloadButtonMimeTypeBinary                    = download_button.MimeTypeBinary
+	DownloadButtonMimeTypeCSV                       = download_button.MimeTypeCSV
+	DownloadButtonMimeTypeCalendar                  = download_button.MimeTypeCalendar
+	DownloadButtonMimeTypeHTML                      = download_button.MimeTypeHTML
+	DownloadButtonMimeTypeJSON                      = download_button.MimeTypeJSON
+	DownloadButtonMimeTypePDF                       = download_button.MimeTypePDF
+	DownloadButtonMimeTypePNG                       = download_button.MimeTypePNG
+	DownloadButtonMimeTypeSVG                       = download_button.MimeTypeSVG
+	DownloadButtonMimeTypeText                      = download_button.MimeTypeText
+	DownloadButtonOutline                           = download_button.Outline
+	DownloadButtonPlain                             = download_button.Plain
+	DownloadButtonSize2xl                           = download_button.Size2xl
+	DownloadButtonSize2xs                           = download_button.Size2xs
+	DownloadButtonSizeExtraExtraLarge               = download_button.SizeExtraExtraLarge
+	DownloadButtonSizeExtraExtraSmall               = download_button.SizeExtraExtraSmall
+	DownloadButtonSizeExtraLarge                    = download_button.SizeExtraLarge
+	DownloadButtonSizeExtraSmall                    = download_button.SizeExtraSmall
+	DownloadButtonSizeLarge                         = download_button.SizeLarge
+	DownloadButtonSizeLg                            = download_button.SizeLg
+	DownloadButtonSizeMd                            = download_button.SizeMd
+	DownloadButtonSizeMedium                        = download_button.SizeMedium
+	DownloadButtonSizeSm                            = download_button.SizeSm
+	DownloadButtonSizeSmall                         = download_button.SizeSmall
+	DownloadButtonSizeXl                            = download_button.SizeXl
+	DownloadButtonSizeXs                            = download_button.SizeXs
+	DownloadButtonSolid                             = download_button.Solid
+	DownloadButtonSubtle                            = download_button.Subtle
+	DownloadButtonSurface                           = download_button.Surface
 	DrawerPlacementBottom                           = drawer.PlacementBottom
 	DrawerPlacementEnd                              = drawer.PlacementEnd
 	DrawerPlacementStart                            = drawer.PlacementStart
@@ -1205,20 +1203,6 @@ const (
 	DrawerSizeXs                                    = drawer.SizeXs
 	DrawerVariantOutline                            = drawer.VariantOutline
 	DrawerVariantSolid                              = drawer.VariantSolid
-	EditableActivationClick                         = editable.ActivationClick
-	EditableActivationDoubleClick                   = editable.ActivationDoubleClick
-	EditableActivationFocus                         = editable.ActivationFocus
-	EditableActivationNone                          = editable.ActivationNone
-	EditableSizeLarge                               = editable.SizeLarge
-	EditableSizeLg                                  = editable.SizeLg
-	EditableSizeMd                                  = editable.SizeMd
-	EditableSizeMedium                              = editable.SizeMedium
-	EditableSizeSm                                  = editable.SizeSm
-	EditableSizeSmall                               = editable.SizeSmall
-	EditableSubmitBlur                              = editable.SubmitBlur
-	EditableSubmitBoth                              = editable.SubmitBoth
-	EditableSubmitEnter                             = editable.SubmitEnter
-	EditableSubmitNone                              = editable.SubmitNone
 	EmptyStateSizeLarge                             = empty_state.SizeLarge
 	EmptyStateSizeLg                                = empty_state.SizeLg
 	EmptyStateSizeMd                                = empty_state.SizeMd
@@ -1248,15 +1232,6 @@ const (
 	FlexEnd                                         = flex.End
 	FlexEvenly                                      = flex.Evenly
 	FlexStart                                       = flex.Start
-	FloatPlacementBottomCenter                      = float.PlacementBottomCenter
-	FloatPlacementBottomEnd                         = float.PlacementBottomEnd
-	FloatPlacementBottomStart                       = float.PlacementBottomStart
-	FloatPlacementMiddleCenter                      = float.PlacementMiddleCenter
-	FloatPlacementMiddleEnd                         = float.PlacementMiddleEnd
-	FloatPlacementMiddleStart                       = float.PlacementMiddleStart
-	FloatPlacementTopCenter                         = float.PlacementTopCenter
-	FloatPlacementTopEnd                            = float.PlacementTopEnd
-	FloatPlacementTopStart                          = float.PlacementTopStart
 	FloatingPanelSizeMd                             = floating_panel.SizeMd
 	FloatingPanelSizeMedium                         = floating_panel.SizeMedium
 	FloatingPanelSizeSm                             = floating_panel.SizeSm
@@ -1485,6 +1460,29 @@ const (
 	ImageShapeCircle                                = image.ShapeCircle
 	ImageShapeRounded                               = image.ShapeRounded
 	ImageShapeSquare                                = image.ShapeSquare
+	IndicatorPlacementBottomCenter                  = indicator.PlacementBottomCenter
+	IndicatorPlacementBottomEnd                     = indicator.PlacementBottomEnd
+	IndicatorPlacementBottomStart                   = indicator.PlacementBottomStart
+	IndicatorPlacementMiddleCenter                  = indicator.PlacementMiddleCenter
+	IndicatorPlacementMiddleEnd                     = indicator.PlacementMiddleEnd
+	IndicatorPlacementMiddleStart                   = indicator.PlacementMiddleStart
+	IndicatorPlacementTopCenter                     = indicator.PlacementTopCenter
+	IndicatorPlacementTopEnd                        = indicator.PlacementTopEnd
+	IndicatorPlacementTopStart                      = indicator.PlacementTopStart
+	InlineEditActivationClick                       = inline_edit.ActivationClick
+	InlineEditActivationDoubleClick                 = inline_edit.ActivationDoubleClick
+	InlineEditActivationFocus                       = inline_edit.ActivationFocus
+	InlineEditActivationNone                        = inline_edit.ActivationNone
+	InlineEditSizeLarge                             = inline_edit.SizeLarge
+	InlineEditSizeLg                                = inline_edit.SizeLg
+	InlineEditSizeMd                                = inline_edit.SizeMd
+	InlineEditSizeMedium                            = inline_edit.SizeMedium
+	InlineEditSizeSm                                = inline_edit.SizeSm
+	InlineEditSizeSmall                             = inline_edit.SizeSmall
+	InlineEditSubmitBlur                            = inline_edit.SubmitBlur
+	InlineEditSubmitBoth                            = inline_edit.SubmitBoth
+	InlineEditSubmitEnter                           = inline_edit.SubmitEnter
+	InlineEditSubmitNone                            = inline_edit.SubmitNone
 	InputFlushed                                    = input.Flushed
 	InputOutline                                    = input.Outline
 	InputSizeExtraLarge                             = input.SizeExtraLarge
@@ -1747,18 +1745,18 @@ const (
 	RadioCardSolid                                  = radio_card.Solid
 	RadioCardSubtle                                 = radio_card.Subtle
 	RadioCardSurface                                = radio_card.Surface
-	RadiomarkInverted                               = radiomark.Inverted
-	RadiomarkOutline                                = radiomark.Outline
-	RadiomarkSizeExtraSmall                         = radiomark.SizeExtraSmall
-	RadiomarkSizeLarge                              = radiomark.SizeLarge
-	RadiomarkSizeLg                                 = radiomark.SizeLg
-	RadiomarkSizeMd                                 = radiomark.SizeMd
-	RadiomarkSizeMedium                             = radiomark.SizeMedium
-	RadiomarkSizeSm                                 = radiomark.SizeSm
-	RadiomarkSizeSmall                              = radiomark.SizeSmall
-	RadiomarkSizeXs                                 = radiomark.SizeXs
-	RadiomarkSolid                                  = radiomark.Solid
-	RadiomarkSubtle                                 = radiomark.Subtle
+	RadioIndicatorInverted                          = radio_indicator.Inverted
+	RadioIndicatorOutline                           = radio_indicator.Outline
+	RadioIndicatorSizeExtraSmall                    = radio_indicator.SizeExtraSmall
+	RadioIndicatorSizeLarge                         = radio_indicator.SizeLarge
+	RadioIndicatorSizeLg                            = radio_indicator.SizeLg
+	RadioIndicatorSizeMd                            = radio_indicator.SizeMd
+	RadioIndicatorSizeMedium                        = radio_indicator.SizeMedium
+	RadioIndicatorSizeSm                            = radio_indicator.SizeSm
+	RadioIndicatorSizeSmall                         = radio_indicator.SizeSmall
+	RadioIndicatorSizeXs                            = radio_indicator.SizeXs
+	RadioIndicatorSolid                             = radio_indicator.Solid
+	RadioIndicatorSubtle                            = radio_indicator.Subtle
 	RatingSizeExtraSmall                            = rating.SizeExtraSmall
 	RatingSizeLarge                                 = rating.SizeLarge
 	RatingSizeLg                                    = rating.SizeLg
@@ -1854,12 +1852,12 @@ const (
 	StackEnd                                        = stack.End
 	StackEvenly                                     = stack.Evenly
 	StackStart                                      = stack.Start
-	StatSizeLarge                                   = stat.SizeLarge
-	StatSizeLg                                      = stat.SizeLg
-	StatSizeMd                                      = stat.SizeMd
-	StatSizeMedium                                  = stat.SizeMedium
-	StatSizeSm                                      = stat.SizeSm
-	StatSizeSmall                                   = stat.SizeSmall
+	StatisticSizeLarge                              = statistic.SizeLarge
+	StatisticSizeLg                                 = statistic.SizeLg
+	StatisticSizeMd                                 = statistic.SizeMd
+	StatisticSizeMedium                             = statistic.SizeMedium
+	StatisticSizeSm                                 = statistic.SizeSm
+	StatisticSizeSmall                              = statistic.SizeSmall
 	StatusSizeLarge                                 = status.SizeLarge
 	StatusSizeLg                                    = status.SizeLg
 	StatusSizeMd                                    = status.SizeMd
@@ -2683,7 +2681,6 @@ var (
 	PageStyles                        = components.PageStyles
 	RegisterPageStyler                = components.RegisterPageStyler
 	Render                            = components.Render
-	AbsoluteCenter                    = absolute_center.Root
 	Accordion                         = accordion.Root
 	AccordionContent                  = accordion.Content
 	AccordionItem                     = accordion.Item
@@ -2738,7 +2735,7 @@ var (
 	CheckboxCardDescription           = checkbox_card.Description
 	CheckboxCardGroup                 = checkbox_card.Group
 	CheckboxCardLabel                 = checkbox_card.Label
-	Checkmark                         = checkmark.Root
+	CheckboxIndicator                 = checkbox_indicator.Root
 	ClientOnly                        = clientonly.Root
 	Clipboard                         = clipboard.Root
 	ClipboardControl                  = clipboard.Control
@@ -2783,7 +2780,7 @@ var (
 	DialogHeader                      = dialog.Header
 	DialogTitle                       = dialog.Title
 	DialogTrigger                     = dialog.Trigger
-	DownloadTrigger                   = download_trigger.Root
+	DownloadButton                    = download_button.Root
 	Drawer                            = drawer.Root
 	DrawerActionTrigger               = drawer.ActionTrigger
 	DrawerBackdrop                    = drawer.DrawerBackdrop
@@ -2795,14 +2792,6 @@ var (
 	DrawerHeader                      = drawer.Header
 	DrawerTitle                       = drawer.Title
 	DrawerTrigger                     = drawer.Trigger
-	Editable                          = editable.Root
-	EditableCancelTrigger             = editable.CancelTrigger
-	EditableControl                   = editable.Control
-	EditableEditTrigger               = editable.EditTrigger
-	EditableInput                     = editable.Input
-	EditablePreview                   = editable.Preview
-	EditableSubmitTrigger             = editable.SubmitTrigger
-	EditableTextarea                  = editable.Textarea
 	Em                                = em.Root
 	EmptyState                        = empty_state.Root
 	EmptyStateActions                 = empty_state.Actions
@@ -2828,7 +2817,6 @@ var (
 	FileUploadLabel                   = file_upload.Label
 	FileUploadTrigger                 = file_upload.Trigger
 	Flex                              = flex.Root
-	Float                             = float.Root
 	FloatingPanel                     = floating_panel.Root
 	FloatingPanelBody                 = floating_panel.Body
 	FloatingPanelCloseTrigger         = floating_panel.CloseTrigger
@@ -2855,6 +2843,15 @@ var (
 	IconGlyph                         = icon.Glyph
 	IconButton                        = icon_button.Root
 	Image                             = image.Root
+	Indicator                         = indicator.Root
+	InlineEdit                        = inline_edit.Root
+	InlineEditCancelTrigger           = inline_edit.CancelTrigger
+	InlineEditControl                 = inline_edit.Control
+	InlineEditEditTrigger             = inline_edit.EditTrigger
+	InlineEditInput                   = inline_edit.Input
+	InlineEditPreview                 = inline_edit.Preview
+	InlineEditSubmitTrigger           = inline_edit.SubmitTrigger
+	InlineEditTextarea                = inline_edit.Textarea
 	Input                             = input.Root
 	InputAddon                        = input.Addon
 	InputEndElement                   = input.EndElement
@@ -2863,8 +2860,6 @@ var (
 	Kbd                               = kbd.Root
 	KbdGroup                          = kbd.Group
 	Link                              = link.Root
-	LinkOverlay                       = link_overlay.Root
-	LinkOverlayBox                    = link_overlay.Box
 	List                              = list.Root
 	ListItem                          = list.Item
 	Listbox                           = listbox.Root
@@ -2921,7 +2916,7 @@ var (
 	ProgressCircleValueText           = progress_circle.ValueText
 	Prose                             = prose.Root
 	QRCode                            = qr_code.Root
-	QRCodeDownloadTrigger             = qr_code.DownloadTrigger
+	QRCodeDownloadButton              = qr_code.DownloadButton
 	Radio                             = radio.Root
 	RadioGroup                        = radio.Group
 	RadioCard                         = radio_card.Root
@@ -2929,7 +2924,7 @@ var (
 	RadioCardDescription              = radio_card.Description
 	RadioCardGroup                    = radio_card.Group
 	RadioCardLabel                    = radio_card.Label
-	Radiomark                         = radiomark.Root
+	RadioIndicator                    = radio_indicator.Root
 	Rating                            = rating.Root
 	ScrollArea                        = scroll_area.Root
 	SegmentedControl                  = segmented_control.Root
@@ -2953,15 +2948,15 @@ var (
 	SplitterPanel                     = splitter.Panel
 	SplitterResizeTrigger             = splitter.ResizeTrigger
 	Stack                             = stack.Root
-	Stat                              = stat.Root
-	StatDownIndicator                 = stat.DownIndicator
-	StatGroup                         = stat.Group
-	StatHelpText                      = stat.HelpText
-	StatLabel                         = stat.Label
-	StatUpIndicator                   = stat.UpIndicator
-	StatValue                         = stat.Value
-	StatValueText                     = stat.ValueText
-	StatValueUnit                     = stat.ValueUnit
+	Statistic                         = statistic.Root
+	StatisticDownIndicator            = statistic.DownIndicator
+	StatisticGroup                    = statistic.Group
+	StatisticHelpText                 = statistic.HelpText
+	StatisticLabel                    = statistic.Label
+	StatisticUpIndicator              = statistic.UpIndicator
+	StatisticValue                    = statistic.Value
+	StatisticValueText                = statistic.ValueText
+	StatisticValueUnit                = statistic.ValueUnit
 	Status                            = status.Root
 	Steps                             = steps.Root
 	StepsCompletedContent             = steps.CompletedContent
@@ -2972,6 +2967,8 @@ var (
 	StepsNextTrigger                  = steps.NextTrigger
 	StepsPrevTrigger                  = steps.PrevTrigger
 	StepsTitle                        = steps.Title
+	StretchedLink                     = stretched_link.Root
+	StretchedLinkBox                  = stretched_link.Box
 	Switch                            = switchcontrol.Root
 	Table                             = table.Root
 	TableBody                         = table.Body

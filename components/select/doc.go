@@ -1,9 +1,9 @@
 //gomix:alias Select
 
 // Package selectbox renders a field for picking one value, or several,
-// from a list: Chakra UI's Select and Open UI's customizable select. The
-// package is named selectbox because select is a Go keyword; its parts are
-// aliased as Select, SelectItem and SelectItemGroup.
+// from a list: Open UI's customizable select. The package is named
+// selectbox because select is a Go keyword; its parts are aliased as
+// Select, SelectItem and SelectItemGroup.
 //
 // A native select element always holds the value, so the field submits
 // with forms and works before any script runs. Where the browser supports
