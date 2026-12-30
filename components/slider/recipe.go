@@ -49,7 +49,7 @@ var recipe = NewRecipe("slider", append([]RecipeOption{
 		PartStyle(partHeader, Flex(), ItemsCenter(), JustifyBetween(), Gap(2), TextSm()),
 		PartStyle(partLabel, FontMedium(), TextColor(TokenInk)),
 		PartStyle(partValueText, TextColor(TokenInkSoft), TabularNums()),
-		PartStyle(partControl, Relative(), Flex(), Gap(2), Has(SelectorParam("> .gomix-slider__marker-group"), Mb(6))),
+		PartStyle(partControl, Relative(), Flex(), Gap(2), Has(SelectorParam("> .gomix-slider__marker-group"), Mb(7))),
 		PartStyle(partInput,
 			M(0), Accent(TokenPaletteFill), CursorPointer(),
 			Disabled(CursorNotAllowed()),
