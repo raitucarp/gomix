@@ -1,0 +1,12 @@
+func postAddresses() []PostAddress {
+	addresses := make([]PostAddress, len(posts))
+	for index, post := range posts {
+		addresses[index] = PostAddress{Slug: post.Slug}
+	}
+	return addresses
+}
+
+PageAt(PostRoute.Path(),
+	PageComponent(postPage),
+	PostRoute.Generate(postAddresses()...),
+)

@@ -1,0 +1,8 @@
+// PostAddress is the address of a post: the slug in its path.
+type PostAddress struct {
+	Slug string `route:"slug"`
+}
+
+var PostRoute = NewRoute[PostAddress]("/posts/{slug}")
+
+PageAt(PostRoute.Path(), PageTitle("{slug}"), PageComponent(postPage))
