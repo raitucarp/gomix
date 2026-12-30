@@ -13436,19 +13436,19 @@ var packages = []ReferencePackage{
 		Types: []ReferenceType{
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ArrowComponent", Declaration: "type ArrowComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ArrowComponent is the small pointer from the card to the link."}}, File: "arrow.go", Line: 4},
 				Constructors: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationFunction, Name: "Arrow", Declaration: "func Arrow() *ArrowComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Arrow renders a pointer from the card to the link, on whichever side the card is placed. Put it first in the content."}}, File: "arrow.go", Line: 10},
+					ReferenceItem{Kind: DeclarationFunction, Name: "Arrow", Declaration: "func Arrow() *ArrowComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Arrow renders a pointer from the card to the link, on whichever side the card is placed. Put it first in the content. It is a span, like the card, so the card can sit in a paragraph."}}, File: "arrow.go", Line: 11},
 				},
 				Methods: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationMethod, Name: "ArrowComponent.Element", Declaration: "func (arrow *ArrowComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the arrow's element."}}, File: "arrow.go", Line: 15},
+					ReferenceItem{Kind: DeclarationMethod, Name: "ArrowComponent.Element", Declaration: "func (arrow *ArrowComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the arrow's element."}}, File: "arrow.go", Line: 16},
 				},
 			},
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ContentComponent", Declaration: "type ContentComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ContentComponent is the card: a hint popover holding the panel."}}, File: "content.go", Line: 4},
 				Constructors: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationFunction, Name: "Content", Declaration: "func Content(children ...IsComponent) *ContentComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Content renders the card. It may hold links and buttons, which stay reachable while the pointer is over the card."}}, File: "content.go", Line: 11},
+					ReferenceItem{Kind: DeclarationFunction, Name: "Content", Declaration: "func Content(children ...IsComponent) *ContentComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Content renders the card. It may hold links and buttons, which stay reachable while the pointer is over the card. The card and its panel are spans, so a hover card can sit in a paragraph: a div there would end the paragraph early. Inside a paragraph, give it text-level children too."}}, File: "content.go", Line: 14},
 				},
 				Methods: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Component", Declaration: "func (content *ContentComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the card for utility styles."}}, File: "content.go", Line: 27},
-					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Element", Declaration: "func (content *ContentComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the popover element."}}, File: "content.go", Line: 24},
+					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Component", Declaration: "func (content *ContentComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the card for utility styles."}}, File: "content.go", Line: 30},
+					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Element", Declaration: "func (content *ContentComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the popover element."}}, File: "content.go", Line: 27},
 				},
 			},
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a hover card: its link and its card."}}, File: "root.go", Line: 6},
@@ -17484,11 +17484,11 @@ var packages = []ReferencePackage{
 		Types: []ReferenceType{
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ContentComponent", Declaration: "type ContentComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ContentComponent is the tip: a popover holding the text."}}, File: "content.go", Line: 4},
 				Constructors: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationFunction, Name: "Content", Declaration: "func Content(children ...IsComponent) *ContentComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Content renders the tip. It is a status region, so assistive technology announces the text when it appears."}}, File: "content.go", Line: 11},
+					ReferenceItem{Kind: DeclarationFunction, Name: "Content", Declaration: "func Content(children ...IsComponent) *ContentComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Content renders the tip. It is a status region, so assistive technology announces the text when it appears. The tip and its panel are spans, so a toggle tip can sit in a paragraph: a div there would end the paragraph early."}}, File: "content.go", Line: 13},
 				},
 				Methods: []ReferenceItem{
-					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Component", Declaration: "func (content *ContentComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tip for utility styles."}}, File: "content.go", Line: 28},
-					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Element", Declaration: "func (content *ContentComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the popover element."}}, File: "content.go", Line: 25},
+					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Component", Declaration: "func (content *ContentComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the tip for utility styles."}}, File: "content.go", Line: 30},
+					ReferenceItem{Kind: DeclarationMethod, Name: "ContentComponent.Element", Declaration: "func (content *ContentComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the popover element."}}, File: "content.go", Line: 27},
 				},
 			},
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a toggle tip: its button and its tip."}}, File: "root.go", Line: 4},

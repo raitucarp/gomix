@@ -7,14 +7,17 @@ type ContentComponent struct {
 }
 
 // Content renders the card. It may hold links and buttons, which stay
-// reachable while the pointer is over the card.
+// reachable while the pointer is over the card. The card and its panel
+// are spans, so a hover card can sit in a paragraph: a div there would
+// end the paragraph early. Inside a paragraph, give it text-level
+// children too.
 func Content(children ...IsComponent) *ContentComponent {
-	panel := Div().Element()
+	panel := Span().Element()
 	recipe.Part(panel, partContent)
 	for _, child := range children {
 		panel.Children(child.Element())
 	}
-	element := Div(panel).Element()
+	element := Span(panel).Element()
 	recipe.Part(element, partPositioner)
 	element.AddAttribute("popover", "hint")
 	return &ContentComponent{element: element, panel: panel}
