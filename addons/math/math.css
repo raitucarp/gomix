@@ -1,0 +1,18 @@
+@layer gomix.recipes {
+  [data-math="block"] {
+    display: block;
+    margin-block: 1.25em;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: center;
+  }
+
+  [data-math="block"] > .katex-display {
+    margin: 0;
+  }
+
+  [data-math]:not([data-math-typeset]) {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9em;
+  }
+}
