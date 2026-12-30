@@ -15,8 +15,8 @@ func home(page *Page) IsComponent {
 
 // PostCard links to a post, with its title and summary.
 func PostCard(post Post) IsComponent {
-	return A(
+	return PostRoute.Link(PostAddress{Slug: post.Slug},
 		H2(Text(post.Title)).Element().Style(cardTitleStyle...),
 		P(Text(post.Published+" · "+post.Summary)).Element().Style(cardTextStyle...),
-	).Href("/posts/" + post.Slug).Element().Style(cardStyle...)
+	).Style(cardStyle...)
 }
