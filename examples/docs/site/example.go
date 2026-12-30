@@ -60,6 +60,9 @@ var (
 	}
 	// exampleScrollerStyle scrolls a wide example sideways inside the
 	// canvas. It is not positioned, so it does not clip what an example
-	// pins to the canvas, such as an indicator on its corner.
-	exampleScrollerStyle = []ApplyProp{OverflowXAuto(), OverflowYHidden(), MinW(0)}
+	// pins to the canvas, such as an indicator on its corner. Its padding,
+	// taken back by a negative margin, leaves room for what pokes a little
+	// past the example's edge, which scrolling would clip: a badge pinned
+	// to an avatar, a focus ring, a shadow.
+	exampleScrollerStyle = []ApplyProp{OverflowXAuto(), OverflowYHidden(), MinW(0), CssP(3), NegM(3)}
 )

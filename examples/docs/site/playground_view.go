@@ -99,8 +99,10 @@ var (
 	// playgroundStageStyle holds the component in normal flow, as on a
 	// page: a block component fills the width and an inline one sits in the
 	// middle. It scrolls a wide component sideways, and is not positioned,
-	// so it does not clip what pins to the frame.
-	playgroundStageStyle = []ApplyProp{WFull(), MinW(0), TextCenter(), DirectChildren(TextStart()), OverflowXAuto(), OverflowYHidden()}
+	// so it does not clip what pins to the frame. Its padding, taken back
+	// by a negative margin, leaves room above and below for what pokes a
+	// little past the component, such as a badge or a focus ring.
+	playgroundStageStyle = []ApplyProp{WFull(), MinW(0), TextCenter(), DirectChildren(TextStart()), OverflowXAuto(), OverflowYHidden(), Py(3), NegMy(3)}
 	paletteSamplesStyle  = []ApplyProp{CssFlex(), Gap(1), Mt(3), JustifyEnd()}
 	paletteSampleStyle   = []ApplyProp{W(2), H(2), RoundedFull(), BgColor(TokenPaletteFill)}
 )
