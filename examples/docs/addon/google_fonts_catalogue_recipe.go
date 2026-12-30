@@ -6,6 +6,7 @@ const (
 	catalogueLink           = "link"
 	catalogueCard           = "card"
 	catalogueFamily         = "family"
+	catalogueSample         = "sample"
 	catalogueName           = "name"
 )
 
@@ -19,7 +20,8 @@ var catalogueRecipe = NewRecipe("addon-font-catalogue",
 		PartStyle(catalogueCard,
 			CssFlex(), FlexCol(), Gap(1), Px(4), Py(3), RoundedXl(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurfaceCard),
 		),
-		PartStyle(catalogueFamily, Mb(1), TextBase(), FontSemibold(), TextColor(TokenInk)),
+		PartStyle(catalogueFamily, TextSm(), FontSemibold(), TextColor(TokenInk)),
+		PartStyle(catalogueSample, Mb(1), Text2xl(), LeadingNone(), Py(1), TextColor(TokenInk), Truncate()),
 		PartStyle(catalogueName, TextXs(), FontMono(), TextColor(TokenInkSoft), WrapBreakWord()),
 	),
 )

@@ -29,6 +29,7 @@ func CreateSvgElementByFs(fs embed.FS, paths ...string) *element.HtmlElement {
 	}
 	svgEl, _ := element.SvgString(f)
 	icon := svgEl.Element()
+	inlineStylesheet(icon.GetNode())
 	drawInCurrentColor(icon)
 	return icon
 }

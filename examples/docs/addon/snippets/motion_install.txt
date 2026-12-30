@@ -1,0 +1,9 @@
+Web(
+	MotionAddon(),
+	PageAt("/", Page(
+		Motion(hero).BackdropAurora().BlendLagoon(),
+		Motion(title).TextShimmer(),
+		Motion(features).EntranceRise().Stagger(80),
+		Motion(card).HoverLift(),
+	)),
+)

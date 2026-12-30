@@ -36,18 +36,24 @@ func sectionPages(pages []DocumentationPage, section SiteSection, currentPath Lo
 	return list
 }
 
-// pageLinks is a list of links to pages.
+// pageLinks is a list of links to pages, each named by its sidebar
+// label. A link whose label is shorter than its page's title carries the
+// title as a tooltip.
 func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement {
 	list := Ul().Element().Style(pageLinksStyle...)
 	for _, page := range pages {
-		link := A(Text(page.Title)).Href(string(page.Path())).Element().Style(pageLinkStyle...)
+		label := page.sidebarLabel()
+		link := A(Text(label)).Href(string(page.Path())).Element().Style(pageLinkStyle...)
 		if page.Icon != nil {
 			link = A(
 				Span(Icon(page.Icon()).SizeSm()).Element().Style(pageLinkIconStyle...),
-				Span(Text(page.Title)).Element().Style(pageLinkTitleStyle...),
+				Span(Text(label)).Element().Style(pageLinkTitleStyle...),
 			).Href(string(page.Path())).Element().Style(append(pageLinkStyle, pageLinkWithIconStyle...)...)
 		}
 		Router(link).CurrentPage()
+		if label != page.Title {
+			link.AddAttribute("title", page.Title)
+		}
 		if page.Path() == currentPath {
 			link.Aria("current", "page")
 		}

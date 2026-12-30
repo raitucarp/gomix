@@ -7610,6 +7610,7 @@ var (
 	Icons                                      = site.Icons
 	InlineCode                                 = site.InlineCode
 	Keystroke                                  = site.Keystroke
+	LazyStylesheet                             = site.LazyStylesheet
 	Lead                                       = site.Lead
 	MarkupListing                              = site.MarkupListing
 	MethodExample                              = site.MethodExample
