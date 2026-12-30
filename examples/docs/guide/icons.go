@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   8,
+		Order:   9,
 		Slug:    "icons",
 		Title:   "Icons",
 		Summary: "Choose an icon set, add it to an app, and use its icons in buttons, links and text.",
@@ -22,10 +22,10 @@ func iconsGuide() IsComponent {
 
 		Subheading("Add it to your app"),
 		Paragraph("Get the module, add it to the -include option of your alias line, and generate the alias file:"),
-		CodeSample(iconsInstallSnippet),
-		CodeSample(iconsAliasSnippet),
+		CodeListing(iconsInstallSnippet),
+		CodeListing(iconsAliasSnippet),
 		Paragraph("Each icon is then a function you call without a qualifier, such as LuSearch. A function that takes an icon should take the function itself, so each place it is drawn gets a fresh element:"),
-		CodeSample(iconsParameterSnippet),
+		CodeListing(iconsParameterSnippet),
 
 		Subheading("Icons in buttons and links"),
 		Paragraph("When a control has a text label, the icon only decorates it: hide the icon with aria-hidden so the label is read once."),
@@ -39,7 +39,7 @@ func iconsGuide() IsComponent {
 
 		Subheading("Replace the glyphs components draw"),
 		Paragraph("Components draw small glyphs, such as a select's chevron or a dialog's close button, with Lucide icons. To match another set, replace them once at start-up; every component in the app follows:"),
-		CodeSample(iconsGlyphsSnippet),
+		CodeListing(iconsGlyphsSnippet),
 	)
 }
 

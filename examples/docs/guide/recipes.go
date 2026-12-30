@@ -3,7 +3,7 @@ package guide
 func init() {
 	Register(DocumentationPage{
 		Section: Guides,
-		Order:   3,
+		Order:   4,
 		Slug:    "recipes",
 		Title:   "Recipes",
 		Summary: "Give a component its default look, compiled once per page.",
