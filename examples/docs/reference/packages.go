@@ -5063,6 +5063,9 @@ var packages = []ReferencePackage{
 		}},
 	}},
 	{Path: "components", Name: "components", Synopsis: "", Documentation: nil, Groups: []ReferenceGroup{
+		{File: "comp_identity.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "Comp.Id", Declaration: "func (c *Comp) Id(identifier string) *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Id gives the component's element an id, so other parts of the page can point at it: a popover's target, a tour step, a portal's container or a link to a section, as in Box(...).Component().Id(\"portal-target\")."}}},
+		}},
 		{File: "component.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "IsComponent", Declaration: "type IsComponent interface {\n\tElement() *element.HtmlElement\n}", Documentation: nil},
 			{Kind: DeclarationType, Name: "Comp", Declaration: "type Comp struct {\n\tEl *element.HtmlElement\n}", Documentation: nil},
@@ -10168,8 +10171,14 @@ var packages = []ReferencePackage{
 		}},
 		{File: "caption.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "CaptionComponent", Declaration: "type CaptionComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CaptionComponent is the attribution of a quotation."}}},
-			{Kind: DeclarationFunction, Name: "Caption", Declaration: "func Caption(children ...IsComponent) *CaptionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Caption renders the attribution in a figcaption element. Wrap the name of the work, or of who said it, in Cite."}}},
+			{Kind: DeclarationFunction, Name: "Caption", Declaration: "func Caption(children ...IsComponent) *CaptionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Caption renders the attribution in a figcaption element. Wrap the name of the work, or of who said it, in a Cite."}}},
 			{Kind: DeclarationMethod, Name: "CaptionComponent.Element", Declaration: "func (caption *CaptionComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the figcaption element."}}},
+		}},
+		{File: "cite.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "CiteComponent", Declaration: "type CiteComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CiteComponent is the name of a quotation's source."}}},
+			{Kind: DeclarationFunction, Name: "Cite", Declaration: "func Cite(children ...IsComponent) *CiteComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Cite renders the name of the work quoted, or of who said it, in a cite element, for inside the caption."}}},
+			{Kind: DeclarationMethod, Name: "CiteComponent.Element", Declaration: "func (cite *CiteComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the cite element."}}},
+			{Kind: DeclarationMethod, Name: "CiteComponent.Component", Declaration: "func (cite *CiteComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the cite for utility styles."}}},
 		}},
 		{File: "content.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "ContentComponent", Declaration: "type ContentComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ContentComponent is the quoted words."}}},
@@ -12287,6 +12296,28 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "TriggerComponent.Component", Declaration: "func (trigger *TriggerComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the trigger for utility styles."}}},
 		}},
 	}},
+	{Path: "components/form", Name: "form", Synopsis: "Package form renders Form: a form element that stacks its fields and sets where and how they are sent.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package form renders Form: a form element that stacks its fields and sets where and how they are sent."}, {Kind: BlockCode, Text: "Form(\n\tField(FieldLabel(Text(\"Email\")), Input().TypeEmail().Name(\"email\")),\n\tButton(Text(\"Subscribe\")).TypeSubmit(),\n).Action(\"/subscribe\").MethodPost()"}}, Groups: []ReferenceGroup{
+		{File: "method.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Method", Declaration: "type Method string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Method is how a form sends its fields."}}},
+			{Kind: DeclarationConstant, Name: "Get, Post, Dialog", Declaration: "const (\n\t// Get sends the fields in the address, for searches and filters: the\n\t// browser's default.\n\tGet\tMethod\t= \"get\"\n\t// Post sends the fields in the request body, for anything that\n\t// changes data.\n\tPost\tMethod\t= \"post\"\n\t// Dialog closes the dialog the form is in, sending nothing.\n\tDialog\tMethod\t= \"dialog\"\n)", Documentation: nil},
+		}},
+		{File: "root.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a form."}}},
+			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(children ...IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a form holding children."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Action", Declaration: "func (form *RootComponent) Action(address string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Action sets the address the fields are sent to."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Method", Declaration: "func (form *RootComponent) Method(method Method) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Method sets how the fields are sent."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Name", Declaration: "func (form *RootComponent) Name(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name names the form among the page's forms."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.NoValidate", Declaration: "func (form *RootComponent) NoValidate() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "NoValidate sends the form without the browser checking its fields first, for a server that checks them itself."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Gap", Declaration: "func (form *RootComponent) Gap(units int) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Gap sets the room between the fields, in spacing units."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (form *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the form element."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (form *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the form for utility styles."}}},
+		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.MethodGet", Declaration: "func (component *RootComponent) MethodGet() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MethodGet is Method(Get)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.MethodPost", Declaration: "func (component *RootComponent) MethodPost() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MethodPost is Method(Post)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.MethodDialog", Declaration: "func (component *RootComponent) MethodDialog() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MethodDialog is Method(Dialog)."}}},
+		}},
+	}},
 	{Path: "components/format_byte", Name: "formatbyte", Synopsis: "Package formatbyte renders a size in bytes or bits as readable text for a locale, formatted on the server.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package formatbyte renders a size in bytes or bits as readable text for a locale, formatted on the server."}, {Kind: BlockParagraph, Text: "The size is scaled to the largest unit it reaches, in decimal units (kB, MB: powers of 1000) or binary ones (KiB, MiB: powers of 1024), and rounded to two fraction digits. The exact count stays in the value attribute of a data element."}, {Kind: BlockCode, Text: "FormatByte(1_450_000)                         // 1.45 MB\nFormatByte(1_450_000).UnitSystemBinary()      // 1.38 MiB\nFormatByte(1_450_000).UnitBit()               // 1.45 Mb\nFormatByte(1_450_000).UnitDisplayLong()       // 1.45 megabytes"}, {Kind: BlockParagraph, Text: "Numbers follow the locale with the server's FormatNumber; Refresh and ReaderLocale format the size again in the browser with Intl."}}, Groups: []ReferenceGroup{
 		{File: "locale.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Locale", Declaration: "type Locale string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Locale is a BCP 47 language tag, such as \"en-US\" or \"de-CH\". Numbers are written as FormatNumber writes them for the tag."}}},
@@ -13629,6 +13660,58 @@ var packages = []ReferencePackage{
 		{File: "variant.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a meter."}}},
 			{Kind: DeclarationConstant, Name: "Outline, Subtle", Declaration: "const (\n\t// Outline draws the track in the page's muted gray; it is the default.\n\tOutline\tVariant\t= \"outline\"\n\t// Subtle tints the track with the palette.\n\tSubtle\tVariant\t= \"subtle\"\n)", Documentation: nil},
+		}},
+	}},
+	{Path: "components/native_checkbox", Name: "native_checkbox", Synopsis: "Package native_checkbox renders NativeCheckbox: the browser's own checkbox, drawn by the platform and coloured by a palette when given one.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package native_checkbox renders NativeCheckbox: the browser's own checkbox, drawn by the platform and coloured by a palette when given one."}, {Kind: BlockParagraph, Text: "Use it where the platform's control is the point: a checkbox hidden by VisuallyHiddenOf and drawn by an indicator, or a sample of how native controls follow a theme's colour scheme. For a checkbox drawn by gomix, with a label and states, use Checkbox."}, {Kind: BlockCode, Text: "NativeCheckbox().Name(\"terms\").Value(\"accepted\").Required()"}}, Groups: []ReferenceGroup{
+		{File: "root.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a native checkbox."}}},
+			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a native checkbox."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Name", Declaration: "func (checkbox *RootComponent) Name(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name sets the name the value is submitted under."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Value", Declaration: "func (checkbox *RootComponent) Value(value string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value sets the value submitted when the checkbox is checked."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Checked", Declaration: "func (checkbox *RootComponent) Checked() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Checked checks the checkbox when the page loads."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (checkbox *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled turns the checkbox off: it cannot be changed or submitted."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Required", Declaration: "func (checkbox *RootComponent) Required() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Required stops the form from submitting until the checkbox is checked."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Palette", Declaration: "func (checkbox *RootComponent) Palette(palette Palette) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Palette tints the checkbox with a palette's fill."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (checkbox *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the input element."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (checkbox *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the checkbox for utility styles."}}},
+		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
+		}},
+	}},
+	{Path: "components/native_radio", Name: "native_radio", Synopsis: "Package native_radio renders NativeRadio: the browser's own radio button, drawn by the platform and coloured by a palette when given one.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package native_radio renders NativeRadio: the browser's own radio button, drawn by the platform and coloured by a palette when given one."}, {Kind: BlockParagraph, Text: "Use it where the platform's control is the point: a radio button hidden by VisuallyHiddenOf and drawn by an indicator, or a sample of how native controls follow a theme's colour scheme. For a radio button drawn by gomix, with a label and states, use Radio."}, {Kind: BlockCode, Text: "NativeRadio().Name(\"shipping\").Value(\"express\").Checked()"}}, Groups: []ReferenceGroup{
+		{File: "root.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a native radio button."}}},
+			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a native radio button."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Name", Declaration: "func (radio *RootComponent) Name(name string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name sets the name the value is submitted under."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Value", Declaration: "func (radio *RootComponent) Value(value string) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value sets the value submitted when the radio button is checked."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Checked", Declaration: "func (radio *RootComponent) Checked() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Checked checks the radio button when the page loads."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Disabled", Declaration: "func (radio *RootComponent) Disabled() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Disabled turns the radio button off: it cannot be changed or submitted."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Required", Declaration: "func (radio *RootComponent) Required() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Required stops the form from submitting until the radio button is checked."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Palette", Declaration: "func (radio *RootComponent) Palette(palette Palette) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Palette tints the radio button with a palette's fill."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (radio *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the input element."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (radio *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the radio button for utility styles."}}},
+		}},
+		{File: "shortcuts.go", Items: []ReferenceItem{
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(PaletteCyan)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(PaletteGray)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(PaletteGreen)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(PaletteOrange)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(PalettePink)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(PalettePurple)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(PaletteRed)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(PaletteTeal)."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(PaletteYellow)."}}},
 		}},
 	}},
 	{Path: "components/native_select", Name: "native_select", Synopsis: "Package native_select styles the browser's own select element.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package native_select styles the browser's own select element."}, {Kind: BlockParagraph, Text: "The select keeps everything the platform gives it, the system picker on phones, typeahead and form submission, and gets the look of the other form controls with a chevron indicator."}, {Kind: BlockCode, Text: "NativeSelect(\n\tNativeSelectOption(\"nl\", Text(\"Netherlands\")),\n\tNativeSelectOption(\"id\", Text(\"Indonesia\")),\n).Name(\"country\").Placeholder(\"Choose a country\").DefaultValue(\"id\")"}}, Groups: []ReferenceGroup{
