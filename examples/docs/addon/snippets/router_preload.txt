@@ -1,0 +1,8 @@
+// The next step of a tutorial: fetch it as soon as its link shows.
+Router(A(Text("Next: add a layout")).Href("/tutorials/blog/layout/")).PreloadOnSight()
+
+// Reports are costly to make: fetch them only on the click.
+Router(Nav(reportLinks...)).PreloadNever()
+
+// These pages run scripts of their own as they load: no swapping.
+Router(Div(dashboardLinks...)).NoRouting()

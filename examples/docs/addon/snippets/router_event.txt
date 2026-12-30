@@ -1,0 +1,7 @@
+// A script that sets up elements once the page loads does the same for
+// each outlet the router swaps in: event.target is the outlet.
+document.addEventListener("gomix:navigated", (event) => {
+  for (const clock of event.target.querySelectorAll("[data-clock]")) {
+    startClock(clock);
+  }
+});

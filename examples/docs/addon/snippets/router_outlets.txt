@@ -1,0 +1,10 @@
+func buttonPage(*Page) IsComponent {
+	return Div(
+		header(),
+		Router(Div(
+			sidebar(),
+			Router(article()).Outlet("components"),
+		)).Outlet("page"),
+		footer(),
+	)
+}

@@ -1,0 +1,9 @@
+Web(
+	RouterAddon(),
+	PageAt("/", PageComponent(home)),
+	PageAt("/components/button/", PageComponent(buttonPage)),
+)
+
+// Or with options: animate each swap, and fetch pages as their links
+// scroll into view rather than when the pointer rests on them.
+RouterAddon(RouterViewTransitions(), RouterDefaultPreload(RouterPreloadOnSight))
