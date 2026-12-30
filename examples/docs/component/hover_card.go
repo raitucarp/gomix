@@ -16,8 +16,8 @@ func init() {
 		Parts: []AnatomyPart{
 			Anatomy("HoverCard", "span", "Holds the link and the card, and the card's options."),
 			Anatomy("HoverCardTrigger", "a", "The link whose details the card shows."),
-			Anatomy("HoverCardContent", "div[popover=hint]", "The card, anchored to the link."),
-			Anatomy("HoverCardArrow", "div", "Points from the card to the link."),
+			Anatomy("HoverCardContent", "span[popover=hint]", "The card, anchored to the link. A span, so the card can sit in a sentence."),
+			Anatomy("HoverCardArrow", "span", "Points from the card to the link."),
 		},
 		Keyboard: []KeyBinding{
 			Keystroke("Tab", "Focusing the link shows the card after its delay; moving focus away hides it."),

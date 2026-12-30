@@ -14,7 +14,7 @@ func init() {
 		Parts: []AnatomyPart{
 			Anatomy("ToggleTip", "span", "Holds the button and the tip, and the tip's options."),
 			Anatomy("ToggleTipTrigger", "button", "Shows and hides the tip; an info glyph unless given children."),
-			Anatomy("ToggleTipContent", "div[popover]", "The tip, anchored to the button."),
+			Anatomy("ToggleTipContent", "span[popover]", "The tip, anchored to the button. A span, so the tip can sit in a sentence."),
 		},
 		Keyboard: []KeyBinding{
 			Keystroke("Enter, Space", "On the button, shows or hides the tip."),
