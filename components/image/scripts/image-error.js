@@ -15,4 +15,6 @@
   });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check);
   else check();
+  // A page the router swapped in may hold pictures that already failed.
+  document.addEventListener("gomix:navigated", check);
 })();

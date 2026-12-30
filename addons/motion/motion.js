@@ -62,6 +62,8 @@
     document.addEventListener("pointermove", follow, { passive: true });
     // Content swapped in later, such as by htmx, gets its entrances too.
     document.addEventListener("htmx:afterSettle", (event) => prepare(event.target));
+    // So does a page the router swapped in.
+    document.addEventListener("gomix:navigated", (event) => prepare(event.target));
   };
 
   if (document.readyState === "loading") {
