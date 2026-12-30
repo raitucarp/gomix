@@ -36,7 +36,7 @@ func overview() IsComponent {
 
 		Subheading("Sets and their prefixes"),
 		Paragraph("Each set's page has its module, its licence and a gallery of every icon with its Go name."),
-		setTable(),
+		setGallery(),
 
 		Subheading("Size and colour"),
 		Paragraph("Most icons draw with currentColor, so they take the colour of the text around them: set TextColor with a token on the icon or on its parent, and the icon follows the palette and the colour scheme. Size them with W and H, which override the width and height the SVG files carry. Multicoloured sets, such as Flat Color Icons, keep their own colours."),
