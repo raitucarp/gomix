@@ -9,6 +9,7 @@ type OptionComponent struct {
 func Option(value string, children ...IsComponent) *OptionComponent {
 	element := Div().Element()
 	element.ChangeTagName("option")
+	recipe.Part(element, partOption)
 	element.AddAttribute("value", value)
 	for _, child := range children {
 		element.Children(child.Element())
