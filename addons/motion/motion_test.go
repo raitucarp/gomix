@@ -95,3 +95,22 @@ func TestEveryValueHasARule(t *testing.T) {
 		}
 	}
 }
+
+// TestBlendReachesInside checks that only the root and an element that
+// picks a blend set the hues, so an effect inside takes its ancestor's
+// blend instead of resetting it to the default.
+func TestBlendReachesInside(t *testing.T) {
+	for _, rule := range strings.Split(stylesheet, "}") {
+		open := strings.LastIndex(rule, "{")
+		if open < 0 || !strings.Contains(rule[open:], "--gomix-motion-hue-1:") {
+			continue
+		}
+		selector := strings.TrimSpace(rule[:open])
+		if comment := strings.LastIndex(selector, "*/"); comment >= 0 {
+			selector = strings.TrimSpace(selector[comment+2:])
+		}
+		if selector != ":root" && !strings.HasPrefix(selector, "[data-motion-blend=") {
+			t.Errorf("%s sets the blend's hues, hiding its ancestor's blend", selector)
+		}
+	}
+}
