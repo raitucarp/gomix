@@ -28,13 +28,14 @@ func staticGeneration() IsComponent {
 		Bullets(
 			"Each file is the page exactly as the server would send it: the markup, the theme's variables, the CSS of the page's styles and recipes inlined in its head, and its scripts.",
 			"A page that answers with an error status is reported in the log and not written.",
-			"Fragments are not written. A fragment answers htmx requests, which need a server, so a static site should not depend on them.",
+			"Fragments are written too, each at its own path, so htmx can load them from the files. A fragment whose path has variables is written at the addresses FragmentStaticGenerationPath lists, or not at all.",
 		),
 
 		Subheading("Routes with parameters"),
 		Paragraph("A route like /posts/{slug} matches any slug, so the generator cannot guess which pages exist. StaticGenerationPath lists them: the build renders each address through the route, as a request would, and writes one file per address. The server still answers any slug."),
 		CodeListing(staticPathsSnippet),
-		Paragraph("The list usually comes from the same data the page reads, such as every post's slug. The blog tutorial builds one this way."),
+		Paragraph("The list usually comes from the same data the page reads, such as every post's slug. A typed route lists addresses instead of paths, with Generate, so a static page and the links to it cannot disagree. The blog tutorial builds its list this way."),
+		ExternalLink("Read the typed routes guide", "/guides/typed-routes"),
 		ExternalLink("Read the blog tutorial", "/tutorials/blog"),
 
 		Subheading("Assets and scripts"),
