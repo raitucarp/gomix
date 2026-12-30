@@ -199,15 +199,18 @@ type (
 	RouterNavigation                   = router.Navigation
 	RouterOption                       = router.Option
 	RouterPreload                      = router.Preload
+	StateAttribute                     = state.Attribute
 	StateBindable                      = state.Bindable
 	StateChange                        = state.Change
 	StateExpression                    = state.Expression
 	StateFlagValue                     = state.FlagValue
 	StateListValue[Item any]           = state.ListValue[Item]
 	StateNumberValue                   = state.NumberValue
+	StatePageEvent                     = state.PageEvent
 	StateReactions                     = state.Reactions
 	StateTarget                        = state.Target
 	StateTextValue                     = state.TextValue
+	StateTrigger                       = state.Trigger
 	StateValue                         = state.Value
 	ThreeGeometry                      = three.Geometry
 	ThreeGroupNode                     = three.GroupNode
@@ -1099,6 +1102,19 @@ const (
 	RouterPreloadOnIntent                           = router.PreloadOnIntent
 	RouterPreloadOnSight                            = router.PreloadOnSight
 	StateAddonName                                  = state.AddonName
+	StateAriaBusy                                   = state.AriaBusy
+	StateAriaChecked                                = state.AriaChecked
+	StateAriaCurrent                                = state.AriaCurrent
+	StateAriaDisabled                               = state.AriaDisabled
+	StateAriaExpanded                               = state.AriaExpanded
+	StateAriaHidden                                 = state.AriaHidden
+	StateAriaInvalid                                = state.AriaInvalid
+	StateAriaLabel                                  = state.AriaLabel
+	StateAriaPressed                                = state.AriaPressed
+	StateAriaSelected                               = state.AriaSelected
+	StateAriaValueNow                               = state.AriaValueNow
+	StateAriaValueText                              = state.AriaValueText
+	StateTitle                                      = state.Title
 	ThreeAddonName                                  = three.AddonName
 	ThreeHueAmber                                   = three.HueAmber
 	ThreeHueCrimson                                 = three.HueCrimson
@@ -6899,7 +6915,8 @@ var (
 	State                                      = state.State
 	StateAddon                                 = state.Addon
 	StateCancelDefault                         = state.CancelDefault
-	StateElementById                           = state.ElementById
+	StateElement                               = state.Element
+	StateEvent                                 = state.Event
 	StateFlag                                  = state.Flag
 	StateFocus                                 = state.Focus
 	StateHide                                  = state.Hide
@@ -14137,8 +14154,8 @@ func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
 }
 
-func StateList[Item any](p0 string) *state.ListValue[Item] {
-	return state.List[Item](p0)
+func StateList[Item any]() *state.ListValue[Item] {
+	return state.List[Item]()
 }
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {

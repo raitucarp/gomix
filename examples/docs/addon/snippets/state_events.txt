@@ -1,3 +1,8 @@
-State(Input().Name("search")).
+searched := StateEvent()
+results := Stack(resultCards...)
+
+State(Input()).
 	On(HyperScriptEventKeyDown, StateCancelDefault()).
-	OnChange(query, StateSend("search:changed", StateElementById("results")))
+	OnChange(query, StateSend(searched, StateElement(results)))
+
+State(results).On(searched, StateFocus(StateItself()))
