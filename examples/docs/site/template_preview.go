@@ -109,7 +109,7 @@ var (
 	templatePreviewStyle = []ApplyProp{Mb(10)}
 	templateToolbarStyle = []ApplyProp{CssFlex(), FlexWrap(), ItemsCenter(), JustifyBetween(), Gap(3), Mb(3)}
 	templateStageStyle   = []ApplyProp{
-		CssFlex(), JustifyCenter(), CssP(3), Border(), BorderColor(TokenEdgeFaint), RoundedXl(), BgColor(TokenSurfaceSoft), OverflowXAuto(),
+		CssFlex(), JustifyCenter(), CssP(3), Border(), BorderColor(TokenEdgeFaint), RoundedXl(), BgColor(TokenSurfaceSoft), OverflowXAuto(), OverflowYHidden(),
 	}
 	templateFrameStyle = []ApplyProp{
 		WFull(), H(180), Border(), BorderColor(TokenEdgeFaint), RoundedLg(), BgColor(TokenSurface),
