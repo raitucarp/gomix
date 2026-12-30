@@ -2619,11 +2619,13 @@ const (
 	RefererPolicyUnsafeUrl                          = element.RefererPolicyUnsafeUrl
 	Refresh                                         = element.Refresh
 	RelAlternate                                    = element.RelAlternate
+	RelAppleTouchIcon                               = element.RelAppleTouchIcon
 	RelAuthor                                       = element.RelAuthor
 	RelDnsPrefetch                                  = element.RelDnsPrefetch
 	RelHelp                                         = element.RelHelp
 	RelIcon                                         = element.RelIcon
 	RelLicense                                      = element.RelLicense
+	RelManifest                                     = element.RelManifest
 	RelNext                                         = element.RelNext
 	RelPingback                                     = element.RelPingback
 	RelPreconnect                                   = element.RelPreconnect
@@ -2673,11 +2675,16 @@ const (
 var (
 	Addons                                     = gomix.Addons
 	App                                        = gomix.App
+	AppleTouchIcon                             = gomix.AppleTouchIcon
 	Assets                                     = gomix.Assets
+	BrowserColor                               = gomix.BrowserColor
 	DefaultTitle                               = gomix.DefaultTitle
+	Description                                = gomix.Description
+	Favicon                                    = gomix.Favicon
 	Features                                   = gomix.Features
 	FragmentAt                                 = gomix.FragmentAt
 	FragmentComponent                          = gomix.FragmentComponent
+	Head                                       = gomix.Head
 	JavaScripts                                = gomix.JavaScripts
 	Layout                                     = gomix.Layout
 	Logger                                     = gomix.Logger
@@ -2686,7 +2693,9 @@ var (
 	NotFoundPage                               = gomix.NotFoundPage
 	PageAt                                     = gomix.PageAt
 	PageComponent                              = gomix.PageComponent
+	PageDescription                            = gomix.PageDescription
 	PageFragmentComponent                      = gomix.PageFragmentComponent
+	PageHead                                   = gomix.PageHead
 	PageLayout                                 = gomix.PageLayout
 	PageTheme                                  = gomix.PageTheme
 	PageTitle                                  = gomix.PageTitle
@@ -6937,7 +6946,6 @@ var (
 	H5                                         = element.H5
 	H6                                         = element.H6
 	HGroup                                     = element.HGroup
-	Head                                       = element.Head
 	Header                                     = element.Header
 	Hr                                         = element.Hr
 	Html                                       = element.Html
@@ -6948,6 +6956,7 @@ var (
 	HtmlDialog                                 = element.Dialog
 	HtmlEm                                     = element.Em
 	HtmlFragment                               = element.Fragment
+	HtmlHead                                   = element.Head
 	HtmlInput                                  = element.Input
 	HtmlKbd                                    = element.Kbd
 	HtmlLink                                   = element.Link

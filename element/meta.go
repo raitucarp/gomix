@@ -17,6 +17,13 @@ func (m *meta) Content(content string) *meta {
 	return m
 }
 
+// Media limits the tag to readers whose device matches a media query, as
+// a theme-color tag for dark mode does with "(prefers-color-scheme: dark)".
+func (m *meta) Media(query string) *meta {
+	m.el.AddAttribute("media", query)
+	return m
+}
+
 type HttpEquiv string
 
 const (

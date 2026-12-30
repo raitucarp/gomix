@@ -208,6 +208,8 @@ func (app *Application) resolvePages() (pages []*Page) {
 		layouts = append(layouts, p.component)
 
 		p.addLayouts(layouts...)
+		p.headElements = append(append([]element.IsHeadElement{}, app.web.headElements...), p.headElements...)
+		p.inheritDescription(app.web.description)
 		p.addStylesheets(app.web.stylesheets...)
 		p.addResetStylesheets(app.web.resetStylesheets...)
 		p.addScripts(app.web.scripts...)

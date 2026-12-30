@@ -704,11 +704,13 @@ const (
 	RefererPolicyUnsafeUrl                          = element.RefererPolicyUnsafeUrl
 	Refresh                                         = element.Refresh
 	RelAlternate                                    = element.RelAlternate
+	RelAppleTouchIcon                               = element.RelAppleTouchIcon
 	RelAuthor                                       = element.RelAuthor
 	RelDnsPrefetch                                  = element.RelDnsPrefetch
 	RelHelp                                         = element.RelHelp
 	RelIcon                                         = element.RelIcon
 	RelLicense                                      = element.RelLicense
+	RelManifest                                     = element.RelManifest
 	RelNext                                         = element.RelNext
 	RelPingback                                     = element.RelPingback
 	RelPreconnect                                   = element.RelPreconnect
