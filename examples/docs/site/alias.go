@@ -1007,6 +1007,7 @@ const (
 	MotionBlendBerry                                = motion.BlendBerry
 	MotionBlendForest                               = motion.BlendForest
 	MotionBlendGo                                   = motion.BlendGo
+	MotionBlendLagoon                               = motion.BlendLagoon
 	MotionBlendOcean                                = motion.BlendOcean
 	MotionBlendSunset                               = motion.BlendSunset
 	MotionEntranceBlur                              = motion.EntranceBlur
