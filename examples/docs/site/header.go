@@ -8,7 +8,7 @@ package site
 // bar in place between pages, swapping only the Code drawer, which shows
 // each page's own source, and the menu's list of pages.
 func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	search := searchModal(pages)
+	search := searchModal()
 	return Header(
 		Div(
 			Div(mobileNavigation(pages, current), brand()).Element().Style(headerStartStyle...),

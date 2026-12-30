@@ -1,8 +1,38 @@
 package site
 
 // searchModal is the dialog of the site's search: a command palette of
-// every page, by section. Control K or Command K opens it.
-func searchModal(pages []DocumentationPage) *CommandModalComponent {
+// every page, by section. Control K or Command K opens it. The list of
+// pages is long, so a page holds the palette without it, and htmx loads
+// it from searchListAddress the first time the palette shows.
+func searchModal() *CommandModalComponent {
+	palette := searchPalette()
+	Htmx(palette).
+		Get(searchListAddress).
+		TriggerWith(HtmxOn(HtmxIntersect).Once()).
+		Select("style, " + commandListSelector).
+		Target(HtmxFind(commandListSelector)).
+		SwapOuterHTML()
+	return CommandModal(palette).Hotkey("k")
+}
+
+// searchListAddress is where the static site holds the search's list.
+const searchListAddress = "/search/list/"
+
+// commandListSelector picks out a command palette's list of commands.
+const commandListSelector = "[data-scope=command][data-part=list]"
+
+// searchPalette is the search's command palette, listing the groups given:
+// none on a page, every page by section in searchList.
+func searchPalette(groups ...CommandEntry) *CommandRootComponent {
+	return Command("site-search", groups...).
+		Label("Search the documentation").
+		Placeholder("Search pages, components and packages").
+		Empty("Nothing matches.")
+}
+
+// searchList is the fragment htmx loads into the search: its palette with
+// every page, by section, so its list replaces the empty one.
+func searchList(pages []DocumentationPage) IsComponent {
 	var groups []CommandEntry
 	for _, section := range sections {
 		var items []*CommandItemComponent
@@ -20,11 +50,7 @@ func searchModal(pages []DocumentationPage) *CommandModalComponent {
 			groups = append(groups, CommandItemGroup(section.Title, items...))
 		}
 	}
-	palette := Command("site-search", groups...).
-		Label("Search the documentation").
-		Placeholder("Search pages, components and packages").
-		Empty("Nothing matches.")
-	return CommandModal(palette).Hotkey("k")
+	return searchPalette(groups...)
 }
 
 // searchTrigger opens the search: a field-like button with its shortcut.
