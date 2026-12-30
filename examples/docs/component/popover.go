@@ -53,23 +53,23 @@ func basicPopover() IsComponent {
 }
 
 func popoverPlacements() IsComponent {
-	return Div(
-		placedPopover("popover-top", "Top").PlacementTop(),
-		placedPopover("popover-bottom", "Bottom").PlacementBottom(),
-		placedPopover("popover-left", "Left").PlacementLeft(),
-		placedPopover("popover-right", "Right").PlacementRight(),
-		placedPopover("popover-bottom-start", "Bottom start").PlacementBottomStart(),
-		placedPopover("popover-top-end", "Top end").PlacementTopEnd(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3), Py(12), JustifyCenter())
+	return Wrap(
+		NotePopover("popover-top", "Top").PlacementTop(),
+		NotePopover("popover-bottom", "Bottom").PlacementBottom(),
+		NotePopover("popover-left", "Left").PlacementLeft(),
+		NotePopover("popover-right", "Right").PlacementRight(),
+		NotePopover("popover-bottom-start", "Bottom start").PlacementBottomStart(),
+		NotePopover("popover-top-end", "Top end").PlacementTopEnd(),
+	).Gap(3).JustifyCenter().Component().Py(12)
 }
 
 func popoverSizes() IsComponent {
-	return Div(
-		placedPopover("popover-extra-small", "Extra small").SizeExtraSmall(),
-		placedPopover("popover-small", "Small").SizeSmall(),
-		placedPopover("popover-medium", "Medium").SizeMedium(),
-		placedPopover("popover-large", "Large").SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		NotePopover("popover-extra-small", "Extra small").SizeExtraSmall(),
+		NotePopover("popover-small", "Small").SizeSmall(),
+		NotePopover("popover-medium", "Medium").SizeMedium(),
+		NotePopover("popover-large", "Large").SizeLarge(),
+	).Gap(3)
 }
 
 func formPopover() IsComponent {
@@ -78,11 +78,9 @@ func formPopover() IsComponent {
 		PopoverContent(
 			PopoverHeader(PopoverTitle(Text("Rename file"))),
 			PopoverBody(
-				Label(
-					Span(
-						Span(Text("Name")),
-						Input().Name("file-name").Value("report.pdf"),
-					).Element().Style(CssGrid(), Gap(1)),
+				Field(
+					FieldLabel(Text("Name")),
+					Input().Name("file-name").Value("report.pdf"),
 				),
 			),
 			PopoverCloseTrigger(),
@@ -100,8 +98,9 @@ func manualPopover() IsComponent {
 	).Manual()
 }
 
-// placedPopover is the popover the placement and size examples open.
-func placedPopover(identifier string, label string) *PopoverRootComponent {
+// NotePopover is the popover the placement and size examples open: a
+// trigger labelled label and a short note.
+func NotePopover(identifier string, label string) *PopoverRootComponent {
 	return Popover(identifier,
 		PopoverTrigger(Text(label)),
 		PopoverContent(PopoverArrow(), PopoverBody(Text("A short note about this control."))),

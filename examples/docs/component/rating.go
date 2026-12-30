@@ -43,10 +43,10 @@ func halfStarRating() IsComponent {
 }
 
 func readOnlyRating() IsComponent {
-	return Div(
+	return HStack(
 		Rating().Label("Average rating").AllowHalf().DefaultValue(4.5).ReadOnly().SizeSmall(),
-		Span(Text("4.5 out of 5, from 1,284 reviews")),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3), TextSm())
+		StyledText(Text("4.5 out of 5, from 1,284 reviews")).AsSpan().SizeSm(),
+	).Gap(3)
 }
 
 func tenStarRating() IsComponent {
@@ -54,21 +54,21 @@ func tenStarRating() IsComponent {
 }
 
 func ratingSizes() IsComponent {
-	return Div(
+	return Stack(
 		Rating().Label("Extra small").DefaultValue(4).SizeExtraSmall(),
 		Rating().Label("Small").DefaultValue(4).SizeSmall(),
 		Rating().Label("Medium").DefaultValue(4).SizeMedium(),
 		Rating().Label("Large").DefaultValue(4).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func ratingPalettes() IsComponent {
-	return Div(
+	return Stack(
 		Rating().Label("Orange").DefaultValue(4),
 		Rating().Label("Red").DefaultValue(4).PaletteRed(),
 		Rating().Label("Teal").DefaultValue(4).PaletteTeal(),
 		Rating().Label("Purple").DefaultValue(4).PalettePurple(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func disabledRating() IsComponent {

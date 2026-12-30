@@ -38,54 +38,55 @@ func init() {
 
 func basicCarousel() IsComponent {
 	return Carousel(
-		slide("Harbour at dawn", PaletteBlue),
-		slide("Market street", PaletteOrange),
-		slide("Hill path", PaletteGreen),
-		slide("Night ferry", PalettePurple),
+		CarouselPictureSlide("Harbour at dawn", PaletteBlue),
+		CarouselPictureSlide("Market street", PaletteOrange),
+		CarouselPictureSlide("Hill path", PaletteGreen),
+		CarouselPictureSlide("Night ferry", PalettePurple),
 	).Label("Holiday photos")
 }
 
 func autoplayCarousel() IsComponent {
 	return Carousel(
-		slide("Free delivery on every order", PaletteTeal),
-		slide("New autumn collection", PaletteOrange),
-		slide("Members save 10%", PalettePink),
+		CarouselPictureSlide("Free delivery on every order", PaletteTeal),
+		CarouselPictureSlide("New autumn collection", PaletteOrange),
+		CarouselPictureSlide("Members save 10%", PalettePink),
 	).Label("Offers").Loop().Autoplay(4 * time.Second)
 }
 
 func multipleSlides() IsComponent {
 	return Carousel(
-		slide("One", PaletteBlue),
-		slide("Two", PaletteCyan),
-		slide("Three", PaletteTeal),
-		slide("Four", PaletteGreen),
-		slide("Five", PaletteYellow),
-		slide("Six", PaletteOrange),
+		CarouselPictureSlide("One", PaletteBlue),
+		CarouselPictureSlide("Two", PaletteCyan),
+		CarouselPictureSlide("Three", PaletteTeal),
+		CarouselPictureSlide("Four", PaletteGreen),
+		CarouselPictureSlide("Five", PaletteYellow),
+		CarouselPictureSlide("Six", PaletteOrange),
 	).Label("Products").SlidesPerPage(3).Spacing(4)
 }
 
 func verticalCarousel() IsComponent {
 	return Carousel(
-		slide("Step one: sign up", PaletteBlue),
-		slide("Step two: add your team", PaletteGreen),
-		slide("Step three: start a project", PalettePurple),
-	).Label("Getting started").Vertical().PalettePurple().Element().Style(H(72))
+		CarouselPictureSlide("Step one: sign up", PaletteBlue),
+		CarouselPictureSlide("Step two: add your team", PaletteGreen),
+		CarouselPictureSlide("Step three: start a project", PalettePurple),
+	).Label("Getting started").Vertical().PalettePurple().Component().H(72)
 }
 
 func plainCarousel() IsComponent {
 	return Carousel(
-		slide("Quote one", PaletteGray),
-		slide("Quote two", PaletteGray),
-		slide("Quote three", PaletteGray),
+		CarouselPictureSlide("Quote one", PaletteGray),
+		CarouselPictureSlide("Quote two", PaletteGray),
+		CarouselPictureSlide("Quote three", PaletteGray),
 	).Label("Testimonials").HideIndicators().Loop()
 }
 
-// slide is a coloured slide with a caption, standing in for a picture.
-func slide(caption string, palette Palette) *CarouselItemComponent {
-	panel := Div(Text(caption)).Element().Style(
-		CssFlex(), ItemsCenter(), JustifyCenter(), MinH(48), HFull(), RoundedLg(),
-		BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk), TextLg(), FontSemibold(),
+// CarouselPictureSlide is a coloured slide with a caption, standing in
+// for a picture.
+func CarouselPictureSlide(caption string, palette Palette) *CarouselItemComponent {
+	return CarouselItem(
+		ThemeScope(
+			Center(StyledText(Text(caption)).SizeLg().WeightSemibold()).Component().
+				MinH(48).HFull().RoundedLg().BgColor(TokenPaletteSurfaceSoft).TextColor(TokenPaletteInk),
+		).Palette(palette).Transparent().Component().HFull(),
 	)
-	SetPalette(panel, palette)
-	return CarouselItem(panel)
 }

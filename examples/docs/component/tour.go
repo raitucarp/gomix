@@ -52,11 +52,15 @@ func basicTour() IsComponent {
 			TourDescription(Text("Take the tour again at any time from the help menu.")),
 		),
 	).ID("basic-tour")
-	return Div(
-		tourTargets("tour-search", "tour-new", "tour-help"),
+	return Stack(
+		HStack(
+			Button(Text("Search")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("tour-search"),
+			Button(Text("New")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("tour-new"),
+			Button(Text("Help")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("tour-help"),
+		).Gap(2).Component().P(2).RoundedLg().Border().BorderColor(TokenEdge),
 		TourTrigger(welcome, Text("Take the tour")),
 		welcome,
-	).Element().Style(CssGrid(), Gap(4), JustifyItemsStart())
+	).Gap(4).AlignStart()
 }
 
 func tourPlacement() IsComponent {
@@ -66,44 +70,31 @@ func tourPlacement() IsComponent {
 		TourStep("#placement-target", TourTitle(Text("Below")), TourDescription(Text("PlacementBottom, the default."))),
 		TourStep("#placement-target", TourTitle(Text("To the left")), TourDescription(Text("PlacementLeft."))).PlacementLeft(),
 	).ID("placement-tour").SizeSmall()
-	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint))
-	target.AddAttribute("id", "placement-target")
-	return Div(
-		target,
+	return Stack(
+		LayoutTile("Target").Component().Id("placement-target"),
 		TourTrigger(placements, Text("Show the placements")),
 		placements,
-	).Element().Style(CssGrid(), Gap(4), JustifyItemsCenter())
+	).Gap(4).AlignCenter()
 }
 
 func tourSizes() IsComponent {
-	tour := func(id string) *TourRootComponent {
-		return Tour(
-			TourStep("#sizes-target", TourTitle(Text("A step")), TourDescription(Text("Steps come in three widths, and take the palette's colour for their buttons."))),
-			TourStep("#sizes-target", TourTitle(Text("Another step")), TourDescription(Text("Back and Finish appear as the tour goes on."))),
-		).ID(id)
-	}
-	small, large, green := tour("small-tour").SizeSmall(), tour("large-tour").SizeLarge(), tour("green-tour").PaletteGreen()
-	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint))
-	target.AddAttribute("id", "sizes-target")
-	return Div(
-		target,
-		Div(
+	small, large, green := SizesTour("small-tour").SizeSmall(), SizesTour("large-tour").SizeLarge(), SizesTour("green-tour").PaletteGreen()
+	return Stack(
+		LayoutTile("Target").Component().Id("sizes-target"),
+		HStack(
 			TourTrigger(small, Text("Small")),
 			TourTrigger(large, Text("Large")),
 			TourTrigger(green, Text("Green")),
-		).Element().Style(CssFlex(), Gap(2)),
+		).Gap(2),
 		small, large, green,
-	).Element().Style(CssGrid(), Gap(4), JustifyItemsStart())
+	).Gap(4).AlignStart()
 }
 
-// tourTargets is a row of buttons for the tour to point at.
-func tourTargets(ids ...string) IsComponent {
-	row := Div().Element().Style(CssFlex(), Gap(2), CssP(2), RoundedLg(), Border(), BorderColor(TokenEdge))
-	for index, label := range []string{"Search", "New", "Help"} {
-		button := Button(Text(label)).Element().Style(Px(3), Py(1), RoundedMd(), BgColor(TokenSurfaceTint), TextColor(TokenInk), Border(Number(0)))
-		button.AddAttribute("id", ids[index])
-		button.AddAttribute("type", "button")
-		row.Children(button)
-	}
-	return row
+// SizesTour is the two-step tour the sizes and palettes example restyles;
+// identifier is its id, unique on the page.
+func SizesTour(identifier string) *TourRootComponent {
+	return Tour(
+		TourStep("#sizes-target", TourTitle(Text("A step")), TourDescription(Text("Steps come in three widths, and take the palette's colour for their buttons."))),
+		TourStep("#sizes-target", TourTitle(Text("Another step")), TourDescription(Text("Back and Finish appear as the tour goes on."))),
+	).ID(identifier)
 }

@@ -7,6 +7,7 @@ func init() {
 		AlsoKnownAs: []string{"Divider", "Horizontal rule", "Rule"},
 		Examples: []Demonstration{
 			Demonstrate("Basic", basicSeparator),
+			Demonstrate("Between content", separatorBetweenContent),
 			Demonstrate("Variants", separatorVariants),
 			Demonstrate("Sizes", separatorSizes),
 			Demonstrate("With a label", labelledSeparator),
@@ -25,6 +26,10 @@ func init() {
 }
 
 func basicSeparator() IsComponent {
+	return Separator()
+}
+
+func separatorBetweenContent() IsComponent {
 	return Stack(
 		Text("Your order has shipped."),
 		Separator(),
@@ -51,9 +56,9 @@ func separatorSizes() IsComponent {
 
 func labelledSeparator() IsComponent {
 	return Stack(
-		layoutTile("Continue with email"),
+		LayoutTile("Continue with email"),
 		Separator().Label(Text("or")),
-		layoutTile("Continue with a passkey"),
+		LayoutTile("Continue with a passkey"),
 	).Gap(3)
 }
 
@@ -64,5 +69,5 @@ func verticalSeparator() IsComponent {
 		Text("Docs"),
 		Separator().OrientationVertical(),
 		Text("Source"),
-	).Gap(3).Element().Style(H(6))
+	).Gap(3).Component().H(6)
 }

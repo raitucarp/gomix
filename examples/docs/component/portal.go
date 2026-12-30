@@ -27,27 +27,27 @@ func basicPortal() IsComponent {
 	return ShowScope("toast", false,
 		ShowToggle("toast", Text("Show a toast")),
 		Portal(
-			Show(false, portalToast("Rendered at the end of the page body.")).Bind("toast"),
+			Show(false, PortalToast("Rendered at the end of the page body.")).Bind("toast"),
 		),
 	)
 }
 
 func portalContainer() IsComponent {
-	return Div(
-		Div(Text("The container:")).Element().Id("portal-target").Style(CssGrid(), Gap(2), Px(3), Py(3), Border(), RoundedMd()),
+	return Stack(
+		Stack(Text("The container:")).Gap(2).Component().Id("portal-target").Px(3).Py(3).Border().RoundedMd(),
 		Text("Written here, rendered above."),
-		Portal(Strong(Text("Moved into the container."))).Container("#portal-target"),
-	).Element().Style(CssGrid(), Gap(3))
+		Portal(StyledText(Text("Moved into the container.")).AsStrong()).Container("#portal-target"),
+	).Gap(3)
 }
 
 func portalOutOfClipping() IsComponent {
 	return ShowScope("note", false,
-		Div(
+		Box(
 			ShowToggle("note", Text("Open a note from this clipping box")),
 			Portal(
-				Show(false, portalToast("Not clipped: this note is in the body.")).Bind("note"),
+				Show(false, PortalToast("Not clipped: this note is in the body.")).Bind("note"),
 			),
-		).Element().Style(OverflowHidden(), H(12), Px(3), Py(3), Border(), RoundedMd()),
+		).Style(OverflowHidden(), H(12), Px(3), Py(3), Border(), RoundedMd()),
 	)
 }
 
@@ -55,8 +55,8 @@ func disabledPortal() IsComponent {
 	return Portal(Text("Rendered where it is written.")).Disabled()
 }
 
-// portalToast is a note pinned to the corner of the window.
-func portalToast(message string) IsComponent {
-	return Div(Text(message)).Element().
+// PortalToast is a note pinned to the corner of the window.
+func PortalToast(message string) *BoxRootComponent {
+	return Box(Text(message)).
 		Style(Fixed(), Bottom(4), End(4), Z(50), Px(4), Py(2), RoundedMd(), ShadowLg(), BgColor(TokenSurfaceInverse), TextColor(TokenInkInverse))
 }

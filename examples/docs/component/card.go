@@ -35,24 +35,24 @@ func basicCard() IsComponent {
 			CardDescription(Text("For groups that build together.")),
 		),
 		CardBody(Text("Unlimited projects, shared themes and priority support.")),
-		CardFooter(Button(Text("Upgrade")).Element().Style(FontMedium())),
-	).Component().MaxW(96)
+		CardFooter(Button(Text("Upgrade")).Component().FontMedium()),
+	)
 }
 
 func cardVariants() IsComponent {
-	return Div(
-		simpleCard("Outline").VariantOutline(),
-		simpleCard("Elevated").VariantElevated(),
-		simpleCard("Subtle").VariantSubtle(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(4))
+	return SimpleGrid(
+		CardComparisonSample("Outline").VariantOutline(),
+		CardComparisonSample("Elevated").VariantElevated(),
+		CardComparisonSample("Subtle").VariantSubtle(),
+	).Columns(3).Gap(4)
 }
 
 func cardSizes() IsComponent {
-	return Div(
-		simpleCard("Small").SizeSmall(),
-		simpleCard("Medium").SizeMedium(),
-		simpleCard("Large").SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(3), ItemsStart(), Gap(4))
+	return SimpleGrid(
+		CardComparisonSample("Small").SizeSmall(),
+		CardComparisonSample("Medium").SizeMedium(),
+		CardComparisonSample("Large").SizeLarge(),
+	).Columns(3).Gap(4).Component().ItemsStart()
 }
 
 func cardWithMedia() IsComponent {
@@ -77,8 +77,8 @@ func horizontalCard() IsComponent {
 	).OrientationHorizontal().Component().MaxW(128)
 }
 
-// simpleCard is a card with a title and one line, for comparing looks.
-func simpleCard(title string) *CardRootComponent {
+// CardComparisonSample is a card with a title and one line, for comparing looks.
+func CardComparisonSample(title string) *CardRootComponent {
 	return Card(
 		CardHeader(CardTitle(Text(title))),
 		CardBody(Text("Cards group the content of one subject.")),

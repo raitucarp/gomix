@@ -38,12 +38,12 @@ func basicAvatar() IsComponent {
 }
 
 func avatarInitials() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace"),
 		Avatar("Grace Brewster Murray Hopper"),
 		Avatar("Linus"),
 		Avatar(""),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarImageFallback() IsComponent {
@@ -51,15 +51,15 @@ func avatarImageFallback() IsComponent {
 }
 
 func avatarVariants() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace").VariantSubtle(),
 		Avatar("Ada Lovelace").VariantSolid(),
 		Avatar("Ada Lovelace").VariantOutline(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarSizes() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace").SizeExtraExtraSmall(),
 		Avatar("Ada Lovelace").SizeExtraSmall(),
 		Avatar("Ada Lovelace").SizeSmall(),
@@ -67,41 +67,41 @@ func avatarSizes() IsComponent {
 		Avatar("Ada Lovelace").SizeLarge(),
 		Avatar("Ada Lovelace").SizeExtraLarge(),
 		Avatar("Ada Lovelace").SizeExtraExtraLarge(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func avatarShapes() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace").ShapeFull(),
 		Avatar("Ada Lovelace").ShapeRounded(),
 		Avatar("Ada Lovelace").ShapeSquare(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarPaletteFromName() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace").PaletteFromName(),
 		Avatar("Grace Hopper").PaletteFromName(),
 		Avatar("Alan Turing").PaletteFromName(),
 		Avatar("Katherine Johnson").PaletteFromName(),
 		Avatar("Edsger Dijkstra").PaletteFromName(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarWithIcon() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Acme Corporation").Icon(Icon(LuBuilding())).PaletteBlue(),
 		Avatar("Support team").Icon(Icon(LuHeadphones())).VariantSolid().PaletteGreen(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarStatuses() IsComponent {
-	return Div(
+	return HStack(
 		Avatar("Ada Lovelace").StatusOnline(),
 		Avatar("Grace Hopper").StatusAway(),
 		Avatar("Alan Turing").StatusBusy(),
 		Avatar("Edsger Dijkstra").StatusOffline(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func avatarGroup() IsComponent {

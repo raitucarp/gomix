@@ -20,22 +20,20 @@ func init() {
 }
 
 func basicAspectRatio() IsComponent {
-	return Box(
-		AspectRatio(Center(Text("4:3")).Element().Style(BgColor(TokenSurfaceTint))),
-	).Style(MaxW(80))
+	return AspectRatio(Center(Text("4:3")).Component().BgColor(TokenSurfaceTint))
 }
 
 func aspectRatios() IsComponent {
 	return SimpleGrid(
-		AspectRatio(Center(Text("Square")).Element().Style(BgColor(TokenSurfaceTint))).RatioSquare(),
-		AspectRatio(Center(Text("Portrait")).Element().Style(BgColor(TokenSurfaceTint))).RatioPortrait(),
-		AspectRatio(Center(Text("Wide")).Element().Style(BgColor(TokenSurfaceTint))).RatioWide(),
-		AspectRatio(Center(Text("Golden")).Element().Style(BgColor(TokenSurfaceTint))).RatioGolden(),
-	).Columns(4).Gap(3).Element().Style(ItemsStart())
+		AspectRatio(Center(Text("Square")).Component().BgColor(TokenSurfaceTint)).RatioSquare(),
+		AspectRatio(Center(Text("Portrait")).Component().BgColor(TokenSurfaceTint)).RatioPortrait(),
+		AspectRatio(Center(Text("Wide")).Component().BgColor(TokenSurfaceTint)).RatioWide(),
+		AspectRatio(Center(Text("Golden")).Component().BgColor(TokenSurfaceTint)).RatioGolden(),
+	).Columns(4).Gap(3).Component().ItemsStart()
 }
 
 func aspectRatioVideo() IsComponent {
 	return AspectRatio(
-		Video().Controls().Element().Style(BgColor(TokenSurfaceStrong)),
+		Image("https://picsum.photos/id/29/1280/720", "Mountains under a cloudy sky").FitCover(),
 	).RatioWide()
 }

@@ -35,20 +35,20 @@ func pressedToggle() IsComponent {
 }
 
 func toggleVariants() IsComponent {
-	return Div(
+	return HStack(
 		Toggle(Text("Ghost")).VariantGhost(),
 		Toggle(Text("Outline")).VariantOutline(),
 		Toggle(Text("Solid")).VariantSolid().PaletteBlue(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func toggleSizes() IsComponent {
-	return Div(
+	return HStack(
 		Toggle(Text("Bold")).SizeExtraSmall().VariantOutline(),
 		Toggle(Text("Bold")).SizeSmall().VariantOutline(),
 		Toggle(Text("Bold")).SizeMedium().VariantOutline(),
 		Toggle(Text("Bold")).SizeLarge().VariantOutline(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func disabledToggle() IsComponent {

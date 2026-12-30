@@ -37,26 +37,26 @@ func basicFormatDate() IsComponent {
 }
 
 func formatDateStyles() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay).DateStyleFull(),
 		FormatDate(releaseDay).DateStyleLong(),
 		FormatDate(releaseDay).DateStyleMedium(),
 		FormatDate(releaseDay).DateStyleShort(),
-	)
+	).Gap(1)
 }
 
 func formatDateTimeStyles() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay).DateStyleNone().TimeStyleShort(),
 		FormatDate(releaseDay).DateStyleNone().TimeStyleMedium(),
 		FormatDate(releaseDay).DateStyleNone().TimeStyleLong(),
 		FormatDate(releaseDay).DateStyleShort().TimeStyleShort(),
 		FormatDate(releaseDay).DateStyleLong().TimeStyleShort(),
-	)
+	).Gap(1)
 }
 
 func formatDateLocales() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay).DateStyleFull().LocaleBritishEnglish(),
 		FormatDate(releaseDay).DateStyleFull().LocaleGerman(),
 		FormatDate(releaseDay).DateStyleFull().LocaleFrench(),
@@ -64,53 +64,48 @@ func formatDateLocales() IsComponent {
 		FormatDate(releaseDay).DateStyleFull().LocaleBrazilianPortuguese(),
 		FormatDate(releaseDay).DateStyleFull().LocaleJapanese(),
 		FormatDate(releaseDay).DateStyleFull().LocaleIndonesian(),
-	)
+	).Gap(1)
 }
 
 func formatDateTimeZones() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay).DateStyleNone().TimeStyleLong(),
 		FormatDate(releaseDay).DateStyleNone().TimeStyleLong().TimeZone(time.FixedZone("WIB", 7*60*60)),
 		FormatDate(releaseDay).DateStyleNone().TimeStyleLong().TimeZone(time.FixedZone("EST", -5*60*60)),
-	)
+	).Gap(1)
 }
 
 func formatDateRelative() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay.Add(-45*time.Second)).RelativeTo(releaseDay),
 		FormatDate(releaseDay.Add(-3*time.Hour)).RelativeTo(releaseDay),
 		FormatDate(releaseDay.Add(-24*time.Hour)).RelativeTo(releaseDay),
 		FormatDate(releaseDay.Add(3*24*time.Hour)).RelativeTo(releaseDay),
 		FormatDate(releaseDay.Add(-75*24*time.Hour)).RelativeTo(releaseDay),
 		FormatDate(releaseDay.Add(2*365*24*time.Hour)).RelativeTo(releaseDay),
-	)
+	).Gap(1)
 }
 
 func formatDateNumeric() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay.Add(-24*time.Hour)).RelativeTo(releaseDay).NumericAuto(),
 		FormatDate(releaseDay.Add(-24*time.Hour)).RelativeTo(releaseDay).NumericAlways(),
-	)
+	).Gap(1)
 }
 
 func formatDateRelativeLocales() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(releaseDay.Add(-3*time.Hour)).RelativeTo(releaseDay).LocaleGerman(),
 		FormatDate(releaseDay.Add(-3*time.Hour)).RelativeTo(releaseDay).LocaleFrench(),
 		FormatDate(releaseDay.Add(24*time.Hour)).RelativeTo(releaseDay).LocaleSpanish(),
 		FormatDate(releaseDay.Add(-3*time.Hour)).RelativeTo(releaseDay).LocaleJapanese(),
 		FormatDate(releaseDay.Add(-3*time.Hour)).RelativeTo(releaseDay).LocaleIndonesian(),
-	)
+	).Gap(1)
 }
 
 func formatDateRefresh() IsComponent {
-	return formatDateList(
+	return Stack(
 		FormatDate(time.Now().Add(-3*time.Minute)).Relative().Refresh(),
 		FormatDate(releaseDay).DateStyleFull().TimeStyleShort().ReaderLocale(),
-	)
-}
-
-// formatDateList stacks formatted dates.
-func formatDateList(dates ...IsElement) *HtmlElement {
-	return Div(dates...).Element().Style(CssGrid(), Gap(1))
+	).Gap(1)
 }

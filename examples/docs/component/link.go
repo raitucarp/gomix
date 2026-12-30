@@ -34,10 +34,10 @@ func basicLink() IsComponent {
 }
 
 func linkVariants() IsComponent {
-	return Div(
+	return HStack(
 		Link(Text("Plain: underlined on hover")).Href("#").VariantPlain(),
 		Link(Text("Underlined: always underlined")).Href("#").VariantUnderlined(),
-	).Element().Style(CssFlex(), Gap(6))
+	).Gap(6)
 }
 
 func linkWithinText() IsComponent {
@@ -55,19 +55,21 @@ func externalLink() IsComponent {
 }
 
 func linkPalettes() IsComponent {
-	return Div(
+	return HStack(
 		Link(Text("Gray")).Href("#").PaletteGray(),
 		Link(Text("Blue")).Href("#").PaletteBlue(),
 		Link(Text("Teal")).Href("#").PaletteTeal(),
 		Link(Text("Purple")).Href("#").PalettePurple(),
 		Link(Text("Pink")).Href("#").PalettePink(),
-	).Element().Style(CssFlex(), Gap(6))
+	).Gap(6)
 }
 
 func currentPageLinks() IsComponent {
-	return Nav(
-		Link(Text("Overview")).Href("#overview"),
-		Link(Text("Components")).Href("#components").Current(),
-		Link(Text("Guides")).Href("#guides"),
-	).Element().Style(CssFlex(), Gap(6))
+	return Box(
+		HStack(
+			Link(Text("Overview")).Href("#overview"),
+			Link(Text("Components")).Href("#components").Current(),
+			Link(Text("Guides")).Href("#guides"),
+		).Gap(6),
+	).AsNavigation()
 }

@@ -30,9 +30,10 @@ func init() {
 	})
 }
 
-// addressFieldset prefixes the names of its inputs, so that the fields of
+// ShippingAddressFieldset is the address fieldset the size and disabled
+// examples show. It prefixes the names of its inputs, so that the fields of
 // each copy on a page get their own ids.
-func addressFieldset(prefix string) *FieldsetRootComponent {
+func ShippingAddressFieldset(prefix string) *FieldsetRootComponent {
 	return Fieldset(
 		FieldsetLegend(Text("Shipping address")),
 		FieldsetHelperText(Text("Where we deliver your order.")),
@@ -45,15 +46,23 @@ func addressFieldset(prefix string) *FieldsetRootComponent {
 }
 
 func basicFieldset() IsComponent {
-	return addressFieldset("shipping")
+	return Fieldset(
+		FieldsetLegend(Text("Shipping address")),
+		FieldsetHelperText(Text("Where we deliver your order.")),
+		FieldsetContent(
+			Field(FieldLabel(Text("Street")), Input().Name("shipping-street").AutoComplete("street-address")),
+			Field(FieldLabel(Text("City")), Input().Name("shipping-city").AutoComplete("address-level2")),
+			Field(FieldLabel(Text("Postal code")), Input().Name("shipping-postal-code").AutoComplete("postal-code")),
+		),
+	)
 }
 
 func fieldsetSizes() IsComponent {
-	return Div(
-		addressFieldset("small").SizeSmall(),
-		addressFieldset("medium").SizeMedium(),
-		addressFieldset("large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(10))
+	return Stack(
+		ShippingAddressFieldset("small").SizeSmall(),
+		ShippingAddressFieldset("medium").SizeMedium(),
+		ShippingAddressFieldset("large").SizeLarge(),
+	).Gap(10)
 }
 
 func invalidFieldset() IsComponent {
@@ -69,7 +78,7 @@ func invalidFieldset() IsComponent {
 }
 
 func disabledFieldset() IsComponent {
-	return addressFieldset("closed").Disabled()
+	return ShippingAddressFieldset("closed").Disabled()
 }
 
 func fieldsetAroundChoices() IsComponent {

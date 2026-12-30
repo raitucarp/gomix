@@ -64,27 +64,27 @@ func semicolonTagsInput() IsComponent {
 }
 
 func tagsInputVariants() IsComponent {
-	return Div(
+	return Stack(
 		TagsInput().DefaultValue("outline").VariantOutline(),
 		TagsInput().DefaultValue("subtle").VariantSubtle(),
 		TagsInput().DefaultValue("flushed").VariantFlushed(),
-	).Element().Style(CssGrid(), Gap(4), MaxWMd())
+	).Gap(4).Component().MaxWMd()
 }
 
 func tagsInputSizes() IsComponent {
-	return Div(
+	return Stack(
 		TagsInput().DefaultValue("extra", "small").SizeExtraSmall(),
 		TagsInput().DefaultValue("small").SizeSmall(),
 		TagsInput().DefaultValue("medium").SizeMedium(),
 		TagsInput().DefaultValue("large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4), MaxWMd())
+	).Gap(4).Component().MaxWMd()
 }
 
 func tagsInputStates() IsComponent {
-	return Div(
+	return Stack(
 		TagsInput().DefaultValue("not-an-email").Invalid(),
 		TagsInput().DefaultValue("disabled").Disabled(),
 		TagsInput().DefaultValue("read", "only").ReadOnly(),
 		TagsInput().DefaultValue("teal").PaletteTeal(),
-	).Element().Style(CssGrid(), Gap(4), MaxWMd())
+	).Gap(4).Component().MaxWMd()
 }

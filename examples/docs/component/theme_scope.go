@@ -24,46 +24,46 @@ func init() {
 }
 
 func darkThemeScope() IsComponent {
-	return ThemeScope(themeScopeSample("Always dark")).ColorSchemeDark()
+	return ThemeScope(ThemeScopeSample("Always dark")).ColorSchemeDark()
 }
 
 func lightThemeScope() IsComponent {
-	return ThemeScope(themeScopeSample("Always light")).ColorSchemeLight()
+	return ThemeScope(ThemeScopeSample("Always light")).ColorSchemeLight()
 }
 
 func paletteThemeScope() IsComponent {
-	return Div(
-		ThemeScope(themeScopeSample("Teal")).PaletteTeal(),
-		ThemeScope(themeScopeSample("Pink")).PalettePink(),
-		ThemeScope(themeScopeSample("Orange")).PaletteOrange(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(3))
+	return SimpleGrid(
+		ThemeScope(ThemeScopeSample("Teal")).PaletteTeal(),
+		ThemeScope(ThemeScopeSample("Pink")).PalettePink(),
+		ThemeScope(ThemeScopeSample("Orange")).PaletteOrange(),
+	).Columns(3).Gap(3)
 }
 
 func paletteAndSchemeThemeScope() IsComponent {
-	return ThemeScope(themeScopeSample("Dark and purple")).ColorSchemeDark().PalettePurple()
+	return ThemeScope(ThemeScopeSample("Dark and purple")).ColorSchemeDark().PalettePurple()
 }
 
 func nestedThemeScope() IsComponent {
 	return ThemeScope(
-		themeScopeSample("Dark outside"),
-		ThemeScope(themeScopeSample("Light inside")).ColorSchemeLight(),
+		ThemeScopeSample("Dark outside"),
+		ThemeScope(ThemeScopeSample("Light inside")).ColorSchemeLight(),
 	).ColorSchemeDark()
 }
 
 func transparentThemeScope() IsComponent {
-	return ThemeScope(themeScopeSample("Palette only, on the page background")).PaletteGreen().Transparent()
+	return ThemeScope(ThemeScopeSample("Palette only, on the page background")).PaletteGreen().Transparent()
 }
 
-// themeScopeSample shows text, a border and palette colours for the
+// ThemeScopeSample shows text, a border and palette colours for the
 // scope to restyle.
-func themeScopeSample(title string) IsComponent {
-	return Div(
-		Strong(Text(title)),
-		Div(
+func ThemeScopeSample(title string) IsComponent {
+	return Stack(
+		StyledText(Text(title)).AsStrong(),
+		HStack(
 			CheckboxIndicator().Checked(),
 			CheckboxIndicator().Checked().VariantSubtle(),
 			RadioIndicator().Checked(),
-			HtmlInput().Type(CheckboxInputType).Checked(),
-		).Element().Style(CssFlex(), ItemsCenter(), Gap(3)),
-	).Element().Style(CssGrid(), Gap(3), Px(4), Py(4), Border(), BorderColor(TokenEdge), RoundedMd())
+			NativeCheckbox().Checked(),
+		).Gap(3),
+	).Gap(3).Component().Px(4).Py(4).Border().BorderColor(TokenEdge).RoundedMd()
 }

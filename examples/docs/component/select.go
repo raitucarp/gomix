@@ -76,33 +76,33 @@ func richSelect() IsComponent {
 }
 
 func selectStates() IsComponent {
-	return Div(
-		shirtSizeSelect("required").Required(),
-		shirtSizeSelect("invalid").Invalid(),
-		shirtSizeSelect("disabled").Disabled(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		ShirtSizeSelect("required").Required(),
+		ShirtSizeSelect("invalid").Invalid(),
+		ShirtSizeSelect("disabled").Disabled(),
+	).Columns(3).Gap(6)
 }
 
 func selectVariants() IsComponent {
-	return Div(
-		shirtSizeSelect("outline").VariantOutline(),
-		shirtSizeSelect("subtle").VariantSubtle(),
-		shirtSizeSelect("ghost").VariantGhost(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		ShirtSizeSelect("outline").VariantOutline(),
+		ShirtSizeSelect("subtle").VariantSubtle(),
+		ShirtSizeSelect("ghost").VariantGhost(),
+	).Columns(3).Gap(6)
 }
 
 func selectSizes() IsComponent {
-	return Div(
-		shirtSizeSelect("extra-small").SizeExtraSmall(),
-		shirtSizeSelect("small").SizeSmall(),
-		shirtSizeSelect("medium").SizeMedium(),
-		shirtSizeSelect("large").SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(4), Gap(6))
+	return SimpleGrid(
+		ShirtSizeSelect("extra-small").SizeExtraSmall(),
+		ShirtSizeSelect("small").SizeSmall(),
+		ShirtSizeSelect("medium").SizeMedium(),
+		ShirtSizeSelect("large").SizeLarge(),
+	).Columns(4).Gap(6)
 }
 
-// shirtSizeSelect is the select the examples above restyle; name keeps each one's
+// ShirtSizeSelect is the select the examples above restyle; name keeps each one's
 // ids apart.
-func shirtSizeSelect(name string) *SelectRootComponent {
+func ShirtSizeSelect(name string) *SelectRootComponent {
 	return Select("size-"+name,
 		SelectItem("s", "Small"),
 		SelectItem("m", "Medium"),

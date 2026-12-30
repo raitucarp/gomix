@@ -30,10 +30,10 @@ func init() {
 }
 
 func basicActionBar() IsComponent {
-	return Div(
-		fileCheckbox("files", "report.pdf"),
-		fileCheckbox("files", "photo.jpg"),
-		fileCheckbox("files", "notes.txt"),
+	return Stack(
+		Checkbox(Text("report.pdf")).Name("files").Value("report.pdf"),
+		Checkbox(Text("photo.jpg")).Name("files").Value("photo.jpg"),
+		Checkbox(Text("notes.txt")).Name("files").Value("notes.txt"),
 		ActionBar("file-actions",
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarSeparator(),
@@ -41,30 +41,20 @@ func basicActionBar() IsComponent {
 			Button(Text("Delete")).Type(ButtonTypeButton),
 			ActionBarCloseTrigger(),
 		).Selection("files"),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func actionBarPlacements() IsComponent {
-	return Div(
-		fileCheckbox("start-files", "Show the bar at the start corner"),
+	return Stack(
+		Checkbox(Text("Show the bar at the start corner")).Name("start-files").Value("Show the bar at the start corner"),
 		ActionBar("start-actions",
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarCloseTrigger(),
 		).Selection("start-files").PlacementBottomStart(),
-		fileCheckbox("end-files", "Show the bar at the end corner"),
+		Checkbox(Text("Show the bar at the end corner")).Name("end-files").Value("Show the bar at the end corner"),
 		ActionBar("end-actions",
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarCloseTrigger(),
 		).Selection("end-files").PlacementBottomEnd(),
-	).Element().Style(CssGrid(), Gap(2))
-}
-
-// fileCheckbox is a labelled checkbox the action bar follows by name.
-func fileCheckbox(name string, label string) IsComponent {
-	return Label(
-		Span(
-			HtmlInput().Type(CheckboxInputType).Name(name).Value(label),
-			Span(Text(label)),
-		).Element().Style(CssFlex(), ItemsCenter(), Gap(2)),
-	)
+	).Gap(2)
 }

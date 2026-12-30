@@ -63,12 +63,12 @@ func clipboardWithWords() IsComponent {
 }
 
 func clipboardSizes() IsComponent {
-	return Div(
+	return Stack(
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Extra small"), ClipboardTrigger())).SizeExtraSmall(),
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Small"), ClipboardTrigger())).SizeSmall(),
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Medium"), ClipboardTrigger())).SizeMedium(),
 		Clipboard("gomix", ClipboardControl(ClipboardInput().Label("Large"), ClipboardTrigger())).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(3), MaxW(96))
+	).Gap(3).Component().MaxW(96)
 }
 
 func clipboardTimeout() IsComponent {

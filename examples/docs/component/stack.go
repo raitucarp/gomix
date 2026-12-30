@@ -25,17 +25,17 @@ func init() {
 }
 
 func basicStack() IsComponent {
-	return Stack(layoutTile("Order placed"), layoutTile("Shipped"), layoutTile("Delivered")).Gap(3)
+	return Stack(LayoutTile("Order placed"), LayoutTile("Shipped"), LayoutTile("Delivered")).Gap(3)
 }
 
 func horizontalStack() IsComponent {
-	return Stack(layoutTile("Order placed"), layoutTile("Shipped"), layoutTile("Delivered")).DirectionRow().Gap(3)
+	return Stack(LayoutTile("Order placed"), LayoutTile("Shipped"), LayoutTile("Delivered")).DirectionRow().Gap(3)
 }
 
 func hstackAndVstack() IsComponent {
 	return VStack(
-		HStack(layoutTile("Ada Lovelace"), layoutTile("Admin")).Gap(2),
-		HStack(layoutTile("Grace Hopper"), layoutTile("Editor")).Gap(2),
+		HStack(LayoutTile("Ada Lovelace"), LayoutTile("Admin")).Gap(2),
+		HStack(LayoutTile("Grace Hopper"), LayoutTile("Editor")).Gap(2),
 	).Gap(4)
 }
 
@@ -47,6 +47,6 @@ func stackSeparator() IsComponent {
 }
 
 func responsiveStack() IsComponent {
-	return Stack(layoutTile("Photo"), layoutTile("Caption"), layoutTile("Comments")).
-		Gap(3).Element().Style(Md(FlexRow()))
+	return Stack(LayoutTile("Photo"), LayoutTile("Caption"), LayoutTile("Comments")).
+		Gap(3).Component().StyleMd(FlexRow())
 }

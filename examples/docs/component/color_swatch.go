@@ -27,7 +27,7 @@ func basicColorSwatch() IsComponent {
 }
 
 func colorSwatchSizes() IsComponent {
-	return Div(
+	return Wrap(
 		ColorSwatch("#22c55e").SizeExtraExtraSmall(),
 		ColorSwatch("#22c55e").SizeExtraSmall(),
 		ColorSwatch("#22c55e").SizeSmall(),
@@ -35,32 +35,32 @@ func colorSwatchSizes() IsComponent {
 		ColorSwatch("#22c55e").SizeLarge(),
 		ColorSwatch("#22c55e").SizeExtraLarge(),
 		ColorSwatch("#22c55e").SizeExtraExtraLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Gap(3).AlignCenter()
 }
 
 func colorSwatchShapes() IsComponent {
-	return Div(
+	return Wrap(
 		ColorSwatch("#f97316").ShapeSquare().SizeExtraLarge(),
 		ColorSwatch("#f97316").ShapeRounded().SizeExtraLarge(),
 		ColorSwatch("#f97316").ShapeCircle().SizeExtraLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Gap(3).AlignCenter()
 }
 
 func translucentColorSwatches() IsComponent {
-	return Div(
+	return Wrap(
 		ColorSwatch("rgb(239 68 68 / 1)").SizeExtraLarge(),
 		ColorSwatch("rgb(239 68 68 / 0.6)").SizeExtraLarge(),
 		ColorSwatch("rgb(239 68 68 / 0.3)").SizeExtraLarge(),
 		ColorSwatch("transparent").SizeExtraLarge().Label("Transparent"),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Gap(3).AlignCenter()
 }
 
 func colorSwatchPalette() IsComponent {
-	return Div(
+	return Wrap(
 		ColorSwatch("#0f172a").Label("Midnight").ShapeCircle().SizeLarge(),
 		ColorSwatch("#0ea5e9").Label("Sky").ShapeCircle().SizeLarge(),
 		ColorSwatch("#14b8a6").Label("Lagoon").ShapeCircle().SizeLarge(),
 		ColorSwatch("#facc15").Label("Sunflower").ShapeCircle().SizeLarge(),
 		ColorSwatch("#fb7185").Label("Coral").ShapeCircle().SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Gap(3).AlignCenter()
 }

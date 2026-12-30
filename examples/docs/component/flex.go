@@ -23,43 +23,43 @@ func init() {
 }
 
 func basicFlex() IsComponent {
-	return Flex(layoutTile("Inbox"), layoutTile("Drafts"), layoutTile("Sent")).Gap(4)
+	return Flex(LayoutTile("Inbox"), LayoutTile("Drafts"), LayoutTile("Sent")).Gap(4)
 }
 
 func flexDirection() IsComponent {
-	return Flex(layoutTile("Step one"), layoutTile("Step two"), layoutTile("Step three")).DirectionColumn().Gap(2)
+	return Flex(LayoutTile("Step one"), LayoutTile("Step two"), LayoutTile("Step three")).DirectionColumn().Gap(2)
 }
 
 func flexAlign() IsComponent {
 	return Stack(
-		Flex(layoutTile("Start"), layoutTile("Taller tile").Style(Py(8))).AlignStart().Gap(2),
-		Flex(layoutTile("Center"), layoutTile("Taller tile").Style(Py(8))).AlignCenter().Gap(2),
-		Flex(layoutTile("End"), layoutTile("Taller tile").Style(Py(8))).AlignEnd().Gap(2),
+		Flex(LayoutTile("Start"), LayoutTile("Taller tile").Style(Py(8))).AlignStart().Gap(2),
+		Flex(LayoutTile("Center"), LayoutTile("Taller tile").Style(Py(8))).AlignCenter().Gap(2),
+		Flex(LayoutTile("End"), LayoutTile("Taller tile").Style(Py(8))).AlignEnd().Gap(2),
 	).Gap(4)
 }
 
 func flexJustify() IsComponent {
 	return Stack(
-		Flex(layoutTile("Start"), layoutTile("Two")).JustifyStart().Gap(2),
-		Flex(layoutTile("Center"), layoutTile("Two")).JustifyCenter().Gap(2),
-		Flex(layoutTile("End"), layoutTile("Two")).JustifyEnd().Gap(2),
-		Flex(layoutTile("Between"), layoutTile("Two")).JustifyBetween(),
-		Flex(layoutTile("Around"), layoutTile("Two")).JustifyAround(),
-		Flex(layoutTile("Evenly"), layoutTile("Two")).JustifyEvenly(),
+		Flex(LayoutTile("Start"), LayoutTile("Two")).JustifyStart().Gap(2),
+		Flex(LayoutTile("Center"), LayoutTile("Two")).JustifyCenter().Gap(2),
+		Flex(LayoutTile("End"), LayoutTile("Two")).JustifyEnd().Gap(2),
+		Flex(LayoutTile("Between"), LayoutTile("Two")).JustifyBetween(),
+		Flex(LayoutTile("Around"), LayoutTile("Two")).JustifyAround(),
+		Flex(LayoutTile("Evenly"), LayoutTile("Two")).JustifyEvenly(),
 	).Gap(3)
 }
 
 func flexWrap() IsComponent {
 	return Flex(
-		layoutTile("Monday"), layoutTile("Tuesday"), layoutTile("Wednesday"), layoutTile("Thursday"),
-		layoutTile("Friday"), layoutTile("Saturday"), layoutTile("Sunday"),
+		LayoutTile("Monday"), LayoutTile("Tuesday"), LayoutTile("Wednesday"), LayoutTile("Thursday"),
+		LayoutTile("Friday"), LayoutTile("Saturday"), LayoutTile("Sunday"),
 	).Wrap().Gap(2)
 }
 
 func flexSpacer() IsComponent {
 	return Flex(
-		layoutTile("gomix"),
-		layoutTile("Docs"),
-		layoutTile("Sign in").Style(MsAuto()),
+		LayoutTile("gomix"),
+		LayoutTile("Docs"),
+		LayoutTile("Sign in").Style(MsAuto()),
 	).AlignCenter().Gap(2)
 }

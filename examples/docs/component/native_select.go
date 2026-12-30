@@ -34,7 +34,9 @@ func init() {
 	})
 }
 
-func fruitSelect() *NativeSelectRootComponent {
+// FruitNativeSelect is the select the variant, size and state examples
+// restyle: four fruits under a placeholder.
+func FruitNativeSelect() *NativeSelectRootComponent {
 	return NativeSelect(
 		NativeSelectOption("apple", Text("Apple")),
 		NativeSelectOption("banana", Text("Banana")),
@@ -44,26 +46,31 @@ func fruitSelect() *NativeSelectRootComponent {
 }
 
 func basicNativeSelect() IsComponent {
-	return fruitSelect()
+	return NativeSelect(
+		NativeSelectOption("apple", Text("Apple")),
+		NativeSelectOption("banana", Text("Banana")),
+		NativeSelectOption("mango", Text("Mango")),
+		NativeSelectOption("durian", Text("Durian")),
+	).Name("fruit").Placeholder("Choose a fruit")
 }
 
 func nativeSelectVariants() IsComponent {
-	return Div(
-		fruitSelect().VariantOutline(),
-		fruitSelect().VariantSubtle(),
-		fruitSelect().VariantPlain(),
-		fruitSelect().VariantGhost(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		FruitNativeSelect().VariantOutline(),
+		FruitNativeSelect().VariantSubtle(),
+		FruitNativeSelect().VariantPlain(),
+		FruitNativeSelect().VariantGhost(),
+	).Gap(4)
 }
 
 func nativeSelectSizes() IsComponent {
-	return Div(
-		fruitSelect().SizeExtraSmall(),
-		fruitSelect().SizeSmall(),
-		fruitSelect().SizeMedium(),
-		fruitSelect().SizeLarge(),
-		fruitSelect().SizeExtraLarge(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		FruitNativeSelect().SizeExtraSmall(),
+		FruitNativeSelect().SizeSmall(),
+		FruitNativeSelect().SizeMedium(),
+		FruitNativeSelect().SizeLarge(),
+		FruitNativeSelect().SizeExtraLarge(),
+	).Gap(4)
 }
 
 func nativeSelectOptionGroups() IsComponent {
@@ -81,11 +88,11 @@ func nativeSelectOptionGroups() IsComponent {
 }
 
 func nativeSelectStates() IsComponent {
-	return Div(
-		fruitSelect().Required(),
-		fruitSelect().Invalid(),
-		fruitSelect().DefaultValue("mango").Disabled(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		FruitNativeSelect().Required(),
+		FruitNativeSelect().Invalid(),
+		FruitNativeSelect().DefaultValue("mango").Disabled(),
+	).Gap(4)
 }
 
 func nativeSelectInField() IsComponent {

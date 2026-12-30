@@ -26,24 +26,24 @@ func basicSpinner() IsComponent {
 }
 
 func spinnerSizes() IsComponent {
-	return Div(
+	return HStack(
 		Spinner().SizeExtraSmall(),
 		Spinner().SizeSmall(),
 		Spinner().SizeMedium(),
 		Spinner().SizeLarge(),
 		Spinner().SizeExtraLarge(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }
 
 func spinnerPalettes() IsComponent {
-	return Div(
+	return HStack(
 		Spinner().PaletteBlue(),
 		Spinner().PaletteGreen(),
 		Spinner().PaletteRed(),
 		Spinner().PalettePurple(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }
 
 func inheritedSpinner() IsComponent {
-	return P(Spinner().SizeInherit().Label("Loading results"), Text(" Loading results…")).Element().Style(TextXl())
+	return StyledText(Spinner().SizeInherit().Label("Loading results"), Text(" Loading results…")).SizeExtraLarge()
 }

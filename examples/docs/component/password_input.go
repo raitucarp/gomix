@@ -47,20 +47,20 @@ func passwordStrength() IsComponent {
 }
 
 func passwordInputVariants() IsComponent {
-	return Div(
+	return Stack(
 		PasswordInput().Placeholder("Outline").VariantOutline(),
 		PasswordInput().Placeholder("Subtle").VariantSubtle(),
 		PasswordInput().Placeholder("Flushed").VariantFlushed(),
-	).Element().Style(CssGrid(), Gap(4), MaxWSm())
+	).Gap(4).Component().MaxWSm()
 }
 
 func passwordInputSizes() IsComponent {
-	return Div(
+	return Stack(
 		PasswordInput().Placeholder("Extra small").SizeExtraSmall(),
 		PasswordInput().Placeholder("Small").SizeSmall(),
 		PasswordInput().Placeholder("Medium").SizeMedium(),
 		PasswordInput().Placeholder("Large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4), MaxWSm())
+	).Gap(4).Component().MaxWSm()
 }
 
 func visiblePasswordInput() IsComponent {
@@ -68,9 +68,9 @@ func visiblePasswordInput() IsComponent {
 }
 
 func passwordInputStates() IsComponent {
-	return Div(
+	return Stack(
 		PasswordInput().Placeholder("Invalid").Invalid(),
 		PasswordInput().Placeholder("Disabled").Disabled(),
 		PasswordInput().Placeholder("Read only").ReadOnly(),
-	).Element().Style(CssGrid(), Gap(4), MaxWSm())
+	).Gap(4).Component().MaxWSm()
 }

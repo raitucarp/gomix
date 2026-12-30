@@ -35,47 +35,47 @@ func init() {
 
 func basicSplitter() IsComponent {
 	return Splitter(
-		SplitterPanel("files", splitterPane("Files")).DefaultSize(30),
+		SplitterPanel("files", SplitterPane("Files")).DefaultSize(30),
 		SplitterResizeTrigger().Label("Resize files"),
-		SplitterPanel("editor", splitterPane("Editor")),
-	).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
+		SplitterPanel("editor", SplitterPane("Editor")),
+	).Component().H(48).Border().BorderColor(TokenEdge).RoundedLg()
 }
 
 func splitterLimits() IsComponent {
 	return Splitter(
-		SplitterPanel("sidebar", splitterPane("Between 20% and 40%")).DefaultSize(25).MinSize(20).MaxSize(40),
+		SplitterPanel("sidebar", SplitterPane("Between 20% and 40%")).DefaultSize(25).MinSize(20).MaxSize(40),
 		SplitterResizeTrigger().Label("Resize sidebar"),
-		SplitterPanel("content", splitterPane("Content")).MinSize(50),
-	).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
+		SplitterPanel("content", SplitterPane("Content")).MinSize(50),
+	).Component().H(48).Border().BorderColor(TokenEdge).RoundedLg()
 }
 
 func verticalSplitter() IsComponent {
 	return Splitter(
-		SplitterPanel("query", splitterPane("Query")),
+		SplitterPanel("query", SplitterPane("Query")),
 		SplitterResizeTrigger().Label("Resize query"),
-		SplitterPanel("results", splitterPane("Results")),
-	).OrientationVertical().Element().Style(H(64), Border(), BorderColor(TokenEdge), RoundedLg())
+		SplitterPanel("results", SplitterPane("Results")),
+	).OrientationVertical().Component().H(64).Border().BorderColor(TokenEdge).RoundedLg()
 }
 
 func splitterPanels() IsComponent {
 	return Splitter(
-		SplitterPanel("navigation", splitterPane("Navigation")).DefaultSize(20),
+		SplitterPanel("navigation", SplitterPane("Navigation")).DefaultSize(20),
 		SplitterResizeTrigger().Label("Resize navigation"),
-		SplitterPanel("list", splitterPane("Messages")).DefaultSize(30),
+		SplitterPanel("list", SplitterPane("Messages")).DefaultSize(30),
 		SplitterResizeTrigger().Label("Resize messages"),
-		SplitterPanel("message", splitterPane("Reading pane")),
-	).KeyboardStep(10).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
+		SplitterPanel("message", SplitterPane("Reading pane")),
+	).KeyboardStep(10).Component().H(48).Border().BorderColor(TokenEdge).RoundedLg()
 }
 
 func disabledSplitter() IsComponent {
 	return Splitter(
-		SplitterPanel("map", splitterPane("Map")),
+		SplitterPanel("map", SplitterPane("Map")),
 		SplitterResizeTrigger().Label("Resize map").Disabled(),
-		SplitterPanel("details", splitterPane("Details")),
-	).Element().Style(H(40), Border(), BorderColor(TokenEdge), RoundedLg())
+		SplitterPanel("details", SplitterPane("Details")),
+	).Component().H(40).Border().BorderColor(TokenEdge).RoundedLg()
 }
 
-// splitterPane is a panel's centred label, filling the panel.
-func splitterPane(label string) IsComponent {
-	return Center(Text(label)).Element().Style(HFull(), TextSm(), TextColor(TokenInkSoft))
+// SplitterPane is a panel's centred label, filling the panel.
+func SplitterPane(label string) *Comp {
+	return Center(StyledText(Text(label)).SizeSm().ToneMuted()).Component().HFull()
 }

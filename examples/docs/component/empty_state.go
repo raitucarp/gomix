@@ -44,14 +44,15 @@ func emptyStateWithActions() IsComponent {
 }
 
 func emptyStateSizes() IsComponent {
-	return Div(
-		inbox().SizeSmall(),
-		inbox().SizeMedium(),
-		inbox().SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		InboxEmptyState().SizeSmall(),
+		InboxEmptyState().SizeMedium(),
+		InboxEmptyState().SizeLarge(),
+	).Gap(4)
 }
 
-func inbox() *EmptyStateRootComponent {
+// InboxEmptyState is the empty inbox the size example shows in each size.
+func InboxEmptyState() *EmptyStateRootComponent {
 	return EmptyState(
 		EmptyStateIndicator(RenderGlyph(GlyphCheck)),
 		EmptyStateTitle(Text("You are all caught up")),

@@ -31,61 +31,61 @@ func basicIcon() IsComponent {
 }
 
 func iconSizes() IsComponent {
-	return Div(
+	return HStack(
 		Icon(LuRocket()).SizeExtraSmall(),
 		Icon(LuRocket()).SizeSmall(),
 		Icon(LuRocket()).SizeMedium(),
 		Icon(LuRocket()).SizeLarge(),
 		Icon(LuRocket()).SizeExtraLarge(),
 		Icon(LuRocket()).SizeExtraExtraLarge(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }
 
 func iconColours() IsComponent {
-	return Div(
+	return HStack(
 		Icon(LuCircleCheck()).ColorSuccess(),
 		Icon(LuTriangleAlert()).ColorWarning(),
 		Icon(LuCircleX()).ColorError(),
 		Icon(LuInfo()).ColorInfo(),
 		Icon(LuCircleQuestionMark()).ColorMuted(),
-	).Element().Style(CssFlex(), Gap(4), TextXl())
+	).Gap(4).Component().TextXl()
 }
 
 func iconPalettes() IsComponent {
-	return Div(
+	return HStack(
 		Icon(LuStar()).PaletteYellow(),
 		Icon(LuLeaf()).PaletteGreen(),
 		Icon(LuDroplet()).PaletteBlue(),
 		Icon(LuFlame()).PaletteOrange(),
 		Icon(LuGem()).PalettePurple(),
-	).Element().Style(CssFlex(), Gap(4), Text2xl())
+	).Gap(4).Component().Text2xl()
 }
 
 func iconTransforms() IsComponent {
-	return Div(
+	return HStack(
 		Icon(LuArrowRight()),
 		Icon(LuArrowRight()).Rotate90(),
 		Icon(LuArrowRight()).Rotate180(),
 		Icon(LuArrowRight()).Rotate270(),
 		Icon(LuQuote()).FlipHorizontal(),
-	).Element().Style(CssFlex(), Gap(4), Text2xl())
+	).Gap(4).Component().Text2xl()
 }
 
 func spinningIcon() IsComponent {
-	return Div(
+	return HStack(
 		Icon(LuLoaderCircle()).Spin(),
-		Span(Text("Loading…")),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(2))
+		StyledText(Text("Loading…")).AsSpan(),
+	).Gap(2)
 }
 
 func iconGlyphs() IsComponent {
-	return Div(
+	return HStack(
 		IconGlyph(GlyphCheck),
 		IconGlyph(GlyphClose),
 		IconGlyph(GlyphCopy),
 		IconGlyph(GlyphChevronDown),
 		IconGlyph(GlyphStar),
-	).Element().Style(CssFlex(), Gap(4), TextXl())
+	).Gap(4).Component().TextXl()
 }
 
 func labelledIcon() IsComponent {

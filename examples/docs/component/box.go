@@ -28,9 +28,9 @@ func basicBox() IsComponent {
 func boxAsElement() IsComponent {
 	return Box(
 		Flex(
-			A(Text("Home")).Href("#"),
-			A(Text("Pricing")).Href("#"),
-			A(Text("Contact")).Href("#"),
+			Link(Text("Home")).Href("#"),
+			Link(Text("Pricing")).Href("#"),
+			Link(Text("Contact")).Href("#"),
 		).Gap(4),
 	).AsNavigation()
 }
@@ -45,8 +45,8 @@ func boxComposition() IsComponent {
 	).AsArticle().Style(Px(5), Py(4), MaxW(80), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
-// layoutTile is a labelled block the layout examples arrange.
-func layoutTile(label string) *BoxRootComponent {
+// LayoutTile is a labelled block the layout examples arrange.
+func LayoutTile(label string) *BoxRootComponent {
 	return Box(Text(label)).Style(
 		Px(4), Py(3), RoundedMd(), TextSm(), FontMedium(),
 		BgColor(TokenSurfaceTint), Border(), BorderColor(TokenEdge),

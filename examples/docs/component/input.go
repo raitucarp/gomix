@@ -40,44 +40,44 @@ func basicInput() IsComponent {
 }
 
 func inputVariants() IsComponent {
-	return Div(
+	return Stack(
 		Input().VariantOutline().Placeholder("Outline"),
 		Input().VariantSubtle().Placeholder("Subtle"),
 		Input().VariantFlushed().Placeholder("Flushed"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputSizes() IsComponent {
-	return Div(
+	return Stack(
 		Input().SizeExtraSmall().Placeholder("Extra small"),
 		Input().SizeSmall().Placeholder("Small"),
 		Input().SizeMedium().Placeholder("Medium"),
 		Input().SizeLarge().Placeholder("Large"),
 		Input().SizeExtraLarge().Placeholder("Extra large"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputTypes() IsComponent {
-	return Div(
+	return Stack(
 		Input().TypeEmail().Placeholder("Email"),
 		Input().TypePassword().Placeholder("Password"),
 		Input().TypeNumber().Placeholder("Number"),
 		Input().TypeDate(),
 		Input().TypeTime(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputStates() IsComponent {
-	return Div(
+	return Stack(
 		Input().Placeholder("Required").Required(),
 		Input().Value("Invalid value").Invalid(),
 		Input().Value("Read-only").ReadOnly(),
 		Input().Placeholder("Disabled").Disabled(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputElements() IsComponent {
-	return Div(
+	return Stack(
 		InputGroup(
 			InputStartElement(Text("#")),
 			Input().Placeholder("Channel name"),
@@ -91,11 +91,11 @@ func inputElements() IsComponent {
 			Input().MaxLength(80).Placeholder("Title"),
 			InputEndElement(Text("0/80")),
 		),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputAddons() IsComponent {
-	return Div(
+	return Stack(
 		InputGroup(
 			InputAddon(Text("https://")),
 			Input().Placeholder("your-site"),
@@ -109,13 +109,13 @@ func inputAddons() IsComponent {
 			InputAddon(Text("@")),
 			Input().Placeholder("username").SizeLarge(),
 		),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func inputPalettes() IsComponent {
-	return Div(
+	return Stack(
 		Input().Placeholder("Blue focus ring").PaletteBlue(),
 		Input().Placeholder("Green focus ring").PaletteGreen(),
 		Input().Placeholder("Purple focus ring").PalettePurple(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
