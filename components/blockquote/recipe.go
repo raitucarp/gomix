@@ -7,6 +7,7 @@ var recipe = NewRecipe("blockquote",
 		PartStyle(partContent, M(0), TextColor(TokenInk), Leading(7)),
 		PartStyle(partCaption, TextSm(), TextColor(TokenInkSoft)),
 		PartStyle(partIcon, Size(6), TextColor(TokenPaletteInk)),
+		PartStyle(partCite, Italic(), TextColor(TokenInk)),
 	),
 
 	RecipeVariant(KeyVariant, string(Subtle),

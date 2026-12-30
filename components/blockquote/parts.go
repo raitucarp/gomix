@@ -5,4 +5,5 @@ const (
 	partContent = "content"
 	partCaption = "caption"
 	partIcon    = "icon"
+	partCite    = "cite"
 )
