@@ -1,4 +1,4 @@
-package float
+package indicator
 
 import (
 	"strings"
@@ -8,11 +8,11 @@ import (
 	"github.com/tdewolff/parse/v2/css"
 )
 
-func TestFloatSitsAtTheTopEndByDefault(t *testing.T) {
+func TestIndicatorSitsAtTheTopEndByDefault(t *testing.T) {
 	html := Root(Text("3")).Element().Render()
-	for _, want := range []string{`class="gomix-float"`, `data-placement="top-end"`, ">3<"} {
+	for _, want := range []string{`class="gomix-indicator"`, `data-placement="top-end"`, ">3<"} {
 		if !strings.Contains(html, want) {
-			t.Errorf("float lacks %s:\n%s", want, html)
+			t.Errorf("indicator lacks %s:\n%s", want, html)
 		}
 	}
 }
@@ -25,14 +25,14 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 	}
 }
 
-func TestOffsetsMoveTheFloatInwards(t *testing.T) {
+func TestOffsetsMoveTheIndicatorInwards(t *testing.T) {
 	cases := map[*RootComponent][]string{
 		Root().Offset(2):  {"margin-inline:calc(var(--spacing) * 2)", "margin-block:calc(var(--spacing) * 2)"},
 		Root().OffsetX(3): {"margin-inline:calc(var(--spacing) * 3)"},
 		Root().OffsetY(1): {"margin-block:calc(var(--spacing) * 1)"},
 	}
-	for float, wants := range cases {
-		style := float.Element().GetData("style-default")
+	for indicator, wants := range cases {
+		style := indicator.Element().GetData("style-default")
 		for _, want := range wants {
 			if !strings.Contains(style, want) {
 				t.Errorf("style %q lacks %q", style, want)
