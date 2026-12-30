@@ -18,7 +18,7 @@ func searchingHeader(pages []DocumentationPage, current DocumentationPage, searc
 		Div(
 			Div(mobileNavigation(pages, current), brand()).Element().Style(headerStartStyle...),
 			primaryNavigation(current.Section),
-			Div(searchTrigger(search), RouterOutlet("source", pageSource(current.SourceFile)), colorSchemeToggle(), sourceLink()).Element().Style(headerEndStyle...),
+			Div(searchTrigger(search), Router(pageSource(current.SourceFile)).Outlet("source"), colorSchemeToggle(), sourceLink()).Element().Style(headerEndStyle...),
 		).Element().Style(headerInnerStyle...),
 		search,
 	).Element().Style(headerStyle...)

@@ -3,7 +3,9 @@
 // only what differs: each outlet of the page that the next page fills with
 // something else. The rest of the page stays as it is, with its scroll, its
 // open menus and its state. Anything the router cannot swap safely loads
-// the ordinary way.
+// the ordinary way. Pages are fetched ahead of the click, as the reader
+// shows the intent to follow a link, and swaps may animate with view
+// transitions.
 (() => {
   if (window.gomixRouter) {
     return;
@@ -263,6 +265,85 @@
     }
   };
 
+  // settingOf reads one of the addon's settings, written as a meta tag.
+  const settingOf = (name) => document.querySelector(`meta[name="gomix-router-${name}"]`)?.getAttribute("content");
+
+  // pageKey is an address without its fragment: the page it names.
+  const pageKey = (address) => {
+    const target = new URL(address, location.href);
+    target.hash = "";
+    return target.href;
+  };
+
+  // Pages fetched ahead of a click, by pageKey, kept for half a minute.
+  const fetched = new Map();
+  const freshFor = 30000;
+
+  // fetchPage fetches the page at address and gives its final address and
+  // markup; it fails for a reply that is not a page. Without a signal the
+  // fetch is a preload, kept for the click that may follow.
+  const fetchPage = (address, signal) => {
+    const key = pageKey(address);
+    const kept = fetched.get(key);
+    if (kept && Date.now() - kept.time < freshFor) {
+      return kept.page;
+    }
+    const page = fetch(key, { signal, priority: signal ? "high" : "low", headers: { "X-Gomix-Router": "true" } }).then(async (response) => {
+      const kind = response.headers.get("content-type") || "";
+      if ((!response.ok && response.status !== 404) || !kind.includes("text/html")) {
+        throw new Error("not a page");
+      }
+      return { address: response.url || key, markup: await response.text() };
+    });
+    if (!signal) {
+      fetched.set(key, { page, time: Date.now() });
+      page.catch(() => fetched.delete(key));
+    }
+    return page;
+  };
+
+  // nameTransitions gives the elements named with TransitionName their
+  // view transition names.
+  const nameTransitions = (scope) => {
+    for (const element of scope.querySelectorAll("[data-router-transition]")) {
+      element.style.viewTransitionName = element.getAttribute("data-router-transition");
+    }
+  };
+
+  // transitions tells whether swaps animate: the app asks for it, the
+  // browser can, the reader does not ask for reduced motion and the page
+  // is on show. A hidden page draws no frames, so a transition there would
+  // wait for one and hold the swap back.
+  const transitions = () =>
+    settingOf("transitions") === "on" &&
+    "startViewTransition" in document &&
+    !reducedMotion.matches &&
+    document.visibilityState === "visible";
+
+  // animate makes update a view transition. A page that draws no frames,
+  // such as one in a window out of sight, never starts the transition, so
+  // when the transition has not run update in a moment, the swap goes ahead
+  // without it. update runs once either way.
+  const animate = async (update) => {
+    let updated = false;
+    const once = () => {
+      if (!updated) {
+        updated = true;
+        update();
+      }
+    };
+    const transition = document.startViewTransition(once);
+    // A transition skipped or cut short, as when the page is hidden, turns
+    // down its animation; the swap still happens.
+    transition.ready.catch(() => {});
+    const moment = new Promise((resolve) => setTimeout(resolve, 300));
+    await Promise.race([transition.updateCallbackDone.catch(() => {}), moment]);
+    if (!updated) {
+      transition.skipTransition();
+      once();
+    }
+  };
+
   // navigate shows the page at address. It loads the page whole whenever
   // a swap would not do: a failed request, a reply that is not a page, a
   // page with other scripts or a page with no frame in common.
@@ -275,14 +356,10 @@
     let next;
     let finalAddress = target;
     try {
-      const response = await fetch(target.href, { signal: request.signal, headers: { "X-Gomix-Router": "true" } });
-      const kind = response.headers.get("content-type") || "";
-      if ((!response.ok && response.status !== 404) || !kind.includes("text/html")) {
-        throw new Error("not a page");
-      }
-      finalAddress = new URL(response.url || target.href);
+      const page = await fetchPage(target.href, request.signal);
+      finalAddress = new URL(page.address);
       finalAddress.hash = target.hash;
-      next = new DOMParser().parseFromString(await response.text(), "text/html");
+      next = new DOMParser().parseFromString(page.markup, "text/html");
     } catch (error) {
       if (error.name === "AbortError") {
         return;
@@ -295,6 +372,7 @@
       return;
     }
     inFlight = null;
+    fetched.delete(pageKey(target.href));
     const swaps = sameScripts(next) ? plan(next) : null;
     if (!swaps) {
       stopBar();
@@ -306,21 +384,31 @@
       history.pushState({ gomixRouter: true }, "", finalAddress.href);
     }
     shownAddress = addressOf(finalAddress);
-    closeOverlays();
-    adoptHead(next);
-    swap(swaps);
-    markCurrent();
-    land(finalAddress.hash, scroll);
+    const update = () => {
+      closeOverlays();
+      adoptHead(next);
+      swap(swaps);
+      markCurrent();
+      nameTransitions(document);
+      land(finalAddress.hash, scroll);
+    };
+    if (transitions()) {
+      await animate(update);
+    } else {
+      update();
+    }
     await adoptAssets(next);
+    for (const [shown] of swaps) {
+      watchSight(shown);
+    }
     announce(swaps);
     stopBar();
   };
 
-  // routable tells whether a click on a link is the router's to handle.
-  const routable = (event, link) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return false;
-    }
+  // routableLink tells whether a link leads to a page the router can show:
+  // one of this site, opened here, that is not a file or another #anchor
+  // of the page on show.
+  const routableLink = (link) => {
     if ((link.target && link.target !== "_self") || link.hasAttribute("download") || link.closest(offSelector)) {
       return false;
     }
@@ -339,19 +427,91 @@
     return true;
   };
 
+  // routable tells whether a click on a link is the router's to handle: a
+  // plain click, with no key that opens the link elsewhere.
+  const routable = (event, link) =>
+    !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && routableLink(link);
+
+  // preloadOf is when a link's page is fetched: as the nearest Preload
+  // around it says, or as the addon does.
+  const preloadOf = (link) =>
+    link.closest("[data-router-preload]")?.getAttribute("data-router-preload") || settingOf("preload") || "intent";
+
+  // preload fetches a link's page ahead of the click, unless the reader
+  // asks to save data or the link leads nowhere the router goes.
+  const preload = (link) => {
+    if (navigator.connection?.saveData || !routableLink(link) || pageKey(link.href) === pageKey(location.href)) {
+      return;
+    }
+    fetchPage(link.href).catch(() => {});
+  };
+
+  // linkOf is the link an event happened on, if any.
+  const linkOf = (event) => (event.target instanceof Element ? event.target.closest("a[href]") : null);
+
+  // Links marked PreloadOnSight are fetched as they scroll into view.
+  const sight =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              sight.unobserve(entry.target);
+              preload(entry.target);
+            }
+          }
+        })
+      : null;
+  const watchSight = (scope) => {
+    for (const link of scope.querySelectorAll("a[href]")) {
+      if (preloadOf(link) === "sight") {
+        sight?.observe(link);
+      }
+    }
+  };
+
   const start = () => {
     document.body.append(announcer, bar);
     history.scrollRestoration = "manual";
     history.replaceState({ ...history.state, gomixRouter: true }, "");
+    nameTransitions(document);
+    watchSight(document);
 
     document.addEventListener("click", (event) => {
-      const link = event.target instanceof Element && event.target.closest("a[href]");
+      const link = linkOf(event);
       if (!link || !routable(event, link)) {
         return;
       }
       event.preventDefault();
       navigate(link.href);
     });
+
+    // A pointer that rests on a link a moment shows the intent to follow
+    // it; focus and touch show it at once.
+    let resting = 0;
+    document.addEventListener("pointerover", (event) => {
+      const link = linkOf(event);
+      if (link && preloadOf(link) === "intent") {
+        clearTimeout(resting);
+        resting = setTimeout(() => preload(link), 65);
+      }
+    });
+    document.addEventListener("pointerout", (event) => {
+      if (linkOf(event)) {
+        clearTimeout(resting);
+      }
+    });
+    for (const type of ["focusin", "touchstart"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          const link = linkOf(event);
+          if (link && preloadOf(link) === "intent") {
+            preload(link);
+          }
+        },
+        { passive: true },
+      );
+    }
 
     window.addEventListener("popstate", (event) => {
       if (addressOf(location) === shownAddress) {

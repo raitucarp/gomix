@@ -10,7 +10,7 @@ func notFound(*Page) IsComponent {
 	return Div(
 		skipLink(),
 		searchingHeader(pages, DocumentationPage{SourceFile: "site/not_found.go"}, search),
-		RouterOutlet(pageOutlet, Main(
+		Router(Main(
 			Div(
 				notFoundPicture(),
 				Div(
@@ -24,7 +24,7 @@ func notFound(*Page) IsComponent {
 			).Element().Style(notFoundTopStyle...),
 			Nav(sectionLink(GettingStarted), sectionLink(Components), sectionLink(Reference)).
 				Element().Aria("label", "Sections").Element().Style(notFoundSectionsStyle...),
-		).Element().Style(notFoundStyle...).Id(mainContentId)),
+		).Element().Style(notFoundStyle...).Id(mainContentId)).Outlet(pageOutlet),
 		footer(pages),
 	)
 }
