@@ -1,0 +1,63 @@
+package site
+
+// sidebar lists the pages of the current section, gathered under their
+// groups, beside the page on wide screens.
+func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
+	return Aside(
+		Div(
+			P(Text(current.Section.Title)).Element().Style(sidebarTitleStyle...),
+			sectionPages(pages, current.Section, current.Path()),
+		).Element().Style(sidebarScrollStyle...),
+	).Element().Aria("label", current.Section.Title).Element().Style(sidebarStyle...)
+}
+
+// sectionPages lists a section's pages, those without a group first and
+// then each group under its heading, marking the page at currentPath.
+func sectionPages(pages []DocumentationPage, section SiteSection, currentPath LocationPath) IsComponent {
+	list := Div().Element().Style(sectionPagesStyle...)
+	var groups []string
+	byGroup := map[string][]DocumentationPage{}
+	for _, page := range pagesIn(pages, section) {
+		if _, seen := byGroup[page.Group]; !seen && page.Group != "" {
+			groups = append(groups, page.Group)
+		}
+		byGroup[page.Group] = append(byGroup[page.Group], page)
+	}
+	if ungrouped := byGroup[""]; len(ungrouped) > 0 {
+		list.Children(pageLinks(ungrouped, currentPath))
+	}
+	for _, group := range groups {
+		list.Children(
+			P(Text(group)).Element().Style(sidebarGroupStyle...),
+			pageLinks(byGroup[group], currentPath),
+		)
+	}
+	return list
+}
+
+// pageLinks is a list of links to pages.
+func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement {
+	list := Ul().Element().Style(pageLinksStyle...)
+	for _, page := range pages {
+		link := A(Text(page.Title)).Href(string(page.Path())).Element().Style(pageLinkStyle...)
+		if page.Path() == currentPath {
+			link.Aria("current", "page")
+		}
+		list.Children(Li(link))
+	}
+	return list
+}
+
+var (
+	sidebarStyle       = []ApplyProp{Hidden(), Lg(Block()), W(60), FlexNone()}
+	sidebarScrollStyle = []ApplyProp{Sticky(), Top(16), MaxHScreen(), OverflowYAuto(), Py(10), Pr(2), Pb(24)}
+	sidebarTitleStyle  = []ApplyProp{TextSm(), FontSemibold(), TextColor(TokenInk), Mb(3)}
+	sidebarGroupStyle  = []ApplyProp{TextXs(), FontSemibold(), Uppercase(), TrackingWider(), TextColor(TokenInkFaint), Mt(6), Mb(2), Px(3)}
+	sectionPagesStyle  = []ApplyProp{CssFlex(), FlexCol()}
+	pageLinksStyle     = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(0.5)}
+	pageLinkStyle      = []ApplyProp{
+		Block(), Px(3), Py(1.5), RoundedMd(), TextSm(), TextColor(TokenInkSoft), NoUnderline(),
+		BorderL(ValuePx(2)), BorderTransparent(), Hover(TextColor(TokenInk), BgColor(TokenSurfaceSoft)),
+		Aria(SelectorParam("current=page"), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), FontMedium()),
+	}
+)

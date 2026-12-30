@@ -6,6 +6,8 @@ require (
 	github.com/raitucarp/gomix v0.0.36
 	github.com/raitucarp/gomix/addons/alpinejs v0.2.2
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
+	github.com/raitucarp/gomix/addons/highlight v0.0.0
+	github.com/raitucarp/gomix/addons/motion v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
@@ -67,3 +69,7 @@ replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 
 replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/theming
+
+replace github.com/raitucarp/gomix/addons/highlight => ../../addons/highlight
+
+replace github.com/raitucarp/gomix/addons/motion => ../../addons/motion

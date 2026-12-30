@@ -10,6 +10,9 @@ type DocumentationPage struct {
 	Slug    string
 	Title   string
 	Summary string
+	// Group gathers pages under a heading in the section's navigation,
+	// such as a component's category; pages without one come first.
+	Group   string
 	Content func() IsComponent
 	// Parameters are extra page parameters, such as a theme for this page
 	// alone.
