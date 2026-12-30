@@ -23,7 +23,7 @@ import (
 	center "github.com/raitucarp/gomix/components/center"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
-	checkmark "github.com/raitucarp/gomix/components/checkmark"
+	checkbox_indicator "github.com/raitucarp/gomix/components/checkbox_indicator"
 	clientonly "github.com/raitucarp/gomix/components/client_only"
 	clipboard "github.com/raitucarp/gomix/components/clipboard"
 	close_button "github.com/raitucarp/gomix/components/close_button"
@@ -226,9 +226,9 @@ type (
 	CheckboxCardRootComponent          = checkbox_card.RootComponent
 	CheckboxCardSize                   = checkbox_card.Size
 	CheckboxCardVariant                = checkbox_card.Variant
-	CheckmarkRootComponent             = checkmark.RootComponent
-	CheckmarkSize                      = checkmark.Size
-	CheckmarkVariant                   = checkmark.Variant
+	CheckboxIndicatorRootComponent     = checkbox_indicator.RootComponent
+	CheckboxIndicatorSize              = checkbox_indicator.Size
+	CheckboxIndicatorVariant           = checkbox_indicator.Variant
 	ClientOnlyRootComponent            = clientonly.RootComponent
 	ClipboardControlComponent          = clipboard.ControlComponent
 	ClipboardIndicatorComponent        = clipboard.IndicatorComponent
@@ -961,19 +961,19 @@ const (
 	CheckboxCardSolid                               = checkbox_card.Solid
 	CheckboxCardSubtle                              = checkbox_card.Subtle
 	CheckboxCardSurface                             = checkbox_card.Surface
-	CheckmarkInverted                               = checkmark.Inverted
-	CheckmarkOutline                                = checkmark.Outline
-	CheckmarkPlain                                  = checkmark.Plain
-	CheckmarkSizeExtraSmall                         = checkmark.SizeExtraSmall
-	CheckmarkSizeLarge                              = checkmark.SizeLarge
-	CheckmarkSizeLg                                 = checkmark.SizeLg
-	CheckmarkSizeMd                                 = checkmark.SizeMd
-	CheckmarkSizeMedium                             = checkmark.SizeMedium
-	CheckmarkSizeSm                                 = checkmark.SizeSm
-	CheckmarkSizeSmall                              = checkmark.SizeSmall
-	CheckmarkSizeXs                                 = checkmark.SizeXs
-	CheckmarkSolid                                  = checkmark.Solid
-	CheckmarkSubtle                                 = checkmark.Subtle
+	CheckboxIndicatorInverted                       = checkbox_indicator.Inverted
+	CheckboxIndicatorOutline                        = checkbox_indicator.Outline
+	CheckboxIndicatorPlain                          = checkbox_indicator.Plain
+	CheckboxIndicatorSizeExtraSmall                 = checkbox_indicator.SizeExtraSmall
+	CheckboxIndicatorSizeLarge                      = checkbox_indicator.SizeLarge
+	CheckboxIndicatorSizeLg                         = checkbox_indicator.SizeLg
+	CheckboxIndicatorSizeMd                         = checkbox_indicator.SizeMd
+	CheckboxIndicatorSizeMedium                     = checkbox_indicator.SizeMedium
+	CheckboxIndicatorSizeSm                         = checkbox_indicator.SizeSm
+	CheckboxIndicatorSizeSmall                      = checkbox_indicator.SizeSmall
+	CheckboxIndicatorSizeXs                         = checkbox_indicator.SizeXs
+	CheckboxIndicatorSolid                          = checkbox_indicator.Solid
+	CheckboxIndicatorSubtle                         = checkbox_indicator.Subtle
 	ClipboardSizeExtraSmall                         = clipboard.SizeExtraSmall
 	ClipboardSizeLarge                              = clipboard.SizeLarge
 	ClipboardSizeLg                                 = clipboard.SizeLg
@@ -2730,7 +2730,7 @@ var (
 	CheckboxCardDescription        = checkbox_card.Description
 	CheckboxCardGroup              = checkbox_card.Group
 	CheckboxCardLabel              = checkbox_card.Label
-	Checkmark                      = checkmark.Root
+	CheckboxIndicator              = checkbox_indicator.Root
 	ClientOnly                     = clientonly.Root
 	Clipboard                      = clipboard.Root
 	ClipboardControl               = clipboard.Control
