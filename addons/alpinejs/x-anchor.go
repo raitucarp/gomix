@@ -69,7 +69,7 @@ func (x *xAnchor) RightStart() *xAnchor {
 	return x
 }
 
-func (x *xAnchor) RighttEnd() *xAnchor {
+func (x *xAnchor) RightEnd() *xAnchor {
 	x.position = "right-end"
 	return x
 }
