@@ -157,6 +157,7 @@ type (
 	PageParam                          = gomix.PageParam
 	PageParams                         = gomix.PageParams
 	PageSetup                          = gomix.PageSetup
+	Route[Address any]                 = gomix.Route[Address]
 	Scope                              = gomix.Scope
 	ChartComponent                     = chart.ChartComponent
 	ChartHue                           = chart.Hue
@@ -193,7 +194,10 @@ type (
 	MotionEntrance                     = motion.Entrance
 	MotionHover                        = motion.Hover
 	MotionTextEffect                   = motion.TextEffect
-	RouterOutletComponent              = router.OutletComponent
+	RouterCurrent                      = router.Current
+	RouterNavigation                   = router.Navigation
+	RouterOption                       = router.Option
+	RouterPreload                      = router.Preload
 	ThreeGeometry                      = three.Geometry
 	ThreeGroupNode                     = three.GroupNode
 	ThreeHue                           = three.Hue
@@ -1078,6 +1082,11 @@ const (
 	MotionTextGradient                              = motion.TextGradient
 	MotionTextShimmer                               = motion.TextShimmer
 	RouterAddonName                                 = router.AddonName
+	RouterCurrentPage                               = router.CurrentPage
+	RouterCurrentSection                            = router.CurrentSection
+	RouterPreloadNever                              = router.PreloadNever
+	RouterPreloadOnIntent                           = router.PreloadOnIntent
+	RouterPreloadOnSight                            = router.PreloadOnSight
 	ThreeAddonName                                  = three.AddonName
 	ThreeHueAmber                                   = three.HueAmber
 	ThreeHueCrimson                                 = three.HueCrimson
@@ -6871,11 +6880,10 @@ var (
 	MathFormula                                = math.Formula
 	Motion                                     = motion.Motion
 	MotionAddon                                = motion.Addon
+	Router                                     = router.Router
 	RouterAddon                                = router.Addon
-	RouterCurrentPage                          = router.CurrentPage
-	RouterCurrentSection                       = router.CurrentSection
-	RouterOff                                  = router.Off
-	RouterOutlet                               = router.Outlet
+	RouterDefaultPreload                       = router.DefaultPreload
+	RouterViewTransitions                      = router.ViewTransitions
 	ThreeAddon                                 = three.Addon
 	ThreeAmbientLight                          = three.AmbientLight
 	ThreeBasicMaterial                         = three.BasicMaterial
@@ -14099,6 +14107,10 @@ var (
 	XXSmall                                    = value.XXSmall
 	XXXLarge                                   = value.XXXLarge
 )
+
+func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
+	return gomix.NewRoute[Address](p0)
+}
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {
 	return utility.ForEach[T](p0...)

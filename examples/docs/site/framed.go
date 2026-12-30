@@ -11,19 +11,17 @@ func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	return Div(
 		skipLink(),
 		header(pages, current),
-		RouterOutlet(pageOutlet,
-			Div(
-				sidebar(pages, current),
-				RouterOutlet(string(current.Section.Path),
-					Main(
-						trail(current),
-						article,
-						pager(pages, current),
-					).Element().Id(mainContentId).Style(mainStyle...),
-					tableOfContents(headings),
-				),
-			).Element().Style(bodyStyle...),
-		),
+		Router(Div(
+			sidebar(pages, current),
+			Router(Div(
+				Main(
+					trail(current),
+					article,
+					pager(pages, current),
+				).Element().Id(mainContentId).Style(mainStyle...),
+				tableOfContents(headings),
+			).Element().Style(Contents())).Outlet(string(current.Section.Path)),
+		).Element().Style(bodyStyle...)).Outlet(pageOutlet),
 		footer(pages),
 	)
 }

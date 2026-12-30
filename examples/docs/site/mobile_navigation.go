@@ -11,7 +11,7 @@ func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsCo
 			Span(Icon(sectionIcon(section)).SizeSm()).Element().Style(drawerSectionIconStyle...),
 			Text(section.Title),
 		).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
-		RouterCurrentSection(link)
+		Router(link).CurrentSection()
 		if section == current.Section {
 			link.Aria("current", "page")
 		}
@@ -23,7 +23,10 @@ func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsCo
 			DrawerBackdrop(),
 			DrawerContent(
 				DrawerHeader(DrawerTitle(brand())),
-				DrawerBody(sectionLinks, RouterOutlet("menu", RouterOutlet("menu "+string(current.Section.Path), sectionPages(pages, current.Section, current.Path())))),
+				Router(DrawerBody(
+					sectionLinks,
+					Router(sectionPages(pages, current.Section, current.Path())).Outlet("menu "+string(current.Section.Path)),
+				)).Outlet("menu"),
 				DrawerCloseTrigger(),
 			),
 		).PlacementStart().SizeSm(),

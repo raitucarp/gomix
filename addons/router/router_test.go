@@ -49,36 +49,39 @@ func TestAddonLoadsTheRouterAndHtmxOnce(t *testing.T) {
 	}
 }
 
-// An outlet carries its name and takes no box, so it leaves its children's
-// layout alone.
-func TestOutletIsNamedAndTakesNoBox(t *testing.T) {
-	page := generate(t, func() components.IsComponent {
-		return router.Outlet("page", element.Text("inside"))
-	}, router.Addon())
-	if !strings.Contains(page, "data-router-outlet=page") {
-		t.Errorf("the outlet has no name:\n%s", page)
+// Each mark writes the attribute router.js reads, on the component's own
+// element, and the shortcuts write what their option does.
+func TestMarksSetTheAttributesTheScriptReads(t *testing.T) {
+	link := func() *element.HtmlElement {
+		return element.A(element.Text("Button")).Href("/components/button/").Element()
 	}
-	if !strings.Contains(page, "display:contents") {
-		t.Errorf("the outlet takes a box of its own:\n%s", page)
+	for want, navigation := range map[string]*router.Navigation{
+		`data-router-outlet="page"`:       router.Router(element.Div()).Outlet("page"),
+		`data-router-current="page"`:      router.Router(link()).CurrentPage(),
+		`data-router-current="section"`:   router.Router(link()).Current(router.CurrentSection),
+		`data-router-preload="sight"`:     router.Router(link()).PreloadOnSight(),
+		`data-router-preload="never"`:     router.Router(element.Nav()).Preload(router.PreloadNever),
+		`data-router="off"`:               router.Router(element.Div()).NoRouting(),
+		`data-router-transition="mascot"`: router.Router(element.Img()).TransitionName("mascot"),
+	} {
+		if rendered := navigation.Render(); !strings.Contains(rendered, want) {
+			t.Errorf("want %s in %s", want, rendered)
+		}
 	}
 }
 
-// Links that follow the page, and regions the router leaves alone, carry
-// the attributes router.js reads.
-func TestMarkersSetTheAttributesTheScriptReads(t *testing.T) {
-	page := element.A(element.Text("Button")).Href("/components/button/").Element()
-	router.CurrentPage(page)
-	section := element.A(element.Text("Components")).Href("/components/").Element()
-	router.CurrentSection(section)
-	region := element.Div().Element()
-	router.Off(region)
-	for want, rendered := range map[string]string{
-		`data-router-current="page"`:    page.Render(),
-		`data-router-current="section"`: section.Render(),
-		`data-router="off"`:             region.Render(),
-	} {
-		if !strings.Contains(rendered, want) {
-			t.Errorf("want %s in %s", want, rendered)
+// The addon writes its settings as meta tags for router.js: when links
+// preload, and whether swaps animate.
+func TestAddonWritesItsSettings(t *testing.T) {
+	text := func() components.IsComponent { return element.Text("hello") }
+	plain := generate(t, text, router.Addon())
+	if !strings.Contains(plain, `<meta name=gomix-router-preload content="intent">`) || strings.Contains(plain, "gomix-router-transitions") {
+		t.Errorf("default settings: got %s", plain)
+	}
+	chosen := generate(t, text, router.Addon(router.DefaultPreload(router.PreloadNever), router.ViewTransitions()))
+	for _, want := range []string{`<meta name=gomix-router-preload content="never">`, `<meta name=gomix-router-transitions content="on">`} {
+		if !strings.Contains(chosen, want) {
+			t.Errorf("want %s in %s", want, chosen)
 		}
 	}
 }
