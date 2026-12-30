@@ -1,4 +1,4 @@
-package stat
+package statistic
 
 // Words that tell assistive technology which way a value moved.
 const (

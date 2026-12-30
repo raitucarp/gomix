@@ -1,6 +1,6 @@
-package stat
+package statistic
 
-// Size is a stat size.
+// Size is a statistic size.
 type Size string
 
 const (

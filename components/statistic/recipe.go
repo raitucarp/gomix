@@ -1,7 +1,7 @@
-package stat
+package statistic
 
-// recipe is the stat's default look. Apps can extend it.
-var recipe = NewRecipe("stat",
+// recipe is the statistic's default look. Apps can extend it.
+var recipe = NewRecipe("statistic",
 	RecipeBase(
 		RootStyle(Flex(), FlexCol(), Gap(1), Relative(), Grow(), M(0)),
 		PartStyle(partLabel, Flex(), ItemsCenter(), Gap(1), TextColor(TokenFgMuted), TextSm()),

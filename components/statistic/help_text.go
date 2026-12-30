@@ -1,12 +1,12 @@
-package stat
+package statistic
 
-// HelpTextComponent is the context under a stat's value, such as the
+// HelpTextComponent is the context under a statistic's value, such as the
 // period it covers or how it changed.
 type HelpTextComponent struct {
 	element *HtmlElement
 }
 
-// HelpText renders the context under a stat's value.
+// HelpText renders the context under a statistic's value.
 func HelpText(children ...IsComponent) *HelpTextComponent {
 	element := Div().Element()
 	element.ChangeTagName("dd")

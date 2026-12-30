@@ -1,4 +1,4 @@
-package stat
+package statistic
 
 import (
 	"strings"
@@ -35,15 +35,15 @@ func TestValueFormats(t *testing.T) {
 	}
 }
 
-func TestStatIsADescriptionList(t *testing.T) {
+func TestStatisticIsADescriptionList(t *testing.T) {
 	html := Root(
 		Label(Text("Revenue")),
 		Value(935.4).Currency("USD"),
 		HelpText(UpIndicator(Text("12%")), Text(" since last month")),
 	).Element().Render()
-	for _, want := range []string{"<dl", `class="gomix-stat"`, "<dt", ">Revenue</dt>", "<dd", "$935.40", `data-part="help-text"`, `data-palette="green"`, `data-glyph="trend-up"`, "Increased by"} {
+	for _, want := range []string{"<dl", `class="gomix-statistic"`, "<dt", ">Revenue</dt>", "<dd", "$935.40", `data-part="help-text"`, `data-palette="green"`, `data-glyph="trend-up"`, "Increased by"} {
 		if !strings.Contains(html, want) {
-			t.Errorf("stat lacks %s:\n%s", want, html)
+			t.Errorf("statistic lacks %s:\n%s", want, html)
 		}
 	}
 }
@@ -80,7 +80,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 
 func TestGroup(t *testing.T) {
 	html := Group(Root(Label(Text("A"))), Root(Label(Text("B")))).Element().Render()
-	if !strings.Contains(html, `class="gomix-stat-group"`) || strings.Count(html, `class="gomix-stat"`) != 2 {
+	if !strings.Contains(html, `class="gomix-statistic-group"`) || strings.Count(html, `class="gomix-statistic"`) != 2 {
 		t.Errorf("group:\n%s", html)
 	}
 }
@@ -89,7 +89,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	assertValidRecipe(t, recipe.CSS(ThemeDefault))
 	assertValidRecipe(t, groupRecipe.CSS(ThemeDefault))
 	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, want := range []string{".gomix-stat__value-text", `[data-size="lg"]`, "tabular-nums"} {
+	for _, want := range []string{".gomix-statistic__value-text", `[data-size="lg"]`, "tabular-nums"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
