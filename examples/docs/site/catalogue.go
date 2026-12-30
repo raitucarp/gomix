@@ -22,7 +22,7 @@ var Catalogue = []CatalogueCategory{
 	{"Data display", []string{"Badge", "Tag", "Avatar", "Card", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Stat", "Table", "Timeline"}},
 	{"Date and time", []string{"DateInput", "DatePicker", "Calendar"}},
 	{"Formatting", []string{"FormatNumber", "FormatByte", "FormatDate"}},
-	{"Utilities", []string{"Checkmark", "Radiomark", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
+	{"Utilities", []string{"CheckboxIndicator", "Radiomark", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
 }
 
 // cataloguePosition orders component pages by their place in Catalogue.

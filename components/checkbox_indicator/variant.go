@@ -1,6 +1,6 @@
-package checkmark
+package checkbox_indicator
 
-// Variant is the look of a checkmark.
+// Variant is the look of a checkbox indicator.
 type Variant string
 
 const (

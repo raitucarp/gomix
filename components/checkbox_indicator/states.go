@@ -1,8 +1,8 @@
-package checkmark
+package checkbox_indicator
 
 import "strings"
 
-// The selectors of the checkmark's states: its own data-state or
+// The selectors of the checkbox indicator's states: its own data-state or
 // data-disabled, or the state of a native checkbox right before it.
 var (
 	checkedSelectors       = []string{`[data-state="checked"]`, `:checked:not(:indeterminate) + *`}
@@ -13,19 +13,19 @@ var (
 	focusSelectors = []string{`:focus-visible + *`}
 )
 
-// whenIn applies props to the checkmark while it matches any of
+// whenIn applies props to the checkbox indicator while it matches any of
 // selectors.
 func whenIn(selectors []string, props ...ApplyProp) ApplyProp {
 	return Is(append([]ApplyProp{SelectorParam(strings.Join(selectors, ", "))}, props...)...)
 }
 
-// whenMarked applies props to the checkmark while it is checked or
+// whenMarked applies props to the checkbox indicator while it is checked or
 // indeterminate.
 func whenMarked(props ...ApplyProp) ApplyProp {
 	return whenIn(append(append([]string{}, checkedSelectors...), indeterminateSelectors...), props...)
 }
 
-// whenParentIn applies props to a part while the checkmark holding it
+// whenParentIn applies props to a part while the checkbox indicator holding it
 // matches any of selectors.
 func whenParentIn(selectors []string, props ...ApplyProp) ApplyProp {
 	children := make([]string, len(selectors))

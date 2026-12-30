@@ -60,8 +60,8 @@ func themeScopeSample(title string) IsComponent {
 	return Div(
 		Strong(Text(title)),
 		Div(
-			Checkmark().Checked(),
-			Checkmark().Checked().VariantSubtle(),
+			CheckboxIndicator().Checked(),
+			CheckboxIndicator().Checked().VariantSubtle(),
 			Radiomark().Checked(),
 			HtmlInput().Type(CheckboxInputType).Checked(),
 		).Element().Style(CssFlex(), ItemsCenter(), Gap(3)),
