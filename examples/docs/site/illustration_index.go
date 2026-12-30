@@ -12,12 +12,17 @@ type illustrationTile struct {
 	Row    int    `json:"row"`
 }
 
-// illustrationIndex is every picture of the site: the grid all sheets share
-// and, by page path, the tile that illustrates the page.
+// illustrationIndex is every picture of the site: the grid all sheets share,
+// by page path the tile that illustrates the page, and the sheets that also
+// come redrawn for dark mode.
 type illustrationIndex struct {
 	Columns int                         `json:"columns"`
 	Rows    int                         `json:"rows"`
 	Tiles   map[string]illustrationTile `json:"tiles"`
+	// Dark lists the sheets redrawn for dark mode, each served under its
+	// name and DarkSuffix with every picture in the same place.
+	Dark       []string `json:"dark"`
+	DarkSuffix string   `json:"darkSuffix"`
 }
 
 // illustrationsFolder is where the sheets and their index are served, and
