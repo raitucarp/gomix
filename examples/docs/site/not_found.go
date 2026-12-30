@@ -4,7 +4,7 @@ package site
 func notFound(*Page) IsComponent {
 	var cards []IsComponent
 	for _, section := range sections {
-		cards = append(cards, galleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
+		cards = append(cards, GalleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
 	}
 	return Div(
 		header(Pages(), DocumentationPage{SourceFile: "site/not_found.go"}),
@@ -15,7 +15,7 @@ func notFound(*Page) IsComponent {
 				P(Text("There is no page at this address. It may have moved when the site was rebuilt; one of these sections will get you back on track.")).Element().Style(notFoundLeadStyle...),
 				Button(Icon(LuArrowLeft()), Text("Back to the home page")).AsLink("/").VariantSolid(),
 			).Element().Style(notFoundHeroStyle...)).BackdropAurora(),
-			Div(gallery(cards...)).Element().Style(notFoundGalleryStyle...),
+			Div(Gallery(cards...)).Element().Style(notFoundGalleryStyle...),
 		).Element().Id(mainContentId),
 		footer(Pages()),
 	)

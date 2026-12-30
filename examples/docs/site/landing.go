@@ -134,12 +134,12 @@ func landingFeatures() IsComponent {
 func landingSections() IsComponent {
 	var cards []IsComponent
 	for _, section := range sections {
-		cards = append(cards, galleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
+		cards = append(cards, GalleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
 	}
 	return landingBand(
 		"Find your way around.",
 		"Start with the basics, go deep with a guide, build a whole app in a tutorial, or look anything up.",
-		Motion(gallery(cards...)).EntranceRise().Stagger(60),
+		Motion(Gallery(cards...)).EntranceRise().Stagger(60),
 	)
 }
 
