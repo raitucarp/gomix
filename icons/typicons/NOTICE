@@ -1,0 +1,20 @@
+Typicons
+========
+
+This directory embeds SVG icons from a third-party project.
+
+Project:   Typicons
+Source:    https://github.com/stephenhutchings/typicons.font (version 2.1.2)
+Website:   http://s-ings.com/typicons
+Copyright: Stephen Hutchings
+License:   Artwork: CC BY-SA 4.0 (SPDX: CC-BY-SA-4.0); font files: SIL OFL 1.1. See LICENSE
+
+Attribution (CC BY-SA 4.0, section 3(a)):
+
+  Icons: Typicons by Stephen Hutchings (http://s-ings.com/typicons),
+  licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+The SVG files are unmodified copies of upstream src/svg/.
+
+ShareAlike: if you modify these icons and share the result, the modified icons
+must be licensed under CC BY-SA 4.0 (or a compatible license).

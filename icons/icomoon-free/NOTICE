@@ -1,0 +1,18 @@
+IcoMoon Free
+============
+
+This directory embeds SVG icons from a third-party project.
+
+Project: IcoMoon Free
+Source:  https://github.com/Keyamoon/IcoMoon-Free (commit d85f38e)
+Website: https://icomoon.io
+Author:  Keyamoon
+License: CC BY 4.0 or GPL (upstream offers either); gomix uses CC BY 4.0 (SPDX: CC-BY-4.0)
+
+Attribution (CC BY 4.0, section 3(a)):
+
+  Icons: IcoMoon Free by Keyamoon (https://icomoon.io,
+  https://github.com/Keyamoon/IcoMoon-Free), licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/).
+
+The SVG files are unmodified copies of upstream SVG/.

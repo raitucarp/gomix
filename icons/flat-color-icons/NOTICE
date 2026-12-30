@@ -1,0 +1,14 @@
+Flat Color Icons
+================
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Flat Color Icons by Icons8
+Source:  https://github.com/icons8/flat-color-icons (version 1.0.2)
+Author:  Icons8
+License: MIT or the Icons8 "Good Boy License" (package.json: "MIT OR Good-Boy"); see LICENSE
+
+Upstream LICENSE.md (reproduced verbatim in LICENSE) offers the icons under
+either the MIT License or the Good Boy License, but does not include the MIT
+License text or a copyright line. The SVG files are unmodified copies of
+upstream svg/.

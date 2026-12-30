@@ -1,0 +1,18 @@
+css.gg
+======
+
+This directory embeds SVG icons from a third-party project.
+
+Project:   css.gg
+Source:    https://github.com/astrit/css.gg (tag 2.1.1)
+Author:    Astrit
+Copyright: (c) 2019 css.gg
+License:   MIT (SPDX: MIT), as published with release 2.1.1; see LICENSE
+
+All 704 SVG files in this directory are byte-identical to icons/svg/ at
+upstream tag 2.1.1, which was released under the MIT License (LICENSE).
+
+Upstream states that versions from 2.1.2 onward are governed by a different,
+restrictive license agreement (non-commercial use only, no derivative works;
+see https://github.com/astrit/css.gg/blob/main/LICENSE.md). Do not replace
+these files with icons from a later upstream version without a legal review.

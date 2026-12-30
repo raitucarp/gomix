@@ -1,0 +1,13 @@
+Themify Icons
+=============
+
+This directory embeds SVG icons from a third-party project.
+
+Project: Themify Icons by Themify
+Source:  https://github.com/lykmapipo/themify-icons (mirror of https://themify.me/themify-icons)
+License: SIL OFL 1.1 for the font (SPDX: OFL-1.1), per upstream README; see LICENSE
+
+Upstream states the license of the icon font (SIL OFL 1.1) and of the code
+(MIT) but does not state a license for the SVG files separately; the SVGs are
+the same glyphs as the font. Brand icons are copyright/trademarks of their
+respective owners.
