@@ -1,0 +1,24 @@
+@layer gomix.recipes {
+  [data-three-scene] {
+    position: relative;
+    height: var(--gomix-three-height, 420px);
+    min-width: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+
+    > canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    &[data-three-controls] > canvas {
+      cursor: grab;
+    }
+
+    &[data-three-controls] > canvas:active {
+      cursor: grabbing;
+    }
+  }
+}
