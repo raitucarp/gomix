@@ -1,9 +1,9 @@
 package site
 
-// galleryCard is a card of a gallery: the page's picture, the title and a
+// GalleryCard is a card of a gallery: the page's picture, the title and a
 // summary, linking to the page. A page with no picture yet shows its icon
 // on a blend of hues instead.
-func galleryCard(title string, summary string, address LocationPath, icon IsComponent, blend MotionBlend) IsComponent {
+func GalleryCard(title string, summary string, address LocationPath, icon IsComponent, blend MotionBlend) IsComponent {
 	card := Card(
 		CardMedia(galleryArt(address, icon, blend)),
 		cardText(CardTitle(Text(title)), CardDescription(Text(summary))),
@@ -21,8 +21,8 @@ func galleryArt(address LocationPath, icon IsComponent, blend MotionBlend) IsCom
 		BackdropMesh().Blend(blend)
 }
 
-// gallery lays cards out in as many columns as fit.
-func gallery(cards ...IsComponent) IsComponent {
+// Gallery lays cards out in as many columns as fit.
+func Gallery(cards ...IsComponent) IsComponent {
 	return SimpleGrid(cards...).MinChildWidth(Rem(15)).Gap(5)
 }
 
