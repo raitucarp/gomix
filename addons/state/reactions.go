@@ -1,65 +1,47 @@
 package state
 
 import (
-	"strings"
-
+	"github.com/raitucarp/gomix/addons/hyperscript"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 )
 
-// script is the attribute hyperscript reads its features from.
-const script = "_"
-
 // Reactions are the ways a component changes as values change. Each
 // method adds a hyperscript feature to the component's script.
 type Reactions struct {
-	element *element.HtmlElement
+	script *hyperscript.Script
 }
 
 // State returns the reactions of component.
 func State(component components.IsComponent) *Reactions {
-	return &Reactions{element: component.Element()}
+	return &Reactions{script: hyperscript.HyperScript(component)}
 }
 
 // Element returns the element the reactions belong to.
-func (reactions *Reactions) Element() *element.HtmlElement { return reactions.element }
+func (reactions *Reactions) Element() *element.HtmlElement { return reactions.script.Element() }
 
 // Component returns the element as a component, to go on styling it.
-func (reactions *Reactions) Component() *components.Comp {
-	return &components.Comp{El: reactions.element}
-}
+func (reactions *Reactions) Component() *components.Comp { return reactions.script.Component() }
 
 // Render writes the element.
-func (reactions *Reactions) Render() string { return reactions.element.Render() }
+func (reactions *Reactions) Render() string { return reactions.script.Render() }
 
-// feature adds a feature to the element's script, after those it has.
-func (reactions *Reactions) feature(feature string) *Reactions {
-	features := reactions.element.GetAttribute(script)
-	if features != "" {
-		features += "\n"
+// block adds a feature that runs commands. A feature with no commands
+// would do nothing, so none is added.
+func (reactions *Reactions) block(feature func(commands ...hyperscript.Command) hyperscript.Feature, commands []hyperscript.Command) *Reactions {
+	if !hasCommands(commands) {
+		return reactions
 	}
-	reactions.element.AddAttribute(script, features+feature)
+	reactions.script.Features(feature(commands...))
 	return reactions
 }
 
-// block adds a feature that runs changes, closed with end. A feature
-// with no changes would do nothing, so none is added.
-func (reactions *Reactions) block(opening string, changes []Change) *Reactions {
-	written := commands(changes)
-	if written == "" {
-		return reactions
-	}
-	return reactions.feature(opening + " " + written + " end")
-}
-
-// commands joins changes into hyperscript commands, run one after
-// another.
-func commands(changes []Change) string {
-	written := make([]string, 0, len(changes))
-	for _, change := range changes {
-		if change.command != "" {
-			written = append(written, change.command)
+// hasCommands is whether commands holds one that does something.
+func hasCommands(commands []hyperscript.Command) bool {
+	for _, command := range commands {
+		if command != nil && command.HyperscriptCommand() != "" {
+			return true
 		}
 	}
-	return strings.Join(written, " then ")
+	return false
 }

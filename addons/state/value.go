@@ -1,53 +1,60 @@
 package state
 
-// Expression is something a reaction reads: a value, or a fact about one,
-// such as how many items a list holds.
-type Expression interface {
-	// expression is the hyperscript that reads it.
-	expression() string
-	// display is its text as the page is first written.
+import "github.com/raitucarp/gomix/addons/hyperscript"
+
+// Value is a value kept on the page. It is a hyperscript expression, so
+// every hyperscript command and operator can read it, and a place, so
+// hyperscript's Set, Increment and the rest can write it.
+type Value interface {
+	hyperscript.Assignable
+	// start is the command that gives the value its starting value.
+	start() hyperscript.Command
+}
+
+// displayed is an expression with text to show before the page reads it.
+type displayed interface {
 	display() string
 }
 
-// Value is a value a component holds: an expression with a starting value.
-type Value interface {
-	Expression
-	// start is the hyperscript that gives the value its starting value.
-	start() string
-}
-
-// place is where a value lives and what it is called there.
+// place is where a value is kept: with the component that holds it, or
+// in the page-wide store.
 type place struct {
-	name     string
+	variable hyperscript.Place
 	pageWide bool
 }
 
-// newPlace gives a value of kind a place of its own.
-func newPlace(kind string) place {
-	return place{name: generatedName(kind)}
+// newPlace keeps a value with the component that holds it.
+func newPlace() place { return place{variable: hyperscript.DomVariable()} }
+
+// acrossPage moves the value to the page-wide store.
+func (value *place) acrossPage() {
+	value.variable = hyperscript.GlobalVariable()
+	value.pageWide = true
 }
 
-// expression reads the value: ^name on the component that holds it, and
-// $name in the page-wide store.
-func (value place) expression() string {
-	if value.pageWide {
-		return "$" + value.name
-	}
-	return "^" + value.name
+// HyperscriptExpression reads the value.
+func (value *place) HyperscriptExpression() string {
+	return value.variable.HyperscriptExpression()
 }
 
-// starting sets the value to initial. A page-wide value is set only when
-// it is not set yet, so a page the router swaps in keeps what the store
-// already holds.
-func (value place) starting(initial string) string {
-	set := "set " + value.expression() + " to " + initial
+// HyperscriptAssignable marks the value as one commands can write.
+func (value *place) HyperscriptAssignable() {}
+
+// Value is the value as a hyperscript value, for its operators, such as
+// Equals or IsGreaterThan.
+func (value *place) Value() hyperscript.Value { return value.variable.Value }
+
+// starting gives the value initial. A page-wide value keeps what the store
+// holds already, so a value outlives the page that set it.
+func (value *place) starting(initial hyperscript.Expression) hyperscript.Command {
+	set := hyperscript.Set(value.variable, initial)
 	if value.pageWide {
-		return "if " + value.expression() + " is null " + set + " end"
+		return hyperscript.If(value.variable.Equals(hyperscript.Null()), set)
 	}
 	return set
 }
 
-// set changes the value to what the hyperscript given reads.
-func (value place) set(to string) Change {
-	return Change{command: "set " + value.expression() + " to " + to}
+// set writes to into the value.
+func (value *place) set(to hyperscript.Expression) hyperscript.Command {
+	return hyperscript.Set(value.variable, to)
 }

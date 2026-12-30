@@ -1,7 +1,11 @@
 package state
 
-// OnChange makes changes each time what watched reads changes, such as
-// saving a list as items are added.
-func (reactions *Reactions) OnChange(watched Expression, changes ...Change) *Reactions {
-	return reactions.block("when "+watched.expression()+" changes", changes)
+import "github.com/raitucarp/gomix/addons/hyperscript"
+
+// OnChange runs commands whenever watched changes, with hyperscript.It as
+// its new value.
+func (reactions *Reactions) OnChange(watched hyperscript.Expression, commands ...hyperscript.Command) *Reactions {
+	return reactions.block(func(commands ...hyperscript.Command) hyperscript.Feature {
+		return hyperscript.When(watched, commands...)
+	}, commands)
 }

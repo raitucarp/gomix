@@ -37,10 +37,11 @@
 // runs them when one value changes, Binds keeps a form control and a value
 // in step both ways, and OnStart runs changes once, as the element starts.
 //
-// Events, elements and attributes are Go values too: Event declares an
-// event of the page's own for Send and On, Element points a command at a
-// component, and SetAttribute takes an Attribute constant such as
-// AriaExpanded.
+// Values are hyperscript expressions and places, so every command and
+// operator of the hyperscript addon works with them: Send an event made
+// with hyperscript.NewEvent, Set an attribute named by a constant such as
+// hyperscript.AttributeAriaExpanded, or compare a value with Equals. No
+// name of an event, element or attribute is typed as text.
 //
 // Addon loads hyperscript and starts the reactions of content the router
 // swaps in.

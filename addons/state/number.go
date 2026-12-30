@@ -1,45 +1,50 @@
 package state
 
-import "strconv"
+import (
+	"strconv"
 
-// NumberValue is a number a component holds.
+	"github.com/raitucarp/gomix/addons/hyperscript"
+)
+
+// NumberValue is a number kept on the page.
 type NumberValue struct {
 	place
 	initial float64
 }
 
-// Number declares a number, starting at initial.
+// Number keeps a number on the page, starting at initial.
 func Number(initial float64) *NumberValue {
-	return &NumberValue{place: newPlace("Number"), initial: initial}
+	return &NumberValue{place: newPlace(), initial: initial}
 }
 
-// AcrossPage puts the number in the page-wide store.
+// AcrossPage keeps the number in the page-wide store.
 func (number *NumberValue) AcrossPage() *NumberValue {
-	number.pageWide = true
+	number.acrossPage()
 	return number
 }
 
 // Add adds amount to the number.
-func (number *NumberValue) Add(amount float64) Change {
-	return Change{command: "increment " + number.expression() + " by " + formatNumber(amount)}
+func (number *NumberValue) Add(amount float64) hyperscript.Command {
+	return hyperscript.Increment(number).By(hyperscript.Number(amount))
 }
 
 // Subtract takes amount from the number.
-func (number *NumberValue) Subtract(amount float64) Change {
-	return Change{command: "decrement " + number.expression() + " by " + formatNumber(amount)}
+func (number *NumberValue) Subtract(amount float64) hyperscript.Command {
+	return hyperscript.Decrement(number).By(hyperscript.Number(amount))
 }
 
-// Set makes the number to.
-func (number *NumberValue) Set(to float64) Change { return number.set(formatNumber(to)) }
+// Set gives the number a new value.
+func (number *NumberValue) Set(to float64) hyperscript.Command {
+	return number.set(hyperscript.Number(to))
+}
 
-// Reset brings the number back to where it started.
-func (number *NumberValue) Reset() Change { return number.Set(number.initial) }
+// Reset gives the number its starting value again.
+func (number *NumberValue) Reset() hyperscript.Command { return number.Set(number.initial) }
 
-func (number *NumberValue) start() string   { return number.starting(formatNumber(number.initial)) }
-func (number *NumberValue) display() string { return formatNumber(number.initial) }
+func (number *NumberValue) start() hyperscript.Command {
+	return number.starting(hyperscript.Number(number.initial))
+}
 
-// formatNumber writes a number as briefly as it can be read back: 3, not
-// 3.000000.
-func formatNumber(number float64) string {
-	return strconv.FormatFloat(number, 'f', -1, 64)
+func (number *NumberValue) display() string {
+	return strconv.FormatFloat(number.initial, 'f', -1, 64)
 }
