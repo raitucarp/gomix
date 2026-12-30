@@ -1,6 +1,7 @@
 // Links each element's stylesheet, named by its data-lazy-stylesheet
 // attribute, once the element comes near the viewport, so a page of many
-// fonts downloads only those the reader scrolls to.
+// fonts downloads only those the reader scrolls to. It starts again on
+// each part of the page the router swaps in.
 (() => {
   const linked = new Set();
 
@@ -15,8 +16,9 @@
     document.head.append(element);
   };
 
-  const start = () => {
-    const elements = document.querySelectorAll("[data-lazy-stylesheet]");
+  const start = (event) => {
+    const root = event?.type === "gomix:navigated" ? event.target : document;
+    const elements = root.querySelectorAll("[data-lazy-stylesheet]");
     if (elements.length === 0) {
       return;
     }
@@ -47,4 +49,5 @@
   } else {
     start();
   }
+  document.addEventListener("gomix:navigated", start);
 })();
