@@ -2,8 +2,9 @@ package site
 
 import "strconv"
 
-// landing is the home page: what gomix is, what it looks like, and the
-// way into each part of the site.
+// landing is the home page: what gomix is, the code that proves it beside
+// what that code renders, and where to go next. Nothing on it waits for a
+// scroll to appear, and nothing moves on its own.
 func landing(*Page) IsComponent {
 	pages := Pages()
 	return Div(
@@ -11,35 +12,39 @@ func landing(*Page) IsComponent {
 		header(pages, DocumentationPage{SourceFile: "site/landing.go"}),
 		Main(
 			landingHero(),
-			landingNumbers(),
-			landingShowcase(),
-			landingFeatures(),
-			landingSections(),
-			landingInvitation(),
+			landingProofs(),
+			landingStarts(),
 		).Element().Id(mainContentId),
 		footer(pages),
 	)
 }
 
-// landingHero is the top of the home page.
+// landingHero is the top of the home page: the promise and the way in on
+// one side, a component and what it renders on the other.
 func landingHero() IsComponent {
-	return Motion(Section(
+	return Section(
 		Div(
-			Motion(Badge(Icon(LuSparkles()).SizeSm(), Text("Early development: APIs still change")).VariantSurface()).EntranceFade(),
-			Motion(H1(
-				Text("Build the web in "),
-				Motion(Span(Text("pure Go"))).TextShimmer(),
-				Text("."),
-			)).EntranceRise().Delay(80).Element().Style(heroTitleStyle...),
-			Motion(P(Text("Typed HTML, utility styles, themes with dark mode and more than a hundred components, rendered on the server or generated as a static site. No templates, no JavaScript build step."))).
-				EntranceRise().Delay(160).Element().Style(heroLeadStyle...),
-			Motion(Div(
-				Button(Text("Get started"), Icon(LuArrowRight())).AsLink(string(GettingStarted.Path)).VariantSolid().SizeLg(),
-				Button(Icon(LuBlocks()), Text("Browse components")).AsLink(string(Components.Path)).VariantOutline().SizeLg(),
-			)).EntranceRise().Delay(240).Element().Style(heroActionsStyle...),
-			Motion(installCommand()).EntranceRise().Delay(320),
+			Div(
+				Badge(Icon(LuSparkles()).SizeSm(), Text("Early development: APIs still change")).VariantSurface(),
+				H1(
+					Text("Build the web in "),
+					Motion(Span(Text("pure Go"))).TextGradient(),
+					Text("."),
+				).Element().Style(heroTitleStyle...),
+				P(Text("Typed HTML, utility styles, themes with dark mode and "+strconv.Itoa(catalogueSize())+" components, rendered on the server or generated as a static site. No templates, no JavaScript build step.")).
+					Element().Style(heroLeadStyle...),
+				Div(
+					Button(Text("Get started"), Icon(LuArrowRight())).AsLink(string(GettingStarted.Path)).VariantSolid().SizeLg(),
+					Button(Icon(LuBlocks()), Text("Browse components")).AsLink(string(Components.Path)).VariantOutline().SizeLg(),
+				).Element().Style(heroActionsStyle...),
+				installCommand(),
+			).Element().Style(heroWordsStyle...),
+			Div(
+				codeWindow("bread.go", landingCard, HighlightLanguageGo).Style(Mb(0)),
+				Div(showcaseCard()).Element().Style(heroResultStyle...),
+			).Element().Style(heroProofStyle...),
 		).Element().Style(heroInnerStyle...),
-	).Element().Style(heroStyle...)).BackdropAurora()
+	).Element().Style(heroStyle...)
 }
 
 // installCommand shows the command that adds gomix to a module, with a
@@ -52,141 +57,121 @@ func installCommand() IsComponent {
 	).Element().Style(installStyle...)
 }
 
-// landingNumbers sums gomix up in a few figures.
-func landingNumbers() IsComponent {
-	figures := []struct{ value, label string }{
-		{strconv.Itoa(catalogueSize()), "components"},
-		{"39", "icon sets"},
-		{"1,899", "Google Fonts"},
-		{"0", "JavaScript build steps"},
-	}
-	row := Div().Element().Style(numbersStyle...)
-	for _, figure := range figures {
-		row.Children(Div(
-			Motion(P(Text(figure.value))).TextGradient().Element().Style(numberValueStyle...),
-			P(Text(figure.label)).Element().Style(numberLabelStyle...),
-		).Element().Style(numberStyle...))
-	}
-	return Motion(row).EntrancePop().Stagger(90)
-}
-
-// landingShowcase sets a whole app beside what it renders.
-func landingShowcase() IsComponent {
-	return landingBand(
-		"Write Go. Get a page.",
-		"This is a complete app. Every element, style and component is a typed Go value, so your editor completes it and the compiler checks it.",
-		Div(
-			Motion(Div(
-				P(Text("main.go")).Element().Style(windowTitleStyle...),
-				codeListing(landingApp, HighlightLanguageGo),
-			).Element().Style(windowStyle...)).EntranceSlideFromStart(),
-			Motion(Div(
-				P(Text("localhost:3000")).Element().Style(windowTitleStyle...),
-				Div(showcaseCard()).Element().Style(showcasePreviewStyle...),
-			).Element().Style(windowStyle...)).EntranceSlideFromEnd().Delay(120),
-		).Element().Style(showcaseStyle...),
-	)
-}
-
-// showcaseCard is what the showcase app renders.
-func showcaseCard() IsComponent {
+// showcaseCard is what landingCard renders.
+func showcaseCard() *CardRootComponent {
 	return Card(
 		CardHeader(
 			CardTitle(Text("Sourdough")),
 			CardDescription(Text("Baked at six, gone by noon.")),
 		),
-		CardFooter(Button(Text("Reserve a loaf")).VariantSolid()),
+		CardFooter(
+			Button(Text("Reserve a loaf")).VariantSolid(),
+		),
 	).VariantElevated()
 }
 
-// landingFeatures lists what gomix gives an app.
-func landingFeatures() IsComponent {
-	features := []struct {
-		icon    IsComponent
-		title   string
-		summary string
-	}{
-		{LuCode(), "Typed HTML", "Every HTML element and attribute is a Go builder. Markup mistakes are compile errors, not surprises in the browser."},
-		{LuPalette(), "Utility styles", "Tailwind's utility names as Go functions. Each page gets scoped CSS holding only the rules it uses."},
-		{LuSunMoon(), "Themes and dark mode", "Radix colours, semantic tokens and palettes. Dark mode follows the reader, or a toggle, everywhere at once."},
-		{LuBlocks(), "Components", "More than a hundred accessible components, styled by recipes you can read and extend."},
-		{LuServer(), "Server or static", "Render each page on request, or generate a static site from the same code with one parameter."},
-		{LuPuzzle(), "Addons", "htmx, Alpine.js, hyperscript, syntax highlighting, motion and Google Fonts, all driven from Go."},
-	}
-	var cards []IsComponent
-	for _, feature := range features {
-		cards = append(cards, Motion(Card(
-			cardText(
-				Span(Icon(feature.icon)).Element().Style(featureIconStyle...),
-				CardTitle(Text(feature.title)),
-				CardDescription(Text(feature.summary)),
-			),
-		).VariantSubtle()).HoverGlow())
-	}
-	return landingBand(
-		"Everything a web app needs, in one language.",
-		"gomix covers the whole page, from the markup to the motion, without leaving Go.",
-		Motion(SimpleGrid(cards...).MinChildWidth(Rem(17)).Gap(5)).EntranceRise().Stagger(70),
-	)
-}
-
-// landingSections is a gallery of the site's sections.
-func landingSections() IsComponent {
-	var cards []IsComponent
-	for _, section := range sections {
-		cards = append(cards, GalleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
-	}
-	return landingBand(
-		"Find your way around.",
-		"Start with the basics, go deep with a guide, build a whole app in a tutorial, or look anything up.",
-		Motion(Gallery(cards...)).EntranceRise().Stagger(60),
-	)
-}
-
-// landingInvitation closes the home page.
-func landingInvitation() IsComponent {
-	return Div(Motion(Div(
-		Motion(H2(Text("Ready to build?"))).TextShimmer().Element().Style(invitationTitleStyle...),
-		P(Text("Install gomix, write a page and run it. The quick start takes five minutes.")).Element().Style(heroLeadStyle...),
-		Button(Text("Read the quick start"), Icon(LuArrowRight())).AsLink(string(GettingStarted.Path)+"quick-start").VariantSolid().SizeLg(),
-	).Element().Style(invitationStyle...)).BackdropSpotlight()).Element().Style(bandStyle...)
-}
-
-// landingBand is a band of the home page: a heading, a line under it and
-// its content.
-func landingBand(title string, lead string, content IsComponent) IsComponent {
+// landingProofs backs the hero's promise up: each proof is a claim, the
+// code behind it and what that code does.
+func landingProofs() IsComponent {
 	return Section(
-		Motion(H2(Text(title))).EntranceRise().Element().Style(bandTitleStyle...),
-		Motion(P(Text(lead))).EntranceRise().Delay(80).Element().Style(bandLeadStyle...),
-		content,
-	).Element().Style(bandStyle...)
+		landingProof(
+			"Typos stop at the compiler.",
+			"Every element, attribute and component is a typed Go value. Your editor completes it, and a misspelt method never reaches the browser.",
+			codeWindow("bread.go", landingTypo, HighlightLanguageGo).Style(Mb(0)),
+			codeWindow(fileNames[HighlightLanguageShell], landingTypoBuild, HighlightLanguageShell).Style(Mb(0)),
+		),
+		landingProof(
+			"Dark mode on every page, or on any part of one.",
+			"Pages follow the reader's colour scheme, or the toggle at the top. A theme scope pins a scheme or a palette to part of a page, like the two cards here.",
+			codeWindow("schemes.go", landingSchemes, HighlightLanguageGo).Style(Mb(0)),
+			landingResult(SimpleGrid(
+				ThemeScope(showcaseCard()).
+					ColorSchemeLight().PaletteCyan().Transparent(),
+				ThemeScope(showcaseCard()).
+					ColorSchemeDark().PaletteCyan().Transparent(),
+			).MinChildWidth(Rem(14)).Gap(4)),
+		),
+		landingProof(
+			strconv.Itoa(catalogueSize())+" components, ready to use.",
+			"Accessible controls, styled by recipes you can read and extend. The ones here work: try them.",
+			codeWindow("order.go", landingOrder, HighlightLanguageGo).Style(Mb(0)),
+			landingResult(landingOrderForm()),
+		),
+	).Element().Style(proofsStyle...)
+}
+
+// landingOrderForm is what landingOrder renders.
+func landingOrderForm() IsComponent {
+	return Stack(
+		SegmentedControl(
+			SegmentedControlItem("half", Text("Half")),
+			SegmentedControlItem("whole", Text("Whole")),
+		).Name("size").Label("Size").DefaultValue("whole"),
+		Slider().Name("loaves").Label("Loaves").
+			Minimum(1).Maximum(6).DefaultValue(2).ShowValue(),
+		Switch(Text("Slice it for me")).Name("sliced"),
+		Rating().Name("score").Label("Yesterday's loaf").
+			DefaultValue(4),
+	).Gap(6)
+}
+
+// landingProof is one proof: its claim and a line under it, then the code
+// beside what it does.
+func landingProof(claim string, lead string, code IsComponent, outcome IsComponent) IsComponent {
+	return Div(
+		H2(Text(claim)).Element().Style(proofTitleStyle...),
+		P(Text(lead)).Element().Style(proofLeadStyle...),
+		Div(code, outcome).Element().Style(proofPairStyle...),
+	).Element().Style(proofStyle...)
+}
+
+// landingResult frames what a proof's code renders, the way a browser
+// would.
+func landingResult(content IsComponent) IsComponent {
+	return Div(
+		P(Text("localhost:3000")).Element().Style(resultBarStyle...),
+		Div(content).Element().Style(resultBodyStyle...),
+	).Element().Style(resultStyle...)
+}
+
+// landingStarts are the three ways in: learn, browse or look something up.
+func landingStarts() IsComponent {
+	return Section(
+		H2(Text("Where to start")).Element().Style(proofTitleStyle...),
+		P(Text("Build a first page, browse what is ready to use, or look up any function. The menu at the top has the rest.")).Element().Style(proofLeadStyle...),
+		Div(sectionCard(GettingStarted), sectionCard(Components), sectionCard(Reference)).Element().Style(startsStyle...),
+	).Element().Style(startsSectionStyle...)
+}
+
+// sectionCard is the gallery card of a section.
+func sectionCard(section SiteSection) IsComponent {
+	return GalleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section))
 }
 
 var (
-	heroStyle          = []ApplyProp{BorderB(), BorderColor(TokenEdgeFaint), OverflowHidden()}
-	heroInnerStyle     = []ApplyProp{CssFlex(), FlexCol(), ItemsCenter(), TextCenter(), Gap(6), MaxW(240), MxAuto(), Px(6), Pt(24), Pb(20), Md(Pt(32), Pb(28))}
-	heroTitleStyle     = []ApplyProp{M(0), Text5xl(), FontExtraBold(), TrackingTight(), LeadingNone(), TextBalance(), Md(Text7xl())}
-	heroLeadStyle      = []ApplyProp{M(0), MaxW(160), TextLg(), TextColor(TokenInkSoft), Leading(8), TextPretty(), Md(TextXl())}
-	heroActionsStyle   = []ApplyProp{CssFlex(), FlexWrap(), JustifyCenter(), Gap(3)}
-	installStyle       = []ApplyProp{CssFlex(), ItemsCenter(), Gap(3), Pl(4), Pr(2), Py(2), RoundedFull(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurface), FontMono(), TextSm(), ShadowSm()}
+	heroStyle        = []ApplyProp{OverflowHidden()}
+	heroInnerStyle   = []ApplyProp{CssGrid(), ItemsCenter(), Gap(12), MaxW(screenWidth), MxAuto(), Px(4), Pt(12), Pb(16), Md(Px(8)), Lg(GridCols(2), Gap(16), Pt(20), Pb(24))}
+	heroWordsStyle   = []ApplyProp{CssFlex(), FlexCol(), ItemsStart(), Gap(6), MinW(0)}
+	heroTitleStyle   = []ApplyProp{M(0), Text5xl(), FontExtraBold(), TrackingTight(), LeadingNone(), TextBalance(), Md(Text6xl())}
+	heroLeadStyle    = []ApplyProp{M(0), MaxW(140), TextLg(), TextColor(TokenInkSoft), Leading(8), TextPretty()}
+	heroActionsStyle = []ApplyProp{CssFlex(), FlexWrap(), Gap(3)}
+	heroProofStyle   = []ApplyProp{Relative(), MinW(0), Sm(Pb(24))}
+	heroResultStyle  = []ApplyProp{W(72), MaxWFull(), Mt(4), MlAuto(), Sm(Absolute(), Bottom(0), Right(0), Mt(0))}
+
+	installStyle       = []ApplyProp{CssFlex(), ItemsCenter(), Gap(3), MaxWFull(), Pl(4), Pr(2), Py(2), RoundedFull(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurface), FontMono(), TextXs(), ShadowSm(), Sm(TextSm())}
 	installPromptStyle = []ApplyProp{TextColor(TokenPaletteInk), SelectNone()}
-	installCodeStyle   = []ApplyProp{BgTransparent(), TextColor(TokenInk)}
+	installCodeStyle   = []ApplyProp{MinW(0), BgTransparent(), TextColor(TokenInk), TextXs(), WhitespaceNowrap(), Truncate(), Sm(TextSm())}
 
-	numbersStyle     = []ApplyProp{CssGrid(), GridCols(2), Gap(6), MaxW(screenWidth), MxAuto(), Px(6), Py(14), Md(GridCols(4))}
-	numberStyle      = []ApplyProp{TextCenter()}
-	numberValueStyle = []ApplyProp{M(0), Text4xl(), FontExtraBold(), TrackingTight(), Md(Text5xl())}
-	numberLabelStyle = []ApplyProp{M(0), TextSm(), TextColor(TokenInkSoft), Mt(1)}
+	proofsStyle     = []ApplyProp{CssFlex(), FlexCol(), Gap(20), MaxW(screenWidth), MxAuto(), Px(4), Py(16), BorderT(), BorderColor(TokenEdgeFaint), Md(Px(8), Py(20), Gap(24))}
+	proofStyle      = []ApplyProp{MinW(0)}
+	proofTitleStyle = []ApplyProp{M(0), Text2xl(), FontBold(), TrackingTight(), TextBalance(), Md(Text3xl())}
+	proofLeadStyle  = []ApplyProp{MaxW(160), Mt(3), Mb(8), TextLg(), TextColor(TokenInkSoft), TextPretty()}
+	proofPairStyle  = []ApplyProp{CssGrid(), Gap(6), ItemsStart(), Lg(GridCols(2))}
 
-	bandStyle      = []ApplyProp{MaxW(screenWidth), MxAuto(), Px(4), Py(16), Md(Px(8), Py(20))}
-	bandTitleStyle = []ApplyProp{M(0), Text3xl(), FontBold(), TrackingTight(), TextCenter(), TextBalance(), Md(Text4xl())}
-	bandLeadStyle  = []ApplyProp{MaxW(160), MxAuto(), Mt(3), Mb(12), TextLg(), TextColor(TokenInkSoft), TextCenter(), TextPretty()}
+	resultStyle     = []ApplyProp{CssFlex(), FlexCol(), MinW(0), RoundedXl(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurface), OverflowHidden()}
+	resultBarStyle  = []ApplyProp{M(0), Px(4), Py(2), TextXs(), FontMono(), TextColor(TokenInkFaint), BorderB(), BorderColor(TokenEdgeFaint)}
+	resultBodyStyle = []ApplyProp{Px(6), Py(8)}
 
-	showcaseStyle        = []ApplyProp{CssGrid(), Gap(6), ItemsStretch(), Lg(GridCols(2))}
-	windowStyle          = []ApplyProp{CssFlex(), FlexCol(), RoundedXl(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurfaceSoft), ShadowLg(), OverflowHidden(), MinW(0)}
-	windowTitleStyle     = []ApplyProp{Px(4), Py(2), TextXs(), FontMono(), TextColor(TokenInkFaint), BorderB(), BorderColor(TokenEdgeFaint)}
-	showcasePreviewStyle = []ApplyProp{CssFlex(), Grow(), ItemsCenter(), JustifyCenter(), Px(6), Py(12), BgColor(TokenSurface)}
-	featureIconStyle     = []ApplyProp{CssFlex(), ItemsCenter(), JustifyCenter(), W(10), H(10), RoundedLg(), Mb(2), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft)}
-
-	invitationStyle      = []ApplyProp{CssFlex(), FlexCol(), ItemsCenter(), TextCenter(), Gap(5), Px(6), Py(20), Rounded3xl(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurfaceSoft)}
-	invitationTitleStyle = []ApplyProp{M(0), Text4xl(), FontExtraBold(), TrackingTight(), Md(Text5xl())}
+	startsSectionStyle = []ApplyProp{MaxW(screenWidth), MxAuto(), Px(4), Pt(16), Pb(16), BorderT(), BorderColor(TokenEdgeFaint), Md(Px(8), Pt(20), Pb(20))}
+	startsStyle        = []ApplyProp{CssGrid(), Gap(5), Md(GridCols(3))}
 )

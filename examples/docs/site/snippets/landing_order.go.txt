@@ -1,0 +1,11 @@
+Stack(
+	SegmentedControl(
+		SegmentedControlItem("half", Text("Half")),
+		SegmentedControlItem("whole", Text("Whole")),
+	).Name("size").Label("Size").DefaultValue("whole"),
+	Slider().Name("loaves").Label("Loaves").
+		Minimum(1).Maximum(6).DefaultValue(2).ShowValue(),
+	Switch(Text("Slice it for me")).Name("sliced"),
+	Rating().Name("score").Label("Yesterday's loaf").
+		DefaultValue(4),
+).Gap(6)
