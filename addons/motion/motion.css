@@ -18,6 +18,15 @@
     --gomix-motion-ink-2: light-dark(var(--color-sky-700), var(--color-sky-dark-800));
     --gomix-motion-ink-3: light-dark(var(--color-iris-700), var(--color-iris-dark-800));
   }
+  /* Sky and mint are bright scales: their text step is 900, not 700. */
+  [data-motion-blend="lagoon"] {
+    --gomix-motion-hue-1: light-dark(var(--color-sky-400), var(--color-sky-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-teal-400), var(--color-teal-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-mint-400), var(--color-mint-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-sky-900), var(--color-sky-dark-900));
+    --gomix-motion-ink-2: light-dark(var(--color-teal-900), var(--color-teal-dark-900));
+    --gomix-motion-ink-3: light-dark(var(--color-mint-900), var(--color-mint-dark-900));
+  }
   [data-motion-blend="sunset"] {
     --gomix-motion-hue-1: light-dark(var(--color-amber-400), var(--color-amber-dark-600));
     --gomix-motion-hue-2: light-dark(var(--color-orange-400), var(--color-orange-dark-600));
@@ -31,7 +40,7 @@
     --gomix-motion-hue-2: light-dark(var(--color-teal-400), var(--color-teal-dark-600));
     --gomix-motion-hue-3: light-dark(var(--color-lime-400), var(--color-lime-dark-600));
     --gomix-motion-ink-1: light-dark(var(--color-grass-700), var(--color-grass-dark-800));
-    --gomix-motion-ink-2: light-dark(var(--color-teal-700), var(--color-teal-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-teal-900), var(--color-teal-dark-900));
     --gomix-motion-ink-3: light-dark(var(--color-lime-700), var(--color-lime-dark-800));
   }
   [data-motion-blend="berry"] {
