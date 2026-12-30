@@ -1,0 +1,44 @@
+.gomix-highlight {
+  background-color: var(--gomix-highlight-surface);
+  color: var(--gomix-highlight-ink);
+  overflow-x: auto;
+  tab-size: 4;
+}
+
+.gomix-highlight[data-transparent] {
+  background-color: transparent;
+}
+
+.gomix-highlight > code {
+  display: block;
+  min-width: max-content;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.gomix-highlight__line {
+  display: block;
+  padding-inline: 0.25rem;
+  border-inline-start: 3px solid transparent;
+}
+
+.gomix-highlight__line[data-highlighted] {
+  background-color: var(--gomix-highlight-marked);
+  border-inline-start-color: var(--gomix-highlight-marker);
+}
+
+.gomix-highlight[data-line-numbers] > code {
+  counter-reset: gomix-highlight-line;
+}
+
+.gomix-highlight[data-line-numbers] .gomix-highlight__line::before {
+  counter-increment: gomix-highlight-line;
+  content: counter(gomix-highlight-line);
+  display: inline-block;
+  min-width: 2.5ch;
+  margin-inline-end: 1.5ch;
+  text-align: end;
+  color: var(--gomix-highlight-line-number);
+  user-select: none;
+}
