@@ -116,7 +116,16 @@ func NewRecipe(name string, opts ...RecipeOption) *Recipe {
 // place of the original, so an app can tune a component's look without
 // forking it.
 func (r *Recipe) Extend(opts ...RecipeOption) *Recipe {
-	extended := &Recipe{
+	extended := r.Derive(opts...)
+	register(extended)
+	return extended
+}
+
+// Derive returns a copy of the recipe with opts applied, leaving the
+// registered recipe as it is: a design system styles a component inside
+// its own scope this way (see CSSWithin).
+func (r *Recipe) Derive(opts ...RecipeOption) *Recipe {
+	derived := &Recipe{
 		name:      r.name,
 		base:      slices.Clone(r.base),
 		variants:  slices.Clone(r.variants),
@@ -125,10 +134,9 @@ func (r *Recipe) Extend(opts ...RecipeOption) *Recipe {
 		keys:      slices.Clone(r.keys),
 	}
 	for _, opt := range opts {
-		opt(extended)
+		opt(derived)
 	}
-	register(extended)
-	return extended
+	return derived
 }
 
 // Name returns the recipe's name.
