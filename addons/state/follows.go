@@ -1,7 +1,11 @@
 package state
 
-// Follows makes changes as the component starts, and again whenever a
-// value they read changes, with no need to say which.
-func (reactions *Reactions) Follows(changes ...Change) *Reactions {
-	return reactions.block("live", changes)
+import "github.com/raitucarp/gomix/addons/hyperscript"
+
+// Follows runs commands now, and again whenever a value they read
+// changes.
+func (reactions *Reactions) Follows(commands ...hyperscript.Command) *Reactions {
+	return reactions.block(func(commands ...hyperscript.Command) hyperscript.Feature {
+		return hyperscript.Live(commands...)
+	}, commands)
 }

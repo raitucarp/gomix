@@ -1,27 +1,34 @@
 package state
 
-// TextValue is text a component holds, such as a name typed in a form.
+import "github.com/raitucarp/gomix/addons/hyperscript"
+
+// TextValue is text kept on the page.
 type TextValue struct {
 	place
 	initial string
 }
 
-// Text declares text, starting as initial.
+// Text keeps text on the page, starting as initial.
 func Text(initial string) *TextValue {
-	return &TextValue{place: newPlace("Text"), initial: initial}
+	return &TextValue{place: newPlace(), initial: initial}
 }
 
-// AcrossPage puts the text in the page-wide store.
+// AcrossPage keeps the text in the page-wide store.
 func (text *TextValue) AcrossPage() *TextValue {
-	text.pageWide = true
+	text.acrossPage()
 	return text
 }
 
-// Set makes the text to.
-func (text *TextValue) Set(to string) Change { return text.set(literal(to)) }
+// Set gives the text a new value.
+func (text *TextValue) Set(to string) hyperscript.Command {
+	return text.set(hyperscript.Words(to))
+}
 
-// Reset brings the text back to how it started.
-func (text *TextValue) Reset() Change { return text.Set(text.initial) }
+// Reset gives the text its starting value again.
+func (text *TextValue) Reset() hyperscript.Command { return text.Set(text.initial) }
 
-func (text *TextValue) start() string   { return text.starting(literal(text.initial)) }
+func (text *TextValue) start() hyperscript.Command {
+	return text.starting(hyperscript.Words(text.initial))
+}
+
 func (text *TextValue) display() string { return text.initial }

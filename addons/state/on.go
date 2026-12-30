@@ -2,23 +2,27 @@ package state
 
 import "github.com/raitucarp/gomix/addons/hyperscript"
 
-// On makes changes each time event happens on the component.
-func (reactions *Reactions) On(event Trigger, changes ...Change) *Reactions {
-	return reactions.block("on "+event.Name(), changes)
+// On runs commands each time handler's event happens: an event of the
+// browser such as hyperscript.EventKeyDown, one of your own from
+// hyperscript.NewEvent, or a hyperscript.Listen with its options.
+func (reactions *Reactions) On(handler hyperscript.Handler, commands ...hyperscript.Command) *Reactions {
+	return reactions.block(func(commands ...hyperscript.Command) hyperscript.Feature {
+		return hyperscript.On(handler, commands...)
+	}, commands)
 }
 
-// OnClick makes changes each time the component is clicked.
-func (reactions *Reactions) OnClick(changes ...Change) *Reactions {
-	return reactions.On(hyperscript.EventClick, changes...)
+// OnClick runs commands each time the component is clicked.
+func (reactions *Reactions) OnClick(commands ...hyperscript.Command) *Reactions {
+	return reactions.On(hyperscript.EventClick, commands...)
 }
 
-// OnInput makes changes each time the reader types into the component.
-func (reactions *Reactions) OnInput(changes ...Change) *Reactions {
-	return reactions.On(hyperscript.EventInput, changes...)
+// OnInput runs commands each time the reader changes the component's
+// value.
+func (reactions *Reactions) OnInput(commands ...hyperscript.Command) *Reactions {
+	return reactions.On(hyperscript.EventInput, commands...)
 }
 
-// OnSubmit makes changes each time the component, a form, is submitted.
-// Add CancelDefault to keep the browser from sending the form.
-func (reactions *Reactions) OnSubmit(changes ...Change) *Reactions {
-	return reactions.On(hyperscript.EventSubmit, changes...)
+// OnSubmit runs commands each time the component, a form, is sent.
+func (reactions *Reactions) OnSubmit(commands ...hyperscript.Command) *Reactions {
+	return reactions.On(hyperscript.EventSubmit, commands...)
 }

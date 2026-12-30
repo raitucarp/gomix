@@ -1,11 +1,16 @@
 package state
 
-// Holds gives the component values, set to their starting values as it
-// starts. A value the component holds is shared by everything inside it.
+import "github.com/raitucarp/gomix/addons/hyperscript"
+
+// Holds gives the component values: they start as the component starts,
+// and everything inside it shares them. A page-wide value keeps what the
+// store holds already.
 func (reactions *Reactions) Holds(values ...Value) *Reactions {
-	changes := make([]Change, len(values))
+	commands := make([]hyperscript.Command, len(values))
 	for index, value := range values {
-		changes[index] = Change{command: value.start()}
+		commands[index] = value.start()
 	}
-	return reactions.block("init", changes)
+	return reactions.block(func(commands ...hyperscript.Command) hyperscript.Feature {
+		return hyperscript.Init(commands...)
+	}, commands)
 }

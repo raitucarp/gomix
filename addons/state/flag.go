@@ -1,39 +1,47 @@
 package state
 
-import "strconv"
+import (
+	"strconv"
 
-// FlagValue is a yes or no a component holds, such as whether a panel is
-// open.
+	"github.com/raitucarp/gomix/addons/hyperscript"
+)
+
+// FlagValue is a yes or no kept on the page.
 type FlagValue struct {
 	place
 	initial bool
 }
 
-// Flag declares a flag, starting as initial.
+// Flag keeps a yes or no on the page, starting at initial.
 func Flag(initial bool) *FlagValue {
-	return &FlagValue{place: newPlace("Flag"), initial: initial}
+	return &FlagValue{place: newPlace(), initial: initial}
 }
 
-// AcrossPage puts the flag in the page-wide store.
+// AcrossPage keeps the flag in the page-wide store.
 func (flag *FlagValue) AcrossPage() *FlagValue {
-	flag.pageWide = true
+	flag.acrossPage()
 	return flag
 }
 
 // Toggle turns the flag over.
-func (flag *FlagValue) Toggle() Change { return flag.set("not " + flag.expression()) }
+func (flag *FlagValue) Toggle() hyperscript.Command { return flag.set(hyperscript.Not(flag)) }
 
-// Set makes the flag to.
-func (flag *FlagValue) Set(to bool) Change { return flag.set(strconv.FormatBool(to)) }
-
-// Reset brings the flag back to how it started.
-func (flag *FlagValue) Reset() Change { return flag.Set(flag.initial) }
-
-// Chooses makes one change while the flag is set and another while it is
-// not, such as showing or hiding a panel.
-func (flag *FlagValue) Chooses(whenSet Change, whenNotSet Change) Change {
-	return Change{command: "if " + flag.expression() + " " + whenSet.command + " else " + whenNotSet.command + " end"}
+// Set gives the flag a new value.
+func (flag *FlagValue) Set(to bool) hyperscript.Command {
+	return flag.set(hyperscript.Boolean(to))
 }
 
-func (flag *FlagValue) start() string   { return flag.starting(strconv.FormatBool(flag.initial)) }
+// Reset gives the flag its starting value again.
+func (flag *FlagValue) Reset() hyperscript.Command { return flag.Set(flag.initial) }
+
+// Chooses runs whenSet when the flag is set, and whenNotSet when it is
+// not.
+func (flag *FlagValue) Chooses(whenSet hyperscript.Command, whenNotSet hyperscript.Command) hyperscript.Command {
+	return hyperscript.If(flag, whenSet).Else(whenNotSet)
+}
+
+func (flag *FlagValue) start() hyperscript.Command {
+	return flag.starting(hyperscript.Boolean(flag.initial))
+}
+
 func (flag *FlagValue) display() string { return strconv.FormatBool(flag.initial) }

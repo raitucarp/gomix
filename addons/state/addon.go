@@ -24,9 +24,7 @@ func Addon() gomix.AppParam {
 				return
 			}
 			app.InstallAddon(AddonName)
-			if !app.IsAddonActivated(hyperscript.AddonName) {
-				app.Apply(scope, hyperscript.Addon())
-			}
+			app.Apply(scope, hyperscript.Addon())
 			app.Apply(scope, gomix.JavaScripts(navigated))
 		}
 	}

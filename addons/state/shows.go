@@ -1,13 +1,17 @@
 package state
 
-import "github.com/raitucarp/gomix/element"
+import (
+	"github.com/raitucarp/gomix/addons/hyperscript"
+	"github.com/raitucarp/gomix/element"
+)
 
-// Shows keeps the component's text equal to what it reads. An empty
-// component is written with the starting text, so the page shows it
-// before any script runs.
-func (reactions *Reactions) Shows(shown Expression) *Reactions {
-	if reactions.element.GetNode().FirstChild == nil {
-		reactions.element.Children(element.Text(shown.display()))
+// Shows keeps the component's text equal to shown, a value or any
+// expression that reads one. An empty component starts with the value's
+// starting text, so the page reads well before hyperscript starts.
+func (reactions *Reactions) Shows(shown hyperscript.Expression) *Reactions {
+	node := reactions.Element().GetNode()
+	if starting, hasStart := shown.(displayed); hasStart && node.FirstChild == nil {
+		reactions.Element().Children(element.Text(starting.display()))
 	}
-	return reactions.feature("live set my textContent to " + shown.expression() + " end")
+	return reactions.Follows(hyperscript.Set(hyperscript.Me().Property(hyperscript.PropertyTextContent), shown))
 }

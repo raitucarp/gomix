@@ -24,24 +24,21 @@ func expect(t *testing.T, got string, want string) {
 	}
 }
 
-// Each value, event and element gets a name of its own, made for it.
+// Each value gets a name of its own, made for it.
 func TestNamesAreMadeForEachValue(t *testing.T) {
 	first, second := Number(0), Number(0)
-	if first.expression() == second.expression() {
-		t.Errorf("two numbers share the name %s", first.expression())
+	if first.HyperscriptExpression() == second.HyperscriptExpression() {
+		t.Errorf("two numbers share the name %s", first.HyperscriptExpression())
 	}
-	if !strings.HasPrefix(first.expression(), "^gomixNumber") {
-		t.Errorf("a number should say what it is: %s", first.expression())
-	}
-	if !strings.HasPrefix(Event().Name(), "gomixEvent") {
-		t.Error("an event should say what it is")
+	if !strings.HasPrefix(first.HyperscriptExpression(), "^gomix") {
+		t.Errorf("a value of a component is a DOM-scoped variable: %s", first.HyperscriptExpression())
 	}
 }
 
 // A counter compiles to hyperscript's component-scoped variables.
 func TestACounterCompilesToComponentScope(t *testing.T) {
 	count := Number(0)
-	name := count.expression()
+	name := count.HyperscriptExpression()
 	holder := State(element.Div()).Holds(count)
 	minus := State(element.Button()).OnClick(count.Subtract(1))
 	plus := State(element.Button()).OnClick(count.Add(2.5))
@@ -51,7 +48,7 @@ func TestACounterCompilesToComponentScope(t *testing.T) {
 	expect(t, featuresOf(holder), "init set "+name+" to 0 end")
 	expect(t, featuresOf(minus), "on click decrement "+name+" by 1 end")
 	expect(t, featuresOf(plus), "on click increment "+name+" by 2.5 end")
-	expect(t, featuresOf(shown), "live set my textContent to "+name+" end")
+	expect(t, featuresOf(shown), "live set me.textContent to "+name+" end")
 	expect(t, featuresOf(reset), "on click set "+name+" to 0 then set "+name+" to 4 end")
 	if !strings.Contains(shown.Render(), ">0</output>") {
 		t.Errorf("the output should show the starting count: %s", shown.Render())
@@ -61,80 +58,79 @@ func TestACounterCompilesToComponentScope(t *testing.T) {
 // A page-wide value is set only while unset, so a swapped page keeps it.
 func TestAPageWideValueKeepsWhatTheStoreHolds(t *testing.T) {
 	theme := Text("light").AcrossPage()
-	name := theme.expression()
+	name := theme.HyperscriptExpression()
 	if !strings.HasPrefix(name, "$") {
 		t.Errorf("a page-wide value is a global: %s", name)
 	}
 	holder := State(element.Div()).Holds(theme)
-	expect(t, featuresOf(holder), `init if `+name+` is null set `+name+` to "light" end end`)
-	expect(t, theme.Set(`say "hi"`).String(), `set `+name+` to "say \"hi\""`)
+	expect(t, featuresOf(holder), `init if `+name+` is null then set `+name+` to "light" end end`)
+	expect(t, theme.Set(`say "hi"`).HyperscriptCommand(), `set `+name+` to "say \"hi\""`)
 }
 
-// Each reaction adds a feature after those the element has, and events,
-// elements and attributes are Go values.
+// Each reaction adds a feature after those the element has, and every
+// hyperscript command can change a value.
 func TestReactionsAddFeaturesInOrder(t *testing.T) {
 	open := Flag(false)
 	name := Text("Ann")
-	changed := Event()
+	changed := hyperscript.NewEvent()
 	greeting := element.Div()
+	greeting.Element().Id("greeting")
 	button := State(element.Button()).
 		Holds(open, name).
 		OnClick(open.Toggle()).
-		Follows(SetAttribute(Itself(), AriaExpanded, open)).
-		OnChange(name, Send(changed, Element(greeting))).
-		OnStart(Focus(Itself())).
-		On(hyperscript.EventKeyDown, CancelDefault()).
+		Follows(hyperscript.Set(hyperscript.Attribute(hyperscript.AttributeAriaExpanded), open)).
+		OnChange(name, hyperscript.Send(changed).To(hyperscript.Element(greeting))).
+		OnStart(hyperscript.Focus(hyperscript.Me())).
+		On(hyperscript.EventKeyDown, hyperscript.HaltEventDefault()).
 		On(changed, open.Set(true))
-	id := greeting.Element().GetAttribute("id")
-	if !strings.HasPrefix(id, "gomixElement") {
-		t.Fatalf("the greeting should be given an id: %q", id)
-	}
-	o, n, e := open.expression(), name.expression(), changed.Name()
+	o, n, e := open.HyperscriptExpression(), name.HyperscriptExpression(), changed.Name()
 	expect(t, featuresOf(button), strings.Join([]string{
 		`init set ` + o + ` to false then set ` + n + ` to "Ann" end`,
 		`on click set ` + o + ` to not ` + o + ` end`,
-		`live set @aria-expanded of me to ` + o + ` end`,
-		`when ` + n + ` changes send ` + e + ` to #{"` + id + `"} end`,
-		`init call me.focus() end`,
+		`live set @aria-expanded to ` + o + ` end`,
+		`when ` + n + ` changes send ` + e + ` to #{"greeting"} end`,
+		`init focus me end`,
 		`on keydown halt the event's default end`,
 		`on ` + e + ` set ` + o + ` to true end`,
 	}, "\n"))
 }
 
-// A component with an id of its own keeps it.
-func TestElementKeepsAnIdTheComponentHas(t *testing.T) {
-	results := element.Div()
-	results.Element().Id("results")
-	expect(t, Element(results).reference, `#{"results"}`)
-}
-
-// A reaction with no changes adds nothing.
-func TestAReactionWithNoChangesAddsNothing(t *testing.T) {
+// A reaction with no commands adds nothing.
+func TestAReactionWithNoCommandsAddsNothing(t *testing.T) {
 	expect(t, featuresOf(State(element.Button()).OnClick().Follows()), "")
 }
 
-// A flag chooses between two changes, such as showing and hiding.
-func TestAFlagChoosesBetweenChanges(t *testing.T) {
+// A flag chooses between two commands, such as showing and hiding.
+func TestAFlagChoosesBetweenCommands(t *testing.T) {
 	open := Flag(true)
-	o := open.expression()
-	panel := State(element.Div()).Follows(open.Chooses(Show(Itself()), Hide(Itself())))
-	expect(t, featuresOf(panel), "live if "+o+" remove @hidden from me else add @hidden to me end end")
+	o := open.HyperscriptExpression()
+	panel := State(element.Div()).Follows(open.Chooses(
+		hyperscript.Show(hyperscript.Me()).With(hyperscript.VisibilityHidden),
+		hyperscript.Hide(hyperscript.Me()).With(hyperscript.VisibilityHidden),
+	))
+	expect(t, featuresOf(panel), "live if "+o+" then show me with *hidden else hide me with *hidden end end")
 }
 
-// A list's items are written as JSON, and Remove takes out equal items.
-func TestAListWritesItsItemsAsJson(t *testing.T) {
+// A list's items are written as literals, and Remove takes out equal items.
+func TestAListWritesItsItemsAsLiterals(t *testing.T) {
 	type item struct {
 		Name  string  `json:"name"`
 		Price float64 `json:"price"`
 	}
 	cart := List[item]().AcrossPage()
-	c := cart.expression()
+	c := cart.HyperscriptExpression()
 	tea := item{Name: "Tea", Price: 2.5}
-	expect(t, cart.Append(tea).String(), `call `+c+`.push({"name":"Tea","price":2.5})`)
-	expect(t, cart.Remove(tea).String(), `set `+c+` to `+c+`.filter(\ held -> JSON.stringify(held) != JSON.stringify({"name":"Tea","price":2.5}))`)
-	expect(t, cart.Clear().String(), `set `+c+` to []`)
+	expect(t, cart.Append(tea).HyperscriptCommand(), `call `+c+`.push({"name": "Tea", "price": 2.5})`)
+	removed := cart.Remove(tea).HyperscriptCommand()
+	if !strings.HasPrefix(removed, `set `+c+` to `+c+`.filter(\ `) || !strings.HasSuffix(removed, ` is not JSON.stringify({"name": "Tea", "price": 2.5}))`) {
+		t.Errorf("remove should filter out equal items: %s", removed)
+	}
+	expect(t, cart.Clear().HyperscriptCommand(), `set `+c+` to []`)
 	shown := State(element.Output()).Shows(cart.Count())
-	expect(t, featuresOf(shown), "live set my textContent to "+c+".length end")
+	expect(t, featuresOf(shown), "live set me.textContent to "+c+".length end")
+	if !strings.Contains(shown.Render(), ">0</output>") {
+		t.Errorf("an empty list shows a count of 0: %s", shown.Render())
+	}
 }
 
 // A bound control starts with the value, and hyperscript keeps them in step.
@@ -143,12 +139,20 @@ func TestBindsWritesTheStartingValue(t *testing.T) {
 	agreed := Flag(true)
 	field := State(element.Input()).Binds(name)
 	box := State(element.Input()).Binds(agreed)
-	expect(t, featuresOf(field), "bind "+name.expression()+" to me")
+	expect(t, featuresOf(field), "bind "+name.HyperscriptExpression()+" to me")
 	expect(t, field.Element().GetAttribute("value"), "Ann")
-	expect(t, featuresOf(box), "bind "+agreed.expression()+" to me")
+	expect(t, featuresOf(box), "bind "+agreed.HyperscriptExpression()+" to me")
 	if !strings.Contains(box.Render(), "checked") {
 		t.Errorf("a set flag should check its box: %s", box.Render())
 	}
+}
+
+// Values work with hyperscript's operators and commands.
+func TestValuesAreHyperscriptExpressions(t *testing.T) {
+	count := Number(1)
+	c := count.HyperscriptExpression()
+	expect(t, hyperscript.Increment(count).By(hyperscript.Number(2)).HyperscriptCommand(), "increment "+c+" by 2")
+	expect(t, count.Value().IsGreaterThan(hyperscript.Number(3)).HyperscriptExpression(), c+" > 3")
 }
 
 // The addon loads hyperscript once, even when hyperscript is added too,
@@ -157,6 +161,7 @@ func TestAddonLoadsHyperscriptOnce(t *testing.T) {
 	for name, addons := range map[string][]gomix.AppParam{
 		"state alone":            {Addon()},
 		"hyperscript then state": {hyperscript.Addon(), Addon()},
+		"state then hyperscript": {Addon(), hyperscript.Addon(hyperscript.ExtensionWorker)},
 		"state twice":            {Addon(), Addon()},
 	} {
 		t.Run(name, func(t *testing.T) {
