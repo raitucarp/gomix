@@ -196,7 +196,6 @@ const (
 	PopoverSizeSm                                   = popover.SizeSm
 	PopoverSizeSmall                                = popover.SizeSmall
 	PopoverSizeXs                                   = popover.SizeXs
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

@@ -133,6 +133,7 @@ const (
 	AlpineKeySpace                                  = alpinejs.KeySpace
 	AlpineKeyTab                                    = alpinejs.KeyTab
 	AlpineKeyUp                                     = alpinejs.KeyUp
+	AlpineVersion                                   = alpinejs.Version
 	LayerOrder                                      = components.LayerOrder
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
@@ -198,7 +199,6 @@ const (
 	Upload                                          = glyph.Upload
 	User                                            = glyph.User
 	Warning                                         = glyph.Warning
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

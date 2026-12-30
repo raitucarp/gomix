@@ -836,6 +836,7 @@ const (
 	AlpineKeySpace                                  = alpinejs.KeySpace
 	AlpineKeyTab                                    = alpinejs.KeyTab
 	AlpineKeyUp                                     = alpinejs.KeyUp
+	AlpineVersion                                   = alpinejs.Version
 	GoogleFontDisplayAuto                           = googlefonts.DisplayAuto
 	GoogleFontDisplayBlock                          = googlefonts.DisplayBlock
 	GoogleFontDisplayFallback                       = googlefonts.DisplayFallback
@@ -881,6 +882,7 @@ const (
 	HtmxSyncReplace                                 = htmx.SyncReplace
 	HtmxThis                                        = htmx.This
 	HtmxTop                                         = htmx.Top
+	HtmxVersion                                     = htmx.Version
 	HyperScriptAddonName                            = hyperscript.AddonName
 	HyperScriptEventAbort                           = hyperscript.EventAbort
 	HyperScriptEventAfterPrint                      = hyperscript.EventAfterPrint
@@ -969,6 +971,7 @@ const (
 	HyperScriptEventWheel                           = hyperscript.EventWheel
 	HyperScriptTimeUnitMilliseconds                 = hyperscript.TimeUnitMilliseconds
 	HyperScriptTimeUnitSeconds                      = hyperscript.TimeUnitSeconds
+	HyperScriptVersion                              = hyperscript.Version
 	ModernNormalizeAddonName                        = modern_normalize.AddonName
 	LayerOrder                                      = components.LayerOrder
 	LayerRecipes                                    = components.LayerRecipes
@@ -2232,7 +2235,6 @@ const (
 	TreeViewSizeXs                                  = treeview.SizeXs
 	TreeViewSolid                                   = treeview.Solid
 	TreeViewSubtle                                  = treeview.Subtle
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

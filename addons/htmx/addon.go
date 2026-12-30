@@ -12,12 +12,13 @@ const AddonName = "htmx"
 // cdnUrl is where a release of htmx is loaded from, by version.
 const cdnUrl = "https://cdn.jsdelivr.net/npm/htmx.org@%s/dist/htmx.min.js"
 
-// Addon loads the given release of htmx, such as "2.0.4", on every page.
-func Addon(version string) gomix.AppParam {
+// Addon loads htmx on every page: the release given, such as "2.0.11",
+// or Version when none is.
+func Addon(version ...string) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
 		return gomix.WebScope, func(params ...any) {
 			app.InstallAddon(AddonName)
-			app.Apply(scope, gomix.Scripts(fmt.Sprintf(cdnUrl, version)))
+			app.Apply(scope, gomix.Scripts(fmt.Sprintf(cdnUrl, release(version))))
 		}
 	}
 }

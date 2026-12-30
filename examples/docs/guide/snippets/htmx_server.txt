@@ -3,7 +3,7 @@ const guidesPath = FragmentPath("/fragments/guides")
 
 func Routes() []AppParam {
 	return []AppParam{
-		WebAddons(Use(), HtmxAddon("2.0.4")),
+		WebAddons(Use(), HtmxAddon()),
 		PageAt("/", PageTitle("Guides"), PageComponent(guides)),
 		FragmentAt(guidesPath, FragmentComponent(moreGuides)),
 	}
