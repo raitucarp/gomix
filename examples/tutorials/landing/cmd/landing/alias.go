@@ -41,7 +41,6 @@ import (
 	dialog "github.com/raitucarp/gomix/components/dialog"
 	download_trigger "github.com/raitucarp/gomix/components/download_trigger"
 	drawer "github.com/raitucarp/gomix/components/drawer"
-	editable "github.com/raitucarp/gomix/components/editable"
 	em "github.com/raitucarp/gomix/components/em"
 	empty_state "github.com/raitucarp/gomix/components/empty_state"
 	field "github.com/raitucarp/gomix/components/field"
@@ -62,6 +61,7 @@ import (
 	icon "github.com/raitucarp/gomix/components/icon"
 	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
+	inline_edit "github.com/raitucarp/gomix/components/inline_edit"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
@@ -327,15 +327,6 @@ type (
 	DrawerSize                         = drawer.Size
 	DrawerTitleComponent               = drawer.TitleComponent
 	DrawerTriggerComponent             = drawer.TriggerComponent
-	EditableActivation                 = editable.Activation
-	EditableControlComponent           = editable.ControlComponent
-	EditableInputComponent             = editable.InputComponent
-	EditablePreviewComponent           = editable.PreviewComponent
-	EditableRootComponent              = editable.RootComponent
-	EditableSize                       = editable.Size
-	EditableSubmit                     = editable.Submit
-	EditableTextareaComponent          = editable.TextareaComponent
-	EditableTriggerComponent           = editable.TriggerComponent
 	EmRootComponent                    = em.RootComponent
 	EmptyStateActionsComponent         = empty_state.ActionsComponent
 	EmptyStateDescriptionComponent     = empty_state.DescriptionComponent
@@ -426,6 +417,15 @@ type (
 	ImageFit                           = image.Fit
 	ImageRootComponent                 = image.RootComponent
 	ImageShape                         = image.Shape
+	InlineEditActivation               = inline_edit.Activation
+	InlineEditControlComponent         = inline_edit.ControlComponent
+	InlineEditInputComponent           = inline_edit.InputComponent
+	InlineEditPreviewComponent         = inline_edit.PreviewComponent
+	InlineEditRootComponent            = inline_edit.RootComponent
+	InlineEditSize                     = inline_edit.Size
+	InlineEditSubmit                   = inline_edit.Submit
+	InlineEditTextareaComponent        = inline_edit.TextareaComponent
+	InlineEditTriggerComponent         = inline_edit.TriggerComponent
 	InputAddonComponent                = input.AddonComponent
 	InputEndElementComponent           = input.EndElementComponent
 	InputGroupComponent                = input.GroupComponent
@@ -1197,20 +1197,6 @@ const (
 	DrawerSizeXs                                    = drawer.SizeXs
 	DrawerVariantOutline                            = drawer.VariantOutline
 	DrawerVariantSolid                              = drawer.VariantSolid
-	EditableActivationClick                         = editable.ActivationClick
-	EditableActivationDoubleClick                   = editable.ActivationDoubleClick
-	EditableActivationFocus                         = editable.ActivationFocus
-	EditableActivationNone                          = editable.ActivationNone
-	EditableSizeLarge                               = editable.SizeLarge
-	EditableSizeLg                                  = editable.SizeLg
-	EditableSizeMd                                  = editable.SizeMd
-	EditableSizeMedium                              = editable.SizeMedium
-	EditableSizeSm                                  = editable.SizeSm
-	EditableSizeSmall                               = editable.SizeSmall
-	EditableSubmitBlur                              = editable.SubmitBlur
-	EditableSubmitBoth                              = editable.SubmitBoth
-	EditableSubmitEnter                             = editable.SubmitEnter
-	EditableSubmitNone                              = editable.SubmitNone
 	EmptyStateSizeLarge                             = empty_state.SizeLarge
 	EmptyStateSizeLg                                = empty_state.SizeLg
 	EmptyStateSizeMd                                = empty_state.SizeMd
@@ -1477,6 +1463,20 @@ const (
 	ImageShapeCircle                                = image.ShapeCircle
 	ImageShapeRounded                               = image.ShapeRounded
 	ImageShapeSquare                                = image.ShapeSquare
+	InlineEditActivationClick                       = inline_edit.ActivationClick
+	InlineEditActivationDoubleClick                 = inline_edit.ActivationDoubleClick
+	InlineEditActivationFocus                       = inline_edit.ActivationFocus
+	InlineEditActivationNone                        = inline_edit.ActivationNone
+	InlineEditSizeLarge                             = inline_edit.SizeLarge
+	InlineEditSizeLg                                = inline_edit.SizeLg
+	InlineEditSizeMd                                = inline_edit.SizeMd
+	InlineEditSizeMedium                            = inline_edit.SizeMedium
+	InlineEditSizeSm                                = inline_edit.SizeSm
+	InlineEditSizeSmall                             = inline_edit.SizeSmall
+	InlineEditSubmitBlur                            = inline_edit.SubmitBlur
+	InlineEditSubmitBoth                            = inline_edit.SubmitBoth
+	InlineEditSubmitEnter                           = inline_edit.SubmitEnter
+	InlineEditSubmitNone                            = inline_edit.SubmitNone
 	InputFlushed                                    = input.Flushed
 	InputOutline                                    = input.Outline
 	InputSizeExtraLarge                             = input.SizeExtraLarge
@@ -2787,14 +2787,6 @@ var (
 	DrawerHeader                   = drawer.Header
 	DrawerTitle                    = drawer.Title
 	DrawerTrigger                  = drawer.Trigger
-	Editable                       = editable.Root
-	EditableCancelTrigger          = editable.CancelTrigger
-	EditableControl                = editable.Control
-	EditableEditTrigger            = editable.EditTrigger
-	EditableInput                  = editable.Input
-	EditablePreview                = editable.Preview
-	EditableSubmitTrigger          = editable.SubmitTrigger
-	EditableTextarea               = editable.Textarea
 	Em                             = em.Root
 	EmptyState                     = empty_state.Root
 	EmptyStateActions              = empty_state.Actions
@@ -2847,6 +2839,14 @@ var (
 	IconGlyph                      = icon.Glyph
 	IconButton                     = icon_button.Root
 	Image                          = image.Root
+	InlineEdit                     = inline_edit.Root
+	InlineEditCancelTrigger        = inline_edit.CancelTrigger
+	InlineEditControl              = inline_edit.Control
+	InlineEditEditTrigger          = inline_edit.EditTrigger
+	InlineEditInput                = inline_edit.Input
+	InlineEditPreview              = inline_edit.Preview
+	InlineEditSubmitTrigger        = inline_edit.SubmitTrigger
+	InlineEditTextarea             = inline_edit.Textarea
 	Input                          = input.Root
 	InputAddon                     = input.Addon
 	InputEndElement                = input.EndElement
