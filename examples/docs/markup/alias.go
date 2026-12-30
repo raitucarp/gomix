@@ -47,6 +47,7 @@ import (
 	file_upload "github.com/raitucarp/gomix/components/file_upload"
 	flex "github.com/raitucarp/gomix/components/flex"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
+	form "github.com/raitucarp/gomix/components/form"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
 	formatnumber "github.com/raitucarp/gomix/components/format_number"
@@ -70,6 +71,8 @@ import (
 	marquee "github.com/raitucarp/gomix/components/marquee"
 	menu "github.com/raitucarp/gomix/components/menu"
 	meter "github.com/raitucarp/gomix/components/meter"
+	native_checkbox "github.com/raitucarp/gomix/components/native_checkbox"
+	native_radio "github.com/raitucarp/gomix/components/native_radio"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
 	number_input "github.com/raitucarp/gomix/components/number_input"
@@ -181,6 +184,7 @@ type (
 	BleedRootComponent                 = bleed.RootComponent
 	BlockquoteAlignment                = blockquote.Alignment
 	BlockquoteCaptionComponent         = blockquote.CaptionComponent
+	BlockquoteCiteComponent            = blockquote.CiteComponent
 	BlockquoteContentComponent         = blockquote.ContentComponent
 	BlockquoteIconComponent            = blockquote.IconComponent
 	BlockquoteRootComponent            = blockquote.RootComponent
@@ -366,6 +370,8 @@ type (
 	FloatingPanelStageTriggerComponent = floating_panel.StageTriggerComponent
 	FloatingPanelTitleComponent        = floating_panel.TitleComponent
 	FloatingPanelTriggerComponent      = floating_panel.TriggerComponent
+	FormMethod                         = form.Method
+	FormRootComponent                  = form.RootComponent
 	FormatByteLocale                   = formatbyte.Locale
 	FormatByteRootComponent            = formatbyte.RootComponent
 	FormatByteUnit                     = formatbyte.Unit
@@ -474,6 +480,8 @@ type (
 	MeterSize                          = meter.Size
 	MeterValueTextComponent            = meter.ValueTextComponent
 	MeterVariant                       = meter.Variant
+	NativeCheckboxRootComponent        = native_checkbox.RootComponent
+	NativeRadioRootComponent           = native_radio.RootComponent
 	NativeSelectOptionComponent        = native_select.OptionComponent
 	NativeSelectOptionGroupComponent   = native_select.OptionGroupComponent
 	NativeSelectRootComponent          = native_select.RootComponent
@@ -725,12 +733,12 @@ type (
 	Direction                          = element.Direction
 	EncType                            = element.EncType
 	FetchPriority                      = element.FetchPriority
-	FormMethod                         = element.FormMethod
 	FormRel                            = element.FormRel
 	FormTarget                         = element.FormTarget
 	HtmlButtonCommand                  = element.ButtonCommand
 	HtmlButtonType                     = element.ButtonType
 	HtmlElement                        = element.HtmlElement
+	HtmlFormMethod                     = element.FormMethod
 	HtmlInputType                      = element.InputType
 	HttpEquiv                          = element.HttpEquiv
 	IframeReferrerPolicy               = element.IframeReferrerPolicy
@@ -1254,6 +1262,9 @@ const (
 	FloatingPanelStageDefault                       = floating_panel.StageDefault
 	FloatingPanelStageMaximized                     = floating_panel.StageMaximized
 	FloatingPanelStageMinimized                     = floating_panel.StageMinimized
+	FormDialog                                      = form.Dialog
+	FormGet                                         = form.Get
+	FormPost                                        = form.Post
 	FormatByteBrazilianPortuguese                   = formatbyte.BrazilianPortuguese
 	FormatByteBritishEnglish                        = formatbyte.BritishEnglish
 	FormatByteEnglish                               = formatbyte.English
@@ -2754,6 +2765,7 @@ var (
 	Bleed                          = bleed.Root
 	Blockquote                     = blockquote.Root
 	BlockquoteCaption              = blockquote.Caption
+	BlockquoteCite                 = blockquote.Cite
 	BlockquoteContent              = blockquote.Content
 	BlockquoteIcon                 = blockquote.Icon
 	Box                            = box.Root
@@ -2879,6 +2891,7 @@ var (
 	FloatingPanelStageTrigger      = floating_panel.StageTrigger
 	FloatingPanelTitle             = floating_panel.Title
 	FloatingPanelTrigger           = floating_panel.Trigger
+	Form                           = form.Root
 	FormatByte                     = formatbyte.Root
 	FormatDate                     = formatdate.Root
 	FormatNumber                   = formatnumber.Root
@@ -2937,6 +2950,8 @@ var (
 	Meter                          = meter.Root
 	MeterLabel                     = meter.Label
 	MeterValueText                 = meter.ValueText
+	NativeCheckbox                 = native_checkbox.Root
+	NativeRadio                    = native_radio.Root
 	NativeSelect                   = native_select.Root
 	NativeSelectOption             = native_select.Option
 	NativeSelectOptionGroup        = native_select.OptionGroup
@@ -3145,7 +3160,6 @@ var (
 	FigCaption                     = element.FigCaption
 	Figure                         = element.Figure
 	Footer                         = element.Footer
-	Form                           = element.Form
 	H1                             = element.H1
 	H2                             = element.H2
 	H3                             = element.H3
@@ -3162,6 +3176,7 @@ var (
 	HtmlDataList                   = element.DataList
 	HtmlDialog                     = element.Dialog
 	HtmlEm                         = element.Em
+	HtmlForm                       = element.Form
 	HtmlFragment                   = element.Fragment
 	HtmlHead                       = element.Head
 	HtmlInput                      = element.Input

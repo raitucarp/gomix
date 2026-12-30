@@ -18,7 +18,7 @@ func signUpForm() IsComponent {
 		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 
-	return Form().Action("/elements/forms").Method(GetFormMethod).Element().Children(
+	return HtmlForm().Action("/elements/forms").Method(GetFormMethod).Element().Children(
 		Label(Text("Name")).For("signup-name"), name,
 		Label(Text("Email")).For("signup-email"), email,
 		Label(Text("Plan")).For("signup-plan"), plan,

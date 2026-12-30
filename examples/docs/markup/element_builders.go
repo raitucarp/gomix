@@ -41,7 +41,7 @@ var elementBuilders = map[string]func() any{
 	"FigCaption": func() any { return FigCaption() },
 	"Figure":     func() any { return Figure() },
 	"Footer":     func() any { return Footer() },
-	"Form":       func() any { return Form() },
+	"Form":       func() any { return HtmlForm() },
 	"Fragment":   func() any { return HtmlFragment() },
 	"H1":         func() any { return H1() },
 	"H2":         func() any { return H2() },

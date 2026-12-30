@@ -9,7 +9,7 @@ import "time"
 // subscribeForm posts its field and replaces itself with the answer,
 // disabling its button and showing #saving while the request runs.
 func subscribeForm() IsComponent {
-	form := Form().Element().Children(
+	form := HtmlForm().Element().Children(
 		HtmlInput().Name("email").Placeholder("you@example.com"),
 		HtmlButton(Text("Subscribe")),
 		Span(Text("Saving…")).Element().Id("saving").Class("htmx-indicator"),
@@ -80,7 +80,7 @@ func voteButton() IsComponent {
 // uploadForm uploads a file, which needs multipart encoding, and includes
 // the title field from outside the form.
 func uploadForm() IsComponent {
-	form := Form().Element().Children(
+	form := HtmlForm().Element().Children(
 		HtmlInput().Name("file"),
 		HtmlButton(Text("Upload")),
 	)

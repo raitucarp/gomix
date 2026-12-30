@@ -3,7 +3,7 @@ package markup
 // The examples of the form elements, one per element page.
 
 func formElement() IsComponent {
-	return Form(
+	return HtmlForm(
 		Label(Text("Email")).For("subscribe-email"),
 		HtmlInput().Type(EmailInputType).Name("email").Required().Element().Id("subscribe-email"),
 		HtmlButton(Text("Subscribe")).Type(HtmlButtonTypeSubmit),
