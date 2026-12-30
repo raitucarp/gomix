@@ -1,6 +1,9 @@
 package site
 
-import "strings"
+import (
+	"path"
+	"strings"
+)
 
 // CodeListing shows source code in a window like a text editor's: a title
 // bar with the file's name and a button that copies the code, over the
@@ -14,7 +17,20 @@ func CodeListing(source string) *HtmlElement {
 
 // CodeFile shows a file's source in a code window titled with its name.
 func CodeFile(name string, source string) *HtmlElement {
+	if language, known := fileLanguages[path.Ext(name)]; known {
+		return codeWindow(name, source, language)
+	}
 	return codeWindow(name, source, guessLanguage(source))
+}
+
+// fileLanguages are the languages of files, by extension.
+var fileLanguages = map[string]HighlightLanguage{
+	".go":   HighlightLanguageGo,
+	".md":   HighlightLanguageMarkdown,
+	".html": HighlightLanguageHtml,
+	".css":  HighlightLanguageCss,
+	".js":   HighlightLanguageJavaScript,
+	".json": HighlightLanguageJson,
 }
 
 // codeListing shows source in a language, in a window named for it.
