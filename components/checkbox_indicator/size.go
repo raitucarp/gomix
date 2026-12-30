@@ -1,6 +1,6 @@
-package checkmark
+package checkbox_indicator
 
-// Size is a checkmark size.
+// Size is a checkbox indicator size.
 type Size string
 
 const (

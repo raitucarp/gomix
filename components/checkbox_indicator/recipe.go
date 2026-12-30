@@ -1,7 +1,7 @@
-package checkmark
+package checkbox_indicator
 
-// recipe is the checkmark's default look. Apps can extend it.
-var recipe = NewRecipe("checkmark",
+// recipe is the checkbox indicator's default look. Apps can extend it.
+var recipe = NewRecipe("checkbox-indicator",
 	RecipeBase(
 		RootStyle(
 			InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),

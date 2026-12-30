@@ -1,4 +1,4 @@
-package checkmark
+package checkbox_indicator
 
 import (
 	"strings"
@@ -10,7 +10,7 @@ import (
 
 func TestRendersADecorativeBoxWithBothGlyphs(t *testing.T) {
 	html := Root().Element().Render()
-	for _, want := range []string{"<span", `class="gomix-checkmark"`, `aria-hidden="true"`, `data-state="unchecked"`,
+	for _, want := range []string{"<span", `class="gomix-checkbox-indicator"`, `aria-hidden="true"`, `data-state="unchecked"`,
 		`data-glyph="check"`, `data-glyph="minus"`, `data-part="check"`, `data-part="indeterminate"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -25,8 +25,8 @@ func TestStatesAreDataAttributes(t *testing.T) {
 		"data-disabled":              Root().Disabled(),
 		`data-filled="true"`:         Root().Filled(),
 	}
-	for want, checkmark := range cases {
-		if html := checkmark.Element().Render(); !strings.Contains(html, want) {
+	for want, indicator := range cases {
+		if html := indicator.Element().Render(); !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}

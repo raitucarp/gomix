@@ -32,7 +32,7 @@ func basicVisuallyHidden() IsComponent {
 
 func visuallyHiddenOf() IsComponent {
 	return Label(VisuallyHiddenOf(HtmlInput().Type(CheckboxInputType))).Element().
-		Children(Checkmark(), Text("The native checkbox is hidden, the checkmark draws it.")).
+		Children(CheckboxIndicator(), Text("The native checkbox is hidden, the checkbox indicator draws it.")).
 		Style(InlineFlex(), ItemsCenter(), Gap(2), CursorPointer())
 }
 
