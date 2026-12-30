@@ -1,4 +1,4 @@
-package guide
+package utility
 
 func sharedClassNames() IsComponent {
 	tag := []ApplyProp{Px(3), Py(1), RoundedMd(), BgColor(TokenSurfaceTint)}

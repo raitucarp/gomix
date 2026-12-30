@@ -30,7 +30,7 @@ func init() {
 }
 
 func basicLink() IsComponent {
-	return Link(Text("Read the styling guide")).Href("/guides/styling")
+	return Link(Text("Read about styles")).Href("/styles/")
 }
 
 func linkVariants() IsComponent {

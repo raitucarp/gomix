@@ -30,7 +30,7 @@ func htmxGuide() IsComponent {
 		Subheading("4. On a static site"),
 		Paragraph("Without a server, fetch another page of the site and keep only the part you need with hx-select. The Load more button below fetches a page of this site, picks its list by id, and replaces itself with it. ignoreTitle in hx-swap keeps the fetched page's title out of this one."),
 		Example("Load more from another page", loadMore),
-		relatedLinks(relatedLink{"Open the fetched page", htmxMorePath}),
+		RelatedLinks(RelatedLink{Title: "Open the fetched page", Path: htmxMorePath}),
 		Paragraph("Register such a page with RegisterSubpage, or any page of your own, so it is generated and served but not listed in the navigation."),
 		Subheading("5. Style what arrives"),
 		Paragraph("A page collects the styles of its elements into one stylesheet. A fragment, or a part picked from another page, arrives without that stylesheet: its elements carry their classes, and in a fragment the data-style attributes the stylesheet would be built from, but the page has no rules for them."),
@@ -41,10 +41,10 @@ func htmxGuide() IsComponent {
 			"Avoid one-off utility styles inside fragments; they work on a full page and do nothing in a fragment.",
 			"A state a recipe styles, such as disabled or expanded, keeps working on swapped content.",
 		),
-		relatedLinks(
-			relatedLink{"htmx addon", "/addons/htmx"},
-			relatedLink{"Tutorial: a dashboard that refreshes a panel from the server", "/tutorials/dashboard"},
-			relatedLink{"Recipes", "/guides/recipes"},
+		RelatedLinks(
+			RelatedLink{Title: "htmx addon", Path: "/addons/htmx"},
+			RelatedLink{Title: "Tutorial: a dashboard that refreshes a panel from the server", Path: "/tutorials/dashboard"},
+			RelatedLink{Title: "Recipes", Path: "/guides/recipes"},
 		),
 	)
 }

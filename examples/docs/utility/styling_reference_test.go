@@ -1,4 +1,4 @@
-package guide
+package utility
 
 import (
 	"go/ast"

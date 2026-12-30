@@ -2,7 +2,8 @@
 // source, so neither can drift from the code: the API reference of every
 // public gomix package (reference/packages.go) and the source of every
 // example function of the site's pages (site/example_sources.go), and the
-// files each page's Code button shows (site/page_sources.go).
+// files each page's Code button shows (site/page_sources.go), and the
+// utilities that take no argument (utility/utility_functions.go).
 package main
 
 import (
@@ -37,6 +38,14 @@ func main() {
 		log.Fatal(err)
 	}
 	if err := writeGoFile(*site+"/site/page_sources.go", emitPageSources(sources)); err != nil {
+		log.Fatal(err)
+	}
+
+	utilities, err := loadUtilityFunctions(*root, *site+"/utility/alias.go")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/utility/utility_functions.go", emitUtilityFunctions(utilities)); err != nil {
 		log.Fatal(err)
 	}
 }

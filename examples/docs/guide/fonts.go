@@ -18,7 +18,7 @@ func fonts() IsComponent {
 		Lead("Give a site its own type: pick a family from Google Fonts, load it, apply it to elements, and choose what shows when it is not there."),
 		Subheading("1. Pick a family"),
 		Paragraph("The google-fonts addon knows all 1,899 families. Browse the specimens and the catalogue on its page: for each family the catalogue gives two Go names, the loader (UseGoogleFontLora) and the style (GoogleFontLora)."),
-		relatedLinks(relatedLink{"Google Fonts: specimens and catalogue", "/addons/google-fonts"}),
+		RelatedLinks(RelatedLink{Title: "Google Fonts: specimens and catalogue", Path: "/addons/google-fonts"}),
 		Paragraph("Add the module, and include addons/google-fonts in your alias file, so both names are yours to write."),
 		Subheading("2. Load it"),
 		Paragraph("Install links the family's stylesheet on every page. Before that, the loader's methods choose what to download: fewer styles and characters mean a smaller download."),

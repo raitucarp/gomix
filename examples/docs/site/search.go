@@ -40,8 +40,8 @@ var (
 	searchTriggerStyle = []ApplyProp{
 		CssFlex(), ItemsCenter(), Gap(2), H(9), Px(3), RoundedFull(), Border(), BorderColor(TokenEdgeFaint),
 		BgColor(TokenSurfaceSoft), TextColor(TokenInkSoft), TextSm(), CursorPointer(),
-		Hover(BorderColor(TokenEdge), TextColor(TokenInk)), Xl(W(56)),
+		Hover(BorderColor(TokenEdge), TextColor(TokenInk)), TwoXl(W(56)),
 	}
-	searchLabelStyle = []ApplyProp{Hidden(), Xl(Inline()), Grow(), TextLeft()}
-	searchKeysStyle  = []ApplyProp{Hidden(), Xl(InlineFlex())}
+	searchLabelStyle = []ApplyProp{Hidden(), TwoXl(Inline()), Grow(), TextLeft()}
+	searchKeysStyle  = []ApplyProp{Hidden(), TwoXl(InlineFlex())}
 )

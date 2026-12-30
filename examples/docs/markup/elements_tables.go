@@ -1,4 +1,4 @@
-package guide
+package markup
 
 func dataTable() IsComponent {
 	cell := []ApplyProp{Px(3), Py(2), BorderB(), BorderColor(TokenEdge), TextLeft()}

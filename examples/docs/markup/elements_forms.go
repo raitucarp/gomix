@@ -1,4 +1,4 @@
-package guide
+package markup
 
 func signUpForm() IsComponent {
 	control := []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk)}
@@ -18,7 +18,7 @@ func signUpForm() IsComponent {
 		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 
-	return Form().Action("/guides/elements").Method(GetFormMethod).Element().Children(
+	return Form().Action("/elements/forms").Method(GetFormMethod).Element().Children(
 		Label(Text("Name")).For("signup-name"), name,
 		Label(Text("Email")).For("signup-email"), email,
 		Label(Text("Plan")).For("signup-plan"), plan,

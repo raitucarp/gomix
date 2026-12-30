@@ -1,4 +1,4 @@
-package guide
+package markup
 
 func elementsInCard() IsComponent {
 	return Card(
@@ -12,7 +12,7 @@ func elementsInCard() IsComponent {
 }
 
 func renderedHtml() IsComponent {
-	link := A(Text("Utility classes")).Href("/guides/styling").Element().Class("next-guide").Title("The next guide")
+	link := A(Text("Styles")).Href("/styles/").Element().Class("next-guide").Title("The next section")
 	return Div(
 		link,
 		CodeListing(link.Render()),

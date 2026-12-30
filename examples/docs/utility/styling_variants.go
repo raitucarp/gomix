@@ -1,4 +1,4 @@
-package guide
+package utility
 
 func stateVariants() IsComponent {
 	button := []ApplyProp{

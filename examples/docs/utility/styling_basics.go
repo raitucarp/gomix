@@ -1,4 +1,4 @@
-package guide
+package utility
 
 func utilityCard() IsComponent {
 	return Div(

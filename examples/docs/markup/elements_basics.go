@@ -1,4 +1,4 @@
-package guide
+package markup
 
 func firstElements() IsComponent {
 	return Div(
