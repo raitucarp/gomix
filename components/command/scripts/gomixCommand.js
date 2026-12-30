@@ -44,6 +44,11 @@ function gomixCommand(options) {
     root: {
       ":data-filtering"() { return this.text ? "" : null; },
       "@gomix-command-reset"() { this.reset(); },
+      // Commands htmx loads later are filtered by what is already typed.
+      "@htmx:after-settle"() {
+        this.filter(this.text);
+        this.first();
+      },
     },
 
     // reset empties the input and shows every command again.
@@ -57,9 +62,20 @@ function gomixCommand(options) {
 
     onChoose(e) {
       this.$dispatch("gomix-command", { value: e.dataset.value });
-      if (e.dataset.href) window.location.assign(e.dataset.href);
+      if (e.dataset.href) this.follow(e.dataset.href);
       const dialog = this.$root.closest("dialog");
       if (dialog) dialog.close();
+    },
+
+    // follow goes to address as a click on a link to it would, so a script
+    // that handles links, such as the router, handles it too.
+    follow(address) {
+      const link = document.createElement("a");
+      link.href = address;
+      link.hidden = true;
+      document.body.append(link);
+      link.click();
+      link.remove();
     },
 
     onInputKeydown(event) {
