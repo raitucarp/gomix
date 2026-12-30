@@ -17,19 +17,25 @@ function gomixFileUpload(options) {
   const o = Object.assign({ accept: [], maxFiles: 1, maxFileSize: 0, minFileSize: 0 }, options || {});
   const sizes = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
+  // root is the component's root element. Alpine finds $root from the
+  // element a handler runs on, so once a delete button has removed its own
+  // item, $root is gone; this keeps the root for the rest of that handler.
+  let root;
+
   return {
     files: [],
     dragging: false,
     previews: [],
 
     init() {
-      this.$root.setAttribute("data-enhanced", "");
+      root = this.$root;
+      root.setAttribute("data-enhanced", "");
       this.files = [...this.inputElement().files];
       this.render();
     },
 
     inputElement() {
-      return this.$root.querySelector("[data-part=input]");
+      return root.querySelector("[data-part=input]");
     },
 
     locked() {
@@ -99,10 +105,10 @@ function gomixFileUpload(options) {
       }
       this.files = kept;
       this.sync();
-      this.$root.toggleAttribute("data-invalid", rejected.length > 0);
+      root.toggleAttribute("data-invalid", rejected.length > 0);
       if (rejected.length) {
         this.announce(rejected.map(({ file, reason }) => `${file.name}: ${reason}`).join(". "));
-        this.$root.dispatchEvent(new CustomEvent("files-reject", { detail: { files: rejected }, bubbles: true }));
+        root.dispatchEvent(new CustomEvent("files-reject", { detail: { files: rejected }, bubbles: true }));
       } else {
         this.announce(`${kept.length} ${kept.length === 1 ? "file" : "files"} chosen`);
       }
@@ -131,7 +137,7 @@ function gomixFileUpload(options) {
     remove(index) {
       const [file] = this.files.splice(index, 1);
       this.sync();
-      this.$root.removeAttribute("data-invalid");
+      root.removeAttribute("data-invalid");
       if (file) this.announce(`${file.name} removed`);
       this.inputElement().focus();
     },
@@ -139,7 +145,7 @@ function gomixFileUpload(options) {
     clear() {
       this.files = [];
       this.sync();
-      this.$root.removeAttribute("data-invalid");
+      root.removeAttribute("data-invalid");
       this.announce("All files removed");
       this.inputElement().focus();
     },
@@ -150,13 +156,13 @@ function gomixFileUpload(options) {
       this.files.forEach((file) => transfer.items.add(file));
       this.inputElement().files = transfer.files;
       this.render();
-      this.$root.dispatchEvent(new CustomEvent("files-change", { detail: { files: [...this.files] }, bubbles: true }));
+      root.dispatchEvent(new CustomEvent("files-change", { detail: { files: [...this.files] }, bubbles: true }));
     },
 
     // render redraws the file list from the item template.
     render() {
-      const group = this.$root.querySelector("[data-part=item-group]");
-      const template = this.$root.querySelector("template[data-part=item-template]");
+      const group = root.querySelector("[data-part=item-group]");
+      const template = root.querySelector("template[data-part=item-template]");
       this.previews.forEach((url) => URL.revokeObjectURL(url));
       this.previews = [];
       if (!group || !template) return;
@@ -192,7 +198,7 @@ function gomixFileUpload(options) {
     },
 
     announce(message) {
-      const region = this.$root.querySelector("[data-part=live-region]");
+      const region = root.querySelector("[data-part=live-region]");
       if (region) region.textContent = message;
     },
   };
