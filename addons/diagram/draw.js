@@ -69,6 +69,10 @@
   document.addEventListener("htmx:afterSettle", (event) => {
     drawWithin(event.target instanceof Element ? event.target : document);
   });
+  // So does a page the router swapped in.
+  document.addEventListener("gomix:navigated", (event) => {
+    drawWithin(event.target instanceof Element ? event.target : document);
+  });
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-color-scheme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
 })();

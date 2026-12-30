@@ -20,4 +20,8 @@
   document.addEventListener("htmx:afterSettle", (event) => {
     typeset(event.target instanceof Element ? event.target : document);
   });
+  // So does a page the router swapped in.
+  document.addEventListener("gomix:navigated", (event) => {
+    typeset(event.target instanceof Element ? event.target : document);
+  });
 })();
