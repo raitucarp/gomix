@@ -27,6 +27,10 @@ var (
 	htmxFragmentSnippet string
 	//go:embed snippets/hyperscript_install.txt
 	hyperscriptInstallSnippet string
+	//go:embed snippets/hyperscript_definitions.txt
+	hyperscriptDefinitionsSnippet string
+	//go:embed snippets/hyperscript_compiled.txt
+	hyperscriptCompiledSnippet string
 	//go:embed snippets/normalize_install.txt
 	normalizeInstallSnippet string
 	//go:embed snippets/normalize_layers.txt

@@ -1,5 +1,6 @@
-<div _="init set ^gomixNumber1 to 0 end">
-  <button _="on click decrement ^gomixNumber1 by 1 end">−</button>
-  <span _="live set my textContent to ^gomixNumber1 end">0</span>
-  <button _="on click increment ^gomixNumber1 by 1 end">+</button>
+<div _="init set ^gomixDom3 to 0 end">
+  <button _="on click decrement ^gomixDom3 by 1 end">−</button>
+  <span _="live set me.textContent to ^gomixDom3 end">0</span>
+  <button _="on click increment ^gomixDom3 by 1 end">+</button>
+  <button _="on click set ^gomixDom3 to 0 end">Reset</button>
 </div>
