@@ -17,6 +17,21 @@
   font: inherit;
 }
 
+.gomix-highlight[data-wrap] {
+  overflow-x: visible;
+  white-space: pre-wrap;
+}
+
+.gomix-highlight[data-wrap] > code {
+  min-width: 0;
+}
+
+.gomix-highlight[data-wrap] .gomix-highlight__line {
+  overflow-wrap: anywhere;
+  padding-inline-start: calc(0.25rem + 2ch);
+  text-indent: -2ch;
+}
+
 .gomix-highlight__line {
   display: block;
   padding-inline: 0.25rem;

@@ -56,6 +56,14 @@ func (block *CodeComponent) Transparent() *CodeComponent {
 	return block
 }
 
+// Wrap breaks lines too long for the block onto the next line, so the block
+// never scrolls sideways. The continuation of a wrapped line is indented,
+// so it does not read as a line of its own.
+func (block *CodeComponent) Wrap() *CodeComponent {
+	block.pre.AddAttributeBool(wrapAttribute)
+	return block
+}
+
 // Element returns the <pre>.
 func (block *CodeComponent) Element() *element.HtmlElement { return block.pre }
 

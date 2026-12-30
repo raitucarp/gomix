@@ -20,4 +20,6 @@ const (
 	highlightedAttribute = "data-highlighted"
 	// transparentAttribute keeps the background around a block.
 	transparentAttribute = "data-transparent"
+	// wrapAttribute breaks long lines instead of scrolling sideways.
+	wrapAttribute = "data-wrap"
 )
