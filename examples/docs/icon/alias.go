@@ -796,6 +796,7 @@ type (
 	KeyBinding                         = site.KeyBinding
 	Publishable                        = site.Publishable
 	SiteSection                        = site.SiteSection
+	TemplatePage                       = site.TemplatePage
 	IconsIsIcon                        = icons.IsIcon
 	ApplyProp                          = styles.ApplyProp
 	CssStyle                           = styles.Style
@@ -3229,11 +3230,13 @@ var (
 	Reference                                           = site.Reference
 	Register                                            = site.Register
 	RegisterSubpage                                     = site.RegisterSubpage
+	RegisterTemplate                                    = site.RegisterTemplate
 	RegisterWebParameters                               = site.RegisterWebParameters
 	Routes                                              = site.Routes
 	SourceExcerpt                                       = site.SourceExcerpt
 	SourceFile                                          = site.SourceFile
 	Subheading                                          = site.Subheading
+	Templates                                           = site.Templates
 	Tutorials                                           = site.Tutorials
 	IconsCreateSvgElementByFs                           = icons.CreateSvgElementByFs
 	AiFillAccountBook                                   = ai.AiFillAccountBook

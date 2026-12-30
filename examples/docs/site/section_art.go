@@ -12,6 +12,8 @@ func sectionIcon(section SiteSection) IsComponent {
 		return LuBookOpen()
 	case Components:
 		return LuBlocks()
+	case Templates:
+		return LuLayoutTemplate()
 	case Icons:
 		return LuShapes()
 	case Addons:
@@ -27,7 +29,7 @@ func sectionBlend(section SiteSection) MotionBlend {
 		return MotionBlendOcean
 	case Tutorials:
 		return MotionBlendSunset
-	case Components:
+	case Components, Templates:
 		return MotionBlendBerry
 	case Icons:
 		return MotionBlendForest

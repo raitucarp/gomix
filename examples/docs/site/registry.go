@@ -1,6 +1,10 @@
 package site
 
-import "sort"
+import (
+	"path/filepath"
+	"runtime"
+	"sort"
+)
 
 // Publishable is anything that becomes a page: a DocumentationPage or a
 // ComponentPage.
@@ -12,7 +16,20 @@ var registered []DocumentationPage
 
 // Register adds a page to the site. Each page file calls it from init.
 func Register(page Publishable) {
-	registered = append(registered, page.documentationPage())
+	registered = append(registered, withSourceFile(page.documentationPage(), 2))
+}
+
+// withSourceFile names the file of the caller that registered a page,
+// depth frames up, as its package and file name: "addon/math.go".
+func withSourceFile(page DocumentationPage, depth int) DocumentationPage {
+	if page.SourceFile != "" {
+		return page
+	}
+	if _, path, _, found := runtime.Caller(depth); found {
+		path = filepath.ToSlash(path)
+		page.SourceFile = filepath.Base(filepath.Dir(path)) + "/" + filepath.Base(path)
+	}
+	return page
 }
 
 // Pages returns every page in navigation order: by section, then by

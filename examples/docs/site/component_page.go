@@ -67,6 +67,13 @@ func (component ComponentPage) render() IsComponent {
 	if len(component.AlsoKnownAs) > 0 {
 		blocks = append(blocks, Paragraph("Also known as "+strings.Join(component.AlsoKnownAs, ", ")+"."))
 	}
+	if play, found := playgroundFor(component); found {
+		blocks = append(blocks,
+			Subheading("Playground"),
+			Paragraph("Pick a variant, a size or a palette: the "+component.Name+" changes, and so does its code."),
+			play.view(),
+		)
+	}
 	if len(component.Examples) > 0 {
 		blocks = append(blocks, Subheading("Examples"))
 		for _, demo := range component.Examples {

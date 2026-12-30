@@ -6,7 +6,7 @@ func landing(*Page) IsComponent {
 	pages := Pages()
 	return Div(
 		skipLink(),
-		header(pages, SiteSection{}),
+		header(pages, SiteSection{}, "site/landing.go"),
 		Main(
 			landingHero(),
 			landingNumbers(),
