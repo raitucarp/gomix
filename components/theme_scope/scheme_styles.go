@@ -17,7 +17,10 @@ func init() {
 // on each scope, and every palette used inside a scope. Each scheme is an
 // @scope block that stops at scopes of the other scheme, so the innermost
 // scope wins when they nest. The rules sit in the tokens layer, after the
-// tokens components/ui writes, so they override them.
+// tokens components/ui writes, so they override them. Inside an @scope
+// block a bare selector matches only below the scope, so each palette is
+// also written for the scope itself: a scope that sets both a scheme and
+// a palette keeps its palette instead of the default.
 func schemeStyles(theme *Theme, root *html.Node) string {
 	schemes, palettes := scopesIn(root)
 	if len(schemes) == 0 {
@@ -27,7 +30,9 @@ func schemeStyles(theme *Theme, root *html.Node) string {
 	for _, scheme := range schemes {
 		rules := Rules(theme, ":scope", append([]ApplyProp{schemeProperty(scheme)}, SchemeTokens(scheme.dark())...)...)
 		for _, palette := range palettes {
-			rules = append(rules, Rules(theme, paletteSelector(palette), PaletteTokens(palette, scheme.dark())...)...)
+			tokens := PaletteTokens(palette, scheme.dark())
+			rules = append(rules, Rules(theme, ":scope"+paletteSelector(palette), tokens...)...)
+			rules = append(rules, Rules(theme, paletteSelector(palette), tokens...)...)
 		}
 		blocks.WriteString(scopeBlock(scopeSelector(scheme), scopeSelector(scheme.other()), strings.Join(rules, "")))
 	}
