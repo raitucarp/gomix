@@ -823,13 +823,17 @@ type (
 	StyleProp                          = styles.StyleProp
 	StyleVariant                       = styles.StyleVariant
 	Angle                              = value.Angle
+	ColorStopValue                     = value.ColorStopValue
 	CustomProperty                     = value.CustomProperty
 	Hexcolor                           = value.Hexcolor
 	HslaColor                          = value.HslaColor
+	LayersValue                        = value.LayersValue
+	LightDarkColorValue                = value.LightDarkColorValue
 	LiteralValue                       = value.LiteralValue
 	NumberValue[T value.Numeric]       = value.NumberValue[T]
 	Numeric                            = value.Numeric
 	PercentageValue                    = value.PercentageValue
+	RadialGradientValue                = value.RadialGradientValue
 	RatioValue                         = value.RatioValue
 	RgbaColor                          = value.RgbaColor
 	Unit[T value.Numeric]              = value.Unit[T]
@@ -3285,6 +3289,8 @@ var (
 	ExternalLink                                        = site.ExternalLink
 	FormattedMarkup                                     = site.FormattedMarkup
 	Frame                                               = site.Frame
+	Gallery                                             = site.Gallery
+	GalleryCard                                         = site.GalleryCard
 	GettingStarted                                      = site.GettingStarted
 	Guides                                              = site.Guides
 	HarbourDayImage                                     = site.HarbourDayImage
@@ -61932,6 +61938,7 @@ var (
 	ColorBurnBlend                                      = value.ColorBurnBlend
 	ColorDodgeBlend                                     = value.ColorDodgeBlend
 	ColorMix                                            = value.ColorMix
+	ColorStop                                           = value.ColorStop
 	ConicGradient                                       = value.ConicGradient
 	Cos                                                 = value.Cos
 	CubicBezier                                         = value.CubicBezier
@@ -61949,6 +61956,8 @@ var (
 	HueBlend                                            = value.HueBlend
 	Infinity                                            = value.Infinity
 	Large                                               = value.Large
+	Layers                                              = value.Layers
+	LightDarkColor                                      = value.LightDarkColor
 	LightenBlend                                        = value.LightenBlend
 	Literal                                             = value.Literal
 	LuminosityBlend                                     = value.LuminosityBlend
@@ -61963,6 +61972,7 @@ var (
 	Percent                                             = value.Percent
 	Pi                                                  = value.Pi
 	Property                                            = value.Property
+	RadialGradient                                      = value.RadialGradient
 	Radian                                              = value.Radian
 	Ratio                                               = value.Ratio
 	Rgb                                                 = value.Rgb
@@ -61971,6 +61981,7 @@ var (
 	ScreenBlend                                         = value.ScreenBlend
 	SoftLightBlend                                      = value.SoftLightBlend
 	Subtract                                            = value.Subtract
+	Transparent                                         = value.Transparent
 	Turn                                                = value.Turn
 	Url                                                 = value.Url
 	ValueBlur                                           = value.Blur
