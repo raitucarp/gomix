@@ -134,6 +134,7 @@ import (
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
 	vstack "github.com/raitucarp/gomix/components/vstack"
 	wrap "github.com/raitucarp/gomix/components/wrap"
+	design "github.com/raitucarp/gomix/design"
 	element "github.com/raitucarp/gomix/element"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
@@ -767,6 +768,11 @@ type (
 	WrapItemComponent                  = wrap.ItemComponent
 	WrapJustify                        = wrap.Justify
 	WrapRootComponent                  = wrap.RootComponent
+	DesignDefinition                   = design.Definition
+	DesignParam                        = design.Param
+	DesignRoleValue                    = design.RoleValue
+	DesignScaleStep                    = design.ScaleStep
+	DesignTextSetting                  = design.TextSetting
 	AnchorRel                          = element.AnchorRel
 	AnchorTarget                       = element.AnchorTarget
 	AreaShape                          = element.AreaShape
@@ -829,13 +835,17 @@ type (
 	ThemeUtilityClass                  = theme.UtilityClass
 	ThemeVariables                     = theme.Variables
 	Angle                              = value.Angle
+	ColorStopValue                     = value.ColorStopValue
 	CustomProperty                     = value.CustomProperty
 	Hexcolor                           = value.Hexcolor
 	HslaColor                          = value.HslaColor
+	LayersValue                        = value.LayersValue
+	LightDarkColorValue                = value.LightDarkColorValue
 	LiteralValue                       = value.LiteralValue
 	NumberValue[T value.Numeric]       = value.NumberValue[T]
 	Numeric                            = value.Numeric
 	PercentageValue                    = value.PercentageValue
+	RadialGradientValue                = value.RadialGradientValue
 	RatioValue                         = value.RatioValue
 	RgbaColor                          = value.RgbaColor
 	Unit[T value.Numeric]              = value.Unit[T]
@@ -2414,6 +2424,8 @@ const (
 	WrapEnd                                         = wrap.End
 	WrapEvenly                                      = wrap.Evenly
 	WrapStart                                       = wrap.Start
+	DesignAttribute                                 = design.Attribute
+	DesignModeAttribute                             = design.ModeAttribute
 	Alternate                                       = element.Alternate
 	AreaShapeCircle                                 = element.AreaShapeCircle
 	AreaShapeDefault                                = element.AreaShapeDefault
@@ -7220,6 +7232,33 @@ var (
 	VStack                                     = vstack.Root
 	Wrap                                       = wrap.Root
 	WrapItem                                   = wrap.Item
+	DesignBase                                 = design.Base
+	DesignColor                                = design.Color
+	DesignColorScale                           = design.ColorScale
+	DesignComponent                            = design.Component
+	DesignDarkStep                             = design.DarkStep
+	DesignDefaultPalette                       = design.DefaultPalette
+	DesignFontFamily                           = design.FontFamily
+	DesignFromScale                            = design.FromScale
+	DesignLetterSpacing                        = design.LetterSpacing
+	DesignLightDark                            = design.LightDark
+	DesignLightStep                            = design.LightStep
+	DesignLineHeight                           = design.LineHeight
+	DesignMode                                 = design.Mode
+	DesignParams                               = design.Params
+	DesignReadTokens                           = design.ReadTokens
+	DesignReadTokensFile                       = design.ReadTokensFile
+	DesignRole                                 = design.Role
+	DesignScaleColor                           = design.ScaleColor
+	DesignSetMode                              = design.SetMode
+	DesignSettings                             = design.Settings
+	DesignSystem                               = design.System
+	DesignTextStyle                            = design.TextStyle
+	DesignTokens                               = design.Tokens
+	DesignTokensFile                           = design.TokensFile
+	DesignTypography                           = design.Typography
+	DesignWeight                               = design.Weight
+	UseDesignSystem                            = design.UseDesignSystem
 	A                                          = element.A
 	Abbr                                       = element.Abbr
 	Address                                    = element.Address
@@ -13936,6 +13975,7 @@ var (
 	ColorBurnBlend                             = value.ColorBurnBlend
 	ColorDodgeBlend                            = value.ColorDodgeBlend
 	ColorMix                                   = value.ColorMix
+	ColorStop                                  = value.ColorStop
 	ConicGradient                              = value.ConicGradient
 	Cos                                        = value.Cos
 	CubicBezier                                = value.CubicBezier
@@ -13953,6 +13993,8 @@ var (
 	HueBlend                                   = value.HueBlend
 	Infinity                                   = value.Infinity
 	Large                                      = value.Large
+	Layers                                     = value.Layers
+	LightDarkColor                             = value.LightDarkColor
 	LightenBlend                               = value.LightenBlend
 	Literal                                    = value.Literal
 	LuminosityBlend                            = value.LuminosityBlend
@@ -13967,6 +14009,7 @@ var (
 	Percent                                    = value.Percent
 	Pi                                         = value.Pi
 	Property                                   = value.Property
+	RadialGradient                             = value.RadialGradient
 	Radian                                     = value.Radian
 	Ratio                                      = value.Ratio
 	Rgb                                        = value.Rgb
@@ -13975,6 +14018,7 @@ var (
 	ScreenBlend                                = value.ScreenBlend
 	SoftLightBlend                             = value.SoftLightBlend
 	Subtract                                   = value.Subtract
+	Transparent                                = value.Transparent
 	Turn                                       = value.Turn
 	Url                                        = value.Url
 	ValueBlur                                  = value.Blur

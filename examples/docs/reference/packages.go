@@ -23236,6 +23236,16 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "url.Value", Declaration: "func (u *url) Value() string", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "Url", Declaration: "func Url(uri string) *url", Documentation: nil},
 		}},
+		{File: "layers.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "LayersValue", Declaration: "type LayersValue struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayersValue is a comma-separated list of values, such as the layers of a background, the first painted on top."}}},
+			{Kind: DeclarationFunction, Name: "Layers", Declaration: "func Layers(layers ...Value) *LayersValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Layers lists values for a property that takes several, such as background-image, the first on top."}}},
+			{Kind: DeclarationMethod, Name: "LayersValue.Value", Declaration: "func (list *LayersValue) Value() string", Documentation: nil},
+		}},
+		{File: "light_dark_color.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "LightDarkColorValue", Declaration: "type LightDarkColorValue struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LightDarkColorValue is a light-dark() colour: one colour while the element's colour scheme is light, another while it is dark."}}},
+			{Kind: DeclarationFunction, Name: "LightDarkColor", Declaration: "func LightDarkColor(light Value, dark Value) *LightDarkColorValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LightDarkColor is light while the element's colour scheme is light and dark while it is dark. It follows the color-scheme property, so a page that lets its reader pick a scheme switches it too."}}},
+			{Kind: DeclarationMethod, Name: "LightDarkColorValue.Value", Declaration: "func (color *LightDarkColorValue) Value() string", Documentation: nil},
+		}},
 		{File: "operator.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "operator", Declaration: "type operator", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "operator.Value", Declaration: "func (op *operator) Value() string", Documentation: nil},
@@ -23247,6 +23257,17 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationFunction, Name: "Add", Declaration: "func Add(x1 Value, x2 Value) *operator", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "Subtract", Declaration: "func Subtract(x1 Value, x2 Value) *operator", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "Neg", Declaration: "func Neg(x1 Value) *operator", Documentation: nil},
+		}},
+		{File: "radial_gradient.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "RadialGradientValue", Declaration: "type RadialGradientValue struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RadialGradientValue is a radial-gradient() image: colours spreading from a point in an ellipse."}}},
+			{Kind: DeclarationFunction, Name: "RadialGradient", Declaration: "func RadialGradient(stops ...Value) *RadialGradientValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RadialGradient spreads its colour stops from the centre of the box to its farthest corner; Size and At change the ellipse and where it starts."}}},
+			{Kind: DeclarationMethod, Name: "RadialGradientValue.Size", Declaration: "func (gradient *RadialGradientValue) Size(width Value, height Value) *RadialGradientValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size sets the ellipse's horizontal and vertical radii."}}},
+			{Kind: DeclarationMethod, Name: "RadialGradientValue.At", Declaration: "func (gradient *RadialGradientValue) At(x Value, y Value) *RadialGradientValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "At sets the ellipse's centre, from the box's top left corner."}}},
+			{Kind: DeclarationMethod, Name: "RadialGradientValue.Value", Declaration: "func (gradient *RadialGradientValue) Value() string", Documentation: nil},
+			{Kind: DeclarationType, Name: "ColorStopValue", Declaration: "type ColorStopValue struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorStopValue is a colour stop of a gradient: a colour and where it sits along the gradient."}}},
+			{Kind: DeclarationFunction, Name: "ColorStop", Declaration: "func ColorStop(color Value, position Value) *ColorStopValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ColorStop places color at position along a gradient, such as ColorStop(Hex(\"#0EA5E9\"), Percent(40))."}}},
+			{Kind: DeclarationMethod, Name: "ColorStopValue.Value", Declaration: "func (stop *ColorStopValue) Value() string", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "Transparent", Declaration: "func Transparent() *LiteralValue", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Transparent is the transparent colour, the usual end of a gradient that fades out."}}},
 		}},
 		{File: "unit.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "Unit", Declaration: "type Unit[T Numeric] struct {\n}", Documentation: nil},
