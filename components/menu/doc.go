@@ -1,6 +1,6 @@
 // Package menu renders a list of actions or options that opens from a
-// button: Chakra UI's Menu and Open UI's menu elements, following the
-// WAI-ARIA menu button pattern.
+// button: Open UI's menu elements, following the WAI-ARIA menu button
+// pattern.
 //
 // The list is a native popover opened by its trigger through
 // popovertarget, so it closes on Escape or a click outside and returns

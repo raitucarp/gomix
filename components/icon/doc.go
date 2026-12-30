@@ -1,5 +1,5 @@
-// Package icon renders an SVG icon at a size and in a colour: Chakra UI's
-// Icon and Open UI's Icon.
+// Package icon renders an SVG icon at a size and in a colour: Open UI's
+// Icon.
 //
 // Root takes an icon from any gomix icon module (an icons.IsIcon, such as
 // LuHouse from icons/lucide or FaHouse from icons/fontawesome-6) or any

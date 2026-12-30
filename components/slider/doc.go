@@ -1,5 +1,5 @@
 // Package slider renders a control for choosing a number, or a range of
-// numbers, by dragging along a track: Chakra UI's Slider.
+// numbers, by dragging along a track.
 //
 // A single-value slider is a native range input, so it submits, takes the
 // keyboard and works without JavaScript; the behaviour script only draws

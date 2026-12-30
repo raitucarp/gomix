@@ -1,5 +1,5 @@
 // Package highlight marks the parts of a text that match a query, such as
-// a search term in its results: Chakra UI's Highlight.
+// a search term in its results.
 //
 // The matching happens on the server: the text is split around every match
 // and each match becomes a mark element, so the page needs no script.

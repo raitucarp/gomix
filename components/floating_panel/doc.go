@@ -1,6 +1,6 @@
 // Package floating_panel renders a panel that floats over the page and
 // that people can move, resize, minimize and maximize, such as a chat
-// window or an inspector: Chakra UI's FloatingPanel.
+// window or an inspector.
 //
 // The panel is a manual popover in the top layer, opened and closed by
 // its trigger through popovertarget, so it stays open while people work

@@ -1,6 +1,5 @@
 // Package listbox renders a list of options shown inline, from which the
-// user picks one or several: Chakra UI's Listbox and the WAI-ARIA listbox
-// pattern.
+// user picks one or several, following the WAI-ARIA listbox pattern.
 //
 // The list keeps focus and announces the highlighted option through
 // aria-activedescendant. Arrow keys move the highlight (in a row or a grid

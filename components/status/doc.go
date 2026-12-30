@@ -1,5 +1,5 @@
 // Package status renders a coloured dot beside a label that tells the
-// state of something, such as a server being online: Chakra UI's Status.
+// state of something, such as a server being online.
 //
 // The dot is decoration; the label carries the meaning.
 //

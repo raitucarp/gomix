@@ -1,7 +1,7 @@
 // Package toggle_tip renders a small info button that shows a short tip
-// when pressed: Chakra UI's ToggleTip, the toggletip of Open UI's popover
-// research. It looks like a tooltip but works like a popover, so it also
-// works on touch screens and the tip can be read by keyboard users.
+// when pressed: the toggletip of Open UI's popover research. It looks
+// like a tooltip but works like a popover, so it also works on touch
+// screens and the tip can be read by keyboard users.
 //
 // The tip is a native popover opened by its button through
 // popovertarget. It closes on Escape, on a click outside it or when the

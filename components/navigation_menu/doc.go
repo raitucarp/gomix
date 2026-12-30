@@ -1,6 +1,6 @@
 // Package navigationmenu renders a navigation menu: a site's main links,
-// some of them opening a panel of further links. It is Chakra UI's
-// Navigation Menu and Open UI's navigation bar.
+// some of them opening a panel of further links. It is Open UI's
+// navigation bar.
 //
 // It is a navigation landmark, not an ARIA menu. Each panel is a popover
 // opened by its trigger, so panels open on click, close on Escape or a

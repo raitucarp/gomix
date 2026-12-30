@@ -1,6 +1,5 @@
 // Package segmented_control renders a row of mutually exclusive options
-// with a highlight that slides to the chosen one: Chakra UI's
-// SegmentedControl.
+// with a highlight that slides to the chosen one.
 //
 // The options are native radio buttons in one group, so the control
 // submits its value, follows the radio keyboard pattern (one Tab stop, the

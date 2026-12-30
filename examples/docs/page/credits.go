@@ -25,6 +25,6 @@ func credits() IsComponent {
 		ExternalLink("open-props.style", "https://open-props.style"),
 
 		Subheading("Component design"),
-		Paragraph("The component catalogue follows the concepts of Chakra UI and the Open UI community group. The components are written for gomix and contain no code from either."),
+		Paragraph("The component catalogue follows the component concepts of the Open UI community group. The components are written for gomix."),
 	)
 }

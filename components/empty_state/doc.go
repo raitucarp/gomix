@@ -1,5 +1,5 @@
 // Package empty_state renders what a page or a list shows when it has
-// nothing to show yet: Chakra UI's EmptyState.
+// nothing to show yet.
 //
 // It stacks an indicator icon, a title, a description and actions in the
 // middle of the space it fills.

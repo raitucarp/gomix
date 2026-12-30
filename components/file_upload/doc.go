@@ -1,5 +1,5 @@
 // Package file_upload renders a file field with a drop zone and a list of
-// the chosen files: Chakra UI's FileUpload.
+// the chosen files.
 //
 // The field is a native file input, so the files submit with the form
 // (which needs enctype="multipart/form-data") and the field works without

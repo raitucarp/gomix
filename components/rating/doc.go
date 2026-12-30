@@ -1,5 +1,4 @@
-// Package rating renders a row of stars to give or show a score: Chakra
-// UI's Rating.
+// Package rating renders a row of stars to give or show a score.
 //
 // Each star is a native radio button, so the rating submits, takes the
 // arrow keys and needs no JavaScript; CSS fills the stars up to the chosen

@@ -1,5 +1,5 @@
 // Package timeline renders events in the order they happened, joined by a
-// line: Chakra UI's Timeline.
+// line.
 //
 // A timeline is an ordered list. Each item has an indicator on the line,
 // such as a dot, an icon or a number, and content: a title and a

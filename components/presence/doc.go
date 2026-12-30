@@ -1,5 +1,5 @@
-// Package presence animates content in and out as Alpine state changes:
-// Chakra UI's Presence, drawn with Alpine's x-show and x-transition.
+// Package presence animates content in and out as Alpine state changes,
+// drawn with Alpine's x-show and x-transition.
 //
 // The content enters with a preset animation (fade, scale or a slide from
 // any side) when the state becomes true, and leaves with the reverse when

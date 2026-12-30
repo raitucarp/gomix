@@ -1,5 +1,5 @@
 // Package toast renders brief messages that appear in a corner of the
-// page and leave on their own: Chakra UI's Toast and Open UI's toast.
+// page and leave on their own: Open UI's toast.
 //
 // A page renders one Toaster, a region that assistive technology watches
 // for new messages. Toasts get into it three ways: rendered by the server

@@ -1,5 +1,5 @@
-// Package field labels one form control and describes it: Chakra UI's
-// Field and the label, hint and error parts of Open UI's text input.
+// Package field labels one form control and describes it: the label,
+// hint and error parts of Open UI's text input.
 //
 // The field finds the control among its children, whatever component drew
 // it: a native input, select or textarea, or any element with a widget

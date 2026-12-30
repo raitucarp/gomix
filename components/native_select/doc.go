@@ -1,5 +1,4 @@
-// Package native_select styles the browser's own select element: Chakra
-// UI's NativeSelect.
+// Package native_select styles the browser's own select element.
 //
 // The select keeps everything the platform gives it, the system picker on
 // phones, typeahead and form submission, and gets the look of the other

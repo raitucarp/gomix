@@ -1,7 +1,7 @@
 // Package command renders a command palette: a search input over a list of
 // commands, in groups, narrowed by every word the user types. It follows
-// Chakra UI's and cmdk's command menus and the WAI-ARIA combobox pattern
-// with a list that is always shown.
+// cmdk's command menu and the WAI-ARIA combobox pattern with a list that
+// is always shown.
 //
 // Focus stays in the input. The arrow keys move the highlight, announced
 // with aria-activedescendant, Enter runs the highlighted command and

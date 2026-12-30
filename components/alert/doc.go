@@ -1,5 +1,5 @@
 // Package alert renders a message about a state that affects a page or a
-// feature: Chakra UI's Alert and Open UI's alert.
+// feature: Open UI's alert.
 //
 // The status chooses the indicator glyph, the colours and the role: errors
 // and warnings are announced at once (role alert), other statuses politely

@@ -1,5 +1,4 @@
-// Package mark highlights text for its relevance, such as a search match:
-// Chakra UI's Mark.
+// Package mark highlights text for its relevance, such as a search match.
 //
 // It is the native mark element, tinted with a palette, yellow unless
 // Palette chooses another.

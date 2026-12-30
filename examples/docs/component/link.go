@@ -44,8 +44,8 @@ func linkWithinText() IsComponent {
 	return StyledText(
 		Text("Colours come from "),
 		Link(Text("Radix Colors")).Href("https://www.radix-ui.com/colors").VariantUnderlined(),
-		Text(", and the component catalogue follows "),
-		Link(Text("Chakra UI")).Href("https://chakra-ui.com").VariantUnderlined(),
+		Text(", and the component concepts come from "),
+		Link(Text("Open UI")).Href("https://open-ui.org").VariantUnderlined(),
 		Text("."),
 	)
 }

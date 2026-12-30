@@ -1,6 +1,5 @@
 // Package avatar renders a picture of a person or an organisation, with
-// their initials as the fallback: Chakra UI's Avatar and Open UI's Avatar
-// (also called Persona).
+// their initials as the fallback: Open UI's Avatar (also called Persona).
 //
 // The initials are computed from the name on the server. A picture added
 // with Image is drawn over them, so they show while it loads and wherever

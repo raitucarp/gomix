@@ -1,5 +1,5 @@
-// Package button renders a button that triggers an action: Chakra UI's
-// Button and Open UI's button.
+// Package button renders a button that triggers an action: Open UI's
+// button.
 //
 // It is a native button element, or a link styled as a button with
 // AsLink. Loading replaces or overlays the label with a spinner and makes

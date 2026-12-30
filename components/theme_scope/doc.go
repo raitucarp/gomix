@@ -1,6 +1,5 @@
 // Package themescope applies a colour palette, a colour scheme or both to
-// part of a page: Chakra UI's Theme, which forces a subtree into light or
-// dark mode.
+// part of a page, such as forcing a subtree into light or dark mode.
 //
 // Inside a dark scope the semantic tokens (TokenBg, TokenFg, ...) and
 // every palette take their dark values whatever the reader's preference,

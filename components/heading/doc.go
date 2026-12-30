@@ -1,4 +1,4 @@
-// Package heading renders a section heading: Chakra UI's Heading.
+// Package heading renders a section heading.
 //
 // A heading is an h2 unless As picks another level, so the document
 // outline stays correct whatever size the heading is drawn at.

@@ -1,5 +1,5 @@
 // Package tags_input renders a field that turns what is typed into a list
-// of tags: Chakra UI's TagsInput.
+// of tags.
 //
 // Enter, the delimiter (a comma by default) or pasting adds tags;
 // Backspace in the empty field selects the last tag and deletes it on a
