@@ -1,0 +1,6 @@
+{
+  "site": "harbour-timetable",
+  "port": 8080,
+  "harbours": ["Larkspur", "Sausalito", "Tiburon"],
+  "static": true
+}
