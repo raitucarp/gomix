@@ -1,0 +1,8 @@
+//go:embed guide.md
+var guide string
+
+Web(
+	PageAt("/guide", Page(
+		Markdown(guide),
+	)),
+)
