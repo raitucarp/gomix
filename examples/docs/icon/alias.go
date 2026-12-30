@@ -3257,6 +3257,7 @@ var (
 	CodeExample                                         = site.CodeExample
 	CodeFile                                            = site.CodeFile
 	CodeListing                                         = site.CodeListing
+	CompassDrawing                                      = site.CompassDrawing
 	Components                                          = site.Components
 	Content                                             = site.Content
 	DataTable                                           = site.DataTable
@@ -3270,6 +3271,8 @@ var (
 	Frame                                               = site.Frame
 	GettingStarted                                      = site.GettingStarted
 	Guides                                              = site.Guides
+	HarbourDayImage                                     = site.HarbourDayImage
+	HarbourNightImage                                   = site.HarbourNightImage
 	Headline                                            = site.Headline
 	Icons                                               = site.Icons
 	InlineCode                                          = site.InlineCode
