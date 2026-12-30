@@ -8,7 +8,12 @@ package site
 // bar in place between pages, swapping only the Code drawer, which shows
 // each page's own source, and the menu's list of pages.
 func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	search := searchModal()
+	return searchingHeader(pages, current, searchModal())
+}
+
+// searchingHeader is header around a search the page made, for a page
+// that opens the same search from a trigger of its own.
+func searchingHeader(pages []DocumentationPage, current DocumentationPage, search *CommandModalComponent) IsComponent {
 	return Header(
 		Div(
 			Div(mobileNavigation(pages, current), brand()).Element().Style(headerStartStyle...),
