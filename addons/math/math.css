@@ -4,6 +4,10 @@
     margin-block: 1.25em;
     overflow-x: auto;
     overflow-y: hidden;
+    /* KaTeX ends a sub- or superscript with a 2px strut that reaches past
+       the formula's box; the padding holds it, so a formula that fits does
+       not scroll. Both sides, so the formula stays centred. */
+    padding-inline: 2px;
     text-align: center;
   }
 
