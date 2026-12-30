@@ -1,6 +1,8 @@
 @layer gomix.recipes {
-  /* Hues of the blends, for light and dark mode. */
-  [data-motion-backdrop], [data-motion-text], [data-motion-blend], [data-motion-hover="glow"] {
+  /* Hues of the blends, for light and dark mode. The default blend is set
+     once on the root, so an effect inherits the blend of the nearest
+     element that picks one. */
+  :root {
     --gomix-motion-hue-1: light-dark(var(--color-cyan-400), var(--color-cyan-dark-600));
     --gomix-motion-hue-2: light-dark(var(--color-violet-400), var(--color-violet-dark-600));
     --gomix-motion-hue-3: light-dark(var(--color-pink-300), var(--color-pink-dark-600));
