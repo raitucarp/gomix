@@ -4,7 +4,7 @@
 // A rendered playground instead swaps in the version of the component
 // rendered ahead for the chosen values, kept in a template.
 (() => {
-  const start = () => {
+  const start = (scope = document) => {
     const methodSpans = (methods) =>
       methods.flatMap((method) => {
         const dot = document.createElement("span");
@@ -19,7 +19,7 @@
         return [dot, name, call];
       });
 
-    for (const playground of document.querySelectorAll("[data-playground]")) {
+    for (const playground of scope.querySelectorAll("[data-playground]")) {
       const stage = playground.querySelector("[data-playground-stage]");
       const component = stage?.firstElementChild;
       const rendered = playground.hasAttribute("data-playground-rendered");
@@ -85,8 +85,10 @@
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start);
+    document.addEventListener("DOMContentLoaded", () => start());
   } else {
     start();
   }
+  // A page the router swaps in brings its own.
+  document.addEventListener("gomix:navigated", (event) => start(event.target));
 })();

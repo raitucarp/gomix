@@ -47,6 +47,7 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 				Span(Text(page.Title)).Element().Style(pageLinkTitleStyle...),
 			).Href(string(page.Path())).Element().Style(append(pageLinkStyle, pageLinkWithIconStyle...)...)
 		}
+		RouterCurrentPage(link)
 		if page.Path() == currentPath {
 			link.Aria("current", "page")
 		}

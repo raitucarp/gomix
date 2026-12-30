@@ -2,7 +2,8 @@ package site
 
 // mobileNavigation is the menu of small screens: a drawer with every
 // section, each with its icon, and the pages of the current one, whose
-// groups fold away as the sidebar's do.
+// groups fold away as the sidebar's do. The router swaps that list of
+// pages, in its own outlet, as it moves between pages.
 func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	sectionLinks := Nav().Element().Aria("label", "Sections").Element().Style(drawerSectionsStyle...)
 	for _, section := range sections {
@@ -10,6 +11,7 @@ func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsCo
 			Span(Icon(sectionIcon(section)).SizeSm()).Element().Style(drawerSectionIconStyle...),
 			Text(section.Title),
 		).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
+		RouterCurrentSection(link)
 		if section == current.Section {
 			link.Aria("current", "page")
 		}
@@ -21,7 +23,7 @@ func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsCo
 			DrawerBackdrop(),
 			DrawerContent(
 				DrawerHeader(DrawerTitle(brand())),
-				DrawerBody(sectionLinks, sectionPages(pages, current.Section, current.Path())),
+				DrawerBody(sectionLinks, RouterOutlet("menu", RouterOutlet("menu "+string(current.Section.Path), sectionPages(pages, current.Section, current.Path())))),
 				DrawerCloseTrigger(),
 			),
 		).PlacementStart().SizeSm(),

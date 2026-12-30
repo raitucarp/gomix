@@ -7,6 +7,7 @@ func primaryNavigation(current SiteSection) IsComponent {
 	navigation := Nav().Element().Aria("label", "Sections").Element().Style(primaryNavigationStyle...)
 	for _, section := range sections {
 		link := A(Text(section.Title)).Href(string(section.Path)).Element().Style(primaryLinkStyle...)
+		RouterCurrentSection(link)
 		if section == current {
 			link.Aria("current", "page")
 		}
