@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 // Submit is what saves an edit.
 type Submit string

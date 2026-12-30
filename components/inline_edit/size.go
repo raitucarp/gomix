@@ -1,6 +1,6 @@
-package editable
+package inline_edit
 
-// Size is an editable size.
+// Size is an inline edit size.
 type Size string
 
 const (

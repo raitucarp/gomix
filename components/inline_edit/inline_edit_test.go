@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 import (
 	"html"
@@ -11,9 +11,9 @@ import (
 
 func TestFieldHoldsTheValueAndShowsWithoutScript(t *testing.T) {
 	markup := render(Root(Preview(), Input()).DefaultValue("Weekly report").Name("title").Label("Report title"))
-	for _, want := range []string{`<input type="text" class="gomix-editable__input"`, `value="Weekly report"`, `name="title"`, `aria-label="Report title"`, `x-bind="field"`, `x-bind="preview"`, `x-data="gomixEditable({"activation":"focus","submit":"both"})"`} {
+	for _, want := range []string{`<input type="text" class="gomix-inline-edit__input"`, `value="Weekly report"`, `name="title"`, `aria-label="Report title"`, `x-bind="field"`, `x-bind="preview"`, `x-data="gomixInlineEdit({"activation":"focus","submit":"both"})"`} {
 		if !strings.Contains(markup, want) {
-			t.Errorf("editable lacks %s:\n%s", want, markup)
+			t.Errorf("inline edit lacks %s:\n%s", want, markup)
 		}
 	}
 	if strings.Contains(markup, `data-part="input" hidden`) || !strings.Contains(markup, `data-part="preview" hidden`) {
@@ -68,7 +68,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, editableData, previewBinding, fieldBinding, editTriggerBinding, submitTriggerBinding, cancelTriggerBinding); err != nil {
+	if err := CheckScript(scripts, inlineEditData, previewBinding, fieldBinding, editTriggerBinding, submitTriggerBinding, cancelTriggerBinding); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -77,7 +77,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	rules := recipe.CSS(ThemeDefault)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
-	for _, want := range []string{"field-sizing:content", ".gomix-editable__input:is([hidden])", ".gomix-editable__preview[data-placeholder-shown]"} {
+	for _, want := range []string{"field-sizing:content", ".gomix-inline-edit__input:is([hidden])", ".gomix-inline-edit__preview[data-placeholder-shown]"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}

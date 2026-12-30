@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 // fieldPart is the part that edits the text: an Input or a Textarea.
 type fieldPart interface {

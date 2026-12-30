@@ -1,14 +1,14 @@
-package editable
+package inline_edit
 
 import "embed"
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("editable", scripts) }
+func init() { RegisterScripts("inline-edit", scripts) }
 
-// editableData is the data object of scripts/gomixEditable.js.
-const editableData ScriptData = "gomixEditable"
+// inlineEditData is the data object of scripts/gomixInlineEdit.js.
+const inlineEditData ScriptData = "gomixInlineEdit"
 
 // Its bind objects, one per part.
 const (
@@ -19,7 +19,7 @@ const (
 	cancelTriggerBinding ScriptBinding = "cancelTrigger"
 )
 
-// options is the options object gomixEditable takes.
+// options is the options object gomixInlineEdit takes.
 type options struct {
 	Activation  Activation `json:"activation"`
 	Submit      Submit     `json:"submit"`

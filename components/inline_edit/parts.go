@@ -1,6 +1,6 @@
-package editable
+package inline_edit
 
-// The parts of an editable, each a class and data-part on its element.
+// The parts of an inline edit, each a class and data-part on its element.
 const (
 	partPreview       = "preview"
 	partInput         = "input"
