@@ -70,7 +70,7 @@ func (component ComponentPage) render() IsComponent {
 	if play, found := playgroundFor(component); found {
 		blocks = append(blocks,
 			Subheading("Playground"),
-			Paragraph("Pick a variant, a size or a palette: the "+component.Name+" changes, and so does its code."),
+			Paragraph(play.introduction(component.Name)),
 			play.view(),
 		)
 	}

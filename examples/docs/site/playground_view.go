@@ -16,6 +16,11 @@ const (
 	playgroundMethodAttribute = "data-playground-method"
 	// playgroundSourceAttribute holds the code the methods are added to.
 	playgroundSourceAttribute = "data-playground-source"
+	// playgroundRenderedAttribute marks a playground whose choices swap
+	// in a version of the component rendered ahead, each in a template
+	// whose playgroundCombinationAttribute holds the values that make it.
+	playgroundRenderedAttribute    = "data-playground-rendered"
+	playgroundCombinationAttribute = "data-playground-combination"
 )
 
 // view renders the playground: the controls, the stage and the code.
@@ -28,10 +33,18 @@ func (play playground) view() *HtmlElement {
 	stage.AddAttributeBool(playgroundStageAttribute)
 	root := Section(
 		controls,
-		stage,
+		Div(stage).Element().Style(playgroundFrameStyle...),
 		CodeListing(play.source),
 		paletteSamples(),
 	).Element().Style(playgroundStyle...)
+	if len(play.combinations) > 0 {
+		root.AddAttributeBool(playgroundRenderedAttribute)
+		for _, combination := range play.combinations {
+			version := Template(combination.component.Element()).Element()
+			version.AddAttribute(playgroundCombinationAttribute, combination.key)
+			root.Children(version)
+		}
+	}
 	root.AddAttributeBool(playgroundAttribute)
 	root.AddAttribute(playgroundSourceAttribute, play.source)
 	return root
@@ -43,7 +56,7 @@ func (play playground) view() *HtmlElement {
 func (play playground) control(axis playgroundAxis) IsComponent {
 	var options []IsComponent
 	if axis.chosen == "" {
-		options = append(options, NativeSelectOption("", Text("from the page")))
+		options = append(options, NativeSelectOption("", Text(axis.unset)))
 	}
 	for _, choice := range axis.choices {
 		option := NativeSelectOption(choice.value, Text(choice.value))
@@ -76,10 +89,18 @@ var (
 	playgroundControlsStyle = []ApplyProp{CssFlex(), FlexWrap(), Gap(4), Mb(4)}
 	playgroundControlStyle  = []ApplyProp{CssGrid(), Gap(1), MinW(32)}
 	playgroundLabelStyle    = []ApplyProp{TextXs(), FontSemibold(), TextColor(TokenInkSoft), Uppercase(), TrackingWide()}
-	playgroundStageStyle    = []ApplyProp{
-		CssFlex(), ItemsCenter(), JustifyCenter(), MinH(40), Px(6), Py(10), Mb(4),
-		Border(), BorderColor(TokenEdgeFaint), RoundedLg(), BgColor(TokenSurface), OverflowXAuto(),
+	// playgroundFrameStyle is the box the component is shown in, and what
+	// a component that pins itself to its container, such as an indicator,
+	// pins to.
+	playgroundFrameStyle = []ApplyProp{
+		Relative(), CssFlex(), ItemsCenter(), MinH(40), Px(6), Py(10), Mb(4),
+		Border(), BorderColor(TokenEdgeFaint), RoundedLg(), BgColor(TokenSurface),
 	}
-	paletteSamplesStyle = []ApplyProp{CssFlex(), Gap(1), Mt(3), JustifyEnd()}
-	paletteSampleStyle  = []ApplyProp{W(2), H(2), RoundedFull(), BgColor(TokenPaletteFill)}
+	// playgroundStageStyle holds the component in normal flow, as on a
+	// page: a block component fills the width and an inline one sits in the
+	// middle. It scrolls a wide component sideways, and is not positioned,
+	// so it does not clip what pins to the frame.
+	playgroundStageStyle = []ApplyProp{WFull(), MinW(0), TextCenter(), DirectChildren(TextStart()), OverflowXAuto()}
+	paletteSamplesStyle  = []ApplyProp{CssFlex(), Gap(1), Mt(3), JustifyEnd()}
+	paletteSampleStyle   = []ApplyProp{W(2), H(2), RoundedFull(), BgColor(TokenPaletteFill)}
 )
