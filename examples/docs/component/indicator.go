@@ -22,7 +22,10 @@ func init() {
 }
 
 func basicIndicator() IsComponent {
-	return Indicator(Center(Text("3")).Circle(6).Component().BgColor(TokenInkInfo).TextColor(TokenInkInverse).TextXs().FontSemibold())
+	return Box(
+		Center(Text("AL")).Circle(14).Component().BgColor(TokenSurfaceStrong).FontSemibold(),
+		Indicator(Center(Text("3")).Circle(5).Component().BgColor(TokenInkInfo).TextColor(TokenInkInverse).TextXs().FontSemibold()),
+	).Style(Relative(), InlineBlock())
 }
 
 func indicatorPlacement() IsComponent {

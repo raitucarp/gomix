@@ -198,7 +198,7 @@ var exampleSources = map[string]string{
 	"github.com/raitucarp/gomix/examples/docs/component.basicIcon":                           "Icon(LuHeart())",
 	"github.com/raitucarp/gomix/examples/docs/component.basicIconButton":                     "IconButton(\"Search\", RenderGlyph(GlyphSearch))",
 	"github.com/raitucarp/gomix/examples/docs/component.basicImage":                          "Image(\"https://picsum.photos/id/1015/640/400\", \"A river between cliffs\").Dimensions(640, 400).ShapeRounded()",
-	"github.com/raitucarp/gomix/examples/docs/component.basicIndicator":                      "Indicator(Center(Text(\"3\")).Circle(6).Component().BgColor(TokenInkInfo).TextColor(TokenInkInverse).TextXs().FontSemibold())",
+	"github.com/raitucarp/gomix/examples/docs/component.basicIndicator":                      "Box(\n\tCenter(Text(\"AL\")).Circle(14).Component().BgColor(TokenSurfaceStrong).FontSemibold(),\n\tIndicator(Center(Text(\"3\")).Circle(5).Component().BgColor(TokenInkInfo).TextColor(TokenInkInverse).TextXs().FontSemibold()),\n).Style(Relative(), InlineBlock())",
 	"github.com/raitucarp/gomix/examples/docs/component.basicInlineEdit":                     "InlineEdit(InlineEditPreview(), InlineEditInput()).\n\tName(\"title\").\n\tLabel(\"Report title\").\n\tDefaultValue(\"Quarterly report\")",
 	"github.com/raitucarp/gomix/examples/docs/component.basicInput":                          "Input().Name(\"search\").Placeholder(\"Search the docs\")",
 	"github.com/raitucarp/gomix/examples/docs/component.basicKbd":                            "Kbd(Text(\"Esc\"))",
