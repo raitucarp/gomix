@@ -1,0 +1,180 @@
+@layer gomix.recipes {
+  /* Hues of the blends, for light and dark mode. */
+  [data-motion-backdrop], [data-motion-text], [data-motion-blend], [data-motion-hover="glow"] {
+    --gomix-motion-hue-1: light-dark(var(--color-cyan-400), var(--color-cyan-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-violet-400), var(--color-violet-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-pink-300), var(--color-pink-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-cyan-700), var(--color-cyan-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-violet-700), var(--color-violet-dark-800));
+    --gomix-motion-ink-3: light-dark(var(--color-pink-700), var(--color-pink-dark-800));
+  }
+  [data-motion-blend="ocean"] {
+    --gomix-motion-hue-1: light-dark(var(--color-teal-400), var(--color-teal-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-sky-400), var(--color-sky-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-iris-400), var(--color-iris-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-teal-700), var(--color-teal-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-sky-700), var(--color-sky-dark-800));
+    --gomix-motion-ink-3: light-dark(var(--color-iris-700), var(--color-iris-dark-800));
+  }
+  [data-motion-blend="sunset"] {
+    --gomix-motion-hue-1: light-dark(var(--color-amber-400), var(--color-amber-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-orange-400), var(--color-orange-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-crimson-400), var(--color-crimson-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-amber-700), var(--color-amber-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-orange-700), var(--color-orange-dark-800));
+    --gomix-motion-ink-3: light-dark(var(--color-crimson-700), var(--color-crimson-dark-800));
+  }
+  [data-motion-blend="forest"] {
+    --gomix-motion-hue-1: light-dark(var(--color-grass-400), var(--color-grass-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-teal-400), var(--color-teal-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-lime-400), var(--color-lime-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-grass-700), var(--color-grass-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-teal-700), var(--color-teal-dark-800));
+    --gomix-motion-ink-3: light-dark(var(--color-lime-700), var(--color-lime-dark-800));
+  }
+  [data-motion-blend="berry"] {
+    --gomix-motion-hue-1: light-dark(var(--color-plum-400), var(--color-plum-dark-600));
+    --gomix-motion-hue-2: light-dark(var(--color-pink-400), var(--color-pink-dark-600));
+    --gomix-motion-hue-3: light-dark(var(--color-ruby-400), var(--color-ruby-dark-600));
+    --gomix-motion-ink-1: light-dark(var(--color-plum-700), var(--color-plum-dark-800));
+    --gomix-motion-ink-2: light-dark(var(--color-pink-700), var(--color-pink-dark-800));
+    --gomix-motion-ink-3: light-dark(var(--color-ruby-700), var(--color-ruby-dark-800));
+  }
+
+  /* Entrances: hidden until the script marks them shown. */
+  [data-motion-entrance="fade"] { --gomix-motion-keyframes: gomix-motion-fade; }
+  [data-motion-entrance="rise"] { --gomix-motion-keyframes: gomix-motion-rise; }
+  [data-motion-entrance="drop"] { --gomix-motion-keyframes: gomix-motion-drop; }
+  [data-motion-entrance="slide-from-start"] { --gomix-motion-keyframes: gomix-motion-slide-from-start; }
+  [data-motion-entrance="slide-from-end"] { --gomix-motion-keyframes: gomix-motion-slide-from-end; }
+  [data-motion-entrance="zoom"] { --gomix-motion-keyframes: gomix-motion-zoom; }
+  [data-motion-entrance="blur"] { --gomix-motion-keyframes: gomix-motion-blur; }
+  [data-motion-entrance="flip"] { --gomix-motion-keyframes: gomix-motion-flip; }
+  [data-motion-entrance="pop"] { --gomix-motion-keyframes: gomix-motion-pop; }
+
+  :root[data-motion="ready"] [data-motion-entrance]:not([data-motion-stagger], [data-motion-state="shown"]),
+  :root[data-motion="ready"] [data-motion-entrance][data-motion-stagger]:not([data-motion-state="shown"]) > * {
+    opacity: 0;
+  }
+
+  [data-motion-entrance][data-motion-state="shown"]:not([data-motion-stagger]),
+  [data-motion-entrance][data-motion-stagger][data-motion-state="shown"] > * {
+    animation: var(--gomix-motion-keyframes) var(--gomix-motion-duration, 700ms) cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--gomix-motion-delay, 0ms) + var(--gomix-motion-order, 0) * var(--gomix-motion-stagger, 0ms)) both;
+  }
+
+  @keyframes gomix-motion-fade { from { opacity: 0; } }
+  @keyframes gomix-motion-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+  @keyframes gomix-motion-drop { from { opacity: 0; transform: translateY(-1.5rem); } }
+  @keyframes gomix-motion-slide-from-start { from { opacity: 0; transform: translateX(-2rem); } }
+  @keyframes gomix-motion-slide-from-end { from { opacity: 0; transform: translateX(2rem); } }
+  @keyframes gomix-motion-zoom { from { opacity: 0; transform: scale(0.92); } }
+  @keyframes gomix-motion-blur { from { opacity: 0; filter: blur(12px); } }
+  @keyframes gomix-motion-flip { from { opacity: 0; transform: perspective(800px) rotateX(-24deg); transform-origin: top; } }
+  @keyframes gomix-motion-pop {
+    from { opacity: 0; transform: scale(0.6); }
+    70% { opacity: 1; transform: scale(1.04); }
+    to { transform: scale(1); }
+  }
+
+  /* Hover effects, on hover and on keyboard focus. */
+  [data-motion-hover] {
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms ease, filter 250ms ease;
+  }
+  [data-motion-hover="lift"]:is(:hover, :focus-visible, :focus-within) {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -14px rgb(0 0 0 / 0.35);
+  }
+  [data-motion-hover="grow"]:is(:hover, :focus-visible, :focus-within) { transform: scale(1.03); }
+  [data-motion-hover="glow"]:is(:hover, :focus-visible, :focus-within) {
+    box-shadow: 0 0 0 1px var(--gomix-motion-hue-2), 0 10px 36px -10px var(--gomix-motion-hue-1);
+  }
+  [data-motion-hover="tilt"]:is(:hover, :focus-visible, :focus-within) {
+    transform: perspective(900px) rotateX(3deg) rotateY(-4deg);
+  }
+  [data-motion-hover="shine"] { position: relative; overflow: hidden; }
+  [data-motion-hover="shine"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    transform: translateX(-100%);
+    pointer-events: none;
+  }
+  [data-motion-hover="shine"]:is(:hover, :focus-visible, :focus-within)::after {
+    transform: translateX(100%);
+    transition: transform 700ms ease;
+  }
+
+  /* Ambient movement. */
+  [data-motion-ambient="float"] { animation: gomix-motion-float 6s ease-in-out infinite; }
+  [data-motion-ambient="pulse"] { animation: gomix-motion-pulse 2.4s ease-in-out infinite; }
+  [data-motion-ambient="spin"] { animation: gomix-motion-spin 14s linear infinite; }
+  [data-motion-ambient="breathe"] { animation: gomix-motion-breathe 4s ease-in-out infinite; }
+  [data-motion-ambient="sway"] { animation: gomix-motion-sway 5s ease-in-out infinite alternate; transform-origin: bottom center; }
+
+  @keyframes gomix-motion-float { 50% { transform: translateY(-10px); } }
+  @keyframes gomix-motion-pulse { 50% { opacity: 0.55; } }
+  @keyframes gomix-motion-spin { to { transform: rotate(1turn); } }
+  @keyframes gomix-motion-breathe { 50% { transform: scale(1.04); } }
+  @keyframes gomix-motion-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+  /* Backdrops. */
+  [data-motion-backdrop="aurora"], [data-motion-backdrop="mesh"] {
+    background-image:
+      radial-gradient(at 12% 18%, color-mix(in oklab, var(--gomix-motion-hue-1) 60%, transparent) 0, transparent 50%),
+      radial-gradient(at 88% 12%, color-mix(in oklab, var(--gomix-motion-hue-2) 55%, transparent) 0, transparent 50%),
+      radial-gradient(at 55% 95%, color-mix(in oklab, var(--gomix-motion-hue-3) 50%, transparent) 0, transparent 55%);
+  }
+  [data-motion-backdrop="aurora"] {
+    background-size: 180% 180%;
+    animation: gomix-motion-aurora 20s ease-in-out infinite alternate;
+  }
+  @keyframes gomix-motion-aurora {
+    from { background-position: 0% 0%; }
+    50% { background-position: 100% 30%; }
+    to { background-position: 30% 100%; }
+  }
+  [data-motion-backdrop="spotlight"] {
+    background-image: radial-gradient(
+      36rem circle at var(--gomix-motion-pointer-x, 50%) var(--gomix-motion-pointer-y, 0%),
+      color-mix(in oklab, var(--gomix-motion-hue-1) 40%, transparent),
+      color-mix(in oklab, var(--gomix-motion-hue-2) 15%, transparent) 40%,
+      transparent 70%
+    );
+  }
+  [data-motion-backdrop="dots"] {
+    background-image: radial-gradient(color-mix(in oklab, currentColor 22%, transparent) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  [data-motion-backdrop="grid"] {
+    background-image:
+      linear-gradient(color-mix(in oklab, currentColor 10%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, currentColor 10%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  /* Gradient text. */
+  [data-motion-text] {
+    background-image: linear-gradient(90deg, var(--gomix-motion-ink-1), var(--gomix-motion-ink-2), var(--gomix-motion-ink-3), var(--gomix-motion-ink-1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-motion-text="shimmer"] {
+    background-size: 300% 100%;
+    animation: gomix-motion-shimmer 8s linear infinite;
+  }
+  @keyframes gomix-motion-shimmer { to { background-position: 300% 0; } }
+
+  /* Readers who ask for less motion get none. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-motion-entrance], [data-motion-entrance] > *, [data-motion-ambient], [data-motion-backdrop], [data-motion-text] {
+      animation: none !important;
+    }
+    [data-motion-hover], [data-motion-hover]::after {
+      transition: none !important;
+    }
+  }
+}
