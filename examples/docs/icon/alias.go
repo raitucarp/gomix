@@ -65,7 +65,6 @@ import (
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
-	link_overlay "github.com/raitucarp/gomix/components/link_overlay"
 	list "github.com/raitucarp/gomix/components/list"
 	listbox "github.com/raitucarp/gomix/components/listbox"
 	mark "github.com/raitucarp/gomix/components/mark"
@@ -104,6 +103,7 @@ import (
 	stat "github.com/raitucarp/gomix/components/stat"
 	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
+	stretched_link "github.com/raitucarp/gomix/components/stretched_link"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
 	table "github.com/raitucarp/gomix/components/table"
 	tabs "github.com/raitucarp/gomix/components/tabs"
@@ -475,8 +475,6 @@ type (
 	KbdVariant                         = kbd.Variant
 	LinkRootComponent                  = link.RootComponent
 	LinkVariant                        = link.Variant
-	LinkOverlayBoxComponent            = link_overlay.BoxComponent
-	LinkOverlayRootComponent           = link_overlay.RootComponent
 	ListIndicator                      = list.Indicator
 	ListItemComponent                  = list.ItemComponent
 	ListMarkerStyle                    = list.MarkerStyle
@@ -650,6 +648,8 @@ type (
 	StepsSize                          = steps.Size
 	StepsTitleComponent                = steps.TitleComponent
 	StepsVariant                       = steps.Variant
+	StretchedLinkBoxComponent          = stretched_link.BoxComponent
+	StretchedLinkRootComponent         = stretched_link.RootComponent
 	SwitchRootComponent                = switchcontrol.RootComponent
 	SwitchSize                         = switchcontrol.Size
 	SwitchVariant                      = switchcontrol.Variant
@@ -2898,8 +2898,6 @@ var (
 	Kbd                                                 = kbd.Root
 	KbdGroup                                            = kbd.Group
 	Link                                                = link.Root
-	LinkOverlay                                         = link_overlay.Root
-	LinkOverlayBox                                      = link_overlay.Box
 	List                                                = list.Root
 	ListItem                                            = list.Item
 	Listbox                                             = listbox.Root
@@ -3007,6 +3005,8 @@ var (
 	StepsNextTrigger                                    = steps.NextTrigger
 	StepsPrevTrigger                                    = steps.PrevTrigger
 	StepsTitle                                          = steps.Title
+	StretchedLink                                       = stretched_link.Root
+	StretchedLinkBox                                    = stretched_link.Box
 	Switch                                              = switchcontrol.Root
 	Table                                               = table.Root
 	TableBody                                           = table.Body
