@@ -13,7 +13,17 @@
 // string.
 //
 // Raw HTML in the source is left out unless AllowHTML says the source is
-// trusted.
+// trusted. RegisterComponents turns chosen tags into gomix components, so
+// Markdown can hold components as JSX does: a tag becomes a component only
+// if it was registered, and its attributes call the component's methods.
+//
+//	Markdown(notes).RegisterComponents(
+//		MarkdownTag("Badge", Badge),
+//		MarkdownTag("Alert", Alert),
+//	)
+//
+// With those registered, <Badge variant="solid">new</Badge> is
+// Badge(Text("new")).VariantSolid().
 package markdown
 
 //gomix:alias Markdown

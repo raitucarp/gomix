@@ -14,6 +14,7 @@ type settings struct {
 	allowHTML       bool
 	bare            bool
 	codeBlocks      func(language string, source string) element.IsElement
+	tags            map[string]TagDefinition
 }
 
 // extensions says which extensions the settings turn on: those of the

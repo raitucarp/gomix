@@ -17,7 +17,7 @@ type MarkdownComponent struct {
 // Markdown renders Markdown source, as GitHub reads it unless Flavour says
 // otherwise, in the prose style of the theme.
 func Markdown(source string) *MarkdownComponent {
-	return &MarkdownComponent{source: source, settings: settings{flavour: FlavourGitHub}}
+	return &MarkdownComponent{source: source, settings: settings{flavour: FlavourGitHub, tags: map[string]TagDefinition{}}}
 }
 
 // Flavour chooses the kind of Markdown the source is written in.
@@ -68,7 +68,8 @@ func (markdown *MarkdownComponent) HardWraps() *MarkdownComponent {
 }
 
 // AllowHTML keeps raw HTML in the source as it is. Use it only for source
-// you trust: without it, raw HTML is left out.
+// you trust: without it, raw HTML is left out, except tags registered with
+// RegisterComponents.
 func (markdown *MarkdownComponent) AllowHTML() *MarkdownComponent {
 	markdown.settings.allowHTML = true
 	return markdown
