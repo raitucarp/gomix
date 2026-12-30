@@ -4,20 +4,22 @@ package addon
 const (
 	catalogueNavigationPart = "navigation"
 	catalogueLink           = "link"
-	catalogueHeading        = "heading"
-	catalogueCell           = "cell"
+	catalogueCard           = "card"
+	catalogueFamily         = "family"
 	catalogueName           = "name"
 )
 
-// catalogueRecipe styles the catalogue's tables and navigation: one CSS
+// catalogueRecipe styles the catalogue's cards and navigation: one CSS
 // rule per part, however many families a page lists.
 var catalogueRecipe = NewRecipe("addon-font-catalogue",
 	RecipeBase(
-		RootStyle(WFull(), Mb(8)),
+		RootStyle(CssGrid(), GridColsAutoFit(Rem(15)), Gap(3), Mb(8)),
 		PartStyle(catalogueNavigationPart, CssFlex(), FlexWrap(), Gap(4), Mb(6), TextSm()),
 		PartStyle(catalogueLink, TextColor(TokenPaletteInk), FontMedium()),
-		PartStyle(catalogueHeading, Px(3), Py(2), TextXs(), Uppercase(), TrackingWide(), TextColor(TokenInkSoft), TextLeft()),
-		PartStyle(catalogueCell, Px(3), Py(2), TextSm(), BorderT(), BorderColor(TokenEdge)),
-		PartStyle(catalogueName, Px(3), Py(2), TextXs(), FontMono(), BorderT(), BorderColor(TokenEdge)),
+		PartStyle(catalogueCard,
+			CssFlex(), FlexCol(), Gap(1), Px(4), Py(3), RoundedXl(), Border(), BorderColor(TokenEdgeFaint), BgColor(TokenSurfaceCard),
+		),
+		PartStyle(catalogueFamily, Mb(1), TextBase(), FontSemibold(), TextColor(TokenInk)),
+		PartStyle(catalogueName, TextXs(), FontMono(), TextColor(TokenInkSoft), WrapBreakWord()),
 	),
 )
