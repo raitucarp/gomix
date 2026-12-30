@@ -7,6 +7,13 @@ var enhanced = SelectorParam("[data-enhanced]")
 // focus, so the drawn thumb of a single-value slider shows the ring.
 var inputFocused = SelectorParam(":has(> .gomix-slider__input:focus-visible)")
 
+// edgeStart and edgeEnd select the parts of a mark at the start or the end
+// of the track.
+var (
+	edgeStart = SelectorParam(`[data-edge="start"]`)
+	edgeEnd   = SelectorParam(`[data-edge="end"]`)
+)
+
 // writingVertical turns a native range input upright, lowest value at the
 // bottom. The styles package has no writing-mode utility yet.
 var writingVertical = []ApplyProp{CSSProperty("writing-mode", "vertical-lr"), CSSProperty("direction", "rtl")}
@@ -81,6 +88,7 @@ var recipe = NewRecipe("slider", append([]RecipeOption{
 		PartStyle(partThumb, TopBy(Percent(50))),
 		PartStyle(partMarkerGroup, TopBy(Percent(100)), Mt(1)),
 		PartStyle(partMarker, W(0), FlexCol()),
+		PartStyle(partMarkerLabel, In(edgeStart, SelfStart()), In(edgeEnd, SelfEnd())),
 	),
 	RecipeVariant(KeyOrientation, string(OrientationVertical),
 		RootStyle(InlineGrid(), WAuto(), JustifyItemsCenter()),
