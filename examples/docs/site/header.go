@@ -2,14 +2,15 @@ package site
 
 // header is the bar at the top of every page: the brand, the sections,
 // search, the colour scheme toggle, the source link and, on small screens,
-// the menu.
-func header(pages []DocumentationPage, current SiteSection, sourceFile string) IsComponent {
+// the menu. current is the page it heads; the home page and the missing
+// page pass one with only its source file.
+func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	search := searchModal(pages)
 	return Header(
 		Div(
 			Div(mobileNavigation(pages, current), brand()).Element().Style(headerStartStyle...),
-			primaryNavigation(current),
-			Div(searchTrigger(search), pageSource(sourceFile), colorSchemeToggle(), sourceLink()).Element().Style(headerEndStyle...),
+			primaryNavigation(current.Section),
+			Div(searchTrigger(search), pageSource(current.SourceFile), colorSchemeToggle(), sourceLink()).Element().Style(headerEndStyle...),
 		).Element().Style(headerInnerStyle...),
 		search,
 	).Element().Style(headerStyle...)

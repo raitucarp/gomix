@@ -7,7 +7,7 @@ func notFound(*Page) IsComponent {
 		cards = append(cards, galleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
 	}
 	return Div(
-		header(Pages(), SiteSection{}, "site/not_found.go"),
+		header(Pages(), DocumentationPage{SourceFile: "site/not_found.go"}),
 		Main(
 			Motion(Div(
 				P(Text("404")).Element().Style(notFoundCodeStyle...),

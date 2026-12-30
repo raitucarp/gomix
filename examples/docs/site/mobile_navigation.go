@@ -1,12 +1,16 @@
 package site
 
 // mobileNavigation is the menu of small screens: a drawer with every
-// section and the pages of the current one.
-func mobileNavigation(pages []DocumentationPage, current SiteSection) IsComponent {
+// section, each with its icon, and the pages of the current one, whose
+// groups fold away as the sidebar's do.
+func mobileNavigation(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	sectionLinks := Nav().Element().Aria("label", "Sections").Element().Style(drawerSectionsStyle...)
 	for _, section := range sections {
-		link := A(Text(section.Title)).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
-		if section == current {
+		link := A(
+			Span(Icon(sectionIcon(section)).SizeSm()).Element().Style(drawerSectionIconStyle...),
+			Text(section.Title),
+		).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
+		if section == current.Section {
 			link.Aria("current", "page")
 		}
 		sectionLinks.Children(link)
@@ -17,7 +21,7 @@ func mobileNavigation(pages []DocumentationPage, current SiteSection) IsComponen
 			DrawerBackdrop(),
 			DrawerContent(
 				DrawerHeader(DrawerTitle(brand())),
-				DrawerBody(sectionLinks, sectionPages(pages, current, "")),
+				DrawerBody(sectionLinks, sectionPages(pages, current.Section, current.Path())),
 				DrawerCloseTrigger(),
 			),
 		).PlacementStart().SizeSm(),
@@ -28,8 +32,9 @@ var (
 	mobileNavigationStyle  = []ApplyProp{Xl(Hidden())}
 	menuButtonStyle        = []ApplyProp{CssFlex(), ItemsCenter(), JustifyCenter(), W(9), H(9), RoundedMd(), Hover(BgColor(TokenSurfaceTint))}
 	drawerSectionsStyle    = []ApplyProp{CssGrid(), GridCols(2), Gap(1), Mb(6), Pb(6), BorderB(), BorderColor(TokenEdgeFaint)}
+	drawerSectionIconStyle = []ApplyProp{CssFlex(), TextColor(TokenPaletteInk)}
 	drawerSectionLinkStyle = []ApplyProp{
-		Px(3), Py(2), RoundedMd(), TextSm(), FontMedium(), TextColor(TokenInkSoft), NoUnderline(),
+		CssFlex(), ItemsCenter(), Gap(2), Px(3), Py(2), RoundedMd(), TextSm(), FontMedium(), TextColor(TokenInkSoft), NoUnderline(),
 		Hover(BgColor(TokenSurfaceTint)), Aria(SelectorParam("current=page"), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft)),
 	}
 )
