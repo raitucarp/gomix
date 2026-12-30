@@ -2,8 +2,9 @@ package blog
 
 // postPage shows the post named by the slug in the address.
 func postPage(page *Page) IsComponent {
-	post, found := findPost(page.Request().PathValue("slug"))
-	if !found {
+	address, err := PostRoute.Address(page)
+	post, found := findPost(address.Slug)
+	if err != nil || !found {
 		return P(Text("There is no post at this address."))
 	}
 	article := Article(

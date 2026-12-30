@@ -38,7 +38,7 @@ func blogTutorial() IsComponent {
 		CodeListing(SourceExcerpt(BlogSource, "layout.go", "layout")),
 
 		Subheading("5. List the posts"),
-		Paragraph("A page component receives the page being rendered and returns what goes into the layout's slot. The home page builds a card for each post; PostCard is exported so other code can show a post the same way."),
+		Paragraph("A page component receives the page being rendered and returns what goes into the layout's slot. The home page builds a card for each post; PostCard is exported so other code can show a post the same way. Each card links to its post through PostRoute, which step 6 declares."),
 		CodeListing(SourceExcerpt(BlogSource, "home.go", "home")),
 		CodeListing(SourceExcerpt(BlogSource, "home.go", "PostCard")),
 		Paragraph("Here is a card, rendered live from the tutorial's code:"),
@@ -50,13 +50,16 @@ func blogTutorial() IsComponent {
 		})),
 
 		Subheading("6. A page for every post"),
-		Paragraph("One route serves every post. Its path has a parameter, {slug}, and the page reads it from the request with PathValue to find the post."),
+		Paragraph("One route serves every post. Its path has a variable, {slug}, and PostAddress is the struct that holds it: the route tag ties the field to the variable. NewRoute checks the two match as the program starts, and from then on every link, static page and request goes through PostAddress, so a misspelled field fails to compile instead of making a broken link."),
+		CodeListing(SourceExcerpt(BlogSource, "post_route.go", "PostAddress")),
+		CodeListing(SourceExcerpt(BlogSource, "post_route.go", "PostRoute")),
+		Paragraph("The post page reads its address back from the request with Address, and finds the post by its slug."),
 		CodeListing(SourceExcerpt(BlogSource, "post_page.go", "postPage")),
 
 		Subheading("7. Route the pages"),
-		Paragraph("Routes gathers the blog's web parameters: the title template, the layout and a PageAt for each address. A server can answer any slug, but a static build has to know which pages to write, so StaticGenerationPath lists the address of every post. The page title is a template too: {slug} is replaced with the slug of the post being written."),
+		Paragraph("Routes gathers the blog's web parameters: the title template, the layout and a PageAt for each address, with PostRoute.Path() for the posts. A server can answer any slug, but a static build has to know which pages to write, so PostRoute.Generate lists the address of every post. The page title is a template too: {slug} is replaced with the slug of the post being written."),
 		CodeListing(SourceExcerpt(BlogSource, "routes.go", "Routes")),
-		CodeListing(SourceExcerpt(BlogSource, "routes.go", "postPaths")),
+		CodeListing(SourceExcerpt(BlogSource, "post_route.go", "postAddresses")),
 
 		Subheading("8. Run it"),
 		Paragraph("The program passes the routes to Web and either serves the blog or, with -ssg, writes it as static files."),

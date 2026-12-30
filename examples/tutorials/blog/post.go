@@ -2,7 +2,7 @@ package blog
 
 // Post is one article of the blog.
 type Post struct {
-	// Slug is the post's address below /posts/.
+	// Slug names the post in its address, PostAddress.
 	Slug      string
 	Title     string
 	Published string
