@@ -1,30 +1,51 @@
 package site
 
-// notFound is the page for an address the site does not have.
+// notFound is the page for an address the site does not have. It says so
+// kindly, opens the site's search from a box that has the focus already,
+// guesses from the address which pages the reader meant, and offers three
+// ways back in. It fits on one screen, and nothing on it moves.
 func notFound(*Page) IsComponent {
-	var cards []IsComponent
-	for _, section := range sections {
-		cards = append(cards, GalleryCard(section.Title, section.Summary, section.Path, sectionIcon(section), sectionBlend(section)))
-	}
+	pages := Pages()
+	search := searchModal()
 	return Div(
-		header(Pages(), DocumentationPage{SourceFile: "site/not_found.go"}),
-		Main(
-			Motion(Div(
-				P(Text("404")).Element().Style(notFoundCodeStyle...),
-				Motion(H1(Text("This page wandered off."))).TextShimmer().Element().Style(notFoundTitleStyle...),
-				P(Text("There is no page at this address. It may have moved when the site was rebuilt; one of these sections will get you back on track.")).Element().Style(notFoundLeadStyle...),
-				Button(Icon(LuArrowLeft()), Text("Back to the home page")).AsLink("/").VariantSolid(),
-			).Element().Style(notFoundHeroStyle...)).BackdropAurora(),
-			Div(Gallery(cards...)).Element().Style(notFoundGalleryStyle...),
-		).Element().Id(mainContentId),
-		footer(Pages()),
+		skipLink(),
+		searchingHeader(pages, DocumentationPage{SourceFile: "site/not_found.go"}, search),
+		RouterOutlet(pageOutlet, Main(
+			Div(
+				notFoundPicture(),
+				Div(
+					P(Text("404: page not found")).Element().Style(notFoundCodeStyle...),
+					H1(Text("This page is off the map.")).Element().Style(notFoundTitleStyle...),
+					P(Text("Nothing lives at this address. The link may be old, or the page moved when the site was rebuilt. Search for it, or take one of the paths below.")).
+						Element().Style(notFoundLeadStyle...),
+					notFoundSearch(search),
+					notFoundGuesses(),
+				).Element().Style(notFoundWordsStyle...),
+			).Element().Style(notFoundTopStyle...),
+			Nav(sectionLink(GettingStarted), sectionLink(Components), sectionLink(Reference)).
+				Element().Aria("label", "Sections").Element().Style(notFoundSectionsStyle...),
+		).Element().Style(notFoundStyle...).Id(mainContentId)),
+		footer(pages),
 	)
 }
 
+// notFoundPicture is the mascot, lost, with a map at a signpost: above the
+// words on narrow screens, beside them on wide ones.
+func notFoundPicture() IsComponent {
+	tile, found := illustrationOf("/hero/not-found")
+	if !found {
+		return HtmlFragment()
+	}
+	return Div(illustration(tile)).Element().Style(notFoundPictureStyle...)
+}
+
 var (
-	notFoundHeroStyle    = []ApplyProp{CssFlex(), FlexCol(), ItemsCenter(), TextCenter(), Gap(4), Px(6), Py(24)}
-	notFoundCodeStyle    = []ApplyProp{FontMono(), TextSm(), FontSemibold(), TextColor(TokenPaletteInk), TrackingWidest()}
-	notFoundTitleStyle   = []ApplyProp{Text4xl(), FontExtraBold(), TrackingTight(), Md(Text6xl())}
-	notFoundLeadStyle    = []ApplyProp{MaxW(140), TextLg(), TextColor(TokenInkSoft)}
-	notFoundGalleryStyle = []ApplyProp{MaxW(screenWidth), MxAuto(), Px(4), Pb(16), Md(Px(8))}
+	notFoundStyle         = []ApplyProp{CssFlex(), FlexCol(), Gap(8), MaxW(screenWidth), MxAuto(), Px(4), Pt(4), Pb(8), Md(Px(8), Pt(12), Pb(12), Gap(12))}
+	notFoundTopStyle      = []ApplyProp{CssGrid(), ItemsCenter(), Gap(2), Lg(GridCols(2), Gap(12))}
+	notFoundPictureStyle  = []ApplyProp{W(56), MaxWFull(), MxAuto(), Md(W(80)), Lg(WFull(), OrderLast())}
+	notFoundWordsStyle    = []ApplyProp{CssFlex(), FlexCol(), ItemsStart(), Gap(4), MinW(0), Md(Gap(5))}
+	notFoundCodeStyle     = []ApplyProp{M(0), FontMono(), TextSm(), FontSemibold(), TextColor(TokenPaletteInk)}
+	notFoundTitleStyle    = []ApplyProp{M(0), Text3xl(), FontExtraBold(), TrackingTight(), TextBalance(), Md(Text5xl())}
+	notFoundLeadStyle     = []ApplyProp{M(0), MaxW(140), TextColor(TokenInkSoft), TextPretty(), Md(TextLg())}
+	notFoundSectionsStyle = []ApplyProp{CssGrid(), GridCols(3), Gap(3), Md(Gap(5))}
 )

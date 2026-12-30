@@ -21,3 +21,9 @@ var playgroundScript string
 //
 //go:embed scripts/template_preview.js
 var templatePreviewScript string
+
+// notFoundScript guesses, on the missing page, which pages its address
+// meant, and lets a reader type straight into its search box.
+//
+//go:embed scripts/not_found.js
+var notFoundScript string
