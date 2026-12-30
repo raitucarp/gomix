@@ -3,11 +3,13 @@ package markdown
 import (
 	"strings"
 
+	"github.com/raitucarp/gomix/element"
 	"golang.org/x/net/html"
 )
 
 // treeConverter turns the parsed HTML of rendered Markdown into gomix
-// elements, and fenced code blocks into what CodeBlocks renders.
+// elements: registered tags into their components, and fenced code blocks
+// into what CodeBlocks renders.
 type treeConverter struct {
 	settings settings
 }
@@ -30,6 +32,16 @@ func (tree treeConverter) convert(node *html.Node) *html.Node {
 		if language, source, isCodeBlock := codeBlockOf(node); isCodeBlock {
 			return detached(tree.settings.codeBlocks(language, source).Element().GetNode())
 		}
+	}
+	if tag, registered := tree.settings.tags[node.Data]; registered {
+		var children []*element.HtmlElement
+		for child := node.FirstChild; child != nil; {
+			next := child.NextSibling
+			node.RemoveChild(child)
+			children = append(children, element.CreateElementByNode(child))
+			child = next
+		}
+		return detached(tag.make(node.Attr, children, tree.settings.allowHTML).GetNode())
 	}
 	return node
 }
