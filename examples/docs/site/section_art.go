@@ -26,17 +26,15 @@ func sectionIcon(section SiteSection) IsComponent {
 	return LuFileCode()
 }
 
-// sectionBlend is the blend of hues a section's art is painted with.
+// sectionBlend is the blend of hues a section's art is painted with: the
+// site's own sky, teal and mint, or, for a few sections, the warm sunset or
+// the green forest. None has violet in it.
 func sectionBlend(section SiteSection) MotionBlend {
 	switch section {
-	case Guides, Reference:
-		return MotionBlendOcean
 	case Tutorials, Styles:
 		return MotionBlendSunset
-	case Components, Templates:
-		return MotionBlendBerry
 	case Icons, Elements:
 		return MotionBlendForest
 	}
-	return MotionBlendGo
+	return MotionBlendLagoon
 }

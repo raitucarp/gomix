@@ -117,7 +117,7 @@ func landingFeatures() IsComponent {
 	for _, feature := range features {
 		cards = append(cards, Motion(Card(
 			cardText(
-				Motion(Span(Icon(feature.icon))).Blend(MotionBlendGo).Element().Style(featureIconStyle...),
+				Span(Icon(feature.icon)).Element().Style(featureIconStyle...),
 				CardTitle(Text(feature.title)),
 				CardDescription(Text(feature.summary)),
 			),

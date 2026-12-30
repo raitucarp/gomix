@@ -27,7 +27,7 @@ func cataloguePage() IsComponent {
 		var cards []IsComponent
 		for _, name := range category.Components {
 			if page, found := documented[name]; found {
-				cards = append(cards, galleryCard(page.Title, page.Summary, page.Path(), LuBlocks(), MotionBlendBerry))
+				cards = append(cards, galleryCard(page.Title, page.Summary, page.Path(), LuBlocks(), MotionBlendLagoon))
 			}
 		}
 		if len(cards) > 0 {
