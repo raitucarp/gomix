@@ -138,3 +138,11 @@ func TestTabSize(t *testing.T) {
 		t.Errorf("TabSize(2) not applied:\n%s", css)
 	}
 }
+
+// Wrap marks the block so its lines break instead of scrolling sideways.
+func TestCodeWraps(t *testing.T) {
+	rendered := Code("x := 1").Wrap().Element().Render()
+	if !strings.Contains(rendered, "data-wrap") {
+		t.Errorf("a wrapped block renders %s, without data-wrap", rendered)
+	}
+}
