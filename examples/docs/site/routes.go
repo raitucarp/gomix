@@ -1,8 +1,8 @@
 package site
 
 // Routes serves the home page, every registered page and subpage in the
-// site's frame, a gallery for each section without a page of its own, and
-// the web parameters pages registered.
+// site's frame, a gallery for each section without a page of its own, the
+// parts of pages loaded later, and the web parameters pages registered.
 func Routes() []AppParam {
 	pages := Pages()
 	routes := []AppParam{
@@ -38,5 +38,6 @@ func Routes() []AppParam {
 		}
 		routes = append(routes, PageAt(documentationPage.Path(), append(parameters, documentationPage.Parameters...)...))
 	}
+	routes = append(routes, pageFragments(pages)...)
 	return append(routes, webParameters...)
 }
