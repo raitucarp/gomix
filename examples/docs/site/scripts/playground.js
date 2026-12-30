@@ -8,13 +8,13 @@
     const methodSpans = (methods) =>
       methods.flatMap((method) => {
         const dot = document.createElement("span");
-        dot.className = "gomix-highlight__punctuation";
+        dot.className = "gomix-syntax__punctuation";
         dot.textContent = ".";
         const name = document.createElement("span");
-        name.className = "gomix-highlight__name-function";
+        name.className = "gomix-syntax__name-function";
         name.textContent = method;
         const call = document.createElement("span");
-        call.className = "gomix-highlight__punctuation";
+        call.className = "gomix-syntax__punctuation";
         call.textContent = "()";
         return [dot, name, call];
       });
@@ -23,7 +23,7 @@
       const stage = playground.querySelector("[data-playground-stage]");
       const component = stage?.firstElementChild;
       const rendered = playground.hasAttribute("data-playground-rendered");
-      const lines = playground.querySelectorAll(".gomix-highlight__line");
+      const lines = playground.querySelectorAll(".gomix-syntax__line");
       const lastLine = lines[lines.length - 1];
       const clipboard = playground.querySelector("[data-scope=clipboard][data-part=root]");
       const selects = [...playground.querySelectorAll("[data-playground-axis]")].map((wrapper) => {

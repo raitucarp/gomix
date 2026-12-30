@@ -28,7 +28,7 @@ func stylesheet(chosen settings, used map[chroma.TokenType]bool) string {
 	slices.Sort(types)
 
 	same := func(selector string) string { return selector }
-	css := layout + "." + containerClass + "{--gomix-highlight-tab-size:" + strconv.Itoa(chosen.tabSize) + "}" +
+	css := layout + "." + containerClass + "{--gomix-syntax-tab-size:" + strconv.Itoa(chosen.tabSize) + "}" +
 		colours(styles.Get(string(chosen.light)), types, same)
 	if chosen.dark != chosen.light {
 		dark := styles.Get(string(chosen.dark))
@@ -77,10 +77,10 @@ func colours(style *chroma.Style, types []chroma.TokenType, scope theme.DarkMode
 	return css.String()
 }
 
-// variable writes a --gomix-highlight-<name> declaration: the colour, or
+// variable writes a --gomix-syntax-<name> declaration: the colour, or
 // fallback when the style does not set it.
 func variable(css *strings.Builder, name string, colour chroma.Colour, fallback string) {
-	css.WriteString("--gomix-highlight-")
+	css.WriteString("--gomix-syntax-")
 	css.WriteString(name)
 	css.WriteString(":")
 	if colour.IsSet() {

@@ -3,12 +3,12 @@ package highlight
 // The classes and attributes a highlighted block uses.
 const (
 	// containerClass marks a highlighted <pre>.
-	containerClass = "gomix-highlight"
+	containerClass = "gomix-syntax"
 	// lineClass marks each line of a highlighted block.
-	lineClass = "gomix-highlight__line"
+	lineClass = "gomix-syntax__line"
 	// tokenClassPrefix starts the class of each token, followed by its
-	// type, as in gomix-highlight__keyword-type.
-	tokenClassPrefix = "gomix-highlight__"
+	// type, as in gomix-syntax__keyword-type.
+	tokenClassPrefix = "gomix-syntax__"
 
 	// languageAttribute names the language of a block.
 	languageAttribute = "data-language"
