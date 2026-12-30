@@ -7,6 +7,7 @@ func init() {
 		Slug:    "markdown",
 		Title:   "Markdown",
 		Summary: "Markdown rendered as gomix elements: CommonMark, GitHub's flavour and its extensions, with components written as tags.",
+		Icon:    AddonIcon("markdown"),
 		Content: markdownPage,
 	})
 }

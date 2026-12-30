@@ -7,6 +7,7 @@ func init() {
 		Slug:    "three",
 		Title:   "3D scenes",
 		Summary: "Describe three.js scenes as a tree of Go values: meshes, lights, particles and models.",
+		Icon:    AddonIcon("three"),
 		Content: threePage,
 	})
 }

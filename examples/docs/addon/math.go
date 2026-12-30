@@ -7,6 +7,7 @@ func init() {
 		Slug:    "math",
 		Title:   "Math",
 		Summary: "Typeset formulas and equations from TeX with KaTeX.",
+		Icon:    AddonIcon("math"),
 		Content: mathPage,
 	})
 }

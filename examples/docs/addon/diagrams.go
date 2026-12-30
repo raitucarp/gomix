@@ -7,6 +7,7 @@ func init() {
 		Slug:    "diagrams",
 		Title:   "Diagrams",
 		Summary: "Flowcharts and graphs from Go values with Mermaid and Graphviz, and any Mermaid or DOT source.",
+		Icon:    AddonIcon("diagrams"),
 		Content: diagramsPage,
 	})
 }

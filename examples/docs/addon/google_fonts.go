@@ -9,6 +9,7 @@ func init() {
 		Slug:    "google-fonts",
 		Title:   "Google Fonts",
 		Summary: "Load any Google Fonts family and apply it as a style.",
+		Icon:    AddonIcon("google-fonts"),
 		Content: googleFontsPage,
 	})
 }

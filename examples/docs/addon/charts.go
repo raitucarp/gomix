@@ -7,6 +7,7 @@ func init() {
 		Slug:    "charts",
 		Title:   "Charts",
 		Summary: "Line, area, bar, pie, radar and scatter charts with Chart.js, coloured by the theme.",
+		Icon:    AddonIcon("charts"),
 		Content: chartsPage,
 	})
 }
