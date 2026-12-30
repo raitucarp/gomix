@@ -11,11 +11,6 @@ func (s *styl) Media(media_query string) *styl {
 	return s
 }
 
-func (s *styl) Type(styleType string) *styl {
-	s.el.AddAttribute("type", styleType)
-	return s
-}
-
 func (s *styl) InsideHead()           {}
 func (s *styl) Element() *HtmlElement { return s.el }
 func (s *styl) Render() string        { return s.el.Render() }
@@ -35,4 +30,11 @@ func Style(text string) *styl {
 	t := &styl{el: el}
 
 	return t
+}
+
+// Blocking holds the page's rendering back until the stylesheet has been
+// applied.
+func (s *styl) Blocking() *styl {
+	s.el.AddAttribute("blocking", "render")
+	return s
 }

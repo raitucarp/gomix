@@ -11,7 +11,7 @@ func (d *dfn) isHtml()               {}
 func (d *dfn) Element() *HtmlElement { return d.el }
 func (d *dfn) Render() string        { return d.el.Render() }
 
-func Dfn(child *HtmlElement) *dfn {
+func Dfn(children ...IsElement) *dfn {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Dfn(child *HtmlElement) *dfn {
 		},
 	}
 
-	el.Children(child)
+	el.Children(children...)
 	d := &dfn{el: el}
 	return d
 }

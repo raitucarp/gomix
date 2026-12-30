@@ -11,7 +11,7 @@ func (c *caption) isHtml()               {}
 func (c *caption) Element() *HtmlElement { return c.el }
 func (c *caption) Render() string        { return c.el.Render() }
 
-func Caption(child *HtmlElement) *caption {
+func Caption(children ...IsElement) *caption {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Caption(child *HtmlElement) *caption {
 		},
 	}
 
-	el.Children(child)
+	el.Children(children...)
 	c := &caption{el: el}
 	return c
 }

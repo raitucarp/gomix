@@ -42,17 +42,14 @@ func (s *script) Src(url string) *script {
 	return s
 }
 
-func (s *script) NoModule(nomodule bool) *script {
-	if nomodule {
-		s.el.AddAttribute("NoModule", "True")
-	} else {
-		s.el.AddAttribute("NoModule", "False")
-	}
+// NoModule runs the script only in browsers that do not support modules.
+func (s *script) NoModule() *script {
+	s.el.AddAttributeBool("nomodule")
 	return s
 }
 
 func (s *script) ReferrerPolicy(policy RefererPolicy) *script {
-	s.el.AddAttribute("referrer", string(policy))
+	s.el.AddAttribute("referrerpolicy", string(policy))
 	return s
 }
 
@@ -80,4 +77,16 @@ func Script() *script {
 	a := &script{el: el}
 
 	return a
+}
+
+// Blocking holds the page's rendering back until the script has run.
+func (s *script) Blocking() *script {
+	s.el.AddAttribute("blocking", "render")
+	return s
+}
+
+// FetchPriority sets the priority of the script's fetch.
+func (s *script) FetchPriority(priority FetchPriority) *script {
+	s.el.AddAttribute("fetchpriority", string(priority))
+	return s
 }

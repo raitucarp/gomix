@@ -19,7 +19,7 @@ func ItemGroup() *ItemGroupComponent {
 
 // itemTemplate renders the template the script copies for each file.
 func itemTemplate() *HtmlElement {
-	image := Img(nil).Alt("").Element() // Img ignores its argument
+	image := Img().Alt("").Element() // Img ignores its argument
 	recipe.Part(image, partItemPreviewImage)
 	image.AddAttributeBool("hidden")
 	icon := Span(GlyphRender(Document)).Element()

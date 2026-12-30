@@ -138,8 +138,12 @@ func (e *HtmlElement) GetData(key string) string {
 	return e.GetAttribute("data-" + key)
 }
 
+// Children appends elements to the element, skipping any that is nil.
 func (e *HtmlElement) Children(children ...IsElement) *HtmlElement {
 	for _, el := range children {
+		if el == nil {
+			continue
+		}
 		e.node.AppendChild(el.Element().GetNode())
 	}
 	return e

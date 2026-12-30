@@ -9,7 +9,7 @@ type figcaption struct {
 func (f *figcaption) Element() *HtmlElement { return f.el }
 func (f *figcaption) Render() string        { return f.el.Render() }
 
-func FigCaption(children IsElement) *figcaption {
+func FigCaption(children ...IsElement) *figcaption {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -17,7 +17,7 @@ func FigCaption(children IsElement) *figcaption {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	f := &figcaption{el: el}
 

@@ -35,11 +35,6 @@ func (o *object) Type(mediaType string) *object {
 	return o
 }
 
-func (o *object) UseMap(url string) *object {
-	o.el.AddAttribute("usemap", url)
-	return o
-}
-
 func (o *object) Width(pixels int) *object {
 	o.el.AddAttribute("width", strconv.Itoa(pixels))
 	return o
@@ -48,7 +43,7 @@ func (o *object) Width(pixels int) *object {
 func (o *object) Element() *HtmlElement { return o.el }
 func (o *object) Render() string        { return o.el.Render() }
 
-func Object(children IsElement) *object {
+func Object(children ...IsElement) *object {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -56,7 +51,7 @@ func Object(children IsElement) *object {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	o := &object{el: el}
 

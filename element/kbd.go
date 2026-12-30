@@ -11,7 +11,7 @@ type kbd struct {
 func (k *kbd) Element() *HtmlElement { return k.el }
 func (k *kbd) Render() string        { return k.el.Render() }
 
-func Kbd(children IsElement) *kbd {
+func Kbd(children ...IsElement) *kbd {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Kbd(children IsElement) *kbd {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	k := &kbd{el: el}
 

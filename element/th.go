@@ -2,6 +2,7 @@ package element
 
 import (
 	"strconv"
+	"strings"
 
 	"golang.org/x/net/html"
 )
@@ -25,8 +26,9 @@ func (t *th) RowSpan(row int) *th {
 	return t
 }
 
-func (t *th) Headers(headerId string) *th {
-	t.el.AddAttribute("headers", headerId)
+// Headers sets the ids of the header cells that head this one.
+func (t *th) Headers(ids ...string) *th {
+	t.el.AddAttribute("headers", strings.Join(ids, " "))
 	return t
 }
 

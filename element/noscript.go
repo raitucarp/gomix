@@ -8,10 +8,11 @@ type noscript struct {
 	el *HtmlElement
 }
 
+func (n *noscript) InsideHead()           {}
 func (n *noscript) Element() *HtmlElement { return n.el }
 func (n *noscript) Render() string        { return n.el.Render() }
 
-func NoScript(children IsElement) *noscript {
+func NoScript(children ...IsElement) *noscript {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +20,7 @@ func NoScript(children IsElement) *noscript {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	n := &noscript{el: el}
 

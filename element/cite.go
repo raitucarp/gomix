@@ -11,7 +11,7 @@ func (c *cite) isHtml()               {}
 func (c *cite) Element() *HtmlElement { return c.el }
 func (c *cite) Render() string        { return c.el.Render() }
 
-func Cite(child *HtmlElement) *cite {
+func Cite(children ...IsElement) *cite {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Cite(child *HtmlElement) *cite {
 		},
 	}
 
-	el.Children(child)
+	el.Children(children...)
 	c := &cite{el: el}
 	return c
 }

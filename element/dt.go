@@ -9,7 +9,7 @@ type dt struct {
 func (d *dt) Element() *HtmlElement { return d.el }
 func (d *dt) Render() string        { return d.el.Render() }
 
-func Dt(children IsElement) *dt {
+func Dt(children ...IsElement) *dt {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -17,7 +17,7 @@ func Dt(children IsElement) *dt {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	d := &dt{el: el}
 

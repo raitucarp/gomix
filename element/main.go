@@ -1,8 +1,6 @@
 package element
 
 import (
-	"strconv"
-
 	"golang.org/x/net/html"
 )
 
@@ -10,10 +8,6 @@ type main struct {
 	el *HtmlElement
 }
 
-func (m *main) Value(value int) *main {
-	m.el.AddAttribute("value", strconv.Itoa(value))
-	return m
-}
 func (m *main) Element() *HtmlElement { return m.el }
 func (m *main) Render() string        { return m.el.Render() }
 

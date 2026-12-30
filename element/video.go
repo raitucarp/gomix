@@ -79,3 +79,17 @@ func Video(children ...IsElement) *video {
 
 	return v
 }
+
+// CrossOrigin sets whether the media is fetched with credentials when it
+// comes from another origin.
+func (v *video) CrossOrigin(crossOrigin CrossOrigin) *video {
+	v.el.AddAttribute("crossorigin", string(crossOrigin))
+	return v
+}
+
+// PlaysInline plays the video in the page on phones, instead of full
+// screen.
+func (v *video) PlaysInline() *video {
+	v.el.AddAttributeBool("playsinline")
+	return v
+}

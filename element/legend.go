@@ -11,7 +11,7 @@ type legend struct {
 func (l *legend) Element() *HtmlElement { return l.el }
 func (l *legend) Render() string        { return l.el.Render() }
 
-func Legend(children IsElement) *legend {
+func Legend(children ...IsElement) *legend {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func Legend(children IsElement) *legend {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	l := &legend{el: el}
 

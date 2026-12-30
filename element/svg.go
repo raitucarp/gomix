@@ -2,6 +2,7 @@ package element
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -71,5 +72,24 @@ func Svg() *svg {
 	}
 
 	s := &svg{el: el}
+	return s
+}
+
+// Width sets the width of the drawing, in CSS pixels.
+func (s *svg) Width(width int) *svg {
+	s.el.AddAttribute("width", strconv.Itoa(width))
+	return s
+}
+
+// Height sets the height of the drawing, in CSS pixels.
+func (s *svg) Height(height int) *svg {
+	s.el.AddAttribute("height", strconv.Itoa(height))
+	return s
+}
+
+// PreserveAspectRatio sets how the view box fits the drawing's box when
+// their shapes differ, such as "xMidYMid meet" or "none".
+func (s *svg) PreserveAspectRatio(value string) *svg {
+	s.el.AddAttribute("preserveAspectRatio", value)
 	return s
 }

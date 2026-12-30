@@ -233,32 +233,29 @@ func (i *input) List(datalistId string) *input {
 	return i
 }
 
-type FormMinMaxValue int
-
-func (i FormMinMaxValue) String() string {
-	return strconv.Itoa(int(i))
-}
-
-func (i *input) Max(value fmt.Stringer) *input {
+// Max sets the largest value a number, range, date or time input takes,
+// such as "10" or "2026-12-31". It writes nothing for other types.
+func (i *input) Max(value string) *input {
 	if !i.takesRange() {
 		return i
 	}
-	i.el.AddAttribute("max", value.String())
+	i.el.AddAttribute("max", value)
 	return i
 }
 
-func (i *input) Maxlength(value int) *input {
+// MaxLength sets the most characters the reader may type.
+func (i *input) MaxLength(value int) *input {
 	i.el.AddAttribute("maxlength", strconv.Itoa(value))
 	return i
 }
 
-// Min sets the smallest value a number, range, date or time input takes.
-// It writes nothing for other types.
-func (i *input) Min(value fmt.Stringer) *input {
+// Min sets the smallest value a number, range, date or time input takes,
+// such as "0" or "2026-01-01". It writes nothing for other types.
+func (i *input) Min(value string) *input {
 	if !i.takesRange() {
 		return i
 	}
-	i.el.AddAttribute("min", value.String())
+	i.el.AddAttribute("min", value)
 	return i
 }
 
@@ -341,13 +338,22 @@ func (i *input) Src(url string) *input {
 	return i
 }
 
-func (i *input) Step(step int) *input {
-	if i.inputType != NumberInputType && i.inputType != RangeInputType && i.inputType != DateInputType &&
-		i.inputType != MonthInputType && i.inputType != WeekInputType && i.inputType != TimeInputType &&
-		i.inputType != DateTimeLocalInputType {
+// Step sets the interval between allowed values, such as 1 or 0.01. It
+// writes nothing unless the input takes a range.
+func (i *input) Step(step float64) *input {
+	if !i.takesRange() {
 		return i
 	}
-	i.el.AddAttribute("step", strconv.Itoa(step))
+	i.el.AddAttribute("step", strconv.FormatFloat(step, 'f', -1, 64))
+	return i
+}
+
+// StepAny allows any value between Min and Max, with no interval.
+func (i *input) StepAny() *input {
+	if !i.takesRange() {
+		return i
+	}
+	i.el.AddAttribute("step", "any")
 	return i
 }
 

@@ -10,14 +10,15 @@ type del struct {
 	el *HtmlElement
 }
 
-func (d *del) Cite(url string) *HtmlElement {
-	d.el.AddAttribute("url", url)
-	return d.el
+// Cite sets the address of a document that explains the deletion.
+func (d *del) Cite(url string) *del {
+	d.el.AddAttribute("cite", url)
+	return d
 }
 
-func (d *del) DateTime(datetime time.Time) *HtmlElement {
+func (d *del) DateTime(datetime time.Time) *del {
 	d.el.AddAttribute("datetime", datetime.Format("2006-01-02T15:04:05-07:00Z"))
-	return d.el
+	return d
 }
 
 func (d *del) Component()            {}
@@ -25,7 +26,7 @@ func (d *del) isHtml()               {}
 func (d *del) Element() *HtmlElement { return d.el }
 func (d *del) Render() string        { return d.el.Render() }
 
-func Del(child *HtmlElement) *del {
+func Del(children ...IsElement) *del {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -33,7 +34,7 @@ func Del(child *HtmlElement) *del {
 		},
 	}
 
-	el.Children(child)
+	el.Children(children...)
 	d := &del{el: el}
 	return d
 }
