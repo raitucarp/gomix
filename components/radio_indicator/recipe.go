@@ -40,7 +40,7 @@ var recipe = NewRecipe("radio-indicator",
 	RecipeVariant(keyFilled, "true", RootStyle(BgColor(TokenSurface))),
 
 	RecipeVariant(KeySize, string(SizeXs), RootStyle(W(3), H(3))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(SizeFraction(3.5))),
+	RecipeVariant(KeySize, string(SizeSm), RootStyle(W(3.5), H(3.5))),
 	RecipeVariant(KeySize, string(SizeMd), RootStyle(W(4), H(4))),
 	RecipeVariant(KeySize, string(SizeLg), RootStyle(W(5), H(5))),
 
