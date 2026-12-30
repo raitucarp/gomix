@@ -1,0 +1,10 @@
+Web(
+	HighlightAddon(
+		HighlightLight(HighlightStyleGitHub),
+		HighlightDark(HighlightStyleGitHubDark),
+		HighlightTabSize(2),
+	),
+	PageAt("/", Page(
+		HighlightCode(source).LanguageGo(),
+	)),
+)
