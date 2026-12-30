@@ -48,7 +48,7 @@ func rendered(root *html.Node) []*html.Node {
 	var children []*html.Node
 	for child := root.FirstChild; child != nil; child = child.NextSibling {
 		if child.Type == html.ElementNode {
-			child.Attr = append(child.Attr, root.Attr...)
+			inheritAttributes(child, root.Attr)
 		}
 		children = append(children, child)
 	}
