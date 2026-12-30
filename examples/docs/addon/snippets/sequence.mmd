@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant Browser
+  participant Server as gomix server
+  participant Database as SQLite
+  Browser->>Server: GET /orders
+  Server->>Database: SELECT * FROM orders
+  Database-->>Server: rows
+  Server-->>Browser: HTML page
+  Browser->>Server: hx-get /orders?page=2
+  Server-->>Browser: fragment
