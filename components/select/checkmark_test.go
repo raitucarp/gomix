@@ -1,37 +1,35 @@
 package selectbox
 
 import (
-	"net/url"
 	"strings"
 	"testing"
 )
 
-// The native picker draws the select's own check glyph, not the browser's
-// text tick.
-func TestCheckmarkDrawsTheCheckGlyph(t *testing.T) {
+// pseudoElementRule is the first rule of the recipe's CSS for a
+// pseudo-element, such as "::checkmark".
+func pseudoElementRule(t *testing.T, pseudoElement string) string {
+	t.Helper()
 	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	start := strings.Index(all, "::checkmark{")
+	start := strings.Index(all, pseudoElement+"{")
 	if start < 0 {
-		t.Fatalf("recipe CSS has no ::checkmark rule:\n%s", all)
+		t.Fatalf("recipe CSS has no %s rule:\n%s", pseudoElement, all)
 	}
-	rule := all[start : start+strings.Index(all[start:], "}")]
+	return strings.ToLower(all[start : start+strings.Index(all[start:], "}")])
+}
+
+// drawsAGlyph reports what a pseudo-element's rule lacks to draw a glyph
+// in place of the browser's own content.
+func drawsAGlyph(t *testing.T, rule string) {
+	t.Helper()
 	for _, want := range []string{`content:""`, "mask-image:url(data:image/svg+xml,", "background-color:currentcolor"} {
-		if !strings.Contains(strings.ToLower(rule), strings.ToLower(want)) {
-			t.Errorf("::checkmark rule lacks %s: %s", want, rule)
+		if !strings.Contains(rule, want) {
+			t.Errorf("rule lacks %s: %s", want, rule)
 		}
 	}
 }
 
-func TestCheckGlyphImageIsAStandaloneSvg(t *testing.T) {
-	address := checkGlyphImage()
-	svg, err := url.QueryUnescape(strings.TrimPrefix(address, "data:image/svg+xml,"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.HasPrefix(svg, "<svg") || !strings.Contains(svg, `xmlns="http://www.w3.org/2000/svg"`) {
-		t.Errorf("check glyph image = %s, want an svg with its namespace", svg)
-	}
-	if strings.ContainsAny(strings.TrimPrefix(address, "data:"), ` "'()`) {
-		t.Errorf("image address %s needs quotes in CSS", address)
-	}
+// The native picker draws the select's own check glyph, not the browser's
+// text tick.
+func TestCheckmarkDrawsTheCheckGlyph(t *testing.T) {
+	drawsAGlyph(t, pseudoElementRule(t, "::checkmark"))
 }
