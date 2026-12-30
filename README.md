@@ -16,7 +16,8 @@ Documentation: https://gomix.raitucarp.name
   scoped CSS that contains only the rules a page uses.
 - **Design tokens.** Themes (`theme`) emit CSS custom properties for colors,
   spacing, typography, breakpoints and more, with dark-mode overrides and
-  keyframes. Presets bring complete token systems, starting with
+  keyframes. The default colours are the
+  [Radix Colors](https://www.radix-ui.com/colors) scales. Presets bring complete token systems, starting with
   [Open Props](https://open-props.style) (`theme/presets/openprops`).
 - **Components.** Layout, typography, disclosure, forms, overlays and more
   (`components/...`), built from elements and styles.
@@ -31,67 +32,96 @@ Documentation: https://gomix.raitucarp.name
 go get github.com/raitucarp/gomix
 ```
 
+gomix code is written without package qualifiers: every element, style,
+component and option is available by its own name. `main.go`:
+
 ```go
 package main
 
-import (
-	"github.com/raitucarp/gomix"
-	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/components/layout"
-	"github.com/raitucarp/gomix/components/typography"
-	"github.com/raitucarp/gomix/styles"
-)
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias
 
-func Home(page *gomix.Page) components.IsComponent {
-	return layout.VStack(
-		typography.Text("Hello from gomix"),
+func Home(page *Page) IsComponent {
+	return VStack(
+		Text("Hello from gomix"),
 	).Component().
 		WScreen().HScreen().
 		JustifyCenter().ItemsCenter()
 }
 
 func main() {
-	gomix.App(
-		gomix.Name("hello"),
-		gomix.Port(3000),
-		gomix.Web(
-			gomix.TitleTemplate("{title} | Hello"),
-			gomix.StyleGlobal(gomix.CSS{
-				"body": gomix.Style(styles.BgSlate(950), styles.TextWhite()),
+	App(
+		Name("hello"),
+		Port(3000),
+		Web(
+			TitleTemplate("{title} | Hello"),
+			StyleGlobal(CSS{
+				"body": Style(BgSlate(950), TextWhite()),
 			}),
-			gomix.PageAt("/",
-				gomix.PageTitle("Home"),
-				gomix.PageComponent(Home),
+			PageAt("/",
+				PageTitle("Home"),
+				PageComponent(Home),
 			),
 		),
 	)
 }
 ```
 
-Run it with `go run .` and open http://localhost:3000.
+```sh
+go generate   # writes alias.go
+go run .      # serves on http://localhost:3000
+```
 
-To generate a static site instead, replace `gomix.Port(3000)` with
-`gomix.Static("./dist")`. Pages with route parameters list the paths to
-generate with `gomix.StaticGenerationPath(...)`.
+To generate a static site instead, replace `Port(3000)` with
+`Static("./dist")`. Pages with route parameters list the paths to generate
+with `StaticGenerationPath(...)`.
+
+## Aliases
+
+`gomix alias` writes `alias.go`, which re-exports the gomix API into your
+package. It reads the gomix version your module requires, so after upgrading
+gomix, run `go generate` again to pick up new components.
+
+```sh
+go run github.com/raitucarp/gomix/cmd/gomix alias [flags]
+```
+
+- By default it covers the application (`gomix`), all components, HTML
+  elements, styles and CSS values. Add optional packages with `-include`, for
+  example `-include=addons/alpinejs,addons/htmx,icons/lucide`.
+- Names are CamelCase. A component package with compound parts is flattened:
+  `accordion.Root` becomes `Accordion`, `accordion.Item` becomes
+  `AccordionItem`.
+- When two packages export the same name, the first in the order
+  application, components, elements, styles, values keeps it, and the others
+  get a prefix: `Html` for elements (`HtmlText`, `HtmlButton`), `Css` for
+  styles and `Value` for values.
+- Names from addons, icon sets and presets carry the package's prefix, so
+  they never take a generic name: `AlpineCore`, `HtmxAddon`,
+  `OpenPropsGray5`, while icon sets keep their own (`FaBrandGithub`,
+  `LuHouse`). A package sets its prefix with a `//gomix:alias Prefix` line.
+- Names your package declares itself are left out, and the command lists
+  them.
+- `-n` prints the file instead of writing it. `-o`, `-pkg` and `-exclude`
+  change the file name, the package name and the packages covered.
 
 ## Theme presets
 
-A preset is a complete design-token system packaged as a gomix theme. Use it
-as the app theme, or layer its tokens onto another theme:
+A preset is a complete design-token system packaged as a gomix theme. Add it
+to your aliases with
+`-include=theme,theme/presets/openprops`, then use it as the app theme, or
+layer its tokens onto another theme:
 
 ```go
-import "github.com/raitucarp/gomix/theme/presets/openprops"
-
-gomix.Theme(openprops.Theme())
+Theme(OpenPropsTheme())
 
 // or keep the default theme and add Open Props tokens to it
-gomix.Theme(theme.Extend(theme.Default, openprops.Params()...))
+Theme(ThemeExtend(ThemeDefault, OpenPropsParams()...))
 ```
 
 Every token is a typed constant that renders `var(--name)`, so a typo is a
-compile error: `openprops.Gray5`, `openprops.Size3`, `openprops.Shadow2`,
-`openprops.Ease3`. Media queries are provided expanded, e.g.
-`openprops.MediaMdNAbove`.
+compile error: `OpenPropsGray5`, `OpenPropsSize3`, `OpenPropsShadow2`,
+`OpenPropsEase3`. Media queries are provided expanded, e.g.
+`OpenPropsMediaMdNAbove`.
 
 Preset values are generated from the upstream package at a pinned version
 (`go generate ./theme/presets/openprops`).
@@ -108,6 +138,7 @@ Preset values are generated from the upstream package at a pinned version
 | `components/` | UI components |
 | `addons/` | Alpine.js, htmx, hyperscript, Google Fonts, modern-normalize |
 | `icons/` | Icon sets (one module per set) |
+| `cmd/gomix/` | The `gomix` command (`gomix alias`) |
 | `examples/` | The documentation site (`docs`) and a small demo (`simple`) |
 
 ## Development
@@ -128,6 +159,16 @@ cd examples/docs
 go run .         # serves on http://localhost:8080
 go run . -ssg    # generates the static site into ./dist
 ```
+
+## Credits
+
+gomix builds on the work of others:
+
+- The default colour scales are [Radix Colors](https://www.radix-ui.com/colors)
+  by WorkOS (formerly Modulz), MIT License. See [theme/NOTICE](theme/NOTICE).
+- The Open Props preset is generated from [Open Props](https://open-props.style)
+  by Adam Argyle, MIT License. See
+  [theme/presets/openprops/LICENSE](theme/presets/openprops/LICENSE).
 
 ## License
 

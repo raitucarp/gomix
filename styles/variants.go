@@ -1,9 +1,5 @@
 package styles
 
-import (
-	"strings"
-)
-
 type StyleVariant string
 
 const (
@@ -15,13 +11,14 @@ const (
 	active           StyleVariant = "&:active { %s }"
 	visited          StyleVariant = "&:visited { %s }"
 	target           StyleVariant = "&:target { %s }"
-	directChildren   StyleVariant = "&:is(& > *) { %s }"
-	allDescendants   StyleVariant = "&:is(& *) { %s }"
+	directChildren   StyleVariant = "& > * { %s }"
+	allDescendants   StyleVariant = "& * { %s }"
 	has              StyleVariant = "&:has(...) { %s }"
 	group            StyleVariant = "&:is(:where(.group)... *) { %s }"
 	peer             StyleVariant = "&:is(:where(.peer)... ~ *) { %s }"
 	in               StyleVariant = ":where(...) & { %s }"
 	not              StyleVariant = "&:not(...) { %s }"
+	is               StyleVariant = "&:is(...) { %s }"
 	inert            StyleVariant = "&:is([inert], [inert] *) { %s }"
 	first            StyleVariant = "&:first-child { %s }"
 	last             StyleVariant = "&:last-child { %s }"
@@ -50,7 +47,7 @@ const (
 	inRange          StyleVariant = "&:in-range { %s }"
 	outOfRange       StyleVariant = "&:out-of-range { %s }"
 	placeholderShown StyleVariant = "&:placeholder-shown { %s }"
-	detailsContent   StyleVariant = "&:details-content { %s }"
+	detailsContent   StyleVariant = "&::details-content { %s }"
 	autofill         StyleVariant = "&:autofill { %s }"
 	readOnly         StyleVariant = "&:read-only { %s }"
 	before           StyleVariant = "&::before { %s }"
@@ -129,12 +126,13 @@ const (
 	ariaReadonly     StyleVariant = "&[aria-readonly=\"true\"] { %s }"
 	ariaRequired     StyleVariant = "&[aria-required=\"true\"] { %s }"
 	ariaSelected     StyleVariant = "&[aria-selected=\"true\"] { %s }"
-	aria             StyleVariant = "&[aria-…] { %s }"
-	data             StyleVariant = "&[data-…] { %s }"
+	aria             StyleVariant = "&[aria-...] { %s }"
+	data             StyleVariant = "&[data-...] { %s }"
 	rtl              StyleVariant = "&:where(:dir(rtl), [dir=\"rtl\"], [dir=\"rtl\"] *) { %s }"
 	ltr              StyleVariant = "&:where(:dir(ltr), [dir=\"ltr\"], [dir=\"ltr\"] *) { %s }"
 	open             StyleVariant = "&:is([open], :popover-open, :open) { %s }"
 	starting         StyleVariant = "@starting-style { %s }"
+	notLastChild     StyleVariant = ":where(& > :not(:last-child)) { %s }"
 )
 
 var styleVariantMap = map[StyleVariant]string{
@@ -153,6 +151,7 @@ var styleVariantMap = map[StyleVariant]string{
 	peer:             "peer",
 	in:               "in",
 	not:              "not",
+	is:               "is",
 	inert:            "inert",
 	first:            "first",
 	last:             "last",
@@ -266,23 +265,39 @@ var styleVariantMap = map[StyleVariant]string{
 	ltr:              "ltr",
 	open:             "open",
 	starting:         "starting",
+	notLastChild:     "not-last-child",
 }
 
+var variantByName = func() map[string]StyleVariant {
+	byName := make(map[string]StyleVariant, len(styleVariantMap))
+	for variant, name := range styleVariantMap {
+		byName[name] = variant
+	}
+	return byName
+}()
+
+// VariantNameOfAttr returns the variant template for a variant name, as
+// used in data-style-<name> attributes. Unknown names are returned as is.
 func VariantNameOfAttr(attr string) StyleVariant {
 	if attr == "" {
 		return defaultVar
 	}
-	for variant, attrString := range styleVariantMap {
-		if attr == attrString {
-			return variant
-		}
+	if v, ok := variantByName[attr]; ok {
+		return v
+	}
+	if v, ok := paramVariantByName(attr); ok {
+		return v
 	}
 	return StyleVariant(attr)
 }
 
+// Name returns the variant's name, as used in data-style-<name> attributes.
 func (v StyleVariant) Name() string {
-	if v, ok := styleVariantMap[v]; ok {
-		return v
+	if name, ok := styleVariantMap[v]; ok {
+		return name
+	}
+	if p, ok := paramVariantOf(v); ok {
+		return p.name
 	}
 	return string(v)
 }
@@ -316,28 +331,28 @@ func (v *variantOf) addProp(prop Prop, value string) {
 	v.props[prop] = value
 }
 
-func flattenVariants(variant *variantOf) []*variantOf {
-	flatVariants := []*variantOf{}
-	flatVariants = append(flatVariants, variant)
-
-	for _, v := range variant.children {
-		flatVariants = append(flatVariants, flattenVariants(v)...)
-	}
-
-	return flatVariants
-}
-
+// combinedVariants returns the props of a variant's nested variants under
+// chained names: Dark(Hover(a), Focus(b)) gives "dark:hover" -> a and
+// "dark:focus" -> b. Siblings are never chained to each other.
 func combinedVariants(variant *variantOf) map[StyleVariant]Props {
-	combinedProps := make(map[StyleVariant]Props)
-	variants := flattenVariants(variant)
-
-	v := []string{}
-	for _, vrnt := range variants {
-		v = append(v, vrnt.variant.Name())
-		combinedProps[StyleVariant(strings.Join(v, ":"))] = vrnt.props
-
+	combined := make(map[StyleVariant]Props)
+	var walk func(prefix string, v *variantOf)
+	walk = func(prefix string, v *variantOf) {
+		name := prefix + ":" + v.variant.Name()
+		if combined[StyleVariant(name)] == nil {
+			combined[StyleVariant(name)] = make(Props)
+		}
+		for prop, value := range v.props {
+			combined[StyleVariant(name)][prop] = value
+		}
+		for _, child := range v.children {
+			walk(name, child)
+		}
 	}
-	return combinedProps
+	for _, child := range variant.children {
+		walk(variant.variant.Name(), child)
+	}
+	return combined
 }
 
 type selectorParam struct {
@@ -389,12 +404,11 @@ func (v StyleVariant) makeStyleProp(props ...ApplyProp) ApplyProp {
 				continue
 			}
 
-			varProps := p(s).GetProps()
-			for key, value := range varProps {
+			for key, value := range prop.GetProps() {
 				variantStyle.addProp(Prop(key), value)
 			}
-
 		}
+		variantStyle.variant = withParams(v, variantStyle.params)
 		return variantStyle
 	}
 }
@@ -413,6 +427,7 @@ func Group(props ...ApplyProp) ApplyProp            { return group.makeStyleProp
 func Peer(props ...ApplyProp) ApplyProp             { return peer.makeStyleProp(props...) }
 func In(props ...ApplyProp) ApplyProp               { return in.makeStyleProp(props...) }
 func Not(props ...ApplyProp) ApplyProp              { return not.makeStyleProp(props...) }
+func Is(props ...ApplyProp) ApplyProp               { return is.makeStyleProp(props...) }
 func Inert(props ...ApplyProp) ApplyProp            { return inert.makeStyleProp(props...) }
 func First(props ...ApplyProp) ApplyProp            { return first.makeStyleProp(props...) }
 func Last(props ...ApplyProp) ApplyProp             { return last.makeStyleProp(props...) }

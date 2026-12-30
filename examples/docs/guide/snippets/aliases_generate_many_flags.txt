@@ -1,0 +1,3 @@
+-p N        how many packages to generate at once (default: the number of CPUs)
+-run REGEX  run only the directives that match, as go generate -run does
+-skip REGEX skip the directives that match, as go generate -skip does

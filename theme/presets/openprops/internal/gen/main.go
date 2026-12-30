@@ -1,6 +1,6 @@
 // Command gen generates the Open Props preset from the upstream open-props
 // package at a pinned version. Run it with `go generate` in the preset
-// directory; it downloads the source CSS and writes zz_generated.go and
+// directory; it downloads the source CSS and writes variables.go and
 // LICENSE next to the preset.
 package main
 
@@ -95,7 +95,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(*out, "zz_generated.go"), code, 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(*out, "variables.go"), code, 0o644); err != nil {
 		log.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(*out, "LICENSE"), []byte(license), 0o644); err != nil {

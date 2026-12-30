@@ -39,7 +39,7 @@ func EaseInOut() ApplyProp {
 func EaseInitial() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(transitionTimingProp): s.theme.UseVarKey(themeEase, "initial"),
+			string(transitionTimingProp): "initial",
 		}
 	}
 }

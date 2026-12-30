@@ -1,0 +1,201 @@
+// A file field with a drop zone and a list of the chosen files. The
+// native file input stays the source of truth for the form: every change,
+// whether picked, dropped or removed, is written back to its files through
+// a DataTransfer, so the form submits exactly the listed files.
+//
+// Files are checked against the accepted types, the maximum count and the
+// size limits; rejected ones are announced in the live region and mark the
+// root data-invalid. With more than one file allowed, new files add to the
+// list instead of replacing it.
+//
+// Put x-data="gomixFileUpload({...})" on the root and x-bind="<part>" on
+// the input, the drop zone, the item group, each item's delete button and
+// the clear button. The root gets data-enhanced once the script runs, and
+// dispatches "files-change" with the files and "files-reject" with the
+// rejected ones.
+function gomixFileUpload(options) {
+  const o = Object.assign({ accept: [], maxFiles: 1, maxFileSize: 0, minFileSize: 0 }, options || {});
+  const sizes = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+
+  return {
+    files: [],
+    dragging: false,
+    previews: [],
+
+    init() {
+      this.$root.setAttribute("data-enhanced", "");
+      this.files = [...this.inputElement().files];
+      this.render();
+    },
+
+    inputElement() {
+      return this.$root.querySelector("[data-part=input]");
+    },
+
+    locked() {
+      return this.inputElement().disabled;
+    },
+
+    input: {
+      "@change"(event) {
+        const picked = [...event.target.files];
+        // The native picker replaced the input's files: a cancelled pick
+        // restores the list, otherwise the picked files are added to it.
+        if (!picked.length) return this.sync();
+        this.add(picked, o.maxFiles === 1);
+      },
+    },
+
+    dropzone: {
+      ":data-dragging"() { return this.dragging ? "" : null; },
+      "@dragenter"(event) { this.over(event); },
+      "@dragover"(event) { this.over(event); },
+      "@dragleave"(event) {
+        if (!this.$el.contains(event.relatedTarget)) this.dragging = false;
+      },
+      "@drop"(event) {
+        event.preventDefault();
+        this.dragging = false;
+        if (this.locked()) return;
+        this.add([...event.dataTransfer.files], o.maxFiles === 1);
+      },
+    },
+
+    itemGroup: {
+      ":hidden"() { return this.files.length === 0; },
+    },
+
+    itemDeleteTrigger: {
+      ":hidden"() { return false; },
+      ":disabled"() { return this.locked(); },
+      "@click"() {
+        const item = this.$el.closest("[data-part=item]");
+        this.remove(Number(item.dataset.index));
+      },
+    },
+
+    clearTrigger: {
+      ":hidden"() { return this.files.length === 0; },
+      ":disabled"() { return this.locked(); },
+      "@click"() { this.clear(); },
+    },
+
+    over(event) {
+      if (this.locked() || !event.dataTransfer || ![...event.dataTransfer.types].includes("Files")) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "copy";
+      this.dragging = true;
+    },
+
+    // add checks files and adds the accepted ones, replacing the list when
+    // only one file is allowed.
+    add(files, replace) {
+      const kept = replace ? [] : [...this.files];
+      const rejected = [];
+      for (const file of files) {
+        const reason = this.reject(file, kept);
+        if (reason) rejected.push({ file, reason });
+        else kept.push(file);
+      }
+      this.files = kept;
+      this.sync();
+      this.$root.toggleAttribute("data-invalid", rejected.length > 0);
+      if (rejected.length) {
+        this.announce(rejected.map(({ file, reason }) => `${file.name}: ${reason}`).join(". "));
+        this.$root.dispatchEvent(new CustomEvent("files-reject", { detail: { files: rejected }, bubbles: true }));
+      } else {
+        this.announce(`${kept.length} ${kept.length === 1 ? "file" : "files"} chosen`);
+      }
+    },
+
+    // reject says why a file cannot be added, or nothing when it can.
+    reject(file, kept) {
+      if (o.maxFiles && kept.length >= o.maxFiles) return `at most ${o.maxFiles} ${o.maxFiles === 1 ? "file" : "files"}`;
+      if (o.accept.length && !o.accept.some((type) => this.matches(file, type))) return "type not accepted";
+      if (o.maxFileSize && file.size > o.maxFileSize) return `larger than ${this.size(o.maxFileSize)}`;
+      if (o.minFileSize && file.size < o.minFileSize) return `smaller than ${this.size(o.minFileSize)}`;
+      if (kept.some((other) => other.name === file.name && other.size === file.size && other.lastModified === file.lastModified)) return "already chosen";
+      return "";
+    },
+
+    // matches reports whether a file has an accepted type: an extension
+    // such as ".pdf", a type such as "image/png", or a family such as
+    // "image/*".
+    matches(file, type) {
+      type = type.trim().toLowerCase();
+      if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
+      if (type.endsWith("/*")) return file.type.toLowerCase().startsWith(type.slice(0, -1));
+      return file.type.toLowerCase() === type;
+    },
+
+    remove(index) {
+      const [file] = this.files.splice(index, 1);
+      this.sync();
+      this.$root.removeAttribute("data-invalid");
+      if (file) this.announce(`${file.name} removed`);
+      this.inputElement().focus();
+    },
+
+    clear() {
+      this.files = [];
+      this.sync();
+      this.$root.removeAttribute("data-invalid");
+      this.announce("All files removed");
+      this.inputElement().focus();
+    },
+
+    // sync writes the list back to the native input and redraws it.
+    sync() {
+      const transfer = new DataTransfer();
+      this.files.forEach((file) => transfer.items.add(file));
+      this.inputElement().files = transfer.files;
+      this.render();
+      this.$root.dispatchEvent(new CustomEvent("files-change", { detail: { files: [...this.files] }, bubbles: true }));
+    },
+
+    // render redraws the file list from the item template.
+    render() {
+      const group = this.$root.querySelector("[data-part=item-group]");
+      const template = this.$root.querySelector("template[data-part=item-template]");
+      this.previews.forEach((url) => URL.revokeObjectURL(url));
+      this.previews = [];
+      if (!group || !template) return;
+      group.querySelectorAll("[data-part=item]").forEach((item) => item.remove());
+      this.files.forEach((file, index) => {
+        const item = template.content.firstElementChild.cloneNode(true);
+        item.dataset.index = index;
+        item.querySelector("[data-part=item-name]").textContent = file.name;
+        item.querySelector("[data-part=item-size-text]").textContent = this.size(file.size);
+        const remove = item.querySelector("[data-part=item-delete-trigger]");
+        remove.setAttribute("aria-label", `${remove.getAttribute("aria-label")} ${file.name}`);
+        const image = item.querySelector("[data-part=item-preview-image]");
+        if (image && file.type.startsWith("image/")) {
+          const url = URL.createObjectURL(file);
+          this.previews.push(url);
+          image.src = url;
+          image.hidden = false;
+          item.querySelector("[data-part=item-preview]").setAttribute("data-image", "");
+        }
+        group.append(item);
+      });
+    },
+
+    // size formats a byte count, e.g. "1.5 MB".
+    size(bytes) {
+      const units = ["B", "KB", "MB", "GB"];
+      let unit = 0;
+      while (bytes >= 1000 && unit < units.length - 1) {
+        bytes /= 1000;
+        unit++;
+      }
+      return `${sizes.format(bytes)} ${units[unit]}`;
+    },
+
+    announce(message) {
+      const region = this.$root.querySelector("[data-part=live-region]");
+      if (region) region.textContent = message;
+    },
+  };
+}
+
+document.addEventListener("alpine:init", () => Alpine.data("gomixFileUpload", gomixFileUpload));

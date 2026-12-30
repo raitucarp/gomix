@@ -33,3 +33,10 @@ func TestCalc(t *testing.T) {
 	})
 
 }
+
+func TestCubicBezierKeepsTheOrderOfItsPoints(t *testing.T) {
+	actual := CubicBezier(Number(0.4), Number(0), Number(1), Number(1)).Value()
+	if expected := "cubic-bezier(0.4, 0, 1, 1)"; actual != expected {
+		t.Errorf("actual %s is not equal %s", actual, expected)
+	}
+}

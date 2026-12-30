@@ -1,8 +1,6 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
@@ -22,30 +20,20 @@ func TransformNone() ApplyProp {
 	}
 }
 
+// TransformGpu applies the rotate and skew axes on the GPU.
 func TransformGpu() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(transformProp): fmt.Sprintf("translateZ(0) %s %s %s %s %s",
-				s.theme.UseVarKey(themeCustom, "rotate-x"),
-				s.theme.UseVarKey(themeCustom, "rotate-y"),
-				s.theme.UseVarKey(themeCustom, "rotate-z"),
-				s.theme.UseVarKey(themeCustom, "skew-x"),
-				s.theme.UseVarKey(themeCustom, "skew-y"),
-			),
+			string(transformProp): "translateZ(0) " + transformFunctions,
 		}
 	}
 }
 
+// TransformCpu applies the rotate and skew axes without forcing the GPU.
 func TransformCpu() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(transformProp): fmt.Sprintf("%s %s %s %s %s",
-				s.theme.UseVarKey(themeCustom, "rotate-x"),
-				s.theme.UseVarKey(themeCustom, "rotate-y"),
-				s.theme.UseVarKey(themeCustom, "rotate-z"),
-				s.theme.UseVarKey(themeCustom, "skew-x"),
-				s.theme.UseVarKey(themeCustom, "skew-y"),
-			),
+			string(transformProp): transformFunctions,
 		}
 	}
 }

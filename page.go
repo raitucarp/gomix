@@ -1,21 +1,15 @@
 package gomix
 
 import (
-	"fmt"
 	"io"
 	"net/http"
-	"strings"
 
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/components/layout"
-	"github.com/raitucarp/gomix/components/typography"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
-	"github.com/tdewolff/minify/v2"
-	"github.com/tdewolff/minify/v2/css"
-	"github.com/tdewolff/minify/v2/html"
 	"github.com/valyala/fasttemplate"
 )
 
@@ -49,8 +43,10 @@ type Page struct {
 
 	scripts     []script
 	stylesheets []string
-	css         string
-	theme       *theme.Theme
+	// resetStylesheets are imported into the reset cascade layer.
+	resetStylesheets []string
+	css              string
+	theme            *theme.Theme
 
 	flattened bool
 	request   *http.Request
@@ -75,10 +71,10 @@ func newPage(path LocationPath) *Page {
 }
 
 func notFoundPageComponent(page *Page) components.IsComponent {
-	return layout.VStack(typography.Text("Not Found")).Component().
-		WScreen().
-		HScreen().
-		JustifyCenter().ItemsCenter()
+	return element.Div(element.Text("Not Found")).Element().Style(
+		styles.Flex(), styles.WScreen(), styles.HScreen(),
+		styles.JustifyCenter(), styles.ItemsCenter(),
+	)
 }
 
 // handler serves the page. The registered *Page is a shared definition, so
@@ -116,6 +112,10 @@ func (page *Page) addScripts(scripts ...script) {
 
 func (page *Page) addStylesheets(urls ...string) {
 	page.stylesheets = append(page.stylesheets, urls...)
+}
+
+func (page *Page) addResetStylesheets(urls ...string) {
+	page.resetStylesheets = appendUnique(page.resetStylesheets, urls...)
 }
 
 func (page *Page) Theme(t *theme.Theme) {
@@ -185,6 +185,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 
 		p.addLayouts(layouts...)
 		p.addStylesheets(page.stylesheets...)
+		p.addResetStylesheets(page.resetStylesheets...)
 		p.addScripts(page.scripts...)
 		p.css = page.css + p.css
 		if p.theme == nil {
@@ -208,10 +209,6 @@ func (page *Page) Children(pages Pages) {
 }
 
 func (page *Page) Render(lang element.LanguageCode) string {
-	m := minify.New()
-	m.AddFunc("text/css", css.Minify)
-	m.AddFunc("text/html", html.Minify)
-
 	theLayout := components.Component(utility.Slot())
 	for _, pageLayout := range page.layouts {
 		appliedLayout := pageLayout(page)
@@ -230,23 +227,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		head = append(head, element.Link().Href(stylesheet).Rel("stylesheet"))
 	}
 
-	allStylesheet := []string{}
-	themeVars, err := m.String("text/css", page.theme.RawCSS())
-	if err == nil {
-		allStylesheet = append(allStylesheet, themeVars)
-	}
-
-	globalCss, err := m.String("text/css", page.css)
-	if err == nil {
-		allStylesheet = append(allStylesheet, globalCss)
-	}
-
-	pageElementStyles := components.ExtractCSS(theLayout)
-	pageElementStyles, err = m.String("text/css", pageElementStyles)
-	if err == nil {
-		allStylesheet = append(allStylesheet, pageElementStyles)
-	}
-	head = append(head, element.Style(strings.Join(allStylesheet, "\n")))
+	head = append(head, element.Style(page.stylesheet(theLayout)))
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {
@@ -273,10 +254,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		).Lang(lang),
 	)
 
-	finalHtml, _ := m.String("text/html", components.Render(layout))
-	finalHtml = fmt.Sprintf("<!DOCTYPE html>%s", finalHtml)
-
-	return finalHtml
+	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))
 }
 
 func PageTitle(title string) AppParam {

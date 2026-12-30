@@ -2,9 +2,9 @@ package components
 
 import (
 	"bytes"
+	"iter"
 	"regexp"
 	"slices"
-	"sort"
 	"strings"
 
 	"github.com/raitucarp/gomix/element"
@@ -88,15 +88,12 @@ func (c *Comp) As(el element.IsElement) *Comp {
 }
 
 var styleAttrPattern = regexp.MustCompile(`data-style-`)
-var ruleBracketsPattern = regexp.MustCompile(`\{(.*)\}`)
-var hasAtPattern = regexp.MustCompile(`@(.*)\((.*)\)`)
-var ruleCssPattern = regexp.MustCompile(`(?P<Rule>&(.*?)})`)
 
 func ExtractCSS(c IsComponent) string {
 	el := c.Element()
 	props := []string{}
 
-	for desc := range el.GetNode().Descendants() {
+	for desc := range selfAndDescendants(el.GetNode()) {
 		if desc.Type == html.ElementNode {
 			for _, attr := range desc.Attr {
 				if !styleAttrPattern.MatchString(attr.Key) {
@@ -114,7 +111,7 @@ func ExtractCSS(c IsComponent) string {
 	variantPropsMap := map[string]map[string]string{}
 	// variantNames := []string{}
 	// classNameProps := map[string]string{}
-	for desc := range el.GetNode().Descendants() {
+	for desc := range selfAndDescendants(el.GetNode()) {
 		if desc.Type == html.ElementNode {
 			classnameAttrIndex := slices.IndexFunc(desc.Attr, func(attr html.Attribute) bool { return attr.Key == "data-classname" })
 			if classnameAttrIndex == -1 {
@@ -132,6 +129,10 @@ func ExtractCSS(c IsComponent) string {
 				if variantPropsMap[variantStyleName] == nil {
 					variantPropsMap[variantStyleName] = make(map[string]string)
 				}
+				// Elements styled alike share a class: write its rule once.
+				if _, written := variantPropsMap[variantStyleName][className]; written {
+					continue
+				}
 				variantPropsMap[variantStyleName][className] = attr.Val
 				variantClassMap[variantStyleName] = append(
 					variantClassMap[variantStyleName], className,
@@ -142,7 +143,7 @@ func ExtractCSS(c IsComponent) string {
 
 	css := styles.ExtractCSSFromStyle(variantClassMap, variantPropsMap)
 
-	for desc := range el.GetNode().Descendants() {
+	for desc := range selfAndDescendants(el.GetNode()) {
 		if desc.Type == html.ElementNode {
 			newAttr := []html.Attribute{}
 			className := ""
@@ -161,36 +162,29 @@ func ExtractCSS(c IsComponent) string {
 				}
 			}
 
-			classIndex := slices.IndexFunc(desc.Attr, func(a html.Attribute) bool { return a.Key == "class" })
+			classIndex := slices.IndexFunc(newAttr, func(a html.Attribute) bool { return a.Key == "class" })
 			if classIndex > -1 {
-				desc.Attr[classIndex].Val = className
-			} else {
-				newAttr = append(newAttr, html.Attribute{Key: "class", Val: className})
+				newAttr[classIndex].Val = className
+			} else if className != "" {
+				newAttr = append(newAttr, html.Attribute{Key: "class", Val: strings.TrimSpace(className)})
 			}
 			desc.Attr = newAttr
 		}
 	}
 
-	sort.Sort(sort.Reverse(sort.StringSlice(css)))
-
 	return strings.Join(css, "\n")
 }
 
-func Render(c IsComponent) string {
-	buffer := bytes.Buffer{}
-	html.Render(&buffer, c.Element().GetNode())
-
-	node, _ := html.Parse(&buffer)
-	removeFragment(node)
-
-	for desc := range node.Descendants() {
-		if desc.Type == html.ElementNode && desc.Data == "slot" {
-			desc.Parent.RemoveChild(desc)
+// selfAndDescendants yields n and then every node below it.
+func selfAndDescendants(n *html.Node) iter.Seq[*html.Node] {
+	return func(yield func(*html.Node) bool) {
+		if !yield(n) {
+			return
+		}
+		for d := range n.Descendants() {
+			if !yield(d) {
+				return
+			}
 		}
 	}
-
-	buffer2 := bytes.Buffer{}
-	html.Render(&buffer2, node)
-
-	return buffer2.String()
 }

@@ -1,109 +1,44 @@
+// Command docs serves the gomix documentation site, or generates it as a
+// static site with -ssg. Every page registers itself from its package.
 package main
 
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=addons/modern-normalize,examples/docs/site
+//go:generate go run ./internal/referencegenerator -root ../.. -site .
+
 import (
-	"embed"
 	"flag"
-	"log"
 
-	"github.com/raitucarp/gomix"
-	"github.com/raitucarp/gomix/addons/alpinejs"
-	"github.com/raitucarp/gomix/components/disclosure"
+	// The site's pages, each package registering its own.
+	_ "github.com/raitucarp/gomix/examples/docs/addon"
+	_ "github.com/raitucarp/gomix/examples/docs/component"
+	_ "github.com/raitucarp/gomix/examples/docs/guide"
+	_ "github.com/raitucarp/gomix/examples/docs/icon"
+	_ "github.com/raitucarp/gomix/examples/docs/page"
+	_ "github.com/raitucarp/gomix/examples/docs/reference"
+	_ "github.com/raitucarp/gomix/examples/docs/tutorial"
 )
-
-func check(err error) {
-	if err != nil {
-		log.Fatal(err)
-	}
-}
-
-const (
-	homePath          = page_path("/")
-	componentListPath = page_path("/components/")
-	componentsPath    = page_path("/components/{component}")
-	tutorialsPath     = page_path("/tutorials")
-)
-
-//go:embed alpine
-var alpineGlobal embed.FS
-
-func webSetup() gomix.AppParam {
-	return web(
-		app_layout(
-			AppLayout(),
-		),
-		web_addons(
-			// _htmx("2.0.7"),
-			_modern_normalize(),
-			alpinejs.CollapsePlugin("3.x.x"),
-			alpinejs.Core("3.x.x"),
-			alpinejs.GlobalsEmbed(alpineGlobal),
-
-			disclosure.UseDisclosureComponents(),
-		),
-
-		style_global(css{
-			"html": style(
-				bg_slate(950),
-				text_white(),
-				dark(
-					bg_slate(950),
-					text_white(),
-				),
-			),
-		}),
-
-		// fragment_at(blogArticleFramentPath,
-		// 	fragment(BlogArticleFragment),
-		// ),
-
-		title_template("{title} | gomix Documentation"),
-
-		// page
-		page_at(homePath,
-			title_("Getting Started"),
-			component(HomeLayout),
-		),
-		page_at(componentListPath,
-			title_("Components Gallery"),
-			layout(ComponentsLayout),
-			component(ComponentsGallery),
-
-			page_at(componentsPath,
-				title_("{component} Component"),
-				component(ComponentContent),
-				static_paths("/components/list", "/components/link", "/components/stack", "/components/card"),
-			),
-		),
-		page_at(tutorialsPath,
-			title_("Tutorials"),
-			component(TutorialPage),
-		),
-
-		not_found_page(
-			title_("404 Not Found"),
-			component(NotFoundPage),
-		),
-	)
-
-}
 
 func main() {
-	isSsg := flag.Bool("ssg", false, "Enable SSG")
+	static := flag.Bool("ssg", false, "generate the static site into ./dist")
 	flag.Parse()
 
-	appParams := []gomix.AppParam{
-		name("gomix Documentation"),
-		features(
-			logger(),
+	App(
+		Name("gomix documentation"),
+		Features(Logger()),
+		Web(
+			append(Routes(),
+				TitleTemplate("{title} | gomix"),
+				WebAddons(ModernNormalizeAddon(), Use()),
+			)...,
 		),
-		webSetup(),
-	}
+		serve(*static),
+	)
+}
 
-	if *isSsg {
-		appParams = append(appParams, static("./dist"))
-	} else {
-		appParams = append(appParams, port(8080))
+// serve generates the static site into ./dist, or serves it on port 8080.
+func serve(static bool) AppParam {
+	if static {
+		return Static("./dist")
 	}
-
-	app(appParams...)
+	return Port(8080)
 }

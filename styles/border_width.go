@@ -1,31 +1,14 @@
 package styles
 
-import (
-	"fmt"
+import "github.com/raitucarp/gomix/value"
 
-	"github.com/raitucarp/gomix/value"
-)
-
+// propWidthValue is a border or outline width: 1px by default, or the
+// value given, which carries its own unit.
 func propWidthValue(val ...value.Value) string {
-	propValue := ""
 	if len(val) == 0 {
-		propValue = "1px"
-	} else {
-
-		switch v := val[0].(type) {
-		case *value.Unit[int]:
-			propValue = fmt.Sprintf("%spx", v.Value())
-
-		case *value.CustomProperty:
-			propValue = v.Value()
-
-		default:
-			propValue = v.Value()
-
-		}
+		return "1px"
 	}
-
-	return propValue
+	return val[0].Value()
 }
 
 func Border(val ...value.Value) ApplyProp {

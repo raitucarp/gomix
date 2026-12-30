@@ -1,0 +1,17 @@
+/* Toasts slide in from below as they fade in, and back as they leave. */
+
+@starting-style {
+  .gomix-toast {
+    translate: 0 0.5rem;
+  }
+}
+
+.gomix-toast[data-state="closed"] {
+  translate: 0 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomix-toast {
+    transition-property: opacity;
+  }
+}

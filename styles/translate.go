@@ -6,329 +6,150 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
+// Translate utilities keep each axis in its own custom property and set
+// translate from all of them, as in Tailwind CSS, so TranslateX and
+// TranslateY can be combined, also across variants: TranslateX(4),
+// Hover(TranslateY(-1)). An axis that was never set is 0.
+var (
+	translateXY = fmt.Sprintf("var(%s, 0) var(%s, 0)", translateXProp, translateYProp)
+
+	translateXYZ = fmt.Sprintf("%s var(%s, 0)", translateXY, translateZProp)
+)
+
+// translateDistance renders a distance: a number is a step of the spacing
+// scale, a ratio is a share of the element's size (Fraction(Number(1),
+// Number(2)) is 50%) and any other value is written as is.
+func translateDistance(val any, negative bool) string {
+	if step, isNumber := stepOf(val); isNumber {
+		if negative {
+			return "calc(var(--spacing) * -" + step + ")"
+		}
+		return "calc(var(--spacing) * " + step + ")"
+	}
+	switch v := val.(type) {
+	case *value.RatioValue:
+		if negative {
+			return fmt.Sprintf("calc(%s * -100%%)", v.Value())
+		}
+		return fmt.Sprintf("calc(%s * 100%%)", v.Value())
+	case value.Value:
+		if negative {
+			return fmt.Sprintf("calc(%s * -1)", v.Value())
+		}
+		return v.Value()
+	}
+	return ""
+}
+
+// translateAxes sets the given axes to distance and translate from them.
+func translateAxes(distance string, axes ...Prop) ApplyProp {
+	translate := translateXY
+	for _, axis := range axes {
+		if axis == translateZProp {
+			translate = translateXYZ
+		}
+	}
+	return func(s *Style) StyleProp {
+		properties := Properties{string(translatePropertyProp): translate}
+		for _, axis := range axes {
+			properties[string(axis)] = distance
+		}
+		return &properties
+	}
+}
+
 func TranslateNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(translatePropp): "none",
+			string(translatePropertyProp): "none",
 		}
 	}
 }
 
 func Translate(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("calc(var(--spacing) * %d) calc(var(--spacing) * %d)", v, v)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("calc(%s * 100%%) calc(%s * 100%%)", v.Value(), v.Value())
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s", v, v)
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, false), translateXProp, translateYProp)
 }
 
 func NegTranslate(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("calc(var(--spacing) * -%d) calc(var(--spacing) * -%d)", v, v)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("calc(%s * -100%%) calc(%s * -100%%)", v.Value(), v.Value())
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, true), translateXProp, translateYProp)
 }
 
 func TranslateFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): `100% 100%`,
-		}
-	}
+	return translateAxes("100%", translateXProp, translateYProp)
 }
 
 func NegTranslateFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): `-100% -100%`,
-		}
-	}
+	return translateAxes("-100%", translateXProp, translateYProp)
 }
 
 func TranslatePx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): `1px 1px`,
-		}
-	}
+	return translateAxes("1px", translateXProp, translateYProp)
 }
 
 func NegTranslatePx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): `-1px -1px`,
-		}
-	}
+	return translateAxes("-1px", translateXProp, translateYProp)
 }
 
 func TranslateX(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("calc(var(--spacing) * %d) %s",
-				v,
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("calc(%s * 100%%) %s", v.Value(), s.theme.UseVarKey(themeCustom, "translate-y"))
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s", v, s.theme.UseVarKey(themeCustom, "translate-y"))
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, false), translateXProp)
 }
 
 func NegTranslateX(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("calc(var(--spacing) * -%d) %s",
-				v,
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("calc(%s * -100%%) %s", v.Value(), s.theme.UseVarKey(themeCustom, "translate-y"))
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, true), translateXProp)
 }
 
 func TranslateXFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("100%% %s",
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("100%", translateXProp)
 }
 
 func NegTranslateXFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("-100%% %s",
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("-100%", translateXProp)
 }
 
 func TranslateXPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("1px %s",
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("1px", translateXProp)
 }
 
 func NegTranslateXPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("-1px %s",
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("-1px", translateXProp)
 }
 
 func TranslateY(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("%s calc(var(--spacing) * %d)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				v,
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("%s calc(%s * 100%%)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				v.Value(),
-			)
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s",
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v,
-			)
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, false), translateYProp)
 }
 
 func NegTranslateY(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("%s calc(var(--spacing) * -%d)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				v,
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("%s calc(%s * -100%%)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				v.Value(),
-			)
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, true), translateYProp)
 }
 
 func TranslateYFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s 100%%",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-			),
-		}
-	}
+	return translateAxes("100%", translateYProp)
 }
 
 func NegTranslateYFull() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s -100%%",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-			),
-		}
-	}
+	return translateAxes("-100%", translateYProp)
 }
 
 func TranslateYPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s 1px",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-			),
-		}
-	}
+	return translateAxes("1px", translateYProp)
 }
 
 func NegTranslateYPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s -1px",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-			),
-		}
-	}
+	return translateAxes("-1px", translateYProp)
 }
 
 func TranslateZ(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("%s %s calc(var(--spacing) * %d)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v,
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("%s %s calc(%s * 100%%)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v.Value(),
-			)
-		case value.Value:
-			propValue = fmt.Sprintf("%s %s %s",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v,
-			)
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, false), translateZProp)
 }
 
 func NegTranslateZ(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("%s %s calc(var(--spacing) * -%d)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v,
-			)
-		case value.RatioValue:
-			propValue = fmt.Sprintf("%s %s calc(%s * -100%%)",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-				v.Value(),
-			)
-		}
-
-		return &Properties{
-			string(translatePropp): propValue,
-		}
-	}
+	return translateAxes(translateDistance(val, true), translateZProp)
 }
 
 func TranslateZPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s %s 1px",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("1px", translateZProp)
 }
 
 func NegTranslateZPx() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(translatePropp): fmt.Sprintf("%s %s -1px",
-				s.theme.UseVarKey(themeCustom, "translate-x"),
-				s.theme.UseVarKey(themeCustom, "translate-y"),
-			),
-		}
-	}
+	return translateAxes("-1px", translateZProp)
 }

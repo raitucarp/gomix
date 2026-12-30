@@ -12,7 +12,7 @@ func EaseIn(val value.Value) ThemeParam {
 
 func EaseOut(val value.Value) ThemeParam {
 	return func(t *Theme) {
-		t.AddVariable(Ease, "in", val.Value())
+		t.AddVariable(Ease, "out", val.Value())
 	}
 }
 

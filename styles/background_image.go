@@ -93,7 +93,7 @@ func BgLinear(val value.Value) ApplyProp {
 		case *value.Angle:
 			gradient = fmt.Sprintf("linear-gradient(%s in oklab, %s)", v.Value(), s.theme.UseVarKey(themeCustom, "gradient-stops"))
 		case value.Value, *value.CustomProperty:
-			gradient = fmt.Sprintf("linear-gradient(%s, %s))", s.theme.UseVarKey(themeCustom, "gradient-stops"), val.Value())
+			gradient = fmt.Sprintf("linear-gradient(var(%s, %s))", s.theme.VarKey(themeCustom, "gradient-stops"), val.Value())
 		}
 		return &Properties{
 			string(backgroundImageProp): gradient,
@@ -108,8 +108,7 @@ func BgRadial(val value.Value) ApplyProp {
 		case *value.Angle:
 			gradient = fmt.Sprintf("radial-gradient(%s in oklab, %s)", v.Value(), s.theme.UseVarKey(themeCustom, "gradient-stops"))
 		case value.Value, *value.CustomProperty:
-			val.Value()
-			gradient = fmt.Sprintf("radial-gradient(%s, %s))", s.theme.UseVarKey(themeCustom, "gradient-stops"), val.Value())
+			gradient = fmt.Sprintf("radial-gradient(var(%s, %s))", s.theme.VarKey(themeCustom, "gradient-stops"), val.Value())
 		}
 		return &Properties{
 			string(backgroundImageProp): gradient,

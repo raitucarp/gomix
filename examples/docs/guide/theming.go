@@ -1,0 +1,98 @@
+package guide
+
+func init() {
+	Register(DocumentationPage{
+		Section:    Guides,
+		Order:      5,
+		Slug:       "theming",
+		Title:      "Theming and presets",
+		Summary:    "Themes, the Open Props preset, dark mode and palettes.",
+		Content:    theming,
+		Parameters: []AppParam{pageTheme(themingGuideTheme()...)},
+	})
+}
+
+func theming() IsComponent {
+	return Content(
+		Headline("Theming and presets"),
+		Lead("A theme is the set of CSS custom properties every style refers to: colours, fonts, sizes, radii, shadows, easings and keyframes."),
+
+		Subheading("What a theme is"),
+		Paragraph("Utilities never write raw values. RoundedLg() writes border-radius: var(--radius-lg), FontSans() writes var(--font-sans), Px(4) writes four times var(--spacing). The theme declares those variables once, on :root, at the top of every page's CSS, so changing the theme restyles everything that uses it."),
+		Paragraph("Variables live in namespaces, which give them their prefix: ThemeColor (--color-blue-500), ThemeFont (--font-sans), ThemeText (--text-lg), ThemeSpacing (--spacing), ThemeRadius (--radius-md), ThemeShadow, ThemeBreakpoint, ThemeEase, ThemeAnimate and others. ThemeCustom has no prefix: a custom variable named gray-5 is declared as --gray-5, exactly."),
+		Paragraph("gomix ships ThemeDefault: Tailwind's scales for type, spacing, radii and shadows, and the Radix Colors scales for colour."),
+
+		Subheading("Setting the app's theme"),
+		Paragraph("An app chooses its theme once, with Theme inside Web; without it, pages use ThemeDefault."),
+		CodeListing(themingAppSnippet),
+
+		Subheading("Writing and extending themes"),
+		Paragraph("CreateTheme builds a theme from params. ThemeExtend copies a theme and applies params on top, leaving the original untouched, which is how presets are layered. ThemeVariable sets a variable, ThemeDarkVariable sets its value in dark mode, and ThemeConditionalVariable sets a value inside any at-rule, such as a media query or a supports check."),
+		CodeListing(themingVariablesSnippet),
+
+		Subheading("The Open Props preset"),
+		Paragraph("The openprops package is Open Props as a gomix preset: every Open Props variable, its keyframes and its dark-mode values, under their upstream names (--gray-5, --size-3, --radius-2), so the Open Props documentation applies unchanged. OpenPropsTheme() is the whole preset as a theme; OpenPropsParams() are the same tokens as params, to layer onto another theme; OpenPropsAliases() points gomix's own font weights, easings and animations at the Open Props values."),
+		CodeListing(themingLayeredSnippet),
+		Paragraph("Each Open Props variable is also a typed token, such as OpenPropsGray5, OpenPropsRadius2 or OpenPropsShadow3. A token renders var(--name), so it goes wherever a style takes a value: Rounded(OpenPropsRadius3), Shadow(OpenPropsShadow2), BgColor(OpenPropsIndigo6). This page has a theme of its own with the Open Props tokens in it, so the examples below are live."),
+		Example("Open Props tokens as style values", openPropsCard),
+		Example("The Open Props radius scale", openPropsRadii),
+
+		Subheading("Dark mode"),
+		Paragraph("Dark mode follows the reader's operating system through prefers-color-scheme. A theme's dark values are emitted inside @media (prefers-color-scheme: dark), so a variable with a dark value switches by itself, and the Open Props preset carries its own dark values."),
+		Paragraph("The semantic tokens are built that way: TokenBg, TokenFg, TokenBorder, TokenBgPanel and the rest name a colour by its role and point at a different step of the gray scale in each mode. A component styled only with semantic and palette tokens supports dark mode with no extra code. When one element must differ in dark mode, wrap its styles in the Dark variant."),
+		Example("Semantic tokens switch with the colour scheme", darkModeCard),
+
+		Subheading("Palettes"),
+		Paragraph("A palette is a 12-step colour scale of the theme. SetPalette selects one for an element and everything inside it, and the palette tokens (TokenPaletteSolid, TokenPaletteSubtle, TokenPaletteFg, TokenPaletteBorder and so on) then point at that scale, in light and dark mode. The palettes guide shows the built-in ones."),
+		Paragraph("Any scale the theme defines is a palette, as long as it has the 12 light steps (jungle-25 to jungle-950) and the 12 dark steps (jungle-dark-25 to jungle-dark-950). This page's theme adds a jungle palette made of Open Props colours:"),
+		CodeListing(SourceExcerpt(guideQuotedSources, "theming_theme.go", "jungleScale")),
+		Example("A palette from the page's own theme", junglePalette),
+		Paragraph("The page gets that theme through a page parameter that replaces the app's theme on this page alone:"),
+		CodeListing(SourceExcerpt(guideQuotedSources, "page_theme.go", "pageTheme")),
+	)
+}
+
+func openPropsCard() IsComponent {
+	return Div(
+		H3(Text("Weekly report")).Element().Style(TextLg(), FontSemibold()),
+		P(Text("Corners, shadow and spacing come from Open Props.")).Element().Style(TextColor(TokenFgMuted)),
+	).Element().Style(
+		BgColor(TokenBgPanel),
+		Rounded(OpenPropsRadius3),
+		Shadow(OpenPropsShadow3),
+		PxBy(OpenPropsSize5), Py(4),
+	)
+}
+
+func openPropsRadii() IsComponent {
+	row := Div().Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	for _, radius := range []OpenPropsToken{OpenPropsRadius1, OpenPropsRadius2, OpenPropsRadius3, OpenPropsRadius4, OpenPropsRadius5, OpenPropsRadiusRound} {
+		row.Children(Div(Text(radius.Name())).Element().Style(
+			BgColor(OpenPropsIndigo6), TextColor(OpenPropsGray0),
+			Rounded(radius), Px(4), Py(3), TextXs(), FontMono(),
+		))
+	}
+	return row
+}
+
+func darkModeCard() IsComponent {
+	return Div(
+		P(Text("TokenBgPanel and TokenFg: light on light, dark on dark.")).Element().Style(TextColor(TokenFg)),
+		P(Text("The border turns to the palette colour in dark mode only.")).Element().Style(TextColor(TokenFgMuted)),
+	).Element().Style(
+		BgColor(TokenBgPanel),
+		Border(), BorderColor(TokenBorder),
+		Dark(BorderColor(TokenPaletteSolid)),
+		Px(5), Py(4), RoundedLg(),
+	)
+}
+
+func junglePalette() IsComponent {
+	row := Div(
+		Span(Text("Solid")).Element().Style(BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast), Px(3), Py(1), RoundedMd()),
+		Span(Text("Subtle")).Element().Style(BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg), Px(3), Py(1), RoundedMd()),
+		Span(Text("Outline")).Element().Style(Border(), BorderColor(TokenPaletteBorder), TextColor(TokenPaletteFg), Px(3), Py(1), RoundedMd()),
+	).Element().Style(CssFlex(), Gap(2))
+	SetPalette(row, PaletteJungle)
+	return row
+}

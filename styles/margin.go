@@ -1,23 +1,21 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
-func M(number int) ApplyProp {
+func M[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginProp): spacing(step),
 		}
 	}
 }
 
-func NegM(number int) ApplyProp {
+func NegM[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginProp): negativeSpacing(step),
 		}
 	}
 }
@@ -54,18 +52,18 @@ func MBy(val value.Value) ApplyProp {
 	}
 }
 
-func Mx(number int) ApplyProp {
+func Mx[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginInlineProp): spacing(step),
 		}
 	}
 }
 
-func NegMx(number int) ApplyProp {
+func NegMx[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginInlineProp): negativeSpacing(step),
 		}
 	}
 }
@@ -102,18 +100,18 @@ func MxBy(val value.Value) ApplyProp {
 	}
 }
 
-func My(number int) ApplyProp {
+func My[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginBlockProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginBlockProp): spacing(step),
 		}
 	}
 }
 
-func NegMy(number int) ApplyProp {
+func NegMy[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginBlockProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginBlockProp): negativeSpacing(step),
 		}
 	}
 }
@@ -150,18 +148,18 @@ func MyBy(val value.Value) ApplyProp {
 	}
 }
 
-func Ms(number int) ApplyProp {
+func Ms[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineStartProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginInlineStartProp): spacing(step),
 		}
 	}
 }
 
-func NegMs(number int) ApplyProp {
+func NegMs[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineStartProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginInlineStartProp): negativeSpacing(step),
 		}
 	}
 }
@@ -198,18 +196,18 @@ func MsBy(val value.Value) ApplyProp {
 	}
 }
 
-func Me(number int) ApplyProp {
+func Me[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineEndProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginInlineEndProp): spacing(step),
 		}
 	}
 }
 
-func NegMe(number int) ApplyProp {
+func NegMe[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginInlineEndProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginInlineEndProp): negativeSpacing(step),
 		}
 	}
 }
@@ -246,18 +244,18 @@ func MeBy(val value.Value) ApplyProp {
 	}
 }
 
-func Mt(number int) ApplyProp {
+func Mt[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginTopProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginTopProp): spacing(step),
 		}
 	}
 }
 
-func NegMt(number int) ApplyProp {
+func NegMt[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginTopProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginTopProp): negativeSpacing(step),
 		}
 	}
 }
@@ -294,18 +292,18 @@ func MtBy(val value.Value) ApplyProp {
 	}
 }
 
-func Mr(number int) ApplyProp {
+func Mr[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginRightProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginRightProp): spacing(step),
 		}
 	}
 }
 
-func NegMr(number int) ApplyProp {
+func NegMr[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginRightProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginRightProp): negativeSpacing(step),
 		}
 	}
 }
@@ -342,18 +340,18 @@ func MrBy(val value.Value) ApplyProp {
 	}
 }
 
-func Mb(number int) ApplyProp {
+func Mb[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginBottomProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginBottomProp): spacing(step),
 		}
 	}
 }
 
-func NegMb(number int) ApplyProp {
+func NegMb[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginBottomProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginBottomProp): negativeSpacing(step),
 		}
 	}
 }
@@ -390,18 +388,18 @@ func MbBy(val value.Value) ApplyProp {
 	}
 }
 
-func Ml(number int) ApplyProp {
+func Ml[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginLeftProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(marginLeftProp): spacing(step),
 		}
 	}
 }
 
-func NegMl(number int) ApplyProp {
+func NegMl[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(marginLeftProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(marginLeftProp): negativeSpacing(step),
 		}
 	}
 }

@@ -1,0 +1,11 @@
+// Add the theme, the Open Props preset and htmx to the default list.
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=theme,theme/presets/openprops,addons/htmx
+
+// Leave out every component package except what the app uses.
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -exclude=components/... -include=components/accordion
+
+// Only the elements and the utilities, written to aliases.go.
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value -o aliases.go
+
+// Look at the result without writing anything.
+go run github.com/raitucarp/gomix/cmd/gomix alias -n | less

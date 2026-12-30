@@ -1,3 +1,5 @@
+//gomix:alias Alpine
+
 package alpinejs
 
 import (

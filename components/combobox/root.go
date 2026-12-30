@@ -1,0 +1,278 @@
+package combobox
+
+import "strconv"
+
+// RootComponent is a combobox: an optional label, the input with its
+// buttons, the popover list of options and the hidden input that submits
+// the chosen value.
+type RootComponent struct {
+	element      *HtmlElement
+	control      *HtmlElement
+	input        *HtmlElement
+	content      *HtmlElement
+	list         *HtmlElement
+	itemsHolder  *HtmlElement
+	empty        *HtmlElement
+	hiddenInputs *HtmlElement
+	name         string
+	identifier   string
+	disabled     bool
+	items        []*ItemComponent
+	options      engineOptions
+}
+
+// Root renders a combobox of items and groups of items. name is the field
+// name forms submit the chosen value under; it also gives the combobox's
+// elements their ids, so it must be unique on the page.
+func Root(name string, entries ...Entry) *RootComponent {
+	combobox := &RootComponent{
+		element:      Div().Element(),
+		control:      Div().Element(),
+		input:        Input().Type(TextInputType).Element(),
+		content:      Div().Element(),
+		list:         Div().Element(),
+		itemsHolder:  Div().Element(),
+		empty:        Div(Text("No results found")).Element(),
+		hiddenInputs: Div().Element(),
+		name:         name,
+		identifier:   identifier(name),
+	}
+	recipe.Part(combobox.element, RootPart)
+	recipe.Part(combobox.control, partControl)
+	recipe.Part(combobox.input, partInput)
+	recipe.Part(combobox.content, partContent)
+	recipe.Part(combobox.list, partList)
+	recipe.Part(combobox.itemsHolder, partItems)
+	recipe.Part(combobox.empty, partEmpty)
+	recipe.Part(combobox.hiddenInputs, partHiddenInputs)
+
+	id := combobox.identifier
+	combobox.input.Id(id)
+	combobox.input.Role("combobox")
+	combobox.input.AddAttribute("autocomplete", "off")
+	combobox.input.Aria("autocomplete", "list")
+	combobox.input.Aria("expanded", "false")
+	combobox.input.Aria("controls", id+"-list")
+	inputBinding.Bind(combobox.input)
+
+	clear := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
+	recipe.Part(clear, partClearTrigger)
+	clear.Aria("label", "Clear")
+	clear.TabIndex(-1)
+	clear.AddAttributeBool("hidden")
+	clearTriggerBinding.Bind(clear)
+
+	trigger := Button(GlyphRender(GlyphChevronDown)).Type(ButtonTypeButton).Element()
+	recipe.Part(trigger, partTrigger)
+	trigger.Aria("label", "Show suggestions")
+	trigger.Aria("expanded", "false")
+	trigger.Aria("controls", id+"-list")
+	trigger.TabIndex(-1)
+	triggerBinding.Bind(trigger)
+	combobox.control.Children(combobox.input, clear, trigger)
+
+	combobox.content.AddAttribute("popover", "manual")
+	contentBinding.Bind(combobox.content)
+	combobox.list.Id(id + "-list")
+	combobox.list.Role("listbox")
+	combobox.itemsHolder.Id(id + "-items")
+	combobox.empty.Role("status")
+	combobox.empty.AddAttributeBool("hidden")
+	emptyBinding.Bind(combobox.empty)
+
+	groups := 0
+	for _, entry := range entries {
+		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
+			heading := id + "-group-" + strconv.Itoa(groups)
+			group.label.Id(heading)
+			group.element.Aria("labelledby", heading)
+			groups++
+		}
+		combobox.itemsHolder.Children(entry.Element())
+		combobox.items = append(combobox.items, entry.items()...)
+	}
+	for index, item := range combobox.items {
+		item.element.Id(id + "-option-" + strconv.Itoa(index))
+	}
+	combobox.list.Children(combobox.itemsHolder)
+	combobox.content.Children(combobox.list, combobox.empty)
+
+	combobox.hiddenInputs.AddAttribute("data-name", name)
+	combobox.hiddenInputs.Hidden()
+	hiddenInputsBinding.Bind(combobox.hiddenInputs)
+
+	combobox.element.Children(combobox.control, combobox.content, combobox.hiddenInputs)
+	Anchor(combobox.control, combobox.content, id+"-control", BottomStart)
+	combobox.update()
+	return combobox
+}
+
+// update renders the chosen value, in the input, on the options and in the
+// hidden input, and gives the root its behaviour with the current options.
+func (combobox *RootComponent) update() {
+	removeChildren(combobox.hiddenInputs)
+	combobox.input.AddAttribute("value", "")
+	for _, item := range combobox.items {
+		chosen := combobox.options.Value != "" && item.value == combobox.options.Value
+		item.render(chosen)
+		if chosen {
+			combobox.input.AddAttribute("value", item.label)
+		}
+		if chosen && !combobox.disabled {
+			combobox.hiddenInputs.Children(Input().Type(HiddenInputType).Name(combobox.name).Value(item.value))
+		}
+	}
+	comboboxData.Attach(combobox.element, combobox.options)
+}
+
+// Label shows a label above the input and names the input and the list
+// with it.
+func (combobox *RootComponent) Label(text string) *RootComponent {
+	label := Label(Text(text)).For(combobox.identifier).Element()
+	recipe.Part(label, partLabel)
+	label.Id(combobox.identifier + "-label")
+	combobox.list.Aria("labelledby", combobox.identifier+"-label")
+	combobox.element.GetNode().InsertBefore(label.GetNode(), combobox.control.GetNode())
+	return combobox
+}
+
+// Placeholder is shown in the empty input.
+func (combobox *RootComponent) Placeholder(text string) *RootComponent {
+	combobox.input.AddAttribute("placeholder", text)
+	return combobox
+}
+
+// DefaultValue chooses the option with value when the page loads; its
+// label fills the input.
+func (combobox *RootComponent) DefaultValue(value string) *RootComponent {
+	combobox.options.Value = value
+	combobox.update()
+	return combobox
+}
+
+// Empty sets the message shown when no option matches the typed text.
+func (combobox *RootComponent) Empty(message string) *RootComponent {
+	removeChildren(combobox.empty)
+	combobox.empty.Children(Text(message))
+	return combobox
+}
+
+// Filter sets how typed text matches the options; FilterContains when not
+// set.
+func (combobox *RootComponent) Filter(filter Filter) *RootComponent {
+	combobox.options.Filter = filter
+	combobox.update()
+	return combobox
+}
+
+// Creatable offers the typed text as a new value when no option has it as
+// its label, in an option reading prompt followed by the text, such as
+// Creatable("Add tag"). Choosing it submits the text and dispatches a
+// gomix-create event from the combobox, with the value in its detail.
+func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
+	text := Span().Element()
+	createTextBinding.Bind(text)
+	create := Div(
+		GlyphRender(GlyphPlus),
+		Span(Text(prompt+" “"), text, Text("”")),
+	).Element()
+	recipe.Part(create, partCreate)
+	create.Id(combobox.identifier + "-create")
+	create.Role("option")
+	create.AddAttribute("data-option", "")
+	create.AddAttribute("data-create", "")
+	create.AddAttribute("data-value", "")
+	create.Aria("selected", "false")
+	create.AddAttributeBool("hidden")
+	optionBinding.Bind(create)
+	createBinding.Bind(create)
+	combobox.list.Children(create)
+	combobox.options.Creatable = true
+	combobox.update()
+	return combobox
+}
+
+// Remote fetches the options from the server as the user types, through
+// htmx, instead of filtering the listed ones. It only sets attributes: the
+// input requests the address with the typed text, and the answer replaces
+// the options.
+func (combobox *RootComponent) Remote(source RemoteOptions) *RootComponent {
+	combobox.input.AddAttribute("name", source.parameter())
+	combobox.input.AddAttribute("hx-get", source.Address)
+	combobox.input.AddAttribute("hx-trigger", source.trigger())
+	combobox.input.AddAttribute("hx-target", "#"+combobox.identifier+"-items")
+	combobox.input.AddAttribute("hx-swap", "innerHTML")
+	combobox.options.Remote = true
+	combobox.update()
+	return combobox
+}
+
+// OpenOnClick opens the list when the input is clicked, not only when the
+// user types or presses an arrow key.
+func (combobox *RootComponent) OpenOnClick() *RootComponent {
+	combobox.options.OpenOnClick = true
+	combobox.update()
+	return combobox
+}
+
+// Loop makes the arrow keys wrap from the last option to the first.
+func (combobox *RootComponent) Loop() *RootComponent {
+	combobox.options.Loop = true
+	combobox.update()
+	return combobox
+}
+
+// Placement sets where the list opens, relative to the input.
+func (combobox *RootComponent) Placement(placement Placement) *RootComponent {
+	Anchor(combobox.control, combobox.content, combobox.identifier+"-control", placement)
+	return combobox
+}
+
+// Disabled keeps the combobox from being changed or focused, and leaves
+// its value out of forms.
+func (combobox *RootComponent) Disabled() *RootComponent {
+	combobox.element.AddAttributeBool("data-disabled")
+	combobox.input.AddAttributeBool("disabled")
+	combobox.disabled = true
+	combobox.update()
+	return combobox
+}
+
+// Invalid marks the value as rejected, for styling and assistive
+// technology.
+func (combobox *RootComponent) Invalid() *RootComponent {
+	combobox.element.AddAttributeBool("data-invalid")
+	combobox.input.Aria("invalid", "true")
+	return combobox
+}
+
+// Required makes forms refuse to submit while the input is empty.
+func (combobox *RootComponent) Required() *RootComponent {
+	combobox.element.AddAttributeBool("data-required")
+	combobox.input.AddAttributeBool("required")
+	return combobox
+}
+
+// Variant sets the look of the input.
+func (combobox *RootComponent) Variant(variant Variant) *RootComponent {
+	recipe.Set(combobox.element, KeyVariant, string(variant))
+	return combobox
+}
+
+// Size sets the combobox's size.
+func (combobox *RootComponent) Size(size Size) *RootComponent {
+	recipe.Set(combobox.element, KeySize, string(size))
+	return combobox
+}
+
+// Palette sets the colours of the chosen option and the focus ring.
+func (combobox *RootComponent) Palette(palette Palette) *RootComponent {
+	SetPalette(combobox.element, palette)
+	return combobox
+}
+
+// Element returns the combobox's element.
+func (combobox *RootComponent) Element() *HtmlElement { return combobox.element }
+
+// Component returns the combobox for utility styles.
+func (combobox *RootComponent) Component() *Comp { return &Comp{El: combobox.element} }

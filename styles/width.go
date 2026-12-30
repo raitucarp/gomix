@@ -6,10 +6,10 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-func W(number int) ApplyProp {
+func W[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(widthProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(widthProp): spacing(step),
 		}
 	}
 }
@@ -238,11 +238,11 @@ func WBy(val value.Value) ApplyProp {
 	}
 }
 
-func Size(number int) ApplyProp {
+func Size[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(widthProp):  fmt.Sprintf("calc(var(--spacing) * %d)", number),
-			string(heightProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(widthProp):  spacing(step),
+			string(heightProp): spacing(step),
 		}
 	}
 }
@@ -250,8 +250,8 @@ func Size(number int) ApplyProp {
 func SizeFraction(fraction float32) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(widthProp):  fmt.Sprintf("calc(var(--spacing) * %#v)", fraction),
-			string(heightProp): fmt.Sprintf("calc(var(--spacing) * %#v)", fraction),
+			string(widthProp):  fmt.Sprintf("calc(%#v * 100%%)", fraction),
+			string(heightProp): fmt.Sprintf("calc(%#v * 100%%)", fraction),
 		}
 	}
 }

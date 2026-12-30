@@ -1,0 +1,6 @@
+PageAt("/posts/{slug}",
+	PageTitle("{slug}"),
+	PageComponent(postPage),
+	// The addresses a static build writes; serving answers any slug.
+	StaticGenerationPath("/posts/first", "/posts/second"),
+)

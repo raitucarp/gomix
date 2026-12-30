@@ -5,18 +5,65 @@ go 1.25.3
 require (
 	github.com/raitucarp/gomix v0.0.36
 	github.com/raitucarp/gomix/addons/alpinejs v0.2.2
-	github.com/raitucarp/gomix/addons/google-fonts v0.1.0
-	github.com/raitucarp/gomix/icons/fontawesome-5 v0.1.1
+	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
+	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
+	github.com/raitucarp/gomix/icons v0.1.2
+	github.com/raitucarp/gomix/icons/ant-design-icons v0.1.1
+	github.com/raitucarp/gomix/icons/bootstrap-icons v0.1.1
+	github.com/raitucarp/gomix/icons/box-icons v0.1.1
+	github.com/raitucarp/gomix/icons/circum-icons v0.1.1
+	github.com/raitucarp/gomix/icons/css.gg v0.1.1
+	github.com/raitucarp/gomix/icons/devicons v0.1.1
+	github.com/raitucarp/gomix/icons/eva-icons v0.1.1
+	github.com/raitucarp/gomix/icons/feather v0.1.1
+	github.com/raitucarp/gomix/icons/flat-color-icons v0.1.1
+	github.com/raitucarp/gomix/icons/fluentui-system-icons v0.1.1
+	github.com/raitucarp/gomix/icons/fontawesome-5 v0.1.3
+	github.com/raitucarp/gomix/icons/fontawesome-6 v0.1.3
+	github.com/raitucarp/gomix/icons/game-icons v0.1.1
+	github.com/raitucarp/gomix/icons/govicons v0.1.1
+	github.com/raitucarp/gomix/icons/grommet-icons v0.1.1
+	github.com/raitucarp/gomix/icons/heroicons v0.1.1
+	github.com/raitucarp/gomix/icons/icomoon-free v0.1.1
+	github.com/raitucarp/gomix/icons/iconoir v0.1.1
+	github.com/raitucarp/gomix/icons/iconpark v0.1.1
+	github.com/raitucarp/gomix/icons/icons8-line-awesome v0.1.1
+	github.com/raitucarp/gomix/icons/line-icons v0.1.1
+	github.com/raitucarp/gomix/icons/lucide v0.1.1
+	github.com/raitucarp/gomix/icons/octicons v0.1.1
+	github.com/raitucarp/gomix/icons/phospor v0.1.1
+	github.com/raitucarp/gomix/icons/radix-icons v0.1.1
+	github.com/raitucarp/gomix/icons/remix-icon v0.1.1
+	github.com/raitucarp/gomix/icons/simple-icons v0.1.1
+	github.com/raitucarp/gomix/icons/simple-line-icons v0.1.1
+	github.com/raitucarp/gomix/icons/tabler-icons v0.1.1
+	github.com/raitucarp/gomix/icons/themify-icons v0.1.1
+	github.com/raitucarp/gomix/icons/typicons v0.1.1
+	github.com/raitucarp/gomix/icons/vscode-icons v0.1.1
+	github.com/raitucarp/gomix/icons/weather-icons v0.1.1
+	github.com/raitucarp/gomix/icons/zondicons v0.1.1
+	github.com/tdewolff/parse/v2 v2.8.4
+	golang.org/x/net v0.46.0
 )
 
 require (
+	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
+	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
 	github.com/gorilla/mux v1.8.1 // indirect
-	github.com/raitucarp/gomix/icons v0.1.2 // indirect
 	github.com/tdewolff/minify/v2 v2.24.4 // indirect
-	github.com/tdewolff/parse/v2 v2.8.4 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
-	golang.org/x/net v0.46.0 // indirect
 )
 
 replace github.com/raitucarp/gomix v0.0.36 => ../../
+
+replace github.com/raitucarp/gomix/examples/tutorials/blog => ../tutorials/blog
+
+replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/dashboard
+
+replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
+
+replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/theming

@@ -1,0 +1,22 @@
+Font Awesome Free 6
+===================
+
+This directory embeds SVG icons from a third-party project.
+
+Project:   Font Awesome Free
+Source:    https://github.com/FortAwesome/Font-Awesome (tag 6.7.2)
+Website:   https://fontawesome.com
+Copyright: Fonticons, Inc.
+License:   CC BY 4.0 for icons (SPDX: CC-BY-4.0); see LICENSE and https://fontawesome.com/license/free
+
+Attribution (CC BY 4.0, section 3(a)):
+
+  Icons: Font Awesome Free 6.7.2 by Fonticons, Inc. (https://fontawesome.com),
+  licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Each SVG file keeps the attribution comment embedded by upstream; do not remove
+it. The SVG files are unmodified copies of upstream svgs/{brands,regular,solid}.
+
+Brand icons are trademarks of their respective owners. Their inclusion does
+not indicate endorsement. Use brand icons only to represent the company,
+product, or service to which they refer.

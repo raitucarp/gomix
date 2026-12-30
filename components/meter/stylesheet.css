@@ -1,0 +1,42 @@
+/* The native meter element's own parts, coloured by the recipe's
+   --gomix-meter-optimum, --gomix-meter-suboptimum and
+   --gomix-meter-critical. Each vendor's pseudo-element gets its own rule:
+   a selector list holding an unknown one is dropped whole. */
+
+.gomix-meter__track::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.gomix-meter__track::-webkit-meter-optimum-value {
+  border-radius: inherit;
+  background: var(--gomix-meter-optimum);
+  transition: width 0.3s ease;
+}
+
+.gomix-meter__track::-webkit-meter-suboptimum-value {
+  border-radius: inherit;
+  background: var(--gomix-meter-suboptimum);
+  transition: width 0.3s ease;
+}
+
+.gomix-meter__track::-webkit-meter-even-less-good-value {
+  border-radius: inherit;
+  background: var(--gomix-meter-critical);
+  transition: width 0.3s ease;
+}
+
+.gomix-meter__track::-moz-meter-bar {
+  border-radius: inherit;
+  background: var(--gomix-meter-optimum);
+}
+
+.gomix-meter__track:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--gomix-meter-suboptimum);
+}
+
+.gomix-meter__track:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--gomix-meter-critical);
+}

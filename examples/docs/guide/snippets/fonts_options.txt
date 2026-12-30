@@ -1,0 +1,5 @@
+UseGoogleFontInter().Weight(600)              // one weight
+UseGoogleFontLora().Italic()                  // the italic style
+UseGoogleFontRoboto().Subset("latin")         // only the Latin characters
+UseGoogleFontBebasNeue().Text("SALE 50% OFF") // only these characters
+UseGoogleFontInter().DisplaySwap()            // show fallback text until the font arrives

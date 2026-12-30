@@ -6,10 +6,10 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-func MinH(number int) ApplyProp {
+func MinH[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(minHeightProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(minHeightProp): spacing(step),
 		}
 	}
 }
