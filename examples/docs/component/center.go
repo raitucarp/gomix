@@ -67,7 +67,7 @@ func centerAbsoluteAxis() IsComponent {
 
 func centerAbsoluteOverlay() IsComponent {
 	return Box(
-		Stack(Text("Quarterly report"), Text("Revenue, costs and margins by region.")).Gap(1),
+		Stack(StyledText(Text("Quarterly report")), StyledText(Text("Revenue, costs and margins by region."))).Gap(1),
 		Center(Text("Loading...")).AbsoluteBoth().Component().Px(3).Py(1).RoundedMd().BgColor(TokenSurfaceCard).Border().BorderColor(TokenEdge),
 	).Style(Relative(), Px(5), Py(8), Border(), BorderColor(TokenEdge), RoundedLg(), TextColor(TokenInkSoft))
 }

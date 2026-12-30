@@ -31,13 +31,13 @@ func init() {
 func basicScrollArea() IsComponent {
 	return ScrollArea(
 		Stack(
-			Text("2.4: Dark mode follows the system setting."),
-			Text("2.3: Tables can be sorted by any column."),
-			Text("2.2: Exports include the date range."),
-			Text("2.1: Search finds archived projects."),
-			Text("2.0: A new editor with live preview."),
-			Text("1.9: Faster start-up on large workspaces."),
-			Text("1.8: Comments can mention teammates."),
+			StyledText(Text("2.4: Dark mode follows the system setting.")),
+			StyledText(Text("2.3: Tables can be sorted by any column.")),
+			StyledText(Text("2.2: Exports include the date range.")),
+			StyledText(Text("2.1: Search finds archived projects.")),
+			StyledText(Text("2.0: A new editor with live preview.")),
+			StyledText(Text("1.9: Faster start-up on large workspaces.")),
+			StyledText(Text("1.8: Comments can mention teammates.")),
 		).Gap(3).Component().Pe(4),
 	).MaxHeight(32).Label("Release notes")
 }
@@ -53,14 +53,29 @@ func horizontalScrollArea() IsComponent {
 
 func scrollAreaVariants() IsComponent {
 	return ScrollArea(
-		Stack(Text("Step 1: Create a project."), Text("Step 2: Add a page."), Text("Step 3: Run the dev server."),
-			Text("Step 4: Generate the static site."), Text("Step 5: Deploy it.")).Gap(3),
+		Stack(
+			StyledText(Text("Step 1: Create a project.")),
+			StyledText(Text("Step 2: Add a page.")),
+			StyledText(Text("Step 3: Run the dev server.")),
+			StyledText(Text("Step 4: Generate the static site.")),
+			StyledText(Text("Step 5: Deploy it.")),
+		).Gap(3),
 	).VariantAlways().MaxHeight(20)
 }
 
 func scrollAreaSizes() IsComponent {
 	return SimpleGrid(
-		ScrollArea(Stack(Text("Thin"), Text("scrollbar"), Text("for"), Text("dense"), Text("panels"))).SizeSmall().VariantAlways().Height(20),
-		ScrollArea(Stack(Text("Regular"), Text("scrollbar"), Text("easier"), Text("to"), Text("grab"))).SizeMedium().VariantAlways().Height(20),
+		ScrollArea(
+			Stack(
+				StyledText(Text("main.go")), StyledText(Text("pages.go")), StyledText(Text("theme.go")),
+				StyledText(Text("layout.go")), StyledText(Text("alias.go")), StyledText(Text("doc.go")),
+			).Gap(1),
+		).SizeSmall().VariantAlways().Height(20).Label("Files, thin scrollbar"),
+		ScrollArea(
+			Stack(
+				StyledText(Text("main.go")), StyledText(Text("pages.go")), StyledText(Text("theme.go")),
+				StyledText(Text("layout.go")), StyledText(Text("alias.go")), StyledText(Text("doc.go")),
+			).Gap(1),
+		).SizeMedium().VariantAlways().Height(20).Label("Files, regular scrollbar"),
 	).Columns(2).Gap(6)
 }

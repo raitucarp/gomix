@@ -41,8 +41,8 @@ func hstackAndVstack() IsComponent {
 
 func stackSeparator() IsComponent {
 	return Stack(
-		Stack(Text("Profile"), Text("Billing"), Text("Notifications")).Gap(3).Separator(),
-		HStack(Text("Terms"), Text("Privacy"), Text("Cookies")).Gap(3).Separator(),
+		Stack(StyledText(Text("Profile")), StyledText(Text("Billing")), StyledText(Text("Notifications"))).Gap(3).Separator(),
+		HStack(StyledText(Text("Terms")), StyledText(Text("Privacy")), StyledText(Text("Cookies"))).Gap(3).Separator(),
 	).Gap(8)
 }
 
