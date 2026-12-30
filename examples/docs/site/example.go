@@ -61,5 +61,5 @@ var (
 	// exampleScrollerStyle scrolls a wide example sideways inside the
 	// canvas. It is not positioned, so it does not clip what an example
 	// pins to the canvas, such as an indicator on its corner.
-	exampleScrollerStyle = []ApplyProp{OverflowXAuto(), MinW(0)}
+	exampleScrollerStyle = []ApplyProp{OverflowXAuto(), OverflowYHidden(), MinW(0)}
 )

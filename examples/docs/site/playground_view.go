@@ -100,7 +100,7 @@ var (
 	// page: a block component fills the width and an inline one sits in the
 	// middle. It scrolls a wide component sideways, and is not positioned,
 	// so it does not clip what pins to the frame.
-	playgroundStageStyle = []ApplyProp{WFull(), MinW(0), TextCenter(), DirectChildren(TextStart()), OverflowXAuto()}
+	playgroundStageStyle = []ApplyProp{WFull(), MinW(0), TextCenter(), DirectChildren(TextStart()), OverflowXAuto(), OverflowYHidden()}
 	paletteSamplesStyle  = []ApplyProp{CssFlex(), Gap(1), Mt(3), JustifyEnd()}
 	paletteSampleStyle   = []ApplyProp{W(2), H(2), RoundedFull(), BgColor(TokenPaletteFill)}
 )
