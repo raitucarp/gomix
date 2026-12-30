@@ -1,0 +1,9 @@
+//go:embed design
+var designFiles embed.FS
+
+var Harbour = DesignSystem("Harbour",
+	// What the designers keep in Penpot or Figma comes first,
+	DesignTokensFile(designFiles, "design/harbour.tokens.json"),
+	// and Go adds to it or changes it.
+	DesignComponent("button", RecipeDefault(KeySize, "lg")),
+)

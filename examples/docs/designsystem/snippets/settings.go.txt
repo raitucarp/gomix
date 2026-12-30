@@ -1,0 +1,11 @@
+DesignSystem("Harbour",
+	// Start from Open Props instead of gomix's default theme.
+	DesignBase(OpenPropsTheme()),
+	DesignSettings(
+		ThemeFontSans("Inter", "system-ui", "sans-serif"),
+		ThemeRadiusMd(Rem(0.625)),
+		ThemeShadowMd("0 4px 12px -2px rgb(14 116 144 / 0.25)"),
+		ThemeBreakpointLg(Rem(70)),
+		ThemeVariable(ThemeEase, "tide", "cubic-bezier(0.3, 0, 0, 1)"),
+	),
+)

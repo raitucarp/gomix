@@ -1,0 +1,6 @@
+// A resolver document may keep its sets and contexts in files beside it.
+DesignTokensFile(designFiles, "design/harbour.resolver.json")
+
+// ReadTokens and ReadTokensFile return an error instead of panicking,
+// for files a program reads while it runs.
+param, err := DesignReadTokens(data)

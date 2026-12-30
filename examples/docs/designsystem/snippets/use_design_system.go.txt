@@ -1,0 +1,6 @@
+App(
+	Web(
+		UseDesignSystem(Harbour),
+		PageAt("/", PageComponent(Home)),
+	),
+)
