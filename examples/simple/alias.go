@@ -42,7 +42,7 @@ import (
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
 	dialog "github.com/raitucarp/gomix/components/dialog"
-	download_trigger "github.com/raitucarp/gomix/components/download_trigger"
+	download_button "github.com/raitucarp/gomix/components/download_button"
 	drawer "github.com/raitucarp/gomix/components/drawer"
 	em "github.com/raitucarp/gomix/components/em"
 	empty_state "github.com/raitucarp/gomix/components/empty_state"
@@ -321,10 +321,10 @@ type (
 	DialogSize                         = dialog.Size
 	DialogTitleComponent               = dialog.TitleComponent
 	DialogTriggerComponent             = dialog.TriggerComponent
-	DownloadTriggerMimeType            = download_trigger.MimeType
-	DownloadTriggerRootComponent       = download_trigger.RootComponent
-	DownloadTriggerSize                = download_trigger.Size
-	DownloadTriggerVariant             = download_trigger.Variant
+	DownloadButtonMimeType             = download_button.MimeType
+	DownloadButtonRootComponent        = download_button.RootComponent
+	DownloadButtonSize                 = download_button.Size
+	DownloadButtonVariant              = download_button.Variant
 	DrawerActionTriggerComponent       = drawer.ActionTriggerComponent
 	DrawerActionVariant                = drawer.ActionVariant
 	DrawerBackdropComponent            = drawer.BackdropComponent
@@ -543,7 +543,7 @@ type (
 	ProgressCircleValueTextComponent   = progress_circle.ValueTextComponent
 	ProseRootComponent                 = prose.RootComponent
 	ProseSize                          = prose.Size
-	QRCodeDownloadTriggerComponent     = qr_code.DownloadTriggerComponent
+	QRCodeDownloadButtonComponent      = qr_code.DownloadButtonComponent
 	QRCodeErrorCorrection              = qr_code.ErrorCorrection
 	QRCodeRootComponent                = qr_code.RootComponent
 	QRCodeSize                         = qr_code.Size
@@ -1208,35 +1208,35 @@ const (
 	DialogSizeXs                                    = dialog.SizeXs
 	DialogVariantOutline                            = dialog.VariantOutline
 	DialogVariantSolid                              = dialog.VariantSolid
-	DownloadTriggerGhost                            = download_trigger.Ghost
-	DownloadTriggerMimeTypeBinary                   = download_trigger.MimeTypeBinary
-	DownloadTriggerMimeTypeCSV                      = download_trigger.MimeTypeCSV
-	DownloadTriggerMimeTypeCalendar                 = download_trigger.MimeTypeCalendar
-	DownloadTriggerMimeTypeHTML                     = download_trigger.MimeTypeHTML
-	DownloadTriggerMimeTypeJSON                     = download_trigger.MimeTypeJSON
-	DownloadTriggerMimeTypePDF                      = download_trigger.MimeTypePDF
-	DownloadTriggerMimeTypePNG                      = download_trigger.MimeTypePNG
-	DownloadTriggerMimeTypeSVG                      = download_trigger.MimeTypeSVG
-	DownloadTriggerMimeTypeText                     = download_trigger.MimeTypeText
-	DownloadTriggerOutline                          = download_trigger.Outline
-	DownloadTriggerPlain                            = download_trigger.Plain
-	DownloadTriggerSize2xl                          = download_trigger.Size2xl
-	DownloadTriggerSize2xs                          = download_trigger.Size2xs
-	DownloadTriggerSizeExtraExtraLarge              = download_trigger.SizeExtraExtraLarge
-	DownloadTriggerSizeExtraExtraSmall              = download_trigger.SizeExtraExtraSmall
-	DownloadTriggerSizeExtraLarge                   = download_trigger.SizeExtraLarge
-	DownloadTriggerSizeExtraSmall                   = download_trigger.SizeExtraSmall
-	DownloadTriggerSizeLarge                        = download_trigger.SizeLarge
-	DownloadTriggerSizeLg                           = download_trigger.SizeLg
-	DownloadTriggerSizeMd                           = download_trigger.SizeMd
-	DownloadTriggerSizeMedium                       = download_trigger.SizeMedium
-	DownloadTriggerSizeSm                           = download_trigger.SizeSm
-	DownloadTriggerSizeSmall                        = download_trigger.SizeSmall
-	DownloadTriggerSizeXl                           = download_trigger.SizeXl
-	DownloadTriggerSizeXs                           = download_trigger.SizeXs
-	DownloadTriggerSolid                            = download_trigger.Solid
-	DownloadTriggerSubtle                           = download_trigger.Subtle
-	DownloadTriggerSurface                          = download_trigger.Surface
+	DownloadButtonGhost                             = download_button.Ghost
+	DownloadButtonMimeTypeBinary                    = download_button.MimeTypeBinary
+	DownloadButtonMimeTypeCSV                       = download_button.MimeTypeCSV
+	DownloadButtonMimeTypeCalendar                  = download_button.MimeTypeCalendar
+	DownloadButtonMimeTypeHTML                      = download_button.MimeTypeHTML
+	DownloadButtonMimeTypeJSON                      = download_button.MimeTypeJSON
+	DownloadButtonMimeTypePDF                       = download_button.MimeTypePDF
+	DownloadButtonMimeTypePNG                       = download_button.MimeTypePNG
+	DownloadButtonMimeTypeSVG                       = download_button.MimeTypeSVG
+	DownloadButtonMimeTypeText                      = download_button.MimeTypeText
+	DownloadButtonOutline                           = download_button.Outline
+	DownloadButtonPlain                             = download_button.Plain
+	DownloadButtonSize2xl                           = download_button.Size2xl
+	DownloadButtonSize2xs                           = download_button.Size2xs
+	DownloadButtonSizeExtraExtraLarge               = download_button.SizeExtraExtraLarge
+	DownloadButtonSizeExtraExtraSmall               = download_button.SizeExtraExtraSmall
+	DownloadButtonSizeExtraLarge                    = download_button.SizeExtraLarge
+	DownloadButtonSizeExtraSmall                    = download_button.SizeExtraSmall
+	DownloadButtonSizeLarge                         = download_button.SizeLarge
+	DownloadButtonSizeLg                            = download_button.SizeLg
+	DownloadButtonSizeMd                            = download_button.SizeMd
+	DownloadButtonSizeMedium                        = download_button.SizeMedium
+	DownloadButtonSizeSm                            = download_button.SizeSm
+	DownloadButtonSizeSmall                         = download_button.SizeSmall
+	DownloadButtonSizeXl                            = download_button.SizeXl
+	DownloadButtonSizeXs                            = download_button.SizeXs
+	DownloadButtonSolid                             = download_button.Solid
+	DownloadButtonSubtle                            = download_button.Subtle
+	DownloadButtonSurface                           = download_button.Surface
 	DrawerPlacementBottom                           = drawer.PlacementBottom
 	DrawerPlacementEnd                              = drawer.PlacementEnd
 	DrawerPlacementStart                            = drawer.PlacementStart
@@ -6640,7 +6640,7 @@ var (
 	DialogHeader                               = dialog.Header
 	DialogTitle                                = dialog.Title
 	DialogTrigger                              = dialog.Trigger
-	DownloadTrigger                            = download_trigger.Root
+	DownloadButton                             = download_button.Root
 	Drawer                                     = drawer.Root
 	DrawerActionTrigger                        = drawer.ActionTrigger
 	DrawerBackdrop                             = drawer.DrawerBackdrop
@@ -6776,7 +6776,7 @@ var (
 	ProgressCircleValueText                    = progress_circle.ValueText
 	Prose                                      = prose.Root
 	QRCode                                     = qr_code.Root
-	QRCodeDownloadTrigger                      = qr_code.DownloadTrigger
+	QRCodeDownloadButton                       = qr_code.DownloadButton
 	Radio                                      = radio.Root
 	RadioGroup                                 = radio.Group
 	RadioCard                                  = radio_card.Root
