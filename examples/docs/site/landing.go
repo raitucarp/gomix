@@ -1,5 +1,7 @@
 package site
 
+import "strconv"
+
 // landing is the home page: what gomix is, what it looks like, and the
 // way into each part of the site.
 func landing(*Page) IsComponent {
@@ -53,7 +55,7 @@ func installCommand() IsComponent {
 // landingNumbers sums gomix up in a few figures.
 func landingNumbers() IsComponent {
 	figures := []struct{ value, label string }{
-		{"115", "components"},
+		{strconv.Itoa(catalogueSize()), "components"},
 		{"39", "icon sets"},
 		{"1,899", "Google Fonts"},
 		{"0", "JavaScript build steps"},
