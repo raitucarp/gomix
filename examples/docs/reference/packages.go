@@ -14534,16 +14534,16 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.JustifyEvenly", Declaration: "func (component *RootComponent) JustifyEvenly() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "JustifyEvenly is Justify(Evenly)."}}},
 		}},
 	}},
-	{Path: "components/stat", Name: "stat", Synopsis: "Package stat renders a statistic: a label, a value and, optionally, a trend and help text.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package stat renders a statistic: a label, a value and, optionally, a trend and help text."}, {Kind: BlockParagraph, Text: "A stat is a description list: the label is its term and the value and help text describe it. Value formats a number on the server, as a plain number, a currency amount, a percentage or a compact figure (1.2K). UpIndicator and DownIndicator mark a trend, with the direction spelled out for assistive technology."}, {Kind: BlockCode, Text: "Stat(\n\tStatLabel(Text(\"Revenue\")),\n\tStatValue(93540.5).Currency(\"USD\"),\n\tStatHelpText(StatUpIndicator(), Text(\"12% since last month\")),\n)"}}, Groups: []ReferenceGroup{
+	{Path: "components/statistic", Name: "statistic", Synopsis: "Package statistic renders a statistic: a label, a value and, optionally, a trend and help text.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package statistic renders a statistic: a label, a value and, optionally, a trend and help text."}, {Kind: BlockParagraph, Text: "A statistic is a description list: the label is its term and the value and help text describe it. Value formats a number on the server, as a plain number, a currency amount, a percentage or a compact figure (1.2K). UpIndicator and DownIndicator mark a trend, with the direction spelled out for assistive technology."}, {Kind: BlockCode, Text: "Statistic(\n\tStatisticLabel(Text(\"Revenue\")),\n\tStatisticValue(93540.5).Currency(\"USD\"),\n\tStatisticHelpText(StatisticUpIndicator(), Text(\"12% since last month\")),\n)"}}, Groups: []ReferenceGroup{
 		{File: "group.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "GroupComponent", Declaration: "type GroupComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "GroupComponent is a row of stats that wraps on narrow screens."}}},
-			{Kind: DeclarationFunction, Name: "Group", Declaration: "func Group(stats ...*RootComponent) *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Group renders stats side by side."}}},
+			{Kind: DeclarationType, Name: "GroupComponent", Declaration: "type GroupComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "GroupComponent is a row of statistics that wraps on narrow screens."}}},
+			{Kind: DeclarationFunction, Name: "Group", Declaration: "func Group(statistics ...*RootComponent) *GroupComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Group renders statistics side by side."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.Element", Declaration: "func (group *GroupComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the group's element."}}},
 			{Kind: DeclarationMethod, Name: "GroupComponent.Component", Declaration: "func (group *GroupComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the group for utility styles."}}},
 		}},
 		{File: "help_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "HelpTextComponent", Declaration: "type HelpTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "HelpTextComponent is the context under a stat's value, such as the period it covers or how it changed."}}},
-			{Kind: DeclarationFunction, Name: "HelpText", Declaration: "func HelpText(children ...IsComponent) *HelpTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "HelpText renders the context under a stat's value."}}},
+			{Kind: DeclarationType, Name: "HelpTextComponent", Declaration: "type HelpTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "HelpTextComponent is the context under a statistic's value, such as the period it covers or how it changed."}}},
+			{Kind: DeclarationFunction, Name: "HelpText", Declaration: "func HelpText(children ...IsComponent) *HelpTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "HelpText renders the context under a statistic's value."}}},
 			{Kind: DeclarationMethod, Name: "HelpTextComponent.Element", Declaration: "func (help *HelpTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the help text's element."}}},
 		}},
 		{File: "indicator.go", Items: []ReferenceItem{
@@ -14555,16 +14555,16 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "IndicatorComponent.Element", Declaration: "func (indicator *IndicatorComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the indicator's element."}}},
 		}},
 		{File: "label.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "LabelComponent", Declaration: "type LabelComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LabelComponent names what a stat measures."}}},
-			{Kind: DeclarationFunction, Name: "Label", Declaration: "func Label(children ...IsComponent) *LabelComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label renders what a stat measures, the term of its description list."}}},
+			{Kind: DeclarationType, Name: "LabelComponent", Declaration: "type LabelComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LabelComponent names what a statistic measures."}}},
+			{Kind: DeclarationFunction, Name: "Label", Declaration: "func Label(children ...IsComponent) *LabelComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label renders what a statistic measures, the term of its description list."}}},
 			{Kind: DeclarationMethod, Name: "LabelComponent.Element", Declaration: "func (label *LabelComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the label's element."}}},
 		}},
 		{File: "root.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a stat."}}},
-			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(children ...IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a stat holding its Label, its value (Value or ValueText) and any HelpText."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Size", Declaration: "func (stat *RootComponent) Size(size Size) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size sets the stat's size."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (stat *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the stat's element."}}},
-			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (stat *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the stat for utility styles."}}},
+			{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a statistic."}}},
+			{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(children ...IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a statistic holding its Label, its value (Value or ValueText) and any HelpText."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Size", Declaration: "func (statistic *RootComponent) Size(size Size) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size sets the statistic's size."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (statistic *RootComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the statistic's element."}}},
+			{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (statistic *RootComponent) Component() *Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the statistic for utility styles."}}},
 		}},
 		{File: "shortcuts.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "IndicatorComponent.PaletteBlue", Declaration: "func (component *IndicatorComponent) PaletteBlue() *IndicatorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(PaletteBlue)."}}},
@@ -14585,13 +14585,13 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}},
 		}},
 		{File: "size.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a stat size."}}},
+			{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a statistic size."}}},
 			{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm\tSize\t= \"sm\"\n\tSizeMd\tSize\t= \"md\"\n\tSizeLg\tSize\t= \"lg\"\n)", Documentation: nil},
 			{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall\t= SizeSm\n\tSizeMedium\t= SizeMd\n\tSizeLarge\t= SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}},
 		}},
 		{File: "value.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueComponent", Declaration: "type ValueComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueComponent is a stat's value written from a number."}}},
-			{Kind: DeclarationFunction, Name: "Value", Declaration: "func Value(number float64) *ValueComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value renders number as a stat's value, written as a plain number with thousands separated (93,540.5) unless an option sets another format."}}},
+			{Kind: DeclarationType, Name: "ValueComponent", Declaration: "type ValueComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueComponent is a statistic's value written from a number."}}},
+			{Kind: DeclarationFunction, Name: "Value", Declaration: "func Value(number float64) *ValueComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value renders number as a statistic's value, written as a plain number with thousands separated (93,540.5) unless an option sets another format."}}},
 			{Kind: DeclarationMethod, Name: "ValueComponent.Currency", Declaration: "func (value *ValueComponent) Currency(code string) *ValueComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Currency writes the number as an amount in the currency with the given ISO 4217 code, such as \"USD\" ($93,540.50) or \"EUR\" (€93,540.50)."}}},
 			{Kind: DeclarationMethod, Name: "ValueComponent.Percent", Declaration: "func (value *ValueComponent) Percent() *ValueComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Percent writes the number, a fraction, as a percentage: 0.12 is 12%."}}},
 			{Kind: DeclarationMethod, Name: "ValueComponent.Compact", Declaration: "func (value *ValueComponent) Compact() *ValueComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Compact writes large numbers short: 1,200 is 1.2K and 3,400,000 is 3.4M."}}},
@@ -14601,13 +14601,13 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "ValueComponent.Element", Declaration: "func (value *ValueComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value's element, written with the current options."}}},
 		}},
 		{File: "value_text.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent is a stat's value."}}},
-			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders a stat's value from children, as written."}}},
+			{Kind: DeclarationType, Name: "ValueTextComponent", Declaration: "type ValueTextComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueTextComponent is a statistic's value."}}},
+			{Kind: DeclarationFunction, Name: "ValueText", Declaration: "func ValueText(children ...IsComponent) *ValueTextComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueText renders a statistic's value from children, as written."}}},
 			{Kind: DeclarationMethod, Name: "ValueTextComponent.Element", Declaration: "func (value *ValueTextComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the value's element."}}},
 		}},
 		{File: "value_unit.go", Items: []ReferenceItem{
-			{Kind: DeclarationType, Name: "ValueUnitComponent", Declaration: "type ValueUnitComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueUnitComponent is the unit after a stat's value, such as \"ms\" or \"kg\", set smaller than the value."}}},
-			{Kind: DeclarationFunction, Name: "ValueUnit", Declaration: "func ValueUnit(children ...IsComponent) *ValueUnitComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueUnit renders the unit after a stat's value. Put it in ValueText."}}},
+			{Kind: DeclarationType, Name: "ValueUnitComponent", Declaration: "type ValueUnitComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueUnitComponent is the unit after a statistic's value, such as \"ms\" or \"kg\", set smaller than the value."}}},
+			{Kind: DeclarationFunction, Name: "ValueUnit", Declaration: "func ValueUnit(children ...IsComponent) *ValueUnitComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ValueUnit renders the unit after a statistic's value. Put it in ValueText."}}},
 			{Kind: DeclarationMethod, Name: "ValueUnitComponent.Element", Declaration: "func (unit *ValueUnitComponent) Element() *HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the unit's element."}}},
 		}},
 	}},
