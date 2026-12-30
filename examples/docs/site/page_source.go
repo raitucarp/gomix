@@ -57,5 +57,5 @@ var (
 		CssFlex(), ItemsCenter(), Gap(1.5), H(9), Px(2.5), RoundedMd(), TextSm(), FontMedium(), TextColor(TokenInkSoft),
 		Hover(BgColor(TokenSurfaceTint), TextColor(TokenInk)),
 	}
-	pageSourceLabelStyle = []ApplyProp{Hidden(), Md(Inline())}
+	pageSourceLabelStyle = []ApplyProp{Hidden(), Md(Inline()), Xl(Hidden()), TwoXl(Inline())}
 )

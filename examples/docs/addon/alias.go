@@ -815,6 +815,7 @@ type (
 	DocumentationPage                  = site.DocumentationPage
 	KeyBinding                         = site.KeyBinding
 	Publishable                        = site.Publishable
+	RelatedLink                        = site.RelatedLink
 	SiteSection                        = site.SiteSection
 	TemplatePage                       = site.TemplatePage
 	ApplyProp                          = styles.ApplyProp
@@ -7346,7 +7347,9 @@ var (
 	Components                                 = site.Components
 	Content                                    = site.Content
 	DataTable                                  = site.DataTable
+	Declarations                               = site.Declarations
 	Demonstrate                                = site.Demonstrate
+	Elements                                   = site.Elements
 	Example                                    = site.Example
 	ExternalLink                               = site.ExternalLink
 	Frame                                      = site.Frame
@@ -7366,9 +7369,11 @@ var (
 	RegisterSubpage                            = site.RegisterSubpage
 	RegisterTemplate                           = site.RegisterTemplate
 	RegisterWebParameters                      = site.RegisterWebParameters
+	RelatedLinks                               = site.RelatedLinks
 	Routes                                     = site.Routes
 	SourceExcerpt                              = site.SourceExcerpt
 	SourceFile                                 = site.SourceFile
+	Styles                                     = site.Styles
 	Subheading                                 = site.Subheading
 	Templates                                  = site.Templates
 	Tutorials                                  = site.Tutorials

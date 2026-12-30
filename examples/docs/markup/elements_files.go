@@ -1,4 +1,4 @@
-package guide
+package markup
 
 import (
 	_ "embed"

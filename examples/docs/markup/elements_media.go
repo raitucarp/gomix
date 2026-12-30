@@ -1,4 +1,4 @@
-package guide
+package markup
 
 func imagesAndFigures() IsComponent {
 	return Div(

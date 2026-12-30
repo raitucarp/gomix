@@ -50,9 +50,9 @@ func interactivity() IsComponent {
 			"Bind ARIA attributes to state, and let recipes style the states.",
 			"Cloak on anything hidden at first, so it does not flash before Alpine starts.",
 		),
-		relatedLinks(
-			relatedLink{"Alpine.js addon: every directive and plugin", "/addons/alpinejs"},
-			relatedLink{"htmx fragments: fetch HTML instead of building it in the browser", "/guides/htmx"},
+		RelatedLinks(
+			RelatedLink{Title: "Alpine.js addon: every directive and plugin", Path: "/addons/alpinejs"},
+			RelatedLink{Title: "htmx fragments: fetch HTML instead of building it in the browser", Path: "/guides/htmx"},
 		),
 	)
 }

@@ -1,4 +1,4 @@
-package guide
+package utility
 
 func themeSteps() IsComponent {
 	sample := func(label string, step ...ApplyProp) IsElement {

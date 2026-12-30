@@ -25,7 +25,7 @@ func mobileNavigation(pages []DocumentationPage, current SiteSection) IsComponen
 }
 
 var (
-	mobileNavigationStyle  = []ApplyProp{Lg(Hidden())}
+	mobileNavigationStyle  = []ApplyProp{Xl(Hidden())}
 	menuButtonStyle        = []ApplyProp{CssFlex(), ItemsCenter(), JustifyCenter(), W(9), H(9), RoundedMd(), Hover(BgColor(TokenSurfaceTint))}
 	drawerSectionsStyle    = []ApplyProp{CssGrid(), GridCols(2), Gap(1), Mb(6), Pb(6), BorderB(), BorderColor(TokenEdgeFaint)}
 	drawerSectionLinkStyle = []ApplyProp{

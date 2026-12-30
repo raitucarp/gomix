@@ -1,4 +1,4 @@
-package guide
+package utility
 
 // utilityFamily is one CSS property and the utilities that write it.
 type utilityFamily struct {

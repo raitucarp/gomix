@@ -10,6 +10,10 @@ func sectionIcon(section SiteSection) IsComponent {
 		return LuCompass()
 	case Tutorials:
 		return LuBookOpen()
+	case Elements:
+		return LuCodeXml()
+	case Styles:
+		return LuPaintbrush()
 	case Components:
 		return LuBlocks()
 	case Templates:
@@ -27,11 +31,11 @@ func sectionBlend(section SiteSection) MotionBlend {
 	switch section {
 	case Guides, Reference:
 		return MotionBlendOcean
-	case Tutorials:
+	case Tutorials, Styles:
 		return MotionBlendSunset
 	case Components, Templates:
 		return MotionBlendBerry
-	case Icons:
+	case Icons, Elements:
 		return MotionBlendForest
 	}
 	return MotionBlendGo

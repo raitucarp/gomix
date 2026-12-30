@@ -16,9 +16,9 @@ func primaryNavigation(current SiteSection) IsComponent {
 }
 
 var (
-	primaryNavigationStyle = []ApplyProp{Hidden(), Lg(CssFlex()), ItemsCenter(), Gap(1), TextSm(), FontMedium()}
+	primaryNavigationStyle = []ApplyProp{Hidden(), Xl(CssFlex()), ItemsCenter(), Gap(0.5), TextSm(), FontMedium()}
 	primaryLinkStyle       = []ApplyProp{
-		Px(3), Py(1.5), RoundedFull(), TextColor(TokenInkSoft), NoUnderline(), WhitespaceNowrap(),
+		Px(2.5), Py(1.5), RoundedFull(), TextColor(TokenInkSoft), NoUnderline(), WhitespaceNowrap(),
 		Hover(TextColor(TokenInk), BgColor(TokenSurfaceTint)),
 		Aria(SelectorParam("current=page"), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft)),
 	}
