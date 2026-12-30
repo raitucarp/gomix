@@ -31,19 +31,19 @@ var recipe = NewRecipe("card",
 	RecipeVariant(KeySize, string(SizeSm),
 		PartStyle(partHeader, Px(4), Pt(4)),
 		PartStyle(partBody, CssP(4)),
-		PartStyle(partFooter, Px(4), Pb(4)),
+		PartStyle(partFooter, Px(4), Pb(4), Is(SelectorParam(afterHeader), Pt(4))),
 		PartStyle(partTitle, TextBase()),
 	),
 	RecipeVariant(KeySize, string(SizeMd),
 		PartStyle(partHeader, Px(6), Pt(6)),
 		PartStyle(partBody, CssP(6)),
-		PartStyle(partFooter, Px(6), Pb(6)),
+		PartStyle(partFooter, Px(6), Pb(6), Is(SelectorParam(afterHeader), Pt(6))),
 		PartStyle(partTitle, TextLg()),
 	),
 	RecipeVariant(KeySize, string(SizeLg),
 		PartStyle(partHeader, Px(7), Pt(7)),
 		PartStyle(partBody, CssP(7)),
-		PartStyle(partFooter, Px(7), Pb(7)),
+		PartStyle(partFooter, Px(7), Pb(7), Is(SelectorParam(afterHeader), Pt(7))),
 		PartStyle(partTitle, TextXl()),
 	),
 
@@ -57,3 +57,9 @@ var recipe = NewRecipe("card",
 	RecipeDefault(KeySize, string(SizeMd)),
 	RecipeDefault(KeyOrientation, string(OrientationVertical)),
 )
+
+// afterHeader matches a part that comes straight after the card's header.
+// The body's padding usually parts the header from the footer; a card
+// with no body gives its footer that room instead, so the text never
+// touches the actions.
+const afterHeader = "[data-scope=card][data-part=header] + *"
