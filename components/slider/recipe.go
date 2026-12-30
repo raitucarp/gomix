@@ -12,19 +12,24 @@ var inputFocused = SelectorParam(":has(> .gomix-slider__input:focus-visible)")
 var writingVertical = []ApplyProp{CSSProperty("writing-mode", "vertical-lr"), CSSProperty("direction", "rtl")}
 
 // sized gives a size its thumb side and track thickness, in pixels, and
-// centres the thumb on its place along the track.
+// centres the thumb on its place along the track. The track stops half a
+// thumb short of each end, so the thumb stays inside the slider at its
+// lowest and highest values.
 func sized(size Size, thumb float64, track float64) []RecipeOption {
 	half := ValuePx(-thumb / 2)
+	inset := ValuePx(thumb / 2)
 	return []RecipeOption{
 		RecipeVariant(KeySize, string(size), PartStyle(partThumb, WBy(ValuePx(thumb)), HValueBy(ValuePx(thumb)))),
 		RecipeCompound(map[VariantKey]string{KeySize: string(size), KeyOrientation: string(OrientationHorizontal)},
 			PartStyle(partThumb, MtBy(half), MsBy(half)),
-			PartStyle(partTrack, HValueBy(ValuePx(track))),
+			PartStyle(partTrack, HValueBy(ValuePx(track)), MxBy(inset)),
+			PartStyle(partMarkerGroup, InsetXBy(inset)),
 			PartStyle(partControl, MinHBy(ValuePx(thumb))),
 		),
 		RecipeCompound(map[VariantKey]string{KeySize: string(size), KeyOrientation: string(OrientationVertical)},
 			PartStyle(partThumb, MbBy(half), MsBy(half)),
-			PartStyle(partTrack, WBy(ValuePx(track))),
+			PartStyle(partTrack, WBy(ValuePx(track)), MyBy(inset)),
+			PartStyle(partMarkerGroup, InsetYBy(inset)),
 			PartStyle(partControl, MinWBy(ValuePx(thumb))),
 		),
 	}
@@ -72,20 +77,18 @@ var recipe = NewRecipe("slider", append([]RecipeOption{
 	RecipeVariant(KeyOrientation, string(OrientationHorizontal),
 		PartStyle(partControl, ItemsCenter()),
 		PartStyle(partInput, WFull()),
-		PartStyle(partTrack, Mx(2)),
 		PartStyle(partRange, InsetY(0)),
 		PartStyle(partThumb, TopBy(Percent(50))),
-		PartStyle(partMarkerGroup, TopBy(Percent(100)), InsetX(2), Mt(1)),
+		PartStyle(partMarkerGroup, TopBy(Percent(100)), Mt(1)),
 		PartStyle(partMarker, W(0), FlexCol()),
 	),
 	RecipeVariant(KeyOrientation, string(OrientationVertical),
 		RootStyle(InlineGrid(), WAuto(), JustifyItemsCenter()),
 		PartStyle(partControl, H(48), JustifyCenter(), Has(SelectorParam("> .gomix-slider__marker-group"), Mb(0), Me(12))),
 		PartStyle(partInput, append(writingVertical, HFull())...),
-		PartStyle(partTrack, My(2)),
 		PartStyle(partRange, InsetX(0)),
 		PartStyle(partThumb, StartBy(Percent(50))),
-		PartStyle(partMarkerGroup, StartBy(Percent(100)), InsetY(2), Ms(2)),
+		PartStyle(partMarkerGroup, StartBy(Percent(100)), Ms(2)),
 		PartStyle(partMarker, H(0)),
 	),
 
