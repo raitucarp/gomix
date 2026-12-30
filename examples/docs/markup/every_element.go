@@ -21,31 +21,14 @@ func everyElementPage() IsComponent {
 		RelatedLinks(RelatedLink{Title: "The global attributes", Path: "/elements/global-attributes"}),
 	}
 	for _, group := range elementCatalogue {
-		var rows []*TableRowComponent
-		for _, element := range group.Entries {
-			tag := ""
-			if element.Tag != "" {
-				tag = "<" + element.Tag + ">"
-			}
-			rows = append(rows, TableRow(
-				TableCell(Link(Text(element.Function)).Href("/elements/"+strings.ToLower(element.Function))),
-				TableCell(Text(tag)),
-				TableCell(Text(element.Description)),
-			))
-		}
 		blocks = append(blocks,
 			Subheading(group.Title),
-			Table(
-				TableHeader(TableRow(TableColumnHeader(Text("Element")), TableColumnHeader(Text("Tag")), TableColumnHeader(Text("What it is")))),
-				TableBody(rows...),
-			).SizeSmall().Element().Style(everyElementTableStyle...),
+			elementCards(group.Entries),
 			RelatedLinks(RelatedLink{Title: "Examples of " + strings.ToLower(group.Title), Path: group.Path}),
 		)
 	}
 	return Content(blocks...)
 }
-
-var everyElementTableStyle = []ApplyProp{Mb(4)}
 
 // builderOf is the type a function returns, without its pointer: anchor
 // for A, svg for SvgString, which also returns an error.
