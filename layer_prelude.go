@@ -7,10 +7,14 @@ import (
 	"github.com/raitucarp/gomix/components"
 )
 
-// utilityBase is the base rule the utility styles assume.
+// utilityBaseSource is the base rule the utility styles assume, as written.
 //
 //go:embed utility_base.css
-var utilityBase string
+var utilityBaseSource string
+
+// utilityBase is the base rule the utility styles assume, with its
+// @property rules minified ahead of the page minifier.
+var utilityBase = minifyPropertyRules(utilityBaseSource)
 
 // layerPrelude starts a page stylesheet: it declares the cascade layer
 // order, then imports the reset stylesheets into the reset layer. Both must
