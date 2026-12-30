@@ -62,10 +62,18 @@ type InputMediaType string
 
 func (InputMediaType) IsInputAccept() {}
 
-func (i *input) Accept(file isInputAccept) *input {
-	if i.inputType != FileInputType {
+// Accept sets the kinds of file a file input takes: media types such as
+// InputImage, other media types, or file extensions such as ".pdf". It
+// writes nothing unless the input's type is file.
+func (i *input) Accept(kinds ...isInputAccept) *input {
+	if i.inputType != FileInputType || len(kinds) == 0 {
 		return i
 	}
+	names := make([]string, len(kinds))
+	for index, kind := range kinds {
+		names[index] = fmt.Sprint(kind)
+	}
+	i.el.AddAttribute("accept", strings.Join(names, ","))
 	return i
 }
 
@@ -232,16 +240,9 @@ func (i FormMinMaxValue) String() string {
 }
 
 func (i *input) Max(value fmt.Stringer) *input {
-	if i.inputType != NumberInputType &&
-		i.inputType != RangeInputType &&
-		i.inputType != DateInputType &&
-		i.inputType != MonthInputType &&
-		i.inputType != WeekInputType &&
-		i.inputType != TimeInputType &&
-		i.inputType != DateTimeLocalInputType {
+	if !i.takesRange() {
 		return i
 	}
-
 	i.el.AddAttribute("max", value.String())
 	return i
 }
@@ -249,6 +250,31 @@ func (i *input) Max(value fmt.Stringer) *input {
 func (i *input) Maxlength(value int) *input {
 	i.el.AddAttribute("maxlength", strconv.Itoa(value))
 	return i
+}
+
+// Min sets the smallest value a number, range, date or time input takes.
+// It writes nothing for other types.
+func (i *input) Min(value fmt.Stringer) *input {
+	if !i.takesRange() {
+		return i
+	}
+	i.el.AddAttribute("min", value.String())
+	return i
+}
+
+// MinLength sets the fewest characters the reader must type.
+func (i *input) MinLength(value int) *input {
+	i.el.AddAttribute("minlength", strconv.Itoa(value))
+	return i
+}
+
+// takesRange reports whether the input's type takes min, max and step.
+func (i *input) takesRange() bool {
+	switch i.inputType {
+	case NumberInputType, RangeInputType, DateInputType, MonthInputType, WeekInputType, TimeInputType, DateTimeLocalInputType:
+		return true
+	}
+	return false
 }
 
 func (i *input) Multiple() *input {
