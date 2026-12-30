@@ -26,7 +26,9 @@ func Root(children ...IsComponent) *RootComponent {
 	field := &RootComponent{element: Div().Element()}
 	recipe.Part(field.element, RootPart)
 	for _, child := range children {
-		field.element.Children(child.Element())
+		// Some components build a new element on every call, so ask once.
+		element := child.Element()
+		field.element.Children(element)
 		switch part := child.(type) {
 		case *LabelComponent:
 			field.labels = append(field.labels, part)
@@ -36,7 +38,7 @@ func Root(children ...IsComponent) *RootComponent {
 			field.errors = append(field.errors, part)
 		default:
 			if field.control == nil {
-				if node := findControl(child.Element().GetNode()); node != nil {
+				if node := findControl(element.GetNode()); node != nil {
 					field.control = &control{node: node, describedBy: attribute(node, "aria-describedby")}
 				}
 			}
