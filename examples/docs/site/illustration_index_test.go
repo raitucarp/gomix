@@ -34,3 +34,12 @@ func TestIllustrationSheetsExist(t *testing.T) {
 		}
 	}
 }
+
+// Every sheet listed as redrawn for dark mode is served.
+func TestDarkSheetsExist(t *testing.T) {
+	for _, sheet := range illustrations.Dark {
+		if _, err := public.ReadFile("public/" + illustrationsFolder + "/" + sheet + illustrations.DarkSuffix + ".webp"); err != nil {
+			t.Errorf("dark sheet of %s is missing", sheet)
+		}
+	}
+}
