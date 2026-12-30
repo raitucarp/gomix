@@ -25,13 +25,13 @@ func overview() IsComponent {
 		Subheading("How icons work"),
 		Paragraph("Each icon set is its own Go module under icons/, which embeds the set's SVG files, so an app compiles in only the sets it uses. Every icon is a function named after it, with the set's prefix: LuHouse in Lucide, FaSolidHouse in Font Awesome 6, PiHouseBold in Phosphor. The function returns an icon (the IsIcon interface of the icons module), and its Element method gives the svg element, ready to style and place like any other element."),
 		Paragraph("Every call reads the SVG again and returns a new element, so styling one icon never changes another."),
-		CodeSample(iconUsage),
+		CodeListing(iconUsage),
 
 		Subheading("Adding a set"),
 		Paragraph("Add the set's module to your app:"),
-		CodeSample(installCommand),
+		CodeListing(installCommand),
 		Paragraph("Then add it to the -include option of your gomix alias line, and run go generate. Include icons too when your code names the icon type, IconsIsIcon, for example in a function that takes an icon:"),
-		CodeSample(aliasLine),
+		CodeListing(aliasLine),
 		Paragraph("Icon functions already carry their set's prefix, so the alias file keeps their names. Two sets that declare the same name, such as Font Awesome 5 and 6, get long prefixed aliases for it: include one of them."),
 
 		Subheading("Sets and their prefixes"),
@@ -50,7 +50,7 @@ func overview() IsComponent {
 
 		Subheading("Replacing component glyphs"),
 		Paragraph("Components draw small glyphs, such as the accordion's chevron, with Lucide icons. ReplaceGlyph swaps a glyph for an icon of any set, for every component in the app, so call it once at start-up rather than in a page:"),
-		CodeSample(replaceGlyphs),
+		CodeListing(replaceGlyphs),
 		Paragraph("The glyphs are GlyphChevronDown, GlyphChevronUp, GlyphChevronLeft, GlyphChevronRight, GlyphCheck, GlyphClose, GlyphMinus, GlyphPlus, GlyphDot, GlyphCalendar, GlyphEye, GlyphEyeOff, GlyphSearch, GlyphInfo, GlyphWarning, GlyphError, GlyphSuccess, GlyphCopy, GlyphMore, GlyphGrip, GlyphStar, GlyphUpload, GlyphMenu and GlyphSpinner."),
 
 		Subheading("Licences"),

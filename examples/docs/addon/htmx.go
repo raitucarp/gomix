@@ -19,7 +19,7 @@ func htmxPage() IsComponent {
 
 		Subheading("Install"),
 		Paragraph("HtmxAddon loads a release of htmx on every page:"),
-		CodeSample(htmxInstallSnippet),
+		CodeListing(htmxInstallSnippet),
 		Paragraph("It records HtmxAddonName on the app, so app.IsAddonActivated(HtmxAddonName) tells your own code whether htmx is there."),
 		Note("This page alone loads htmx, with a script element in its content, so the rest of the site does not download it."),
 
@@ -64,22 +64,22 @@ func htmxPage() IsComponent {
 		Subheading("Parameters and request settings"),
 		Paragraph("A request sends the element's value, or a form's fields, and these attributes change what else goes with it. The examples from here on need a server to answer, so they are shown as code."),
 		htmxParameterTable(),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "voteButton")),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "uploadForm")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "voteButton")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "uploadForm")),
 
 		Subheading("Forms, rows and searches"),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "subscribeForm")),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "contactRow")),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "activeSearch")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "subscribeForm")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "contactRow")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "activeSearch")),
 
 		Subheading("Polling and infinite scroll"),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "newsTicker")),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "nextPage")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "newsTicker")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "nextPage")),
 
 		Subheading("History and boosting"),
 		htmxHistoryTable(),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "boostedNavigation")),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "tabLink")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "boostedNavigation")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "tabLink")),
 		Note("A boosted link swaps in the body of the page it fetches, without that page's head. gomix pages carry their CSS in the head, so boost links only between pages whose styles the first page already has."),
 
 		Subheading("Synchronizing requests"),
@@ -92,11 +92,11 @@ func htmxPage() IsComponent {
 
 		Subheading("Fragments on a server"),
 		Paragraph("When your app runs as a server, answer htmx with a fragment: FragmentAt serves a component on its own, without the page around it, and FragmentComponent builds it from the request."),
-		CodeSample(htmxFragmentSnippet),
+		CodeListing(htmxFragmentSnippet),
 		Paragraph("A fragment answers only requests that carry the HX-Request header, which htmx sends; others get a 404. A static build writes pages, not fragments."),
 		Paragraph("A fragment comes without CSS. A page turns its elements' styles into one stylesheet; a fragment is sent as it is, its elements still carrying the data-style attributes that stylesheet would be made from, and their classes match no rule the page has. Style fragment content with recipes or classes the page already uses."),
 		Paragraph("A fragment can update other parts of the page as well: an element marked with SwapOutOfBand replaces the element with its id, wherever it is."),
-		CodeSample(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "countBadge")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "countBadge")),
 		pageLinks(
 			pageLink{"Guide: htmx fragments", "/guides/htmx"},
 			pageLink{"Tutorial: a dashboard that refreshes a panel with a fragment", "/tutorials/dashboard"},

@@ -15,7 +15,7 @@ func overview() IsComponent {
 		Headline("Addons"),
 		Lead("An addon brings a library into a gomix app: it loads the library's script or stylesheet, and gives you Go functions for the attributes the library reads."),
 		Paragraph("Install addons with WebAddons in Web. Each addon is an app parameter: it records its name on the app and adds its scripts or stylesheets to every page."),
-		CodeSample(installSnippet),
+		CodeListing(installSnippet),
 		Subheading("The addons"),
 		DataTable(
 			[]string{"Addon", "Module", "What it does"},
@@ -34,12 +34,12 @@ func overview() IsComponent {
 		),
 		Subheading("Modules and aliases"),
 		Paragraph("Alpine.js and Google Fonts are modules of their own; add them to your module first. The other addons ship inside the gomix module."),
-		CodeSample(getModulesSnippet),
+		CodeListing(getModulesSnippet),
 		Paragraph("Include each addon in your package's alias file, so you write AlpineCore and HtmxAddon without package names. The alias tool prefixes each addon's names: Alpine, Htmx, HyperScript, GoogleFont and ModernNormalize."),
-		CodeSample(aliasIncludeSnippet),
+		CodeListing(aliasIncludeSnippet),
 		Subheading("One page only"),
 		Paragraph("WebAddons loads an addon on every page. When one page alone needs a library, load it from that page's content with a script or link element instead. The htmx, hyperscript, Google Fonts and Alpine plugin examples of this site do that."),
-		CodeSample(pageScriptSnippet),
+		CodeListing(pageScriptSnippet),
 		Note("This site installs modern-normalize and Alpine.js for every page; the components need Alpine.js."),
 	)
 }

@@ -19,7 +19,7 @@ func hyperscriptPage() IsComponent {
 		Note("The hyperscript addon is being rewritten. This page documents the current API: one command per handler, and add as the only command."),
 		Subheading("Install"),
 		Paragraph("HyperScriptAddon loads a release of hyperscript on every page. hyperscript reads the underscore attributes of the elements on the page when it starts, and of elements added later, such as an htmx response."),
-		CodeSample(hyperscriptInstallSnippet),
+		CodeListing(hyperscriptInstallSnippet),
 		Paragraph("It records HyperScriptAddonName on the app, for app.IsAddonActivated."),
 		Note("This page alone loads hyperscript, with a script element in its content, so the rest of the site does not download it."),
 		Subheading("Handlers"),
