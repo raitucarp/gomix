@@ -13,8 +13,10 @@ func Root(children ...IsComponent) *RootComponent {
 	stack := &RootComponent{element: Div().Element(), direction: DirectionColumn}
 	recipe.Part(stack.element, RootPart)
 	for _, child := range children {
-		stack.element.Children(child.Element())
-		stack.children = append(stack.children, child.Element())
+		// Some components build a new element on every call, so ask once.
+		element := child.Element()
+		stack.element.Children(element)
+		stack.children = append(stack.children, element)
 	}
 	return stack
 }
