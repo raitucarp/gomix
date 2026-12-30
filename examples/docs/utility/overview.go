@@ -36,8 +36,8 @@ func overviewPage() IsComponent {
 		Paragraph("Values for By utilities come from the value package: Rem, ValuePx and Percent for lengths, Literal for anything written as it is, Hex and Rgb for colours, Calc, Clamp and Mul for expressions."),
 		Example("The spacing scale and By", spacingScale),
 		Paragraph("In a package that aliases components too, a utility whose name a component or element also has gets the prefix Css: CssFlex and CssGrid (Flex and Grid are layout components), CssP (P is the paragraph element), CssTable, CssContainer, CssStatic, CssContent, CssCol, CssList, CssListItem, and the variants CssGroup and CssData."),
-		Subheading("Every group of utilities"),
-		Paragraph("The utilities are grouped as Tailwind CSS groups them. Each group has a page with every utility, the CSS it writes and, where it can be seen, a preview."),
-		utilityPages(),
+		Subheading("Every property"),
+		Paragraph("The utilities are grouped as Tailwind CSS groups them. Each CSS property has a page with every utility that writes it, the CSS each one writes, a preview where it can be seen, and examples of it in use."),
+		propertyIndex(),
 	)
 }
