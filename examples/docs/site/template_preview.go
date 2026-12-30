@@ -43,7 +43,7 @@ func (template TemplatePage) previewPath() LocationPath {
 // template alone at its preview path. Each template file calls it from
 // init.
 func RegisterTemplate(template TemplatePage) {
-	registered = append(registered, withSourceFile(template.documentationPage(), 2))
+	registered = append(registered, withIcon(withSourceFile(template.documentationPage(), 2)))
 	render := template.Render
 	RegisterWebParameters(PageAt(template.previewPath(),
 		PageTitle(template.Title+" template"),

@@ -16,7 +16,15 @@ var registered []DocumentationPage
 
 // Register adds a page to the site. Each page file calls it from init.
 func Register(page Publishable) {
-	registered = append(registered, withSourceFile(page.documentationPage(), 2))
+	registered = append(registered, withIcon(withSourceFile(page.documentationPage(), 2)))
+}
+
+// withIcon gives a page that sets no icon the one listed for its path.
+func withIcon(page DocumentationPage) DocumentationPage {
+	if page.Icon == nil {
+		page.Icon = pageIcon(page.Path())
+	}
+	return page
 }
 
 // withSourceFile names the file of the caller that registered a page,

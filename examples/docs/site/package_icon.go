@@ -36,6 +36,15 @@ var coreIcons = map[string]func() IsComponent{
 	"value":                   func() IsComponent { return LuRuler() },
 }
 
+// componentPackageIcons draw the packages under components/ that are not
+// a component of the catalogue.
+var componentPackageIcons = map[string]func() IsComponent{
+	"hstack":  func() IsComponent { return LuColumns2() },
+	"vstack":  func() IsComponent { return LuRows2() },
+	"ui":      func() IsComponent { return LuLayoutTemplate() },
+	"utility": func() IsComponent { return LuWrench() },
+}
+
 // AddonIcon is the icon of an addon, by its directory under addons/ or the
 // slug of its page.
 func AddonIcon(name string) func() IsComponent {
@@ -48,6 +57,9 @@ func AddonIcon(name string) func() IsComponent {
 // one.
 func PackageIcon(path string) func() IsComponent {
 	if name, found := strings.CutPrefix(path, "components/"); found {
+		if icon, found := componentPackageIcons[name]; found {
+			return icon
+		}
 		for component, icon := range componentIcons {
 			if strings.EqualFold(strings.ReplaceAll(name, "_", ""), component) {
 				return icon
