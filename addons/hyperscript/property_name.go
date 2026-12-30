@@ -1,0 +1,62 @@
+package hyperscript
+
+// PropertyName is the name of a property of an element, an event or any
+// other object, or of a field of an object literal. The constants name the
+// properties of the browser most scripts read; a property of your own is
+// PropertyName("total"), written once where it is declared.
+type PropertyName string
+
+// Properties of elements, events and collections.
+const (
+	PropertyAltKey                 PropertyName = "altKey"
+	PropertyChecked                PropertyName = "checked"
+	PropertyChildren               PropertyName = "children"
+	PropertyClassList              PropertyName = "classList"
+	PropertyClientHeight           PropertyName = "clientHeight"
+	PropertyClientWidth            PropertyName = "clientWidth"
+	PropertyClientX                PropertyName = "clientX"
+	PropertyClientY                PropertyName = "clientY"
+	PropertyCode                   PropertyName = "code"
+	PropertyCtrlKey                PropertyName = "ctrlKey"
+	PropertyDataset                PropertyName = "dataset"
+	PropertyDetail                 PropertyName = "detail"
+	PropertyDisabled               PropertyName = "disabled"
+	PropertyFiles                  PropertyName = "files"
+	PropertyFirstElementChild      PropertyName = "firstElementChild"
+	PropertyHash                   PropertyName = "hash"
+	PropertyHidden                 PropertyName = "hidden"
+	PropertyHref                   PropertyName = "href"
+	PropertyId                     PropertyName = "id"
+	PropertyInnerHtml              PropertyName = "innerHTML"
+	PropertyInnerText              PropertyName = "innerText"
+	PropertyKey                    PropertyName = "key"
+	PropertyLastElementChild       PropertyName = "lastElementChild"
+	PropertyLength                 PropertyName = "length"
+	PropertyLocation               PropertyName = "location"
+	PropertyMetaKey                PropertyName = "metaKey"
+	PropertyFormName               PropertyName = "name"
+	PropertyNextElementSibling     PropertyName = "nextElementSibling"
+	PropertyOffsetHeight           PropertyName = "offsetHeight"
+	PropertyOffsetWidth            PropertyName = "offsetWidth"
+	PropertyOpen                   PropertyName = "open"
+	PropertyOuterHtml              PropertyName = "outerHTML"
+	PropertyParentElement          PropertyName = "parentElement"
+	PropertyPathname               PropertyName = "pathname"
+	PropertyPreviousElementSibling PropertyName = "previousElementSibling"
+	PropertyScrollHeight           PropertyName = "scrollHeight"
+	PropertyScrollLeft             PropertyName = "scrollLeft"
+	PropertyScrollTop              PropertyName = "scrollTop"
+	PropertyScrollWidth            PropertyName = "scrollWidth"
+	PropertySearch                 PropertyName = "search"
+	PropertySelectedIndex          PropertyName = "selectedIndex"
+	PropertyShiftKey               PropertyName = "shiftKey"
+	PropertySrc                    PropertyName = "src"
+	PropertyStyle                  PropertyName = "style"
+	PropertyTagName                PropertyName = "tagName"
+	PropertyTarget                 PropertyName = "target"
+	PropertyTextContent            PropertyName = "textContent"
+	PropertyTitle                  PropertyName = "title"
+	PropertyType                   PropertyName = "type"
+	PropertyValue                  PropertyName = "value"
+	PropertyValueAsNumber          PropertyName = "valueAsNumber"
+)
