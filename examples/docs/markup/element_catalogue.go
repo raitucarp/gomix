@@ -43,7 +43,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("HGroup", "hgroup", "A heading together with its subtitle or tagline."),
 		entry("Div", "div", "A container with no meaning of its own, for layout and styling."),
 	}},
-	{Title: "Text", Path: "/elements/text", Entries: []catalogueEntry{
+	{Title: "Text", Path: "/elements/phrasing", Entries: []catalogueEntry{
 		entry("P", "p", "A paragraph."),
 		entry("Span", "span", "A run of text with no meaning of its own, for styling."),
 		entry("A", "a", "A link to another page, a place on this one, or a file."),
@@ -140,7 +140,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("ColGroup", "colgroup", "A group of columns."),
 		entry("Col", "col", "One column, for styling every cell in it."),
 	}},
-	{Title: "SVG", Path: "/elements/svg", Entries: []catalogueEntry{
+	{Title: "SVG", Path: "/elements/vector-graphics", Entries: []catalogueEntry{
 		entry("Svg", "svg", "An SVG drawing."),
 		entry("SvgString", "svg", "An SVG drawing parsed from markup, such as an embedded .svg file."),
 	}},

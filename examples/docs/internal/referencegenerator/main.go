@@ -3,7 +3,8 @@
 // public gomix package (reference/packages.go) and the source of every
 // example function of the site's pages (site/example_sources.go), and the
 // files each page's Code button shows (site/page_sources.go), and the
-// utilities that take no argument (utility/utility_functions.go).
+// utilities that take no argument (utility/utility_functions.go) and a
+// constructor call for every element (markup/element_builders.go).
 package main
 
 import (
@@ -46,6 +47,14 @@ func main() {
 		log.Fatal(err)
 	}
 	if err := writeGoFile(*site+"/utility/utility_functions.go", emitUtilityFunctions(utilities)); err != nil {
+		log.Fatal(err)
+	}
+
+	builders, err := loadElementBuilders(*root, *site+"/markup/alias.go")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/markup/element_builders.go", emitElementBuilders(builders)); err != nil {
 		log.Fatal(err)
 	}
 }
