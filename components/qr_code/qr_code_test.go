@@ -127,17 +127,17 @@ func TestTooLongTextLeavesTheCodeEmpty(t *testing.T) {
 	if !strings.Contains(html, "data-invalid") || strings.Contains(html, "<path") || code.Modules() != nil {
 		t.Errorf("too long text was drawn:\n%s", html)
 	}
-	if trigger := DownloadTrigger(code, "code.svg").Element().Render(); !strings.Contains(trigger, `aria-disabled="true"`) {
-		t.Errorf("download of an empty code is enabled:\n%s", trigger)
+	if button := DownloadButton(code, "code.svg").Element().Render(); !strings.Contains(button, `aria-disabled="true"`) {
+		t.Errorf("download of an empty code is enabled:\n%s", button)
 	}
 }
 
-func TestDownloadTriggerLinksToAnImage(t *testing.T) {
-	html := DownloadTrigger(Root("gomix"), "gomix.svg", Text("Download")).Element().Render()
+func TestDownloadButtonLinksToAnImage(t *testing.T) {
+	html := DownloadButton(Root("gomix"), "gomix.svg", Text("Download")).Element().Render()
 	const prefix = `href="data:image/svg+xml;base64,`
 	start := strings.Index(html, prefix)
 	if start < 0 || !strings.Contains(html, `download="gomix.svg"`) || !strings.Contains(html, ">Download<") {
-		t.Fatalf("download trigger:\n%s", html)
+		t.Fatalf("download button:\n%s", html)
 	}
 	encoded := html[start+len(prefix):]
 	encoded = encoded[:strings.IndexByte(encoded, '"')]

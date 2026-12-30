@@ -1,4 +1,4 @@
-package download_trigger
+package download_button
 
 import "encoding/base64"
 

@@ -1,6 +1,6 @@
-package download_trigger
+package download_button
 
-// Size is a download trigger size.
+// Size is a download button size.
 type Size string
 
 const (

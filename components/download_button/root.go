@@ -1,6 +1,6 @@
-package download_trigger
+package download_button
 
-// RootComponent is a download trigger.
+// RootComponent is a download button.
 type RootComponent struct {
 	button   *ButtonRootComponent
 	fileName string
@@ -53,8 +53,8 @@ func (download *RootComponent) Disabled() *RootComponent {
 	return download
 }
 
-// Element returns the trigger's element.
+// Element returns the button's element.
 func (download *RootComponent) Element() *HtmlElement { return download.button.Element() }
 
-// Component returns the trigger for utility styles.
+// Component returns the button for utility styles.
 func (download *RootComponent) Component() *Comp { return download.button.Component() }
