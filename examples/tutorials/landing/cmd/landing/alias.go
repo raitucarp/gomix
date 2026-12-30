@@ -47,7 +47,6 @@ import (
 	fieldset "github.com/raitucarp/gomix/components/fieldset"
 	file_upload "github.com/raitucarp/gomix/components/file_upload"
 	flex "github.com/raitucarp/gomix/components/flex"
-	float "github.com/raitucarp/gomix/components/float"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
@@ -61,6 +60,7 @@ import (
 	icon "github.com/raitucarp/gomix/components/icon"
 	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
+	indicator "github.com/raitucarp/gomix/components/indicator"
 	inline_edit "github.com/raitucarp/gomix/components/inline_edit"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
@@ -356,8 +356,6 @@ type (
 	FlexDirection                      = flex.Direction
 	FlexJustify                        = flex.Justify
 	FlexRootComponent                  = flex.RootComponent
-	FloatPlacement                     = float.Placement
-	FloatRootComponent                 = float.RootComponent
 	FloatingPanelBodyComponent         = floating_panel.BodyComponent
 	FloatingPanelCloseTriggerComponent = floating_panel.CloseTriggerComponent
 	FloatingPanelContentComponent      = floating_panel.ContentComponent
@@ -417,6 +415,8 @@ type (
 	ImageFit                           = image.Fit
 	ImageRootComponent                 = image.RootComponent
 	ImageShape                         = image.Shape
+	IndicatorPlacement                 = indicator.Placement
+	IndicatorRootComponent             = indicator.RootComponent
 	InlineEditActivation               = inline_edit.Activation
 	InlineEditControlComponent         = inline_edit.ControlComponent
 	InlineEditInputComponent           = inline_edit.InputComponent
@@ -1226,15 +1226,6 @@ const (
 	FlexEnd                                         = flex.End
 	FlexEvenly                                      = flex.Evenly
 	FlexStart                                       = flex.Start
-	FloatPlacementBottomCenter                      = float.PlacementBottomCenter
-	FloatPlacementBottomEnd                         = float.PlacementBottomEnd
-	FloatPlacementBottomStart                       = float.PlacementBottomStart
-	FloatPlacementMiddleCenter                      = float.PlacementMiddleCenter
-	FloatPlacementMiddleEnd                         = float.PlacementMiddleEnd
-	FloatPlacementMiddleStart                       = float.PlacementMiddleStart
-	FloatPlacementTopCenter                         = float.PlacementTopCenter
-	FloatPlacementTopEnd                            = float.PlacementTopEnd
-	FloatPlacementTopStart                          = float.PlacementTopStart
 	FloatingPanelSizeMd                             = floating_panel.SizeMd
 	FloatingPanelSizeMedium                         = floating_panel.SizeMedium
 	FloatingPanelSizeSm                             = floating_panel.SizeSm
@@ -1463,6 +1454,15 @@ const (
 	ImageShapeCircle                                = image.ShapeCircle
 	ImageShapeRounded                               = image.ShapeRounded
 	ImageShapeSquare                                = image.ShapeSquare
+	IndicatorPlacementBottomCenter                  = indicator.PlacementBottomCenter
+	IndicatorPlacementBottomEnd                     = indicator.PlacementBottomEnd
+	IndicatorPlacementBottomStart                   = indicator.PlacementBottomStart
+	IndicatorPlacementMiddleCenter                  = indicator.PlacementMiddleCenter
+	IndicatorPlacementMiddleEnd                     = indicator.PlacementMiddleEnd
+	IndicatorPlacementMiddleStart                   = indicator.PlacementMiddleStart
+	IndicatorPlacementTopCenter                     = indicator.PlacementTopCenter
+	IndicatorPlacementTopEnd                        = indicator.PlacementTopEnd
+	IndicatorPlacementTopStart                      = indicator.PlacementTopStart
 	InlineEditActivationClick                       = inline_edit.ActivationClick
 	InlineEditActivationDoubleClick                 = inline_edit.ActivationDoubleClick
 	InlineEditActivationFocus                       = inline_edit.ActivationFocus
@@ -2812,7 +2812,6 @@ var (
 	FileUploadLabel                = file_upload.Label
 	FileUploadTrigger              = file_upload.Trigger
 	Flex                           = flex.Root
-	Float                          = float.Root
 	FloatingPanel                  = floating_panel.Root
 	FloatingPanelBody              = floating_panel.Body
 	FloatingPanelCloseTrigger      = floating_panel.CloseTrigger
@@ -2839,6 +2838,7 @@ var (
 	IconGlyph                      = icon.Glyph
 	IconButton                     = icon_button.Root
 	Image                          = image.Root
+	Indicator                      = indicator.Root
 	InlineEdit                     = inline_edit.Root
 	InlineEditCancelTrigger        = inline_edit.CancelTrigger
 	InlineEditControl              = inline_edit.Control
