@@ -1,8 +1,8 @@
-package radiomark
+package radio_indicator
 
 import "strings"
 
-// The selectors of the radiomark's states: its own data-state or
+// The selectors of the radio indicator's states: its own data-state or
 // data-disabled, or the state of a native radio button right before it.
 var (
 	checkedSelectors  = []string{`[data-state="checked"]`, `:checked + *`}
@@ -12,18 +12,18 @@ var (
 	focusSelectors = []string{`:focus-visible + *`}
 )
 
-// whenIn applies props to the radiomark while it matches any of
+// whenIn applies props to the radio indicator while it matches any of
 // selectors.
 func whenIn(selectors []string, props ...ApplyProp) ApplyProp {
 	return Is(append([]ApplyProp{SelectorParam(strings.Join(selectors, ", "))}, props...)...)
 }
 
-// whenChecked applies props to the radiomark while it is checked.
+// whenChecked applies props to the radio indicator while it is checked.
 func whenChecked(props ...ApplyProp) ApplyProp {
 	return whenIn(checkedSelectors, props...)
 }
 
-// whenParentChecked applies props to a part while the radiomark holding
+// whenParentChecked applies props to a part while the radio indicator holding
 // it is checked.
 func whenParentChecked(props ...ApplyProp) ApplyProp {
 	children := make([]string, len(checkedSelectors))

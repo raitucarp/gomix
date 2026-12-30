@@ -1,6 +1,6 @@
-package radiomark
+package radio_indicator
 
-// Variant is the look of a radiomark.
+// Variant is the look of a radio indicator.
 type Variant string
 
 const (

@@ -1,4 +1,4 @@
-package radiomark
+package radio_indicator
 
 import (
 	"strings"
@@ -10,7 +10,7 @@ import (
 
 func TestRendersADecorativeCircleWithADot(t *testing.T) {
 	html := Root().Element().Render()
-	for _, want := range []string{"<span", `class="gomix-radiomark"`, `aria-hidden="true"`, `data-state="unchecked"`, `class="gomix-radiomark__dot"`} {
+	for _, want := range []string{"<span", `class="gomix-radio-indicator"`, `aria-hidden="true"`, `data-state="unchecked"`, `class="gomix-radio-indicator__dot"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
@@ -23,8 +23,8 @@ func TestStatesAreDataAttributes(t *testing.T) {
 		"data-disabled":        Root().Disabled(),
 		`data-filled="true"`:   Root().Filled(),
 	}
-	for want, radiomark := range cases {
-		if html := radiomark.Element().Render(); !strings.Contains(html, want) {
+	for want, indicator := range cases {
+		if html := indicator.Element().Render(); !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}

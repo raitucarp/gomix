@@ -1,9 +1,9 @@
-package radiomark
+package radio_indicator
 
-// recipe is the radiomark's default look. Apps can extend it. Circles
+// recipe is the radio indicator's default look. Apps can extend it. Circles
 // use a 50% radius: RoundedFull writes calc(infinity+1px), which is not
 // valid CSS.
-var recipe = NewRecipe("radiomark",
+var recipe = NewRecipe("radio-indicator",
 	RecipeBase(
 		RootStyle(
 			InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
