@@ -884,7 +884,6 @@ var (
 	Br                                   = element.Br
 	Button                               = element.Button
 	Canvas                               = element.Canvas
-	Cite                                 = element.Cite
 	Code                                 = element.Code
 	Col                                  = element.Col
 	ColGroup                             = element.ColGroup
@@ -919,6 +918,7 @@ var (
 	Hr                                   = element.Hr
 	Html                                 = element.Html
 	HtmlCaption                          = element.Caption
+	HtmlCite                             = element.Cite
 	HtmlMenu                             = element.Menu
 	HtmlScript                           = element.Script
 	HtmlSearch                           = element.Search

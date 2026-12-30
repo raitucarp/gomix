@@ -6,7 +6,7 @@ type CaptionComponent struct {
 }
 
 // Caption renders the attribution in a figcaption element. Wrap the name
-// of the work, or of who said it, in Cite.
+// of the work, or of who said it, in a Cite.
 func Caption(children ...IsComponent) *CaptionComponent {
 	element := Span().Element()
 	element.ChangeTagName("figcaption")

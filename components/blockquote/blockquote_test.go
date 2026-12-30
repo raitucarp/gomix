@@ -36,3 +36,12 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 func TestRecipeCSSIsValid(t *testing.T) {
 	checkRecipeCSS(t, `[data-variant="solid"]`, "border-inline-start-width:4px", `[data-align="end"]`)
 }
+
+func TestCiteNamesTheSource(t *testing.T) {
+	html := Caption(Text("— "), Cite(Text("Go Proverbs"))).Element().Render()
+	for _, want := range []string{"<cite ", `data-part="cite"`, "Go Proverbs</cite>"} {
+		if !strings.Contains(html, want) {
+			t.Errorf("caption lacks %s:\n%s", want, html)
+		}
+	}
+}
