@@ -63,7 +63,7 @@ func (part cataloguePart) page() IsComponent {
 		Headline("Google Fonts: "+part.label()),
 		Lead(strconv.Itoa(len(fonts))+" families. Load one with its loader and Install, or with a link to its Link; apply it with its style."),
 		catalogueNavigation(),
-		catalogueTable(fonts),
+		catalogueCards(fonts),
 		catalogueNavigation(),
 	)
 }
@@ -79,19 +79,16 @@ func catalogueNavigation() *HtmlElement {
 	return navigation
 }
 
-// catalogueTable lists fonts with their style and loader names.
-func catalogueTable(fonts []CatalogueFont) *HtmlElement {
-	head := Tr().Element()
-	for _, column := range []string{"Family", "Style", "Loader"} {
-		head.Children(catalogueRecipe.Part(Th(Text(column)).Element(), catalogueHeading))
-	}
-	body := TBody().Element()
+// catalogueCards shows each font as a card: its family, and the Go names
+// of its style and its loader.
+func catalogueCards(fonts []CatalogueFont) *HtmlElement {
+	grid := catalogueRecipe.Part(Div().Element(), RootPart)
 	for _, font := range fonts {
-		body.Children(Tr(
-			catalogueRecipe.Part(Td(Text(font.Family)).Element(), catalogueCell),
-			catalogueRecipe.Part(Td(Text(font.Style)).Element(), catalogueName),
-			catalogueRecipe.Part(Td(Text(font.Loader)).Element(), catalogueName),
-		))
+		grid.Children(catalogueRecipe.Part(Div(
+			catalogueRecipe.Part(Span(Text(font.Family)).Element(), catalogueFamily),
+			catalogueRecipe.Part(Span(Text(font.Style)).Element(), catalogueName),
+			catalogueRecipe.Part(Span(Text(font.Loader)).Element(), catalogueName),
+		).Element(), catalogueCard))
 	}
-	return catalogueRecipe.Part(Table(THead(head), body).Element(), RootPart)
+	return grid
 }
