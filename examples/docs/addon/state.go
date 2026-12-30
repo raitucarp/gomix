@@ -22,7 +22,7 @@ func statePage() IsComponent {
 		CodeListing(stateInstallSnippet),
 
 		Subheading("Values"),
-		Paragraph("A value has a name, a kind and a starting value. Each kind allows only the changes that make sense for it, so the compiler stops a number from being toggled:"),
+		Paragraph("A value has a kind and a starting value. Each kind allows only the changes that make sense for it, so the compiler stops a number from being toggled:"),
 		Bullets(
 			"StateNumber, for counts and amounts: Add, Subtract, Set and Reset.",
 			"StateFlag, for yes or no, such as whether a panel is open: Toggle, Set, Reset, and Chooses, which makes one change while the flag is set and another while it is not.",
@@ -30,7 +30,7 @@ func statePage() IsComponent {
 			"StateList, for a list of items of a Go type, written for the page as JSON: Append, Remove, Clear, and Count, how many items it holds.",
 		),
 		CodeListing(stateValuesSnippet),
-		Paragraph("A name is letters, digits and underscores. A name hyperscript could not read stops the program as it starts, before it serves a page."),
+		Paragraph("A value is a Go variable, and every part of the page that reads or changes it is given that variable. The page refers to it by a name made for it, so no name is typed twice and none can be misspelled."),
 
 		Subheading("Reactions"),
 		Paragraph("State takes a component and returns its reactions, in the way of Motion and Router. Each reaction says when the component changes:"),
@@ -55,19 +55,19 @@ func statePage() IsComponent {
 		pageLinks(pageLink{"Visit the corner shop", stateShopRoute.Href(stateShopAddress{Item: shopItems[0].slug})}),
 
 		Subheading("Commands"),
-		Paragraph("Besides changing values, a reaction can act on an element: the component itself, with StateItself, or another, with StateElementById."),
+		Paragraph("Besides changing values, a reaction can act on an element: the component itself, with StateItself, or another, with StateElement, given the component rather than its id. A component with no id is given one."),
 		Bullets(
 			"StateShow and StateHide show and hide it, through its hidden attribute.",
 			"StateFocus moves the keyboard's focus to it.",
-			"StateSetAttribute sets one of its attributes to a value.",
-			"StateSend fires an event on it, for scripts and reactions that listen.",
+			"StateSetAttribute keeps one of its attributes equal to a value, named by a constant such as StateAriaExpanded, StateAriaPressed or StateAriaValueNow.",
+			"StateSend fires an event on it, for reactions and scripts that wait for it.",
 			"StateCancelDefault keeps the browser from doing what an event would do, such as sending a form.",
 		),
-		Paragraph("On takes any event hyperscript knows, named by the hyperscript addon:"),
+		Paragraph("On waits for any event the hyperscript addon names, such as HyperScriptEventKeyDown, or for one of the page's own. StateEvent declares one, and StateSend and On are both given it, so the event cannot be sent under one name and awaited under another:"),
 		CodeListing(stateEventsSnippet),
 
 		Subheading("What it compiles to"),
-		Paragraph("Each reaction is a hyperscript feature, in the component's _ attribute. A value a component holds is a hyperscript variable on that element, read by everything inside it; a value in the store is a global one. The counter above is written as:"),
+		Paragraph("Each reaction is a hyperscript feature, in the component's _ attribute. A value a component holds is a hyperscript variable on that element, read by everything inside it; a value in the store is a global one. Each is named after its kind and numbered. The counter above is written as:"),
 		CodeListing(stateCompiledSnippet),
 		ExternalLink("Read about hyperscript's reactivity", "https://hyperscript.org/docs/reactivity/"),
 	)

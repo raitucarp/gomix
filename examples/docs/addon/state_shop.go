@@ -21,7 +21,7 @@ type cartItem struct {
 
 // shopCart is the shop's cart, in the page-wide store so that it outlives
 // moving between the shop's pages.
-var shopCart = StateList[cartItem]("shopCart").AcrossPage()
+var shopCart = StateList[cartItem]().AcrossPage()
 
 var shopItems = []shopItem{
 	{"tea", "Tea", "Loose leaf from the hills, sold by the scoop.", func() IsComponent { return LuLeaf() }},

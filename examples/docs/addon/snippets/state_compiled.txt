@@ -1,5 +1,5 @@
-<div _="init set ^count to 0 end">
-  <button _="on click decrement ^count by 1 end">−</button>
-  <span _="live set my textContent to ^count end">0</span>
-  <button _="on click increment ^count by 1 end">+</button>
+<div _="init set ^gomixNumber1 to 0 end">
+  <button _="on click decrement ^gomixNumber1 by 1 end">−</button>
+  <span _="live set my textContent to ^gomixNumber1 end">0</span>
+  <button _="on click increment ^gomixNumber1 by 1 end">+</button>
 </div>
