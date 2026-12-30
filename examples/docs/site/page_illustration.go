@@ -11,6 +11,6 @@ func pageIllustration(address LocationPath) IsComponent {
 }
 
 var pageIllustrationStyle = []ApplyProp{
-	WFull(), MaxW(80), Mb(6), OverflowHidden(), RoundedXl(), Border(), BorderColor(TokenEdgeFaint),
+	WFull(), MaxW(80), Mb(6),
 	Md(FloatRight(), W(64), Ml(8), Mb(4)),
 }
