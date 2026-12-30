@@ -1,0 +1,8 @@
+func cataloguePage(page *Page) IsComponent {
+	address, err := CatalogueRoute.Address(page)
+	if err != nil {
+		// page=two in the address: the reader typed it by hand.
+		return P(Text("There is no such page of the catalogue."))
+	}
+	return catalogue(address.Section, address.Page, address.Tags)
+}

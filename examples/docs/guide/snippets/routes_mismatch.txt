@@ -1,0 +1,8 @@
+type PostAddress struct {
+	Id string `route:"id"`
+}
+
+var PostRoute = NewRoute[PostAddress]("/posts/{slug}")
+
+// The program stops as it starts:
+// panic: gomix: route /posts/{slug}: no field tagged route for slug; no variable in the path for id
