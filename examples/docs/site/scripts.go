@@ -27,3 +27,9 @@ var templatePreviewScript string
 //
 //go:embed scripts/not_found.js
 var notFoundScript string
+
+// lazyStylesheetsScript links a stylesheet once the element that names it
+// comes near the viewport.
+//
+//go:embed scripts/lazy_stylesheets.js
+var lazyStylesheetsScript string

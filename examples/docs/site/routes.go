@@ -12,7 +12,7 @@ func Routes() []AppParam {
 		Favicon("/favicon.svg"),
 		BrowserColor("#ffffff", "#111113"),
 		Description("gomix is a Go framework for the web: typed HTML, utility styles, themes and components, rendered on the server or as a static site."),
-		JavaScripts(colorSchemeScript, tableOfContentsScript, playgroundScript, templatePreviewScript, notFoundScript),
+		JavaScripts(colorSchemeScript, tableOfContentsScript, playgroundScript, templatePreviewScript, notFoundScript, lazyStylesheetsScript),
 		WebAddons(
 			HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)),
 			MotionAddon(), MathAddon(), ChartAddon(), ThreeAddon(), DiagramAddon(),

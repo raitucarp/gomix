@@ -1,0 +1,3 @@
+func departures(harbour string) []Ferry {
+	return filter(timetable, func(ferry Ferry) bool { return ferry.Harbour == harbour && ferry.LeavesAt.After(time.Now()) && !ferry.Cancelled })
+}

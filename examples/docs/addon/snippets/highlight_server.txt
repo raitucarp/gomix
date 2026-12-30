@@ -1,0 +1,17 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+func main() {
+	http.HandleFunc("/hello", func(writer http.ResponseWriter, request *http.Request) {
+		name := request.URL.Query().Get("name")
+		if name == "" {
+			name = "world"
+		}
+		fmt.Fprintf(writer, "Hello, %s!\n", name)
+	})
+	http.ListenAndServe(":8080", nil)
+}

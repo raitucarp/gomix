@@ -1,0 +1,7 @@
+SELECT harbour.name, count(*) AS departures
+FROM ferry
+JOIN harbour ON harbour.id = ferry.harbour_id
+WHERE ferry.leaves_at >= now() - interval '7 days'
+GROUP BY harbour.name
+ORDER BY departures DESC
+LIMIT 5;
