@@ -44,9 +44,9 @@ func TestHighlightsABlockThatNamesItsLanguage(t *testing.T) {
 func main() { println("a < b") }</code></pre>`), defaults())
 
 	for _, want := range []string{
-		`<pre class="gomix-highlight"><code class="language-go">`,
-		`<span class="gomix-highlight__line"><span class="gomix-highlight__keyword-namespace">package</span> <span class="gomix-highlight__name-other">main</span>` + "\n</span>",
-		`<span class="gomix-highlight__literal-string">&#34;a &lt; b&#34;</span>`,
+		`<pre class="gomix-syntax"><code class="language-go">`,
+		`<span class="gomix-syntax__line"><span class="gomix-syntax__keyword-namespace">package</span> <span class="gomix-syntax__name-other">main</span>` + "\n</span>",
+		`<span class="gomix-syntax__literal-string">&#34;a &lt; b&#34;</span>`,
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("missing %q in:\n%s", want, page)
@@ -54,16 +54,16 @@ func main() { println("a < b") }</code></pre>`), defaults())
 	}
 	for _, want := range []string{
 		"@layer gomix.recipes{",
-		".gomix-highlight{--gomix-highlight-surface:#eff1f5;",
-		".gomix-highlight .gomix-highlight__keyword-namespace{color:",
-		"@media (prefers-color-scheme: dark){:root:not([data-color-scheme=light]) .gomix-highlight{--gomix-highlight-surface:#1e1e2e;",
-		":root[data-color-scheme=dark] .gomix-highlight .gomix-highlight__keyword-namespace{color:",
+		".gomix-syntax{--gomix-syntax-surface:#eff1f5;",
+		".gomix-syntax .gomix-syntax__keyword-namespace{color:",
+		"@media (prefers-color-scheme: dark){:root:not([data-color-scheme=light]) .gomix-syntax{--gomix-syntax-surface:#1e1e2e;",
+		":root[data-color-scheme=dark] .gomix-syntax .gomix-syntax__keyword-namespace{color:",
 	} {
 		if !strings.Contains(css, want) {
 			t.Errorf("missing %q in:\n%s", want, css)
 		}
 	}
-	if strings.Contains(css, "gomix-highlight__keyword-type") {
+	if strings.Contains(css, "gomix-syntax__keyword-type") {
 		t.Error("CSS for a token type the page does not use")
 	}
 }
@@ -78,14 +78,14 @@ func TestCodeNumbersAndMarksLines(t *testing.T) {
 	if got := strings.Count(page, "data-highlighted"); got != 1 {
 		t.Errorf("%d lines marked, want 1:\n%s", got, page)
 	}
-	if !strings.Contains(page, `<span class="gomix-highlight__line" data-highlighted=""><span class="gomix-highlight__name-other">b</span>`) {
+	if !strings.Contains(page, `<span class="gomix-syntax__line" data-highlighted=""><span class="gomix-syntax__name-other">b</span>`) {
 		t.Errorf("line 2 not marked:\n%s", page)
 	}
 }
 
 func TestLeavesBlocksWithoutALanguageAlone(t *testing.T) {
 	page, css := render(t, parse(t, `<pre><code>plain</code></pre><pre>bare</pre>`), defaults())
-	if css != "" || strings.Contains(page, "gomix-highlight") {
+	if css != "" || strings.Contains(page, "gomix-syntax") {
 		t.Errorf("highlighted a block without a language:\n%s\n%s", page, css)
 	}
 }
@@ -93,7 +93,7 @@ func TestLeavesBlocksWithoutALanguageAlone(t *testing.T) {
 func TestShowsAnUnknownLanguageAsPlainLines(t *testing.T) {
 	page, _ := render(t, parse(t, `<pre data-language="no-such-language"><code>one
 two</code></pre>`), defaults())
-	if !strings.Contains(page, `<span class="gomix-highlight__line">one`+"\n"+`</span><span class="gomix-highlight__line">two`) {
+	if !strings.Contains(page, `<span class="gomix-syntax__line">one`+"\n"+`</span><span class="gomix-syntax__line">two`) {
 		t.Errorf("unknown language not shown as plain lines:\n%s", page)
 	}
 }
@@ -129,12 +129,12 @@ func TestParseLineRanges(t *testing.T) {
 
 func TestTabSize(t *testing.T) {
 	block := `<pre><code class="language-go">	x := 1</code></pre>`
-	if _, css := render(t, parse(t, block), defaults()); !strings.Contains(css, ".gomix-highlight{--gomix-highlight-tab-size:4}") {
+	if _, css := render(t, parse(t, block), defaults()); !strings.Contains(css, ".gomix-syntax{--gomix-syntax-tab-size:4}") {
 		t.Errorf("tabs not four spaces by default:\n%s", css)
 	}
 	chosen := defaults()
 	TabSize(2)(&chosen)
-	if _, css := render(t, parse(t, block), chosen); !strings.Contains(css, ".gomix-highlight{--gomix-highlight-tab-size:2}") {
+	if _, css := render(t, parse(t, block), chosen); !strings.Contains(css, ".gomix-syntax{--gomix-syntax-tab-size:2}") {
 		t.Errorf("TabSize(2) not applied:\n%s", css)
 	}
 }

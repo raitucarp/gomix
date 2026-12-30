@@ -1,15 +1,15 @@
-.gomix-highlight {
-  background-color: var(--gomix-highlight-surface);
-  color: var(--gomix-highlight-ink);
+.gomix-syntax {
+  background-color: var(--gomix-syntax-surface);
+  color: var(--gomix-syntax-ink);
   overflow-x: auto;
-  tab-size: var(--gomix-highlight-tab-size, 4);
+  tab-size: var(--gomix-syntax-tab-size, 4);
 }
 
-.gomix-highlight[data-transparent] {
+.gomix-syntax[data-transparent] {
   background-color: transparent;
 }
 
-.gomix-highlight > code {
+.gomix-syntax > code {
   display: block;
   min-width: max-content;
   background: none;
@@ -17,43 +17,43 @@
   font: inherit;
 }
 
-.gomix-highlight[data-wrap] {
+.gomix-syntax[data-wrap] {
   overflow-x: visible;
   white-space: pre-wrap;
 }
 
-.gomix-highlight[data-wrap] > code {
+.gomix-syntax[data-wrap] > code {
   min-width: 0;
 }
 
-.gomix-highlight[data-wrap] .gomix-highlight__line {
+.gomix-syntax[data-wrap] .gomix-syntax__line {
   overflow-wrap: anywhere;
   padding-inline-start: calc(0.25rem + 2ch);
   text-indent: -2ch;
 }
 
-.gomix-highlight__line {
+.gomix-syntax__line {
   display: block;
   padding-inline: 0.25rem;
   border-inline-start: 3px solid transparent;
 }
 
-.gomix-highlight__line[data-highlighted] {
-  background-color: var(--gomix-highlight-marked);
-  border-inline-start-color: var(--gomix-highlight-marker);
+.gomix-syntax__line[data-highlighted] {
+  background-color: var(--gomix-syntax-marked);
+  border-inline-start-color: var(--gomix-syntax-marker);
 }
 
-.gomix-highlight[data-line-numbers] > code {
-  counter-reset: gomix-highlight-line;
+.gomix-syntax[data-line-numbers] > code {
+  counter-reset: gomix-syntax-line;
 }
 
-.gomix-highlight[data-line-numbers] .gomix-highlight__line::before {
-  counter-increment: gomix-highlight-line;
-  content: counter(gomix-highlight-line);
+.gomix-syntax[data-line-numbers] .gomix-syntax__line::before {
+  counter-increment: gomix-syntax-line;
+  content: counter(gomix-syntax-line);
   display: inline-block;
   min-width: 2.5ch;
   margin-inline-end: 1.5ch;
   text-align: end;
-  color: var(--gomix-highlight-line-number);
+  color: var(--gomix-syntax-line-number);
   user-select: none;
 }

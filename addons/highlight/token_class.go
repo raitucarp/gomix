@@ -8,7 +8,7 @@ import (
 )
 
 // tokenClass is the class of a token type, such as
-// gomix-highlight__keyword-type for chroma.KeywordType.
+// gomix-syntax__keyword-type for chroma.KeywordType.
 func tokenClass(tokenType chroma.TokenType) string {
 	return tokenClassPrefix + kebabCase(tokenType.String())
 }
