@@ -23,6 +23,6 @@ func themifyIconsExample() IsComponent {
 		TfiHome().Element().Style(W(6), H(6)),
 		TfiSearch().Element().Style(W(6), H(6)),
 		TfiSettings().Element().Style(W(6), H(6)),
-		TfiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		TfiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

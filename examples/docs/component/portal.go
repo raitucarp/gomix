@@ -58,5 +58,5 @@ func disabledPortal() IsComponent {
 // portalToast is a note pinned to the corner of the window.
 func portalToast(message string) IsComponent {
 	return Div(Text(message)).Element().
-		Style(Fixed(), Bottom(4), End(4), Z(50), Px(4), Py(2), RoundedMd(), ShadowLg(), BgColor(TokenBgInverted), TextColor(TokenFgInverted))
+		Style(Fixed(), Bottom(4), End(4), Z(50), Px(4), Py(2), RoundedMd(), ShadowLg(), BgColor(TokenSurfaceInverse), TextColor(TokenInkInverse))
 }

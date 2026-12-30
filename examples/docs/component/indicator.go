@@ -31,21 +31,21 @@ func indicatorPlacement() IsComponent {
 // indicatorSample is a box with a dot pinned at placement.
 func indicatorSample(placement IndicatorPlacement) IsComponent {
 	return Box(
-		Indicator(Center(Text("•")).Circle(5).Element().Style(BgColor(TokenFgInfo), TextColor(TokenFgInverted))).Placement(placement),
-		Center(Text(string(placement))).Element().Style(HFull(), TextXs(), TextColor(TokenFgMuted)),
-	).Style(Relative(), H(20), BgColor(TokenBgSubtle), Border(), BorderColor(TokenBorder), RoundedMd())
+		Indicator(Center(Text("•")).Circle(5).Element().Style(BgColor(TokenInkInfo), TextColor(TokenInkInverse))).Placement(placement),
+		Center(Text(string(placement))).Element().Style(HFull(), TextXs(), TextColor(TokenInkSoft)),
+	).Style(Relative(), H(20), BgColor(TokenSurfaceSoft), Border(), BorderColor(TokenEdge), RoundedMd())
 }
 
 func indicatorOffset() IsComponent {
 	return Box(
-		Center(Text("AL")).Circle(14).Element().Style(BgColor(TokenBgEmphasized), FontSemibold()),
-		Indicator(Center().Circle(3).Element().Style(BgColor(TokenFgSuccess), Border(), BorderColor(TokenBg))).PlacementBottomEnd().Offset(2),
+		Center(Text("AL")).Circle(14).Element().Style(BgColor(TokenSurfaceStrong), FontSemibold()),
+		Indicator(Center().Circle(3).Element().Style(BgColor(TokenInkSuccess), Border(), BorderColor(TokenSurface))).PlacementBottomEnd().Offset(2),
 	).Style(Relative(), InlineBlock())
 }
 
 func indicatorCount() IsComponent {
 	return Box(
-		Center(Text("Inbox")).Element().Style(Px(4), Py(2), Border(), BorderColor(TokenBorder), RoundedMd()),
-		Indicator(Center(Text("12")).Element().Style(Px(2), MinW(5), H(5), RoundedFull(), TextXs(), BgColor(TokenFgError), TextColor(TokenFgInverted))),
+		Center(Text("Inbox")).Element().Style(Px(4), Py(2), Border(), BorderColor(TokenEdge), RoundedMd()),
+		Indicator(Center(Text("12")).Element().Style(Px(2), MinW(5), H(5), RoundedFull(), TextXs(), BgColor(TokenInkError), TextColor(TokenInkInverse))),
 	).Style(Relative(), InlineBlock())
 }

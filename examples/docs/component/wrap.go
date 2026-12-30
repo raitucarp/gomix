@@ -45,5 +45,5 @@ func wrapRowAndColumnGap() IsComponent {
 
 // wrapTag is a small rounded label, for the wrap examples.
 func wrapTag(label string) IsComponent {
-	return Box(Text(label)).AsInline().Style(Px(3), Py(1), TextSm(), RoundedFull(), BgColor(TokenBgMuted))
+	return Box(Text(label)).AsInline().Style(Px(3), Py(1), TextSm(), RoundedFull(), BgColor(TokenSurfaceTint))
 }

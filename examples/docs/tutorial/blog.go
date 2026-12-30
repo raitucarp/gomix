@@ -30,7 +30,7 @@ func blogTutorial() IsComponent {
 		CodeListing(SourceExcerpt(BlogSource, "posts.go", "findPost")),
 
 		Subheading("3. Keep the styles together"),
-		Paragraph("Each style is a list of utilities, kept in one file and spread into Style where it is used. The colours are semantic tokens such as TokenBg and TokenFgMuted, so the blog follows the reader's light or dark scheme without any extra work."),
+		Paragraph("Each style is a list of utilities, kept in one file and spread into Style where it is used. The colours are semantic tokens such as TokenSurface and TokenInkSoft, so the blog follows the reader's light or dark scheme without any extra work."),
 		CodeListing(SourceExcerpt(BlogSource, "style.go", "pageStyle")),
 
 		Subheading("4. Share a layout"),

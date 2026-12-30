@@ -38,7 +38,7 @@ func basicSplitter() IsComponent {
 		SplitterPanel("files", splitterPane("Files")).DefaultSize(30),
 		SplitterResizeTrigger().Label("Resize files"),
 		SplitterPanel("editor", splitterPane("Editor")),
-	).Element().Style(H(48), Border(), BorderColor(TokenBorder), RoundedLg())
+	).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 func splitterLimits() IsComponent {
@@ -46,7 +46,7 @@ func splitterLimits() IsComponent {
 		SplitterPanel("sidebar", splitterPane("Between 20% and 40%")).DefaultSize(25).MinSize(20).MaxSize(40),
 		SplitterResizeTrigger().Label("Resize sidebar"),
 		SplitterPanel("content", splitterPane("Content")).MinSize(50),
-	).Element().Style(H(48), Border(), BorderColor(TokenBorder), RoundedLg())
+	).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 func verticalSplitter() IsComponent {
@@ -54,7 +54,7 @@ func verticalSplitter() IsComponent {
 		SplitterPanel("query", splitterPane("Query")),
 		SplitterResizeTrigger().Label("Resize query"),
 		SplitterPanel("results", splitterPane("Results")),
-	).OrientationVertical().Element().Style(H(64), Border(), BorderColor(TokenBorder), RoundedLg())
+	).OrientationVertical().Element().Style(H(64), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 func splitterPanels() IsComponent {
@@ -64,7 +64,7 @@ func splitterPanels() IsComponent {
 		SplitterPanel("list", splitterPane("Messages")).DefaultSize(30),
 		SplitterResizeTrigger().Label("Resize messages"),
 		SplitterPanel("message", splitterPane("Reading pane")),
-	).KeyboardStep(10).Element().Style(H(48), Border(), BorderColor(TokenBorder), RoundedLg())
+	).KeyboardStep(10).Element().Style(H(48), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 func disabledSplitter() IsComponent {
@@ -72,10 +72,10 @@ func disabledSplitter() IsComponent {
 		SplitterPanel("map", splitterPane("Map")),
 		SplitterResizeTrigger().Label("Resize map").Disabled(),
 		SplitterPanel("details", splitterPane("Details")),
-	).Element().Style(H(40), Border(), BorderColor(TokenBorder), RoundedLg())
+	).Element().Style(H(40), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 // splitterPane is a panel's centred label, filling the panel.
 func splitterPane(label string) IsComponent {
-	return Center(Text(label)).Element().Style(HFull(), TextSm(), TextColor(TokenFgMuted))
+	return Center(Text(label)).Element().Style(HFull(), TextSm(), TextColor(TokenInkSoft))
 }

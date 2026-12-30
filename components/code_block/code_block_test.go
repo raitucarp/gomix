@@ -97,7 +97,7 @@ func TestCopyScriptIsRegisteredAndBundled(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	checkRecipeCSS(t,
-		".gomix-code-block__keyword{color:var(--gomix-fg-error)}",
+		".gomix-code-block__keyword{color:var(--gomix-ink-error)}",
 		".gomix-code-block__line[data-highlighted]",
 		".gomix-code-block__copy-trigger[data-floating]",
 		`[data-wrap="true"]`,

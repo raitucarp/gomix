@@ -24,6 +24,6 @@ func weatherIconsExample() IsComponent {
 		WiDaySunny().Element().Style(W(6), H(6)),
 		WiCloudy().Element().Style(W(6), H(6)),
 		WiRain().Element().Style(W(6), H(6)),
-		WiSunrise().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
+		WiSunrise().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -24,6 +24,6 @@ func icons8LineAwesomeExample() IsComponent {
 		LiaHomeSolid().Element().Style(W(6), H(6)),
 		LiaSearchSolid().Element().Style(W(6), H(6)),
 		LiaCogSolid().Element().Style(W(6), H(6)),
-		LiaHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		LiaHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

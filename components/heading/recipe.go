@@ -4,7 +4,7 @@ package heading
 // foreground colour, tightening its letters as it grows.
 var recipe = NewRecipe("heading",
 	RecipeBase(
-		RootStyle(M(0), TextColor(TokenFg), CssData(SelectorParam("truncate"), Truncate())),
+		RootStyle(M(0), TextColor(TokenInk), CssData(SelectorParam("truncate"), Truncate())),
 	),
 
 	RecipeVariant(KeySize, string(SizeXs), RootStyle(TextXs())),

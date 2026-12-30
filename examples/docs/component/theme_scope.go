@@ -65,5 +65,5 @@ func themeScopeSample(title string) IsComponent {
 			RadioIndicator().Checked(),
 			HtmlInput().Type(CheckboxInputType).Checked(),
 		).Element().Style(CssFlex(), ItemsCenter(), Gap(3)),
-	).Element().Style(CssGrid(), Gap(3), Px(4), Py(4), Border(), BorderColor(TokenBorder), RoundedMd())
+	).Element().Style(CssGrid(), Gap(3), Px(4), Py(4), Border(), BorderColor(TokenEdge), RoundedMd())
 }

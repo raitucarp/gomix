@@ -78,7 +78,7 @@ func checkboxIndicatorFilled() IsComponent {
 	return checkboxIndicatorRow(
 		CheckboxIndicator().Filled(),
 		CheckboxIndicator().Filled().VariantOutline().Checked(),
-	).Style(BgColor(TokenBgMuted), Px(3), Py(3), RoundedMd())
+	).Style(BgColor(TokenSurfaceTint), Px(3), Py(3), RoundedMd())
 }
 
 func checkboxIndicatorWithNativeCheckbox() IsComponent {

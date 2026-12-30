@@ -23,6 +23,6 @@ func bootstrapIconsExample() IsComponent {
 		BsHouse().Element().Style(W(6), H(6)),
 		BsSearch().Element().Style(W(6), H(6)),
 		BsGear().Element().Style(W(6), H(6)),
-		BsHeartFill().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		BsHeartFill().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

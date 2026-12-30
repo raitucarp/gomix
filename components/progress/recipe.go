@@ -4,17 +4,17 @@ package progress
 var recipe = NewRecipe("progress",
 	RecipeBase(
 		RootStyle(Flex(), FlexWrap(), ItemsCenter(), JustifyBetween(), GapX(2), GapY(1), WFull()),
-		PartStyle(partLabel, FontMedium(), TextColor(TokenFg)),
-		PartStyle(partValueText, TextColor(TokenFgMuted), TabularNums()),
+		PartStyle(partLabel, FontMedium(), TextColor(TokenInk)),
+		PartStyle(partValueText, TextColor(TokenInkSoft), TabularNums()),
 		PartStyle(partTrack,
 			Block(), WFull(), AppearanceNone(), BorderNone(), OverflowHidden(),
-			BgColor(TokenBgMuted), TextColor(TokenPaletteSolid),
-			CSSProperty(tokenRange.Property(), TokenPaletteSolid.Var()),
+			BgColor(TokenSurfaceTint), TextColor(TokenPaletteFill),
+			CSSProperty(tokenRange.Property(), TokenPaletteFill.Var()),
 		),
 	),
 
 	RecipeVariant(KeyVariant, string(Outline)),
-	RecipeVariant(KeyVariant, string(Subtle), PartStyle(partTrack, BgColor(TokenPaletteMuted))),
+	RecipeVariant(KeyVariant, string(Subtle), PartStyle(partTrack, BgColor(TokenPaletteSurfaceTint))),
 
 	RecipeVariant(keyShape, string(ShapeRounded), PartStyle(partTrack, RoundedSm())),
 	RecipeVariant(keyShape, string(ShapeSquare), PartStyle(partTrack, RoundedNone())),

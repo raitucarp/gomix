@@ -23,6 +23,6 @@ func octiconsExample() IsComponent {
 		GoHome().Element().Style(W(6), H(6)),
 		GoSearch().Element().Style(W(6), H(6)),
 		GoGear().Element().Style(W(6), H(6)),
-		GoHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		GoHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

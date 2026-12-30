@@ -5,7 +5,7 @@ var recipe = NewRecipe("stack",
 	RecipeBase(
 		RootStyle(Flex(), Gap(2)),
 		PartStyle(partSeparator,
-			M(0), Border(Number(0)), BorderSolid(), BorderColor(TokenBorder), SelfStretch(),
+			M(0), Border(Number(0)), BorderSolid(), BorderColor(TokenEdge), SelfStretch(),
 		),
 	),
 

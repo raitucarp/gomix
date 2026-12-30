@@ -38,7 +38,7 @@ func TestForcedSchemeWritesItsTokensInAScopeBlock(t *testing.T) {
 	for _, want := range []string{
 		"@layer gomix.tokens{",
 		`@scope (.gomix-theme-scope[data-color-scheme="dark"]) to (.gomix-theme-scope[data-color-scheme="light"])`,
-		":scope{", "color-scheme:dark", "--gomix-bg:", "--color-gray-dark-",
+		":scope{", "color-scheme:dark", "--gomix-surface:", "--color-gray-dark-",
 		`[data-palette="green"]{`, `[data-palette="teal"]{`, "--color-teal-dark-",
 	} {
 		if !strings.Contains(styles, want) {

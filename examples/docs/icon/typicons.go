@@ -23,6 +23,6 @@ func typiconsExample() IsComponent {
 		TiHome().Element().Style(W(6), H(6)),
 		TiUser().Element().Style(W(6), H(6)),
 		TiStar().Element().Style(W(6), H(6)),
-		TiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		TiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

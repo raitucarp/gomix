@@ -3,8 +3,8 @@ package theming
 import "strconv"
 
 // PaletteBrand is the app's own palette. Like the built-in palettes it is
-// a 12-step colour scale, so every palette token (TokenPaletteSolid,
-// TokenPaletteFg, ...) works with it.
+// a 12-step colour scale, so every palette token (TokenPaletteFill,
+// TokenPaletteInk, ...) works with it.
 const PaletteBrand Palette = "brand"
 
 // scaleKeys are the theme's names for the 12 steps of a colour scale:

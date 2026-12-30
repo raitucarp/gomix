@@ -77,7 +77,7 @@ func breadcrumbEntries() IsComponent {
 	return Div(
 		Breadcrumb(
 			BreadcrumbLink("/", Text("Home")),
-			BreadcrumbItem(Span(Text("Settings")).Element().Style(TextColor(TokenFgMuted))),
+			BreadcrumbItem(Span(Text("Settings")).Element().Style(TextColor(TokenInkSoft))),
 			BreadcrumbCurrentLink(Text("Notifications")),
 		).PaletteBlue(),
 		trail().VariantUnderlined().PaletteGreen(),

@@ -25,7 +25,7 @@ func themingTutorial() IsComponent {
 		Subheading("2. A palette of your own"),
 		Paragraph("A palette is a 12-step colour scale. The brand palette is made of Open Props' indigo: twelve steps for light mode, and twelve for dark mode where the backgrounds are the darkest indigos and the text the lightest."),
 		CodeListing(SourceExcerpt(ThemingSource, "brand_palette.go", "brandLight")),
-		Paragraph("The steps become theme colours named brand-25 to brand-950, with brand-dark- in front for dark mode. Naming the palette is all it takes for SetPalette to accept it: every palette token, from TokenPaletteSolid to TokenPaletteFg, then resolves to a step of the brand scale."),
+		Paragraph("The steps become theme colours named brand-25 to brand-950, with brand-dark- in front for dark mode. Naming the palette is all it takes for SetPalette to accept it: every palette token, from TokenPaletteFill to TokenPaletteInk, then resolves to a step of the brand scale."),
 		CodeListing(SourceExcerpt(ThemingSource, "brand_palette.go", "brandPalette")),
 		CodeListing(SourceExcerpt(ThemingSource, "brand_palette.go", "PaletteBrand")),
 
@@ -40,7 +40,7 @@ func themingTutorial() IsComponent {
 		CodeListing(SourceExcerpt(ThemingSource, "palettes.go", "PaletteRows")),
 
 		Subheading("5. Dark mode"),
-		Paragraph("Nothing in the page mentions dark mode. Every colour is a semantic token, such as TokenBgPanel or TokenFgMuted, or a palette token, and each token has a light and a dark value; the browser picks one by the reader's colour scheme. The brand palette's dark steps take part in the same way."),
+		Paragraph("Nothing in the page mentions dark mode. Every colour is a semantic token, such as TokenSurfaceCard or TokenInkSoft, or a palette token, and each token has a light and a dark value; the browser picks one by the reader's colour scheme. The brand palette's dark steps take part in the same way."),
 		CodeListing(SourceExcerpt(ThemingSource, "style.go", "pageStyle")),
 		CodeListing(SourceExcerpt(ThemingSource, "home.go", "home")),
 		Paragraph("When one element needs a different look in dark mode only, wrap its utilities in Dark; the tokens cover everything else."),

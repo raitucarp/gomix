@@ -84,7 +84,7 @@ func plainCarousel() IsComponent {
 func slide(caption string, palette Palette) *CarouselItemComponent {
 	panel := Div(Text(caption)).Element().Style(
 		CssFlex(), ItemsCenter(), JustifyCenter(), MinH(48), HFull(), RoundedLg(),
-		BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg), TextLg(), FontSemibold(),
+		BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk), TextLg(), FontSemibold(),
 	)
 	SetPalette(panel, palette)
 	return CarouselItem(panel)

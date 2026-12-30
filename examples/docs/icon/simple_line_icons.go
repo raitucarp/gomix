@@ -23,6 +23,6 @@ func simpleLineIconsExample() IsComponent {
 		SlHome().Element().Style(W(6), H(6)),
 		SlSettings().Element().Style(W(6), H(6)),
 		SlStar().Element().Style(W(6), H(6)),
-		SlHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		SlHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -34,13 +34,13 @@ var badgeRecipe = NewRecipe("guide-badge",
 		RoundedMd(), TextXs(), FontMedium(),
 	)),
 	RecipeVariant(KeyVariant, badgeSolid, RootStyle(
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)),
 	RecipeVariant(KeyVariant, badgeSubtle, RootStyle(
-		BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg),
+		BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk),
 	)),
 	RecipeVariant(KeyVariant, badgeOutline, RootStyle(
-		Border(), BorderColor(TokenPaletteBorder), TextColor(TokenPaletteFg),
+		Border(), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk),
 	)),
 	RecipeDefault(KeyVariant, badgeSubtle),
 )

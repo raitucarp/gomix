@@ -39,11 +39,11 @@ func theming() IsComponent {
 
 		Subheading("Dark mode"),
 		Paragraph("Dark mode follows the reader's operating system through prefers-color-scheme. A theme's dark values are emitted inside @media (prefers-color-scheme: dark), so a variable with a dark value switches by itself, and the Open Props preset carries its own dark values."),
-		Paragraph("The semantic tokens are built that way: TokenBg, TokenFg, TokenBorder, TokenBgPanel and the rest name a colour by its role and point at a different step of the gray scale in each mode. A component styled only with semantic and palette tokens supports dark mode with no extra code. When one element must differ in dark mode, wrap its styles in the Dark variant."),
+		Paragraph("The semantic tokens are built that way: TokenSurface, TokenInk, TokenEdge, TokenSurfaceCard and the rest name a colour by its role and point at a different step of the gray scale in each mode. A component styled only with semantic and palette tokens supports dark mode with no extra code. When one element must differ in dark mode, wrap its styles in the Dark variant."),
 		Example("Semantic tokens switch with the colour scheme", darkModeCard),
 
 		Subheading("Palettes"),
-		Paragraph("A palette is a 12-step colour scale of the theme. SetPalette selects one for an element and everything inside it, and the palette tokens (TokenPaletteSolid, TokenPaletteSubtle, TokenPaletteFg, TokenPaletteBorder and so on) then point at that scale, in light and dark mode. The palettes guide shows the built-in ones."),
+		Paragraph("A palette is a 12-step colour scale of the theme. SetPalette selects one for an element and everything inside it, and the palette tokens (TokenPaletteFill, TokenPaletteSurfaceSoft, TokenPaletteInk, TokenPaletteEdge and so on) then point at that scale, in light and dark mode. The palettes guide shows the built-in ones."),
 		Paragraph("Any scale the theme defines is a palette, as long as it has the 12 light steps (jungle-25 to jungle-950) and the 12 dark steps (jungle-dark-25 to jungle-dark-950). This page's theme adds a jungle palette made of Open Props colours:"),
 		CodeListing(SourceExcerpt(guideQuotedSources, "theming_theme.go", "jungleScale")),
 		Example("A palette from the page's own theme", junglePalette),
@@ -55,9 +55,9 @@ func theming() IsComponent {
 func openPropsCard() IsComponent {
 	return Div(
 		H3(Text("Weekly report")).Element().Style(TextLg(), FontSemibold()),
-		P(Text("Corners, shadow and spacing come from Open Props.")).Element().Style(TextColor(TokenFgMuted)),
+		P(Text("Corners, shadow and spacing come from Open Props.")).Element().Style(TextColor(TokenInkSoft)),
 	).Element().Style(
-		BgColor(TokenBgPanel),
+		BgColor(TokenSurfaceCard),
 		Rounded(OpenPropsRadius3),
 		Shadow(OpenPropsShadow3),
 		PxBy(OpenPropsSize5), Py(4),
@@ -77,21 +77,21 @@ func openPropsRadii() IsComponent {
 
 func darkModeCard() IsComponent {
 	return Div(
-		P(Text("TokenBgPanel and TokenFg: light on light, dark on dark.")).Element().Style(TextColor(TokenFg)),
-		P(Text("The border turns to the palette colour in dark mode only.")).Element().Style(TextColor(TokenFgMuted)),
+		P(Text("TokenSurfaceCard and TokenInk: light on light, dark on dark.")).Element().Style(TextColor(TokenInk)),
+		P(Text("The border turns to the palette colour in dark mode only.")).Element().Style(TextColor(TokenInkSoft)),
 	).Element().Style(
-		BgColor(TokenBgPanel),
-		Border(), BorderColor(TokenBorder),
-		Dark(BorderColor(TokenPaletteSolid)),
+		BgColor(TokenSurfaceCard),
+		Border(), BorderColor(TokenEdge),
+		Dark(BorderColor(TokenPaletteFill)),
 		Px(5), Py(4), RoundedLg(),
 	)
 }
 
 func junglePalette() IsComponent {
 	row := Div(
-		Span(Text("Solid")).Element().Style(BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast), Px(3), Py(1), RoundedMd()),
-		Span(Text("Subtle")).Element().Style(BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg), Px(3), Py(1), RoundedMd()),
-		Span(Text("Outline")).Element().Style(Border(), BorderColor(TokenPaletteBorder), TextColor(TokenPaletteFg), Px(3), Py(1), RoundedMd()),
+		Span(Text("Solid")).Element().Style(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), Px(3), Py(1), RoundedMd()),
+		Span(Text("Subtle")).Element().Style(BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk), Px(3), Py(1), RoundedMd()),
+		Span(Text("Outline")).Element().Style(Border(), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk), Px(3), Py(1), RoundedMd()),
 	).Element().Style(CssFlex(), Gap(2))
 	SetPalette(row, PaletteJungle)
 	return row

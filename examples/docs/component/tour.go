@@ -66,7 +66,7 @@ func tourPlacement() IsComponent {
 		TourStep("#placement-target", TourTitle(Text("Below")), TourDescription(Text("PlacementBottom, the default."))),
 		TourStep("#placement-target", TourTitle(Text("To the left")), TourDescription(Text("PlacementLeft."))).PlacementLeft(),
 	).ID("placement-tour").SizeSmall()
-	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBgMuted))
+	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint))
 	target.AddAttribute("id", "placement-target")
 	return Div(
 		target,
@@ -83,7 +83,7 @@ func tourSizes() IsComponent {
 		).ID(id)
 	}
 	small, large, green := tour("small-tour").SizeSmall(), tour("large-tour").SizeLarge(), tour("green-tour").PaletteGreen()
-	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBgMuted))
+	target := Div(Text("Target")).Element().Style(Px(6), Py(4), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint))
 	target.AddAttribute("id", "sizes-target")
 	return Div(
 		target,
@@ -98,9 +98,9 @@ func tourSizes() IsComponent {
 
 // tourTargets is a row of buttons for the tour to point at.
 func tourTargets(ids ...string) IsComponent {
-	row := Div().Element().Style(CssFlex(), Gap(2), CssP(2), RoundedLg(), Border(), BorderColor(TokenBorder))
+	row := Div().Element().Style(CssFlex(), Gap(2), CssP(2), RoundedLg(), Border(), BorderColor(TokenEdge))
 	for index, label := range []string{"Search", "New", "Help"} {
-		button := Button(Text(label)).Element().Style(Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted), TextColor(TokenFg), Border(Number(0)))
+		button := Button(Text(label)).Element().Style(Px(3), Py(1), RoundedMd(), BgColor(TokenSurfaceTint), TextColor(TokenInk), Border(Number(0)))
 		button.AddAttribute("id", ids[index])
 		button.AddAttribute("type", "button")
 		row.Children(button)

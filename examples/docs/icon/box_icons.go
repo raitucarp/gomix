@@ -24,6 +24,6 @@ func boxIconsExample() IsComponent {
 		BiHome().Element().Style(W(6), H(6)),
 		BiSearch().Element().Style(W(6), H(6)),
 		BiCog().Element().Style(W(6), H(6)),
-		BiSolidHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		BiSolidHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

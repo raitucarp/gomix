@@ -70,7 +70,7 @@ const styleAttributePrefix = "data-style-"
 var tokenReference = "var(" + Token("").Property()
 
 // refersToToken reports whether an element's styles use a token, as in
-// BgColor(TokenBg).
+// BgColor(TokenSurface).
 func refersToToken(n *html.Node) bool {
 	for _, a := range n.Attr {
 		if strings.HasPrefix(a.Key, styleAttributePrefix) && strings.Contains(a.Val, tokenReference) {

@@ -111,7 +111,7 @@ func fieldsAroundOtherControls() IsComponent {
 
 func signUpForm() IsComponent {
 	submit := Button(Text("Create account")).Type(ButtonTypeSubmit).Element().Style(
-		H(10), Px(4), RoundedMd(), FontMedium(), TextColor(TokenPaletteContrast), BgColor(TokenPaletteSolid),
+		H(10), Px(4), RoundedMd(), FontMedium(), TextColor(TokenPaletteOnFill), BgColor(TokenPaletteFill),
 		CursorPointer(), JustifySelfStart(),
 	)
 	return Form(

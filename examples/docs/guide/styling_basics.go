@@ -3,16 +3,16 @@ package guide
 func utilityCard() IsComponent {
 	return Div(
 		H3(Text("Utility styles")).Element().Style(TextLg(), FontSemibold()),
-		P(Text("Each style function becomes one CSS declaration.")).Element().Style(TextSm(), TextColor(TokenFgMuted)),
+		P(Text("Each style function becomes one CSS declaration.")).Element().Style(TextSm(), TextColor(TokenInkSoft)),
 	).Element().Style(
 		Px(6), Py(4), RoundedLg(),
-		BgColor(TokenBgPanel), Border(), BorderColor(TokenBorder),
-		Hover(BorderColor(TokenBorderEmphasized)),
+		BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge),
+		Hover(BorderColor(TokenEdgeStrong)),
 	)
 }
 
 func sharedStyle() IsComponent {
-	chip := []ApplyProp{Px(3), Py(1), RoundedFull(), TextSm(), BgColor(TokenBgMuted)}
+	chip := []ApplyProp{Px(3), Py(1), RoundedFull(), TextSm(), BgColor(TokenSurfaceTint)}
 	return Div(
 		Span(Text("Ferries")).Element().Style(chip...),
 		Span(Text("Timetables")).Element().Style(chip...),
@@ -24,7 +24,7 @@ func spacingScale() IsComponent {
 	bar := func(label string, width ApplyProp) IsElement {
 		return Div(
 			HtmlCode(Text(label)).Element().Style(W(40), TextSm()),
-			Div().Element().Style(width, H(3), RoundedSm(), BgColor(TokenPaletteSolid)),
+			Div().Element().Style(width, H(3), RoundedSm(), BgColor(TokenPaletteFill)),
 		).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 	}
 	return Div(

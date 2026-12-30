@@ -67,5 +67,5 @@ func presentFromTheStart() IsComponent {
 // presenceCard is a small panel for the examples.
 func presenceCard(message string) IsComponent {
 	return Div(Text(message)).Element().
-		Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBgPanel))
+		Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceCard))
 }

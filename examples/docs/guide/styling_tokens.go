@@ -2,7 +2,7 @@ package guide
 
 func themeSteps() IsComponent {
 	sample := func(label string, step ...ApplyProp) IsElement {
-		look := []ApplyProp{Px(4), Py(3), TextXs(), BgColor(TokenBgPanel), Border(), BorderColor(TokenBorder)}
+		look := []ApplyProp{Px(4), Py(3), TextXs(), BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge)}
 		return Div(HtmlCode(Text(label))).Element().Style(append(look, step...)...)
 	}
 	return Div(
@@ -19,8 +19,8 @@ func paletteTokens() IsComponent {
 	notice := func(palette Palette, message string) IsElement {
 		box := Div(Text(message)).Element().Style(
 			Px(4), Py(3), RoundedMd(),
-			BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg),
-			BorderS(ValuePx(4)), BorderColor(TokenPaletteSolid),
+			BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk),
+			BorderS(ValuePx(4)), BorderColor(TokenPaletteFill),
 		)
 		SetPalette(box, palette)
 		return box
