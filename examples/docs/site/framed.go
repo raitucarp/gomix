@@ -4,7 +4,7 @@ package site
 // navigation, the page with its trail and pager, the list of its headings,
 // and the footer.
 func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	article := Article(current.Content().Element()).Element().Style(articleStyle...)
+	article := Article(pageIllustration(current.Path()), current.Content()).Element().Style(articleStyle...)
 	headings := headingsOf(article)
 	return Div(
 		skipLink(),
