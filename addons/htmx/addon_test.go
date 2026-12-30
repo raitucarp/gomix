@@ -17,7 +17,7 @@ func TestAddonLoadsHtmx(t *testing.T) {
 	gomix.App(
 		gomix.Static(directory),
 		gomix.Web(
-			gomix.WebAddons(htmx.Addon("2.0.4")),
+			gomix.WebAddons(htmx.Addon()),
 			gomix.PageAt("/", gomix.PageComponent(func(page *gomix.Page) components.IsComponent {
 				return element.Text("hello")
 			})),
@@ -27,7 +27,7 @@ func TestAddonLoadsHtmx(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"
+	want := "https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"
 	if !strings.Contains(string(page), "<script src="+want+">") {
 		t.Errorf("page has no htmx script %s", want)
 	}

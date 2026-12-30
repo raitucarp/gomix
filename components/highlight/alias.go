@@ -176,7 +176,6 @@ const (
 	Upload                                          = glyph.Upload
 	User                                            = glyph.User
 	Warning                                         = glyph.Warning
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

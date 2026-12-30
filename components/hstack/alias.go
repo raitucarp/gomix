@@ -196,7 +196,6 @@ const (
 	StackEnd                                        = stack.End
 	StackEvenly                                     = stack.Evenly
 	StackStart                                      = stack.Start
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

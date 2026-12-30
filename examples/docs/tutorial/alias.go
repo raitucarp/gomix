@@ -2064,7 +2064,6 @@ const (
 	TreeViewSizeXs                                  = treeview.SizeXs
 	TreeViewSolid                                   = treeview.Solid
 	TreeViewSubtle                                  = treeview.Subtle
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

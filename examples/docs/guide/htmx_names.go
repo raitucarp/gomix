@@ -4,7 +4,7 @@ package guide
 const (
 	// htmxScript is where the htmx guide loads htmx from, on that page
 	// alone.
-	htmxScript = "https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"
+	htmxScript = "https://cdn.jsdelivr.net/npm/htmx.org@" + HtmxVersion + "/dist/htmx.min.js"
 
 	// htmxMorePath is the page the Load more button fetches.
 	htmxMorePath = "/guides/htmx/more"

@@ -1,6 +1,6 @@
 module github.com/raitucarp/gomix/examples/docs
 
-go 1.25.3
+go 1.26.0
 
 require (
 	github.com/raitucarp/gomix v0.0.36
@@ -47,15 +47,15 @@ require (
 	github.com/raitucarp/gomix/icons/vscode-icons v0.1.1
 	github.com/raitucarp/gomix/icons/weather-icons v0.1.1
 	github.com/raitucarp/gomix/icons/zondicons v0.1.1
-	github.com/tdewolff/parse/v2 v2.8.4
-	golang.org/x/net v0.46.0
+	github.com/tdewolff/parse/v2 v2.25.0
+	golang.org/x/net v0.65.0
 )
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
 	github.com/gorilla/mux v1.8.1 // indirect
-	github.com/tdewolff/minify/v2 v2.24.4 // indirect
+	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
 )

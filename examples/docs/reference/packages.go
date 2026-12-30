@@ -94,16 +94,16 @@ var packages = []ReferencePackage{
 	{Path: "addons/alpinejs", Name: "alpinejs", Synopsis: "", Documentation: nil, Groups: []ReferenceGroup{
 		{File: "alpine.go", Items: []ReferenceItem{
 			{Kind: DeclarationConstant, Name: "AddonName", Declaration: "const AddonName = \"Alpine.js Core\"", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "MaskPlugin", Declaration: "func MaskPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "IntersectPlugin", Declaration: "func IntersectPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "ResizePlugin", Declaration: "func ResizePlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "PersistPlugin", Declaration: "func PersistPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "FocusPlugin", Declaration: "func FocusPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "CollapsePlugin", Declaration: "func CollapsePlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "AnchorPlugin", Declaration: "func AnchorPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "MorphPlugin", Declaration: "func MorphPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "SortPlugin", Declaration: "func SortPlugin(version string) gomix.AppParam", Documentation: nil},
-			{Kind: DeclarationFunction, Name: "Core", Declaration: "func Core(version string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "MaskPlugin", Declaration: "func MaskPlugin(version ...string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "The official Alpine.js plugins. Each loads the release given, or Version when none is; add plugins before Core."}}},
+			{Kind: DeclarationFunction, Name: "IntersectPlugin", Declaration: "func IntersectPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "ResizePlugin", Declaration: "func ResizePlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "PersistPlugin", Declaration: "func PersistPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "FocusPlugin", Declaration: "func FocusPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "CollapsePlugin", Declaration: "func CollapsePlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "AnchorPlugin", Declaration: "func AnchorPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "MorphPlugin", Declaration: "func MorphPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "SortPlugin", Declaration: "func SortPlugin(version ...string) gomix.AppParam", Documentation: nil},
+			{Kind: DeclarationFunction, Name: "Core", Declaration: "func Core(version ...string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Core loads Alpine.js on every page, deferred: the release given, such as \"3.17.6\", or Version when none is. Plugins load before it."}}},
 			{Kind: DeclarationFunction, Name: "GlobalsEmbed", Declaration: "func GlobalsEmbed(embedFiles embed.FS) gomix.AppParam", Documentation: nil},
 			{Kind: DeclarationType, Name: "alpine", Declaration: "type alpine", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "alpine.Element", Declaration: "func (a *alpine) Element() *element.HtmlElement", Documentation: nil},
@@ -161,6 +161,9 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "Event.Throttle", Declaration: "func (e Event) Throttle(ms int) Event", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Throttle fires at most once every ms milliseconds."}}},
 			{Kind: DeclarationMethod, Name: "Event.String", Declaration: "func (e Event) String() string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "String renders the event as Alpine writes it after \"@\", e.g. \"keydown.escape.prevent\"."}}},
 			{Kind: DeclarationMethod, Name: "alpine.OnEvent", Declaration: "func (a *alpine) OnEvent(event Event, handler string) *alpine", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "OnEvent runs handler, an Alpine expression, when event fires."}}},
+		}},
+		{File: "version.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"3.17.6\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the Alpine.js release Core and the plugins load when it is given none: the latest release gomix was checked against."}}},
 		}},
 		{File: "x-anchor.go", Items: []ReferenceItem{
 			{Kind: DeclarationType, Name: "xAnchor", Declaration: "type xAnchor", Documentation: nil},
@@ -256,6 +259,55 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "xTrap.NoReturn", Declaration: "func (x *xTrap) NoReturn() *xTrap", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "xTrap.NoAutofocus", Declaration: "func (x *xTrap) NoAutofocus() *xTrap", Documentation: nil},
 			{Kind: DeclarationMethod, Name: "xTrap.Attribute", Declaration: "func (x *xTrap) Attribute() *alpine", Documentation: nil},
+		}},
+	}},
+	{Path: "addons/chart", Name: "chart", Synopsis: "Package chart draws charts with Chart.js: lines, areas, bars, pies, doughnuts, radars, polar areas and scatter plots.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package chart draws charts with Chart.js: lines, areas, bars, pies, doughnuts, radars, polar areas and scatter plots."}, {Kind: BlockParagraph, Text: "Describe a chart in Go, its labels and series, and install the addon. Only pages that hold a chart load Chart.js. Series take their colours from the theme's palette and redraw when the reader switches between light and dark. Every chart carries its data as a table too: screen readers read it, and it shows in place of the chart without JavaScript."}, {Kind: BlockCode, Text: "Web(\n\tChartAddon(),\n\tPageAt(\"/\", Page(\n\t\tChartBar(\n\t\t\tChartLabels(\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"),\n\t\t\tChartSeries(\"Orders\", 12, 19, 7, 15, 22).HueCyan(),\n\t\t\tChartSeries(\"Returns\", 2, 3, 1, 4, 2).HuePink(),\n\t\t).Title(\"Orders this week\").Stacked(),\n\t)),\n)"}, {Kind: BlockParagraph, Text: "Charts that htmx swaps into a page are drawn when they arrive."}}, Groups: []ReferenceGroup{
+		{File: "chart.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "ChartComponent", Declaration: "type ChartComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ChartComponent is a chart: a figure that holds the canvas Chart.js draws on, the description it draws from and a table of the same data."}}},
+			{Kind: DeclarationFunction, Name: "Line", Declaration: "func Line(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Line draws each series as a line through its values."}}},
+			{Kind: DeclarationFunction, Name: "Area", Declaration: "func Area(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Area draws each series as a line with the area under it filled; stacked, the areas rest on one another."}}},
+			{Kind: DeclarationFunction, Name: "Bar", Declaration: "func Bar(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Bar draws each series as a set of bars, one for each label."}}},
+			{Kind: DeclarationFunction, Name: "Pie", Declaration: "func Pie(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Pie draws the first series as the slices of a pie, one for each label."}}},
+			{Kind: DeclarationFunction, Name: "Doughnut", Declaration: "func Doughnut(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Doughnut is a pie with a hole in the middle."}}},
+			{Kind: DeclarationFunction, Name: "Radar", Declaration: "func Radar(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Radar draws each series as a shape on axes that start from the centre, one axis for each label."}}},
+			{Kind: DeclarationFunction, Name: "PolarArea", Declaration: "func PolarArea(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PolarArea draws the first series as slices of equal angle whose length is the value."}}},
+			{Kind: DeclarationFunction, Name: "Scatter", Declaration: "func Scatter(parts ...Part) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Scatter plots series of points, made with Points and At."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Title", Declaration: "func (chart *ChartComponent) Title(title string) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title writes a title above the chart."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Stacked", Declaration: "func (chart *ChartComponent) Stacked() *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Stacked stacks the series of a bar, line or area chart on one another."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Horizontal", Declaration: "func (chart *ChartComponent) Horizontal() *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Horizontal lays a bar chart's bars along, not up."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Smooth", Declaration: "func (chart *ChartComponent) Smooth() *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Smooth curves a line or area chart's lines between points."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Legend", Declaration: "func (chart *ChartComponent) Legend(position LegendPosition) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Legend places the legend, or hides it with LegendHidden."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Prefix", Declaration: "func (chart *ChartComponent) Prefix(text string) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Prefix writes text before every value on the axes and in tooltips, such as \"$\"."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Suffix", Declaration: "func (chart *ChartComponent) Suffix(text string) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Suffix writes text after every value on the axes and in tooltips, such as \" ms\" or \"%\"."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Range", Declaration: "func (chart *ChartComponent) Range(minimum, maximum float64) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Range fixes the value axis between minimum and maximum, in place of fitting it to the data."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Height", Declaration: "func (chart *ChartComponent) Height(pixels int) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Height sets the chart's height in CSS pixels; 320 unless set. The chart is as wide as its container."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Label", Declaration: "func (chart *ChartComponent) Label(text string) *ChartComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label describes the chart for screen readers, such as \"Orders rose through the week\"; the title, when there is one, unless set."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Element", Declaration: "func (chart *ChartComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element builds the chart's figure."}}},
+			{Kind: DeclarationMethod, Name: "ChartComponent.Component", Declaration: "func (chart *ChartComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the chart as a component, to style it."}}},
+		}},
+		{File: "hue.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Hue", Declaration: "type Hue string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Hue is a colour of the theme's palette that a series is drawn in. In dark mode the series takes the hue's dark scale."}}},
+			{Kind: DeclarationConstant, Name: "HueCyan, HueViolet, HuePink, HueAmber, HueGrass, HueIris, HueOrange, HueTeal, HueCrimson, HueSky, HuePlum, HueRuby, HueGray", Declaration: "const (\n\tHueCyan\t\tHue\t= \"cyan\"\n\tHueViolet\tHue\t= \"violet\"\n\tHuePink\t\tHue\t= \"pink\"\n\tHueAmber\tHue\t= \"amber\"\n\tHueGrass\tHue\t= \"grass\"\n\tHueIris\t\tHue\t= \"iris\"\n\tHueOrange\tHue\t= \"orange\"\n\tHueTeal\t\tHue\t= \"teal\"\n\tHueCrimson\tHue\t= \"crimson\"\n\tHueSky\t\tHue\t= \"sky\"\n\tHuePlum\t\tHue\t= \"plum\"\n\tHueRuby\t\tHue\t= \"ruby\"\n\tHueGray\t\tHue\t= \"gray\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "The hues a series can take. Series without one take them in turn, from cyan on."}}},
+		}},
+		{File: "legend.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "LegendPosition", Declaration: "type LegendPosition string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LegendPosition is where a chart's legend sits, or whether it shows."}}},
+			{Kind: DeclarationConstant, Name: "LegendTop, LegendBottom, LegendStart, LegendEnd, LegendHidden", Declaration: "const (\n\tLegendTop\tLegendPosition\t= \"top\"\n\tLegendBottom\tLegendPosition\t= \"bottom\"\n\tLegendStart\tLegendPosition\t= \"left\"\n\tLegendEnd\tLegendPosition\t= \"right\"\n\tLegendHidden\tLegendPosition\t= \"hidden\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Where the legend sits. Charts with more than one series, and pies, doughnuts and polar areas, show it at the top unless told otherwise."}}},
+		}},
+		{File: "part.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "Part", Declaration: "type Part interface {\n\taddTo(description *description)\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Part is something a chart is made of: its labels or one of its series."}}},
+			{Kind: DeclarationFunction, Name: "Labels", Declaration: "func Labels(names ...string) Part", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Labels names the points along the chart's axis, in order: days, months, categories. A pie or doughnut names its slices."}}},
+		}},
+		{File: "series.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "SeriesPart", Declaration: "type SeriesPart struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SeriesPart is one series of values a chart draws: a line, a set of bars, the slices of a pie, or the points of a scatter plot."}}},
+			{Kind: DeclarationFunction, Name: "Series", Declaration: "func Series(name string, values ...float64) *SeriesPart", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Series is a named series of values, one for each label, in order."}}},
+			{Kind: DeclarationFunction, Name: "Points", Declaration: "func Points(name string, points ...Point) *SeriesPart", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Points is a named series of points for a scatter plot, each made with At."}}},
+			{Kind: DeclarationMethod, Name: "SeriesPart.Hue", Declaration: "func (series *SeriesPart) Hue(hue Hue) *SeriesPart", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Hue draws the series in a colour of the theme's palette."}}},
+			{Kind: DeclarationMethod, Name: "SeriesPart.Dashed", Declaration: "func (series *SeriesPart) Dashed() *SeriesPart", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Dashed draws a line series with a dashed line."}}},
+			{Kind: DeclarationType, Name: "Point", Declaration: "type Point struct {\n\tX\tfloat64\t`json:\"x\"`\n\tY\tfloat64\t`json:\"y\"`\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Point is a point of a scatter plot."}}},
+			{Kind: DeclarationFunction, Name: "At", Declaration: "func At(x, y float64) Point", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "At is the point x across and y up."}}},
+		}},
+		{File: "version.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"4.6.4\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the Chart.js release the addon loads when it is given none: the latest release gomix was checked against."}}},
 		}},
 	}},
 	{Path: "addons/google-fonts", Name: "googlefonts", Synopsis: "Package googlefonts loads Google Fonts into a gomix app and exposes each font as a style.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package googlefonts loads Google Fonts into a gomix app and exposes each font as a style."}}, Groups: []ReferenceGroup{
@@ -4144,7 +4196,7 @@ var packages = []ReferencePackage{
 	{Path: "addons/htmx", Name: "htmx", Synopsis: "Package htmx loads htmx into a gomix app and writes its attributes from typed Go: requests, targets, swaps, triggers, parameters, history and indicators.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package htmx loads htmx into a gomix app and writes its attributes from typed Go: requests, targets, swaps, triggers, parameters, history and indicators."}, {Kind: BlockCode, Text: "Htmx(Button(Text(\"More\"))).\n\tGet(\"/more\").\n\tTarget(Closest(\"ul\")).\n\tSwapBeforeEnd().\n\tTriggerWith(On(Click).Once())"}, {Kind: BlockParagraph, Text: "Every option with a fixed set of values has one method per value, such as SwapOuterHTML, TriggerRevealed or QueueLast, generated by gomix shortcuts."}}, Groups: []ReferenceGroup{
 		{File: "addon.go", Items: []ReferenceItem{
 			{Kind: DeclarationConstant, Name: "AddonName", Declaration: "const AddonName = \"htmx\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AddonName is the name the addon records on the app."}}},
-			{Kind: DeclarationFunction, Name: "Addon", Declaration: "func Addon(version string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Addon loads the given release of htmx, such as \"2.0.4\", on every page."}}},
+			{Kind: DeclarationFunction, Name: "Addon", Declaration: "func Addon(version ...string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Addon loads htmx on every page: the release given, such as \"2.0.11\", or Version when none is."}}},
 		}},
 		{File: "confirmation.go", Items: []ReferenceItem{
 			{Kind: DeclarationMethod, Name: "htmx.Confirm", Declaration: "func (builder *htmx) Confirm(question string) *htmx", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Confirm asks the user to confirm before sending the request: hx-confirm."}}},
@@ -4340,6 +4392,9 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "TriggerSpecification.Threshold", Declaration: "func (trigger *TriggerSpecification) Threshold(fraction float64) *TriggerSpecification", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Threshold is how much of the element, from 0 to 1, must be visible for Intersect to fire."}}},
 			{Kind: DeclarationMethod, Name: "TriggerSpecification.String", Declaration: "func (trigger *TriggerSpecification) String() string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "String writes the specification as hx-trigger reads it."}}},
 		}},
+		{File: "version.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"2.0.11\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the htmx release Addon loads when it is given none: the latest release gomix was checked against."}}},
+		}},
 	}},
 	{Path: "addons/hyperscript", Name: "hyperscript", Synopsis: "", Documentation: nil, Groups: []ReferenceGroup{
 		{File: "add.go", Items: []ReferenceItem{
@@ -4352,7 +4407,7 @@ var packages = []ReferencePackage{
 		}},
 		{File: "addon.go", Items: []ReferenceItem{
 			{Kind: DeclarationConstant, Name: "AddonName", Declaration: "const AddonName = \"hyperscript\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AddonName is the name the addon records on the app."}}},
-			{Kind: DeclarationFunction, Name: "Addon", Declaration: "func Addon(version string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Addon loads the given release of hyperscript, such as \"0.9.14\", on every page. hyperscript reads the scripts of elements already on the page when it loads, and of elements added later."}}},
+			{Kind: DeclarationFunction, Name: "Addon", Declaration: "func Addon(version ...string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Addon loads hyperscript on every page: the release given, such as \"0.9.94\", or Version when none is. hyperscript reads the scripts of elements already on the page when it loads, and of elements added later."}}},
 		}},
 		{File: "attr_ref.go", Items: []ReferenceItem{
 			{Kind: DeclarationFunction, Name: "AttributeOf", Declaration: "func AttributeOf(v hasAttribute) *attributeRef", Documentation: nil},
@@ -4551,6 +4606,26 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationMethod, Name: "Time.String", Declaration: "func (t *Time) String() string", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "TimeSeconds", Declaration: "func TimeSeconds(s int) *Time", Documentation: nil},
 			{Kind: DeclarationFunction, Name: "TimeMilliseconds", Declaration: "func TimeMilliseconds(ms int) *Time", Documentation: nil},
+		}},
+		{File: "version.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"0.9.94\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the hyperscript release Addon loads when it is given none: the latest release gomix was checked against."}}},
+		}},
+	}},
+	{Path: "addons/math", Name: "math", Synopsis: "Package math typesets mathematics with KaTeX.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package math typesets mathematics with KaTeX."}, {Kind: BlockParagraph, Text: "Write a formula in TeX, inline with Formula or on a line of its own with Equation, and install the addon. Only the pages that hold a formula load KaTeX; each formula is typeset in the browser, as HTML for the eye and MathML for screen readers. Before KaTeX runs, and without JavaScript, the TeX source shows as plain text."}, {Kind: BlockCode, Text: "Web(\n\tMathAddon(),\n\tPageAt(\"/\", Page(P(\n\t\tText(\"Euler's identity, \"),\n\t\tMathFormula(`e^{i\\pi} + 1 = 0`),\n\t\tText(\", links five constants.\"),\n\t))),\n)"}, {Kind: BlockParagraph, Text: "Formulas that htmx swaps into a page are typeset when they arrive."}}, Groups: []ReferenceGroup{
+		{File: "addon.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "AddonName", Declaration: "const AddonName = \"Math\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AddonName is the name the addon installs under."}}},
+			{Kind: DeclarationFunction, Name: "Addon", Declaration: "func Addon(version ...string) gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Addon typesets formulas with KaTeX: the release given, such as \"0.19.5\", or Version when none is. Only pages that hold a formula load it."}}},
+		}},
+		{File: "formula.go", Items: []ReferenceItem{
+			{Kind: DeclarationType, Name: "FormulaComponent", Declaration: "type FormulaComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "FormulaComponent is a TeX formula the addon typesets: a <span> set in the line of text, or a <div> on a line of its own."}}},
+			{Kind: DeclarationFunction, Name: "Formula", Declaration: "func Formula(tex string) *FormulaComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Formula sets a TeX formula inside a line of text, as in Formula(`a^2 + b^2 = c^2`). Write TeX in a raw string, so its backslashes need no escaping."}}},
+			{Kind: DeclarationFunction, Name: "Equation", Declaration: "func Equation(tex string) *FormulaComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Equation sets a TeX formula on a line of its own, centred and larger, as in Equation(`\\int_0^1 x^2\\,dx = \\frac{1}{3}`). A long equation scrolls sideways rather than overflowing the page."}}},
+			{Kind: DeclarationMethod, Name: "FormulaComponent.Label", Declaration: "func (formula *FormulaComponent) Label(words string) *FormulaComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Label names the formula for screen readers, in words, in place of the mathematics KaTeX writes for them."}}},
+			{Kind: DeclarationMethod, Name: "FormulaComponent.Element", Declaration: "func (formula *FormulaComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the formula's element."}}},
+			{Kind: DeclarationMethod, Name: "FormulaComponent.Component", Declaration: "func (formula *FormulaComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the formula as a component, to style it."}}},
+		}},
+		{File: "version.go", Items: []ReferenceItem{
+			{Kind: DeclarationConstant, Name: "Version", Declaration: "const Version = \"0.19.5\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Version is the KaTeX release the addon loads when it is given none: the latest release gomix was checked against."}}},
 		}},
 	}},
 	{Path: "addons/modern-normalize", Name: "modern_normalize", Synopsis: "", Documentation: nil, Groups: []ReferenceGroup{
@@ -15953,7 +16028,6 @@ var packages = []ReferencePackage{
 			{Kind: DeclarationConstant, Name: "TokenPaletteFill, TokenPaletteFillHover, TokenPaletteOnFill, TokenPaletteInk, TokenPaletteSurfaceSoft, TokenPaletteSurfaceTint, TokenPaletteSurfaceStrong, TokenPaletteEdge, TokenPaletteHalo", Declaration: "const (\n\tTokenPaletteFill\t\tToken\t= \"palette-fill\"\n\tTokenPaletteFillHover\t\tToken\t= \"palette-fill-hover\"\n\tTokenPaletteOnFill\t\tToken\t= \"palette-on-fill\"\n\tTokenPaletteInk\t\t\tToken\t= \"palette-ink\"\n\tTokenPaletteSurfaceSoft\t\tToken\t= \"palette-surface-soft\"\n\tTokenPaletteSurfaceTint\t\tToken\t= \"palette-surface-tint\"\n\tTokenPaletteSurfaceStrong\tToken\t= \"palette-surface-strong\"\n\tTokenPaletteEdge\t\tToken\t= \"palette-edge\"\n\tTokenPaletteHalo\t\tToken\t= \"palette-halo\"\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Palette tokens: colours of the palette in effect (see Palette)."}}},
 		}},
 		{File: "use.go", Items: []ReferenceItem{
-			{Kind: DeclarationConstant, Name: "AlpineVersion", Declaration: "const AlpineVersion = \"3.x.x\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AlpineVersion is the Alpine.js version Use installs."}}},
 			{Kind: DeclarationFunction, Name: "Use", Declaration: "func Use() gomix.AppParam", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Use installs what gomix components need in the browser: Alpine.js, its focus plugin, and the shared behaviours (focus groups, selection, anchored positioning). Add it once, in WebAddons."}}},
 		}},
 	}},

@@ -21,7 +21,7 @@ func main() {
 				AppLayout(),
 			),
 			WebAddons(
-				HtmxAddon("2.0.7"),
+				HtmxAddon(),
 				ModernNormalizeAddon(),
 				UseGoogleFontPlaywriteDeGrund().Install(),
 			),

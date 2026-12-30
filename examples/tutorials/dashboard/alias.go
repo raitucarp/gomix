@@ -831,6 +831,7 @@ const (
 	HtmxSyncReplace                                 = htmx.SyncReplace
 	HtmxThis                                        = htmx.This
 	HtmxTop                                         = htmx.Top
+	HtmxVersion                                     = htmx.Version
 	LayerOrder                                      = components.LayerOrder
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
@@ -2093,7 +2094,6 @@ const (
 	TreeViewSizeXs                                  = treeview.SizeXs
 	TreeViewSolid                                   = treeview.Solid
 	TreeViewSubtle                                  = treeview.Subtle
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck

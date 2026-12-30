@@ -24,31 +24,35 @@ const AddonName = "Alpine.js Core"
 const cdnBaseUrl = "https://cdn.jsdelivr.net/npm"
 const coreUrl = cdnBaseUrl + "/alpinejs@%s/dist/cdn.min.js"
 
-func installPlugin(name string, version string) gomix.AppParam {
+func installPlugin(name string, version []string) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
 		return gomix.WebScope, func(params ...any) {
 			app.InstallAddon(fmt.Sprintf("Alpine.js: %s plugin", name))
-			alpinejsUrl := fmt.Sprintf("%s/@alpinejs/%s@%s/dist/cdn.min.js", cdnBaseUrl, name, version)
+			alpinejsUrl := fmt.Sprintf("%s/@alpinejs/%s@%s/dist/cdn.min.js", cdnBaseUrl, name, release(version))
 			app.Apply(gomix.WebScope, gomix.ScriptsDefer(alpinejsUrl))
 		}
 	}
 }
 
-func MaskPlugin(version string) gomix.AppParam      { return installPlugin("mask", version) }
-func IntersectPlugin(version string) gomix.AppParam { return installPlugin("intersect", version) }
-func ResizePlugin(version string) gomix.AppParam    { return installPlugin("resize", version) }
-func PersistPlugin(version string) gomix.AppParam   { return installPlugin("persist", version) }
-func FocusPlugin(version string) gomix.AppParam     { return installPlugin("focus", version) }
-func CollapsePlugin(version string) gomix.AppParam  { return installPlugin("collapse", version) }
-func AnchorPlugin(version string) gomix.AppParam    { return installPlugin("anchor", version) }
-func MorphPlugin(version string) gomix.AppParam     { return installPlugin("morph", version) }
-func SortPlugin(version string) gomix.AppParam      { return installPlugin("sort", version) }
+// The official Alpine.js plugins. Each loads the release given, or
+// Version when none is; add plugins before Core.
+func MaskPlugin(version ...string) gomix.AppParam      { return installPlugin("mask", version) }
+func IntersectPlugin(version ...string) gomix.AppParam { return installPlugin("intersect", version) }
+func ResizePlugin(version ...string) gomix.AppParam    { return installPlugin("resize", version) }
+func PersistPlugin(version ...string) gomix.AppParam   { return installPlugin("persist", version) }
+func FocusPlugin(version ...string) gomix.AppParam     { return installPlugin("focus", version) }
+func CollapsePlugin(version ...string) gomix.AppParam  { return installPlugin("collapse", version) }
+func AnchorPlugin(version ...string) gomix.AppParam    { return installPlugin("anchor", version) }
+func MorphPlugin(version ...string) gomix.AppParam     { return installPlugin("morph", version) }
+func SortPlugin(version ...string) gomix.AppParam      { return installPlugin("sort", version) }
 
-func Core(version string) gomix.AppParam {
+// Core loads Alpine.js on every page, deferred: the release given, such
+// as "3.17.6", or Version when none is. Plugins load before it.
+func Core(version ...string) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
 		return gomix.WebScope, func(params ...any) {
 			app.InstallAddon(AddonName)
-			alpinejsUrl := fmt.Sprintf(coreUrl, version)
+			alpinejsUrl := fmt.Sprintf(coreUrl, release(version))
 
 			app.Apply(scope, gomix.ScriptsDefer(alpinejsUrl))
 			app.Apply(scope, gomix.StyleGlobal(gomix.CSS{

@@ -2,8 +2,9 @@ package addon
 
 // The addresses and ids of the htmx page's examples.
 const (
-	// htmxVersion is the htmx release the htmx page loads.
-	htmxVersion = "2.0.4"
+	// htmxVersion is the htmx release the htmx page loads: the one
+	// HtmxAddon loads by default.
+	htmxVersion = HtmxVersion
 	// htmxScript is where the htmx page loads htmx from; WebAddons(HtmxAddon)
 	// would load it on every page of the site.
 	htmxScript = "https://cdn.jsdelivr.net/npm/htmx.org@" + htmxVersion + "/dist/htmx.min.js"

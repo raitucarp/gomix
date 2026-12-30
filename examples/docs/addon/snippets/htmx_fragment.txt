@@ -2,7 +2,7 @@ const greetingPath = FragmentPath("/fragments/greeting")
 
 func Routes() []AppParam {
 	return []AppParam{
-		WebAddons(HtmxAddon("2.0.4")),
+		WebAddons(HtmxAddon()),
 		PageAt("/", PageTitle("Home"), PageComponent(home)),
 		FragmentAt(greetingPath, FragmentComponent(greetingFragment)),
 	}

@@ -4,7 +4,7 @@ var behaviour embed.FS
 func main() {
 	Web(
 		WebAddons(
-			Use(), // the components' Alpine.js; or AlpineCore("3.x.x") without components
+			Use(), // the components' Alpine.js; or AlpineCore() without components
 			AlpineGlobalsEmbed(behaviour),
 		),
 		// ... pages

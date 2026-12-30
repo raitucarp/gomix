@@ -17,7 +17,7 @@ func TestAddonLoadsHyperscript(t *testing.T) {
 	gomix.App(
 		gomix.Static(directory),
 		gomix.Web(
-			gomix.WebAddons(hyperscript.Addon("0.9.14")),
+			gomix.WebAddons(hyperscript.Addon()),
 			gomix.PageAt("/", gomix.PageComponent(func(page *gomix.Page) components.IsComponent {
 				return element.Text("hello")
 			})),
@@ -27,7 +27,7 @@ func TestAddonLoadsHyperscript(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "https://cdn.jsdelivr.net/npm/hyperscript.org@0.9.14/dist/_hyperscript.min.js"
+	want := "https://cdn.jsdelivr.net/npm/hyperscript.org@0.9.94/dist/_hyperscript.min.js"
 	if !strings.Contains(string(page), "<script src="+want+">") {
 		t.Errorf("page has no hyperscript script %s", want)
 	}

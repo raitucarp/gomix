@@ -148,7 +148,6 @@ const (
 	SpinnerSizeSmall                                = spinner.SizeSmall
 	SpinnerSizeXl                                   = spinner.SizeXl
 	SpinnerSizeXs                                   = spinner.SizeXs
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck
