@@ -15,12 +15,14 @@ type pageHeading struct {
 }
 
 // headingsOf gives every second- and third-level heading under article
-// an id, keeping any it has, and returns them in page order.
+// an id, keeping any it has, and returns them in page order. Headings in a
+// tab panel, such as those of an example's preview, belong to the example
+// rather than to the page, so they are left out.
 func headingsOf(article *HtmlElement) []pageHeading {
 	var found []pageHeading
 	used := map[string]int{}
 	for node := range article.GetNode().Descendants() {
-		if node.Type != html.ElementNode || (node.Data != "h2" && node.Data != "h3") {
+		if node.Type != html.ElementNode || (node.Data != "h2" && node.Data != "h3") || insideTabPanel(node) {
 			continue
 		}
 		text := strings.TrimSpace(textUnder(node))
@@ -43,6 +45,16 @@ func headingsOf(article *HtmlElement) []pageHeading {
 		found = append(found, pageHeading{id: id, text: text, level: level})
 	}
 	return found
+}
+
+// insideTabPanel says whether a node sits in a tab panel.
+func insideTabPanel(node *html.Node) bool {
+	for ancestor := node.Parent; ancestor != nil; ancestor = ancestor.Parent {
+		if attributeOf(ancestor, "role") == "tabpanel" {
+			return true
+		}
+	}
+	return false
 }
 
 // anchorOf turns a heading's text into an id: "Sizes and colours" becomes
