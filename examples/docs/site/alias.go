@@ -12,6 +12,7 @@ import (
 	math "github.com/raitucarp/gomix/addons/math"
 	motion "github.com/raitucarp/gomix/addons/motion"
 	router "github.com/raitucarp/gomix/addons/router"
+	state "github.com/raitucarp/gomix/addons/state"
 	three "github.com/raitucarp/gomix/addons/three"
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
@@ -198,6 +199,16 @@ type (
 	RouterNavigation                   = router.Navigation
 	RouterOption                       = router.Option
 	RouterPreload                      = router.Preload
+	StateBindable                      = state.Bindable
+	StateChange                        = state.Change
+	StateExpression                    = state.Expression
+	StateFlagValue                     = state.FlagValue
+	StateListValue[Item any]           = state.ListValue[Item]
+	StateNumberValue                   = state.NumberValue
+	StateReactions                     = state.Reactions
+	StateTarget                        = state.Target
+	StateTextValue                     = state.TextValue
+	StateValue                         = state.Value
 	ThreeGeometry                      = three.Geometry
 	ThreeGroupNode                     = three.GroupNode
 	ThreeHue                           = three.Hue
@@ -1087,6 +1098,7 @@ const (
 	RouterPreloadNever                              = router.PreloadNever
 	RouterPreloadOnIntent                           = router.PreloadOnIntent
 	RouterPreloadOnSight                            = router.PreloadOnSight
+	StateAddonName                                  = state.AddonName
 	ThreeAddonName                                  = three.AddonName
 	ThreeHueAmber                                   = three.HueAmber
 	ThreeHueCrimson                                 = three.HueCrimson
@@ -6884,6 +6896,19 @@ var (
 	RouterAddon                                = router.Addon
 	RouterDefaultPreload                       = router.DefaultPreload
 	RouterViewTransitions                      = router.ViewTransitions
+	State                                      = state.State
+	StateAddon                                 = state.Addon
+	StateCancelDefault                         = state.CancelDefault
+	StateElementById                           = state.ElementById
+	StateFlag                                  = state.Flag
+	StateFocus                                 = state.Focus
+	StateHide                                  = state.Hide
+	StateItself                                = state.Itself
+	StateNumber                                = state.Number
+	StateSend                                  = state.Send
+	StateSetAttribute                          = state.SetAttribute
+	StateShow                                  = state.Show
+	StateText                                  = state.Text
 	ThreeAddon                                 = three.Addon
 	ThreeAmbientLight                          = three.AmbientLight
 	ThreeBasicMaterial                         = three.BasicMaterial
@@ -14110,6 +14135,10 @@ var (
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
+}
+
+func StateList[Item any](p0 string) *state.ListValue[Item] {
+	return state.List[Item](p0)
 }
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {

@@ -1,0 +1,4 @@
+count := StateNumber("count", 0)
+open := StateFlag("open", false)
+name := StateText("name", "Ada Lovelace")
+cart := StateList[Item]("cart").AcrossPage()
