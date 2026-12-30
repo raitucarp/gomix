@@ -54,3 +54,33 @@ func TestOversizedFileSplitsByInitial(t *testing.T) {
 		t.Errorf("keys = %v, groups = %v", keys, groups)
 	}
 }
+
+func TestShortTitleDropsTheGroupPrefix(t *testing.T) {
+	for slug, want := range map[string]string{
+		"components/button":       "button",
+		"addons/google-fonts":     "google-fonts",
+		"components":              "",
+		"theme/presets/openprops": "",
+	} {
+		if got := shortTitle(slug); got != want {
+			t.Errorf("shortTitle(%q) = %q, want %q", slug, got, want)
+		}
+	}
+}
+
+// Within a group, no two packages share a sidebar label.
+func TestSidebarLabelsAreUnambiguous(t *testing.T) {
+	seen := map[string]string{}
+	for _, documented := range packages {
+		slug := documented.Slug()
+		label := shortTitle(slug)
+		if label == "" {
+			label = slug
+		}
+		key := packageGroup(slug) + "/" + label
+		if other, found := seen[key]; found {
+			t.Errorf("%s and %s are both labelled %q in %s", other, slug, label, packageGroup(slug))
+		}
+		seen[key] = slug
+	}
+}
