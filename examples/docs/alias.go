@@ -3260,6 +3260,7 @@ var (
 	RelatedLinks                   = site.RelatedLinks
 	Routes                         = site.Routes
 	RuleSet                        = site.RuleSet
+	SourceExample                  = site.SourceExample
 	SourceExcerpt                  = site.SourceExcerpt
 	SourceFile                     = site.SourceFile
 	Styles                         = site.Styles
