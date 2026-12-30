@@ -7425,6 +7425,7 @@ var (
 	RegisterWebParameters                      = site.RegisterWebParameters
 	RelatedLinks                               = site.RelatedLinks
 	Routes                                     = site.Routes
+	RuleSet                                    = site.RuleSet
 	SourceExcerpt                              = site.SourceExcerpt
 	SourceFile                                 = site.SourceFile
 	Styles                                     = site.Styles
