@@ -3,7 +3,7 @@ package addon
 func init() {
 	Register(DocumentationPage{
 		Section: Addons,
-		Order:   11,
+		Order:   13,
 		Slug:    "router",
 		Title:   "Router",
 		Summary: "Move between pages without reloading them, swapping only what changes.",
