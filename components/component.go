@@ -146,14 +146,17 @@ func ExtractCSS(c IsComponent) string {
 	for desc := range selfAndDescendants(el.GetNode()) {
 		if desc.Type == html.ElementNode {
 			newAttr := []html.Attribute{}
-			className := ""
+			// The element's own classes and its utility class are joined
+			// whatever order their attributes come in: a page styler may
+			// add a class after the utility class was recorded.
+			ownClass, utilityClass := "", ""
 			for _, attr := range desc.Attr {
 				if attr.Key == "class" {
-					className = attr.Val
+					ownClass = attr.Val
 				}
 
 				if attr.Key == "data-classname" {
-					className = className + " " + attr.Val
+					utilityClass = attr.Val
 				}
 
 				if !styleAttrPattern.MatchString(attr.Key) && attr.Key != "data-classname" {
@@ -161,6 +164,7 @@ func ExtractCSS(c IsComponent) string {
 					continue
 				}
 			}
+			className := strings.TrimSpace(ownClass + " " + utilityClass)
 
 			classIndex := slices.IndexFunc(newAttr, func(a html.Attribute) bool { return a.Key == "class" })
 			if classIndex > -1 {
