@@ -5,14 +5,18 @@ package site
 func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	return Aside(
 		Div(
-			P(Text(current.Section.Title)).Element().Style(sidebarTitleStyle...),
+			P(
+				Span(Icon(sectionIcon(current.Section)).SizeSm()).Element().Style(sidebarTitleIconStyle...),
+				Text(current.Section.Title),
+			).Element().Style(sidebarTitleStyle...),
 			sectionPages(pages, current.Section, current.Path()),
 		).Element().Style(sidebarScrollStyle...),
 	).Element().Aria("label", current.Section.Title).Element().Style(sidebarStyle...)
 }
 
 // sectionPages lists a section's pages, those without a group first and
-// then each group under its heading, marking the page at currentPath.
+// then each group under a heading that folds it away, marking the page at
+// currentPath.
 func sectionPages(pages []DocumentationPage, section SiteSection, currentPath LocationPath) IsComponent {
 	list := Div().Element().Style(sectionPagesStyle...)
 	var groups []string
@@ -27,10 +31,7 @@ func sectionPages(pages []DocumentationPage, section SiteSection, currentPath Lo
 		list.Children(pageLinks(ungrouped, currentPath))
 	}
 	for _, group := range groups {
-		list.Children(
-			P(Text(group)).Element().Style(sidebarGroupStyle...),
-			pageLinks(byGroup[group], currentPath),
-		)
+		list.Children(pageGroup(group, byGroup[group], currentPath))
 	}
 	return list
 }
@@ -49,13 +50,15 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 }
 
 var (
-	sidebarStyle       = []ApplyProp{Hidden(), Lg(Block()), W(60), FlexNone()}
-	sidebarScrollStyle = []ApplyProp{Sticky(), Top(16), MaxHScreen(), OverflowYAuto(), Py(10), Pr(2), Pb(24)}
-	sidebarTitleStyle  = []ApplyProp{TextSm(), FontSemibold(), TextColor(TokenInk), Mb(3)}
-	sidebarGroupStyle  = []ApplyProp{TextXs(), FontSemibold(), Uppercase(), TrackingWider(), TextColor(TokenInkFaint), Mt(6), Mb(2), Px(3)}
-	sectionPagesStyle  = []ApplyProp{CssFlex(), FlexCol()}
-	pageLinksStyle     = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(0.5)}
-	pageLinkStyle      = []ApplyProp{
+	sidebarStyle          = []ApplyProp{Hidden(), Lg(Block()), W(60), FlexNone()}
+	sidebarScrollStyle    = []ApplyProp{Sticky(), Top(16), MaxHScreen(), OverflowYAuto(), Py(10), Pr(2), Pb(24)}
+	sidebarTitleStyle     = []ApplyProp{CssFlex(), ItemsCenter(), Gap(2.5), Px(2), TextSm(), FontSemibold(), TextColor(TokenInk), Mb(3)}
+	sidebarTitleIconStyle = []ApplyProp{
+		CssFlex(), ItemsCenter(), JustifyCenter(), W(7), H(7), RoundedLg(), TextColor(TokenPaletteOnFill), BgColor(TokenPaletteFill),
+	}
+	sectionPagesStyle = []ApplyProp{CssFlex(), FlexCol()}
+	pageLinksStyle    = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(0.5), Mb(2)}
+	pageLinkStyle     = []ApplyProp{
 		Block(), Px(3), Py(1.5), RoundedMd(), TextSm(), TextColor(TokenInkSoft), NoUnderline(),
 		BorderL(ValuePx(2)), BorderTransparent(), Hover(TextColor(TokenInk), BgColor(TokenSurfaceSoft)),
 		Aria(SelectorParam("current=page"), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), FontMedium()),

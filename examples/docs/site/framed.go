@@ -8,7 +8,7 @@ func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	headings := headingsOf(article)
 	return Div(
 		skipLink(),
-		header(pages, current.Section, current.SourceFile),
+		header(pages, current),
 		Div(
 			sidebar(pages, current),
 			Main(
