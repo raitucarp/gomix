@@ -22,3 +22,24 @@ func TestRecipeDeriveLeavesRegistration(t *testing.T) {
 		t.Error("Derive changed the original recipe")
 	}
 }
+
+// Every rule CSSWithin writes selects inside the scope, the root and its
+// parts alike.
+func TestRecipeCSSWithin(t *testing.T) {
+	recipe := NewRecipe("test-within",
+		RecipeBase(RootStyle(color("base")), PartStyle("icon", color("icon"))),
+		RecipeVariant(KeySize, "sm", PartStyle("icon", color("small"))),
+	)
+	rules := recipe.CSSWithin(theme.Default, `[data-design="harbour"]`)
+	if len(rules) != 3 {
+		t.Fatalf("rules: %q", rules)
+	}
+	for _, rule := range rules {
+		if !strings.HasPrefix(rule, `[data-design="harbour"] `) {
+			t.Errorf("rule outside the scope: %s", rule)
+		}
+	}
+	if strings.Join(recipe.CSSWithin(theme.Default, ""), "\n") != strings.Join(recipe.CSS(theme.Default), "\n") {
+		t.Error("an empty scope must give the rules CSS gives")
+	}
+}

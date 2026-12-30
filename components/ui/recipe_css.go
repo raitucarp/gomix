@@ -26,6 +26,16 @@ func (r *Recipe) ClassOf(part string) string {
 // a variant's style for another part selects that part either inside a root
 // with the key's value or carrying the value itself.
 func (r *Recipe) CSS(t *theme.Theme) []string {
+	return r.CSSWithin(t, "")
+}
+
+// CSSWithin compiles the recipe like CSS, with every selector inside
+// scope, such as [data-design="harbour"], so the rules style only the
+// components below an element. An empty scope gives the rules CSS gives.
+func (r *Recipe) CSSWithin(t *theme.Theme, scope string) []string {
+	if scope != "" {
+		scope += " "
+	}
 	var rules []string
 	add := func(parts []PartProps, condition string) {
 		for _, p := range parts {
@@ -34,7 +44,7 @@ func (r *Recipe) CSS(t *theme.Theme) []string {
 				part := "." + r.ClassOf(p.part)
 				selector = ":is(." + r.ClassOf(RootPart) + condition + " " + part + "," + part + condition + ")"
 			}
-			rules = append(rules, styles.Rules(t, selector, p.props...)...)
+			rules = append(rules, styles.Rules(t, scope+selector, p.props...)...)
 		}
 	}
 
