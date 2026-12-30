@@ -1,6 +1,9 @@
 package reference
 
-import "strconv"
+import (
+	"strconv"
+	"strings"
+)
 
 func init() {
 	Register(DocumentationPage{
@@ -14,12 +17,26 @@ func init() {
 		Register(DocumentationPage{
 			Section: Reference,
 			Order:   order + 1,
+			Group:   packageGroup(documented.Slug()),
 			Slug:    documented.Slug(),
 			Title:   documented.Slug(),
 			Summary: documented.Synopsis,
 			Content: func() IsComponent { return packagePage(documented) },
 		})
 	}
+}
+
+// packageGroup files a package under its part of the module in the
+// sidebar: the addons, the components, or the core packages everything
+// else is built on.
+func packageGroup(slug string) string {
+	switch {
+	case strings.HasPrefix(slug, "addons/"):
+		return "Addons"
+	case slug == "components" || strings.HasPrefix(slug, "components/"):
+		return "Components"
+	}
+	return "Core packages"
 }
 
 func index() IsComponent {
