@@ -4,17 +4,19 @@ func main() {
 	App(
 		Name("bakery"),
 		Web(
-			PageAt("/", PageTitle("Today's bread"),
-				PageComponent(func(*Page) IsComponent {
-					return Card(
-						CardHeader(
-							CardTitle(Text("Sourdough")),
-							CardDescription(Text("Baked at six, gone by noon.")),
-						),
-						CardFooter(Button(Text("Reserve a loaf")).VariantSolid()),
-					).VariantElevated()
-				})),
+			PageAt("/", PageTitle("Today's bread"), PageComponent(todaysBread)),
 		),
 		Port(3000),
 	)
+}
+
+// todaysBread is the home page: a card for the loaf of the day.
+func todaysBread(*Page) IsComponent {
+	return Card(
+		CardHeader(
+			CardTitle(Text("Sourdough")),
+			CardDescription(Text("Baked at six, gone by noon.")),
+		),
+		CardFooter(Button(Text("Reserve a loaf")).VariantSolid()),
+	).VariantElevated()
 }
