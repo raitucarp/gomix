@@ -1,0 +1,3 @@
+$ go build .
+# bakery
+./bread.go:9:45: Button(Text("Reserve a loaf")).VariantSold undefined (type *button.RootComponent has no field or method VariantSold)
