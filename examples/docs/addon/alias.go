@@ -7561,6 +7561,7 @@ var (
 	Var                                        = element.Var
 	Video                                      = element.Video
 	Wbr                                        = element.Wbr
+	AddonIcon                                  = site.AddonIcon
 	Addons                                     = site.Addons
 	Anatomy                                    = site.Anatomy
 	Bullets                                    = site.Bullets
@@ -7569,6 +7570,7 @@ var (
 	CodeFile                                   = site.CodeFile
 	CodeListing                                = site.CodeListing
 	CompassDrawing                             = site.CompassDrawing
+	ComponentIcon                              = site.ComponentIcon
 	Components                                 = site.Components
 	Content                                    = site.Content
 	DataTable                                  = site.DataTable
@@ -7596,6 +7598,7 @@ var (
 	MethodExample                              = site.MethodExample
 	Minor                                      = site.Minor
 	Note                                       = site.Note
+	PackageIcon                                = site.PackageIcon
 	Pages                                      = site.Pages
 	Paragraph                                  = site.Paragraph
 	Reference                                  = site.Reference

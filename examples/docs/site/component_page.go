@@ -58,6 +58,7 @@ func (component ComponentPage) documentationPage() DocumentationPage {
 		Title:   component.Name,
 		Summary: component.Summary,
 		Group:   catalogueCategory(component.Name),
+		Icon:    componentIcons[component.Name],
 		Content: component.render,
 	}
 }

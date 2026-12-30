@@ -7,6 +7,7 @@ func init() {
 		Slug:    "hyperscript",
 		Title:   "hyperscript",
 		Summary: "Event handlers written as hyperscript, built from Go values.",
+		Icon:    AddonIcon("hyperscript"),
 		Content: hyperscriptPage,
 	})
 }

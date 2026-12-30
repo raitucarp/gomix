@@ -41,6 +41,12 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 	list := Ul().Element().Style(pageLinksStyle...)
 	for _, page := range pages {
 		link := A(Text(page.Title)).Href(string(page.Path())).Element().Style(pageLinkStyle...)
+		if page.Icon != nil {
+			link = A(
+				Span(Icon(page.Icon()).SizeSm()).Element().Style(pageLinkIconStyle...),
+				Span(Text(page.Title)).Element().Style(pageLinkTitleStyle...),
+			).Href(string(page.Path())).Element().Style(append(pageLinkStyle, pageLinkWithIconStyle...)...)
+		}
 		if page.Path() == currentPath {
 			link.Aria("current", "page")
 		}
@@ -56,9 +62,15 @@ var (
 	sidebarTitleIconStyle = []ApplyProp{
 		CssFlex(), ItemsCenter(), JustifyCenter(), W(7), H(7), RoundedLg(), TextColor(TokenPaletteOnFill), BgColor(TokenPaletteFill),
 	}
-	sectionPagesStyle = []ApplyProp{CssFlex(), FlexCol()}
-	pageLinksStyle    = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(0.5), Mb(2)}
-	pageLinkStyle     = []ApplyProp{
+	sectionPagesStyle     = []ApplyProp{CssFlex(), FlexCol()}
+	pageLinksStyle        = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(0.5), Mb(2)}
+	pageLinkWithIconStyle = []ApplyProp{CssFlex(), ItemsCenter(), Gap(2.5)}
+	pageLinkIconStyle     = []ApplyProp{
+		CssFlex(), FlexNone(), TextColor(TokenInkFaint), Opacity(Number(0.9)),
+		In(SelectorParam("[aria-current=page]"), TextColor(TokenPaletteInk)),
+	}
+	pageLinkTitleStyle = []ApplyProp{MinW(0), Truncate()}
+	pageLinkStyle      = []ApplyProp{
 		Block(), Px(3), Py(1.5), RoundedMd(), TextSm(), TextColor(TokenInkSoft), NoUnderline(),
 		BorderL(ValuePx(2)), BorderTransparent(), Hover(TextColor(TokenInk), BgColor(TokenSurfaceSoft)),
 		Aria(SelectorParam("current=page"), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), FontMedium()),
