@@ -8,7 +8,7 @@ import "strconv"
 func packageHeader(documented ReferencePackage) []IsElement {
 	importLine := `import "` + documented.ImportPath() + `"`
 	blocks := []IsElement{
-		Headline(documented.Name),
+		Div(largePackageTile(documented, headerTileStyle), Headline(documented.Name)).Element().Style(titleRowStyle...),
 	}
 	if text := summary(documented); text != "" {
 		blocks = append(blocks, Lead(text))
@@ -21,7 +21,7 @@ func packageHeader(documented ReferencePackage) []IsElement {
 	)
 	facts := Div().Element().Style(factsStyle...)
 	for _, fact := range packageFacts(documented) {
-		facts.Children(Span(Text(fact)).Element().Style(factStyle...))
+		facts.Children(factChip(fact, factStyle))
 	}
 	links := Div().Element().Style(linksStyle...)
 	if page, found := guidePage(documented); found {
@@ -31,33 +31,49 @@ func packageHeader(documented ReferencePackage) []IsElement {
 	return append(blocks, Div(facts, links).Element().Style(factsRowStyle...))
 }
 
+// packageFact is one count of what a package declares, with the icon of
+// its kind.
+type packageFact struct {
+	kind DeclarationKind
+	text string
+}
+
 // packageFacts counts what a package declares, leaving out the kinds it
 // has none of.
-func packageFacts(documented ReferencePackage) []string {
-	constants := 0
+func packageFacts(documented ReferencePackage) []packageFact {
+	values := 0
 	for _, item := range documented.Items() {
 		if item.Kind == DeclarationConstant || item.Kind == DeclarationVariable {
-			constants++
+			values++
 		}
 	}
-	var facts []string
+	var facts []packageFact
 	for _, count := range []struct {
+		kind        DeclarationKind
 		number      int
 		one, plural string
 	}{
-		{len(documented.Types), "type", "types"},
-		{documented.FunctionCount(), "function", "functions"},
-		{documented.MethodCount(), "method", "methods"},
-		{constants, "constant or variable", "constants and variables"},
+		{DeclarationType, len(documented.Types), "type", "types"},
+		{DeclarationFunction, documented.FunctionCount(), "function", "functions"},
+		{DeclarationMethod, documented.MethodCount(), "method", "methods"},
+		{DeclarationConstant, values, "constant or variable", "constants and variables"},
 	} {
 		switch {
 		case count.number == 1:
-			facts = append(facts, "1 "+count.one)
+			facts = append(facts, packageFact{count.kind, "1 " + count.one})
 		case count.number > 1:
-			facts = append(facts, strconv.Itoa(count.number)+" "+count.plural)
+			facts = append(facts, packageFact{count.kind, strconv.Itoa(count.number) + " " + count.plural})
 		}
 	}
 	return facts
+}
+
+// factChip shows one count with the icon of its kind.
+func factChip(fact packageFact, style []ApplyProp) *HtmlElement {
+	return Span(
+		Span(Icon(kindIcons[fact.kind]()).SizeXs()).Element().Aria("hidden", "true").Element().Style(factIconStyle...),
+		Text(fact.text),
+	).Element().Style(style...)
 }
 
 var (
@@ -68,8 +84,14 @@ var (
 	importCodeStyle = []ApplyProp{Grow(), MinW(0), FontMono(), TextSm(), TextColor(TokenInk), BgTransparent(), BreakAll()}
 	factsRowStyle   = []ApplyProp{CssFlex(), FlexWrap(), ItemsCenter(), JustifyBetween(), Gap(3), Mt(4), Mb(8)}
 	factsStyle      = []ApplyProp{CssFlex(), FlexWrap(), Gap(2)}
-	factStyle       = []ApplyProp{
-		Px(2.5), Py(1), RoundedFull(), TextXs(), FontMedium(), TextColor(TokenInkSoft), BgColor(TokenSurfaceSoft),
+	titleRowStyle   = []ApplyProp{CssFlex(), ItemsCenter(), Gap(4)}
+	headerTileStyle = []ApplyProp{
+		CssFlex(), FlexNone(), ItemsCenter(), JustifyCenter(), W(12), H(12), RoundedXl(),
+		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), Border(), BorderColor(TokenPaletteEdge),
+	}
+	factIconStyle = []ApplyProp{CssFlex(), TextColor(TokenPaletteInk)}
+	factStyle     = []ApplyProp{
+		InlineFlex(), ItemsCenter(), Gap(1.5), Px(2.5), Py(1), RoundedFull(), TextXs(), FontMedium(), TextColor(TokenInkSoft), BgColor(TokenSurfaceSoft),
 		Border(), BorderColor(TokenEdgeFaint), TabularNums(),
 	}
 	linksStyle = []ApplyProp{CssFlex(), FlexWrap(), Gap(2)}
