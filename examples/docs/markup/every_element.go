@@ -50,21 +50,19 @@ var everyElementTableStyle = []ApplyProp{Mb(4)}
 // builderOf is the type a function returns, without its pointer: anchor
 // for A, svg for SvgString, which also returns an error.
 func builderOf(documented ReferencePackage, function string) string {
-	for _, group := range documented.Groups {
-		for _, item := range group.Items {
-			if item.Kind != DeclarationFunction || item.Name != function {
-				continue
+	for _, item := range documented.Items() {
+		if item.Kind != DeclarationFunction || item.Name != function {
+			continue
+		}
+		_, results, _ := strings.Cut(item.Declaration, ") ")
+		tokens := strings.Fields(strings.NewReplacer("(", " ", ")", " ", ",", " ").Replace(results))
+		for _, token := range tokens {
+			if strings.HasPrefix(token, "*") {
+				return strings.TrimPrefix(token, "*")
 			}
-			_, results, _ := strings.Cut(item.Declaration, ") ")
-			tokens := strings.Fields(strings.NewReplacer("(", " ", ")", " ", ",", " ").Replace(results))
-			for _, token := range tokens {
-				if strings.HasPrefix(token, "*") {
-					return strings.TrimPrefix(token, "*")
-				}
-			}
-			if len(tokens) > 0 {
-				return tokens[len(tokens)-1]
-			}
+		}
+		if len(tokens) > 0 {
+			return tokens[len(tokens)-1]
 		}
 	}
 	return ""

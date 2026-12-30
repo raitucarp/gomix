@@ -195,11 +195,9 @@ func (reference elementReference) signatureFor(builder string, method string) st
 // constructorOf is the declaration of the function that makes an element,
 // without the func keyword.
 func constructorOf(reference elementReference, function string) string {
-	for _, group := range reference.documented.Groups {
-		for _, item := range group.Items {
-			if item.Kind == DeclarationFunction && item.Name == function {
-				return strings.TrimPrefix(item.Declaration, "func ")
-			}
+	for _, item := range reference.documented.Items() {
+		if item.Kind == DeclarationFunction && item.Name == function {
+			return strings.TrimPrefix(item.Declaration, "func ")
 		}
 	}
 	return function + "()"

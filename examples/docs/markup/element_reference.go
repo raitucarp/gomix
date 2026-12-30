@@ -37,15 +37,13 @@ func elementPackage() elementReference {
 	referenceOnce.Do(func() {
 		documented, _ := Lookup("element")
 		loadedReference = elementReference{documented: documented, signatures: map[string]string{}, constants: map[string][]namedValue{}}
-		for _, group := range documented.Groups {
-			for _, item := range group.Items {
-				switch item.Kind {
-				case DeclarationMethod:
-					loadedReference.signatures[item.Name] = signatureOf(item.Declaration)
-				case DeclarationConstant:
-					for _, match := range constantLine.FindAllStringSubmatch(item.Declaration, -1) {
-						loadedReference.constants[match[2]] = append(loadedReference.constants[match[2]], namedValue{Name: match[1], Value: match[3]})
-					}
+		for _, item := range documented.Items() {
+			switch item.Kind {
+			case DeclarationMethod:
+				loadedReference.signatures[item.Name] = signatureOf(item.Declaration)
+			case DeclarationConstant:
+				for _, match := range constantLine.FindAllStringSubmatch(item.Declaration, -1) {
+					loadedReference.constants[match[2]] = append(loadedReference.constants[match[2]], namedValue{Name: match[1], Value: match[3]})
 				}
 			}
 		}
