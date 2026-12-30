@@ -19,7 +19,7 @@ type variantSpec struct {
 func parseVariant(v StyleVariant) (variantSpec, bool) {
 	s := string(v)
 	end := strings.Index(s, "%s")
-	if end < 0 || strings.Contains(s, "...") || strings.Contains(s, "…") {
+	if end < 0 || strings.Contains(s, "...") {
 		return variantSpec{}, false
 	}
 

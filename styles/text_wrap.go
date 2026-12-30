@@ -11,7 +11,7 @@ func TextWrap() ApplyProp {
 func TextNoWrap() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textWrapProp): "no-wrap",
+			string(textWrapProp): "nowrap",
 		}
 	}
 }

@@ -3,7 +3,7 @@ package styles
 func FieldSizingFixed() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(fieldSizingPropp): "fixed",
+			string(fieldSizingProp): "fixed",
 		}
 	}
 }
@@ -11,7 +11,7 @@ func FieldSizingFixed() ApplyProp {
 func FieldSizingContent() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(fieldSizingPropp): "content",
+			string(fieldSizingProp): "content",
 		}
 	}
 }

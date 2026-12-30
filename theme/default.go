@@ -185,6 +185,11 @@ func defaultTheme() *Theme {
 			cubic_bezier(num(0.4), num(0), num(0.2), num(1)),
 		),
 
+		DefaultTransitionDuration(literal("150ms")),
+		DefaultTransitionTimingFunction(
+			cubic_bezier(num(0.4), num(0), num(0.2), num(1)),
+		),
+
 		AnimateSpin(literal("spin 1s linear infinite")),
 		AnimatePing(literal("ping 1s cubic-bezier(0, 0, 0.2, 1) infinite")),
 		AnimatePulse(literal("pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite")),

@@ -762,6 +762,7 @@ type (
 	Prop                               = styles.Prop
 	Properties                         = styles.Properties
 	Props                              = styles.Props
+	SpacingStep                        = styles.SpacingStep
 	StyleProp                          = styles.StyleProp
 	StyleVariant                       = styles.StyleVariant
 	Angle                              = value.Angle
@@ -6441,7 +6442,6 @@ var (
 	BorderYellowAlpha                 = styles.BorderYellowAlpha
 	BorderYellowDark                  = styles.BorderYellowDark
 	BorderYellowDarkAlpha             = styles.BorderYellowDarkAlpha
-	Bottom                            = styles.Bottom
 	BottomAuto                        = styles.BottomAuto
 	BottomBy                          = styles.BottomBy
 	BottomFraction                    = styles.BottomFraction
@@ -6696,7 +6696,6 @@ var (
 	CssGroup                          = styles.Group
 	CssList                           = styles.List
 	CssListItem                       = styles.ListItem
-	CssP                              = styles.P
 	CssStatic                         = styles.Static
 	CssTable                          = styles.Table
 	CssTableCaption                   = styles.TableCaption
@@ -7180,7 +7179,6 @@ var (
 	EaseOut                           = styles.EaseOut
 	Empty                             = styles.Empty
 	Enabled                           = styles.Enabled
-	End                               = styles.End
 	EndAuto                           = styles.EndAuto
 	EndBy                             = styles.EndBy
 	EndFraction                       = styles.EndFraction
@@ -7378,11 +7376,8 @@ var (
 	FontWeightBy                      = styles.FontWeightBy
 	ForcedColors                      = styles.ForcedColors
 	From                              = styles.From
-	Gap                               = styles.Gap
 	GapBy                             = styles.GapBy
-	GapX                              = styles.GapX
 	GapXBy                            = styles.GapXBy
-	GapY                              = styles.GapY
 	GapYBy                            = styles.GapYBy
 	Grayscale                         = styles.Grayscale
 	GridCols                          = styles.GridCols
@@ -7402,7 +7397,6 @@ var (
 	Grow                              = styles.Grow
 	GrowNumber                        = styles.GrowNumber
 	GrowValue                         = styles.GrowValue
-	H                                 = styles.H
 	HAuto                             = styles.HAuto
 	HDvh                              = styles.HDvh
 	HDvw                              = styles.HDvw
@@ -7428,7 +7422,6 @@ var (
 	HyphensNone                       = styles.HyphensNone
 	In                                = styles.In
 	InRange                           = styles.InRange
-	Indent                            = styles.Indent
 	IndentBy                          = styles.IndentBy
 	IndentPx                          = styles.IndentPx
 	Indeterminate                     = styles.Indeterminate
@@ -7438,7 +7431,6 @@ var (
 	InlineFlex                        = styles.InlineFlex
 	InlineGrid                        = styles.InlineGrid
 	InlineTable                       = styles.InlineTable
-	Inset                             = styles.Inset
 	InsetAuto                         = styles.InsetAuto
 	InsetBy                           = styles.InsetBy
 	InsetFraction                     = styles.InsetFraction
@@ -7718,13 +7710,11 @@ var (
 	InsetShadowYellowAlpha            = styles.InsetShadowYellowAlpha
 	InsetShadowYellowDark             = styles.InsetShadowYellowDark
 	InsetShadowYellowDarkAlpha        = styles.InsetShadowYellowDarkAlpha
-	InsetX                            = styles.InsetX
 	InsetXAuto                        = styles.InsetXAuto
 	InsetXBy                          = styles.InsetXBy
 	InsetXFraction                    = styles.InsetXFraction
 	InsetXFull                        = styles.InsetXFull
 	InsetXPx                          = styles.InsetXPx
-	InsetY                            = styles.InsetY
 	InsetYAuto                        = styles.InsetYAuto
 	InsetYBy                          = styles.InsetYBy
 	InsetYFraction                    = styles.InsetYFraction
@@ -7774,10 +7764,8 @@ var (
 	Landscape                         = styles.Landscape
 	Last                              = styles.Last
 	LastOfType                        = styles.LastOfType
-	Leading                           = styles.Leading
 	LeadingBy                         = styles.LeadingBy
 	LeadingNone                       = styles.LeadingNone
-	Left                              = styles.Left
 	LeftAuto                          = styles.LeftAuto
 	LeftBy                            = styles.LeftBy
 	LeftFraction                      = styles.LeftFraction
@@ -7798,7 +7786,6 @@ var (
 	ListOutside                       = styles.ListOutside
 	Lowercase                         = styles.Lowercase
 	Ltr                               = styles.Ltr
-	M                                 = styles.M
 	MAuto                             = styles.MAuto
 	MBy                               = styles.MBy
 	MPx                               = styles.MPx
@@ -7885,7 +7872,6 @@ var (
 	MaskYTo                           = styles.MaskYTo
 	Max                               = styles.Max
 	Max2xl                            = styles.Max2xl
-	MaxH                              = styles.MaxH
 	MaxHBy                            = styles.MaxHBy
 	MaxHDvh                           = styles.MaxHDvh
 	MaxHDvw                           = styles.MaxHDvw
@@ -7905,7 +7891,6 @@ var (
 	MaxLg                             = styles.MaxLg
 	MaxMd                             = styles.MaxMd
 	MaxSm                             = styles.MaxSm
-	MaxW                              = styles.MaxW
 	MaxW2xl                           = styles.MaxW2xl
 	MaxW2xs                           = styles.MaxW2xs
 	MaxW3xl                           = styles.MaxW3xl
@@ -7935,17 +7920,14 @@ var (
 	MaxWXl                            = styles.MaxWXl
 	MaxWXs                            = styles.MaxWXs
 	MaxXl                             = styles.MaxXl
-	Mb                                = styles.Mb
 	MbAuto                            = styles.MbAuto
 	MbBy                              = styles.MbBy
 	MbPx                              = styles.MbPx
 	Md                                = styles.Md
-	Me                                = styles.Me
 	MeAuto                            = styles.MeAuto
 	MeBy                              = styles.MeBy
 	MePx                              = styles.MePx
 	Min                               = styles.Min
-	MinH                              = styles.MinH
 	MinHAuto                          = styles.MinHAuto
 	MinHBy                            = styles.MinHBy
 	MinHDvh                           = styles.MinHDvh
@@ -7962,7 +7944,6 @@ var (
 	MinHScreen                        = styles.MinHScreen
 	MinHSvh                           = styles.MinHSvh
 	MinHSvw                           = styles.MinHSvw
-	MinW                              = styles.MinW
 	MinW2xl                           = styles.MinW2xl
 	MinW2xs                           = styles.MinW2xs
 	MinW3xl                           = styles.MinW3xl
@@ -8009,92 +7990,67 @@ var (
 	MixBlendSaturation                = styles.MixBlendSaturation
 	MixBlendScreen                    = styles.MixBlendScreen
 	MixBlendSoftLight                 = styles.MixBlendSoftLight
-	Ml                                = styles.Ml
 	MlAuto                            = styles.MlAuto
 	MlBy                              = styles.MlBy
 	MlPx                              = styles.MlPx
 	MotionReduce                      = styles.MotionReduce
 	MotionSafe                        = styles.MotionSafe
-	Mr                                = styles.Mr
 	MrAuto                            = styles.MrAuto
 	MrBy                              = styles.MrBy
 	MrPx                              = styles.MrPx
-	Ms                                = styles.Ms
 	MsAuto                            = styles.MsAuto
 	MsBy                              = styles.MsBy
 	MsPx                              = styles.MsPx
-	Mt                                = styles.Mt
 	MtAuto                            = styles.MtAuto
 	MtBy                              = styles.MtBy
 	MtPx                              = styles.MtPx
-	Mx                                = styles.Mx
 	MxAuto                            = styles.MxAuto
 	MxBy                              = styles.MxBy
 	MxPx                              = styles.MxPx
-	My                                = styles.My
 	MyAuto                            = styles.MyAuto
 	MyBy                              = styles.MyBy
 	MyPx                              = styles.MyPx
-	NegBottom                         = styles.NegBottom
 	NegBottomFraction                 = styles.NegBottomFraction
 	NegBottomFull                     = styles.NegBottomFull
 	NegBottomPx                       = styles.NegBottomPx
 	NegCol                            = styles.NegCol
 	NegColEnd                         = styles.NegColEnd
 	NegColStart                       = styles.NegColStart
-	NegEnd                            = styles.NegEnd
 	NegEndFraction                    = styles.NegEndFraction
 	NegEndFull                        = styles.NegEndFull
 	NegEndPx                          = styles.NegEndPx
-	NegIndent                         = styles.NegIndent
 	NegIndentPx                       = styles.NegIndentPx
-	NegInset                          = styles.NegInset
 	NegInsetFraction                  = styles.NegInsetFraction
 	NegInsetFull                      = styles.NegInsetFull
 	NegInsetPx                        = styles.NegInsetPx
-	NegInsetX                         = styles.NegInsetX
 	NegInsetXFraction                 = styles.NegInsetXFraction
 	NegInsetXFull                     = styles.NegInsetXFull
 	NegInsetXPx                       = styles.NegInsetXPx
-	NegInsetY                         = styles.NegInsetY
 	NegInsetYFraction                 = styles.NegInsetYFraction
 	NegInsetYFull                     = styles.NegInsetYFull
 	NegInsetYPx                       = styles.NegInsetYPx
-	NegLeft                           = styles.NegLeft
 	NegLeftFraction                   = styles.NegLeftFraction
 	NegLeftFull                       = styles.NegLeftFull
 	NegLeftPx                         = styles.NegLeftPx
-	NegM                              = styles.NegM
 	NegMPx                            = styles.NegMPx
-	NegMb                             = styles.NegMb
 	NegMbPx                           = styles.NegMbPx
-	NegMe                             = styles.NegMe
 	NegMePx                           = styles.NegMePx
-	NegMl                             = styles.NegMl
 	NegMlPx                           = styles.NegMlPx
-	NegMr                             = styles.NegMr
 	NegMrPx                           = styles.NegMrPx
-	NegMs                             = styles.NegMs
 	NegMsPx                           = styles.NegMsPx
-	NegMt                             = styles.NegMt
 	NegMtPx                           = styles.NegMtPx
-	NegMx                             = styles.NegMx
 	NegMxPx                           = styles.NegMxPx
-	NegMy                             = styles.NegMy
 	NegMyPx                           = styles.NegMyPx
 	NegOrder                          = styles.NegOrder
-	NegRight                          = styles.NegRight
 	NegRightFraction                  = styles.NegRightFraction
 	NegRightFull                      = styles.NegRightFull
 	NegRightPx                        = styles.NegRightPx
 	NegRow                            = styles.NegRow
 	NegRowEnd                         = styles.NegRowEnd
 	NegRowStart                       = styles.NegRowStart
-	NegStart                          = styles.NegStart
 	NegStartFraction                  = styles.NegStartFraction
 	NegStartFull                      = styles.NegStartFull
 	NegStartPx                        = styles.NegStartPx
-	NegTop                            = styles.NegTop
 	NegTopFraction                    = styles.NegTopFraction
 	NegTopFull                        = styles.NegTopFull
 	NegTopPx                          = styles.NegTopPx
@@ -8327,10 +8283,8 @@ var (
 	OverscrollYNone                   = styles.OverscrollYNone
 	PBy                               = styles.PBy
 	PPx                               = styles.PPx
-	Pb                                = styles.Pb
 	PbBy                              = styles.PbBy
 	PbPx                              = styles.PbPx
-	Pe                                = styles.Pe
 	PeBy                              = styles.PeBy
 	PePx                              = styles.PePx
 	Peer                              = styles.Peer
@@ -8351,7 +8305,6 @@ var (
 	PerspectiveOriginTop              = styles.PerspectiveOriginTop
 	PerspectiveOriginTopLeft          = styles.PerspectiveOriginTopLeft
 	PerspectiveOriginTopRight         = styles.PerspectiveOriginTopRight
-	Pl                                = styles.Pl
 	PlBy                              = styles.PlBy
 	PlPx                              = styles.PlPx
 	PlaceContentAround                = styles.PlaceContentAround
@@ -8389,21 +8342,16 @@ var (
 	PositionAnchor                    = styles.PositionAnchor
 	PositionArea                      = styles.PositionArea
 	PositionTryFallbacks              = styles.PositionTryFallbacks
-	Pr                                = styles.Pr
 	PrBy                              = styles.PrBy
 	PrPx                              = styles.PrPx
 	Print                             = styles.Print
 	ProportionalNums                  = styles.ProportionalNums
-	Ps                                = styles.Ps
 	PsBy                              = styles.PsBy
 	PsPx                              = styles.PsPx
-	Pt                                = styles.Pt
 	PtBy                              = styles.PtBy
 	PtPx                              = styles.PtPx
-	Px                                = styles.Px
 	PxBy                              = styles.PxBy
 	PxPx                              = styles.PxPx
-	Py                                = styles.Py
 	PyBy                              = styles.PyBy
 	PyPx                              = styles.PyPx
 	ReadOnly                          = styles.ReadOnly
@@ -8413,7 +8361,6 @@ var (
 	ResizeNone                        = styles.ResizeNone
 	ResizeX                           = styles.ResizeX
 	ResizeY                           = styles.ResizeY
-	Right                             = styles.Right
 	RightAuto                         = styles.RightAuto
 	RightBy                           = styles.RightBy
 	RightFraction                     = styles.RightFraction
@@ -8939,7 +8886,6 @@ var (
 	ShadowYellowDarkAlpha             = styles.ShadowYellowDarkAlpha
 	Shrink                            = styles.Shrink
 	ShrinkBy                          = styles.ShrinkBy
-	Size                              = styles.Size
 	SizeAuto                          = styles.SizeAuto
 	SizeBy                            = styles.SizeBy
 	SizeDvh                           = styles.SizeDvh
@@ -8972,7 +8918,6 @@ var (
 	SnapY                             = styles.SnapY
 	SrOnly                            = styles.SrOnly
 	StackedFractions                  = styles.StackedFractions
-	Start                             = styles.Start
 	StartAuto                         = styles.StartAuto
 	StartBy                           = styles.StartBy
 	StartFraction                     = styles.StartFraction
@@ -9424,7 +9369,6 @@ var (
 	TextYellowDark                    = styles.TextYellowDark
 	TextYellowDarkAlpha               = styles.TextYellowDarkAlpha
 	To                                = styles.To
-	Top                               = styles.Top
 	TopAuto                           = styles.TopAuto
 	TopBy                             = styles.TopBy
 	TopFraction                       = styles.TopFraction
@@ -9489,7 +9433,6 @@ var (
 	Via                               = styles.Via
 	Visible                           = styles.Visible
 	Visited                           = styles.Visited
-	W                                 = styles.W
 	W2xl                              = styles.W2xl
 	W2xs                              = styles.W2xs
 	W3xl                              = styles.W3xl
@@ -9607,6 +9550,238 @@ var (
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {
 	return utility.ForEach[T](p0...)
+}
+
+func Bottom[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Bottom[Step](p0)
+}
+
+func CssP[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.P[Step](p0)
+}
+
+func End[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.End[Step](p0)
+}
+
+func Gap[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Gap[Step](p0)
+}
+
+func GapX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.GapX[Step](p0)
+}
+
+func GapY[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.GapY[Step](p0)
+}
+
+func H[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.H[Step](p0)
+}
+
+func Indent[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Indent[Step](p0)
+}
+
+func Inset[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Inset[Step](p0)
+}
+
+func InsetX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.InsetX[Step](p0)
+}
+
+func InsetY[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.InsetY[Step](p0)
+}
+
+func Leading[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Leading[Step](p0)
+}
+
+func Left[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Left[Step](p0)
+}
+
+func M[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.M[Step](p0)
+}
+
+func MaxH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MaxH[Step](p0)
+}
+
+func MaxW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MaxW[Step](p0)
+}
+
+func Mb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Mb[Step](p0)
+}
+
+func Me[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Me[Step](p0)
+}
+
+func MinH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MinH[Step](p0)
+}
+
+func MinW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MinW[Step](p0)
+}
+
+func Ml[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Ml[Step](p0)
+}
+
+func Mr[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Mr[Step](p0)
+}
+
+func Ms[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Ms[Step](p0)
+}
+
+func Mt[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Mt[Step](p0)
+}
+
+func Mx[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Mx[Step](p0)
+}
+
+func My[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.My[Step](p0)
+}
+
+func NegBottom[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegBottom[Step](p0)
+}
+
+func NegEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegEnd[Step](p0)
+}
+
+func NegIndent[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegIndent[Step](p0)
+}
+
+func NegInset[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegInset[Step](p0)
+}
+
+func NegInsetX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegInsetX[Step](p0)
+}
+
+func NegInsetY[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegInsetY[Step](p0)
+}
+
+func NegLeft[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegLeft[Step](p0)
+}
+
+func NegM[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegM[Step](p0)
+}
+
+func NegMb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMb[Step](p0)
+}
+
+func NegMe[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMe[Step](p0)
+}
+
+func NegMl[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMl[Step](p0)
+}
+
+func NegMr[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMr[Step](p0)
+}
+
+func NegMs[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMs[Step](p0)
+}
+
+func NegMt[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMt[Step](p0)
+}
+
+func NegMx[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMx[Step](p0)
+}
+
+func NegMy[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegMy[Step](p0)
+}
+
+func NegRight[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegRight[Step](p0)
+}
+
+func NegStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegStart[Step](p0)
+}
+
+func NegTop[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegTop[Step](p0)
+}
+
+func Pb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Pb[Step](p0)
+}
+
+func Pe[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Pe[Step](p0)
+}
+
+func Pl[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Pl[Step](p0)
+}
+
+func Pr[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Pr[Step](p0)
+}
+
+func Ps[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Ps[Step](p0)
+}
+
+func Pt[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Pt[Step](p0)
+}
+
+func Px[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Px[Step](p0)
+}
+
+func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Py[Step](p0)
+}
+
+func Right[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Right[Step](p0)
+}
+
+func Size[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Size[Step](p0)
+}
+
+func Start[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Start[Step](p0)
+}
+
+func Top[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Top[Step](p0)
+}
+
+func W[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.W[Step](p0)
 }
 
 func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
