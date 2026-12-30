@@ -13,14 +13,14 @@ func pageSource(sourceFile string) IsComponent {
 	}
 	var body IsComponent
 	if len(files) == 1 {
-		body = CodeListing(sourceFiles[files[0]])
+		body = CodeFile(files[0], sourceFiles[files[0]])
 	} else {
 		var triggers []*TabsTriggerComponent
 		var panels []*TabsContentComponent
 		for _, file := range files {
 			value := tabValue(file)
 			triggers = append(triggers, TabsTrigger(value, Text(fileName(file))))
-			panels = append(panels, TabsContent(value, CodeListing(sourceFiles[file])))
+			panels = append(panels, TabsContent(value, CodeFile(file, sourceFiles[file])))
 		}
 		body = Tabs(TabsList(triggers...), panels...).ID("page-source-files").VariantLine().SizeSm()
 	}
