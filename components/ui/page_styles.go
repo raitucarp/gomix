@@ -82,15 +82,20 @@ func refersToToken(n *html.Node) bool {
 
 // tokensCSS renders the semantic tokens and the default palette on :root
 // and the given palettes on their elements, for light mode and dark mode.
+// Dark mode follows the system setting, or the colour scheme the page picks
+// with theme.ColorSchemeAttribute.
 func tokensCSS(palettes []Palette) string {
-	mode := func(dark bool) string {
-		css := ":root{" + semanticDeclarations(dark) + paletteDeclarations(DefaultPalette, dark) + "}"
+	mode := func(dark bool, scope theme.DarkModeScope) string {
+		css := scope(":root") + "{" + semanticDeclarations(dark) + paletteDeclarations(DefaultPalette, dark) + "}"
 		for _, p := range palettes {
-			css += paletteSelector(p) + "{" + paletteDeclarations(p, dark) + "}"
+			css += scope(paletteSelector(p)) + "{" + paletteDeclarations(p, dark) + "}"
 		}
 		return css
 	}
-	return mode(false) + theme.DarkMode + "{" + mode(true) + "}"
+	light := func(selector string) string { return selector }
+	return theme.ColorSchemeCSS() + mode(false, light) + theme.DarkModeCSS(func(scope theme.DarkModeScope) string {
+		return mode(true, scope)
+	})
 }
 
 // nodes yields root and then every node below it.
