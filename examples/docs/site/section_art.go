@@ -1,0 +1,36 @@
+package site
+
+// sectionIcon is the icon that stands for a section until its
+// illustration is drawn.
+func sectionIcon(section SiteSection) IsComponent {
+	switch section {
+	case GettingStarted:
+		return LuRocket()
+	case Guides:
+		return LuCompass()
+	case Tutorials:
+		return LuBookOpen()
+	case Components:
+		return LuBlocks()
+	case Icons:
+		return LuShapes()
+	case Addons:
+		return LuPuzzle()
+	}
+	return LuFileCode()
+}
+
+// sectionBlend is the blend of hues a section's art is painted with.
+func sectionBlend(section SiteSection) MotionBlend {
+	switch section {
+	case Guides, Reference:
+		return MotionBlendOcean
+	case Tutorials:
+		return MotionBlendSunset
+	case Components:
+		return MotionBlendBerry
+	case Icons:
+		return MotionBlendForest
+	}
+	return MotionBlendGo
+}

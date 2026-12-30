@@ -38,3 +38,16 @@ func cataloguePosition(name string) int {
 	}
 	return position + 1
 }
+
+// catalogueCategory returns the title of the category a component is in,
+// or "" when the catalogue does not list it.
+func catalogueCategory(name string) string {
+	for _, category := range Catalogue {
+		for _, component := range category.Components {
+			if component == name {
+				return category.Title
+			}
+		}
+	}
+	return ""
+}

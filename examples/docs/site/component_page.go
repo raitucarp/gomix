@@ -57,6 +57,7 @@ func (component ComponentPage) documentationPage() DocumentationPage {
 		Slug:    slug(component.Name),
 		Title:   component.Name,
 		Summary: component.Summary,
+		Group:   catalogueCategory(component.Name),
 		Content: component.render,
 	}
 }

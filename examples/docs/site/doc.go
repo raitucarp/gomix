@@ -3,4 +3,4 @@
 // register themselves; the app routes every registered page.
 package site
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=theme,icons/lucide,addons/google-fonts,addons/highlight,addons/motion -tidy=false

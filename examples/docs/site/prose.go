@@ -45,13 +45,6 @@ func ExternalLink(text string, address string) *HtmlElement {
 	return P(A(Text(text)).Href(address).Element().Style(linkStyle...)).Element()
 }
 
-// CodeListing shows source code as a block of its own: a listing, a command
-// or a file, or the code of an Example. Code is the code component, which
-// takes the look of the pre element around it.
-func CodeListing(source string) *HtmlElement {
-	return Pre(Code(Text(source)).Element().Style(codeStyle...)).Element().Style(codeBlockStyle...)
-}
-
 // InlineCode is code within a sentence, in the code component.
 func InlineCode(source string) *HtmlElement {
 	return Code(Text(source)).Element().Style(inlineCodeStyle...)
