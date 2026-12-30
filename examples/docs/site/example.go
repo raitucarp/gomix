@@ -20,7 +20,9 @@ func Example(title string, render func() IsComponent) *HtmlElement {
 				TabsTrigger("preview", Icon(LuEye()).SizeSm(), Text("Preview")),
 				TabsTrigger("code", Icon(LuCode()).SizeSm(), Text("Code")),
 			),
-			TabsContent("preview", Div(render().Element()).Element().Style(exampleCanvasStyle...)),
+			TabsContent("preview", Div(
+				Div(render().Element()).Element().Style(exampleScrollerStyle...),
+			).Element().Style(exampleCanvasStyle...)),
 			TabsContent("code", CodeListing(source)),
 		).ID(exampleId(render)).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
@@ -54,6 +56,10 @@ var (
 	exampleStyle       = []ApplyProp{Mb(10)}
 	exampleTitleStyle  = []ApplyProp{TextBase(), FontSemibold(), Mb(3)}
 	exampleCanvasStyle = []ApplyProp{
-		Px(6), Py(8), Mt(3), Border(), BorderColor(TokenEdgeFaint), RoundedXl(), BgColor(TokenSurface), OverflowXAuto(),
+		Relative(), Px(6), Py(8), Mt(3), Border(), BorderColor(TokenEdgeFaint), RoundedXl(), BgColor(TokenSurface),
 	}
+	// exampleScrollerStyle scrolls a wide example sideways inside the
+	// canvas. It is not positioned, so it does not clip what an example
+	// pins to the canvas, such as an indicator on its corner.
+	exampleScrollerStyle = []ApplyProp{OverflowXAuto(), MinW(0)}
 )
