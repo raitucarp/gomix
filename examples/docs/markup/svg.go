@@ -4,7 +4,7 @@ func init() {
 	Register(DocumentationPage{
 		Section: Elements,
 		Order:   9,
-		Slug:    "svg",
+		Slug:    "vector-graphics",
 		Title:   "SVG",
 		Summary: "Vector drawings from embedded .svg files.",
 		Content: svgPage,

@@ -4,7 +4,7 @@ func init() {
 	Register(DocumentationPage{
 		Section: Elements,
 		Order:   3,
-		Slug:    "text",
+		Slug:    "phrasing",
 		Title:   "Text",
 		Summary: "Phrasing elements for the words inside a paragraph: emphasis, code, quotations, edits and more.",
 		Content: textPage,
