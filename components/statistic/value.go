@@ -1,6 +1,6 @@
-package stat
+package statistic
 
-// ValueComponent is a stat's value written from a number.
+// ValueComponent is a statistic's value written from a number.
 type ValueComponent struct {
 	element *HtmlElement
 	number  float64
@@ -8,7 +8,7 @@ type ValueComponent struct {
 	unit    string
 }
 
-// Value renders number as a stat's value, written as a plain number with
+// Value renders number as a statistic's value, written as a plain number with
 // thousands separated (93,540.5) unless an option sets another format.
 func Value(number float64) *ValueComponent {
 	element := Div().Element()

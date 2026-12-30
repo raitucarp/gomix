@@ -1,4 +1,4 @@
-package stat
+package statistic
 
 import (
 	"math"

@@ -1,6 +1,6 @@
-package stat
+package statistic
 
-// The parts of a stat, each a class and data-part on its element.
+// The parts of a statistic, each a class and data-part on its element.
 const (
 	partLabel     = "label"
 	partValueText = "value-text"

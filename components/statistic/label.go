@@ -1,11 +1,11 @@
-package stat
+package statistic
 
-// LabelComponent names what a stat measures.
+// LabelComponent names what a statistic measures.
 type LabelComponent struct {
 	element *HtmlElement
 }
 
-// Label renders what a stat measures, the term of its description list.
+// Label renders what a statistic measures, the term of its description list.
 func Label(children ...IsComponent) *LabelComponent {
 	element := Div().Element()
 	element.ChangeTagName("dt")

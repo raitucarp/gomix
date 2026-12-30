@@ -1,11 +1,11 @@
-package stat
+package statistic
 
-// ValueTextComponent is a stat's value.
+// ValueTextComponent is a statistic's value.
 type ValueTextComponent struct {
 	element *HtmlElement
 }
 
-// ValueText renders a stat's value from children, as written.
+// ValueText renders a statistic's value from children, as written.
 func ValueText(children ...IsComponent) *ValueTextComponent {
 	element := Div().Element()
 	element.ChangeTagName("dd")

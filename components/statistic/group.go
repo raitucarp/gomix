@@ -1,17 +1,17 @@
-package stat
+package statistic
 
-// GroupComponent is a row of stats that wraps on narrow screens.
+// GroupComponent is a row of statistics that wraps on narrow screens.
 type GroupComponent struct {
 	element *HtmlElement
 }
 
-// Group renders stats side by side.
-func Group(stats ...*RootComponent) *GroupComponent {
+// Group renders statistics side by side.
+func Group(statistics ...*RootComponent) *GroupComponent {
 	group := &GroupComponent{element: Div().Element()}
 	groupRecipe.Part(group.element, RootPart)
 	group.element.Role("group")
-	for _, stat := range stats {
-		group.element.Children(stat.element)
+	for _, statistic := range statistics {
+		group.element.Children(statistic.element)
 	}
 	return group
 }
