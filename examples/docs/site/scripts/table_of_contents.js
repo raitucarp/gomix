@@ -1,7 +1,11 @@
 // Marks the entry of the "On this page" list whose heading the reader is
-// reading.
+// reading. A page the router swaps in has a list and headings of its own,
+// so the marking starts over.
 (() => {
+  let observer = null;
   const start = () => {
+    observer?.disconnect();
+    observer = null;
     const list = document.querySelector("[data-table-of-contents]");
     if (!list || !("IntersectionObserver" in window)) {
       return;
@@ -20,7 +24,7 @@
         }
       }
     };
-    const observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting);
         if (visible.length > 0) {
@@ -37,4 +41,5 @@
   } else {
     start();
   }
+  document.addEventListener("gomix:navigated", start);
 })();

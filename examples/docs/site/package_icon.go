@@ -19,6 +19,7 @@ var addonIcons = map[string]func() IsComponent{
 	"markdown":         func() IsComponent { return LuFileText() },
 	"highlight":        func() IsComponent { return LuHighlighter() },
 	"motion":           func() IsComponent { return LuWandSparkles() },
+	"router":           func() IsComponent { return LuRoute() },
 }
 
 // coreIcons draw the packages everything else is built on, by their path

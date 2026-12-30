@@ -2,25 +2,36 @@ package site
 
 // framed lays a documentation page out: the header, the section's
 // navigation, the page with its trail and pager, the list of its headings,
-// and the footer.
+// and the footer. Between two pages of a section the router swaps the
+// page and its headings alone, leaving the section's navigation as it is;
+// from another section it swaps the navigation too.
 func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	article := Article(pageIllustration(current.Path()), current.Content()).Element().Style(articleStyle...)
 	headings := headingsOf(article)
 	return Div(
 		skipLink(),
 		header(pages, current),
-		Div(
-			sidebar(pages, current),
-			Main(
-				trail(current),
-				article,
-				pager(pages, current),
-			).Element().Id(mainContentId).Style(mainStyle...),
-			tableOfContents(headings),
-		).Element().Style(bodyStyle...),
+		RouterOutlet(pageOutlet,
+			Div(
+				sidebar(pages, current),
+				RouterOutlet(string(current.Section.Path),
+					Main(
+						trail(current),
+						article,
+						pager(pages, current),
+					).Element().Id(mainContentId).Style(mainStyle...),
+					tableOfContents(headings),
+				),
+			).Element().Style(bodyStyle...),
+		),
 		footer(pages),
 	)
 }
+
+// pageOutlet names the part of every page below the header, which the
+// router swaps when the next page is in another section or is not a
+// documentation page.
+const pageOutlet = "page"
 
 // mainContentId is the id of the page's main content, which the skip link
 // jumps to.

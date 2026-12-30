@@ -10,11 +10,13 @@ func landing(*Page) IsComponent {
 	return Div(
 		skipLink(),
 		header(pages, DocumentationPage{SourceFile: "site/landing.go"}),
-		Main(
-			landingHero(),
-			landingProofs(),
-			landingStarts(),
-		).Element().Id(mainContentId),
+		RouterOutlet(pageOutlet,
+			Main(
+				landingHero(),
+				landingProofs(),
+				landingStarts(),
+			).Element().Id(mainContentId),
+		),
 		footer(pages),
 	)
 }

@@ -8,8 +8,10 @@ import (
 	diagram "github.com/raitucarp/gomix/addons/diagram"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
 	highlight "github.com/raitucarp/gomix/addons/highlight"
+	htmx "github.com/raitucarp/gomix/addons/htmx"
 	math "github.com/raitucarp/gomix/addons/math"
 	motion "github.com/raitucarp/gomix/addons/motion"
+	router "github.com/raitucarp/gomix/addons/router"
 	three "github.com/raitucarp/gomix/addons/three"
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
@@ -176,6 +178,13 @@ type (
 	HighlightLanguage                  = highlight.Language
 	HighlightOption                    = highlight.Option
 	HighlightStyleName                 = highlight.StyleName
+	HtmxEvent                          = htmx.Event
+	HtmxQueuePolicy                    = htmx.QueuePolicy
+	HtmxScrollPosition                 = htmx.ScrollPosition
+	HtmxSelector                       = htmx.Selector
+	HtmxSwapStyle                      = htmx.SwapStyle
+	HtmxSyncStrategy                   = htmx.SyncStrategy
+	HtmxTriggerSpecification           = htmx.TriggerSpecification
 	MathFormulaComponent               = math.FormulaComponent
 	MotionAmbient                      = motion.Ambient
 	MotionBackdrop                     = motion.Backdrop
@@ -184,6 +193,7 @@ type (
 	MotionEntrance                     = motion.Entrance
 	MotionHover                        = motion.Hover
 	MotionTextEffect                   = motion.TextEffect
+	RouterOutletComponent              = router.OutletComponent
 	ThreeGeometry                      = three.Geometry
 	ThreeGroupNode                     = three.GroupNode
 	ThreeHue                           = three.Hue
@@ -991,6 +1001,47 @@ const (
 	HighlightStyleWitchhazel                        = highlight.StyleWitchhazel
 	HighlightStyleXcode                             = highlight.StyleXcode
 	HighlightStyleXcodeDark                         = highlight.StyleXcodeDark
+	HtmxAddonName                                   = htmx.AddonName
+	HtmxBlur                                        = htmx.Blur
+	HtmxBottom                                      = htmx.Bottom
+	HtmxChange                                      = htmx.Change
+	HtmxClick                                       = htmx.Click
+	HtmxDoubleClick                                 = htmx.DoubleClick
+	HtmxFocus                                       = htmx.Focus
+	HtmxInput                                       = htmx.Input
+	HtmxIntersect                                   = htmx.Intersect
+	HtmxKeyDown                                     = htmx.KeyDown
+	HtmxKeyUp                                       = htmx.KeyUp
+	HtmxLoad                                        = htmx.Load
+	HtmxMouseEnter                                  = htmx.MouseEnter
+	HtmxMouseLeave                                  = htmx.MouseLeave
+	HtmxNext                                        = htmx.Next
+	HtmxPrevious                                    = htmx.Previous
+	HtmxQueueAll                                    = htmx.QueueAll
+	HtmxQueueFirst                                  = htmx.QueueFirst
+	HtmxQueueLast                                   = htmx.QueueLast
+	HtmxQueueNone                                   = htmx.QueueNone
+	HtmxRevealed                                    = htmx.Revealed
+	HtmxSearch                                      = htmx.Search
+	HtmxSubmit                                      = htmx.Submit
+	HtmxSwapAfterBegin                              = htmx.SwapAfterBegin
+	HtmxSwapAfterEnd                                = htmx.SwapAfterEnd
+	HtmxSwapBeforeBegin                             = htmx.SwapBeforeBegin
+	HtmxSwapBeforeEnd                               = htmx.SwapBeforeEnd
+	HtmxSwapDelete                                  = htmx.SwapDelete
+	HtmxSwapInnerHTML                               = htmx.SwapInnerHTML
+	HtmxSwapNone                                    = htmx.SwapNone
+	HtmxSwapOuterHTML                               = htmx.SwapOuterHTML
+	HtmxSwapTextContent                             = htmx.SwapTextContent
+	HtmxSyncAbort                                   = htmx.SyncAbort
+	HtmxSyncDrop                                    = htmx.SyncDrop
+	HtmxSyncQueueAll                                = htmx.SyncQueueAll
+	HtmxSyncQueueFirst                              = htmx.SyncQueueFirst
+	HtmxSyncQueueLast                               = htmx.SyncQueueLast
+	HtmxSyncReplace                                 = htmx.SyncReplace
+	HtmxThis                                        = htmx.This
+	HtmxTop                                         = htmx.Top
+	HtmxVersion                                     = htmx.Version
 	MathAddonName                                   = math.AddonName
 	MathVersion                                     = math.Version
 	MotionAddonName                                 = motion.AddonName
@@ -1026,6 +1077,7 @@ const (
 	MotionHoverTilt                                 = motion.HoverTilt
 	MotionTextGradient                              = motion.TextGradient
 	MotionTextShimmer                               = motion.TextShimmer
+	RouterAddonName                                 = router.AddonName
 	ThreeAddonName                                  = three.AddonName
 	ThreeHueAmber                                   = three.HueAmber
 	ThreeHueCrimson                                 = three.HueCrimson
@@ -2948,6 +3000,7 @@ var (
 	Features                                   = gomix.Features
 	FragmentAt                                 = gomix.FragmentAt
 	FragmentComponent                          = gomix.FragmentComponent
+	FragmentStaticGenerationPath               = gomix.FragmentStaticGenerationPath
 	GomixAddons                                = gomix.Addons
 	Head                                       = gomix.Head
 	JavaScripts                                = gomix.JavaScripts
@@ -6804,11 +6857,25 @@ var (
 	HighlightLineNumbers                       = highlight.LineNumbers
 	HighlightTabSize                           = highlight.TabSize
 	HighlightTransparentBackground             = highlight.TransparentBackground
+	Htmx                                       = htmx.Htmx
+	HtmxAddon                                  = htmx.Addon
+	HtmxClosest                                = htmx.Closest
+	HtmxEventOf                                = htmx.EventOf
+	HtmxEvery                                  = htmx.Every
+	HtmxFind                                   = htmx.Find
+	HtmxNextMatching                           = htmx.NextMatching
+	HtmxOn                                     = htmx.On
+	HtmxPreviousMatching                       = htmx.PreviousMatching
 	MathAddon                                  = math.Addon
 	MathEquation                               = math.Equation
 	MathFormula                                = math.Formula
 	Motion                                     = motion.Motion
 	MotionAddon                                = motion.Addon
+	RouterAddon                                = router.Addon
+	RouterCurrentPage                          = router.CurrentPage
+	RouterCurrentSection                       = router.CurrentSection
+	RouterOff                                  = router.Off
+	RouterOutlet                               = router.Outlet
 	ThreeAddon                                 = three.Addon
 	ThreeAmbientLight                          = three.AmbientLight
 	ThreeBasicMaterial                         = three.BasicMaterial
