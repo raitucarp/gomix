@@ -3293,6 +3293,7 @@ var (
 	RelatedLinks                                        = site.RelatedLinks
 	Routes                                              = site.Routes
 	RuleSet                                             = site.RuleSet
+	Sailboat                                            = site.Sailboat
 	SourceExample                                       = site.SourceExample
 	SourceExcerpt                                       = site.SourceExcerpt
 	SourceFile                                          = site.SourceFile
