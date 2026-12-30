@@ -1,0 +1,5 @@
+RouterAddon(RouterViewTransitions())
+
+// On every page that shows it, the picture moves from its old place and
+// size to its new one, instead of fading.
+Router(pagePicture).TransitionName("page-picture")

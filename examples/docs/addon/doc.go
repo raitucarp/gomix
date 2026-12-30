@@ -2,5 +2,5 @@
 // examples. The font catalogue comes from fontgenerator (font_catalogue.go).
 package addon
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site,addons/alpinejs,addons/htmx,addons/hyperscript,addons/google-fonts,addons/modern-normalize,addons/math,addons/chart,addons/three,addons/diagram,addons/markdown,addons/highlight,addons/motion,icons/lucide -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site,addons/alpinejs,addons/htmx,addons/hyperscript,addons/google-fonts,addons/modern-normalize,addons/math,addons/chart,addons/three,addons/diagram,addons/markdown,addons/highlight,addons/motion,addons/router,icons/lucide -tidy=false
 //go:generate go run ../internal/fontgenerator -root ../../.. -out .
