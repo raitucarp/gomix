@@ -1,0 +1,52 @@
+@layer gomix.recipes {
+  [data-diagram] {
+    margin-block: 1.5em;
+    overflow-x: auto;
+    text-align: center;
+    background: none;
+
+    &:not([data-diagram-drawn]) {
+      text-align: start;
+      font-family: var(--font-mono, ui-monospace, monospace);
+      font-size: 0.875rem;
+      white-space: pre;
+    }
+
+    > svg {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  /* A themed DOT graph takes the theme's tokens, so it follows light and
+     dark mode without being drawn again. */
+  [data-diagram-themed] svg {
+    text {
+      fill: var(--gomix-ink, currentColor);
+      font-family: var(--font-sans, sans-serif);
+    }
+
+    .cluster :is(polygon, path) {
+      fill: none;
+      stroke: var(--gomix-edge, currentColor);
+    }
+
+    .node :is(polygon, ellipse, path) {
+      fill: var(--gomix-palette-surface-soft, var(--gomix-surface-soft, transparent));
+      stroke: var(--gomix-palette-edge, var(--gomix-edge, currentColor));
+    }
+
+    .edge path {
+      stroke: var(--gomix-ink-soft, currentColor);
+    }
+
+    .edge polygon {
+      fill: var(--gomix-ink-soft, currentColor);
+      stroke: var(--gomix-ink-soft, currentColor);
+    }
+
+    .edge text {
+      fill: var(--gomix-ink-soft, currentColor);
+    }
+  }
+}
