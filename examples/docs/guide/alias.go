@@ -247,7 +247,10 @@ type (
 	HyperScriptWaitCommand             = hyperscript.WaitCommand
 	HyperScriptWorker                  = hyperscript.Worker
 	Comp                               = components.Comp
+	EachComponent[Item any]            = components.EachComponent[Item]
 	IsComponent                        = components.IsComponent
+	MatchCase[Value comparable]        = components.MatchCase[Value]
+	MatchComponent[Value comparable]   = components.MatchComponent[Value]
 	PageStyler                         = components.PageStyler
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
@@ -8117,11 +8120,15 @@ var (
 	ApplyLayout                                = components.ApplyLayout
 	Component                                  = components.Component
 	ExtractCSS                                 = components.ExtractCSS
+	If                                         = components.If
+	IfElse                                     = components.IfElse
 	PageStyles                                 = components.PageStyles
 	PrependToPage                              = components.PrependToPage
 	RegisterPageStyler                         = components.RegisterPageStyler
 	Render                                     = components.Render
+	Repeat                                     = components.Repeat
 	Uses                                       = components.Uses
+	When                                       = components.When
 	Accordion                                  = accordion.Root
 	AccordionContent                           = accordion.Content
 	AccordionItem                              = accordion.Item
@@ -15341,6 +15348,22 @@ var (
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
+}
+
+func HyperScriptFieldName[Record any](p0 func(record *Record) any) hyperscript.PropertyName {
+	return hyperscript.FieldName[Record](p0)
+}
+
+func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
+	return components.Case[Value](p0, p1)
+}
+
+func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsComponent) *components.EachComponent[Item] {
+	return components.Each[Item](p0, p1)
+}
+
+func Match[Value comparable](p0 Value, p1 ...components.MatchCase[Value]) *components.MatchComponent[Value] {
+	return components.Match[Value](p0, p1...)
 }
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {
