@@ -3,7 +3,8 @@ package site
 // header is the bar at the top of every page: the brand, the sections,
 // search, the colour scheme toggle, the source link and, on small screens,
 // the menu. current is the page it heads; the home page and the missing
-// page pass one with only its source file.
+// page pass one with only its source file. The bar is solid, so what
+// scrolls under it never shows through its links.
 func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	search := searchModal(pages)
 	return Header(
@@ -19,7 +20,7 @@ func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
 var (
 	headerStyle = []ApplyProp{
 		Sticky(), Top(0), Z(30), BorderB(), BorderColor(TokenEdgeFaint),
-		BgColor(TokenSurface), BackdropBlurMd(), Supports(SelectorParam("backdrop-filter:blur(0)"), BgTransparent()),
+		BgColor(TokenSurface),
 	}
 	headerInnerStyle = []ApplyProp{CssFlex(), ItemsCenter(), Gap(4), MaxW(screenWidth), MxAuto(), H(16), Px(4), Md(Px(8))}
 	headerStartStyle = []ApplyProp{CssFlex(), ItemsCenter(), Gap(2), ShrinkBy(Number(0))}
