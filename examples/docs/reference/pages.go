@@ -1,9 +1,6 @@
 package reference
 
-import (
-	"strconv"
-	"strings"
-)
+import "strings"
 
 func init() {
 	Register(DocumentationPage{
@@ -37,16 +34,4 @@ func packageGroup(slug string) string {
 		return "Components"
 	}
 	return "Core packages"
-}
-
-func index() IsComponent {
-	var rows [][]string
-	for _, documented := range packages {
-		rows = append(rows, []string{documented.ImportPath(), strconv.Itoa(documented.Declarations()), documented.Synopsis})
-	}
-	return Content(
-		Headline("Reference"),
-		Lead("Generated from the Go source when the site is built, so it always matches the code."),
-		DataTable([]string{"Package", "Declarations", "Summary"}, rows...),
-	)
 }
