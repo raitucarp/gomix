@@ -2,19 +2,19 @@ package component
 
 func init() {
 	Register(ComponentPage{
-		Name:        "LinkOverlay",
+		Name:        "StretchedLink",
 		Summary:     "Makes a whole card clickable through one real link, while other links inside keep working.",
-		AlsoKnownAs: []string{"LinkBox", "Link area delegation (Open UI)", "Clickable card"},
+		AlsoKnownAs: []string{"LinkOverlay", "LinkBox", "Link area delegation (Open UI)", "Clickable card"},
 		Examples: []Demonstration{
 			Demonstrate("Article card", articleCard),
 			Demonstrate("A list of cards", cardList),
 		},
 		Parts: []AnatomyPart{
-			Anatomy("LinkOverlayBox", "div", "The clickable area, such as a card; Article renders an article."),
-			Anatomy("LinkOverlay", "a", "The link inside the box, usually around its title; it is stretched over the box."),
+			Anatomy("StretchedLinkBox", "div", "The clickable area, such as a card; Article renders an article."),
+			Anatomy("StretchedLink", "a", "The link inside the box, usually around its title; it is stretched over the box."),
 		},
 		Keyboard: []KeyBinding{
-			Keystroke("Tab", "Moves focus to the overlay link, then to other links in the box; the box shows the focus ring."),
+			Keystroke("Tab", "Moves focus to the stretched link, then to other links in the box; the box shows the focus ring."),
 			Keystroke("Enter", "Follows the focused link."),
 		},
 		Accessibility: []string{
@@ -26,9 +26,9 @@ func init() {
 }
 
 func articleCard() IsComponent {
-	return LinkOverlayBox(
+	return StretchedLinkBox(
 		StyledText(Text("Release notes · 5 minute read")).SizeSmall().ToneMuted(),
-		Heading(LinkOverlay(Text("Recipes, palettes and dark mode")).Href("#release")).SizeLarge(),
+		Heading(StretchedLink(Text("Recipes, palettes and dark mode")).Href("#release")).SizeLarge(),
 		StyledText(Text("Every component now draws its colours from Radix scales, in light and dark.")),
 		StyledText(Text("By "), Link(Text("the gomix team")).Href("#team").VariantUnderlined()).SizeSmall(),
 	).Article().Element().Style(
@@ -40,8 +40,8 @@ func articleCard() IsComponent {
 
 func cardList() IsComponent {
 	card := func(title string, summary string, address string) IsElement {
-		return LinkOverlayBox(
-			Heading(LinkOverlay(Text(title)).Href(address)).SizeMedium(),
+		return StretchedLinkBox(
+			Heading(StretchedLink(Text(title)).Href(address)).SizeMedium(),
 			StyledText(Text(summary)).SizeSmall().ToneMuted(),
 		).Element().Style(CssGrid(), Gap(1), CssP(4), Border(), BorderColor(TokenBorder), RoundedLg(), Hover(BorderColor(TokenBorderEmphasized)))
 	}
