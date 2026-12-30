@@ -35,7 +35,7 @@ func choicesAndRanges() IsComponent {
 		Label(HtmlInput().Type(CheckboxInputType).Name("meals").Value("included")).Element().Children(Text(" Meals included")),
 	).Element().Style(CssFlex(), FlexWrap(), Gap(4), Px(4), Py(3), Border(), BorderColor(TokenEdge), RoundedMd())
 
-	passengers := HtmlInput().Type(RangeInputType).Name("passengers").Max(FormMinMaxValue(8)).Value("2").
+	passengers := HtmlInput().Type(RangeInputType).Name("passengers").Min("1").Max("8").Value("2").
 		Element().Id("passengers")
 
 	return Div(

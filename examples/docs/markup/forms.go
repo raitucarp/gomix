@@ -19,7 +19,6 @@ func formsPage() IsComponent {
 		Paragraph("Set an input's Type first. Methods that apply to some types only, such as Checked for checkboxes and Max for numbers and dates, write nothing until the type allows them. The form below sends its values back to this page, which ignores them; a real app points Action at a route of its own."),
 		Example("A sign-up form", signUpForm),
 		Example("Choices and ranges", choicesAndRanges),
-		Note("Known gaps: Form accepts only other forms as constructor children, so add controls with Children on its Element, as the examples do. Label, Legend, Meter and Progress take exactly one child. An input's Step takes whole numbers only."),
 		RelatedLinks(
 			RelatedLink{Title: "Every element, with its attribute methods", Path: "/elements/every-element"},
 			RelatedLink{Title: "How elements work", Path: "/elements/"},

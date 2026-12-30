@@ -16,11 +16,28 @@ func init() {
 				Title:   element.Function,
 				Summary: element.Description,
 				Group:   group.Title,
-				Content: func() IsComponent { return elementPage(group, element) },
+				// The Code button shows the file of the element's example,
+				// not the file that makes every element page.
+				SourceFile: exampleFiles[group.Path],
+				Content:    func() IsComponent { return elementPage(group, element) },
 			})
 			order++
 		}
 	}
+}
+
+// exampleFiles hold the examples of each kind of element, by the path of
+// the kind's page.
+var exampleFiles = map[string]string{
+	"/elements/sections":        "markup/element_examples_sections.go",
+	"/elements/phrasing":        "markup/element_examples_text.go",
+	"/elements/lists":           "markup/element_examples_lists.go",
+	"/elements/forms":           "markup/element_examples_forms.go",
+	"/elements/interactive":     "markup/element_examples_interactive.go",
+	"/elements/media":           "markup/element_examples_media.go",
+	"/elements/tables":          "markup/element_examples_tables.go",
+	"/elements/vector-graphics": "markup/element_examples_vector.go",
+	"/elements/document":        "markup/element_examples_document.go",
 }
 
 // elementPage is one element's page: what it is, how to make it, and
@@ -40,8 +57,16 @@ func elementPage(group catalogueGroup, element catalogueEntry) IsComponent {
 		Lead(element.Description),
 		DataTable([]string{"", ""}, facts...),
 	}
+	if example, found := elementExamples[element.Function]; found {
+		blocks = append(blocks, Subheading("Example"))
+		if codeOnlyElements[element.Function] {
+			blocks = append(blocks, CodeExample(element.Description, example))
+		} else {
+			blocks = append(blocks, ElementExample(element.Description, example))
+		}
+	}
 	probed := probeElement(element.Function, builder)
-	blocks = append(blocks, attributeSection(reference, tag, builder, probed)...)
+	blocks = append(blocks, attributeSection(reference, element.Function, tag, builder, probed)...)
 	blocks = append(blocks,
 		Subheading("Global attributes"),
 		Paragraph("Every element also takes the global attributes: id, class, lang, title, hidden, tabindex, role, aria-* and data-* and the rest. Their methods are on the HtmlElement that Element returns, so call Element after the element's own methods."),
@@ -57,7 +82,7 @@ func elementPage(group catalogueGroup, element catalogueEntry) IsComponent {
 // attributeSection lists an element's own attributes: those the standard
 // gives it, then any other its methods write, then methods that wrote
 // nothing when they were tried.
-func attributeSection(reference elementReference, tag string, builder string, probed []probedMethod) []IsElement {
+func attributeSection(reference elementReference, function string, tag string, builder string, probed []probedMethod) []IsElement {
 	writers := map[string]probedMethod{}
 	for _, method := range probed {
 		for _, attribute := range method.Attributes {
@@ -72,10 +97,10 @@ func attributeSection(reference elementReference, tag string, builder string, pr
 		covered[attribute] = true
 		method, found := writers[attribute]
 		if !found {
-			rows = append(rows, attributeBlock(attribute, describeAttribute(tag, attribute), nil)...)
+			rows = append(rows, attributeBlock(attribute, describeAttribute(tag, attribute), nil, "")...)
 			continue
 		}
-		rows = append(rows, attributeBlock(attribute, describeAttribute(tag, attribute), methodFacts(reference, builder, method))...)
+		rows = append(rows, attributeBlock(attribute, describeAttribute(tag, attribute), methodFacts(reference, builder, method), function+"."+method.Name)...)
 	}
 	var others []string
 	for attribute := range writers {
@@ -85,7 +110,7 @@ func attributeSection(reference elementReference, tag string, builder string, pr
 	}
 	sort.Strings(others)
 	for _, attribute := range others {
-		rows = append(rows, attributeBlock(attribute, describeOther(tag, attribute), methodFacts(reference, builder, writers[attribute]))...)
+		rows = append(rows, attributeBlock(attribute, describeOther(tag, attribute), methodFacts(reference, builder, writers[attribute]), function+"."+writers[attribute].Name)...)
 	}
 	blocks := []IsElement{Subheading("Attributes")}
 	switch {
@@ -94,7 +119,7 @@ func attributeSection(reference elementReference, tag string, builder string, pr
 	case len(rows) == 0:
 		blocks = append(blocks, Paragraph("The HTML standard gives <"+tag+"> no attributes of its own: it takes the global attributes only."))
 	default:
-		blocks = append(blocks, Paragraph("Every attribute the HTML standard gives <"+tag+">, what it does and the method of the builder that writes it. A method that takes a named type lists the constants it has."))
+		blocks = append(blocks, Paragraph("Every attribute the HTML standard gives <"+tag+">, what it does, the method of the builder that writes it, and a call of that method beside the HTML it renders. A method that takes a named type lists the constants it has."))
 		blocks = append(blocks, rows...)
 	}
 	var silent, plain []string
@@ -109,7 +134,13 @@ func attributeSection(reference elementReference, tag string, builder string, pr
 		}
 	}
 	if len(plain) > 0 {
-		blocks = append(blocks, Minor("Other methods"), Paragraph("These methods write no attribute: "+strings.Join(plain, ", ")+"."))
+		blocks = append(blocks, Subheading("Other methods"), Paragraph("These methods of the builder write no attribute."))
+		for _, method := range probed {
+			if len(method.Attributes) == 0 && !covered[strings.ToLower(method.Name)] {
+				blocks = append(blocks, Minor(method.Name), DataTable([]string{"", ""}, []string{"Method", reference.signatureFor(builder, method.Name)}))
+				blocks = append(blocks, methodExampleOf(function+"."+method.Name)...)
+			}
+		}
 	}
 	if len(silent) > 0 {
 		blocks = append(blocks, Note("Known gap: called with a sample value, these methods wrote no attribute: "+strings.Join(silent, ", ")+"."))
@@ -118,12 +149,24 @@ func attributeSection(reference elementReference, tag string, builder string, pr
 }
 
 // attributeBlock shows one attribute: its name as a heading, what it does,
-// and the method that writes it, or how to write it while no method does.
-func attributeBlock(attribute string, description string, facts [][]string) []IsElement {
+// the method that writes it, or how to write it while no method does,
+// and a call of that method with the HTML it renders.
+func attributeBlock(attribute string, description string, facts [][]string, example string) []IsElement {
 	if facts == nil {
 		facts = [][]string{{"Method", "None yet: AddAttribute(\"" + attribute + "\", value)"}}
 	}
-	return []IsElement{Minor(attribute), Paragraph(description), DataTable([]string{"", ""}, facts...)}
+	blocks := []IsElement{Minor(attribute), Paragraph(description), DataTable([]string{"", ""}, facts...)}
+	return append(blocks, methodExampleOf(example)...)
+}
+
+// methodExampleOf shows the example of a method, by Function.Method, or
+// nothing when it has none.
+func methodExampleOf(key string) []IsElement {
+	example, found := methodExamples[key]
+	if !found {
+		return nil
+	}
+	return []IsElement{MethodExample(example.Source, example.Make().Element())}
 }
 
 // methodFacts are the method that writes an attribute, when it applies,

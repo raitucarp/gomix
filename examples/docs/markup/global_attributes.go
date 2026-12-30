@@ -32,10 +32,14 @@ func globalAttributesPage() IsComponent {
 	var blocks []IsElement
 	for _, attribute := range globalAttributes {
 		var facts [][]string
+		example := ""
 		if method, found := writers[attribute]; found {
-			facts = methodFacts(reference, "HtmlElement", method)
+			facts, example = methodFacts(reference, "HtmlElement", method), "HtmlElement."+method.Name
 		}
-		blocks = append(blocks, attributeBlock(attribute, attributeDescriptions[attribute], facts)...)
+		if attribute == "style" {
+			facts = [][]string{{"Method", "Style(utilities ...ApplyProp), which writes classes, not this attribute"}}
+		}
+		blocks = append(blocks, attributeBlock(attribute, attributeDescriptions[attribute], facts, example)...)
 	}
 	return Content(append([]IsElement{
 		Headline("Global attributes"),

@@ -19,7 +19,6 @@ func mediaPage() IsComponent {
 		Paragraph("A static build copies no image files, so the examples below carry their drawings in the address itself: each is an .svg file of this guide, embedded and turned into a data address."),
 		Example("Images and figures", imagesAndFigures),
 		Example("Video and an embedded document", videoAndFrame),
-		Note("Known gap: Img takes one child, which an img cannot have and the constructor ignores; pass nil."),
 		RelatedLinks(
 			RelatedLink{Title: "Every element, with its attribute methods", Path: "/elements/every-element"},
 			RelatedLink{Title: "How elements work", Path: "/elements/"},

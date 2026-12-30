@@ -3,13 +3,13 @@ package markup
 func imagesAndFigures() IsComponent {
 	return Div(
 		Figure(
-			Img(nil).Src(harbourDayImage).Alt("A lighthouse at the end of a harbour wall").Width(320).Height(180).Loading(LoadingLazy),
+			Img().Src(harbourDayImage).Alt("A lighthouse at the end of a harbour wall").Width(320).Height(180).Loading(LoadingLazy),
 			FigCaption(Text("Img, with its size and lazy loading")),
 		),
 		Figure(
 			Picture(
 				Source().Media("(prefers-color-scheme: dark)").SrcSet(harbourNightImage),
-				Img(nil).Src(harbourDayImage).Alt("The harbour, by night when the page is dark").Width(320).Height(180),
+				Img().Src(harbourDayImage).Alt("The harbour, by night when the page is dark").Width(320).Height(180),
 			),
 			FigCaption(Text("Picture: the night drawing in dark mode")),
 		),
