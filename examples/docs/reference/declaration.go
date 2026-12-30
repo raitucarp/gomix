@@ -14,7 +14,7 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(id))
 	}
 	head.Children(
-		Span(Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
+		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().Aria("hidden", "true").Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
 		A(Text(item.File)).Href(itemSource(documented, item)).Element().
 			Title("Read the source").Style(sourceStyle...),
 	)
@@ -93,8 +93,9 @@ var (
 	declarationHeadStyle    = []ApplyProp{CssFlex(), ItemsBaseline(), Gap(3), FlexWrap()}
 	declarationHeadingStyle = []ApplyProp{M(0), ScrollMt(24), TextBase(), FontSemibold(), FontMono(), MinW(0), WrapBreakWord()}
 	declarationNameStyle    = []ApplyProp{TextColor(TokenInk), NoUnderline(), Hover(TextColor(TokenPaletteInk))}
+	kindIconStyle           = []ApplyProp{CssFlex()}
 	kindStyle               = []ApplyProp{
-		Px(1.5), Py(0.5), RoundedMd(), FontMono(), TextXs(), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft),
+		InlineFlex(), ItemsCenter(), Gap(1), SelfCenter(), Px(1.5), Py(0.5), RoundedMd(), FontMono(), TextXs(), TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft),
 	}
 	sourceStyle = []ApplyProp{
 		MlAuto(), FontMono(), TextXs(), TextColor(TokenInkFaint), NoUnderline(), Hover(TextColor(TokenPaletteInk), Underline()),

@@ -34,12 +34,15 @@ func packageCard(documented ReferencePackage) *HtmlElement {
 	if group, rest, found := strings.Cut(name, "/"); found && group != "" {
 		name = rest
 	}
-	card := A(
-		Span(Text(name)).Element().Style(cardNameStyle...),
+	facts := Span().Element().Style(cardFactsStyle...)
+	for _, fact := range packageFacts(documented) {
+		facts.Children(factChip(fact, cardFactStyle))
+	}
+	return A(
+		Span(packageTile(documented, cardTileStyle), Span(Text(name)).Element().Style(cardNameStyle...)).Element().Style(cardHeadStyle...),
 		Span(Text(summary(documented))).Element().Style(cardSummaryStyle...),
-		Span(Text(strings.Join(packageFacts(documented), " · "))).Element().Style(cardFactsStyle...),
+		facts,
 	).Href("/reference/" + documented.Slug() + "/").Element().Style(cardStyle...)
-	return card
 }
 
 var (
@@ -49,7 +52,13 @@ var (
 		NoUnderline(), TransitionColors(), Hover(BorderColor(TokenPaletteEdge), BgColor(TokenSurfaceSoft)),
 		FocusVisible(OutlineSolid(), Outline(ValuePx(2)), OutlineOffset(ValuePx(2)), OutlineColor(TokenHalo)),
 	}
-	cardNameStyle    = []ApplyProp{FontMono(), FontSemibold(), TextColor(TokenInk), WrapBreakWord()}
+	cardHeadStyle = []ApplyProp{CssFlex(), ItemsCenter(), Gap(3)}
+	cardTileStyle = []ApplyProp{
+		CssFlex(), FlexNone(), ItemsCenter(), JustifyCenter(), W(9), H(9), RoundedLg(),
+		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft),
+	}
+	cardNameStyle    = []ApplyProp{MinW(0), FontMono(), FontSemibold(), TextColor(TokenInk), WrapBreakWord()}
 	cardSummaryStyle = []ApplyProp{TextSm(), TextColor(TokenInkSoft), Leading(6), LineClamp(3)}
-	cardFactsStyle   = []ApplyProp{MtAuto(), Pt(1), TextXs(), TextColor(TokenInkFaint), TabularNums()}
+	cardFactsStyle   = []ApplyProp{CssFlex(), FlexWrap(), GapX(3), GapY(1), MtAuto(), Pt(2)}
+	cardFactStyle    = []ApplyProp{InlineFlex(), ItemsCenter(), Gap(1), TextXs(), TextColor(TokenInkSoft), TabularNums()}
 )

@@ -18,6 +18,7 @@ func init() {
 			Slug:    documented.Slug(),
 			Title:   documented.Slug(),
 			Summary: summary(documented),
+			Icon:    PackageIcon(documented.Path),
 			Content: func() IsComponent { return packagePage(documented) },
 		})
 	}
