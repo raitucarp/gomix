@@ -20,14 +20,14 @@ func overview() IsComponent {
 		DataTable(
 			[]string{"Addon", "Module", "What it does"},
 			[]string{"Alpine.js", "addons/alpinejs", "Reactive state and behaviour written as HTML attributes."},
-			[]string{"htmx", "addons/htmx (in the gomix module)", "Fetch HTML from the server and swap it into the page."},
+			[]string{"htmx", "addons/htmx (in the gomix module)", "Fetch HTML from the server and swap it into the page, with every attribute typed."},
 			[]string{"hyperscript", "addons/hyperscript (in the gomix module)", "Event handlers written as English-like scripts."},
 			[]string{"Google Fonts", "addons/google-fonts", "Load any of 1,899 font families and apply them as styles."},
 			[]string{"modern-normalize", "addons/modern-normalize (in the gomix module)", "Even out browser defaults before any other style."},
 		),
 		pageLinks(
-			pageLink{"Alpine.js: directives, data objects and stores", "/addons/alpinejs"},
-			pageLink{"htmx: requests, targets and fragments", "/addons/htmx"},
+			pageLink{"Alpine.js: directives, data objects, stores and plugins", "/addons/alpinejs"},
+			pageLink{"htmx: requests, targets, swaps, triggers and fragments", "/addons/htmx"},
 			pageLink{"hyperscript: event handlers", "/addons/hyperscript"},
 			pageLink{"Google Fonts: loading, styles and the catalogue", "/addons/google-fonts"},
 			pageLink{"modern-normalize: the reset stylesheet", "/addons/modern-normalize"},
@@ -38,7 +38,7 @@ func overview() IsComponent {
 		Paragraph("Include each addon in your package's alias file, so you write AlpineCore and HtmxAddon without package names. The alias tool prefixes each addon's names: Alpine, Htmx, HyperScript, GoogleFont and ModernNormalize."),
 		CodeSample(aliasIncludeSnippet),
 		Subheading("One page only"),
-		Paragraph("WebAddons loads an addon on every page. When one page alone needs a library, load it from that page's content with a script or link element instead. The htmx and Google Fonts pages of this site do that."),
+		Paragraph("WebAddons loads an addon on every page. When one page alone needs a library, load it from that page's content with a script or link element instead. The htmx, hyperscript, Google Fonts and Alpine plugin examples of this site do that."),
 		CodeSample(pageScriptSnippet),
 		Note("This site installs modern-normalize and Alpine.js for every page; the components need Alpine.js."),
 	)

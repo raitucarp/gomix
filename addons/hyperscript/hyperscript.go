@@ -13,7 +13,3 @@ func HyperScript(script string) *hs {
 func (h *hs) String() string {
 	return h.script
 }
-
-func Addon() {
-
-}
