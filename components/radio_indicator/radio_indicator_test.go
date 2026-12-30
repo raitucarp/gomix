@@ -76,3 +76,14 @@ func TestCirclesUseAValidRadius(t *testing.T) {
 		t.Errorf("expected a 50%% radius:\n%s", css)
 	}
 }
+
+// TestSizesAreFixed checks that no size is a share of the parent: an
+// indicator is a small fixed box, so a width in percent stretches it
+// across, or far past, whatever holds it.
+func TestSizesAreFixed(t *testing.T) {
+	for _, rule := range recipe.CSS(ThemeDefault) {
+		if strings.Contains(rule, "data-size") && strings.Contains(rule, "100%") {
+			t.Errorf("a size is a share of the parent: %s", rule)
+		}
+	}
+}

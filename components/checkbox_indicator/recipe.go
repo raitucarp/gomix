@@ -38,7 +38,7 @@ var recipe = NewRecipe("checkbox-indicator",
 	RecipeVariant(keyFilled, "true", RootStyle(BgColor(TokenSurface))),
 
 	RecipeVariant(KeySize, string(SizeXs), RootStyle(W(3), H(3), TextSizeBy(Rem(0.625)))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(SizeFraction(3.5), TextXs())),
+	RecipeVariant(KeySize, string(SizeSm), RootStyle(W(3.5), H(3.5), TextXs())),
 	RecipeVariant(KeySize, string(SizeMd), RootStyle(W(4), H(4), TextSizeBy(Rem(0.875)))),
 	RecipeVariant(KeySize, string(SizeLg), RootStyle(W(5), H(5), TextBase())),
 
