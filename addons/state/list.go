@@ -6,9 +6,9 @@ type ListValue[Item any] struct {
 	place
 }
 
-// List declares a list called name, starting empty.
-func List[Item any](name string) *ListValue[Item] {
-	return &ListValue[Item]{place: newPlace(name)}
+// List declares a list, starting empty.
+func List[Item any]() *ListValue[Item] {
+	return &ListValue[Item]{place: newPlace("List")}
 }
 
 // AcrossPage puts the list in the page-wide store.

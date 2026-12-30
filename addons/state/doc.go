@@ -3,20 +3,22 @@
 //
 // # Values
 //
-// A value has a name, a kind and a starting value. Each kind allows only
-// the changes that make sense for it, so the compiler stops a number from
+// A value has a kind and a starting value. Each kind allows only the
+// changes that make sense for it, so the compiler stops a number from
 // being toggled:
 //
-//	count := Number("count", 0)
-//	open := Flag("open", false)
-//	name := Text("name", "")
-//	cart := List[Item]("cart")
+//	count := Number(0)
+//	open := Flag(false)
+//	name := Text("Ada Lovelace")
+//	cart := List[Item]()
 //
-// A value belongs to the component that holds it, and everything inside
-// that component shares it. AcrossPage puts it in the page-wide store
-// instead, shared by the whole page and kept as the router swaps pages:
+// A value is a Go variable, and the page refers to it by a name made for
+// it, so no name is typed in two places. It belongs to the component that
+// holds it, and everything inside that component shares it. AcrossPage
+// puts it in the page-wide store instead, shared by the whole page and
+// kept as the router swaps pages:
 //
-//	theme := Text("theme", "light").AcrossPage()
+//	theme := Text("light").AcrossPage()
 //
 // # Reactions
 //
@@ -34,6 +36,11 @@
 // Follows runs changes again whenever what they read changes, OnChange
 // runs them when one value changes, Binds keeps a form control and a value
 // in step both ways, and OnStart runs changes once, as the element starts.
+//
+// Events, elements and attributes are Go values too: Event declares an
+// event of the page's own for Send and On, Element points a command at a
+// component, and SetAttribute takes an Attribute constant such as
+// AriaExpanded.
 //
 // Addon loads hyperscript and starts the reactions of content the router
 // swaps in.

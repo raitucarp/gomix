@@ -8,9 +8,9 @@ type NumberValue struct {
 	initial float64
 }
 
-// Number declares a number called name, starting at initial.
-func Number(name string, initial float64) *NumberValue {
-	return &NumberValue{place: newPlace(name), initial: initial}
+// Number declares a number, starting at initial.
+func Number(initial float64) *NumberValue {
+	return &NumberValue{place: newPlace("Number"), initial: initial}
 }
 
 // AcrossPage puts the number in the page-wide store.

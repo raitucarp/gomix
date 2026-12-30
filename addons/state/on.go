@@ -3,8 +3,8 @@ package state
 import "github.com/raitucarp/gomix/addons/hyperscript"
 
 // On makes changes each time event happens on the component.
-func (reactions *Reactions) On(event hyperscript.HtmlEvent, changes ...Change) *Reactions {
-	return reactions.block("on "+string(event), changes)
+func (reactions *Reactions) On(event Trigger, changes ...Change) *Reactions {
+	return reactions.block("on "+event.Name(), changes)
 }
 
 // OnClick makes changes each time the component is clicked.

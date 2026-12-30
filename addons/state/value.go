@@ -22,9 +22,9 @@ type place struct {
 	pageWide bool
 }
 
-func newPlace(name string) place {
-	checkName(name)
-	return place{name: name}
+// newPlace gives a value of kind a place of its own.
+func newPlace(kind string) place {
+	return place{name: generatedName(kind)}
 }
 
 // expression reads the value: ^name on the component that holds it, and
