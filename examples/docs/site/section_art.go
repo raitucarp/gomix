@@ -1,7 +1,7 @@
 package site
 
-// sectionIcon is the icon that stands for a section until its
-// illustration is drawn.
+// sectionIcon is the icon that stands for a section on a card whose page
+// has no picture.
 func sectionIcon(section SiteSection) IsComponent {
 	switch section {
 	case GettingStarted:
