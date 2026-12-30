@@ -40,7 +40,9 @@ func TestConditionalTokens(t *testing.T) {
 	css := th.RawCSS()
 	for _, want := range []string{
 		":root{--surface:white}",
-		"@media (prefers-color-scheme: dark){:root{--surface:black}@keyframes glow{to{opacity:1}}}",
+		"@media (prefers-color-scheme: dark){:root:not([data-color-scheme=light]){--surface:black}}",
+		":root[data-color-scheme=dark]{--surface:black}",
+		"@media (prefers-color-scheme: dark){@keyframes glow{to{opacity:1}}}",
 		"@supports (color: oklch(0 0 0)){:root{--accent:oklch(70% .1 200)}}",
 	} {
 		if !strings.Contains(css, want) {
