@@ -19,6 +19,9 @@ type Fragment struct {
 	component fragmentComponent
 	// theme styles the components the fragment renders; it is the app's.
 	theme *theme.Theme
+	// staticGenerationPaths are the addresses a static site holds the
+	// fragment at, for a path with variables.
+	staticGenerationPaths []string
 
 	request  *http.Request
 	response http.ResponseWriter

@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/gorilla/mux"
@@ -297,35 +296,15 @@ func (app *Application) generateSSG() {
 				r.ServeHTTP(w, req)
 
 				if w.Result().StatusCode == http.StatusOK {
-					// create directory
-					dirPath := filepath.Join(app.static, pathStr)
-
-					// ensure it ends with html file
-					if !strings.HasSuffix(dirPath, ".html") {
-						if err := os.MkdirAll(dirPath, 0755); err != nil {
-							log.Printf("Failed to create directory %s: %v\n", dirPath, err)
-							continue
-						}
-						dirPath = filepath.Join(dirPath, "index.html")
-					} else {
-						if err := os.MkdirAll(filepath.Dir(dirPath), 0755); err != nil {
-							log.Printf("Failed to create directory %s: %v\n", filepath.Dir(dirPath), err)
-							continue
-						}
-					}
-
-					err := os.WriteFile(dirPath, w.Body.Bytes(), 0644)
-					if err != nil {
-						log.Printf("Failed to write file %s: %v\n", dirPath, err)
-					} else {
-						log.Printf("Generated: %s\n", dirPath)
-					}
+					app.writeGenerated(pathStr, w.Body.Bytes())
 				} else {
 					log.Printf("Failed to generate path: %s, Status Code: %d\n", pathStr, w.Result().StatusCode)
 				}
 			}
 		}
 	}
+
+	app.generateFragments(r)
 
 	// generate 404
 	req := httptest.NewRequest("GET", "/404", nil)
