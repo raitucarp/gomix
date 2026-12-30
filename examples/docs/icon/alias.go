@@ -3264,6 +3264,7 @@ var (
 	Declarations                                        = site.Declarations
 	Demonstrate                                         = site.Demonstrate
 	ElementExample                                      = site.ElementExample
+	ElementTable                                        = site.ElementTable
 	Elements                                            = site.Elements
 	Example                                             = site.Example
 	ExternalLink                                        = site.ExternalLink
