@@ -137,6 +137,18 @@ func (r *Recipe) Name() string { return r.name }
 // Keys returns the variant keys the recipe uses, in declaration order.
 func (r *Recipe) Keys() []VariantKey { return slices.Clone(r.keys) }
 
+// Values returns the values a recipe styles for a variant key, in the
+// order they were declared, each once.
+func (r *Recipe) Values(key VariantKey) []string {
+	var values []string
+	for _, variant := range r.variants {
+		if variant.key == key && !slices.Contains(values, variant.value) {
+			values = append(values, variant.value)
+		}
+	}
+	return values
+}
+
 // Default returns the default value of a variant key, or "".
 func (r *Recipe) Default(key VariantKey) string { return r.defaults[key] }
 
