@@ -6,12 +6,14 @@ type settings struct {
 	dark                  StyleName
 	lineNumbers           bool
 	transparentBackground bool
+	tabSize               int
 }
 
 // defaults are the settings an addon starts from: Catppuccin's Latte style
-// in light mode and its Mocha style in dark mode.
+// in light mode and its Mocha style in dark mode, and tabs four spaces
+// wide.
 func defaults() settings {
-	return settings{light: StyleCatppuccinLatte, dark: StyleCatppuccinMocha}
+	return settings{light: StyleCatppuccinLatte, dark: StyleCatppuccinMocha, tabSize: 4}
 }
 
 // Option changes how the addon highlights.
@@ -42,4 +44,9 @@ func LineNumbers() Option {
 // block instead of painting the style's own.
 func TransparentBackground() Option {
 	return func(s *settings) { s.transparentBackground = true }
+}
+
+// TabSize sets how many spaces wide a tab shows; four unless set.
+func TabSize(spaces int) Option {
+	return func(s *settings) { s.tabSize = spaces }
 }
