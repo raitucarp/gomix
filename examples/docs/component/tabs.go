@@ -50,25 +50,25 @@ func basicTabs() IsComponent {
 }
 
 func tabsVariants() IsComponent {
-	return Div(
-		settings("line-tabs").VariantLine(),
-		settings("subtle-tabs").VariantSubtle(),
-		settings("enclosed-tabs").VariantEnclosed(),
-		settings("outline-tabs").VariantOutline(),
-		settings("plain-tabs").VariantPlain(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		SettingsTabs("line-tabs").VariantLine(),
+		SettingsTabs("subtle-tabs").VariantSubtle(),
+		SettingsTabs("enclosed-tabs").VariantEnclosed(),
+		SettingsTabs("outline-tabs").VariantOutline(),
+		SettingsTabs("plain-tabs").VariantPlain(),
+	).Gap(8)
 }
 
 func tabsSizes() IsComponent {
-	return Div(
-		settings("small-tabs").SizeSmall(),
-		settings("medium-tabs").SizeMedium(),
-		settings("large-tabs").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		SettingsTabs("small-tabs").SizeSmall(),
+		SettingsTabs("medium-tabs").SizeMedium(),
+		SettingsTabs("large-tabs").SizeLarge(),
+	).Gap(8)
 }
 
 func indicatorTabs() IsComponent {
-	return Div(
+	return Stack(
 		Tabs(
 			TabsList(
 				TabsTrigger("overview", Text("Overview")),
@@ -89,11 +89,11 @@ func indicatorTabs() IsComponent {
 			TabsContent("activity", Text("No activity this week.")),
 			TabsContent("settings", Text("Notifications are on.")),
 		).ID("enclosed-indicator-tabs").VariantEnclosed(),
-	).Element().Style(CssGrid(), Gap(8))
+	).Gap(8)
 }
 
 func fittedTabs() IsComponent {
-	return settings("fitted-tabs").Fitted().VariantEnclosed()
+	return SettingsTabs("fitted-tabs").Fitted().VariantEnclosed()
 }
 
 func verticalTabs() IsComponent {
@@ -125,16 +125,16 @@ func disabledTab() IsComponent {
 }
 
 func tabsPalettes() IsComponent {
-	return Div(
-		settings("blue-tabs").PaletteBlue(),
-		settings("green-tabs").VariantSubtle().PaletteGreen(),
-		settings("pink-tabs").VariantEnclosed().PalettePink(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		SettingsTabs("blue-tabs").PaletteBlue(),
+		SettingsTabs("green-tabs").VariantSubtle().PaletteGreen(),
+		SettingsTabs("pink-tabs").VariantEnclosed().PalettePink(),
+	).Gap(8)
 }
 
-// settings is the tabs the examples above restyle; each copy on a page
+// SettingsTabs is the tabs the examples above restyle; each copy on a page
 // needs its own id.
-func settings(id string) *TabsRootComponent {
+func SettingsTabs(id string) *TabsRootComponent {
 	return Tabs(
 		TabsList(
 			TabsTrigger("profile", Text("Profile")),

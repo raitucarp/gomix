@@ -41,52 +41,53 @@ func basicCheckbox() IsComponent {
 }
 
 func checkboxVariants() IsComponent {
-	return Div(
+	return Wrap(
 		Checkbox(Text("Solid")).VariantSolid().Checked(),
 		Checkbox(Text("Outline")).VariantOutline().Checked(),
 		Checkbox(Text("Subtle")).VariantSubtle().Checked(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func checkboxSizes() IsComponent {
-	return Div(
+	return Wrap(
 		Checkbox(Text("Extra small")).SizeExtraSmall().Checked(),
 		Checkbox(Text("Small")).SizeSmall().Checked(),
 		Checkbox(Text("Medium")).SizeMedium().Checked(),
 		Checkbox(Text("Large")).SizeLarge().Checked(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).Gap(6).AlignCenter()
 }
 
 func indeterminateCheckbox() IsComponent {
-	return Div(
+	return Stack(
 		Checkbox(Text("All fruit")).Indeterminate(),
-		Div(
+		Stack(
 			Checkbox(Text("Apples")).Name("fruit").Value("apples").Checked(),
 			Checkbox(Text("Pears")).Name("fruit").Value("pears"),
-		).Element().Style(CssGrid(), Gap(2), Ps(6)),
-	).Element().Style(CssGrid(), Gap(2))
+		).Gap(2).Component().Ps(6),
+	).Gap(2)
 }
 
 func checkboxStates() IsComponent {
-	return Div(
+	return Stack(
 		Checkbox(Text("Required")).Required(),
 		Checkbox(Text("Invalid")).Invalid(),
 		Checkbox(Text("Read-only")).ReadOnly().Checked(),
 		Checkbox(Text("Disabled")).Disabled(),
 		Checkbox(Text("Disabled and checked")).Disabled().Checked(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func checkboxPalettes() IsComponent {
-	return Div(
+	return Wrap(
 		Checkbox(Text("Blue")).PaletteBlue().Checked(),
 		Checkbox(Text("Green")).PaletteGreen().Checked(),
 		Checkbox(Text("Orange")).PaletteOrange().Checked(),
 		Checkbox(Text("Pink")).PalettePink().Checked(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
-func pizzaToppings() *CheckboxGroupComponent {
+// PizzaToppings is the checkbox group the group examples share.
+func PizzaToppings() *CheckboxGroupComponent {
 	return CheckboxGroup(
 		Checkbox(Text("Mozzarella")).Value("mozzarella"),
 		Checkbox(Text("Mushrooms")).Value("mushrooms"),
@@ -99,10 +100,10 @@ func checkboxGroup() IsComponent {
 	return Fieldset(
 		FieldsetLegend(Text("Toppings")),
 		FieldsetHelperText(Text("Pick as many as you like.")),
-		FieldsetContent(pizzaToppings()),
+		FieldsetContent(PizzaToppings()),
 	)
 }
 
 func horizontalCheckboxGroup() IsComponent {
-	return pizzaToppings().OrientationHorizontal().VariantOutline().PaletteGreen()
+	return PizzaToppings().OrientationHorizontal().VariantOutline().PaletteGreen()
 }

@@ -34,19 +34,19 @@ func labelledMeter() IsComponent {
 }
 
 func meterRanges() IsComponent {
-	return Div(
+	return Stack(
 		Meter(MeterLabel(Text("Good")), MeterValueText()).Value(20).Low(60).High(85).Optimum(10),
 		Meter(MeterLabel(Text("Getting full")), MeterValueText()).Value(70).Low(60).High(85).Optimum(10),
 		Meter(MeterLabel(Text("Almost full")), MeterValueText()).Value(95).Low(60).High(85).Optimum(10),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func meterSizes() IsComponent {
-	return Div(
+	return Stack(
 		Meter().Value(40).SizeSmall().AriaLabel("Small"),
 		Meter().Value(60).SizeMedium().AriaLabel("Medium"),
 		Meter().Value(80).SizeLarge().AriaLabel("Large"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func customMeter() IsComponent {

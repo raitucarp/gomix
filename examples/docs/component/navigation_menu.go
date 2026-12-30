@@ -63,23 +63,23 @@ func basicNavigationMenu() IsComponent {
 }
 
 func viewportNavigationMenu() IsComponent {
-	return siteMenu().ID("viewport-menu").Viewport()
+	return SiteNavigationMenu().ID("viewport-menu").Viewport()
 }
 
 func navigationMenuVariants() IsComponent {
-	return Div(
-		siteMenu().ID("subtle-menu").VariantSubtle(),
-		siteMenu().ID("solid-menu").VariantSolid(),
-		siteMenu().ID("plain-menu").VariantPlain(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		SiteNavigationMenu().ID("subtle-menu").VariantSubtle(),
+		SiteNavigationMenu().ID("solid-menu").VariantSolid(),
+		SiteNavigationMenu().ID("plain-menu").VariantPlain(),
+	).Gap(6)
 }
 
 func navigationMenuSizes() IsComponent {
-	return Div(
-		siteMenu().ID("small-menu").SizeSmall(),
-		siteMenu().ID("medium-menu").SizeMedium(),
-		siteMenu().ID("large-menu").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		SiteNavigationMenu().ID("small-menu").SizeSmall(),
+		SiteNavigationMenu().ID("medium-menu").SizeMedium(),
+		SiteNavigationMenu().ID("large-menu").SizeLarge(),
+	).Gap(6)
 }
 
 func verticalNavigationMenu() IsComponent {
@@ -99,12 +99,12 @@ func verticalNavigationMenu() IsComponent {
 }
 
 func clickNavigationMenu() IsComponent {
-	return siteMenu().ID("click-menu").OpenOnClick().Delays(0, 500*time.Millisecond)
+	return SiteNavigationMenu().ID("click-menu").OpenOnClick().Delays(0, 500*time.Millisecond)
 }
 
 // siteMenu is the navigation menu the examples above restyle; each copy on
 // a page needs its own id.
-func siteMenu() *NavigationMenuRootComponent {
+func SiteNavigationMenu() *NavigationMenuRootComponent {
 	return NavigationMenu(
 		NavigationMenuItem("products",
 			NavigationMenuTrigger(Text("Products")),

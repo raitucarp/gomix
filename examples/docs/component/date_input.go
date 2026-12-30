@@ -50,35 +50,35 @@ func segmentedDateInput() IsComponent {
 }
 
 func dateInputOrders() IsComponent {
-	return Div(
+	return Wrap(
 		DateInput("order-united-states").Label("Month, day, year").OrderMonthDayYear(),
 		DateInput("order-europe").Label("Day, month, year").OrderDayMonthYear().Separator("."),
 		DateInput("order-iso").Label("Year, month, day").OrderYearMonthDay().Separator("-"),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func dateInputStates() IsComponent {
-	return Div(
+	return Wrap(
 		DateInput("state-required").Label("Required").Segmented().Required(),
 		DateInput("state-invalid").Label("Invalid").Segmented().Invalid(),
 		DateInput("state-read-only").Label("Read only").Segmented().ReadOnly().DefaultValue(time.Date(2026, time.March, 5, 0, 0, 0, 0, time.UTC)),
 		DateInput("state-disabled").Label("Disabled").Segmented().Disabled(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func dateInputVariants() IsComponent {
-	return Div(
+	return Wrap(
 		DateInput("variant-outline").Label("Outline").Segmented().VariantOutline(),
 		DateInput("variant-subtle").Label("Subtle").Segmented().VariantSubtle(),
 		DateInput("variant-flushed").Label("Flushed").Segmented().VariantFlushed(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func dateInputSizes() IsComponent {
-	return Div(
+	return Wrap(
 		DateInput("size-extra-small").Label("Extra small").Segmented().SizeExtraSmall(),
 		DateInput("size-small").Label("Small").Segmented().SizeSmall(),
 		DateInput("size-medium").Label("Medium").Segmented().SizeMedium(),
 		DateInput("size-large").Label("Large").Segmented().SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsEnd(), Gap(6))
+	).AlignEnd().Gap(6)
 }

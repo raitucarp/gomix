@@ -6,8 +6,8 @@ func init() {
 		Summary:     "A field for a number, with buttons and keys to step it up and down, limits and locale-aware formatting.",
 		AlsoKnownAs: []string{"Spin button", "Stepper", "Numeric input"},
 		Examples: []Demonstration{
-			Demonstrate("Basic", basicNumberInput),
 			Demonstrate("Limits and steps", limitedNumberInput),
+			Demonstrate("Basic", basicNumberInput),
 			Demonstrate("Currency", currencyNumberInput),
 			Demonstrate("Percent and units", formattedNumberInputs),
 			Demonstrate("Stepper layout", stepperNumberInput),
@@ -39,10 +39,10 @@ func init() {
 }
 
 func basicNumberInput() IsComponent {
-	return Div(
-		Label(Text("Guests")).For("guests"),
-		NumberInput().Id("guests").Name("guests").DefaultValue(2),
-	).Element().Style(CssGrid(), Gap(2), MaxWXs())
+	return Field(
+		FieldLabel(Text("Guests")),
+		NumberInput().Name("guests").DefaultValue(2),
+	).Id("guests").Component().MaxWXs()
 }
 
 func limitedNumberInput() IsComponent {
@@ -50,17 +50,17 @@ func limitedNumberInput() IsComponent {
 }
 
 func currencyNumberInput() IsComponent {
-	return Div(
+	return Stack(
 		NumberInput().Name("price").DefaultValue(1299.5).Currency("USD").Step(0.5),
 		NumberInput().Name("preis").DefaultValue(1299.5).Currency("EUR").Locale("de-DE").Step(0.5),
-	).Element().Style(CssGrid(), Gap(4), MaxWXs())
+	).Gap(4).Component().MaxWXs()
 }
 
 func formattedNumberInputs() IsComponent {
-	return Div(
+	return Stack(
 		NumberInput().Name("discount").DefaultValue(0.15).Percent().Step(0.05).Minimum(0).Maximum(1),
 		NumberInput().Name("distance").DefaultValue(12.5).Unit("kilometer").FractionDigits(1, 1).Step(0.5),
-	).Element().Style(CssGrid(), Gap(4), MaxWXs())
+	).Gap(4).Component().MaxWXs()
 }
 
 func stepperNumberInput() IsComponent {
@@ -68,26 +68,26 @@ func stepperNumberInput() IsComponent {
 }
 
 func numberInputVariants() IsComponent {
-	return Div(
+	return Stack(
 		NumberInput().Placeholder("Outline").VariantOutline(),
 		NumberInput().Placeholder("Subtle").VariantSubtle(),
 		NumberInput().Placeholder("Flushed").VariantFlushed(),
-	).Element().Style(CssGrid(), Gap(4), MaxWXs())
+	).Gap(4).Component().MaxWXs()
 }
 
 func numberInputSizes() IsComponent {
-	return Div(
+	return Stack(
 		NumberInput().DefaultValue(1).SizeExtraSmall(),
 		NumberInput().DefaultValue(2).SizeSmall(),
 		NumberInput().DefaultValue(3).SizeMedium(),
 		NumberInput().DefaultValue(4).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4), MaxWXs())
+	).Gap(4).Component().MaxWXs()
 }
 
 func numberInputStates() IsComponent {
-	return Div(
+	return Stack(
 		NumberInput().DefaultValue(120).Maximum(100).Invalid(),
 		NumberInput().DefaultValue(5).Disabled(),
 		NumberInput().DefaultValue(5).ReadOnly(),
-	).Element().Style(CssGrid(), Gap(4), MaxWXs())
+	).Gap(4).Component().MaxWXs()
 }

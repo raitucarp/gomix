@@ -41,27 +41,27 @@ func basicSegmentedControl() IsComponent {
 }
 
 func themeSegmentedControl() IsComponent {
-	return Div(
-		Span(Text("Appearance")),
+	return HStack(
+		StyledText(Text("Appearance")).AsSpan().SizeSm(),
 		SegmentedControl(
 			SegmentedControlItem("light", Text("Light")),
 			SegmentedControlItem("dark", Text("Dark")),
 			SegmentedControlItem("system", Text("System")),
 		).Name("theme").Label("Appearance").DefaultValue("system").SizeSmall(),
-	).Element().Style(CssFlex(), ItemsCenter(), JustifyBetween(), Gap(4), MaxWMd(), TextSm())
+	).JustifyBetween().Gap(4).Component().MaxWMd()
 }
 
 func segmentedControlSizes() IsComponent {
-	return Div(
-		viewSwitch().SizeExtraSmall(),
-		viewSwitch().SizeSmall(),
-		viewSwitch().SizeMedium(),
-		viewSwitch().SizeLarge(),
-	).Element().Style(CssGrid(), JustifyItemsStart(), Gap(4))
+	return Stack(
+		ViewSegmentedControl().SizeExtraSmall(),
+		ViewSegmentedControl().SizeSmall(),
+		ViewSegmentedControl().SizeMedium(),
+		ViewSegmentedControl().SizeLarge(),
+	).AlignStart().Gap(4)
 }
 
 func verticalSegmentedControl() IsComponent {
-	return viewSwitch().OrientationVertical()
+	return ViewSegmentedControl().OrientationVertical()
 }
 
 func disabledSegmentedControlItem() IsComponent {
@@ -73,11 +73,12 @@ func disabledSegmentedControlItem() IsComponent {
 }
 
 func disabledSegmentedControl() IsComponent {
-	return viewSwitch().Disabled()
+	return ViewSegmentedControl().Disabled()
 }
 
-// viewSwitch is the segmented control the examples above restyle.
-func viewSwitch() *SegmentedControlRootComponent {
+// ViewSegmentedControl is the segmented control the examples above
+// restyle.
+func ViewSegmentedControl() *SegmentedControlRootComponent {
 	return SegmentedControl(
 		SegmentedControlItem("preview", Text("Preview")),
 		SegmentedControlItem("code", Text("Code")),

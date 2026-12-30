@@ -62,11 +62,11 @@ func swatchColorPicker() IsComponent {
 }
 
 func colorPickerFormats() IsComponent {
-	return Div(
+	return Wrap(
 		ColorPicker().Label("Hex").DefaultValue("#0ea5e9cc"),
 		ColorPicker().Label("RGB").DefaultValue("rgb(14 165 233 / 0.8)").FormatRgb(),
 		ColorPicker().Label("HSL").DefaultValue("hsl(199 89% 48%)").FormatHsl(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func opaqueColorPicker() IsComponent {
@@ -74,10 +74,10 @@ func opaqueColorPicker() IsComponent {
 }
 
 func colorPickerSizes() IsComponent {
-	return Div(
+	return Wrap(
 		ColorPicker().Label("Small").DefaultValue("#a855f7").Inline().SizeSmall(),
 		ColorPicker().Label("Large").DefaultValue("#a855f7").Inline().SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsStart(), Gap(6))
+	).Gap(6).AlignStart()
 }
 
 func disabledColorPicker() IsComponent {

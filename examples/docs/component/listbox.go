@@ -82,24 +82,24 @@ func gridListbox() IsComponent {
 }
 
 func listboxVariants() IsComponent {
-	return Div(
-		fruitListbox("subtle").VariantSubtle(),
-		fruitListbox("solid").VariantSolid(),
-		fruitListbox("plain").VariantPlain(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		FruitListbox("subtle").VariantSubtle(),
+		FruitListbox("solid").VariantSolid(),
+		FruitListbox("plain").VariantPlain(),
+	).Columns(3).Gap(6)
 }
 
 func listboxSizes() IsComponent {
-	return Div(
-		fruitListbox("small").SizeSmall(),
-		fruitListbox("medium").SizeMedium(),
-		fruitListbox("large").SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		FruitListbox("small").SizeSmall(),
+		FruitListbox("medium").SizeMedium(),
+		FruitListbox("large").SizeLarge(),
+	).Columns(3).Gap(6)
 }
 
-// fruitListbox is the listbox the examples above restyle; name keeps each one's
+// FruitListbox is the listbox the examples above restyle; name keeps each one's
 // ids apart.
-func fruitListbox(name string) *ListboxRootComponent {
+func FruitListbox(name string) *ListboxRootComponent {
 	return Listbox("fruit-"+name,
 		ListboxItem("apple", "Apple"),
 		ListboxItem("banana", "Banana"),

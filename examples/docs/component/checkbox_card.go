@@ -34,7 +34,9 @@ func init() {
 	})
 }
 
-func hostingAddons() *CheckboxCardGroupComponent {
+// HostingAddonCards is a group of three hosting add-ons, with backups
+// selected, for comparing looks.
+func HostingAddonCards() *CheckboxCardGroupComponent {
 	return CheckboxCardGroup(
 		CheckboxCard(
 			CheckboxCardLabel(Text("Analytics")),
@@ -59,20 +61,20 @@ func basicCheckboxCard() IsComponent {
 }
 
 func checkboxCardVariants() IsComponent {
-	return Div(
-		hostingAddons().VariantOutline(),
-		hostingAddons().VariantSurface(),
-		hostingAddons().VariantSubtle(),
-		hostingAddons().VariantSolid(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		HostingAddonCards().VariantOutline(),
+		HostingAddonCards().VariantSurface(),
+		HostingAddonCards().VariantSubtle(),
+		HostingAddonCards().VariantSolid(),
+	).Gap(6)
 }
 
 func checkboxCardSizes() IsComponent {
-	return Div(
-		hostingAddons().SizeSmall(),
-		hostingAddons().SizeMedium(),
-		hostingAddons().SizeLarge(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		HostingAddonCards().SizeSmall(),
+		HostingAddonCards().SizeMedium(),
+		HostingAddonCards().SizeLarge(),
+	).Gap(6)
 }
 
 func checkboxCardsWithAddons() IsComponent {
@@ -110,6 +112,6 @@ func checkboxCardStates() IsComponent {
 func verticalCheckboxCards() IsComponent {
 	return Fieldset(
 		FieldsetLegend(Text("Add-ons")),
-		FieldsetContent(hostingAddons().OrientationVertical().PaletteTeal()),
+		FieldsetContent(HostingAddonCards().OrientationVertical().PaletteTeal()),
 	)
 }

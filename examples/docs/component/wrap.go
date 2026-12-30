@@ -23,27 +23,27 @@ func init() {
 
 func basicWrap() IsComponent {
 	return Wrap(
-		wrapTag("Go"), wrapTag("HTML"), wrapTag("CSS"), wrapTag("Alpine.js"), wrapTag("htmx"),
-		wrapTag("Static sites"), wrapTag("Server rendering"), wrapTag("Accessibility"),
+		WrapRoundedLabel("Go"), WrapRoundedLabel("HTML"), WrapRoundedLabel("CSS"), WrapRoundedLabel("Alpine.js"), WrapRoundedLabel("htmx"),
+		WrapRoundedLabel("Static sites"), WrapRoundedLabel("Server rendering"), WrapRoundedLabel("Accessibility"),
 	)
 }
 
 func wrapGap() IsComponent {
-	return Wrap(wrapTag("Small"), wrapTag("Medium"), wrapTag("Large"), wrapTag("Extra large")).Gap(5)
+	return Wrap(WrapRoundedLabel("Small"), WrapRoundedLabel("Medium"), WrapRoundedLabel("Large"), WrapRoundedLabel("Extra large")).Gap(5)
 }
 
 func wrapJustify() IsComponent {
-	return Wrap(wrapTag("Bread"), wrapTag("Cheese"), wrapTag("Olives"), wrapTag("Tomatoes"), wrapTag("Basil")).JustifyCenter()
+	return Wrap(WrapRoundedLabel("Bread"), WrapRoundedLabel("Cheese"), WrapRoundedLabel("Olives"), WrapRoundedLabel("Tomatoes"), WrapRoundedLabel("Basil")).JustifyCenter()
 }
 
 func wrapRowAndColumnGap() IsComponent {
 	return Wrap(
-		wrapTag("January"), wrapTag("February"), wrapTag("March"), wrapTag("April"), wrapTag("May"), wrapTag("June"),
-		wrapTag("July"), wrapTag("August"), wrapTag("September"), wrapTag("October"), wrapTag("November"), wrapTag("December"),
+		WrapRoundedLabel("January"), WrapRoundedLabel("February"), WrapRoundedLabel("March"), WrapRoundedLabel("April"), WrapRoundedLabel("May"), WrapRoundedLabel("June"),
+		WrapRoundedLabel("July"), WrapRoundedLabel("August"), WrapRoundedLabel("September"), WrapRoundedLabel("October"), WrapRoundedLabel("November"), WrapRoundedLabel("December"),
 	).ColumnGap(6).RowGap(2)
 }
 
-// wrapTag is a small rounded label, for the wrap examples.
-func wrapTag(label string) IsComponent {
+// WrapRoundedLabel is a small rounded label, for the wrap examples.
+func WrapRoundedLabel(label string) IsComponent {
 	return Box(Text(label)).AsInline().Style(Px(3), Py(1), TextSm(), RoundedFull(), BgColor(TokenSurfaceTint))
 }

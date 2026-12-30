@@ -31,7 +31,7 @@ func basicFormatByte() IsComponent {
 }
 
 func formatByteSizes() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(512),
 		FormatByte(2048),
 		FormatByte(1450000),
@@ -42,7 +42,7 @@ func formatByteSizes() IsComponent {
 }
 
 func formatByteBinary() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1024).UnitSystemBinary(),
 		FormatByte(1450000).UnitSystemBinary(),
 		FormatByte(8589934592).UnitSystemBinary(),
@@ -50,7 +50,7 @@ func formatByteBinary() IsComponent {
 }
 
 func formatByteBits() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1450000).UnitBit(),
 		FormatByte(100000000).UnitBit().UnitDisplayLong(),
 		FormatByte(1048576).UnitBit().UnitSystemBinary(),
@@ -58,7 +58,7 @@ func formatByteBits() IsComponent {
 }
 
 func formatByteUnitDisplays() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1450000).UnitDisplayShort(),
 		FormatByte(1450000).UnitDisplayNarrow(),
 		FormatByte(1450000).UnitDisplayLong(),
@@ -67,7 +67,7 @@ func formatByteUnitDisplays() IsComponent {
 }
 
 func formatByteLocales() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1450000).LocaleGerman(),
 		FormatByte(1450000).LocaleFrench(),
 		FormatByte(1450000).LocaleJapanese(),
@@ -76,7 +76,7 @@ func formatByteLocales() IsComponent {
 }
 
 func formatByteFractionDigits() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1234567).MaximumFractionDigits(0),
 		FormatByte(1234567).MaximumFractionDigits(1),
 		FormatByte(1234567),
@@ -84,21 +84,21 @@ func formatByteFractionDigits() IsComponent {
 }
 
 func formatByteFileList() IsComponent {
-	return Div(
-		Span(Text("report.pdf")), FormatByte(2480000).Tabular(),
-		Span(Text("photo.jpg")), FormatByte(812000).Tabular(),
-		Span(Text("backup.zip")), FormatByte(15400000000).Tabular(),
-	).Element().Style(CssGrid(), GridCols(2), Gap(1), JustifyItemsStart())
+	return SimpleGrid(
+		StyledText(Text("report.pdf")).AsSpan(), FormatByte(2480000).Tabular(),
+		StyledText(Text("photo.jpg")).AsSpan(), FormatByte(812000).Tabular(),
+		StyledText(Text("backup.zip")).AsSpan(), FormatByte(15400000000).Tabular(),
+	).Columns(2).Gap(1).Component().JustifyItemsStart()
 }
 
 func formatByteRefresh() IsComponent {
-	return formatByteList(
+	return FormatByteColumn(
 		FormatByte(1450000).LocaleGerman().Refresh(),
 		FormatByte(1450000).UnitSystemBinary().ReaderLocale(),
 	)
 }
 
-// formatByteList stacks formatted sizes.
-func formatByteList(sizes ...IsElement) *HtmlElement {
-	return Div(sizes...).Element().Style(CssGrid(), Gap(1))
+// FormatByteColumn stacks formatted sizes, one under another.
+func FormatByteColumn(sizes ...IsComponent) *StackRootComponent {
+	return Stack(sizes...).Gap(1)
 }

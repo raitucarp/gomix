@@ -26,26 +26,26 @@ func init() {
 }
 
 func basicSkipNav() IsComponent {
-	return Div(
+	return Stack(
 		SkipNav(),
 		Text("Press Tab inside this example to reveal the link."),
 		SkipNavContent(Text("The main content.")),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func skipNavCustomTarget() IsComponent {
-	return Div(
+	return Stack(
 		SkipNav(Text("Skip to search results")).Target("search-results"),
 		SkipNavContent(Text("Twelve results.")).Id("search-results"),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func skipNavPalettes() IsComponent {
-	return Div(
+	return Stack(
 		SkipNav(Text("Skip (blue)")).PaletteBlue().Target("palette-target"),
 		SkipNav(Text("Skip (green)")).PaletteGreen().Target("palette-target"),
 		SkipNav(Text("Skip (purple)")).PalettePurple().Target("palette-target"),
 		Text("Press Tab to focus each link in turn."),
 		SkipNavContent(Text("The target.")).Id("palette-target"),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }

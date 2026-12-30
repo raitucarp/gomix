@@ -53,30 +53,30 @@ func basicTable() IsComponent {
 }
 
 func tableVariants() IsComponent {
-	return Div(
-		products().VariantLine(),
-		products().VariantOutline(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		ProductTable().VariantLine(),
+		ProductTable().VariantOutline(),
+	).Gap(8)
 }
 
 func tableSizes() IsComponent {
-	return Div(
-		products().SizeSmall(),
-		products().SizeMedium(),
-		products().SizeLarge(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		ProductTable().SizeSmall(),
+		ProductTable().SizeMedium(),
+		ProductTable().SizeLarge(),
+	).Gap(8)
 }
 
 func stripedTable() IsComponent {
-	return products().Striped()
+	return ProductTable().Striped()
 }
 
 func interactiveTable() IsComponent {
-	return products().Interactive().VariantOutline()
+	return ProductTable().Interactive().VariantOutline()
 }
 
 func tableWithColumnBorders() IsComponent {
-	return products().ColumnBorder().VariantOutline()
+	return ProductTable().ColumnBorder().VariantOutline()
 }
 
 func tableWithStickyHeader() IsComponent {
@@ -115,8 +115,8 @@ func sortedTable() IsComponent {
 	).VariantOutline().PaletteBlue()
 }
 
-// products is the table the examples share.
-func products() *TableRootComponent {
+// ProductTable is the table the examples share.
+func ProductTable() *TableRootComponent {
 	return Table(
 		TableHeader(TableRow(
 			TableColumnHeader(Text("Product")),

@@ -63,28 +63,28 @@ func commandInDialog() IsComponent {
 		),
 	).Placeholder("What do you need?")
 	modal := CommandModal(palette).Hotkey("k")
-	return Div(CommandModalTrigger(modal, Text("Search… (Ctrl K)")), modal)
+	return Box(CommandModalTrigger(modal, Text("Search… (Ctrl K)")), modal)
 }
 
 func commandVariants() IsComponent {
-	return Div(
-		shortPalette("outline").VariantOutline(),
-		shortPalette("elevated").VariantElevated(),
-		shortPalette("plain").VariantPlain(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		ClipboardCommandPalette("outline").VariantOutline(),
+		ClipboardCommandPalette("elevated").VariantElevated(),
+		ClipboardCommandPalette("plain").VariantPlain(),
+	).Columns(3).Gap(6)
 }
 
 func commandSizes() IsComponent {
-	return Div(
-		shortPalette("small").SizeSmall(),
-		shortPalette("medium").SizeMedium(),
-		shortPalette("large").SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		ClipboardCommandPalette("small").SizeSmall(),
+		ClipboardCommandPalette("medium").SizeMedium(),
+		ClipboardCommandPalette("large").SizeLarge(),
+	).Columns(3).Gap(6)
 }
 
-// shortPalette is the palette the examples above restyle; name keeps each
-// one's ids apart.
-func shortPalette(name string) *CommandRootComponent {
+// ClipboardCommandPalette is the palette the examples above restyle; name
+// keeps each one's ids apart.
+func ClipboardCommandPalette(name string) *CommandRootComponent {
 	return Command("palette-"+name,
 		CommandItem("copy", "Copy").Shortcut("Ctrl", "C"),
 		CommandItem("paste", "Paste").Shortcut("Ctrl", "V"),

@@ -34,26 +34,26 @@ func basicDataList() IsComponent {
 }
 
 func horizontalDataList() IsComponent {
-	return orderDetails().OrientationHorizontal()
+	return OrderDetailsDataList().OrientationHorizontal()
 }
 
 func dataListSizes() IsComponent {
-	return Div(
-		orderDetails().SizeSmall(),
-		orderDetails().SizeMedium(),
-		orderDetails().SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(8))
+	return SimpleGrid(
+		OrderDetailsDataList().SizeSmall(),
+		OrderDetailsDataList().SizeMedium(),
+		OrderDetailsDataList().SizeLarge(),
+	).Columns(3).Gap(8)
 }
 
 func dataListVariants() IsComponent {
-	return Div(
-		orderDetails().VariantSubtle(),
-		orderDetails().VariantBold(),
-	).Element().Style(CssGrid(), GridCols(2), Gap(8))
+	return SimpleGrid(
+		OrderDetailsDataList().VariantSubtle(),
+		OrderDetailsDataList().VariantBold(),
+	).Columns(2).Gap(8)
 }
 
 func dividedDataList() IsComponent {
-	return orderDetails().OrientationHorizontal().Divided().Component().MaxW(96)
+	return OrderDetailsDataList().OrientationHorizontal().Divided().Component().MaxW(96)
 }
 
 func dataListWithSeveralValues() IsComponent {
@@ -66,8 +66,9 @@ func dataListWithSeveralValues() IsComponent {
 	).OrientationHorizontal()
 }
 
-// orderDetails is the data list the examples share.
-func orderDetails() *DataListRootComponent {
+// OrderDetailsDataList is the data list the examples share: an order's
+// number, status and total.
+func OrderDetailsDataList() *DataListRootComponent {
 	return DataList(
 		DataListItem(DataListItemLabel(Text("Order")), DataListItemValue(Text("#1042"))),
 		DataListItem(DataListItemLabel(Text("Status")), DataListItemValue(Badge(Text("Shipped")).PaletteGreen())),

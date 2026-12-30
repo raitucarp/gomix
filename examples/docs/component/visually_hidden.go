@@ -24,21 +24,23 @@ func init() {
 }
 
 func basicVisuallyHidden() IsComponent {
-	return Div(
+	return Box(
 		Text("3 new messages"),
 		VisuallyHidden(Text(", in your inbox")),
 	)
 }
 
 func visuallyHiddenOf() IsComponent {
-	return Label(VisuallyHiddenOf(HtmlInput().Type(CheckboxInputType))).Element().
-		Children(CheckboxIndicator(), Text("The native checkbox is hidden, the checkbox indicator draws it.")).
-		Style(InlineFlex(), ItemsCenter(), Gap(2), CursorPointer())
+	return StyledText(
+		VisuallyHiddenOf(NativeCheckbox()),
+		CheckboxIndicator(),
+		Text("The native checkbox is hidden, the checkbox indicator draws it."),
+	).AsLabel().Component().InlineFlex().ItemsCenter().Gap(2).CursorPointer()
 }
 
 func focusableVisuallyHidden() IsComponent {
-	return Div(
+	return Stack(
 		Text("Press Tab inside this example."),
-		VisuallyHidden(A(Text("Jump to the footer")).Href("#footer")).Focusable(),
-	).Element().Style(CssGrid(), Gap(2))
+		VisuallyHidden(Link(Text("Jump to the footer")).Href("#footer")).Focusable(),
+	).Gap(2)
 }

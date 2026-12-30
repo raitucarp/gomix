@@ -29,40 +29,40 @@ func basicKbd() IsComponent {
 }
 
 func kbdCombinations() IsComponent {
-	return Div(
+	return Wrap(
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))),
 		KbdGroup(Kbd(Text("⌘")), Kbd(Text("Shift")), Kbd(Text("P"))),
 		KbdGroup(Kbd(Text("G")), Kbd(Text("I"))).Separator("then"),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).AlignCenter().Gap(6)
 }
 
 func kbdVariants() IsComponent {
-	return Div(
+	return Wrap(
 		Kbd(Text("Raised")).VariantRaised(),
 		Kbd(Text("Solid")).VariantSolid(),
 		Kbd(Text("Subtle")).VariantSubtle(),
 		Kbd(Text("Outline")).VariantOutline(),
 		Kbd(Text("Surface")).VariantSurface(),
 		Kbd(Text("Plain")).VariantPlain(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).AlignCenter().Gap(4)
 }
 
 func kbdSizes() IsComponent {
-	return Div(
+	return Wrap(
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeSmall(),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeMedium(),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("C"))).SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(6))
+	).AlignCenter().Gap(6)
 }
 
 func kbdPalettes() IsComponent {
-	return Div(
+	return Wrap(
 		Kbd(Text("Enter")).PaletteGray(),
 		Kbd(Text("Enter")).PaletteBlue(),
 		Kbd(Text("Enter")).PaletteGreen(),
 		Kbd(Text("Enter")).PaletteRed(),
 		KbdGroup(Kbd(Text("Alt")), Kbd(Text("F4"))).PalettePurple(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).AlignCenter().Gap(4)
 }
 
 func kbdWithinText() IsComponent {
@@ -72,5 +72,5 @@ func kbdWithinText() IsComponent {
 		Text(" to reach the search box, then "),
 		KbdGroup(Kbd(Text("Shift")), Kbd(Text("Enter"))).SizeSmall(),
 		Text(" to search in a new tab."),
-	).Element().Style(Leading(8))
+	).Component().Leading(8)
 }

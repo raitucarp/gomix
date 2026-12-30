@@ -142,15 +142,16 @@ func linkMenu() IsComponent {
 }
 
 func menuVariants() IsComponent {
-	return Div(
-		optionsMenu("subtle-menu", "Subtle").VariantSubtle(),
-		optionsMenu("solid-menu", "Solid").VariantSolid().PaletteBlue(),
-		optionsMenu("small-menu", "Small").SizeSmall(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		OptionsMenu("subtle-menu", "Subtle").VariantSubtle(),
+		OptionsMenu("solid-menu", "Solid").VariantSolid().PaletteBlue(),
+		OptionsMenu("small-menu", "Small").SizeSmall(),
+	).Gap(3)
 }
 
-// optionsMenu is the menu the variant example restyles.
-func optionsMenu(identifier string, label string) *MenuRootComponent {
+// OptionsMenu is the menu the variant example restyles: a trigger
+// labelled label opening three options.
+func OptionsMenu(identifier string, label string) *MenuRootComponent {
 	return Menu(identifier,
 		MenuTrigger(Text(label)),
 		MenuContent(

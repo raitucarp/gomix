@@ -31,23 +31,25 @@ func articleCard() IsComponent {
 		Heading(StretchedLink(Text("Recipes, palettes and dark mode")).Href("#release")).SizeLarge(),
 		StyledText(Text("Every component now draws its colours from Radix scales, in light and dark.")),
 		StyledText(Text("By "), Link(Text("the gomix team")).Href("#team").VariantUnderlined()).SizeSmall(),
-	).Article().Element().Style(
-		CssGrid(), Gap(2), MaxW(112), CssP(5),
-		Border(), BorderColor(TokenEdge), RoundedLg(),
-		Hover(BgColor(TokenSurfaceSoft)),
-	)
+	).Article().Component().
+		Grid().Gap(2).MaxW(112).P(5).
+		Border().BorderColor(TokenEdge).RoundedLg().
+		StyleHover(BgColor(TokenSurfaceSoft))
 }
 
 func cardList() IsComponent {
-	card := func(title string, summary string, address string) IsElement {
-		return StretchedLinkBox(
-			Heading(StretchedLink(Text(title)).Href(address)).SizeMedium(),
-			StyledText(Text(summary)).SizeSmall().ToneMuted(),
-		).Element().Style(CssGrid(), Gap(1), CssP(4), Border(), BorderColor(TokenEdge), RoundedLg(), Hover(BorderColor(TokenEdgeStrong)))
-	}
-	return Div(
-		card("Quick start", "Install gomix and serve your first page.", "#quick-start"),
-		card("Styling", "Utilities that compile to scoped CSS.", "#styling"),
-		card("Recipes", "The default look of every component.", "#recipes"),
-	).Element().Style(CssGrid(), Gap(3), Md(GridCols(3)))
+	return SimpleGrid(
+		StretchedLinkCard("Quick start", "Install gomix and serve your first page.", "#quick-start"),
+		StretchedLinkCard("Styling", "Utilities that compile to scoped CSS.", "#styling"),
+		StretchedLinkCard("Recipes", "The default look of every component.", "#recipes"),
+	).Gap(3).Component().StyleMd(GridCols(3))
+}
+
+// StretchedLinkCard is a card that its title's stretched link makes
+// clickable.
+func StretchedLinkCard(title string, summary string, address string) IsComponent {
+	return StretchedLinkBox(
+		Heading(StretchedLink(Text(title)).Href(address)).SizeMedium(),
+		StyledText(Text(summary)).SizeSmall().ToneMuted(),
+	).Component().Grid().Gap(1).P(4).Border().BorderColor(TokenEdge).RoundedLg().StyleHover(BorderColor(TokenEdgeStrong))
 }

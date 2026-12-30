@@ -25,19 +25,19 @@ func basicStatus() IsComponent {
 }
 
 func statusPalettes() IsComponent {
-	return Div(
+	return Stack(
 		Status(Text("Running")).PaletteGreen(),
 		Status(Text("Degraded")).PaletteOrange(),
 		Status(Text("Down")).PaletteRed(),
 		Status(Text("Paused")).PaletteGray(),
 		Status(Text("Deploying")).PaletteBlue(),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func statusSizes() IsComponent {
-	return Div(
+	return Stack(
 		Status(Text("Small")).SizeSmall().PaletteGreen(),
 		Status(Text("Medium")).SizeMedium().PaletteGreen(),
 		Status(Text("Large")).SizeLarge().PaletteGreen(),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }

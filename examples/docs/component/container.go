@@ -22,26 +22,26 @@ func init() {
 
 func basicContainer() IsComponent {
 	return Container(
-		layoutTile("Up to 90rem wide, with padding that grows with the screen."),
-	).Element().Style(BgColor(TokenSurfaceSoft))
+		LayoutTile("Up to 90rem wide, with padding that grows with the screen."),
+	)
 }
 
 func containerSizes() IsComponent {
 	return Stack(
-		Container(layoutTile("Small: 48rem")).SizeSmall(),
-		Container(layoutTile("Medium: 64rem")).SizeMedium(),
-		Container(layoutTile("Large: 80rem")).SizeLarge(),
-		Container(layoutTile("Extra large: 90rem")).SizeExtraLarge(),
+		Container(LayoutTile("Small: 48rem")).SizeSmall(),
+		Container(LayoutTile("Medium: 64rem")).SizeMedium(),
+		Container(LayoutTile("Large: 80rem")).SizeLarge(),
+		Container(LayoutTile("Extra large: 90rem")).SizeExtraLarge(),
 	).Gap(3)
 }
 
 func fluidContainer() IsComponent {
-	return Container(layoutTile("Fills the width, keeping the side padding.")).Fluid()
+	return Container(LayoutTile("Fills the width, keeping the side padding.")).Fluid()
 }
 
 func containerCenterContent() IsComponent {
 	return Container(
-		layoutTile("Each child is as wide as its content,"),
-		layoutTile("centred."),
+		LayoutTile("Each child is as wide as its content,"),
+		LayoutTile("centred."),
 	).SizeSmall().CenterContent()
 }

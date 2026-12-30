@@ -58,7 +58,7 @@ func invalidField() IsComponent {
 }
 
 func disabledAndReadOnlyFields() IsComponent {
-	return Div(
+	return Stack(
 		Field(
 			FieldLabel(Text("Plan")),
 			Input().Name("plan").Value("Free"),
@@ -69,11 +69,11 @@ func disabledAndReadOnlyFields() IsComponent {
 			Input().Name("account").Value("GMX-20431"),
 			FieldHelperText(Text("Read-only: it is still submitted with the form.")),
 		).ReadOnly(),
-	).Element().Style(CssGrid(), Gap(6))
+	).Gap(6)
 }
 
 func horizontalFields() IsComponent {
-	return Div(
+	return Stack(
 		Field(
 			FieldLabel(Text("First name")),
 			Input().Name("first-name"),
@@ -83,11 +83,11 @@ func horizontalFields() IsComponent {
 			Input().Name("last-name"),
 			FieldHelperText(Text("As it appears on your passport.")),
 		).OrientationHorizontal(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func fieldsAroundOtherControls() IsComponent {
-	return Div(
+	return Stack(
 		Field(
 			FieldLabel(Text("Message")),
 			Textarea().Name("message").Autoresize(),
@@ -106,14 +106,10 @@ func fieldsAroundOtherControls() IsComponent {
 			Switch().Name("digest"),
 			FieldHelperText(Text("One email every Monday.")),
 		),
-	).Element().Style(CssGrid(), Gap(6))
+	).Gap(6)
 }
 
 func signUpForm() IsComponent {
-	submit := Button(Text("Create account")).Type(ButtonTypeSubmit).Element().Style(
-		H(10), Px(4), RoundedMd(), FontMedium(), TextColor(TokenPaletteOnFill), BgColor(TokenPaletteFill),
-		CursorPointer(), JustifySelfStart(),
-	)
 	return Form(
 		Fieldset(
 			FieldsetLegend(Text("Your account")),
@@ -159,6 +155,6 @@ func signUpForm() IsComponent {
 		),
 		Field(FieldLabel(Text("Send me product news")), Switch().Name("news").Checked()),
 		Checkbox(Text("I accept the terms of service")).Name("terms").Required(),
-		submit,
-	).Action("#sign-up").Method(GetFormMethod).Element().Style(CssGrid(), Gap(6), MaxWLg())
+		Button(Text("Create account")).TypeSubmit().Component().JustifySelfStart(),
+	).Action("#sign-up").MethodGet().Component().MaxWLg()
 }

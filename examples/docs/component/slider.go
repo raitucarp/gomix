@@ -71,28 +71,28 @@ func steppedSlider() IsComponent {
 }
 
 func verticalSliders() IsComponent {
-	return Div(
+	return Flex(
 		Slider().Label("Bass").DefaultValue(30).OrientationVertical(),
 		Slider().Label("Middle").DefaultValue(55).OrientationVertical(),
 		Slider().Label("Treble").DefaultValue(70).OrientationVertical().Marks(0, 50, 100),
 		Slider().Label("Band").DefaultValue(25, 75).OrientationVertical(),
-	).Element().Style(CssFlex(), Gap(10))
+	).Gap(10)
 }
 
 func sliderVariants() IsComponent {
-	return Div(
+	return Stack(
 		Slider().Label("Outline").DefaultValue(40).VariantOutline(),
 		Slider().Label("Solid").DefaultValue(60).VariantSolid(),
 		Slider().Label("Solid range").DefaultValue(20, 80).VariantSolid().PaletteGreen(),
-	).Element().Style(CssGrid(), Gap(6), MaxWMd())
+	).Gap(6).Component().MaxWMd()
 }
 
 func sliderSizes() IsComponent {
-	return Div(
+	return Stack(
 		Slider().Label("Small").DefaultValue(30).SizeSmall(),
 		Slider().Label("Medium").DefaultValue(50).SizeMedium(),
 		Slider().Label("Large").DefaultValue(70).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(6), MaxWMd())
+	).Gap(6).Component().MaxWMd()
 }
 
 func disabledSlider() IsComponent {

@@ -30,31 +30,35 @@ func basicCloseButton() IsComponent {
 }
 
 func closeButtonVariants() IsComponent {
-	return Div(
+	return HStack(
 		CloseButton().VariantGhost(),
 		CloseButton().VariantSubtle(),
 		CloseButton().VariantOutline(),
 		CloseButton().VariantSolid(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func closeButtonSizes() IsComponent {
-	return Div(
+	return HStack(
 		CloseButton().SizeExtraSmall(),
 		CloseButton().SizeSmall(),
 		CloseButton().SizeMedium(),
 		CloseButton().SizeLarge(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func closeButtonInDialog() IsComponent {
-	return Div(
+	return Box(
 		Button(Text("Open settings")).VariantOutline().CommandFor("close-button-dialog").CommandShowModal(),
-		HtmlDialog(
-			Div(
-				Strong(Text("Settings")),
-				CloseButton().Label("Close settings").CommandFor("close-button-dialog").CommandClose(),
-			).Element().Style(CssFlex(), ItemsCenter(), JustifyBetween(), Gap(8)),
-		).Element().Id("close-button-dialog"),
+		Dialog("close-button-dialog",
+			DialogContent(
+				DialogHeader(
+					HStack(
+						DialogTitle(Text("Settings")),
+						CloseButton().Label("Close settings").CommandFor("close-button-dialog").CommandClose(),
+					).JustifyBetween().Gap(8),
+				),
+			),
+		),
 	)
 }

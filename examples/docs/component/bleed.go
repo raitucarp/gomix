@@ -22,7 +22,7 @@ func init() {
 func basicBleed() IsComponent {
 	return Box(
 		Stack(
-			Bleed(layoutTile("Cover image, edge to edge")).Inline(6),
+			Bleed(LayoutTile("Cover image, edge to edge")).Inline(6),
 			Text("A field guide to coastal birds"),
 		).Gap(4),
 	).Style(Px(6), Py(6), Border(), BorderColor(TokenEdge), RoundedLg())
@@ -30,12 +30,12 @@ func basicBleed() IsComponent {
 
 func verticalBleed() IsComponent {
 	return Box(
-		Bleed(layoutTile("Reaches the top and bottom")).Block(6),
+		Bleed(LayoutTile("Reaches the top and bottom")).Block(6),
 	).Style(Px(6), Py(6), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
 func bleedOneSide() IsComponent {
 	return Box(
-		Bleed(layoutTile("Reaches the start side and the top")).InlineStart(6).BlockStart(6),
+		Bleed(LayoutTile("Reaches the start side and the top")).InlineStart(6).BlockStart(6),
 	).Style(Px(6), Py(6), Border(), BorderColor(TokenEdge), RoundedLg())
 }

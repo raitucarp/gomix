@@ -76,17 +76,17 @@ func placeholderInlineEdit() IsComponent {
 }
 
 func inlineEditSizes() IsComponent {
-	return Div(
+	return Stack(
 		InlineEdit(InlineEditPreview(), InlineEditInput(), InlineEditControl(InlineEditEditTrigger())).DefaultValue("Small").SizeSmall(),
 		InlineEdit(InlineEditPreview(), InlineEditInput(), InlineEditControl(InlineEditEditTrigger())).DefaultValue("Medium").SizeMedium(),
 		InlineEdit(InlineEditPreview(), InlineEditInput(), InlineEditControl(InlineEditEditTrigger())).DefaultValue("Large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(3), MaxWSm())
+	).Gap(3).Component().MaxWSm()
 }
 
 func inlineEditStates() IsComponent {
-	return Div(
+	return Stack(
 		InlineEdit(InlineEditPreview(), InlineEditInput()).DefaultValue("Too long a name for this field").Invalid(),
 		InlineEdit(InlineEditPreview(), InlineEditInput()).DefaultValue("Disabled").Disabled(),
 		InlineEdit(InlineEditPreview(), InlineEditInput()).DefaultValue("Read only").ReadOnly(),
-	).Element().Style(CssGrid(), Gap(3), MaxWSm())
+	).Gap(3).Component().MaxWSm()
 }

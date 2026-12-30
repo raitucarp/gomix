@@ -35,7 +35,7 @@ func basicFormatNumber() IsComponent {
 }
 
 func formatNumberLocales() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(1234567.891).LocaleEnglish(),
 		FormatNumber(1234567.891).LocaleGerman(),
 		FormatNumber(1234567.891).LocaleFrench(),
@@ -43,39 +43,39 @@ func formatNumberLocales() IsComponent {
 		FormatNumber(1234567.891).LocaleBrazilianPortuguese(),
 		FormatNumber(1234567.891).LocaleJapanese(),
 		FormatNumber(1234567.891).LocaleIndonesian(),
-	)
+	).Gap(1)
 }
 
 func formatNumberPercentages() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(0.145).Percent(),
 		FormatNumber(0.145).Percent().MaximumFractionDigits(1),
 		FormatNumber(0.145).Percent().LocaleGerman(),
 		FormatNumber(0.145).Percent().LocaleFrench(),
-	)
+	).Gap(1)
 }
 
 func formatNumberCurrencies() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(1299.5).CurrencyUnitedStatesDollar(),
 		FormatNumber(1299.5).CurrencyEuro().LocaleGerman(),
 		FormatNumber(1299.5).CurrencyPoundSterling().LocaleBritishEnglish(),
 		FormatNumber(1299.5).CurrencyJapaneseYen().LocaleJapanese(),
 		FormatNumber(1299.5).CurrencyIndonesianRupiah().LocaleIndonesian(),
 		FormatNumber(1299.5).CurrencyBrazilianReal().LocaleBrazilianPortuguese(),
-	)
+	).Gap(1)
 }
 
 func formatNumberCurrencyDisplays() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(42).CurrencyCanadianDollar().CurrencyDisplaySymbol(),
 		FormatNumber(42).CurrencyCanadianDollar().CurrencyDisplayNarrowSymbol(),
 		FormatNumber(42).CurrencyCanadianDollar().CurrencyDisplayCode(),
-	)
+	).Gap(1)
 }
 
 func formatNumberUnits() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(16).UnitKilometer(),
 		FormatNumber(16).UnitKilometer().UnitDisplayNarrow(),
 		FormatNumber(16).UnitKilometer().UnitDisplayLong(),
@@ -83,60 +83,55 @@ func formatNumberUnits() IsComponent {
 		FormatNumber(88).UnitKilometerPerHour(),
 		FormatNumber(2.5).UnitLiter().UnitDisplayLong(),
 		FormatNumber(1).UnitMile().UnitDisplayLong(),
-	)
+	).Gap(1)
 }
 
 func formatNumberCompact() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(1250).NotationCompact(),
 		FormatNumber(1250000).NotationCompact(),
 		FormatNumber(1250000).NotationCompact().CompactDisplayLong(),
 		FormatNumber(3400000000).NotationCompact(),
 		FormatNumber(1250000).NotationCompact().LocaleGerman(),
 		FormatNumber(1250000).NotationCompact().LocaleJapanese(),
-	)
+	).Gap(1)
 }
 
 func formatNumberScientific() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(123456).NotationScientific(),
 		FormatNumber(123456).NotationEngineering(),
 		FormatNumber(0.000123).NotationScientific(),
-	)
+	).Gap(1)
 }
 
 func formatNumberSigns() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(5).SignDisplayAlways(),
 		FormatNumber(-5).SignDisplayNever(),
 		FormatNumber(0).SignDisplayExceptZero(),
 		FormatNumber(-0.25).Percent().SignDisplayNegative(),
-	)
+	).Gap(1)
 }
 
 func formatNumberFractionDigits() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(3.14159).MaximumFractionDigits(2),
 		FormatNumber(3).MinimumFractionDigits(2),
 		FormatNumber(1234567).NoGrouping(),
-	)
+	).Gap(1)
 }
 
 func formatNumberTabular() IsComponent {
-	return Div(
+	return Stack(
 		FormatNumber(111.11).Tabular(),
 		FormatNumber(999.99).Tabular(),
-	).Element().Style(CssGrid(), JustifyItemsEnd(), Gap(1))
+	).AlignEnd().Gap(1)
 }
 
 func formatNumberRefresh() IsComponent {
-	return formatNumberList(
+	return Stack(
 		FormatNumber(1234.5).CurrencyEuro().LocaleGerman().Refresh(),
 		FormatNumber(1234.5).CurrencyEuro().ReaderLocale(),
-	)
-}
-
-// formatNumberList stacks formatted numbers.
-func formatNumberList(numbers ...IsElement) *HtmlElement {
-	return Div(numbers...).Element().Style(CssGrid(), Gap(1))
+	).Gap(1)
 }

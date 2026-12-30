@@ -44,19 +44,19 @@ func indeterminateProgressCircle() IsComponent {
 }
 
 func progressCircleSizes() IsComponent {
-	return Div(
+	return HStack(
 		ProgressCircle().Value(60).SizeExtraSmall().AriaLabel("Extra small"),
 		ProgressCircle().Value(60).SizeSmall().AriaLabel("Small"),
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeMedium().AriaLabel("Medium"),
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeLarge().AriaLabel("Large"),
 		ProgressCircle(ProgressCircleValueText()).Value(60).SizeExtraLarge().AriaLabel("Extra large"),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }
 
 func progressCirclePalettes() IsComponent {
-	return Div(
+	return HStack(
 		ProgressCircle().Value(30).PaletteRed().Rounded().AriaLabel("Red"),
 		ProgressCircle().Value(55).PaletteOrange().Rounded().AriaLabel("Orange"),
 		ProgressCircle().Value(80).PaletteTeal().Rounded().AriaLabel("Teal"),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }

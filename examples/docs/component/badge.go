@@ -28,45 +28,45 @@ func basicBadge() IsComponent {
 }
 
 func badgeVariants() IsComponent {
-	return Div(
+	return Wrap(
 		Badge(Text("Solid")).VariantSolid(),
 		Badge(Text("Subtle")).VariantSubtle(),
 		Badge(Text("Outline")).VariantOutline(),
 		Badge(Text("Surface")).VariantSurface(),
 		Badge(Text("Plain")).VariantPlain(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	).Gap(3)
 }
 
 func badgeSizes() IsComponent {
-	return Div(
+	return Wrap(
 		Badge(Text("Extra small")).SizeExtraSmall(),
 		Badge(Text("Small")).SizeSmall(),
 		Badge(Text("Medium")).SizeMedium(),
 		Badge(Text("Large")).SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).Gap(3).AlignCenter()
 }
 
 func badgePalettes() IsComponent {
-	return Div(
+	return Wrap(
 		Badge(Text("Draft")).PaletteGray(),
 		Badge(Text("Paid")).PaletteGreen(),
 		Badge(Text("Pending")).PaletteYellow(),
 		Badge(Text("Overdue")).PaletteRed(),
 		Badge(Text("Shipped")).PaletteBlue(),
 		Badge(Text("Beta")).PalettePurple(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	).Gap(3)
 }
 
 func badgeWithIcon() IsComponent {
-	return Div(
+	return HStack(
 		Badge(Icon(LuBadgeCheck()), Text("Verified")).VariantSolid().PaletteBlue(),
 		Badge(Icon(LuStar()), Text("Featured")).VariantSurface().PaletteYellow(),
-	).Element().Style(CssFlex(), Gap(3))
+	).Gap(3)
 }
 
 func badgeInHeading() IsComponent {
-	return H3(
+	return Heading(
 		Text("Release notes "),
 		Badge(Text("v2.0")).VariantOutline().PaletteGreen().SizeMedium(),
-	).Element().Style(TextXl(), FontSemibold(), CssFlex(), ItemsCenter(), Gap(2))
+	).AsLevel3().SizeExtraLarge().WeightSemibold().Component().Flex().ItemsCenter().Gap(2)
 }

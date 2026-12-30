@@ -38,16 +38,16 @@ func basicScrollArea() IsComponent {
 			Text("2.0: A new editor with live preview."),
 			Text("1.9: Faster start-up on large workspaces."),
 			Text("1.8: Comments can mention teammates."),
-		).Gap(3).Element().Style(Pe(4)),
+		).Gap(3).Component().Pe(4),
 	).MaxHeight(32).Label("Release notes")
 }
 
 func horizontalScrollArea() IsComponent {
 	return ScrollArea(
 		HStack(
-			layoutTile("Monday"), layoutTile("Tuesday"), layoutTile("Wednesday"), layoutTile("Thursday"),
-			layoutTile("Friday"), layoutTile("Saturday"), layoutTile("Sunday"),
-		).Gap(3).Element().Style(Pb(3)),
+			LayoutTile("Monday"), LayoutTile("Tuesday"), LayoutTile("Wednesday"), LayoutTile("Thursday"),
+			LayoutTile("Friday"), LayoutTile("Saturday"), LayoutTile("Sunday"),
+		).Gap(3).Component().Pb(3),
 	).AxisHorizontal().Label("Week")
 }
 

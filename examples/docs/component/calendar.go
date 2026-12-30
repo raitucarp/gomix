@@ -62,32 +62,32 @@ func unavailableDaysCalendar() IsComponent {
 }
 
 func localeCalendars() IsComponent {
-	return Div(
+	return Wrap(
 		Calendar("german").Month(2026, time.March).Locale(CalendarGerman).SizeSmall(),
 		Calendar("japanese").Month(2026, time.March).Locale(CalendarJapanese).SizeSmall(),
 		Calendar("saturday").Month(2026, time.March).FirstDayOfWeek(time.Saturday).HideOutsideDays().SizeSmall(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
+	).Gap(8)
 }
 
 func calendarVariants() IsComponent {
-	return Div(
-		weekCalendar("solid").VariantSolid(),
-		weekCalendar("subtle").VariantSubtle(),
-		weekCalendar("outline").VariantOutline(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
+	return Wrap(
+		MarchCalendar("solid").VariantSolid(),
+		MarchCalendar("subtle").VariantSubtle(),
+		MarchCalendar("outline").VariantOutline(),
+	).Gap(8)
 }
 
 func calendarSizes() IsComponent {
-	return Div(
-		weekCalendar("small").SizeSmall(),
-		weekCalendar("medium").SizeMedium(),
-		weekCalendar("large").SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(8))
+	return Wrap(
+		MarchCalendar("small").SizeSmall(),
+		MarchCalendar("medium").SizeMedium(),
+		MarchCalendar("large").SizeLarge(),
+	).Gap(8)
 }
 
-// weekCalendar is the calendar the examples above restyle; name keeps
-// each one's ids apart.
-func weekCalendar(name string) *CalendarRootComponent {
+// MarchCalendar is the calendar the variant and size examples restyle:
+// March 2026 with the 18th chosen. name keeps each one's ids apart.
+func MarchCalendar(name string) *CalendarRootComponent {
 	return Calendar("calendar-"+name).
 		Month(2026, time.March).
 		DefaultValue(time.Date(2026, time.March, 18, 0, 0, 0, 0, time.UTC))

@@ -23,23 +23,23 @@ func init() {
 }
 
 func basicGroup() IsComponent {
-	return Group(outlinedButton("Save draft"), outlinedButton("Preview"), outlinedButton("Publish")).Label("Post actions")
+	return Group(GroupOutlinedButton("Save draft"), GroupOutlinedButton("Preview"), GroupOutlinedButton("Publish")).Label("Post actions")
 }
 
 func attachedGroup() IsComponent {
-	return Group(outlinedButton("Day"), outlinedButton("Week"), outlinedButton("Month")).Attached().Label("Calendar view")
+	return Group(GroupOutlinedButton("Day"), GroupOutlinedButton("Week"), GroupOutlinedButton("Month")).Attached().Label("Calendar view")
 }
 
 func growingGroup() IsComponent {
-	return Group(outlinedButton("Monthly"), outlinedButton("Yearly")).Attached().Grow().Label("Billing period")
+	return Group(GroupOutlinedButton("Monthly"), GroupOutlinedButton("Yearly")).Attached().Grow().Label("Billing period")
 }
 
 func verticalGroup() IsComponent {
-	return Group(outlinedButton("Top"), outlinedButton("Middle"), outlinedButton("Bottom")).
+	return Group(GroupOutlinedButton("Top"), GroupOutlinedButton("Middle"), GroupOutlinedButton("Bottom")).
 		Attached().OrientationVertical().Label("Vertical alignment")
 }
 
-// outlinedButton is a small outlined button, for the group examples.
-func outlinedButton(label string) IsComponent {
+// GroupOutlinedButton is a small outlined button, for the group examples.
+func GroupOutlinedButton(label string) IsComponent {
 	return Button(Text(label)).VariantOutline().SizeSmall()
 }

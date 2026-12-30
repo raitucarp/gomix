@@ -41,28 +41,28 @@ func indeterminateProgress() IsComponent {
 }
 
 func progressSizes() IsComponent {
-	return Div(
+	return Stack(
 		Progress().Value(30).SizeExtraSmall().AriaLabel("Extra small"),
 		Progress().Value(45).SizeSmall().AriaLabel("Small"),
 		Progress().Value(60).SizeMedium().AriaLabel("Medium"),
 		Progress().Value(75).SizeLarge().AriaLabel("Large"),
 		Progress().Value(90).SizeExtraLarge().AriaLabel("Extra large"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func progressLooks() IsComponent {
-	return Div(
+	return Stack(
 		Progress().Value(50).VariantOutline().ShapeSquare().AriaLabel("Outline, square"),
 		Progress().Value(50).VariantSubtle().ShapeRounded().PaletteTeal().AriaLabel("Subtle, rounded"),
 		Progress().Value(50).VariantSubtle().ShapeFull().PalettePurple().AriaLabel("Subtle, full"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func stripedProgress() IsComponent {
-	return Div(
+	return Stack(
 		Progress().Value(55).Striped().SizeLarge().AriaLabel("Striped"),
 		Progress().Value(70).Animated().SizeLarge().PaletteGreen().AriaLabel("Animated"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func customProgressValue() IsComponent {

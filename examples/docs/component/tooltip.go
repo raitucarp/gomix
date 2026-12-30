@@ -47,19 +47,19 @@ func tooltipWithArrow() IsComponent {
 }
 
 func tooltipPlacements() IsComponent {
-	return Div(
+	return Wrap(
 		Tooltip("tooltip-top", TooltipTrigger(Text("Top")), TooltipContent(Text("Above"))).PlacementTop().ShowArrow(),
 		Tooltip("tooltip-bottom", TooltipTrigger(Text("Bottom")), TooltipContent(Text("Below"))).PlacementBottom().ShowArrow(),
 		Tooltip("tooltip-left", TooltipTrigger(Text("Left")), TooltipContent(Text("To the left"))).PlacementLeft().ShowArrow(),
 		Tooltip("tooltip-right", TooltipTrigger(Text("Right")), TooltipContent(Text("To the right"))).PlacementRight().ShowArrow(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3), Py(8), JustifyCenter())
+	).Gap(3).JustifyCenter().Component().Py(8)
 }
 
 func tooltipDelays() IsComponent {
-	return Div(
+	return Wrap(
 		Tooltip("instant-tooltip", TooltipTrigger(Text("At once")), TooltipContent(Text("No delay"))).OpenDelay(0),
 		Tooltip("slow-tooltip", TooltipTrigger(Text("After a second")), TooltipContent(Text("One second delay"))).OpenDelay(time.Second),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	).Gap(3)
 }
 
 func disabledTooltip() IsComponent {

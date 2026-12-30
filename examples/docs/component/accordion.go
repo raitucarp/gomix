@@ -46,24 +46,24 @@ func basicAccordion() IsComponent {
 }
 
 func accordionVariants() IsComponent {
-	return Div(
-		faq("accordion-variant-outline").VariantOutline(),
-		faq("accordion-variant-subtle").VariantSubtle(),
-		faq("accordion-variant-enclosed").VariantEnclosed(),
-		faq("accordion-variant-plain").VariantPlain(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		ShippingAccordion("accordion-variant-outline").VariantOutline(),
+		ShippingAccordion("accordion-variant-subtle").VariantSubtle(),
+		ShippingAccordion("accordion-variant-enclosed").VariantEnclosed(),
+		ShippingAccordion("accordion-variant-plain").VariantPlain(),
+	).Gap(8)
 }
 
 func accordionSizes() IsComponent {
-	return Div(
-		faq("accordion-size-small").SizeSmall(),
-		faq("accordion-size-medium").SizeMedium(),
-		faq("accordion-size-large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		ShippingAccordion("accordion-size-small").SizeSmall(),
+		ShippingAccordion("accordion-size-medium").SizeMedium(),
+		ShippingAccordion("accordion-size-large").SizeLarge(),
+	).Gap(8)
 }
 
 func multipleAccordion() IsComponent {
-	return faq("multiple-accordion").Multiple().DefaultValue("shipping", "returns")
+	return ShippingAccordion("multiple-accordion").Multiple().DefaultValue("shipping", "returns")
 }
 
 func disabledAccordionItem() IsComponent {
@@ -79,8 +79,8 @@ func disabledAccordionItem() IsComponent {
 	).ID("disabled-item-accordion")
 }
 
-// faq is the accordion the examples above restyle.
-func faq(id string) *AccordionRootComponent {
+// ShippingAccordion is the accordion the examples above restyle.
+func ShippingAccordion(id string) *AccordionRootComponent {
 	return Accordion(
 		AccordionItem("shipping", AccordionTrigger(Text("Shipping")), AccordionContent(Text("Two working days."))),
 		AccordionItem("returns", AccordionTrigger(Text("Returns")), AccordionContent(Text("Within 30 days."))),
