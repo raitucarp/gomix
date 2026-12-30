@@ -5,10 +5,14 @@ package addon
 import (
 	gomix "github.com/raitucarp/gomix"
 	alpinejs "github.com/raitucarp/gomix/addons/alpinejs"
+	chart "github.com/raitucarp/gomix/addons/chart"
+	diagram "github.com/raitucarp/gomix/addons/diagram"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
 	htmx "github.com/raitucarp/gomix/addons/htmx"
 	hyperscript "github.com/raitucarp/gomix/addons/hyperscript"
+	math "github.com/raitucarp/gomix/addons/math"
 	modern_normalize "github.com/raitucarp/gomix/addons/modern-normalize"
+	three "github.com/raitucarp/gomix/addons/three"
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
@@ -151,6 +155,21 @@ type (
 	Scope                              = gomix.Scope
 	AlpineEvent                        = alpinejs.Event
 	AlpineKey                          = alpinejs.Key
+	ChartComponent                     = chart.ChartComponent
+	ChartHue                           = chart.Hue
+	ChartLegendPosition                = chart.LegendPosition
+	ChartPart                          = chart.Part
+	ChartPoint                         = chart.Point
+	ChartSeriesPart                    = chart.SeriesPart
+	DiagramComponent                   = diagram.DiagramComponent
+	DiagramDirection                   = diagram.Direction
+	DiagramDotComponent                = diagram.DotComponent
+	DiagramEngine                      = diagram.Engine
+	DiagramFlowchartComponent          = diagram.FlowchartComponent
+	DiagramGraphComponent              = diagram.GraphComponent
+	DiagramItem                        = diagram.Item
+	DiagramLinkItem                    = diagram.LinkItem
+	DiagramNodeItem                    = diagram.NodeItem
 	GoogleFontDisplay                  = googlefonts.FontDisplay
 	HtmxEvent                          = htmx.Event
 	HtmxQueuePolicy                    = htmx.QueuePolicy
@@ -169,6 +188,17 @@ type (
 	HyperScriptTime                    = hyperscript.Time
 	HyperScriptTimeUnit                = hyperscript.TimeUnit
 	HyperScriptValueParam              = hyperscript.ValueParam
+	MathFormulaComponent               = math.FormulaComponent
+	ThreeGeometry                      = three.Geometry
+	ThreeGroupNode                     = three.GroupNode
+	ThreeHue                           = three.Hue
+	ThreeLightNode                     = three.LightNode
+	ThreeMaterial                      = three.Material
+	ThreeMeshNode                      = three.MeshNode
+	ThreeModelNode                     = three.ModelNode
+	ThreeNode                          = three.Node
+	ThreeParticlesNode                 = three.ParticlesNode
+	ThreeSceneComponent                = three.SceneComponent
 	Comp                               = components.Comp
 	IsComponent                        = components.IsComponent
 	PageStyler                         = components.PageStyler
@@ -837,6 +867,40 @@ const (
 	AlpineKeyTab                                    = alpinejs.KeyTab
 	AlpineKeyUp                                     = alpinejs.KeyUp
 	AlpineVersion                                   = alpinejs.Version
+	ChartAddonName                                  = chart.AddonName
+	ChartHueAmber                                   = chart.HueAmber
+	ChartHueCrimson                                 = chart.HueCrimson
+	ChartHueCyan                                    = chart.HueCyan
+	ChartHueGrass                                   = chart.HueGrass
+	ChartHueGray                                    = chart.HueGray
+	ChartHueIris                                    = chart.HueIris
+	ChartHueOrange                                  = chart.HueOrange
+	ChartHuePink                                    = chart.HuePink
+	ChartHuePlum                                    = chart.HuePlum
+	ChartHueRuby                                    = chart.HueRuby
+	ChartHueSky                                     = chart.HueSky
+	ChartHueTeal                                    = chart.HueTeal
+	ChartHueViolet                                  = chart.HueViolet
+	ChartLegendBottom                               = chart.LegendBottom
+	ChartLegendEnd                                  = chart.LegendEnd
+	ChartLegendHidden                               = chart.LegendHidden
+	ChartLegendStart                                = chart.LegendStart
+	ChartLegendTop                                  = chart.LegendTop
+	ChartVersion                                    = chart.Version
+	DiagramAddonName                                = diagram.AddonName
+	DiagramDirectionBottomToTop                     = diagram.DirectionBottomToTop
+	DiagramDirectionLeftToRight                     = diagram.DirectionLeftToRight
+	DiagramDirectionRightToLeft                     = diagram.DirectionRightToLeft
+	DiagramDirectionTopToBottom                     = diagram.DirectionTopToBottom
+	DiagramEngineCircular                           = diagram.EngineCircular
+	DiagramEngineDot                                = diagram.EngineDot
+	DiagramEngineForceDirected                      = diagram.EngineForceDirected
+	DiagramEngineNeato                              = diagram.EngineNeato
+	DiagramEngineOsage                              = diagram.EngineOsage
+	DiagramEngineRadial                             = diagram.EngineRadial
+	DiagramEngineScalableForceDirected              = diagram.EngineScalableForceDirected
+	DiagramGraphvizVersion                          = diagram.GraphvizVersion
+	DiagramVersion                                  = diagram.Version
 	GoogleFontDisplayAuto                           = googlefonts.DisplayAuto
 	GoogleFontDisplayBlock                          = googlefonts.DisplayBlock
 	GoogleFontDisplayFallback                       = googlefonts.DisplayFallback
@@ -972,7 +1036,24 @@ const (
 	HyperScriptTimeUnitMilliseconds                 = hyperscript.TimeUnitMilliseconds
 	HyperScriptTimeUnitSeconds                      = hyperscript.TimeUnitSeconds
 	HyperScriptVersion                              = hyperscript.Version
+	MathAddonName                                   = math.AddonName
+	MathVersion                                     = math.Version
 	ModernNormalizeAddonName                        = modern_normalize.AddonName
+	ThreeAddonName                                  = three.AddonName
+	ThreeHueAmber                                   = three.HueAmber
+	ThreeHueCrimson                                 = three.HueCrimson
+	ThreeHueCyan                                    = three.HueCyan
+	ThreeHueGrass                                   = three.HueGrass
+	ThreeHueGray                                    = three.HueGray
+	ThreeHueIris                                    = three.HueIris
+	ThreeHueOrange                                  = three.HueOrange
+	ThreeHuePink                                    = three.HuePink
+	ThreeHuePlum                                    = three.HuePlum
+	ThreeHueRuby                                    = three.HueRuby
+	ThreeHueSky                                     = three.HueSky
+	ThreeHueTeal                                    = three.HueTeal
+	ThreeHueViolet                                  = three.HueViolet
+	ThreeVersion                                    = three.Version
 	LayerOrder                                      = components.LayerOrder
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
@@ -2872,6 +2953,26 @@ var (
 	AlpineScroll                               = alpinejs.Scroll
 	AlpineSortPlugin                           = alpinejs.SortPlugin
 	AlpineSubmit                               = alpinejs.Submit
+	ChartAddon                                 = chart.Addon
+	ChartArea                                  = chart.Area
+	ChartAt                                    = chart.At
+	ChartBar                                   = chart.Bar
+	ChartDoughnut                              = chart.Doughnut
+	ChartLabels                                = chart.Labels
+	ChartLine                                  = chart.Line
+	ChartPie                                   = chart.Pie
+	ChartPoints                                = chart.Points
+	ChartPolarArea                             = chart.PolarArea
+	ChartRadar                                 = chart.Radar
+	ChartScatter                               = chart.Scatter
+	ChartSeries                                = chart.Series
+	Diagram                                    = diagram.Diagram
+	DiagramAddon                               = diagram.Addon
+	DiagramDot                                 = diagram.Dot
+	DiagramFlowchart                           = diagram.Flowchart
+	DiagramGraph                               = diagram.Graph
+	DiagramLink                                = diagram.Link
+	DiagramNode                                = diagram.Node
 	GoogleFontABeeZee                          = googlefonts.FontABeeZee
 	GoogleFontAbel                             = googlefonts.FontAbel
 	GoogleFontAbhayaLibre                      = googlefonts.FontAbhayaLibre
@@ -6695,13 +6796,51 @@ var (
 	HyperScriptString                          = hyperscript.String
 	HyperScriptTimeMilliseconds                = hyperscript.TimeMilliseconds
 	HyperScriptTimeSeconds                     = hyperscript.TimeSeconds
+	MathAddon                                  = math.Addon
+	MathEquation                               = math.Equation
+	MathFormula                                = math.Formula
 	ModernNormalizeAddon                       = modern_normalize.Addon
+	ThreeAddon                                 = three.Addon
+	ThreeAmbientLight                          = three.AmbientLight
+	ThreeBasicMaterial                         = three.BasicMaterial
+	ThreeBox                                   = three.Box
+	ThreeCapsule                               = three.Capsule
+	ThreeCircle                                = three.Circle
+	ThreeCone                                  = three.Cone
+	ThreeCylinder                              = three.Cylinder
+	ThreeDirectionalLight                      = three.DirectionalLight
+	ThreeDodecahedron                          = three.Dodecahedron
+	ThreeGroup                                 = three.Group
+	ThreeHemisphereLight                       = three.HemisphereLight
+	ThreeIcosahedron                           = three.Icosahedron
+	ThreeLambertMaterial                       = three.LambertMaterial
+	ThreeMesh                                  = three.Mesh
+	ThreeModel                                 = three.Model
+	ThreeNormalMaterial                        = three.NormalMaterial
+	ThreeOctahedron                            = three.Octahedron
+	ThreeParticles                             = three.Particles
+	ThreePhongMaterial                         = three.PhongMaterial
+	ThreePhysicalMaterial                      = three.PhysicalMaterial
+	ThreePlane                                 = three.Plane
+	ThreePointLight                            = three.PointLight
+	ThreeRing                                  = three.Ring
+	ThreeScene                                 = three.Scene
+	ThreeSphere                                = three.Sphere
+	ThreeSpotLight                             = three.SpotLight
+	ThreeStandardMaterial                      = three.StandardMaterial
+	ThreeTetrahedron                           = three.Tetrahedron
+	ThreeToonMaterial                          = three.ToonMaterial
+	ThreeTorus                                 = three.Torus
+	ThreeTorusKnot                             = three.TorusKnot
+	AppendToPage                               = components.AppendToPage
 	ApplyLayout                                = components.ApplyLayout
 	Component                                  = components.Component
 	ExtractCSS                                 = components.ExtractCSS
 	PageStyles                                 = components.PageStyles
+	PrependToPage                              = components.PrependToPage
 	RegisterPageStyler                         = components.RegisterPageStyler
 	Render                                     = components.Render
+	Uses                                       = components.Uses
 	Accordion                                  = accordion.Root
 	AccordionContent                           = accordion.Content
 	AccordionItem                              = accordion.Item

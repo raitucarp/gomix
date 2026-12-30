@@ -5,9 +5,13 @@ go 1.26.0
 require (
 	github.com/raitucarp/gomix v0.0.36
 	github.com/raitucarp/gomix/addons/alpinejs v0.2.2
+	github.com/raitucarp/gomix/addons/chart v0.0.0
+	github.com/raitucarp/gomix/addons/diagram v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
 	github.com/raitucarp/gomix/addons/highlight v0.0.0
+	github.com/raitucarp/gomix/addons/math v0.0.0
 	github.com/raitucarp/gomix/addons/motion v0.0.0
+	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
@@ -73,3 +77,11 @@ replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/th
 replace github.com/raitucarp/gomix/addons/highlight => ../../addons/highlight
 
 replace github.com/raitucarp/gomix/addons/motion => ../../addons/motion
+
+replace github.com/raitucarp/gomix/addons/math => ../../addons/math
+
+replace github.com/raitucarp/gomix/addons/chart => ../../addons/chart
+
+replace github.com/raitucarp/gomix/addons/three => ../../addons/three
+
+replace github.com/raitucarp/gomix/addons/diagram => ../../addons/diagram

@@ -1,0 +1,9 @@
+Web(
+	ChartAddon(), // Chart.js ChartVersion
+	PageAt("/", Page(
+		ChartBar(
+			ChartLabels("Mon", "Tue", "Wed"),
+			ChartSeries("Orders", 12, 19, 7),
+		),
+	)),
+)

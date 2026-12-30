@@ -13,7 +13,10 @@ func Routes() []AppParam {
 		BrowserColor("#ffffff", "#111113"),
 		Description("gomix is a Go framework for the web: typed HTML, utility styles, themes and components, rendered on the server or as a static site."),
 		JavaScripts(colorSchemeScript, tableOfContentsScript),
-		WebAddons(HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)), MotionAddon()),
+		WebAddons(
+			HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)),
+			MotionAddon(), MathAddon(), ChartAddon(), ThreeAddon(), DiagramAddon(),
+		),
 		Layout(Frame()),
 		NotFoundPage(PageTitle("Page not found"), PageComponent(notFound)),
 		PageAt("/", PageTitle("Build the web in Go"), PageComponent(landing)),
