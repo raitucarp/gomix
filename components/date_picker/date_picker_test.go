@@ -102,14 +102,8 @@ func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
 		t.Fatal(err)
 	}
 	source := string(content)
-	if !strings.Contains(source, "function "+datePickerData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+datePickerData.Name()+`", `+datePickerData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", datePickerData.Name())
-	}
-	for _, binding := range []RegisteredBinding{rootBinding, contentBinding, presetBinding, hiddenInputBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, datePickerData, rootBinding, contentBinding, presetBinding, hiddenInputBinding); err != nil {
+		t.Error(err)
 	}
 	for _, event := range []string{"gomix-calendar-set", "gomix-calendar-focus", "gomix-date-input-set"} {
 		if !strings.Contains(source, `"`+event+`"`) {

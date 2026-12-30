@@ -11,25 +11,37 @@ import (
 )
 
 // ScriptData names an Alpine data object that a component defines in its
-// own script file and adds to the bundle with RegisterScripts. A component
-// declares one as a typed constant and attaches it to its root, so Go never
-// writes behaviour code.
+// own script file (scripts/<name>.js) and adds to the bundle with
+// RegisterScripts, such as "gomixTabs". It is the one way a component puts
+// its own behaviour on its elements: the component declares the object and
+// its bind objects as typed constants, attaches the object to the part that
+// holds the state and binds the other parts inside it, so Go never writes
+// behaviour code. Its tests call CheckScript, so a renamed function or
+// binding fails the build rather than the browser.
 type ScriptData string
 
 // ScriptBinding names a bind object of a ScriptData: a set of directives
-// the data object defines for one part, applied as x-bind="name".
+// the data object defines for one part, such as "trigger".
 type ScriptBinding string
 
-// Attach makes element the root of the data object, created with options
-// (rendered as a JavaScript literal): x-data="name(options)".
-func (data ScriptData) Attach(element *element.HtmlElement, options any) {
-	alpinejs.Alpine(element).Data(dataName(data).with(options))
+// Attach makes target the scope of the data object, created with options
+// rendered as a JavaScript literal: x-data="name(options)". The parts
+// inside target share the object's state.
+func (data ScriptData) Attach(target *element.HtmlElement, options any) {
+	alpinejs.Alpine(target).Data(dataName(data).with(options))
 }
 
-// Bind applies the bind object to element.
-func (binding ScriptBinding) Bind(element *element.HtmlElement) {
-	alpinejs.Alpine(element).BindObject(string(binding))
+// Name returns the data object's name.
+func (data ScriptData) Name() string { return string(data) }
+
+// Bind puts the bind object's directives on target: x-bind="name". target
+// must be inside the element the data object is attached to.
+func (binding ScriptBinding) Bind(target *element.HtmlElement) {
+	alpinejs.Alpine(target).BindObject(string(binding))
 }
+
+// Name returns the bind object's name.
+func (binding ScriptBinding) Name() string { return string(binding) }
 
 // CheckScript reports whether files holds the script of data: a file named
 // after it that defines and registers the data object and every binding.

@@ -10,7 +10,7 @@ func init() {
 }
 
 // formatByteData is the browser behaviour that formats the size again.
-const formatByteData ComponentData = "gomixFormatByte"
+const formatByteData ScriptData = "gomixFormatByte"
 
 // refresh is whether, and in which locale, the browser formats the size
 // again.

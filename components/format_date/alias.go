@@ -28,16 +28,12 @@ type (
 	FormatNumberUnit             = formatnumber.Unit
 	FormatNumberUnitDisplay      = formatnumber.UnitDisplay
 	CollectionOptions            = behavior.CollectionOptions
-	ComponentBinding             = behavior.ComponentBinding
-	ComponentData                = behavior.ComponentData
 	Expr                         = behavior.Expr
 	InterestOptions              = behavior.InterestOptions
 	InvokerCommand               = behavior.InvokerCommand
 	ModalOptions                 = behavior.ModalOptions
 	Orientation                  = behavior.Orientation
 	Placement                    = behavior.Placement
-	RegisteredBinding            = behavior.RegisteredBinding
-	RegisteredData               = behavior.RegisteredData
 	RovingOptions                = behavior.RovingOptions
 	ScriptBinding                = behavior.ScriptBinding
 	ScriptData                   = behavior.ScriptData
@@ -860,8 +856,6 @@ var (
 	Render                               = components.Render
 	FormatNumber                         = formatnumber.Root
 	Anchor                               = behavior.Anchor
-	AttachBinding                        = behavior.AttachBinding
-	AttachData                           = behavior.AttachData
 	BindState                            = behavior.BindState
 	CheckScript                          = behavior.CheckScript
 	CheckableIndeterminate               = behavior.CheckableIndeterminate

@@ -9,8 +9,10 @@ import (
 
 // RootComponent is an accordion: the element that holds its items.
 type RootComponent struct {
-	element *HtmlElement
-	items   []*ItemComponent
+	element  *HtmlElement
+	items    []*ItemComponent
+	base     string
+	multiple bool
 }
 
 // Root renders an accordion of items. Only one item is open at a time
@@ -19,19 +21,17 @@ func Root(items ...*ItemComponent) *RootComponent {
 	accordion := &RootComponent{element: Div().Element(), items: items}
 	recipe.Part(accordion.element, RootPart)
 	RovingFocus(accordion.element, RovingOptions{Orientation: OrientationVertical, NoTypeahead: true})
-
-	name := groupName(items)
 	for _, item := range items {
-		item.element.AddAttribute("name", name)
 		accordion.element.Children(item.element)
 	}
+	accordion.identify(baseID(items))
 	return accordion
 }
 
-// groupName names the items' details elements so the browser keeps one of
-// them open. It is derived from the item values, so it is stable across
-// renders.
-func groupName(items []*ItemComponent) string {
+// baseID names the accordion's elements. It is derived from the item
+// values, so it is stable across renders; ID sets it when two accordions
+// on a page share their values.
+func baseID(items []*ItemComponent) string {
 	values := make([]string, len(items))
 	for index, item := range items {
 		values[index] = item.value
@@ -41,11 +41,39 @@ func groupName(items []*ItemComponent) string {
 	return "gomix-accordion-" + strconv.FormatUint(uint64(hash.Sum32()), 36)
 }
 
+// identify names the items' details elements after base, so the browser
+// keeps one of them open, and links each trigger and its content by id.
+func (accordion *RootComponent) identify(base string) {
+	accordion.base = base
+	for _, item := range accordion.items {
+		if accordion.multiple {
+			item.element.RemoveAttribute("name")
+		} else {
+			item.element.AddAttribute("name", base)
+		}
+		triggerID := base + "-trigger-" + item.value
+		contentID := base + "-content-" + item.value
+		item.trigger.element.AddAttribute("id", triggerID)
+		item.trigger.element.Aria("controls", contentID)
+		item.content.element.AddAttribute("id", contentID)
+		item.content.element.Aria("labelledby", triggerID)
+	}
+}
+
+// ID names the accordion and its items' elements, which group the items
+// and link each trigger to its content. Set it when two accordions on one
+// page have the same item values: the browser keeps one item open among
+// all details elements that share a name.
+func (accordion *RootComponent) ID(id string) *RootComponent {
+	accordion.element.AddAttribute("id", id)
+	accordion.identify(id)
+	return accordion
+}
+
 // Multiple lets several items be open at once.
 func (accordion *RootComponent) Multiple() *RootComponent {
-	for _, item := range accordion.items {
-		item.element.RemoveAttribute("name")
-	}
+	accordion.multiple = true
+	accordion.identify(accordion.base)
 	return accordion
 }
 

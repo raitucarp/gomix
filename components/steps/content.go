@@ -13,7 +13,7 @@ func Content(index int, children ...IsComponent) *ContentComponent {
 	element := Div().Element()
 	recipe.Part(element, partContent)
 	element.AddAttribute("data-index", strconv.Itoa(index))
-	AttachBinding(element, contentBinding)
+	contentBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

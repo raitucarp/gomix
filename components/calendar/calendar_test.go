@@ -1,7 +1,6 @@
 package calendar
 
 import (
-	"io/fs"
 	"regexp"
 	"strings"
 	"testing"
@@ -158,19 +157,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixCalendar.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+calendarData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+calendarData.Name()+`", `+calendarData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", calendarData.Name())
-	}
-	for _, binding := range []RegisteredBinding{rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, calendarData, rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding); err != nil {
+		t.Error(err)
 	}
 }
 
@@ -202,5 +190,17 @@ func TestUnsubmittedCalendarHasNoHiddenInput(t *testing.T) {
 	html := march().DefaultValue(date(time.March, 5)).Unsubmitted().Element().Render()
 	if strings.Contains(html, `type="hidden"`) || strings.Contains(html, `x-bind="hiddenInputs"`) {
 		t.Errorf("unsubmitted calendar still submits:\n%s", html)
+	}
+}
+
+func TestDayStatesRenderInAFixedOrder(t *testing.T) {
+	first := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render()
+	for range 30 {
+		if html := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render(); html != first {
+			t.Fatal("a range calendar renders differently from one render to the next")
+		}
+	}
+	if !strings.Contains(first, `data-selected="" data-range-start="" data-in-range=""`) {
+		t.Errorf("range start does not list its states in order:\n%s", first)
 	}
 }

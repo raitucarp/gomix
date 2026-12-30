@@ -23,11 +23,11 @@ func Item(value string, label string, children ...*ItemComponent) *ItemComponent
 	element.Role("treeitem")
 	element.AddAttribute("data-value", value)
 	element.AddAttribute("data-label", label)
-	itemBinding.Apply(element)
+	itemBinding.Bind(element)
 
 	row := Div().Element()
 	recipe.Part(row, partItemRow)
-	rowBinding.Apply(row)
+	rowBinding.Bind(row)
 	indicator := GlyphRender(GlyphChevronRight)
 	recipe.Part(indicator, partBranchIndicator)
 	text := Span(Text(label)).Element()
@@ -41,11 +41,11 @@ func Item(value string, label string, children ...*ItemComponent) *ItemComponent
 		return item
 	}
 	element.AddAttribute("data-branch", "")
-	branchIndicatorBinding.Apply(indicator)
+	branchIndicatorBinding.Bind(indicator)
 	item.group = Ul().Element()
 	recipe.Part(item.group, partBranchContent)
 	item.group.Role("group")
-	groupBinding.Apply(item.group)
+	groupBinding.Bind(item.group)
 	for _, child := range children {
 		item.group.Children(child.element)
 	}
@@ -81,7 +81,7 @@ func (item *ItemComponent) addCheckbox() {
 		item.checkbox = Span(check, minus).Element()
 		recipe.Part(item.checkbox, partItemCheckbox)
 		item.checkbox.Aria("hidden", "true")
-		checkboxBinding.Apply(item.checkbox)
+		checkboxBinding.Bind(item.checkbox)
 		item.row.GetNode().InsertBefore(item.checkbox.GetNode(), item.indicator.GetNode().NextSibling)
 	}
 	for _, child := range item.children {

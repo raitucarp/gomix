@@ -38,6 +38,6 @@ func (item *ItemComponent) number(index int, last bool) {
 	}
 	for _, part := range parts {
 		part.AddAttribute("data-index", position)
-		AttachBinding(part, stateBinding)
+		stateBinding.Bind(part)
 	}
 }

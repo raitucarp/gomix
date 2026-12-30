@@ -2,19 +2,19 @@ package combobox
 
 // comboboxData is the combobox's behaviour, defined in
 // scripts/gomixCombobox.js on top of the gomixListbox engine.
-const comboboxData RegisteredData = "gomixCombobox"
+const comboboxData ScriptData = "gomixCombobox"
 
 // The bind objects gomixCombobox defines or inherits for the parts.
 const (
-	inputBinding        RegisteredBinding = "input"
-	triggerBinding      RegisteredBinding = "trigger"
-	clearTriggerBinding RegisteredBinding = "clearTrigger"
-	contentBinding      RegisteredBinding = "content"
-	optionBinding       RegisteredBinding = "option"
-	emptyBinding        RegisteredBinding = "empty"
-	createBinding       RegisteredBinding = "create"
-	createTextBinding   RegisteredBinding = "createText"
-	hiddenInputsBinding RegisteredBinding = "hiddenInputs"
+	inputBinding        ScriptBinding = "input"
+	triggerBinding      ScriptBinding = "trigger"
+	clearTriggerBinding ScriptBinding = "clearTrigger"
+	contentBinding      ScriptBinding = "content"
+	optionBinding       ScriptBinding = "option"
+	emptyBinding        ScriptBinding = "empty"
+	createBinding       ScriptBinding = "create"
+	createTextBinding   ScriptBinding = "createText"
+	hiddenInputsBinding ScriptBinding = "hiddenInputs"
 )
 
 // engineOptions is the options object gomixCombobox takes.

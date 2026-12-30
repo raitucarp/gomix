@@ -97,3 +97,28 @@ func TestPageStylesEmitsTokensUsedByElementStyles(t *testing.T) {
 		t.Errorf("token used by an element style was not defined: %s", css)
 	}
 }
+
+// sizedAccordion has several variant keys, so propagation order shows.
+var sizedAccordion = NewRecipe("test-sized-accordion",
+	RecipeVariant(KeyVariant, "enclosed"),
+	RecipeVariant(KeySize, "lg"),
+	RecipeVariant(KeyOrientation, "vertical"),
+)
+
+func TestPropagatedVariantsFollowTheRecipeKeyOrder(t *testing.T) {
+	want := `<div class="gomix-test-sized-accordion__item" data-scope="test-sized-accordion" data-part="item" data-variant="enclosed" data-size="lg" data-orientation="vertical"></div>`
+	for range 50 {
+		root := sizedAccordion.Part(element.Div().Element(), RootPart)
+		sizedAccordion.Set(root, KeyOrientation, "vertical")
+		sizedAccordion.Set(root, KeySize, "lg")
+		sizedAccordion.Set(root, KeyVariant, "enclosed")
+		item := sizedAccordion.Part(element.Div().Element(), "item")
+		root.Children(item)
+
+		propagateVariants(root.GetNode())
+
+		if got := item.Render(); got != want {
+			t.Fatalf("item = %s\nwant   %s", got, want)
+		}
+	}
+}

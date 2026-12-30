@@ -47,9 +47,18 @@ func (calendar *RootComponent) update() {
 		if date.Month() != calendar.month.Month() {
 			button.AddAttributeBool("data-outside-month")
 		}
-		for attribute, set := range map[string]bool{"data-selected": state.selected, "data-range-start": state.rangeStart, "data-range-end": state.rangeEnd, "data-in-range": state.inRange} {
-			if set {
-				button.AddAttributeBool(attribute)
+		// A fixed order, so the page renders the same bytes on every build.
+		for _, flag := range []struct {
+			attribute string
+			set       bool
+		}{
+			{"data-selected", state.selected},
+			{"data-range-start", state.rangeStart},
+			{"data-range-end", state.rangeEnd},
+			{"data-in-range", state.inRange},
+		} {
+			if flag.set {
+				button.AddAttributeBool(flag.attribute)
 			}
 		}
 		calendar.cells[index].Aria("selected", map[bool]string{true: "true", false: "false"}[state.selected])

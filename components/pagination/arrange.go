@@ -18,7 +18,7 @@ func (pagination *RootComponent) arrange() {
 
 	page, total := pagination.currentPage(), pagination.totalPages()
 	if pagination.linkTo == nil {
-		AttachData(pagination.element, paginationData, paginationOptions{
+		paginationData.Attach(pagination.element, paginationOptions{
 			Page: page, TotalPages: total, SiblingCount: pagination.siblingCount, BoundaryCount: pagination.boundaryCount,
 		})
 		Controllable(pagination.element, "page")
@@ -37,13 +37,13 @@ func (pagination *RootComponent) arrange() {
 
 // trigger renders the previous or next control, which goes to target and
 // is disabled at the end of the pages.
-func (pagination *RootComponent) trigger(part string, target int, disabled bool, glyph GlyphName, label string, binding ComponentBinding) *HtmlElement {
+func (pagination *RootComponent) trigger(part string, target int, disabled bool, glyph GlyphName, label string, binding ScriptBinding) *HtmlElement {
 	element := pagination.control(target, disabled)
 	recipe.Part(element, part)
 	element.Aria("label", label)
 	element.Children(GlyphRender(glyph))
 	if pagination.linkTo == nil {
-		AttachBinding(element, binding)
+		binding.Bind(element)
 	}
 	return element
 }
@@ -64,8 +64,8 @@ func (pagination *RootComponent) slot(slot int, entry int, page int) *HtmlElemen
 	for _, element := range []*HtmlElement{button, dots} {
 		element.AddAttribute("data-slot", strconv.Itoa(slot))
 	}
-	AttachBinding(button, pageBinding)
-	AttachBinding(dots, ellipsisBinding)
+	pageBinding.Bind(button)
+	ellipsisBinding.Bind(dots)
 	if entry == ellipsis {
 		button.AddAttributeBool("hidden")
 	} else {
@@ -117,7 +117,7 @@ func (pagination *RootComponent) pageText(page int, total int) *HtmlElement {
 	recipe.Part(element, partPageText)
 	element.Aria("live", "polite")
 	if pagination.linkTo == nil {
-		AttachBinding(element, pageTextBinding)
+		pageTextBinding.Bind(element)
 	}
 	return element
 }

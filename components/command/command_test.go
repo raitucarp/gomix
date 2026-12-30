@@ -1,8 +1,6 @@
 package command
 
 import (
-	"io/fs"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -82,24 +80,11 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptsDefineTheBehavioursAndTheirBindings(t *testing.T) {
-	for file, data := range map[string]RegisteredData{"scripts/gomixCommand.js": commandData, "scripts/gomixCommandDialog.js": dialogData} {
-		content, err := fs.ReadFile(scripts, file)
-		if err != nil {
-			t.Fatal(err)
-		}
-		source := string(content)
-		if !strings.Contains(source, "function "+data.Name()+"(") ||
-			!strings.Contains(source, `Alpine.data("`+data.Name()+`", `+data.Name()+`)`) {
-			t.Errorf("%s does not define and register %s", file, data.Name())
-		}
+	if err := CheckScript(scripts, commandData, rootBinding, inputBinding, optionBinding, emptyBinding); err != nil {
+		t.Error(err)
 	}
-	content, _ := fs.ReadFile(scripts, "scripts/gomixCommand.js")
-	dialog, _ := fs.ReadFile(scripts, "scripts/gomixCommandDialog.js")
-	source := string(content) + string(dialog)
-	for _, binding := range []RegisteredBinding{rootBinding, inputBinding, optionBinding, emptyBinding, dialogBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("scripts do not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, dialogData, dialogBinding); err != nil {
+		t.Error(err)
 	}
 }
 

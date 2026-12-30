@@ -27,6 +27,9 @@ func TestBehaviourAttributes(t *testing.T) {
 }
 
 func TestScriptIsRegistered(t *testing.T) {
+	if err := CheckScript(scripts, toggleData, toggleBinding); err != nil {
+		t.Error(err)
+	}
 	script, err := Script()
 	if err != nil || !strings.Contains(script, "gomixToggle") {
 		t.Errorf("toggle script missing from the bundle (%v)", err)
