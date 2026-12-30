@@ -1,6 +1,6 @@
-package float
+package indicator
 
-// Placement is the corner or edge a float is pinned to. Start and end
+// Placement is the corner or edge an indicator is pinned to. Start and end
 // follow the text direction.
 type Placement string
 

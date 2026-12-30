@@ -1,11 +1,11 @@
-package float
+package indicator
 
-// recipe is the float's default look. Apps can extend it.
+// recipe is the indicator's default look. Apps can extend it.
 //
-// Each placement pins the float with insets and centres it on the corner
+// Each placement pins the indicator with insets and centres it on the corner
 // or edge by translating it half its own size; in right-to-left text the
 // horizontal half flips with the start and end sides.
-var recipe = NewRecipe("float",
+var recipe = NewRecipe("indicator",
 	RecipeBase(RootStyle(Absolute(), InlineFlex(), ItemsCenter(), JustifyCenter(), Z(1))),
 
 	RecipeVariant(keyPlacement, string(PlacementTopStart), RootStyle(placed(top, start)...)),
