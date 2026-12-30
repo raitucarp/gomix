@@ -1,0 +1,3 @@
+State(Input().Name("search")).
+	On(HyperScriptEventKeyDown, StateCancelDefault()).
+	OnChange(query, StateSend("search:changed", StateElementById("results")))
