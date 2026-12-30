@@ -42,6 +42,10 @@ type webPage struct {
 	// resetStylesheets are imported into the reset cascade layer.
 	resetStylesheets []string
 	css              string
+	// headElements go in the head of every page, after its title.
+	headElements []element.IsHeadElement
+	// description describes the pages that do not describe themselves.
+	description string
 }
 
 func WebAddons(addons ...AppParam) AppParam {

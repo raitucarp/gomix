@@ -47,6 +47,12 @@ type Page struct {
 	resetStylesheets []string
 	css              string
 	theme            *theme.Theme
+	// headElements go in the head after the title: the app's, then the
+	// page's own.
+	headElements []element.IsHeadElement
+	// description is the page's meta description; "" falls back to the
+	// app's.
+	description string
 
 	flattened bool
 	request   *http.Request
@@ -108,6 +114,17 @@ func (page *Page) addLayouts(layout ...pageComponent) {
 
 func (page *Page) addScripts(scripts ...script) {
 	page.scripts = append(page.scripts, scripts...)
+}
+
+func (page *Page) addHeadElements(elements ...element.IsHeadElement) {
+	page.headElements = append(page.headElements, elements...)
+}
+
+// inheritDescription takes description unless the page describes itself.
+func (page *Page) inheritDescription(description string) {
+	if page.description == "" {
+		page.description = description
+	}
 }
 
 func (page *Page) addStylesheets(urls ...string) {
@@ -184,6 +201,8 @@ func (page *Page) flattenPages() (pages []*Page) {
 		layouts = append(layouts, p.component)
 
 		p.addLayouts(layouts...)
+		p.headElements = append(append([]element.IsHeadElement{}, page.headElements...), p.headElements...)
+		p.inheritDescription(page.description)
 		p.addStylesheets(page.stylesheets...)
 		p.addResetStylesheets(page.resetStylesheets...)
 		p.addScripts(page.scripts...)
@@ -221,6 +240,13 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		element.Title(
 			fasttemplate.New(page.title, "{", "}").ExecuteString(page.params),
 		),
+	}
+	if page.description != "" {
+		head = append(head, element.Meta().Name(element.MetaNameDescription).Content(page.description))
+	}
+	for _, entry := range page.headElements {
+		// Pages share the app's head elements: each renders its own copy.
+		head = append(head, headCopy{entry.Element().Clone()})
 	}
 
 	for _, stylesheet := range page.stylesheets {
