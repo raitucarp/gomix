@@ -23,6 +23,6 @@ func featherExample() IsComponent {
 		FiHome().Element().Style(W(6), H(6)),
 		FiSearch().Element().Style(W(6), H(6)),
 		FiSettings().Element().Style(W(6), H(6)),
-		FiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		FiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

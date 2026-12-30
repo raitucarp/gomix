@@ -24,6 +24,6 @@ func deviconsExample() IsComponent {
 	return Div(
 		DiGithub().Element().Style(W(6), H(6)),
 		DiDocker().Element().Style(W(6), H(6)),
-		DiGo().Element().Style(W(8), H(8), TextColor(TokenPaletteFg)),
+		DiGo().Element().Style(W(8), H(8), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

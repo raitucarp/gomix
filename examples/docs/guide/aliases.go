@@ -47,7 +47,7 @@ func aliasesAndShortcuts() IsComponent {
 			[]string{"accordion.Variant (a type)", "AccordionVariant"},
 			[]string{"accordion.RootComponent", "AccordionRootComponent"},
 		),
-		Paragraph("Packages of shared pieces, such as components/ui with its tokens and recipes, are not flattened: TokenFg, NewRecipe and PaletteBlue keep their names."),
+		Paragraph("Packages of shared pieces, such as components/ui with its tokens and recipes, are not flattened: TokenInk, NewRecipe and PaletteBlue keep their names."),
 
 		Subheading("Conflicts and prefixes"),
 		Paragraph("When two packages want the same name, the one earlier in this order keeps it: the gomix package, then components, element, styles, and value. The others get their package's prefix; if that name is taken too, a longer prefix made from the import path."),

@@ -9,16 +9,16 @@ type ring struct {
 	color Value
 }
 
-// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-focus-ring)".
+// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-halo)".
 func (line ring) Value() string {
 	return strings.Join([]string{"0", "0", "0", line.width.Value(), line.color.Value()}, " ")
 }
 
 // focusRing is the ring a focused thumb, field or button shows.
-var focusRing = ring{width: ValuePx(1), color: TokenPaletteFocusRing}
+var focusRing = ring{width: ValuePx(1), color: TokenPaletteHalo}
 
 // thumbEdge is the light ring around a thumb, so it shows on any colour.
-var thumbEdge = ring{width: ValuePx(2), color: TokenBg}
+var thumbEdge = ring{width: ValuePx(2), color: TokenSurface}
 
 // RoundedFull writes calc(infinity+1px), which browsers reject for want of
 // spaces around the plus sign, so the picker rounds its parts itself.

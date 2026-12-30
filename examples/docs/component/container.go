@@ -23,7 +23,7 @@ func init() {
 func basicContainer() IsComponent {
 	return Container(
 		layoutTile("Up to 90rem wide, with padding that grows with the screen."),
-	).Element().Style(BgColor(TokenBgSubtle))
+	).Element().Style(BgColor(TokenSurfaceSoft))
 }
 
 func containerSizes() IsComponent {

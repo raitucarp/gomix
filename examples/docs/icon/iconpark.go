@@ -24,6 +24,6 @@ func iconparkExample() IsComponent {
 		IcpHome().Element().Style(W(6), H(6)),
 		IcpSearch().Element().Style(W(6), H(6)),
 		IcpCalendar().Element().Style(W(6), H(6)),
-		IcpLike().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		IcpLike().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

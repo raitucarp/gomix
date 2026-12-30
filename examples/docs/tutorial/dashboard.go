@@ -30,7 +30,7 @@ func dashboardTutorial() IsComponent {
 		CodeListing(SourceExcerpt(DashboardSource, "style.go", "pageStyle")),
 
 		Subheading("3. Stat cards"),
-		Paragraph("A stat card shows a figure and its change, coloured with TokenFgSuccess or TokenFgError depending on whether the change is good news."),
+		Paragraph("A stat card shows a figure and its change, coloured with TokenInkSuccess or TokenInkError depending on whether the change is good news."),
 		CodeListing(SourceExcerpt(DashboardSource, "stat_card.go", "StatCard")),
 		preview(DashboardStatCard(DashboardStat{Label: "Revenue", Value: "€18,240", Change: "+12% from last week", Rising: true})),
 

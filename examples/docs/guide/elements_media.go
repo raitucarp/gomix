@@ -13,7 +13,7 @@ func imagesAndFigures() IsComponent {
 			),
 			FigCaption(Text("Picture: the night drawing in dark mode")),
 		),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6), TextSm(), TextColor(TokenFgMuted))
+	).Element().Style(CssFlex(), FlexWrap(), Gap(6), TextSm(), TextColor(TokenInkSoft))
 }
 
 func videoAndFrame() IsComponent {
@@ -22,7 +22,7 @@ func videoAndFrame() IsComponent {
 		Iframe().
 			SrcDoc(P(Text("This paragraph is a whole document, shown inside the frame."))).
 			Width(320).Height(80).
-			Element().Title("A document embedded with SrcDoc").Style(Border(), BorderColor(TokenBorder), RoundedMd()),
+			Element().Title("A document embedded with SrcDoc").Style(Border(), BorderColor(TokenEdge), RoundedMd()),
 	).Element().Style(CssFlex(), FlexWrap(), ItemsStart(), Gap(6))
 }
 
@@ -31,5 +31,5 @@ func embeddedSvg() IsComponent {
 	if err != nil {
 		panic("the compass drawing is not SVG: " + err.Error())
 	}
-	return compass.Element().Style(W(16), H(16), TextColor(TokenPaletteFg))
+	return compass.Element().Style(W(16), H(16), TextColor(TokenPaletteInk))
 }

@@ -5,7 +5,7 @@ var groupRecipe = NewRecipe("avatar-group",
 	RecipeBase(
 		RootStyle(
 			InlineFlex(), ItemsCenter(), Isolate(),
-			DirectChildren(Border(Rem(0.125)), BorderColor(TokenBg)),
+			DirectChildren(Border(Rem(0.125)), BorderColor(TokenSurface)),
 		),
 	),
 	RecipeVariant(KeySize, string(Size2xs), RootStyle(Ps(1), DirectChildren(NegMs(1)))),

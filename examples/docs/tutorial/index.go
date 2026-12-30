@@ -33,7 +33,7 @@ func tutorialList(items ...IsElement) *HtmlElement {
 // and what it covers.
 func tutorialLink(title string, address string, covers string) *HtmlElement {
 	return Li(
-		A(Text(title)).Href(address).Element().Style(FontSemibold(), TextColor(TokenPaletteFg)),
+		A(Text(title)).Href(address).Element().Style(FontSemibold(), TextColor(TokenPaletteInk)),
 		Text(": "+covers),
 	).Element()
 }

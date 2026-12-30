@@ -5,6 +5,6 @@ package em
 // italic is faint.
 var recipe = NewRecipe("em",
 	RecipeBase(
-		RootStyle(Italic(), FontMedium(), TextColor(TokenFg)),
+		RootStyle(Italic(), FontMedium(), TextColor(TokenInk)),
 	),
 )

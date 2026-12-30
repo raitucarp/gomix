@@ -68,12 +68,12 @@ func iconSizes() IsComponent {
 }
 
 func iconColours() IsComponent {
-	success := LuCircleCheck().Element().Style(W(8), H(8), TextColor(TokenPaletteFg))
+	success := LuCircleCheck().Element().Style(W(8), H(8), TextColor(TokenPaletteInk))
 	SetPalette(success, PaletteGreen)
 	return Div(
-		LuInfo().Element().Style(W(8), H(8), TextColor(TokenFgInfo)),
-		LuTriangleAlert().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
-		LuHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		LuInfo().Element().Style(W(8), H(8), TextColor(TokenInkInfo)),
+		LuTriangleAlert().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
+		LuHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 		success,
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
@@ -84,13 +84,13 @@ func decorativeIcon() IsComponent {
 		Text("Download the report"),
 	).Element().Style(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2), RoundedMd(),
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 }
 
 func meaningfulIcon() IsComponent {
 	return P(
 		Text("Invoice 2041 "),
-		LuCircleCheck().Element().Role("img").Aria("label", "paid").Style(W(5), H(5), TextColor(TokenFgSuccess)),
+		LuCircleCheck().Element().Role("img").Aria("label", "paid").Style(W(5), H(5), TextColor(TokenInkSuccess)),
 	).Element().Style(InlineFlex(), ItemsCenter(), Gap(2))
 }

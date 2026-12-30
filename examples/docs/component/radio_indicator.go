@@ -75,7 +75,7 @@ func radioIndicatorFilled() IsComponent {
 	return radioIndicatorRow(
 		RadioIndicator().Filled(),
 		RadioIndicator().Filled().VariantOutline().Checked(),
-	).Style(BgColor(TokenBgMuted), Px(3), Py(3), RoundedMd())
+	).Style(BgColor(TokenSurfaceTint), Px(3), Py(3), RoundedMd())
 }
 
 func radioIndicatorWithNativeRadios() IsComponent {

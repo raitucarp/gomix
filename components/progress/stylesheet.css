@@ -3,7 +3,7 @@
    a selector list holding an unknown one is dropped whole. */
 
 .gomix-progress__track {
-  --gomix-progress-stripe: color-mix(in srgb, var(--gomix-palette-contrast) 25%, transparent);
+  --gomix-progress-stripe: color-mix(in srgb, var(--gomix-palette-on-fill) 25%, transparent);
   --gomix-progress-stripes: linear-gradient(
     45deg,
     var(--gomix-progress-stripe) 25%, transparent 25%, transparent 50%,

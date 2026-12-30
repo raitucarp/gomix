@@ -49,7 +49,7 @@ func labelledIconButton() IsComponent {
 		Text("Download"),
 	).Element().Style(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2), RoundedMd(),
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 }
 
@@ -60,21 +60,21 @@ func iconOnlyControls() IsComponent {
 		A(LuExternalLink().Element().Aria("hidden", "true").Style(W(5), H(5))).
 			Href("https://github.com/raitucarp/gomix").Element().
 			Aria("label", "gomix on GitHub").
-			Style(InlineFlex(), Px(2), Py(2), RoundedMd(), TextColor(TokenPaletteFg)),
+			Style(InlineFlex(), Px(2), Py(2), RoundedMd(), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(2))
 }
 
 func iconOnlyButton(label string, icon func() IconsIsIcon) *HtmlElement {
 	return Button(icon().Element().Aria("hidden", "true").Style(W(5), H(5))).Element().
 		Aria("label", label).
-		Style(InlineFlex(), Px(2), Py(2), RoundedMd(), Border(), BorderColor(TokenBorder), TextColor(TokenFg))
+		Style(InlineFlex(), Px(2), Py(2), RoundedMd(), Border(), BorderColor(TokenEdge), TextColor(TokenInk))
 }
 
 func statusIcons() IsComponent {
 	return Div(
-		LuCircleCheck().Element().Role("img").Aria("label", "passed").Style(W(6), H(6), TextColor(TokenFgSuccess)),
-		LuTriangleAlert().Element().Role("img").Aria("label", "warning").Style(W(6), H(6), TextColor(TokenFgWarning)),
-		LuInfo().Element().Role("img").Aria("label", "information").Style(W(6), H(6), TextColor(TokenFgInfo)),
-		LuStar().Element().Aria("hidden", "true").Style(W(10), H(10), TextColor(TokenPaletteFg)),
+		LuCircleCheck().Element().Role("img").Aria("label", "passed").Style(W(6), H(6), TextColor(TokenInkSuccess)),
+		LuTriangleAlert().Element().Role("img").Aria("label", "warning").Style(W(6), H(6), TextColor(TokenInkWarning)),
+		LuInfo().Element().Role("img").Aria("label", "information").Style(W(6), H(6), TextColor(TokenInkInfo)),
+		LuStar().Element().Aria("hidden", "true").Style(W(10), H(10), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

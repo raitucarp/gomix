@@ -1,7 +1,7 @@
 package guide
 
 func sharedClassNames() IsComponent {
-	tag := []ApplyProp{Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted)}
+	tag := []ApplyProp{Px(3), Py(1), RoundedMd(), BgColor(TokenSurfaceTint)}
 	first := Span(Text("First")).Element().Style(tag...)
 	second := Span(Text("Second, with longer text")).Element().Style(tag...)
 	third := Span(Text("Third")).Element().Style(append(tag, FontBold())...)
@@ -26,13 +26,13 @@ func utilityOverRecipe() IsComponent {
 func containerQuery() IsComponent {
 	panel := func(width ApplyProp) IsElement {
 		item := func(label string) IsElement {
-			return Div(Text(label)).Element().Style(Px(3), Py(2), RoundedMd(), BgColor(TokenBgMuted))
+			return Div(Text(label)).Element().Style(Px(3), Py(2), RoundedMd(), BgColor(TokenSurfaceTint))
 		}
 		return Div(
 			Div(item("Departures"), item("Arrivals")).Element().Style(CssGrid(), Gap(2), ContainerSm(GridCols(2))),
 		).Element().Style(
 			width, CSSProperty("container-type", "inline-size"),
-			Px(3), Py(3), Border(), BorderColor(TokenBorder), RoundedMd(),
+			Px(3), Py(3), Border(), BorderColor(TokenEdge), RoundedMd(),
 		)
 	}
 	return Div(panel(W(56)), panel(WFull())).Element().Style(CssFlex(), FlexCol(), Gap(3))

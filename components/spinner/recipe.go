@@ -9,7 +9,7 @@ var recipe = NewRecipe("spinner",
 			// would be written after, and override, the transparent sides.
 			Border(Rem(0.125)), BorderSolid(), BorderXCurrent(), BorderYCurrent(),
 			BorderBottomTransparent(), BorderStartTransparent(),
-			CssData(SelectorParam("palette"), TextColor(TokenPaletteFg)),
+			CssData(SelectorParam("palette"), TextColor(TokenPaletteInk)),
 		),
 	),
 

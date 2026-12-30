@@ -1,7 +1,7 @@
 package guide
 
 func dataTable() IsComponent {
-	cell := []ApplyProp{Px(3), Py(2), BorderB(), BorderColor(TokenBorder), TextLeft()}
+	cell := []ApplyProp{Px(3), Py(2), BorderB(), BorderColor(TokenEdge), TextLeft()}
 	crossing := func(from string, to string, departs string, minutes string) IsElement {
 		return Tr(
 			Th(Text(from)).Scope(ScopeRow).Element().Style(cell...),
@@ -12,7 +12,7 @@ func dataTable() IsComponent {
 	}
 
 	return HtmlTable(
-		Caption(Text("Weekday crossings")).Element().Style(CaptionBottom(), Pt(2), TextSm(), TextColor(TokenFgMuted)),
+		Caption(Text("Weekday crossings")).Element().Style(CaptionBottom(), Pt(2), TextSm(), TextColor(TokenInkSoft)),
 		THead(Tr(
 			Th(Text("From")).Scope(ScopeCol).Element().Style(cell...),
 			Th(Text("To")).Scope(ScopeCol).Element().Style(cell...),

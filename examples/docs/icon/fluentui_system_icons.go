@@ -23,6 +23,6 @@ func fluentuiSystemIconsExample() IsComponent {
 		FlHome().Element().Style(W(6), H(6)),
 		FlSearch().Element().Style(W(6), H(6)),
 		FlSettings().Element().Style(W(6), H(6)),
-		FlHeartFilled().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		FlHeartFilled().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -1,7 +1,7 @@
 package guide
 
 func signUpForm() IsComponent {
-	control := []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenBorder), RoundedMd(), BgColor(TokenBg), TextColor(TokenFg)}
+	control := []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk)}
 
 	name := HtmlInput().Type(TextInputType).Name("name").AutoComplete(InputAutoCompleteName).Required().
 		Element().Id("signup-name").Style(control...)
@@ -15,7 +15,7 @@ func signUpForm() IsComponent {
 		Element().Id("signup-message").Style(control...)
 	send := HtmlButton(Text("Sign up")).Type(HtmlButtonTypeSubmit).Element().Style(
 		JustifySelfStart(), Px(4), Py(2), RoundedMd(),
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 
 	return Form().Action("/guides/elements").Method(GetFormMethod).Element().Children(
@@ -33,7 +33,7 @@ func choicesAndRanges() IsComponent {
 		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("inside").Checked()).Element().Children(Text(" Inside")),
 		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("window")).Element().Children(Text(" Window")),
 		Label(HtmlInput().Type(CheckboxInputType).Name("meals").Value("included")).Element().Children(Text(" Meals included")),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(4), Px(4), Py(3), Border(), BorderColor(TokenBorder), RoundedMd())
+	).Element().Style(CssFlex(), FlexWrap(), Gap(4), Px(4), Py(3), Border(), BorderColor(TokenEdge), RoundedMd())
 
 	passengers := HtmlInput().Type(RangeInputType).Name("passengers").Max(FormMinMaxValue(8)).Value("2").
 		Element().Id("passengers")
@@ -52,13 +52,13 @@ func interactiveElements() IsComponent {
 	}
 	help := Div(Text("Ask at the harbour office, or call 0800 123 456.")).Element().
 		Id("help-popover").Popover().
-		Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBgPanel))
+		Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceCard))
 
 	return Div(
 		faq("Can I take a bicycle?", "Yes, bicycles travel free on every crossing."),
 		faq("Are dogs allowed?", "Dogs on a lead are welcome on the open deck."),
 		HtmlButton(Text("Need help?")).PopoverTarget("help-popover").Element().Style(
-			JustifySelfStart(), Px(3), Py(1), RoundedMd(), Border(), BorderColor(TokenBorder),
+			JustifySelfStart(), Px(3), Py(1), RoundedMd(), Border(), BorderColor(TokenEdge),
 		),
 		help,
 	).Element().Style(CssGrid(), Gap(3))

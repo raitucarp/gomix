@@ -23,7 +23,7 @@ func (box *RootComponent) As(tag Tag) *RootComponent {
 }
 
 // Style applies utility styles to the box, as in
-// Style(Px(4), Py(3), BgColor(TokenBackgroundMuted)).
+// Style(Px(4), Py(3), BgColor(TokenSurfaceTint)).
 func (box *RootComponent) Style(props ...ApplyProp) *RootComponent {
 	box.element.Style(props...)
 	return box

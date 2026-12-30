@@ -5,16 +5,16 @@ var recipe = NewRecipe("scroll-area",
 	RecipeBase(
 		RootStyle(
 			Relative(), ScrollbarGutterStable(), RoundedMd(),
-			ScrollbarThumbColor(TokenBorderEmphasized),
-			FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+			ScrollbarThumbColor(TokenEdgeStrong),
+			FocusVisible(OutlineColor(TokenPaletteHalo)),
 		),
 	),
 
 	RecipeVariant(KeyVariant, string(OnHover),
 		RootStyle(
 			ScrollbarColorTransparent(),
-			Hover(ScrollbarThumbColor(TokenBorderEmphasized)),
-			FocusVisible(ScrollbarThumbColor(TokenBorderEmphasized)),
+			Hover(ScrollbarThumbColor(TokenEdgeStrong)),
+			FocusVisible(ScrollbarThumbColor(TokenEdgeStrong)),
 		),
 	),
 	RecipeVariant(KeyVariant, string(Always)),

@@ -12,7 +12,7 @@ const relatedLinkItem = "link"
 var relatedLinksRecipe = NewRecipe("guide-related-links",
 	RecipeBase(
 		RootStyle(CssFlex(), FlexCol(), Gap(2), Mb(6), TextSm()),
-		PartStyle(relatedLinkItem, TextColor(TokenPaletteFg), FontMedium()),
+		PartStyle(relatedLinkItem, TextColor(TokenPaletteInk), FontMedium()),
 	),
 )
 

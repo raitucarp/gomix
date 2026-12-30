@@ -88,7 +88,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	rules := recipe.CSS(ThemeDefault)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
-	for _, want := range []string{"accent-color:var(--gomix-palette-solid)", "writing-mode:vertical-lr", "margin-top:-10px", "border-width:2px", ".gomix-slider__track:is([hidden])"} {
+	for _, want := range []string{"accent-color:var(--gomix-palette-fill)", "writing-mode:vertical-lr", "margin-top:-10px", "border-width:2px", ".gomix-slider__track:is([hidden])"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}

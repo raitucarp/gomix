@@ -23,6 +23,6 @@ func evaIconsExample() IsComponent {
 		EvHomeOutline().Element().Style(W(6), H(6)),
 		EvSearchOutline().Element().Style(W(6), H(6)),
 		EvSettingsOutline().Element().Style(W(6), H(6)),
-		EvHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		EvHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -3,8 +3,8 @@ package ui
 import "github.com/raitucarp/gomix/element"
 
 // Palette names a colour scale of the theme, rendered as data-palette.
-// Inside an element with a palette, the palette tokens (TokenPaletteSolid,
-// TokenPaletteFg, ...) point at that scale, so one recipe serves every
+// Inside an element with a palette, the palette tokens (TokenPaletteFill,
+// TokenPaletteInk, ...) point at that scale, so one recipe serves every
 // palette. Any colour the theme defines works, e.g. Palette("tomato").
 type Palette string
 

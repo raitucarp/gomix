@@ -4,7 +4,7 @@ package alert
 var recipe = NewRecipe("alert",
 	RecipeBase(
 		RootStyle(
-			Flex(), ItemsStart(), RoundedLg(), TextColor(TokenPaletteFg),
+			Flex(), ItemsStart(), RoundedLg(), TextColor(TokenPaletteInk),
 			Border(), BorderSolid(), BorderTransparent(),
 			// The close button hides the alert with the hidden attribute.
 			Is(SelectorParam("[hidden]"), Hidden()),
@@ -16,16 +16,16 @@ var recipe = NewRecipe("alert",
 	),
 
 	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenPaletteSubtle)),
+		RootStyle(BgColor(TokenPaletteSurfaceSoft)),
 	),
 	RecipeVariant(KeyVariant, string(Surface),
-		RootStyle(BgColor(TokenPaletteSubtle), BorderColor(TokenPaletteMuted)),
+		RootStyle(BgColor(TokenPaletteSurfaceSoft), BorderColor(TokenPaletteSurfaceTint)),
 	),
 	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(BorderColor(TokenPaletteBorder)),
+		RootStyle(BorderColor(TokenPaletteEdge)),
 	),
 	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast)),
+		RootStyle(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
 	),
 
 	RecipeVariant(KeySize, string(SizeSm),

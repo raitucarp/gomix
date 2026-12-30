@@ -24,6 +24,6 @@ func lineIconsExample() IsComponent {
 		LiHome2().Element().Style(W(6), H(6)),
 		LiSearch1().Element().Style(W(6), H(6)),
 		LiGear1().Element().Style(W(6), H(6)),
-		LiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		LiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

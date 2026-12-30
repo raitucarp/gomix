@@ -18,9 +18,9 @@ const (
 var setTableRecipe = NewRecipe("icon-sets",
 	RecipeBase(
 		RootStyle(WFull(), Mb(8)),
-		PartStyle(setTableHeading, Px(3), Py(2), TextXs(), Uppercase(), TrackingWide(), TextColor(TokenFgMuted), TextLeft()),
-		PartStyle(setTableCell, Px(3), Py(2), TextSm(), BorderT(), BorderColor(TokenBorder)),
-		PartStyle(setTableLink, TextColor(TokenPaletteFg), FontMedium()),
+		PartStyle(setTableHeading, Px(3), Py(2), TextXs(), Uppercase(), TrackingWide(), TextColor(TokenInkSoft), TextLeft()),
+		PartStyle(setTableCell, Px(3), Py(2), TextSm(), BorderT(), BorderColor(TokenEdge)),
+		PartStyle(setTableLink, TextColor(TokenPaletteInk), FontMedium()),
 	),
 )
 

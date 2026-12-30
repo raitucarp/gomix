@@ -24,6 +24,6 @@ func cssGgExample() IsComponent {
 		CgHome().Element().Style(W(6), H(6)),
 		CgSearch().Element().Style(W(6), H(6)),
 		CgOptions().Element().Style(W(6), H(6)),
-		CgHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		CgHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

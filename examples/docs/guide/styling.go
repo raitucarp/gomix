@@ -33,14 +33,14 @@ func styling() IsComponent {
 			[]string{"Fraction for a share", "WFraction(0.5)", "width: calc(0.5 * 100%)"},
 			[]string{"By for any CSS value", "PxBy(Rem(1.5)), GridColsBy(Literal(\"8rem 1fr\"))", "padding-inline: 1.5rem"},
 			[]string{"A colour and a scale step", "BgBlue(100), TextGray(900)", "background-color: var(--color-blue-100)"},
-			[]string{"A colour by role", "BgColor(TokenBgMuted)", "background-color: var(--gomix-bg-muted)"},
+			[]string{"A colour by role", "BgColor(TokenSurfaceTint)", "background-color: var(--gomix-surface-tint)"},
 		),
 		Paragraph("Values for By utilities come from the value package: Rem, ValuePx and Percent for lengths, Literal for anything written as it is, Hex and Rgb for colours, Calc, Clamp and Mul for expressions."),
 		Example("The spacing scale and By", spacingScale),
 		Paragraph("In a package that aliases components too, a utility whose name a component or element also has gets the prefix Css: CssFlex and CssGrid (Flex and Grid are layout components), CssP (P is the paragraph element), CssTable, CssContainer, CssStatic, CssContent, CssCol, CssList, CssListItem, and the variants CssGroup and CssData."),
 
 		Subheading("Variants"),
-		Paragraph("A variant wraps utilities that apply only in some state: Hover(BgColor(TokenBgMuted)) changes the background while the pointer is over the element. Variants take any number of utilities and nest, so Md(Hover(...)) applies on hover on wide screens only, and Dark(Hover(...)) on hover in dark mode."),
+		Paragraph("A variant wraps utilities that apply only in some state: Hover(BgColor(TokenSurfaceTint)) changes the background while the pointer is over the element. Variants take any number of utilities and nest, so Md(Hover(...)) applies on hover on wide screens only, and Dark(Hover(...)) on hover in dark mode."),
 		Example("Hover, focus, active and disabled", stateVariants),
 		Paragraph("Breakpoints apply from a width up: Sm from 40rem, Md from 48rem, Lg from 64rem, Xl from 80rem and TwoXl from 96rem. Design for narrow screens first, then add what changes as the screen widens. MaxSm, MaxMd and the other Max variants apply below a width instead; Min and Max with a SelectorParam take a width of your own."),
 		Example("A row that becomes three columns from Md", responsiveRow),
@@ -56,7 +56,7 @@ func styling() IsComponent {
 
 		Subheading("Theme tokens"),
 		Paragraph("Utilities read the theme through CSS variables, so changing the theme restyles every utility that uses it. The spacing scale is one variable, --spacing; radii, type sizes, shadows and breakpoints are named steps. Colours come two ways: a colour scale and a step, such as BgBlue(500), or a token that names a colour by its role. The scales are Radix Colors, each with twelve steps named 25, 50 and 100 to 950, and alpha and dark versions of each."),
-		Paragraph("Semantic tokens (TokenBg, TokenFg, TokenBorder, TokenFgMuted, TokenBgPanel and more) have a light and a dark value each, so they follow the colour scheme. Palette tokens (TokenPaletteSolid, TokenPaletteContrast, TokenPaletteSubtle, TokenPaletteFg) take their colours from the palette that SetPalette chose for the element or an ancestor. Every token also has a long name, such as TokenBackgroundMuted for TokenBgMuted."),
+		Paragraph("Semantic tokens (TokenSurface, TokenInk, TokenEdge, TokenInkSoft, TokenSurfaceCard and more) have a light and a dark value each, so they follow the colour scheme. Palette tokens (TokenPaletteFill, TokenPaletteOnFill, TokenPaletteSurfaceSoft, TokenPaletteInk) take their colours from the palette that SetPalette chose for the element or an ancestor. Every token also has a long name, such as TokenSurfaceTint for TokenSurfaceTint."),
 		Example("Steps of the theme", themeSteps),
 		Example("One style in three palettes", paletteTokens),
 		relatedLinks(

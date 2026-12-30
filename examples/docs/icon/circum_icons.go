@@ -23,6 +23,6 @@ func circumIconsExample() IsComponent {
 		CiHome().Element().Style(W(6), H(6)),
 		CiSearch().Element().Style(W(6), H(6)),
 		CiSettings().Element().Style(W(6), H(6)),
-		CiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		CiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

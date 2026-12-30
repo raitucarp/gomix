@@ -24,6 +24,6 @@ func remixIconExample() IsComponent {
 		RiHomeLine().Element().Style(W(6), H(6)),
 		RiSearchLine().Element().Style(W(6), H(6)),
 		RiSettings3Line().Element().Style(W(6), H(6)),
-		RiHeartFill().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		RiHeartFill().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

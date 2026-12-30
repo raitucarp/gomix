@@ -23,6 +23,6 @@ func vscodeIconsExample() IsComponent {
 		VscHome().Element().Style(W(6), H(6)),
 		VscSearch().Element().Style(W(6), H(6)),
 		VscSettingsGear().Element().Style(W(6), H(6)),
-		VscHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		VscHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -4,12 +4,12 @@ package skeleton
 var recipe = NewRecipe("skeleton",
 	RecipeBase(
 		RootStyle(CssData(SelectorParam("loading"),
-			RoundedSm(), TextTransparent(), PointerEventsNone(), SelectNone(), BgColor(TokenBgEmphasized),
+			RoundedSm(), TextTransparent(), PointerEventsNone(), SelectNone(), BgColor(TokenSurfaceStrong),
 			DirectChildren(Invisible()),
 		)),
-		PartStyle(partCircle, FlexNone(), Rounded(Literal("9999px")), BgColor(TokenBgEmphasized)),
+		PartStyle(partCircle, FlexNone(), Rounded(Literal("9999px")), BgColor(TokenSurfaceStrong)),
 		PartStyle(partText, Flex(), FlexCol(), Gap(2), WFull()),
-		PartStyle(partLine, H(4), WFull(), RoundedSm(), BgColor(TokenBgEmphasized), Last(WBy(Percent(80)))),
+		PartStyle(partLine, H(4), WFull(), RoundedSm(), BgColor(TokenSurfaceStrong), Last(WBy(Percent(80)))),
 	),
 
 	RecipeVariant(KeyVariant, string(Pulse), placeholders(AnimatePulse())...),

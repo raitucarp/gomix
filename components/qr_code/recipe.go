@@ -11,9 +11,9 @@ var recipe = NewRecipe("qr-code",
 			DirectChildren(BgWhite(), PBy(Rem(0.25)), RoundedMd()),
 		),
 		PartStyle(partDownloadButton,
-			InlineFlex(), ItemsCenter(), Gap(2), TextSm(), FontMedium(), TextColor(TokenPaletteFg),
+			InlineFlex(), ItemsCenter(), Gap(2), TextSm(), FontMedium(), TextColor(TokenPaletteInk),
 			Underline(), UnderlineOffset(2),
-			FocusVisible(OutlineSolid(), OutlineColor(TokenPaletteFocusRing)),
+			FocusVisible(OutlineSolid(), OutlineColor(TokenPaletteHalo)),
 		),
 	),
 
@@ -26,7 +26,7 @@ var recipe = NewRecipe("qr-code",
 	RecipeVariant(KeySize, string(Size2xl), RootStyle(W(64))),
 	RecipeVariant(KeySize, string(SizeFull), RootStyle(WFull())),
 
-	RecipeVariant(keyFill, fillPalette, RootStyle(TextColor(TokenPaletteSolid))),
+	RecipeVariant(keyFill, fillPalette, RootStyle(TextColor(TokenPaletteFill))),
 
 	RecipeDefault(KeySize, string(SizeMd)),
 )

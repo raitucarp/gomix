@@ -5,9 +5,9 @@ package link
 var recipe = NewRecipe("link",
 	RecipeBase(
 		RootStyle(
-			TextColor(TokenPaletteFg), UnderlineOffset(3), CursorPointer(), RoundedXs(),
+			TextColor(TokenPaletteInk), UnderlineOffset(3), CursorPointer(), RoundedXs(),
 			TransitionColors(),
-			FocusVisible(Outline(Literal("2px")), OutlineSolid(), OutlineColor(TokenPaletteFocusRing), OutlineOffset(Literal("2px"))),
+			FocusVisible(Outline(Literal("2px")), OutlineSolid(), OutlineColor(TokenPaletteHalo), OutlineOffset(Literal("2px"))),
 			StateCurrent(FontSemibold()),
 		),
 		PartStyle(partExternalIndicator, InlineBlock(), Ms(1), AlignMiddle()),
@@ -19,7 +19,7 @@ var recipe = NewRecipe("link",
 		RootStyle(NoUnderline(), Hover(Underline())),
 	),
 	RecipeVariant(KeyVariant, string(Underlined),
-		RootStyle(Underline(), DecorColorBy(TokenPaletteBorder), Hover(DecorColorBy(Literal("currentColor")))),
+		RootStyle(Underline(), DecorColorBy(TokenPaletteEdge), Hover(DecorColorBy(Literal("currentColor")))),
 	),
 
 	RecipeDefault(KeyVariant, string(Plain)),

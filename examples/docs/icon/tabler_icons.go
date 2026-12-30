@@ -23,6 +23,6 @@ func tablerIconsExample() IsComponent {
 		TbHome().Element().Style(W(6), H(6)),
 		TbSearch().Element().Style(W(6), H(6)),
 		TbSettings().Element().Style(W(6), H(6)),
-		TbHeartFilled().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		TbHeartFilled().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

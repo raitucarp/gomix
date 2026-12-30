@@ -28,7 +28,7 @@ func PaletteTokens(palette Palette, dark bool) []styles.ApplyProp {
 	if slices.Contains(lightPalettes, palette) {
 		contrast = step("gray", 12, false)
 	}
-	return append(props, styles.CSSProperty(TokenPaletteContrast.Property(), contrast))
+	return append(props, styles.CSSProperty(TokenPaletteOnFill.Property(), contrast))
 }
 
 // PaletteAttribute is the attribute through which an element selects its

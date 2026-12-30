@@ -2,11 +2,11 @@ package guide
 
 func stateVariants() IsComponent {
 	button := []ApplyProp{
-		Px(4), Py(2), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBg),
+		Px(4), Py(2), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurface),
 		TransitionColors(), Duration(150),
-		Hover(BgColor(TokenBgMuted)),
-		Active(BgColor(TokenBgEmphasized)),
-		FocusVisible(OutlineSolid(), Outline(ValuePx(2)), OutlineOffset(ValuePx(2)), OutlineColor(TokenFocusRing)),
+		Hover(BgColor(TokenSurfaceTint)),
+		Active(BgColor(TokenSurfaceStrong)),
+		FocusVisible(OutlineSolid(), Outline(ValuePx(2)), OutlineOffset(ValuePx(2)), OutlineColor(TokenHalo)),
 		Disabled(Opacity(Percent(50)), CursorNotAllowed()),
 	}
 	return Div(
@@ -17,7 +17,7 @@ func stateVariants() IsComponent {
 
 func responsiveRow() IsComponent {
 	box := func(label string) IsElement {
-		return Div(Text(label)).Element().Style(Px(4), Py(3), BgColor(TokenBgMuted), RoundedMd())
+		return Div(Text(label)).Element().Style(Px(4), Py(3), BgColor(TokenSurfaceTint), RoundedMd())
 	}
 	return Div(box("One"), box("Two"), box("Three")).Element().Style(
 		CssGrid(), Gap(3),
@@ -38,13 +38,13 @@ func groupVariant() IsComponent {
 		return A(
 			Span(Text(name)).Element().Style(FontMedium()),
 			Span(Text("Book")).Element().Style(
-				TextSm(), TextColor(TokenFgSubtle),
-				CssGroup(SelectorParam(":hover"), TextColor(TokenPaletteFg), Underline()),
+				TextSm(), TextColor(TokenInkFaint),
+				CssGroup(SelectorParam(":hover"), TextColor(TokenPaletteInk), Underline()),
 			),
 		).Href("#destinations").Element().Class("group").Style(
-			CssFlex(), JustifyBetween(), Px(4), Py(3), NoUnderline(), TextColor(TokenFg),
-			Border(), BorderColor(TokenBorder), RoundedMd(),
-			Hover(BorderColor(TokenPaletteBorder)),
+			CssFlex(), JustifyBetween(), Px(4), Py(3), NoUnderline(), TextColor(TokenInk),
+			Border(), BorderColor(TokenEdge), RoundedMd(),
+			Hover(BorderColor(TokenPaletteEdge)),
 		)
 	}
 	return Div(destination("North Island"), destination("South Island")).Element().
@@ -52,8 +52,8 @@ func groupVariant() IsComponent {
 }
 
 func structuralVariants() IsComponent {
-	row := []ApplyProp{Px(3), Py(2), Even(BgColor(TokenBgSubtle)), First(RoundedTMd()), Last(RoundedBMd())}
-	stops := Ul().Element().Style(Border(), BorderColor(TokenBorder), RoundedMd())
+	row := []ApplyProp{Px(3), Py(2), Even(BgColor(TokenSurfaceSoft)), First(RoundedTMd()), Last(RoundedBMd())}
+	stops := Ul().Element().Style(Border(), BorderColor(TokenEdge), RoundedMd())
 	for _, stop := range []string{"Harbour", "North Island", "Lighthouse Point", "South Island"} {
 		stops.Children(Li(Text(stop)).Element().Style(row...))
 	}
@@ -61,7 +61,7 @@ func structuralVariants() IsComponent {
 	question := Details(
 		Summary(Text("When does the last ferry leave?")).Element().Style(CursorPointer(), FontMedium()),
 		P(Text("At 21:30, every day of the week.")).Element().Style(Pt(2)),
-	).Element().Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenBorder), Open(BgColor(TokenBgSubtle), BorderColor(TokenBorderEmphasized)))
+	).Element().Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge), Open(BgColor(TokenSurfaceSoft), BorderColor(TokenEdgeStrong)))
 
 	return Div(stops, question).Element().Style(CssGrid(), Gap(4), Md(GridCols(2)), ItemsStart())
 }
@@ -69,8 +69,8 @@ func structuralVariants() IsComponent {
 func pseudoElementVariants() IsComponent {
 	return Div(
 		HtmlInput().Type(SearchInputType).Placeholder("Search the timetable").Element().Style(
-			WFull(), Px(3), Py(2), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBg),
-			Placeholder(TextColor(TokenFgSubtle), Italic()),
+			WFull(), Px(3), Py(2), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurface),
+			Placeholder(TextColor(TokenInkFaint), Italic()),
 		),
 		P(Text("Select this sentence to see its selection colour.")).Element().Style(
 			Selection(BgAmber(300), TextAmber(950)),

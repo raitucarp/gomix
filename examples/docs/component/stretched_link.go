@@ -33,8 +33,8 @@ func articleCard() IsComponent {
 		StyledText(Text("By "), Link(Text("the gomix team")).Href("#team").VariantUnderlined()).SizeSmall(),
 	).Article().Element().Style(
 		CssGrid(), Gap(2), MaxW(112), CssP(5),
-		Border(), BorderColor(TokenBorder), RoundedLg(),
-		Hover(BgColor(TokenBgSubtle)),
+		Border(), BorderColor(TokenEdge), RoundedLg(),
+		Hover(BgColor(TokenSurfaceSoft)),
 	)
 }
 
@@ -43,7 +43,7 @@ func cardList() IsComponent {
 		return StretchedLinkBox(
 			Heading(StretchedLink(Text(title)).Href(address)).SizeMedium(),
 			StyledText(Text(summary)).SizeSmall().ToneMuted(),
-		).Element().Style(CssGrid(), Gap(1), CssP(4), Border(), BorderColor(TokenBorder), RoundedLg(), Hover(BorderColor(TokenBorderEmphasized)))
+		).Element().Style(CssGrid(), Gap(1), CssP(4), Border(), BorderColor(TokenEdge), RoundedLg(), Hover(BorderColor(TokenEdgeStrong)))
 	}
 	return Div(
 		card("Quick start", "Install gomix and serve your first page.", "#quick-start"),

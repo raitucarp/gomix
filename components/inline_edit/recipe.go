@@ -7,10 +7,10 @@ var hiddenWhileHidden = Is(SelectorParam("[hidden]"), Hidden())
 // fieldLook is the look the input and the textarea share.
 var fieldLook = []ApplyProp{
 	WFull(), MinW(0), AppearanceNone(), RoundedSm(), BgTransparent(),
-	Border(), BorderTransparent(), TextColor(TokenFg), OutlineNone(),
-	Placeholder(TextColor(TokenFgSubtle)),
-	Focus(BorderColor(TokenPaletteFocusRing), Shadow(focusRing)),
-	StateInvalid(BorderColor(TokenBorderError)),
+	Border(), BorderTransparent(), TextColor(TokenInk), OutlineNone(),
+	Placeholder(TextColor(TokenInkFaint)),
+	Focus(BorderColor(TokenPaletteHalo), Shadow(focusRing)),
+	StateInvalid(BorderColor(TokenEdgeError)),
 	Disabled(Opacity(Number(0.5)), CursorNotAllowed()),
 	// FieldSizingContent writes its value to the cursor property, so the
 	// declaration is spelled out until the utility is fixed.
@@ -21,9 +21,9 @@ var fieldLook = []ApplyProp{
 // triggerLook is the look of the edit, submit and cancel buttons.
 var triggerLook = []ApplyProp{
 	InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(1), FlexNone(), Px(2),
-	RoundedSm(), Border(), BorderColor(TokenBorder), BgColor(TokenBg),
-	TextColor(TokenFg), FontMedium(), CursorPointer(), TransitionColors(),
-	Hover(BgColor(TokenBgMuted)),
+	RoundedSm(), Border(), BorderColor(TokenEdge), BgColor(TokenSurface),
+	TextColor(TokenInk), FontMedium(), CursorPointer(), TransitionColors(),
+	Hover(BgColor(TokenSurfaceTint)),
 	FocusVisible(OutlineNone(), Shadow(focusRing)),
 	CssData(SelectorParam("icon"), Px(0)),
 	Disabled(Opacity(Number(0.5)), CursorNotAllowed()),
@@ -36,10 +36,10 @@ var recipe = NewRecipe("inline-edit",
 		RootStyle(Flex(), ItemsCenter(), Gap(2), WFull()),
 		PartStyle(partPreview,
 			InlineBlock(), Px(1), RoundedSm(), Border(), BorderTransparent(), CursorText(),
-			TextColor(TokenFg), TransitionColors(), WhitespacePreWrap(), WrapBreakWord(),
-			Hover(BgColor(TokenBgMuted)),
+			TextColor(TokenInk), TransitionColors(), WhitespacePreWrap(), WrapBreakWord(),
+			Hover(BgColor(TokenSurfaceTint)),
 			FocusVisible(OutlineNone(), Shadow(focusRing)),
-			CssData(SelectorParam("placeholder-shown"), TextColor(TokenFgSubtle)),
+			CssData(SelectorParam("placeholder-shown"), TextColor(TokenInkFaint)),
 			In(SelectorParam("[data-disabled], [data-readonly]"), CursorDefault(), Hover(BgTransparent())),
 			In(SelectorParam("[data-disabled]"), Opacity(Number(0.5))),
 			hiddenWhileHidden,

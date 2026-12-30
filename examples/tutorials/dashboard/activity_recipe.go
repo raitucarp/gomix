@@ -12,6 +12,6 @@ const activityTime = "time"
 var activityRecipe = NewRecipe("activity",
 	RecipeBase(
 		RootStyle(ListNone(), CssFlex(), FlexCol(), Gap(2), TextSm(), Mb(4)),
-		PartStyle(activityTime, TextXs(), TextColor(TokenFgMuted)),
+		PartStyle(activityTime, TextXs(), TextColor(TokenInkSoft)),
 	),
 )

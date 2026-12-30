@@ -14,14 +14,14 @@ var paletteSteps = []struct {
 	token Token
 	step  int
 }{
-	{TokenPaletteSubtle, 3},
-	{TokenPaletteMuted, 4},
-	{TokenPaletteEmphasized, 5},
-	{TokenPaletteBorder, 7},
-	{TokenPaletteFocusRing, 8},
-	{TokenPaletteSolid, 9},
-	{TokenPaletteSolidHover, 10},
-	{TokenPaletteFg, 11},
+	{TokenPaletteSurfaceSoft, 3},
+	{TokenPaletteSurfaceTint, 4},
+	{TokenPaletteSurfaceStrong, 5},
+	{TokenPaletteEdge, 7},
+	{TokenPaletteHalo, 8},
+	{TokenPaletteFill, 9},
+	{TokenPaletteFillHover, 10},
+	{TokenPaletteInk, 11},
 }
 
 // paletteDeclarations renders the palette tokens for palette in light or
@@ -35,7 +35,7 @@ func paletteDeclarations(palette Palette, dark bool) string {
 	if slices.Contains(lightPalettes, palette) {
 		contrast = step("gray", 12, false)
 	}
-	b.WriteString(TokenPaletteContrast.Property() + ":" + contrast + ";")
+	b.WriteString(TokenPaletteOnFill.Property() + ":" + contrast + ";")
 	return b.String()
 }
 

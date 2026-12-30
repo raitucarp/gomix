@@ -23,6 +23,6 @@ func iconoirExample() IsComponent {
 		IcoHome().Element().Style(W(6), H(6)),
 		IcoSearch().Element().Style(W(6), H(6)),
 		IcoSettings().Element().Style(W(6), H(6)),
-		IcoHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		IcoHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
