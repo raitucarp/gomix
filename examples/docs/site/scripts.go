@@ -21,3 +21,9 @@ var playgroundScript string
 //
 //go:embed scripts/template_preview.js
 var templatePreviewScript string
+
+// lazyStylesheetsScript links a stylesheet once the element that names it
+// comes near the viewport.
+//
+//go:embed scripts/lazy_stylesheets.js
+var lazyStylesheetsScript string
