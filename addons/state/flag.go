@@ -9,9 +9,9 @@ type FlagValue struct {
 	initial bool
 }
 
-// Flag declares a flag called name, starting as initial.
-func Flag(name string, initial bool) *FlagValue {
-	return &FlagValue{place: newPlace(name), initial: initial}
+// Flag declares a flag, starting as initial.
+func Flag(initial bool) *FlagValue {
+	return &FlagValue{place: newPlace("Flag"), initial: initial}
 }
 
 // AcrossPage puts the flag in the page-wide store.

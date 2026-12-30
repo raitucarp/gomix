@@ -6,9 +6,9 @@ type TextValue struct {
 	initial string
 }
 
-// Text declares text called name, starting as initial.
-func Text(name string, initial string) *TextValue {
-	return &TextValue{place: newPlace(name), initial: initial}
+// Text declares text, starting as initial.
+func Text(initial string) *TextValue {
+	return &TextValue{place: newPlace("Text"), initial: initial}
 }
 
 // AcrossPage puts the text in the page-wide store.
