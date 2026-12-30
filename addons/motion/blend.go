@@ -9,6 +9,9 @@ const (
 	BlendGo Blend = "go"
 	// BlendOcean is teal, sky and iris.
 	BlendOcean Blend = "ocean"
+	// BlendLagoon is sky, teal and mint: the blues and greens of shallow
+	// water, with no violet.
+	BlendLagoon Blend = "lagoon"
 	// BlendSunset is amber, orange and crimson.
 	BlendSunset Blend = "sunset"
 	// BlendForest is grass, teal and lime.

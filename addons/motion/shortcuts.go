@@ -38,6 +38,9 @@ func (component *Effects) BlendGo() *Effects { return component.Blend(BlendGo) }
 // BlendOcean is Blend(BlendOcean).
 func (component *Effects) BlendOcean() *Effects { return component.Blend(BlendOcean) }
 
+// BlendLagoon is Blend(BlendLagoon).
+func (component *Effects) BlendLagoon() *Effects { return component.Blend(BlendLagoon) }
+
 // BlendSunset is Blend(BlendSunset).
 func (component *Effects) BlendSunset() *Effects { return component.Blend(BlendSunset) }
 

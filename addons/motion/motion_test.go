@@ -85,7 +85,7 @@ func TestEveryValueHasARule(t *testing.T) {
 		ambientAttribute:  {string(AmbientFloat), string(AmbientPulse), string(AmbientSpin), string(AmbientBreathe), string(AmbientSway)},
 		backdropAttribute: {string(BackdropAurora), string(BackdropMesh), string(BackdropSpotlight), string(BackdropDots), string(BackdropGrid)},
 		textAttribute:     {string(TextShimmer)},
-		blendAttribute:    {string(BlendOcean), string(BlendSunset), string(BlendForest), string(BlendBerry)},
+		blendAttribute:    {string(BlendOcean), string(BlendLagoon), string(BlendSunset), string(BlendForest), string(BlendBerry)},
 	}
 	for attribute, list := range values {
 		for _, value := range list {
