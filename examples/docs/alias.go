@@ -2665,12 +2665,15 @@ var (
 	Web                            = gomix.Web
 	WebAddons                      = gomix.WebAddons
 	ModernNormalizeAddon           = modern_normalize.Addon
+	AppendToPage                   = components.AppendToPage
 	ApplyLayout                    = components.ApplyLayout
 	Component                      = components.Component
 	ExtractCSS                     = components.ExtractCSS
 	PageStyles                     = components.PageStyles
+	PrependToPage                  = components.PrependToPage
 	RegisterPageStyler             = components.RegisterPageStyler
 	Render                         = components.Render
+	Uses                           = components.Uses
 	Accordion                      = accordion.Root
 	AccordionContent               = accordion.Content
 	AccordionItem                  = accordion.Item

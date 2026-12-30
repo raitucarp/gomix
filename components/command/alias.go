@@ -757,12 +757,15 @@ const (
 )
 
 var (
+	AppendToPage                         = components.AppendToPage
 	ApplyLayout                          = components.ApplyLayout
 	Component                            = components.Component
 	ExtractCSS                           = components.ExtractCSS
 	PageStyles                           = components.PageStyles
+	PrependToPage                        = components.PrependToPage
 	RegisterPageStyler                   = components.RegisterPageStyler
 	Render                               = components.Render
+	Uses                                 = components.Uses
 	Anchor                               = behavior.Anchor
 	BehaviorModal                        = behavior.Modal
 	BindState                            = behavior.BindState

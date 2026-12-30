@@ -809,12 +809,15 @@ var (
 	AlpineScroll                         = alpinejs.Scroll
 	AlpineSortPlugin                     = alpinejs.SortPlugin
 	AlpineSubmit                         = alpinejs.Submit
+	AppendToPage                         = components.AppendToPage
 	ApplyLayout                          = components.ApplyLayout
 	Component                            = components.Component
 	ExtractCSS                           = components.ExtractCSS
 	PageStyles                           = components.PageStyles
+	PrependToPage                        = components.PrependToPage
 	RegisterPageStyler                   = components.RegisterPageStyler
 	Render                               = components.Render
+	Uses                                 = components.Uses
 	Anchor                               = behavior.Anchor
 	BindState                            = behavior.BindState
 	CheckScript                          = behavior.CheckScript
