@@ -11,7 +11,7 @@ type CatalogueCategory struct {
 // category.
 // Component pages are ordered by it, and the catalogue page lists it.
 var Catalogue = []CatalogueCategory{
-	{"Layout", []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "AbsoluteCenter", "Separator", "AspectRatio", "Bleed", "Indicator", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
+	{"Layout", []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "Separator", "AspectRatio", "Bleed", "Indicator", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
 	{"Typography", []string{"Text", "Heading", "Link", "StretchedLink", "Code", "CodeBlock", "Kbd", "List", "Blockquote", "Em", "Highlight", "Mark", "Prose"}},
 	{"Buttons", []string{"Button", "IconButton", "CloseButton", "Toggle", "DownloadButton"}},
 	{"Forms", []string{"Field", "Fieldset", "Input", "Textarea", "Checkbox", "CheckboxCard", "Radio", "RadioCard", "Switch", "NativeSelect", "NumberInput", "PinInput", "PasswordInput", "Slider", "Rating", "SegmentedControl", "InlineEdit", "TagsInput", "FileUpload", "ColorPicker", "ColorSwatch"}},
