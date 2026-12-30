@@ -5924,6 +5924,7 @@ var (
 	ThemeRadiusXl                        = theme.RadiusXl
 	ThemeRadiusXs                        = theme.RadiusXs
 	ThemeRadixColors                     = theme.RadixColors
+	ThemeRename                          = theme.Rename
 	ThemeShadow2xl                       = theme.Shadow2xl
 	ThemeShadow2xs                       = theme.Shadow2xs
 	ThemeShadowLg                        = theme.ShadowLg
