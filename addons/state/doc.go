@@ -1,0 +1,42 @@
+// Package state keeps values on the page and changes the page as they
+// change, written in Go and compiled to hyperscript's reactivity.
+//
+// # Values
+//
+// A value has a name, a kind and a starting value. Each kind allows only
+// the changes that make sense for it, so the compiler stops a number from
+// being toggled:
+//
+//	count := Number("count", 0)
+//	open := Flag("open", false)
+//	name := Text("name", "")
+//	cart := List[Item]("cart")
+//
+// A value belongs to the component that holds it, and everything inside
+// that component shares it. AcrossPage puts it in the page-wide store
+// instead, shared by the whole page and kept as the router swaps pages:
+//
+//	theme := Text("theme", "light").AcrossPage()
+//
+// # Reactions
+//
+// State takes a component and returns its Reactions, in the way of Motion
+// and Router. Each reaction says when the page changes:
+//
+//	State(Card(
+//		State(Button(Text("−"))).OnClick(count.Subtract(1)),
+//		State(Output()).Shows(count),
+//		State(Button(Text("+"))).OnClick(count.Add(1)),
+//	)).Holds(count)
+//
+// Holds gives a component its values. On and its shortcuts change values
+// as events happen, Shows keeps an element's text equal to a value,
+// Follows runs changes again whenever what they read changes, OnChange
+// runs them when one value changes, Binds keeps a form control and a value
+// in step both ways, and OnStart runs changes once, as the element starts.
+//
+// Addon loads hyperscript and starts the reactions of content the router
+// swaps in.
+//
+//gomix:alias State
+package state
