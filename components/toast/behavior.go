@@ -11,6 +11,6 @@ func init() {
 
 // The toaster's behaviour, defined in scripts/gomixToaster.js.
 const (
-	toasterData    ComponentData    = "gomixToaster"
-	toasterBinding ComponentBinding = "region"
+	toasterData    ScriptData    = "gomixToaster"
+	toasterBinding ScriptBinding = "region"
 )

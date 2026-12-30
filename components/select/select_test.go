@@ -2,7 +2,6 @@ package selectbox
 
 import (
 	"io/fs"
-	"regexp"
 	"strings"
 	"testing"
 
@@ -114,17 +113,11 @@ func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
 		t.Fatal(err)
 	}
 	source := string(content)
-	if !strings.Contains(source, "function "+selectData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+selectData.Name()+`", `+selectData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", selectData.Name())
-	}
 	if !strings.Contains(source, "gomixListbox(") {
 		t.Error("script does not build on the gomixListbox engine")
 	}
-	for _, binding := range []RegisteredBinding{nativeBinding, triggerBinding, valueTextBinding, clearTriggerBinding, contentBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, selectData, nativeBinding, triggerBinding, valueTextBinding, clearTriggerBinding, contentBinding); err != nil {
+		t.Error(err)
 	}
 }
 

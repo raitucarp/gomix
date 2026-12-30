@@ -1,8 +1,6 @@
 package combobox
 
 import (
-	"io/fs"
-	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -96,19 +94,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	content, err := fs.ReadFile(scripts, "scripts/gomixCombobox.js")
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := string(content)
-	if !strings.Contains(source, "function "+comboboxData.Name()+"(") ||
-		!strings.Contains(source, `Alpine.data("`+comboboxData.Name()+`", `+comboboxData.Name()+`)`) {
-		t.Errorf("script does not define and register %s", comboboxData.Name())
-	}
-	for _, binding := range []RegisteredBinding{inputBinding, triggerBinding, clearTriggerBinding, contentBinding, emptyBinding, createBinding, createTextBinding} {
-		if !regexp.MustCompile(`(?m)^\s+` + binding.Name() + `: \{`).MatchString(source) {
-			t.Errorf("script does not define the %s binding", binding.Name())
-		}
+	if err := CheckScript(scripts, comboboxData, inputBinding, triggerBinding, clearTriggerBinding, contentBinding, emptyBinding, createBinding, createTextBinding); err != nil {
+		t.Error(err)
 	}
 }
 

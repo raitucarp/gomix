@@ -2,17 +2,17 @@ package treeview
 
 // treeViewData is the tree view's behaviour, defined in
 // scripts/gomixTreeView.js.
-const treeViewData RegisteredData = "gomixTreeView"
+const treeViewData ScriptData = "gomixTreeView"
 
 // The bind objects gomixTreeView defines for the parts.
 const (
-	treeBinding            RegisteredBinding = "tree"
-	itemBinding            RegisteredBinding = "item"
-	rowBinding             RegisteredBinding = "row"
-	branchIndicatorBinding RegisteredBinding = "branchIndicator"
-	checkboxBinding        RegisteredBinding = "checkbox"
-	groupBinding           RegisteredBinding = "group"
-	hiddenInputsBinding    RegisteredBinding = "hiddenInputs"
+	treeBinding            ScriptBinding = "tree"
+	itemBinding            ScriptBinding = "item"
+	rowBinding             ScriptBinding = "row"
+	branchIndicatorBinding ScriptBinding = "branchIndicator"
+	checkboxBinding        ScriptBinding = "checkbox"
+	groupBinding           ScriptBinding = "group"
+	hiddenInputsBinding    ScriptBinding = "hiddenInputs"
 )
 
 // engineOptions is the options object gomixTreeView takes.

@@ -12,13 +12,13 @@ func init() { RegisterScripts("navigation-menu", scripts) }
 
 // menuData is the data object of scripts/gomixNavigationMenu.js, on the
 // root.
-const menuData ComponentData = "gomixNavigationMenu"
+const menuData ScriptData = "gomixNavigationMenu"
 
 // The bind objects of gomixNavigationMenu.
 const (
-	triggerBinding  ComponentBinding = "trigger"
-	contentBinding  ComponentBinding = "content"
-	viewportBinding ComponentBinding = "viewport"
+	triggerBinding  ScriptBinding = "trigger"
+	contentBinding  ScriptBinding = "content"
+	viewportBinding ScriptBinding = "viewport"
 )
 
 // menuOptions is the options object gomixNavigationMenu takes.

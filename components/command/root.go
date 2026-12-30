@@ -26,7 +26,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		options:    engineOptions{Loop: true},
 	}
 	recipe.Part(palette.element, RootPart)
-	rootBinding.Apply(palette.element)
+	rootBinding.Bind(palette.element)
 	id := palette.identifier
 
 	control := Div().Element()
@@ -42,7 +42,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	palette.input.Aria("expanded", "true")
 	palette.input.Aria("controls", id+"-list")
 	palette.input.Aria("label", "Search commands")
-	inputBinding.Apply(palette.input)
+	inputBinding.Bind(palette.input)
 	control.Children(icon, palette.input)
 
 	recipe.Part(palette.list, partList)
@@ -68,7 +68,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	recipe.Part(palette.empty, partEmpty)
 	palette.empty.Role("status")
 	palette.empty.AddAttributeBool("hidden")
-	emptyBinding.Apply(palette.empty)
+	emptyBinding.Bind(palette.empty)
 
 	palette.element.Children(control, palette.list, palette.empty)
 	palette.update()

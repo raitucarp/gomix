@@ -119,3 +119,9 @@ func checkCSS(t *testing.T, rules []string) string {
 	}
 	return strings.Join(rules, "\n")
 }
+
+func TestScriptDefinesTheBehaviour(t *testing.T) {
+	if err := CheckScript(scripts, toasterData, toasterBinding); err != nil {
+		t.Error(err)
+	}
+}

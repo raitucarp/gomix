@@ -41,7 +41,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	listbox.content.Id(listbox.identifier + "-content")
 	listbox.content.Role("listbox")
 	listbox.content.TabIndex(0)
-	listBinding.Apply(listbox.content)
+	listBinding.Bind(listbox.content)
 
 	groups := 0
 	for _, entry := range entries {
@@ -58,7 +58,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	recipe.Part(listbox.hiddenInputs, partHiddenInputs)
 	listbox.hiddenInputs.AddAttribute("data-name", name)
 	listbox.hiddenInputs.Hidden()
-	hiddenInputsBinding.Apply(listbox.hiddenInputs)
+	hiddenInputsBinding.Bind(listbox.hiddenInputs)
 	listbox.element.Children(listbox.content, listbox.hiddenInputs)
 	listbox.update()
 	return listbox

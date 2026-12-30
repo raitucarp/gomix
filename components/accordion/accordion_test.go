@@ -94,3 +94,52 @@ func TestDisabledItemCannotBeToggled(t *testing.T) {
 		t.Errorf("disabled trigger still takes the pointer:\n%s", all)
 	}
 }
+
+func TestIDNamesTheGroupAndLinksTriggersToContent(t *testing.T) {
+	html := faq().ID("faq").Element().Render()
+	for _, want := range []string{
+		`id="faq"`,
+		`name="faq"`,
+		`id="faq-trigger-shipping" aria-controls="faq-content-shipping"`,
+		`id="faq-content-shipping" aria-labelledby="faq-trigger-shipping"`,
+		`id="faq-trigger-returns" aria-controls="faq-content-returns"`,
+		`id="faq-content-returns" aria-labelledby="faq-trigger-returns"`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("missing %s:\n%s", want, html)
+		}
+	}
+	if strings.Count(html, `name="faq"`) != 2 || strings.Contains(html, `name="gomix-accordion-`) {
+		t.Errorf("items are not grouped by the id alone:\n%s", html)
+	}
+}
+
+func TestAccordionsWithTheSameValuesStaySeparateWithIDs(t *testing.T) {
+	first, second := faq().ID("first").Element().Render(), faq().ID("second").Element().Render()
+	if strings.Contains(second, `name="first"`) || !strings.Contains(second, `name="second"`) || !strings.Contains(first, `name="first"`) {
+		t.Errorf("accordions share a group:\n%s\n%s", first, second)
+	}
+}
+
+func TestDefaultIDsLinkTriggersToContent(t *testing.T) {
+	html := faq().Element().Render()
+	base := baseID(faq().items)
+	for _, want := range []string{
+		`id="` + base + `-trigger-shipping" aria-controls="` + base + `-content-shipping"`,
+		`id="` + base + `-content-shipping" aria-labelledby="` + base + `-trigger-shipping"`,
+		`role="region"`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("missing %s:\n%s", want, html)
+		}
+	}
+}
+
+func TestIDKeepsAMultipleAccordionUngrouped(t *testing.T) {
+	for _, accordion := range []*RootComponent{faq().Multiple().ID("faq"), faq().ID("faq").Multiple()} {
+		html := accordion.Element().Render()
+		if strings.Contains(html, `name="`) || !strings.Contains(html, `aria-controls="faq-content-shipping"`) {
+			t.Errorf("multiple accordion with an id is grouped or unlinked:\n%s", html)
+		}
+	}
+}

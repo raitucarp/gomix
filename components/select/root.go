@@ -47,15 +47,15 @@ func Root(name string, entries ...Entry) *RootComponent {
 	recipe.Part(field.content, partContent)
 
 	field.native.Id(field.identifier)
-	nativeBinding.Apply(field.native)
+	nativeBinding.Bind(field.native)
 
 	field.trigger.Id(field.identifier + "-trigger")
 	field.trigger.Role("combobox")
 	field.trigger.Aria("haspopup", "listbox")
 	field.trigger.Aria("expanded", "false")
 	field.trigger.Aria("controls", field.identifier+"-content")
-	triggerBinding.Apply(field.trigger)
-	valueTextBinding.Apply(field.valueText)
+	triggerBinding.Bind(field.trigger)
+	valueTextBinding.Bind(field.valueText)
 	indicator := GlyphRender(GlyphChevronDown)
 	recipe.Part(indicator, partIndicator)
 	field.trigger.Children(field.valueText, indicator)
@@ -64,7 +64,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	field.content.Role("listbox")
 	field.content.AddAttribute("popover", "manual")
 	field.content.TabIndex(-1)
-	contentBinding.Apply(field.content)
+	contentBinding.Bind(field.content)
 
 	for _, entry := range entries {
 		field.native.Children(entry.native())
@@ -196,7 +196,7 @@ func (field *RootComponent) Clearable() *RootComponent {
 		field.clear = Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
 		recipe.Part(field.clear, partClearTrigger)
 		field.clear.Aria("label", "Clear selection")
-		clearTriggerBinding.Apply(field.clear)
+		clearTriggerBinding.Bind(field.clear)
 		field.control.Children(field.clear)
 	}
 	field.update()

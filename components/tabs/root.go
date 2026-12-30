@@ -84,7 +84,7 @@ func (tabs *RootComponent) update() {
 			content.element.RemoveAttribute("data-selected")
 		}
 	}
-	AttachData(tabs.element, tabsData, tabs.options)
+	tabsData.Attach(tabs.element, tabs.options)
 }
 
 // DefaultValue selects the tab with the given value when the page loads.

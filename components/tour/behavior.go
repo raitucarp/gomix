@@ -8,14 +8,14 @@ var scripts embed.FS
 func init() { RegisterScripts("tour", scripts) }
 
 // tourData is the data object of scripts/gomixTour.js, on the root.
-const tourData ComponentData = "gomixTour"
+const tourData ScriptData = "gomixTour"
 
 // The bind objects of gomixTour.
 const (
-	contentBinding  ComponentBinding = "step"
-	previousBinding ComponentBinding = "previous"
-	nextBinding     ComponentBinding = "next"
-	closeBinding    ComponentBinding = "close"
+	contentBinding  ScriptBinding = "step"
+	previousBinding ScriptBinding = "previous"
+	nextBinding     ScriptBinding = "next"
+	closeBinding    ScriptBinding = "close"
 )
 
 // startCommand is the custom command a Trigger sends the tour.

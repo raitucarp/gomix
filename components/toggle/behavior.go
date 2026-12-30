@@ -11,8 +11,8 @@ func init() {
 
 // The toggle's behaviour, defined in scripts/gomixToggle.js.
 const (
-	toggleData    ComponentData    = "gomixToggle"
-	toggleBinding ComponentBinding = "root"
+	toggleData    ScriptData    = "gomixToggle"
+	toggleBinding ScriptBinding = "root"
 )
 
 // toggleOptions is the options object gomixToggle takes.

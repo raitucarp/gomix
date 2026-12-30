@@ -8,16 +8,16 @@ var scripts embed.FS
 func init() { RegisterScripts("steps", scripts) }
 
 // stepsData is the data object of scripts/gomixSteps.js, on the root.
-const stepsData ComponentData = "gomixSteps"
+const stepsData ScriptData = "gomixSteps"
 
 // The bind objects of gomixSteps.
 const (
-	stateBinding            ComponentBinding = "stepState"
-	triggerBinding          ComponentBinding = "trigger"
-	contentBinding          ComponentBinding = "content"
-	completedContentBinding ComponentBinding = "completedContent"
-	previousBinding         ComponentBinding = "previous"
-	nextBinding             ComponentBinding = "next"
+	stateBinding            ScriptBinding = "stepState"
+	triggerBinding          ScriptBinding = "trigger"
+	contentBinding          ScriptBinding = "content"
+	completedContentBinding ScriptBinding = "completedContent"
+	previousBinding         ScriptBinding = "previous"
+	nextBinding             ScriptBinding = "next"
 )
 
 // stepsOptions is the options object gomixSteps takes.

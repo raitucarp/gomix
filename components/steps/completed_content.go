@@ -10,7 +10,7 @@ type CompletedContentComponent struct {
 func CompletedContent(children ...IsComponent) *CompletedContentComponent {
 	element := Div().Element()
 	recipe.Part(element, partCompletedContent)
-	AttachBinding(element, completedContentBinding)
+	completedContentBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}

@@ -10,7 +10,7 @@ func init() {
 }
 
 // formatNumberData is the browser behaviour that formats the number again.
-const formatNumberData ComponentData = "gomixFormatNumber"
+const formatNumberData ScriptData = "gomixFormatNumber"
 
 // refresh is whether, and in which locale, the browser formats the number
 // again.

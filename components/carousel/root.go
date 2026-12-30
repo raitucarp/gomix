@@ -23,7 +23,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	recipe.Part(group, partItemGroup)
 	group.AddAttribute("tabindex", "0")
 	group.Aria("live", "polite")
-	AttachBinding(group, itemGroupBinding)
+	itemGroupBinding.Bind(group)
 	for index, item := range items {
 		item.element.AddAttribute("data-index", strconv.Itoa(index))
 		item.element.Aria("label", strconv.Itoa(index+1)+" of "+strconv.Itoa(len(items)))
@@ -58,12 +58,12 @@ func Root(items ...*ItemComponent) *RootComponent {
 }
 
 // newTrigger renders the previous or next button.
-func newTrigger(part string, glyph GlyphName, label string, binding ComponentBinding) *HtmlElement {
+func newTrigger(part string, glyph GlyphName, label string, binding ScriptBinding) *HtmlElement {
 	element := Button(GlyphRender(glyph)).Element()
 	recipe.Part(element, part)
 	element.AddAttribute("type", "button")
 	element.Aria("label", label)
-	AttachBinding(element, binding)
+	binding.Bind(element)
 	return element
 }
 
@@ -78,7 +78,7 @@ func newIndicator(index int) *HtmlElement {
 		element.Aria("current", "true")
 		element.AddAttributeBool("data-current")
 	}
-	AttachBinding(element, indicatorBinding)
+	indicatorBinding.Bind(element)
 	return element
 }
 
@@ -86,7 +86,7 @@ func newIndicator(index int) *HtmlElement {
 // positions the slides cannot stop at: with several slides to a page, the
 // last slides only ever show on the final page.
 func (carousel *RootComponent) update() {
-	AttachData(carousel.element, carouselData, carousel.options)
+	carouselData.Attach(carousel.element, carousel.options)
 	last := max(0, carousel.options.Count-carousel.options.SlidesPerPage)
 	for child := carousel.indicators.GetNode().FirstChild; child != nil; child = child.NextSibling {
 		indicator := CreateElementByNode(child)
@@ -123,14 +123,14 @@ func (carousel *RootComponent) Autoplay(delay time.Duration) *RootComponent {
 		pause, play := GlyphRender(Pause), GlyphRender(Play)
 		recipe.Part(pause, partAutoplayGlyph)
 		recipe.Part(play, partAutoplayGlyph)
-		AttachBinding(pause, autoplayGlyphBinding)
-		AttachBinding(play, autoplayGlyphBinding)
+		autoplayGlyphBinding.Bind(pause)
+		autoplayGlyphBinding.Bind(play)
 		pause.AddAttributeBool("hidden")
 		carousel.autoplay = Button(pause, play).Element()
 		recipe.Part(carousel.autoplay, partAutoplayTrigger)
 		carousel.autoplay.AddAttribute("type", "button")
 		carousel.autoplay.Aria("label", "Start slide rotation")
-		AttachBinding(carousel.autoplay, autoplayBinding)
+		autoplayBinding.Bind(carousel.autoplay)
 		node := carousel.control.GetNode()
 		node.InsertBefore(carousel.autoplay.GetNode(), node.FirstChild)
 	}

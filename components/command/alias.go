@@ -18,16 +18,12 @@ type (
 	IsComponent                  = components.IsComponent
 	PageStyler                   = components.PageStyler
 	CollectionOptions            = behavior.CollectionOptions
-	ComponentBinding             = behavior.ComponentBinding
-	ComponentData                = behavior.ComponentData
 	Expr                         = behavior.Expr
 	InterestOptions              = behavior.InterestOptions
 	InvokerCommand               = behavior.InvokerCommand
 	ModalOptions                 = behavior.ModalOptions
 	Orientation                  = behavior.Orientation
 	Placement                    = behavior.Placement
-	RegisteredBinding            = behavior.RegisteredBinding
-	RegisteredData               = behavior.RegisteredData
 	RovingOptions                = behavior.RovingOptions
 	ScriptBinding                = behavior.ScriptBinding
 	ScriptData                   = behavior.ScriptData
@@ -783,8 +779,6 @@ var (
 	RegisterPageStyler                   = components.RegisterPageStyler
 	Render                               = components.Render
 	Anchor                               = behavior.Anchor
-	AttachBinding                        = behavior.AttachBinding
-	AttachData                           = behavior.AttachData
 	BehaviorModal                        = behavior.Modal
 	BindState                            = behavior.BindState
 	CheckScript                          = behavior.CheckScript
