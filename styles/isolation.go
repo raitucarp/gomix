@@ -3,7 +3,7 @@ package styles
 func Isolate() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(isolationProp): "isolation",
+			string(isolationProp): "isolate",
 		}
 	}
 }
@@ -11,7 +11,7 @@ func Isolate() ApplyProp {
 func IsolationAuto() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(clearProp): "auto",
+			string(isolationProp): "auto",
 		}
 	}
 }

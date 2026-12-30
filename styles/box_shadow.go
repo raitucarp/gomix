@@ -2016,30 +2016,6 @@ func InsetShadowColor(val value.Value) ApplyProp {
 
 // --
 
-func Ring(val ...value.Value) ApplyProp {
-	propValue := ""
-	if len(val) == 0 {
-		propValue = "0 0 0 1px"
-	} else {
-
-		switch v := val[0].(type) {
-		case *value.Unit[int], *value.Unit[float32], *value.Unit[float64]:
-			propValue = fmt.Sprintf("0 0 0 %#vpx", v.Value())
-		case *value.LiteralValue:
-			propValue = fmt.Sprintf("0 0 0 %s", v.Value())
-
-		case *value.CustomProperty:
-			propValue = fmt.Sprintf("0 0 0 %s", v.Value())
-		}
-	}
-
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(ringShadowProp): propValue,
-		}
-	}
-}
-
 func RingInherit() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
@@ -2973,27 +2949,6 @@ func RingColor(val value.Value) ApplyProp {
 }
 
 //--
-
-func InsetRing(val ...value.Value) ApplyProp {
-	propValue := ""
-	if len(val) == 0 {
-		propValue = "0 0 0 1px"
-	} else {
-
-		switch v := val[0].(type) {
-		case *value.Unit[int], *value.Unit[float32], *value.Unit[float64]:
-			propValue = fmt.Sprintf("0 0 0 %#vpx", v.Value())
-		case *value.CustomProperty, *value.LiteralValue:
-			propValue = fmt.Sprintf("0 0 0 %s", v.Value())
-		}
-	}
-
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(insetRingShadowProp): propValue,
-		}
-	}
-}
 
 func InsetRingInherit() ApplyProp {
 	return func(s *Style) StyleProp {

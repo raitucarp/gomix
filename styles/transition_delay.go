@@ -11,7 +11,7 @@ func Delay(val any) ApplyProp {
 		var prop string
 		switch v := val.(type) {
 		case int, float32, float64:
-			prop = fmt.Sprintf("%dms", v)
+			prop = fmt.Sprintf("%vms", v)
 		case value.Value:
 			prop = v.Value()
 		}

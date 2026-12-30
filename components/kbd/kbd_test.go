@@ -38,7 +38,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	checkRecipeCSS(t, `[data-variant="raised"]{background-color:var(--gomix-palette-subtle);border-bottom-width:2px;border-color:var(--gomix-palette-emphasized);border-inline-width:1px;border-top-width:1px`, ".gomix-kbd__group")
+	checkRecipeCSS(t, `[data-variant="raised"]{color:var(--gomix-palette-fg);background-color:var(--gomix-palette-subtle);border-color:var(--gomix-palette-emphasized);border-bottom-width:2px;border-inline-width:1px;border-top-width:1px`, ".gomix-kbd__group")
 }
 
 func TestKeysAreGrayUntilAPaletteReachesThem(t *testing.T) {

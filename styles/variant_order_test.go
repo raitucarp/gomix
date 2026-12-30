@@ -37,3 +37,23 @@ func assertOrder(t *testing.T, css string, parts ...string) {
 		last = i
 	}
 }
+
+func TestNestedVariantsOrderByTheirConditionsNotTheirNesting(t *testing.T) {
+	css := renderCSS(t, ".c",
+		First(Md(color("first-md"))),
+		Sm(First(color("sm-first"))),
+		Lg(Hover(color("lg-hover"))),
+		Hover(Md(color("hover-md"))),
+	)
+	assertOrder(t, css, "color:sm-first", "color:first-md", "color:lg-hover")
+	assertOrder(t, css, "color:hover-md", "color:lg-hover")
+}
+
+func TestParameterizedVariantsOrderByTheirArguments(t *testing.T) {
+	css := renderCSS(t, ".c",
+		Data(SelectorParam("state=open"), color("open")),
+		Data(SelectorParam("state=closed"), color("closed")),
+		Data(SelectorParam("active"), color("active")),
+	)
+	assertOrder(t, css, "[data-active]", "[data-state=closed]", "[data-state=open]")
+}

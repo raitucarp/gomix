@@ -6,10 +6,10 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-func MinW(number int) ApplyProp {
+func MinW[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(minWidthProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(minWidthProp): spacing(step),
 		}
 	}
 }

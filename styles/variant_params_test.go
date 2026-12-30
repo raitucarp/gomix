@@ -42,7 +42,34 @@ func TestParameterizedVariantName(t *testing.T) {
 }
 
 func TestMissingParameterEmitsNothing(t *testing.T) {
-	if css := renderCSS(t, ".c", Has(color("red"))); strings.Contains(css, "...") {
-		t.Errorf("unfilled placeholder in output:\n%s", css)
+	for name, prop := range map[string]ApplyProp{
+		"Has":  Has(color("red")),
+		"Aria": Aria(color("red")),
+		"Data": Data(color("red")),
+		"Min":  Min(color("red")),
+	} {
+		if css := renderCSS(t, ".c", prop); css != "" {
+			t.Errorf("%s without a parameter must emit nothing:\n%s", name, css)
+		}
+	}
+}
+
+func TestAriaAndDataChainWithOtherVariants(t *testing.T) {
+	css := renderCSS(t, ".c",
+		Dark(Aria(SelectorParam(`current="page"`), color("red"))),
+		Hover(Data(SelectorParam("active"), color("blue"))),
+	)
+	for _, want := range []string{
+		`@media (prefers-color-scheme: dark){.c[aria-current="page"]{color:red}}`,
+		`@media (hover: hover){.c:hover[data-active]{color:blue}}`,
+	} {
+		if !strings.Contains(css, want) {
+			t.Errorf("want %s in:\n%s", want, css)
+		}
+	}
+	for _, placeholder := range []string{"...", "…"} {
+		if strings.Contains(css, placeholder) {
+			t.Errorf("unfilled placeholder %q in:\n%s", placeholder, css)
+		}
 	}
 }

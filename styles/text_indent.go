@@ -1,23 +1,21 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
-func Indent(number int) ApplyProp {
+func Indent[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textIndentProp): fmt.Sprintf("calc(var(--spacing) * %d)", number),
+			string(textIndentProp): spacing(step),
 		}
 	}
 }
 
-func NegIndent(number int) ApplyProp {
+func NegIndent[Step SpacingStep](step Step) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textIndentProp): fmt.Sprintf("calc(var(--spacing) * -%d)", number),
+			string(textIndentProp): negativeSpacing(step),
 		}
 	}
 }

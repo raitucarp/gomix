@@ -93,7 +93,7 @@ func BackdropBrightness(val any) ApplyProp {
 		var prop string
 		switch v := val.(type) {
 		case int, float32, float64:
-			prop = fmt.Sprintf("brightness(%d%%)", v)
+			prop = fmt.Sprintf("brightness(%v%%)", v)
 		case value.Value:
 			prop = fmt.Sprintf("brightness(%s)", v.Value())
 		}
@@ -109,7 +109,7 @@ func BackdropContrast(val any) ApplyProp {
 		var prop string
 		switch v := val.(type) {
 		case int, float32, float64:
-			prop = fmt.Sprintf("contrast(%d%%)", v)
+			prop = fmt.Sprintf("contrast(%v%%)", v)
 		case value.Value:
 			prop = fmt.Sprintf("contrast(%s)", v.Value())
 		}
@@ -129,7 +129,7 @@ func BackdropGrayscale(val ...any) ApplyProp {
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
-				prop = fmt.Sprintf("grayscale(%d%%)", v)
+				prop = fmt.Sprintf("grayscale(%v%%)", v)
 			case value.Value:
 				prop = fmt.Sprintf("grayscale(%s)", v.Value())
 			}
@@ -182,7 +182,7 @@ func BackdropInvert(val ...any) ApplyProp {
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
-				prop = fmt.Sprintf("invert(%d%%)", v)
+				prop = fmt.Sprintf("invert(%v%%)", v)
 			case value.Value:
 				prop = fmt.Sprintf("invert(%s)", v.Value())
 			}
@@ -199,7 +199,7 @@ func BackdropSaturate(val any) ApplyProp {
 		var prop string
 		switch v := val.(type) {
 		case int, float32, float64:
-			prop = fmt.Sprintf("saturate(%d%%)", v)
+			prop = fmt.Sprintf("saturate(%v%%)", v)
 		case value.Value:
 			prop = fmt.Sprintf("saturate(%s)", v.Value())
 		}
@@ -219,7 +219,7 @@ func BackdropSepia(val ...any) ApplyProp {
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
-				prop = fmt.Sprintf("sepia(%d%%)", v)
+				prop = fmt.Sprintf("sepia(%v%%)", v)
 			case value.Value:
 				prop = fmt.Sprintf("sepia(%s)", v.Value())
 			}

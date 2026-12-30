@@ -1,39 +1,20 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
-func outlineOffsetValue(val ...value.Value) string {
-	propValue := ""
-	if len(val) == 0 {
-		propValue = "1px"
-	} else {
-
-		switch v := val[0].(type) {
-		case *value.Unit[int]:
-			if v.LiteralValue() <= 0 {
-				propValue = fmt.Sprintf("%spx", v.Value())
-			} else {
-				propValue = fmt.Sprintf("calc(%spx * -1)", v.Value())
-			}
-		case *value.LiteralValue:
-			propValue = v.Value()
-		case *value.CustomProperty:
-			propValue = v.Value()
-		}
-	}
-
-	return propValue
-}
-
+// OutlineOffset sets the space between an outline and the border edge. A
+// plain number is taken as pixels (OutlineOffset(Number(2)) is
+// outline-offset-2); without a value it is 1px.
 func OutlineOffset(val ...value.Value) ApplyProp {
+	propValue := "1px"
+	if len(val) > 0 {
+		propValue = pixelsOf(val[0])
+	}
 	return func(s *Style) StyleProp {
-
 		return &Properties{
-			string(outlineOffsetProp): outlineOffsetValue(val...),
+			string(outlineOffsetProp): propValue,
 		}
 	}
 }
