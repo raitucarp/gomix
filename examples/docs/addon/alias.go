@@ -10,7 +10,6 @@ import (
 	hyperscript "github.com/raitucarp/gomix/addons/hyperscript"
 	modern_normalize "github.com/raitucarp/gomix/addons/modern-normalize"
 	components "github.com/raitucarp/gomix/components"
-	absolute_center "github.com/raitucarp/gomix/components/absolute_center"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
 	alert "github.com/raitucarp/gomix/components/alert"
@@ -173,8 +172,6 @@ type (
 	Comp                               = components.Comp
 	IsComponent                        = components.IsComponent
 	PageStyler                         = components.PageStyler
-	AbsoluteCenterAxis                 = absolute_center.Axis
-	AbsoluteCenterRootComponent        = absolute_center.RootComponent
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
 	AccordionRootComponent             = accordion.RootComponent
@@ -239,6 +236,7 @@ type (
 	CardVariant                        = card.Variant
 	CarouselItemComponent              = carousel.ItemComponent
 	CarouselRootComponent              = carousel.RootComponent
+	CenterAxis                         = center.Axis
 	CenterRootComponent                = center.RootComponent
 	CheckboxGroupComponent             = checkbox.GroupComponent
 	CheckboxRootComponent              = checkbox.RootComponent
@@ -976,9 +974,6 @@ const (
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
-	AbsoluteCenterAxisBoth                          = absolute_center.AxisBoth
-	AbsoluteCenterAxisHorizontal                    = absolute_center.AxisHorizontal
-	AbsoluteCenterAxisVertical                      = absolute_center.AxisVertical
 	AccordionEnclosed                               = accordion.Enclosed
 	AccordionOutline                                = accordion.Outline
 	AccordionPlain                                  = accordion.Plain
@@ -1125,6 +1120,9 @@ const (
 	CardSizeSm                                      = card.SizeSm
 	CardSizeSmall                                   = card.SizeSmall
 	CardSubtle                                      = card.Subtle
+	CenterAbsoluteBoth                              = center.AbsoluteBoth
+	CenterAbsoluteHorizontal                        = center.AbsoluteHorizontal
+	CenterAbsoluteVertical                          = center.AbsoluteVertical
 	CheckboxOutline                                 = checkbox.Outline
 	CheckboxSizeExtraSmall                          = checkbox.SizeExtraSmall
 	CheckboxSizeLarge                               = checkbox.SizeLarge
@@ -6713,7 +6711,6 @@ var (
 	PageStyles                                 = components.PageStyles
 	RegisterPageStyler                         = components.RegisterPageStyler
 	Render                                     = components.Render
-	AbsoluteCenter                             = absolute_center.Root
 	Accordion                                  = accordion.Root
 	AccordionContent                           = accordion.Content
 	AccordionItem                              = accordion.Item
