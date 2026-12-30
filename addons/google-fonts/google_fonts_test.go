@@ -40,6 +40,9 @@ func TestLinkFamily(t *testing.T) {
 		{UseGoogleFontLora().Weight(300), "Lora:300"},
 		{UseGoogleFontLora().Weight(300).Italic(), "Lora:300italic"},
 		{UseGoogleFontLora().Weight(300).Bold(), "Lora:300"},
+		{UseGoogleFontLora().Weights(400, 600, 700), "Lora:400,600,700"},
+		{UseGoogleFontLora().Weights(400, 700).Italic(), "Lora:400italic,700italic"},
+		{UseGoogleFontLora().Weight(300).Weights(500), "Lora:500"},
 	}
 	for _, test := range cases {
 		link, err := url.Parse(test.font.Link())
