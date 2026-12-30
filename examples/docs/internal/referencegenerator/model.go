@@ -1,18 +1,27 @@
 package main
 
-// referencePackage is one package of the reference.
+// referencePackage is one package of the reference, its declarations
+// ordered as go doc orders them: constants, variables, functions, then
+// each type with the declarations that belong to it.
 type referencePackage struct {
 	path          string // relative to the repository root; "" for gomix itself
 	name          string
 	synopsis      string
 	documentation []commentBlock
-	groups        []referenceGroup
+	constants     []referenceItem
+	variables     []referenceItem
+	functions     []referenceItem
+	types         []referenceType
 }
 
-// referenceGroup is the declarations of one source file.
-type referenceGroup struct {
-	file  string
-	items []referenceItem
+// referenceType is a type with its constants and variables, the functions
+// that make one, and its methods.
+type referenceType struct {
+	item         referenceItem
+	constants    []referenceItem
+	variables    []referenceItem
+	constructors []referenceItem
+	methods      []referenceItem
 }
 
 // referenceItem is one declaration.
@@ -21,6 +30,8 @@ type referenceItem struct {
 	name          string
 	declaration   string
 	documentation []commentBlock
+	file          string // the source file's name, in the package directory
+	line          int
 }
 
 // commentBlock is one block of a doc comment.

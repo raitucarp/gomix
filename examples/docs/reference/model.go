@@ -1,6 +1,8 @@
 package reference
 
-// ReferencePackage is one documented package.
+// ReferencePackage is one documented package, its declarations ordered as
+// go doc orders them: constants, variables, functions, then each type with
+// the declarations that belong to it.
 type ReferencePackage struct {
 	// Path is the package directory relative to the repository root, ""
 	// for the root package.
@@ -8,14 +10,20 @@ type ReferencePackage struct {
 	Name          string
 	Synopsis      string
 	Documentation []CommentBlock
-	// Groups hold the declarations of each source file, in file order.
-	Groups []ReferenceGroup
+	Constants     []ReferenceItem
+	Variables     []ReferenceItem
+	Functions     []ReferenceItem
+	Types         []ReferenceType
 }
 
-// ReferenceGroup is the declarations of one source file.
-type ReferenceGroup struct {
-	File  string
-	Items []ReferenceItem
+// ReferenceType is a type with its constants and variables, the functions
+// that make one, and its methods.
+type ReferenceType struct {
+	ReferenceItem
+	Constants    []ReferenceItem
+	Variables    []ReferenceItem
+	Constructors []ReferenceItem
+	Methods      []ReferenceItem
 }
 
 // ReferenceItem is one exported declaration.
@@ -24,6 +32,9 @@ type ReferenceItem struct {
 	Name          string
 	Declaration   string
 	Documentation []CommentBlock
+	// File and Line place the declaration in its package's directory.
+	File string
+	Line int
 }
 
 // DeclarationKind is the kind of a declaration.
@@ -70,11 +81,37 @@ func (documented ReferencePackage) Slug() string {
 	return documented.Path
 }
 
+// Items lists every declaration of the package, each type followed by
+// its own.
+func (documented ReferencePackage) Items() []ReferenceItem {
+	items := append(append(append([]ReferenceItem{}, documented.Constants...), documented.Variables...), documented.Functions...)
+	for _, typ := range documented.Types {
+		items = append(items, typ.ReferenceItem)
+		items = append(append(append(append(items, typ.Constants...), typ.Variables...), typ.Constructors...), typ.Methods...)
+	}
+	return items
+}
+
 // Declarations counts the package's documented declarations.
 func (documented ReferencePackage) Declarations() int {
+	return len(documented.Items())
+}
+
+// FunctionCount counts the package's functions, those that make one of its
+// types included.
+func (documented ReferencePackage) FunctionCount() int {
+	count := len(documented.Functions)
+	for _, typ := range documented.Types {
+		count += len(typ.Constructors)
+	}
+	return count
+}
+
+// MethodCount counts the methods of the package's types.
+func (documented ReferencePackage) MethodCount() int {
 	count := 0
-	for _, group := range documented.Groups {
-		count += len(group.Items)
+	for _, typ := range documented.Types {
+		count += len(typ.Methods)
 	}
 	return count
 }
