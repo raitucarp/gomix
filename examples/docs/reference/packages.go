@@ -10701,10 +10701,37 @@ var packages = []ReferencePackage{
 					ReferenceItem{Kind: DeclarationMethod, Name: "Comp.ZBy", Declaration: "func (c *Comp) ZBy(val value.Value) *Comp", Documentation: nil, File: "props.go", Line: 23518},
 				},
 			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "EachComponent", Declaration: "type EachComponent[Item any] struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "EachComponent is the components Each builds."}}, File: "each.go", Line: 16},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Each", Declaration: "func Each[Item any](items []Item, build func(item Item, index int) IsComponent) *EachComponent[Item]", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Each is one component for each item, built by build, which gets the item in its own type and its index. It writes no element of its own:"}, {Kind: BlockCode, Text: "Stack(Each(stalls, func(stall Stall, index int) IsComponent {\n\treturn StallCard(stall)\n}).Empty(Text(\"No stall is open.\")))"}}, File: "each.go", Line: 11},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "EachComponent.Element", Declaration: "func (each *EachComponent[Item]) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element builds the components once, so every call gets the same element."}}, File: "each.go", Line: 30},
+					ReferenceItem{Kind: DeclarationMethod, Name: "EachComponent.Empty", Declaration: "func (each *EachComponent[Item]) Empty(component IsComponent) *EachComponent[Item]", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Empty is shown when there are no items."}}, File: "each.go", Line: 24},
+				},
+			},
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "IsComponent", Declaration: "type IsComponent interface {\n\tElement() *element.HtmlElement\n}", Documentation: nil, File: "component.go", Line: 15},
 				Constructors: []ReferenceItem{
 					ReferenceItem{Kind: DeclarationFunction, Name: "ApplyLayout", Declaration: "func ApplyLayout(layout IsComponent, e IsComponent) IsComponent", Documentation: nil, File: "component.go", Line: 53},
 					ReferenceItem{Kind: DeclarationFunction, Name: "Component", Declaration: "func Component(c IsComponent) IsComponent", Documentation: nil, File: "component.go", Line: 27},
+					ReferenceItem{Kind: DeclarationFunction, Name: "If", Declaration: "func If(condition bool, component IsComponent) IsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "If is component when condition holds, and nothing otherwise. It writes no element of its own, so it goes anywhere a component goes:"}, {Kind: BlockCode, Text: "Stack(If(user.Admin, AdminBar()), Content())"}}, File: "if.go", Line: 9},
+					ReferenceItem{Kind: DeclarationFunction, Name: "IfElse", Declaration: "func IfElse(condition bool, whenTrue IsComponent, whenFalse IsComponent) IsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "IfElse is whenTrue when condition holds, and whenFalse otherwise."}}, File: "if.go", Line: 17},
+					ReferenceItem{Kind: DeclarationFunction, Name: "Repeat", Declaration: "func Repeat(count int, build func(index int) IsComponent) IsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Repeat is count components built by build, which gets each one's index, for things counted rather than listed, such as placeholders or stars. It writes no element of its own."}}, File: "repeat.go", Line: 8},
+					ReferenceItem{Kind: DeclarationFunction, Name: "When", Declaration: "func When(condition bool, build func() IsComponent) IsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "When builds the component only when condition holds, for one that is costly to build or cannot be built otherwise, such as one that reads a pointer that may be nil."}}, File: "if.go", Line: 27},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "MatchCase", Declaration: "type MatchCase[Value comparable] struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MatchCase is a case of Match."}}, File: "match.go", Line: 23},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Case", Declaration: "func Case[Value comparable](value Value, component IsComponent) MatchCase[Value]", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Case is a case of Match: component, shown when Match's value equals value."}}, File: "match.go", Line: 18},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "MatchComponent", Declaration: "type MatchComponent[Value comparable] struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MatchComponent is the component Match chooses."}}, File: "match.go", Line: 29},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Match", Declaration: "func Match[Value comparable](value Value, cases ...MatchCase[Value]) *MatchComponent[Value]", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Match is the component of the first case whose value equals value, Go's switch where a component goes. Cases are typed to value's type:"}, {Kind: BlockCode, Text: "Match(order.Status,\n\tCase(Shipped, ShippedBanner()),\n\tCase(Delivered, DeliveredBanner()),\n).Otherwise(PendingBanner())"}}, File: "match.go", Line: 12},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "MatchComponent.Element", Declaration: "func (match *MatchComponent[Value]) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element is the element of the chosen component."}}, File: "match.go", Line: 42},
+					ReferenceItem{Kind: DeclarationMethod, Name: "MatchComponent.Otherwise", Declaration: "func (match *MatchComponent[Value]) Otherwise(component IsComponent) *MatchComponent[Value]", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Otherwise is shown when no case matches. Without it, nothing is."}}, File: "match.go", Line: 36},
 				},
 			},
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "PageStyler", Declaration: "type PageStyler func(t *theme.Theme, root *html.Node) string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PageStyler returns the CSS a page needs for what its tree contains, or \"\" when it needs none. It may adjust the tree before it is rendered."}}, File: "page_styles.go", Line: 13}},
