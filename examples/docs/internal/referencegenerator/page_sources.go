@@ -112,12 +112,13 @@ var sitePages = map[string]bool{
 	"site/catalogue_page.go": true,
 }
 
-// isPageFile reports whether a file makes a page.
+// isPageFile reports whether a file makes a page, or holds the examples
+// that pages made by another file show, as the element examples do.
 func isPageFile(packageName string, name string, file *ast.File) bool {
 	if packageName == "site" {
 		return sitePages[name]
 	}
-	return registersPage(file)
+	return registersPage(file) || strings.HasPrefix(filepath.Base(name), "element_examples_")
 }
 
 // shows reports whether a page file's Code button shows another file of

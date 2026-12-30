@@ -107,8 +107,8 @@ func emptyArguments(parameters *ast.FieldList) []string {
 	return arguments
 }
 
-// elementAliases maps each constructor of the element package to the name
-// an alias file gives it.
+// elementAliases maps each function, type and constant of the element
+// package to the name an alias file gives it.
 func elementAliases(fileSet *token.FileSet, aliasFile string) (map[string]string, error) {
 	file, err := parser.ParseFile(fileSet, aliasFile, nil, 0)
 	if err != nil {
@@ -117,7 +117,7 @@ func elementAliases(fileSet *token.FileSet, aliasFile string) (map[string]string
 	aliases := map[string]string{}
 	for _, declaration := range file.Decls {
 		general, isGeneral := declaration.(*ast.GenDecl)
-		if !isGeneral || general.Tok != token.VAR {
+		if !isGeneral || (general.Tok != token.VAR && general.Tok != token.CONST) {
 			continue
 		}
 		for _, spec := range general.Specs {

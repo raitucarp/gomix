@@ -4,7 +4,8 @@
 // example function of the site's pages (site/example_sources.go), and the
 // files each page's Code button shows (site/page_sources.go), and the
 // utilities that take no argument (utility/utility_functions.go) and a
-// constructor call for every element (markup/element_builders.go).
+// constructor call for every element (markup/element_builders.go) and an
+// example of every element method (markup/method_examples.go).
 package main
 
 import (
@@ -55,6 +56,14 @@ func main() {
 		log.Fatal(err)
 	}
 	if err := writeGoFile(*site+"/markup/element_builders.go", emitElementBuilders(builders)); err != nil {
+		log.Fatal(err)
+	}
+
+	examples, err := loadMethodExamples(*root, *site+"/markup/alias.go", builders)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/markup/method_examples.go", emitMethodExamples(examples)); err != nil {
 		log.Fatal(err)
 	}
 }

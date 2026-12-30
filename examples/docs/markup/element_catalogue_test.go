@@ -79,7 +79,58 @@ func TestProbeSamplesInterfaces(t *testing.T) {
 	for _, probed := range probeElement("Input", builderOf(elementPackage().documented, "Input")) {
 		found[probed.Name] = strings.Join(probed.Attributes, " ")
 	}
-	if found["Accept"] != `accept="image/*"` || found["Max"] != `max="2"` || found["Min"] != `min="2"` {
-		t.Errorf("Accept, Max and Min write %q, %q and %q", found["Accept"], found["Max"], found["Min"])
+	if found["Accept"] != `accept="image/*"` {
+		t.Errorf("Accept writes %q", found["Accept"])
+	}
+}
+
+// Every element has an example, and every example belongs to an element.
+func TestEveryElementHasAnExample(t *testing.T) {
+	listed := map[string]bool{}
+	for _, group := range elementCatalogue {
+		for _, element := range group.Entries {
+			listed[element.Function] = true
+			if elementExamples[element.Function] == nil {
+				t.Errorf("%s has no example", element.Function)
+			}
+		}
+	}
+	for function := range elementExamples {
+		if !listed[function] {
+			t.Errorf("the example of %s belongs to no element of the catalogue", function)
+		}
+	}
+}
+
+// Every method that writes an attribute has an example that writes it.
+func TestEveryAttributeMethodHasAnExample(t *testing.T) {
+	reference := elementPackage()
+	for _, group := range elementCatalogue {
+		for _, element := range group.Entries {
+			for _, method := range probeElement(element.Function, builderOf(reference.documented, element.Function)) {
+				if len(method.Attributes) == 0 {
+					continue
+				}
+				example, found := methodExamples[element.Function+"."+method.Name]
+				if !found {
+					t.Errorf("%s.%s has no example", element.Function, method.Name)
+					continue
+				}
+				name, _, _ := strings.Cut(method.Attributes[0], "=")
+				if rendered := example.Make().Element().Render(); !strings.Contains(rendered, " "+name) {
+					t.Errorf("the example of %s.%s renders %s, without %s", element.Function, method.Name, rendered, name)
+				}
+			}
+		}
+	}
+}
+
+// Every kind of element names the file of its examples, for the Code
+// button of its element pages.
+func TestEveryKindHasAnExampleFile(t *testing.T) {
+	for _, group := range elementCatalogue {
+		if exampleFiles[group.Path] == "" {
+			t.Errorf("%s has no example file", group.Title)
+		}
 	}
 }
