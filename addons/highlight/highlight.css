@@ -2,7 +2,7 @@
   background-color: var(--gomix-highlight-surface);
   color: var(--gomix-highlight-ink);
   overflow-x: auto;
-  tab-size: 4;
+  tab-size: var(--gomix-highlight-tab-size, 4);
 }
 
 .gomix-highlight[data-transparent] {

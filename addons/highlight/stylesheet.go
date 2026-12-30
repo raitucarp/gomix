@@ -3,6 +3,7 @@ package highlight
 import (
 	_ "embed"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/alecthomas/chroma/v2"
@@ -27,7 +28,8 @@ func stylesheet(chosen settings, used map[chroma.TokenType]bool) string {
 	slices.Sort(types)
 
 	same := func(selector string) string { return selector }
-	css := layout + colours(styles.Get(string(chosen.light)), types, same)
+	css := layout + "." + containerClass + "{--gomix-highlight-tab-size:" + strconv.Itoa(chosen.tabSize) + "}" +
+		colours(styles.Get(string(chosen.light)), types, same)
 	if chosen.dark != chosen.light {
 		dark := styles.Get(string(chosen.dark))
 		css += theme.DarkModeCSS(func(scope theme.DarkModeScope) string {

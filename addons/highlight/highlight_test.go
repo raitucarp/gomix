@@ -126,3 +126,15 @@ func TestParseLineRanges(t *testing.T) {
 		t.Errorf("got %v, want lines 3 and 5 to 7", got)
 	}
 }
+
+func TestTabSize(t *testing.T) {
+	block := `<pre><code class="language-go">	x := 1</code></pre>`
+	if _, css := render(t, parse(t, block), defaults()); !strings.Contains(css, ".gomix-highlight{--gomix-highlight-tab-size:4}") {
+		t.Errorf("tabs not four spaces by default:\n%s", css)
+	}
+	chosen := defaults()
+	TabSize(2)(&chosen)
+	if _, css := render(t, parse(t, block), chosen); !strings.Contains(css, ".gomix-highlight{--gomix-highlight-tab-size:2}") {
+		t.Errorf("TabSize(2) not applied:\n%s", css)
+	}
+}
