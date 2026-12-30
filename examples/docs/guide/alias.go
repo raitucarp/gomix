@@ -104,7 +104,7 @@ import (
 	spinner "github.com/raitucarp/gomix/components/spinner"
 	splitter "github.com/raitucarp/gomix/components/splitter"
 	stack "github.com/raitucarp/gomix/components/stack"
-	stat "github.com/raitucarp/gomix/components/stat"
+	statistic "github.com/raitucarp/gomix/components/statistic"
 	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
 	stretched_link "github.com/raitucarp/gomix/components/stretched_link"
@@ -619,15 +619,15 @@ type (
 	StackDirection                     = stack.Direction
 	StackJustify                       = stack.Justify
 	StackRootComponent                 = stack.RootComponent
-	StatGroupComponent                 = stat.GroupComponent
-	StatHelpTextComponent              = stat.HelpTextComponent
-	StatIndicatorComponent             = stat.IndicatorComponent
-	StatLabelComponent                 = stat.LabelComponent
-	StatRootComponent                  = stat.RootComponent
-	StatSize                           = stat.Size
-	StatValueComponent                 = stat.ValueComponent
-	StatValueTextComponent             = stat.ValueTextComponent
-	StatValueUnitComponent             = stat.ValueUnitComponent
+	StatisticGroupComponent            = statistic.GroupComponent
+	StatisticHelpTextComponent         = statistic.HelpTextComponent
+	StatisticIndicatorComponent        = statistic.IndicatorComponent
+	StatisticLabelComponent            = statistic.LabelComponent
+	StatisticRootComponent             = statistic.RootComponent
+	StatisticSize                      = statistic.Size
+	StatisticValueComponent            = statistic.ValueComponent
+	StatisticValueTextComponent        = statistic.ValueTextComponent
+	StatisticValueUnitComponent        = statistic.ValueUnitComponent
 	StatusRootComponent                = status.RootComponent
 	StatusSize                         = status.Size
 	StepsCompletedContentComponent     = steps.CompletedContentComponent
@@ -2041,12 +2041,12 @@ const (
 	StackEnd                                        = stack.End
 	StackEvenly                                     = stack.Evenly
 	StackStart                                      = stack.Start
-	StatSizeLarge                                   = stat.SizeLarge
-	StatSizeLg                                      = stat.SizeLg
-	StatSizeMd                                      = stat.SizeMd
-	StatSizeMedium                                  = stat.SizeMedium
-	StatSizeSm                                      = stat.SizeSm
-	StatSizeSmall                                   = stat.SizeSmall
+	StatisticSizeLarge                              = statistic.SizeLarge
+	StatisticSizeLg                                 = statistic.SizeLg
+	StatisticSizeMd                                 = statistic.SizeMd
+	StatisticSizeMedium                             = statistic.SizeMedium
+	StatisticSizeSm                                 = statistic.SizeSm
+	StatisticSizeSmall                              = statistic.SizeSmall
 	StatusSizeLarge                                 = status.SizeLarge
 	StatusSizeLg                                    = status.SizeLg
 	StatusSizeMd                                    = status.SizeMd
@@ -7675,15 +7675,15 @@ var (
 	SplitterPanel                              = splitter.Panel
 	SplitterResizeTrigger                      = splitter.ResizeTrigger
 	Stack                                      = stack.Root
-	Stat                                       = stat.Root
-	StatDownIndicator                          = stat.DownIndicator
-	StatGroup                                  = stat.Group
-	StatHelpText                               = stat.HelpText
-	StatLabel                                  = stat.Label
-	StatUpIndicator                            = stat.UpIndicator
-	StatValue                                  = stat.Value
-	StatValueText                              = stat.ValueText
-	StatValueUnit                              = stat.ValueUnit
+	Statistic                                  = statistic.Root
+	StatisticDownIndicator                     = statistic.DownIndicator
+	StatisticGroup                             = statistic.Group
+	StatisticHelpText                          = statistic.HelpText
+	StatisticLabel                             = statistic.Label
+	StatisticUpIndicator                       = statistic.UpIndicator
+	StatisticValue                             = statistic.Value
+	StatisticValueText                         = statistic.ValueText
+	StatisticValueUnit                         = statistic.ValueUnit
 	Status                                     = status.Root
 	Steps                                      = steps.Root
 	StepsCompletedContent                      = steps.CompletedContent
