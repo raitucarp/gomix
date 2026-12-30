@@ -30,8 +30,12 @@ func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
 		b.code.RemoveChild(child)
 	}
 	used := map[chroma.TokenType]bool{}
+	wraps := hasAttribute(b.pre, wrapAttribute)
 	for index, line := range lines {
 		lineSpan := span(lineClass)
+		if wraps {
+			markIndent(lineSpan, line)
+		}
 		if marked[index+1] {
 			lineSpan.Attr = append(lineSpan.Attr, html.Attribute{Key: highlightedAttribute})
 		}

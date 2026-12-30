@@ -26,11 +26,62 @@
   min-width: 0;
 }
 
+/* A wrapped line continues under its own text, two characters further in,
+   so the continuation neither reads as a line of its own nor falls back to
+   the edge of the block. The width it hangs by is the line's indentation,
+   which the highlighter writes on each line as counts of tabs and spaces,
+   and the gutter the line numbers take, when there are any. */
 .gomix-syntax[data-wrap] .gomix-syntax__line {
+  --gomix-syntax-hang: calc(
+    (var(--gomix-syntax-indent-tabs, 0) * var(--gomix-syntax-tab-size, 4) + var(--gomix-syntax-indent-spaces, 0) + 2) * 1ch
+    + var(--gomix-syntax-gutter, 0ch)
+  );
   overflow-wrap: anywhere;
-  padding-inline-start: calc(0.25rem + 2ch);
-  text-indent: -2ch;
+  padding-inline-start: calc(0.25rem + var(--gomix-syntax-hang));
+  text-indent: calc(-1 * var(--gomix-syntax-hang));
 }
+
+.gomix-syntax[data-wrap][data-line-numbers] .gomix-syntax__line {
+  --gomix-syntax-gutter: 4ch;
+}
+
+.gomix-syntax__line[data-indent-tabs="1"] { --gomix-syntax-indent-tabs: 1; }
+.gomix-syntax__line[data-indent-tabs="2"] { --gomix-syntax-indent-tabs: 2; }
+.gomix-syntax__line[data-indent-tabs="3"] { --gomix-syntax-indent-tabs: 3; }
+.gomix-syntax__line[data-indent-tabs="4"] { --gomix-syntax-indent-tabs: 4; }
+.gomix-syntax__line[data-indent-tabs="5"] { --gomix-syntax-indent-tabs: 5; }
+.gomix-syntax__line[data-indent-tabs="6"] { --gomix-syntax-indent-tabs: 6; }
+.gomix-syntax__line[data-indent-tabs="7"] { --gomix-syntax-indent-tabs: 7; }
+.gomix-syntax__line[data-indent-tabs="8"] { --gomix-syntax-indent-tabs: 8; }
+.gomix-syntax__line[data-indent-tabs="9"] { --gomix-syntax-indent-tabs: 9; }
+.gomix-syntax__line[data-indent-tabs="10"] { --gomix-syntax-indent-tabs: 10; }
+.gomix-syntax__line[data-indent-tabs="11"] { --gomix-syntax-indent-tabs: 11; }
+.gomix-syntax__line[data-indent-tabs="12"] { --gomix-syntax-indent-tabs: 12; }
+
+.gomix-syntax__line[data-indent-spaces="1"] { --gomix-syntax-indent-spaces: 1; }
+.gomix-syntax__line[data-indent-spaces="2"] { --gomix-syntax-indent-spaces: 2; }
+.gomix-syntax__line[data-indent-spaces="3"] { --gomix-syntax-indent-spaces: 3; }
+.gomix-syntax__line[data-indent-spaces="4"] { --gomix-syntax-indent-spaces: 4; }
+.gomix-syntax__line[data-indent-spaces="5"] { --gomix-syntax-indent-spaces: 5; }
+.gomix-syntax__line[data-indent-spaces="6"] { --gomix-syntax-indent-spaces: 6; }
+.gomix-syntax__line[data-indent-spaces="7"] { --gomix-syntax-indent-spaces: 7; }
+.gomix-syntax__line[data-indent-spaces="8"] { --gomix-syntax-indent-spaces: 8; }
+.gomix-syntax__line[data-indent-spaces="9"] { --gomix-syntax-indent-spaces: 9; }
+.gomix-syntax__line[data-indent-spaces="10"] { --gomix-syntax-indent-spaces: 10; }
+.gomix-syntax__line[data-indent-spaces="11"] { --gomix-syntax-indent-spaces: 11; }
+.gomix-syntax__line[data-indent-spaces="12"] { --gomix-syntax-indent-spaces: 12; }
+.gomix-syntax__line[data-indent-spaces="13"] { --gomix-syntax-indent-spaces: 13; }
+.gomix-syntax__line[data-indent-spaces="14"] { --gomix-syntax-indent-spaces: 14; }
+.gomix-syntax__line[data-indent-spaces="15"] { --gomix-syntax-indent-spaces: 15; }
+.gomix-syntax__line[data-indent-spaces="16"] { --gomix-syntax-indent-spaces: 16; }
+.gomix-syntax__line[data-indent-spaces="17"] { --gomix-syntax-indent-spaces: 17; }
+.gomix-syntax__line[data-indent-spaces="18"] { --gomix-syntax-indent-spaces: 18; }
+.gomix-syntax__line[data-indent-spaces="19"] { --gomix-syntax-indent-spaces: 19; }
+.gomix-syntax__line[data-indent-spaces="20"] { --gomix-syntax-indent-spaces: 20; }
+.gomix-syntax__line[data-indent-spaces="21"] { --gomix-syntax-indent-spaces: 21; }
+.gomix-syntax__line[data-indent-spaces="22"] { --gomix-syntax-indent-spaces: 22; }
+.gomix-syntax__line[data-indent-spaces="23"] { --gomix-syntax-indent-spaces: 23; }
+.gomix-syntax__line[data-indent-spaces="24"] { --gomix-syntax-indent-spaces: 24; }
 
 .gomix-syntax__line {
   display: block;
