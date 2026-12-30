@@ -73,7 +73,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		}
 	}
 	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, want := range []string{".gomix-accordion__trigger", `[data-variant="enclosed"]`, "rotate"} {
+	for _, want := range []string{".gomix-accordion__trigger", `[data-variant="enclosed"]`, "scale:"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
