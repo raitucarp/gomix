@@ -1,12 +1,12 @@
-package editable
+package inline_edit
 
 // PreviewComponent shows the saved text while it is not being edited.
 type PreviewComponent struct {
 	element *HtmlElement
 }
 
-// Preview renders the text the editable shows until it is edited. The
-// editable fills it with its value, or its placeholder.
+// Preview renders the text the inline edit shows until it is edited. The
+// inline edit fills it with its value, or its placeholder.
 func Preview() *PreviewComponent {
 	element := Span().Element()
 	recipe.Part(element, partPreview)

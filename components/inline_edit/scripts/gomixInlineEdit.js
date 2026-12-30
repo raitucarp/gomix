@@ -2,14 +2,14 @@
 // text (or the placeholder); activating it (by focus, click or double
 // click, or with the edit button) shows the field. Enter saves, Escape
 // discards, and leaving the field saves unless focus moves to the
-// editable's own buttons. The field keeps the saved text, so it submits
+// inline edit's own buttons. The field keeps the saved text, so it submits
 // with the form.
 //
-// Put x-data="gomixEditable({...})" on the root and x-bind="<part>" on the
+// Put x-data="gomixInlineEdit({...})" on the root and x-bind="<part>" on the
 // preview, the field and the buttons. The preview and the buttons carry the
 // hidden attribute until this script runs; the field shows without it.
-// The root dispatches "editable-submit" and "editable-cancel".
-function gomixEditable(options) {
+// The root dispatches "inline-edit-submit" and "inline-edit-cancel".
+function gomixInlineEdit(options) {
   const o = Object.assign({ activation: "focus", submit: "both", placeholder: "", editing: false }, options || {});
   const submitsOn = (event) => o.submit === "both" || o.submit === event;
 
@@ -48,7 +48,7 @@ function gomixEditable(options) {
       if (!this.editing) return;
       this.value = this.draft;
       this.editing = false;
-      this.$root.dispatchEvent(new CustomEvent("editable-submit", { detail: { value: this.value }, bubbles: true }));
+      this.$root.dispatchEvent(new CustomEvent("inline-edit-submit", { detail: { value: this.value }, bubbles: true }));
       this.refocus();
     },
 
@@ -56,7 +56,7 @@ function gomixEditable(options) {
       if (!this.editing) return;
       this.draft = this.value;
       this.editing = false;
-      this.$root.dispatchEvent(new CustomEvent("editable-cancel", { detail: { value: this.value }, bubbles: true }));
+      this.$root.dispatchEvent(new CustomEvent("inline-edit-cancel", { detail: { value: this.value }, bubbles: true }));
       this.refocus();
     },
 
@@ -124,4 +124,4 @@ function gomixEditable(options) {
   };
 }
 
-document.addEventListener("alpine:init", () => Alpine.data("gomixEditable", gomixEditable));
+document.addEventListener("alpine:init", () => Alpine.data("gomixInlineEdit", gomixInlineEdit));

@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 // hiddenWhileHidden keeps a part with the hidden attribute out of view,
 // though the recipe gives it a display.
@@ -30,8 +30,8 @@ var triggerLook = []ApplyProp{
 	hiddenWhileHidden,
 }
 
-// recipe is the editable's default look.
-var recipe = NewRecipe("editable",
+// recipe is the inline edit's default look.
+var recipe = NewRecipe("inline-edit",
 	RecipeBase(
 		RootStyle(Flex(), ItemsCenter(), Gap(2), WFull()),
 		PartStyle(partPreview,

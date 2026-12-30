@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 import "strings"
 

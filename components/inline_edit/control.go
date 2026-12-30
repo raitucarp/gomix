@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 // ControlComponent groups the edit, submit and cancel buttons.
 type ControlComponent struct {

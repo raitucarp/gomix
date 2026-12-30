@@ -1,4 +1,4 @@
-package editable
+package inline_edit
 
 // Activation is what starts editing from the preview.
 type Activation string
