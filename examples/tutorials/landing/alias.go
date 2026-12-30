@@ -87,7 +87,7 @@ import (
 	qr_code "github.com/raitucarp/gomix/components/qr_code"
 	radio "github.com/raitucarp/gomix/components/radio"
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
-	radiomark "github.com/raitucarp/gomix/components/radiomark"
+	radio_indicator "github.com/raitucarp/gomix/components/radio_indicator"
 	rating "github.com/raitucarp/gomix/components/rating"
 	scroll_area "github.com/raitucarp/gomix/components/scroll_area"
 	segmented_control "github.com/raitucarp/gomix/components/segmented_control"
@@ -549,9 +549,9 @@ type (
 	RadioCardRootComponent             = radio_card.RootComponent
 	RadioCardSize                      = radio_card.Size
 	RadioCardVariant                   = radio_card.Variant
-	RadiomarkRootComponent             = radiomark.RootComponent
-	RadiomarkSize                      = radiomark.Size
-	RadiomarkVariant                   = radiomark.Variant
+	RadioIndicatorRootComponent        = radio_indicator.RootComponent
+	RadioIndicatorSize                 = radio_indicator.Size
+	RadioIndicatorVariant              = radio_indicator.Variant
 	RatingRootComponent                = rating.RootComponent
 	RatingSize                         = rating.Size
 	ScrollAreaAxis                     = scroll_area.Axis
@@ -1740,18 +1740,18 @@ const (
 	RadioCardSolid                                  = radio_card.Solid
 	RadioCardSubtle                                 = radio_card.Subtle
 	RadioCardSurface                                = radio_card.Surface
-	RadiomarkInverted                               = radiomark.Inverted
-	RadiomarkOutline                                = radiomark.Outline
-	RadiomarkSizeExtraSmall                         = radiomark.SizeExtraSmall
-	RadiomarkSizeLarge                              = radiomark.SizeLarge
-	RadiomarkSizeLg                                 = radiomark.SizeLg
-	RadiomarkSizeMd                                 = radiomark.SizeMd
-	RadiomarkSizeMedium                             = radiomark.SizeMedium
-	RadiomarkSizeSm                                 = radiomark.SizeSm
-	RadiomarkSizeSmall                              = radiomark.SizeSmall
-	RadiomarkSizeXs                                 = radiomark.SizeXs
-	RadiomarkSolid                                  = radiomark.Solid
-	RadiomarkSubtle                                 = radiomark.Subtle
+	RadioIndicatorInverted                          = radio_indicator.Inverted
+	RadioIndicatorOutline                           = radio_indicator.Outline
+	RadioIndicatorSizeExtraSmall                    = radio_indicator.SizeExtraSmall
+	RadioIndicatorSizeLarge                         = radio_indicator.SizeLarge
+	RadioIndicatorSizeLg                            = radio_indicator.SizeLg
+	RadioIndicatorSizeMd                            = radio_indicator.SizeMd
+	RadioIndicatorSizeMedium                        = radio_indicator.SizeMedium
+	RadioIndicatorSizeSm                            = radio_indicator.SizeSm
+	RadioIndicatorSizeSmall                         = radio_indicator.SizeSmall
+	RadioIndicatorSizeXs                            = radio_indicator.SizeXs
+	RadioIndicatorSolid                             = radio_indicator.Solid
+	RadioIndicatorSubtle                            = radio_indicator.Subtle
 	RatingSizeExtraSmall                            = rating.SizeExtraSmall
 	RatingSizeLarge                                 = rating.SizeLarge
 	RatingSizeLg                                    = rating.SizeLg
@@ -2922,7 +2922,7 @@ var (
 	RadioCardDescription              = radio_card.Description
 	RadioCardGroup                    = radio_card.Group
 	RadioCardLabel                    = radio_card.Label
-	Radiomark                         = radiomark.Root
+	RadioIndicator                    = radio_indicator.Root
 	Rating                            = rating.Root
 	ScrollArea                        = scroll_area.Root
 	SegmentedControl                  = segmented_control.Root
