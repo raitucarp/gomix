@@ -1,4 +1,4 @@
-package link_overlay
+package stretched_link
 
 import (
 	"strings"
@@ -12,9 +12,9 @@ func card() *BoxComponent {
 	)
 }
 
-func TestTheOverlayIsARealLinkInsideItsBox(t *testing.T) {
+func TestTheStretchedLinkIsARealLinkInsideItsBox(t *testing.T) {
 	html := card().Element().Render()
-	for _, want := range []string{`class="gomix-link-overlay__box"`, `data-part="box"`, `<a class="gomix-link-overlay"`, `href="/blog/release"`} {
+	for _, want := range []string{`class="gomix-stretched-link__box"`, `data-part="box"`, `<a class="gomix-stretched-link"`, `href="/blog/release"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("card lacks %s:\n%s", want, html)
 		}
@@ -27,15 +27,15 @@ func TestTheOverlayIsARealLinkInsideItsBox(t *testing.T) {
 func TestExternalOpensSafelyInANewTab(t *testing.T) {
 	html := Root(Text("Docs")).External().Element().Render()
 	if !strings.Contains(html, `target="_blank"`) || !strings.Contains(html, `rel="noopener noreferrer"`) {
-		t.Errorf("external overlay is unsafe:\n%s", html)
+		t.Errorf("external stretched link is unsafe:\n%s", html)
 	}
 }
 
 func TestRecipeStretchesTheLinkAndLiftsOtherControls(t *testing.T) {
 	checkRecipeCSS(t,
-		`.gomix-link-overlay::before{content:"";cursor:pointer;inset:calc(var(--spacing) * 0);position:absolute;z-index:0}`,
-		".gomix-link-overlay__box{position:relative}",
-		`.gomix-link-overlay__box *:is(a[href]:not(.gomix-link-overlay)`,
-		".gomix-link-overlay__box:has(.gomix-link-overlay:focus-visible)",
+		`.gomix-stretched-link::before{content:"";cursor:pointer;inset:calc(var(--spacing) * 0);position:absolute;z-index:0}`,
+		".gomix-stretched-link__box{position:relative}",
+		`.gomix-stretched-link__box *:is(a[href]:not(.gomix-stretched-link)`,
+		".gomix-stretched-link__box:has(.gomix-stretched-link:focus-visible)",
 	)
 }

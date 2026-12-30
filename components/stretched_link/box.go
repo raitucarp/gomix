@@ -1,12 +1,12 @@
-package link_overlay
+package stretched_link
 
-// BoxComponent is the area a link overlay makes clickable, such as a card.
+// BoxComponent is the area a stretched link makes clickable, such as a card.
 type BoxComponent struct {
 	element *HtmlElement
 }
 
 // Box renders the clickable area holding children, one of which contains
-// the overlay link.
+// the stretched link.
 func Box(children ...IsComponent) *BoxComponent {
 	element := Div().Element()
 	recipe.Part(element, partBox)

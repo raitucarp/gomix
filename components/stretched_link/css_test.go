@@ -1,4 +1,4 @@
-package link_overlay
+package stretched_link
 
 import (
 	"regexp"
