@@ -15,6 +15,8 @@ var recipe = NewRecipe("native-select",
 		PartStyle(partIndicator,
 			Absolute(), InsetY(0), MyAuto(), Z(1), PointerEventsNone(), TextColor(TokenInkSoft),
 		),
+		PartStyle(partOption, BgColor(TokenSurfaceCard), TextColor(TokenInk), Disabled(TextColor(TokenInkFaint))),
+		PartStyle(partOptionGroup, BgColor(TokenSurfaceCard), TextColor(TokenInkSoft)),
 	),
 
 	// Sizes come before variants, so a variant's padding wins.
