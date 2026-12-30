@@ -1,6 +1,6 @@
-package radiomark
+package radio_indicator
 
-// Size is a radiomark size.
+// Size is a radio indicator size.
 type Size string
 
 const (
