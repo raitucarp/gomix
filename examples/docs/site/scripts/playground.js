@@ -1,6 +1,8 @@
 // Plays with a component: each select of a playground sets its attribute
 // on the component on the stage, and on the parts that carry it, and the
 // code beneath shows the methods of every choice that is not the default.
+// A rendered playground instead swaps in the version of the component
+// rendered ahead for the chosen values, kept in a template.
 (() => {
   const start = () => {
     const methodSpans = (methods) =>
@@ -18,7 +20,9 @@
       });
 
     for (const playground of document.querySelectorAll("[data-playground]")) {
-      const component = playground.querySelector("[data-playground-stage]")?.firstElementChild;
+      const stage = playground.querySelector("[data-playground-stage]");
+      const component = stage?.firstElementChild;
+      const rendered = playground.hasAttribute("data-playground-rendered");
       const lines = playground.querySelectorAll(".gomix-highlight__line");
       const lastLine = lines[lines.length - 1];
       const clipboard = playground.querySelector("[data-scope=clipboard][data-part=root]");
@@ -34,7 +38,21 @@
       const chain = document.createElement("span");
       lastLine.insertBefore(chain, lastLine.lastChild);
 
+      const swap = () => {
+        const key = selects.map((select) => select.value).join("|");
+        const version = [...playground.querySelectorAll("template[data-playground-combination]")].find(
+          (template) => template.dataset.playgroundCombination === key,
+        );
+        if (version) {
+          stage.replaceChildren(version.content.cloneNode(true));
+        }
+      };
+
       const apply = (select) => {
+        if (rendered) {
+          swap();
+          return;
+        }
         const attribute = select.dataset.playgroundAxis;
         const carriers = [component, ...component.querySelectorAll(`[${attribute}]`)];
         for (const element of carriers) {
