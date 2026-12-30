@@ -16,6 +16,7 @@ var guidePageIcons = map[LocationPath]func() IsComponent{
 	"/guides/aliases-and-shortcuts": func() IsComponent { return LuKeyboard() },
 	"/guides/static-generation":     func() IsComponent { return LuServer() },
 	"/guides/typed-routes":          func() IsComponent { return LuSignpost() },
+	"/guides/control-flow":          func() IsComponent { return LuSplit() },
 	"/guides/your-own-component":    func() IsComponent { return LuPuzzle() },
 	"/guides/icons":                 func() IsComponent { return LuShapes() },
 	"/guides/fonts":                 func() IsComponent { return LuTypeOutline() },
