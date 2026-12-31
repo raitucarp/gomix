@@ -1,0 +1,20 @@
+func frame(page IsComponent) IsComponent {
+	return Stack(
+		page,
+		Wrap(
+			Link(Text("Privacy policy")).Href("/privacy/"),
+			Analytics(Button(Text("Privacy choices")).VariantPlain()).OpensConsentBanner(),
+		).Gap(4),
+		AnalyticsConsentBanner(
+			Text("Count this visit?"),
+			Text("We count visits with Google Analytics to learn which pages help. Read the privacy policy for more."),
+		).Answers(Text("Allow"), Text("Refuse")),
+	)
+}
+
+// Wait for consent with a cookieless provider too, for a strict reading
+// of the European rules, and respect Do Not Track as well.
+AnalyticsAddon(
+	AnalyticsPlausible("https://plausible.io/js/pa-XXXXXXXX.js").AfterConsent(),
+	AnalyticsRespectDoNotTrack(),
+)

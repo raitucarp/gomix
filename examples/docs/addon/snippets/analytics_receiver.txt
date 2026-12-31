@@ -1,0 +1,11 @@
+http.Handle("/analytics/hit", AnalyticsReceiver(func(request *http.Request, hit AnalyticsHit) {
+	// hit.Kind, hit.Path, hit.Event, hit.Properties, hit.Referrer,
+	// hit.Campaign, hit.Language, hit.ScreenWidth, hit.Received
+	visits.Add(hit)
+}))
+
+// Read the visitor's answer to the banner, such as to leave out an
+// embedded video that sets cookies.
+if AnalyticsConsentOf(request) == AnalyticsConsentGranted {
+	// ...
+}

@@ -1,0 +1,12 @@
+const SpringNewsletter AnalyticsSource = "spring-newsletter"
+
+spring := AnalyticsCampaign{Source: SpringNewsletter, Medium: AnalyticsMediumEmail, Name: "spring-sale"}
+spring.Link("https://example.com/shop/")
+// https://example.com/shop/?utm_campaign=spring-sale&utm_medium=email&utm_source=spring-newsletter
+
+// On the server: greet readers of the newsletter.
+func shop(writer http.ResponseWriter, request *http.Request) {
+	if AnalyticsCampaignOf(request).Source == SpringNewsletter {
+		// ...
+	}
+}

@@ -1,0 +1,7 @@
+Web(
+	AnalyticsAddon(
+		AnalyticsPlausible("https://plausible.io/js/pa-XXXXXXXX.js").OutboundLinks().FileDownloads(),
+		GoogleAnalytics("G-XXXXXXXXXX"),
+	),
+	PageAt("/", PageComponent(home)),
+)

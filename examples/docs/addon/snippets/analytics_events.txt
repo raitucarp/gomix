@@ -1,0 +1,8 @@
+// Name your own events and details once.
+const (
+	JoinedWaitlist AnalyticsEventName    = "joined_waitlist"
+	Plan           AnalyticsPropertyName = "plan"
+)
+
+Analytics(Button(Text("Start free trial"))).EventSignUp().Property(Plan, "team")
+Analytics(Form(...)).Event(JoinedWaitlist)

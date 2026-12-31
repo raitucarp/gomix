@@ -25,7 +25,7 @@
 //
 // Analytics marks what counts as an event, for every provider at once:
 //
-//	Analytics(Button(Text("Start free trial"))).Event(EventSignUp).Property(Plan, "team")
+//	Analytics(Button(Text("Start free trial"))).EventSignUp()
 //
 // Campaign writes and reads the UTM parameters of campaign links, and
 // Receiver reads what Beacon sends.
