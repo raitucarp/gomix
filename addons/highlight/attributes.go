@@ -22,4 +22,9 @@ const (
 	transparentAttribute = "data-transparent"
 	// wrapAttribute breaks long lines instead of scrolling sideways.
 	wrapAttribute = "data-wrap"
+	// emphasizeAttribute lists the words to set in bold, separated by
+	// spaces: the first token of each.
+	emphasizeAttribute = "data-emphasize"
+	// emphasisClass marks an emphasized token.
+	emphasisClass = "gomix-syntax__emphasis"
 )

@@ -31,6 +31,10 @@ func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
 	}
 	used := map[chroma.TokenType]bool{}
 	wraps := hasAttribute(b.pre, wrapAttribute)
+	emphasized := map[string]bool{}
+	for word := range strings.FieldsSeq(attribute(b.pre, emphasizeAttribute)) {
+		emphasized[word] = true
+	}
 	for index, line := range lines {
 		lineSpan := span(lineClass)
 		if wraps {
@@ -40,13 +44,19 @@ func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
 			lineSpan.Attr = append(lineSpan.Attr, html.Attribute{Key: highlightedAttribute})
 		}
 		for _, s := range line {
+			text := &html.Node{Type: html.TextNode, Data: s.text}
+			if emphasized[s.text] {
+				// Only the first token of each word.
+				delete(emphasized, s.text)
+				text = emphasis(text)
+			}
 			if s.tokenType == chroma.Text || s.tokenType == chroma.TextWhitespace {
-				lineSpan.AppendChild(&html.Node{Type: html.TextNode, Data: s.text})
+				lineSpan.AppendChild(text)
 				continue
 			}
 			used[s.tokenType] = true
 			token := span(tokenClass(s.tokenType))
-			token.AppendChild(&html.Node{Type: html.TextNode, Data: s.text})
+			token.AppendChild(text)
 			lineSpan.AppendChild(token)
 		}
 		// Each line ends with a newline, so copied code keeps its lines.
@@ -60,6 +70,18 @@ func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
 			}
 		}
 	}
+}
+
+// emphasis sets text in a <strong> with the emphasis class.
+func emphasis(text *html.Node) *html.Node {
+	strong := &html.Node{
+		Type:     html.ElementNode,
+		Data:     "strong",
+		DataAtom: atom.Strong,
+		Attr:     []html.Attribute{{Key: "class", Val: emphasisClass}},
+	}
+	strong.AppendChild(text)
+	return strong
 }
 
 // span makes a <span> with a class.

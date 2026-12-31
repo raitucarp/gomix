@@ -108,3 +108,9 @@
   color: var(--gomix-syntax-line-number);
   user-select: none;
 }
+
+/* The name a block emphasizes, as the one a declaration declares, keeps
+   its token's colour and stands out by its weight. */
+.gomix-syntax__emphasis {
+  font-weight: 700;
+}

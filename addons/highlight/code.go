@@ -64,6 +64,14 @@ func (block *CodeComponent) Wrap() *CodeComponent {
 	return block
 }
 
+// Emphasize sets the first token of each word in bold, as the name a
+// declaration declares, so the eye finds it in a long signature. A word
+// matches a whole token, such as an identifier, never part of one.
+func (block *CodeComponent) Emphasize(words ...string) *CodeComponent {
+	block.pre.AddAttribute(emphasizeAttribute, strings.Join(words, " "))
+	return block
+}
+
 // Element returns the <pre>.
 func (block *CodeComponent) Element() *element.HtmlElement { return block.pre }
 
