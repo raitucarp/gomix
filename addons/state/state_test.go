@@ -3,6 +3,7 @@ package state
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -156,6 +157,9 @@ func TestValuesAreHyperscriptExpressions(t *testing.T) {
 	expect(t, count.Value().IsGreaterThan(hyperscript.Number(3)).HyperscriptExpression(), c+" > 3")
 }
 
+// sharedScript is the address of a shared script a page links.
+var sharedScript = regexp.MustCompile(`src="?(/public/js/[^"> ]+)`)
+
 // The addon loads hyperscript once, even when hyperscript is added too,
 // and the script that starts swapped content.
 func TestAddonLoadsHyperscriptOnce(t *testing.T) {
@@ -181,7 +185,16 @@ func TestAddonLoadsHyperscriptOnce(t *testing.T) {
 			if got := strings.Count(string(page), "_hyperscript.min.js"); got != 1 {
 				t.Errorf("hyperscript loaded %d times", got)
 			}
-			if got := strings.Count(string(page), "gomix:navigated"); got != 1 {
+			// The page's own scripts are shared files it links.
+			runs := string(page)
+			for _, match := range sharedScript.FindAllStringSubmatch(string(page), -1) {
+				script, err := os.ReadFile(filepath.Join(directory, filepath.FromSlash(match[1])))
+				if err != nil {
+					t.Fatal(err)
+				}
+				runs += string(script)
+			}
+			if got := strings.Count(runs, "gomix:navigated"); got != 1 {
 				t.Errorf("the swap script is on the page %d times", got)
 			}
 		})

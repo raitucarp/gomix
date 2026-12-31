@@ -10,12 +10,13 @@ func init() {
 			Demonstrate("Placements", drawerPlacements),
 			Demonstrate("Sizes", drawerSizes),
 			Demonstrate("Kept open on outside clicks", persistentDrawer),
+			Demonstrate("Docked beside the page", dockedDrawer),
 		},
 		Parts: []AnatomyPart{
 			Anatomy("Drawer", "div", "Holds the trigger and the drawer, and the drawer's options."),
-			Anatomy("DrawerTrigger", "button", "Opens the drawer with the show-modal command."),
+			Anatomy("DrawerTrigger", "button", "Opens the drawer with the show-modal command, or a docked drawer with toggle-popover. Opens places one anywhere on the page."),
 			Anatomy("DrawerBackdrop", "(none)", "Dims the page behind the drawer through its ::backdrop."),
-			Anatomy("DrawerContent", "dialog", "The dialog element on the edge, holding the panel."),
+			Anatomy("DrawerContent", "dialog", "The dialog element on the edge, holding the panel; a popover in a docked drawer."),
 			Anatomy("DrawerHeader", "div", "Holds the title and description."),
 			Anatomy("DrawerTitle", "h2", "Names the drawer."),
 			Anatomy("DrawerDescription", "p", "Describes the drawer."),
@@ -33,6 +34,7 @@ func init() {
 			"A drawer is a modal dialog element placed on an edge, so it traps focus and returns it like a dialog.",
 			"Start and end follow the writing direction: in right-to-left pages the start drawer opens on the right.",
 			"The title labels the drawer and the description describes it.",
+			"A docked drawer holds navigation, so on narrow screens it opens as a popover rather than a modal window: Escape and an outside click close it, and Tab moves from its trigger into it and on through the page. From its breakpoint up it is part of the page, and its trigger hides.",
 		},
 	})
 }
@@ -87,6 +89,25 @@ func persistentDrawer() IsComponent {
 			DrawerCloseTrigger(),
 		),
 	).PreventLightDismiss()
+}
+
+func dockedDrawer() IsComponent {
+	contents := Drawer("guide-contents",
+		DrawerBackdrop(),
+		DrawerContent(
+			DrawerHeader(DrawerTitle(Text("Contents"))),
+			DrawerBody(Stack(
+				Link(Text("Installing")).Href("#installing"),
+				Link(Text("Your first page")).Href("#first-page"),
+				Link(Text("Deploying")).Href("#deploying"),
+			).Gap(2)),
+			DrawerCloseTrigger(),
+		),
+	).PlacementStart().Dock(DrawerDockMd)
+	return Stack(
+		DrawerTrigger(Text("Contents")).Opens(contents),
+		HStack(contents, Text("On screens 48rem wide and wider the contents stand beside this text, and the button hides; on narrower ones the button opens them over the page.")).Gap(8),
+	).Gap(3)
 }
 
 // EdgeDrawer is the drawer the placement and size examples open.

@@ -1,17 +1,9 @@
 package ui
 
 import (
-	"strings"
+	"slices"
 	"sync"
-
-	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/theme"
-	"golang.org/x/net/html"
 )
-
-func init() {
-	components.RegisterPageStyler(recipeStylesheets)
-}
 
 // stylesheets holds the extra CSS of each recipe, by recipe name.
 var stylesheets = struct {
@@ -32,17 +24,10 @@ func RecipeStylesheet(css string) RecipeOption {
 	}
 }
 
-// recipeStylesheets returns the extra CSS of the recipes a page uses.
-func recipeStylesheets(_ *theme.Theme, root *html.Node) string {
-	recipes, _, _ := used(root)
+// extraStylesheets returns the extra CSS of a recipe, which follows its
+// own rules in its stylesheet.
+func extraStylesheets(r *Recipe) []string {
 	stylesheets.RLock()
 	defer stylesheets.RUnlock()
-	var css []string
-	for _, r := range recipes {
-		css = append(css, stylesheets.css[r.name]...)
-	}
-	if len(css) == 0 {
-		return ""
-	}
-	return layer(components.LayerRecipes, strings.Join(css, "\n"))
+	return slices.Clone(stylesheets.css[r.name])
 }

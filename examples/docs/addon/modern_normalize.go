@@ -29,7 +29,7 @@ func modernNormalizePage() IsComponent {
 		Paragraph("ModernNormalizeAddon takes no arguments and records ModernNormalizeAddonName on the app, for app.IsAddonActivated."),
 		Paragraph("This site installs it for every page, alongside the components' Alpine.js."),
 		Subheading("How gomix loads it"),
-		Paragraph("ModernNormalizeAddon adds the stylesheet with ResetStylesheets. Reset stylesheets are not linked like other stylesheets: each page's CSS starts by declaring gomix's cascade layers and imports them into the first one, the reset layer."),
+		Paragraph("ModernNormalizeAddon adds the stylesheet with ResetStylesheets. Reset stylesheets are not linked like other stylesheets: each page's CSS starts by declaring gomix's cascade layers and imports them into the reset layer."),
 		CodeListing(normalizeLayersSnippet),
 		Paragraph("Rules in an earlier layer lose to rules in later layers and to unlayered rules. So the reset comes first, then the theme's tokens, then component recipes, and utility styles, which are unlayered, override all of them, whatever the order or specificity of the reset's selectors."),
 		Subheading("Another reset"),

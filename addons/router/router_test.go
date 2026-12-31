@@ -3,6 +3,7 @@ package router_test
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -13,7 +14,11 @@ import (
 	"github.com/raitucarp/gomix/element"
 )
 
-// generate builds a one-page static site with addons and returns its page.
+// sharedFile is the address of a shared file a page links.
+var sharedFile = regexp.MustCompile(`(?:src|href)="?(/public/(?:css|js)/[^"> ]+)`)
+
+// generate builds a one-page static site with addons and returns its page,
+// followed by the shared scripts and stylesheets it links, as it runs.
 func generate(t *testing.T, body func() components.IsComponent, addons ...gomix.AppParam) string {
 	t.Helper()
 	directory := t.TempDir()
@@ -28,7 +33,15 @@ func generate(t *testing.T, body func() components.IsComponent, addons ...gomix.
 	if err != nil {
 		t.Fatal(err)
 	}
-	return string(page)
+	runs := string(page)
+	for _, match := range sharedFile.FindAllStringSubmatch(string(page), -1) {
+		file, err := os.ReadFile(filepath.Join(directory, filepath.FromSlash(match[1])))
+		if err != nil {
+			t.Fatal(err)
+		}
+		runs += "\n" + string(file)
+	}
+	return runs
 }
 
 // The router comes with htmx, once, even when htmx is added as well.
@@ -84,5 +97,25 @@ func TestAddonWritesItsSettings(t *testing.T) {
 		if !strings.Contains(chosen, want) {
 			t.Errorf("want %s in %s", want, chosen)
 		}
+	}
+}
+
+// The router merges the next page's icon sprite under the id pages give
+// it, so the icons a swapped page shows keep their drawings.
+func TestRouterKnowsTheIconSprite(t *testing.T) {
+	icon := func() components.IsComponent {
+		drawing := `<svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path><circle cx="12" cy="12" r="10"></circle></svg>`
+		first, _ := element.SvgString(drawing)
+		second, _ := element.SvgString(drawing)
+		return element.Div(first, second)
+	}
+	page := generate(t, icon, router.Addon())
+	sprite := regexp.MustCompile(`<svg id="?([a-z-]+)"? hidden`).FindStringSubmatch(page)
+	if sprite == nil {
+		t.Fatalf("the page has no icon sprite:\n%s", page)
+	}
+	script := page[strings.Index(page, "gomixRouter"):]
+	if !strings.Contains(script, `"`+sprite[1]+`"`) {
+		t.Errorf("the router does not look for the sprite %q", sprite[1])
 	}
 }

@@ -8,11 +8,12 @@ package site
 func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	article := Article(pageIllustration(current.Path()), current.Content()).Element().Style(articleStyle...)
 	headings := headingsOf(article)
+	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		header(pages, current),
+		header(current, menu),
 		Router(Div(
-			sidebar(pages, current),
+			menu,
 			Router(Div(
 				Main(
 					trail(current),

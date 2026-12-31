@@ -23,7 +23,6 @@ func Glyph(name GlyphName) *RootComponent {
 func decorate(element *HtmlElement) *RootComponent {
 	recipe.Part(element, RootPart)
 	element.AddAttribute("aria-hidden", "true")
-	element.AddAttribute("focusable", "false")
 	return &RootComponent{element: element}
 }
 

@@ -271,6 +271,7 @@ func (app *Application) getMuxRouter() *mux.Router {
 		}
 	}
 
+	r.PathPrefix(sharedAssetFolder).HandlerFunc(serveSharedAsset)
 	app.routeAssets(r)
 
 	r.HandleFunc("/favicon.ico", app.favicon)
@@ -339,6 +340,8 @@ func (app *Application) generateSSG() {
 			break
 		}
 	}
+
+	writeSharedAssets(app.static)
 
 	log.Println("Static site generation completed.")
 }

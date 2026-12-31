@@ -7,14 +7,19 @@ import "strconv"
 // scroll to appear, and nothing moves on its own.
 func landing(*Page) IsComponent {
 	pages := Pages()
+	current := DocumentationPage{SourceFile: "site/landing.go"}
+	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		header(pages, DocumentationPage{SourceFile: "site/landing.go"}),
-		Router(Main(
-			landingHero(),
-			landingProofs(),
-			landingStarts(),
-		).Element().Id(mainContentId)).Outlet(pageOutlet),
+		header(current, menu),
+		Router(Div(
+			menu,
+			Main(
+				landingHero(),
+				landingProofs(),
+				landingStarts(),
+			).Element().Id(mainContentId),
+		)).Outlet(pageOutlet),
 		footer(pages),
 	)
 }

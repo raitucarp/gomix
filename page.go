@@ -3,6 +3,7 @@ package gomix
 import (
 	"io"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/gorilla/mux"
@@ -276,7 +277,16 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		head = append(head, element.Link().Href(stylesheet).Rel("stylesheet"))
 	}
 
-	head = append(head, element.Style(page.stylesheet(theLayout)))
+	for _, address := range page.sharedStylesheets(theLayout) {
+		head = append(head, element.Link().Href(address).Rel("stylesheet"))
+	}
+	if own := page.ownStylesheet(theLayout); strings.TrimSpace(own) != "" {
+		head = append(head, element.Style(own))
+	}
+	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
+		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
+	}
+	shareRepeatedIcons(theLayout.Element().GetNode())
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {
@@ -288,10 +298,10 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		}
 	}
 
-	for _, s := range page.scripts {
-		if s.kind == scriptRaw {
-			head = append(head, element.Script().Content(s.data))
-		}
+	// The scripts the app adds are files every page running them shares,
+	// loaded where they were written, so they run as they did inline.
+	for _, contents := range joinScripts(page.scripts) {
+		head = append(head, element.Script().Src(share(scriptAsset, contents)))
 	}
 
 	document := element.Html(

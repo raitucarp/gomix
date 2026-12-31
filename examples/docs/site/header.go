@@ -7,16 +7,16 @@ package site
 // scrolls under it never shows through its links. The router leaves the
 // bar in place between pages, swapping only the Code drawer, which shows
 // each page's own source, and the menu's list of pages.
-func header(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	return searchingHeader(pages, current, searchModal())
+func header(current DocumentationPage, menu *DrawerRootComponent) IsComponent {
+	return searchingHeader(current, menu, searchModal())
 }
 
 // searchingHeader is header around a search the page made, for a page
 // that opens the same search from a trigger of its own.
-func searchingHeader(pages []DocumentationPage, current DocumentationPage, search *CommandModalComponent) IsComponent {
+func searchingHeader(current DocumentationPage, menu *DrawerRootComponent, search *CommandModalComponent) IsComponent {
 	return Header(
 		Div(
-			Div(mobileNavigation(pages, current), brand()).Element().Style(headerStartStyle...),
+			Div(menuButton(menu), brand()).Element().Style(headerStartStyle...),
 			primaryNavigation(current.Section),
 			Div(searchTrigger(search), Router(pageSource(current.SourceFile)).Outlet("source"), colorSchemeToggle(), sourceLink()).Element().Style(headerEndStyle...),
 		).Element().Style(headerInnerStyle...),

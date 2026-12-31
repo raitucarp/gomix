@@ -164,6 +164,7 @@ type (
 	MatchCase[Value comparable]        = components.MatchCase[Value]
 	MatchComponent[Value comparable]   = components.MatchComponent[Value]
 	PageStyler                         = components.PageStyler
+	PageStylesheets                    = components.PageStylesheets
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
 	AccordionRootComponent             = accordion.RootComponent
@@ -336,6 +337,7 @@ type (
 	DrawerCloseTriggerComponent        = drawer.CloseTriggerComponent
 	DrawerContentComponent             = drawer.ContentComponent
 	DrawerDescriptionComponent         = drawer.DescriptionComponent
+	DrawerDock                         = drawer.Dock
 	DrawerFooterComponent              = drawer.FooterComponent
 	DrawerHeaderComponent              = drawer.HeaderComponent
 	DrawerPlacement                    = drawer.Placement
@@ -828,6 +830,7 @@ const (
 	SocketScope                                     = gomix.SocketScope
 	WebScope                                        = gomix.WebScope
 	LayerOrder                                      = components.LayerOrder
+	LayerPaint                                      = components.LayerPaint
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
@@ -1220,6 +1223,11 @@ const (
 	DownloadButtonSolid                             = download_button.Solid
 	DownloadButtonSubtle                            = download_button.Subtle
 	DownloadButtonSurface                           = download_button.Surface
+	DrawerDock2xl                                   = drawer.Dock2xl
+	DrawerDockLg                                    = drawer.DockLg
+	DrawerDockMd                                    = drawer.DockMd
+	DrawerDockSm                                    = drawer.DockSm
+	DrawerDockXl                                    = drawer.DockXl
 	DrawerPlacementBottom                           = drawer.PlacementBottom
 	DrawerPlacementEnd                              = drawer.PlacementEnd
 	DrawerPlacementStart                            = drawer.PlacementStart
@@ -3472,8 +3480,10 @@ var (
 	If                                   = components.If
 	IfElse                               = components.IfElse
 	PageStyles                           = components.PageStyles
+	PageStylesheetsOf                    = components.PageStylesheetsOf
 	PrependToPage                        = components.PrependToPage
 	RegisterPageStyler                   = components.RegisterPageStyler
+	RegisterPageStylesheets              = components.RegisterPageStylesheets
 	Render                               = components.Render
 	Repeat                               = components.Repeat
 	StylesOnly                           = components.StylesOnly

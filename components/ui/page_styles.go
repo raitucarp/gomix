@@ -11,33 +11,34 @@ import (
 )
 
 func init() {
-	components.RegisterPageStyler(pageStyles)
+	components.RegisterPageStylesheets(pageStylesheets)
 }
 
-// pageStyles prepares a page tree for rendering and returns the stylesheet
-// for what it uses: the semantic tokens, the palettes it selects and the
-// recipes of the parts it contains. Variant attributes are copied from each
-// component's root to its parts. It returns "" for a page that uses no
+// pageStylesheets prepares a page tree for rendering and returns the
+// stylesheets for what it uses: the semantic tokens and the palettes it
+// selects, then one for each recipe of the parts it contains, holding the
+// recipe's rules and its extra stylesheets. Pages using the same recipe
+// share its stylesheet. Variant attributes are copied from each
+// component's root to its parts. It returns none for a page that uses no
 // recipe, palette or token, which then renders exactly as before.
 //
-// The result uses the layers declared by components.LayerOrder. Importing
-// this package registers pageStyles with every page.
-func pageStyles(t *theme.Theme, root *html.Node) string {
+// The stylesheets use the layers declared by components.LayerOrder.
+// Importing this package registers pageStylesheets with every page.
+func pageStylesheets(t *theme.Theme, root *html.Node) []string {
 	recipes, palettes, tokens := used(root)
 	if len(recipes) == 0 && len(palettes) == 0 && !tokens {
-		return ""
+		return nil
 	}
 	propagateVariants(root)
 
-	css := []string{layer(components.LayerTokens, tokensCSS(palettes))}
-	var rules []string
+	stylesheets := []string{layer(components.LayerTokens, tokensCSS(palettes))}
 	for _, r := range recipes {
-		rules = append(rules, r.CSS(t)...)
+		rules := append(r.CSS(t), extraStylesheets(r)...)
+		if len(rules) > 0 {
+			stylesheets = append(stylesheets, layer(components.LayerRecipes, strings.Join(rules, "\n")))
+		}
 	}
-	if len(rules) > 0 {
-		css = append(css, layer(components.LayerRecipes, strings.Join(rules, "\n")))
-	}
-	return strings.Join(css, "\n")
+	return stylesheets
 }
 
 // used collects the recipes and palettes referenced in the tree, sorted by

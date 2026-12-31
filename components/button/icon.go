@@ -24,6 +24,5 @@ func decorative(icon IsComponent) IsComponent {
 		recipe.Part(element, partIcon)
 	}
 	element.Aria("hidden", "true")
-	element.AddAttribute("focusable", "false")
 	return icon
 }

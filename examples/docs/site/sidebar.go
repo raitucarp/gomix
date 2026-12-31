@@ -1,7 +1,8 @@
 package site
 
 // sidebar lists the pages of the current section, gathered under their
-// groups, beside the page on wide screens.
+// groups: beside the page on wide screens, and in the site's menu on small
+// ones.
 func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 	return Aside(
 		Div(
@@ -63,8 +64,10 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 }
 
 var (
-	sidebarStyle          = []ApplyProp{Hidden(), Lg(Block()), W(60), FlexNone()}
-	sidebarScrollStyle    = []ApplyProp{Sticky(), Top(16), MaxHScreen(), OverflowYAuto(), Py(10), Pr(2), Pb(24)}
+	// In the drawer of small screens the sidebar fills the drawer, which
+	// scrolls; beside the page it keeps its width and scrolls on its own.
+	sidebarStyle          = []ApplyProp{Lg(W(60), FlexNone())}
+	sidebarScrollStyle    = []ApplyProp{Lg(Sticky(), Top(16), MaxHScreen(), OverflowYAuto(), Py(10), Pr(2), Pb(24))}
 	sidebarTitleStyle     = []ApplyProp{CssFlex(), ItemsCenter(), Gap(2.5), Px(2), TextSm(), FontSemibold(), TextColor(TokenInk), Mb(3)}
 	sidebarTitleIconStyle = []ApplyProp{
 		CssFlex(), ItemsCenter(), JustifyCenter(), W(7), H(7), RoundedLg(), TextColor(TokenPaletteOnFill), BgColor(TokenPaletteFill),

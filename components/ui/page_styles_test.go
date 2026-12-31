@@ -8,6 +8,7 @@ import (
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
+	"golang.org/x/net/html"
 )
 
 var accordion = NewRecipe("test-accordion",
@@ -125,5 +126,28 @@ func TestPropagatedVariantsFollowTheRecipeKeyOrder(t *testing.T) {
 		if got := item.Render(); got != want {
 			t.Fatalf("item = %s\nwant   %s", got, want)
 		}
+	}
+}
+
+// pageStyles joins the stylesheets of a page, as one stylesheet.
+func pageStyles(t *theme.Theme, root *html.Node) string {
+	return strings.Join(pageStylesheets(t, root), "\n")
+}
+
+// badge is a second recipe with rules of its own.
+var badge = NewRecipe("test-badge", RecipeBase(PartStyle(RootPart, color("badge"))))
+
+// Each recipe a page uses has a stylesheet of its own, after the tokens,
+// and a recipe without rules has none.
+func TestEachRecipeHasItsOwnStylesheet(t *testing.T) {
+	outer, _ := instance("")
+	inner := badge.Part(element.Div().Element(), RootPart)
+	page := element.Div().Element()
+	page.Children(outer, inner)
+	stylesheets := pageStylesheets(theme.Default, page.GetNode())
+	if len(stylesheets) != 3 || !strings.HasPrefix(stylesheets[0], "@layer gomix.tokens{") ||
+		!strings.Contains(stylesheets[1], ".gomix-test-accordion__item{") || strings.Contains(stylesheets[1], "test-badge") ||
+		!strings.Contains(stylesheets[2], ".gomix-test-badge{") {
+		t.Errorf("stylesheets %q, want the tokens, then the accordion's, then the badge's", stylesheets)
 	}
 }

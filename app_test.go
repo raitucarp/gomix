@@ -182,10 +182,10 @@ func TestWeb_OpenPropsThemeRenders(t *testing.T) {
 		PageAt("/"),
 	))
 
-	body := get(t, app.getMuxRouter(), "/").Body.String()
+	css := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
 
 	for _, want := range []string{"--gray-5:", "@keyframes fade-in", "prefers-color-scheme:dark", "@supports"} {
-		if !strings.Contains(body, want) {
+		if !strings.Contains(css, want) {
 			t.Errorf("rendered page missing %q", want)
 		}
 	}
