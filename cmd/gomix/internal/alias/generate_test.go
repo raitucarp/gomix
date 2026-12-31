@@ -1,13 +1,19 @@
 package alias
 
 import (
+	"bytes"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
 	"testing"
 )
+
+// goProblemMatcher is the pattern actions/setup-go reads as an error in a Go
+// file: a path ending in .go, a colon, an optional line and column, a space.
+var goProblemMatcher = regexp.MustCompile(`(?m)^\s*(.+\.go):(?:(\d+):(\d+):)? (.*)$`)
 
 // TestGenerateCompiles generates aliases for a new module that uses gomix,
 // then compiles a program written without package qualifiers.
@@ -65,9 +71,16 @@ func main() {
 }
 `)
 
-	res, err := Write(Options{Dir: dir}, nil)
+	var log bytes.Buffer
+	res, err := Write(Options{Dir: dir}, &log)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if !strings.HasPrefix(log.String(), "wrote ") {
+		t.Errorf("no summary of what was written:\n%s", log.String())
+	}
+	if line := goProblemMatcher.FindString(log.String()); line != "" {
+		t.Errorf("CI would report this summary as an error in a Go file:\n%s", line)
 	}
 	if res.Aliases < 1000 {
 		t.Errorf("only %d aliases generated", res.Aliases)

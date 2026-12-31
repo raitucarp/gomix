@@ -57,6 +57,8 @@ Flags:
 	if err := os.WriteFile(path, source, 0o644); err != nil {
 		return err
 	}
-	fmt.Fprintf(stderr, "wrote %s: %d shortcuts\n", path, len(found))
+	// The path never comes right before a colon: CI problem matchers read
+	// "file.go: message" as an error in that file.
+	fmt.Fprintf(stderr, "wrote %d shortcuts to %s\n", len(found), path)
 	return nil
 }

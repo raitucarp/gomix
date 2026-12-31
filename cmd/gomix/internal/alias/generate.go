@@ -185,12 +185,15 @@ func Write(o Options, log io.Writer) (*Result, error) {
 		return nil, err
 	}
 	if log != nil {
-		fmt.Fprintf(log, "wrote %s: %d aliases", path, res.Aliases)
+		// The path never comes right before a colon: CI problem matchers
+		// read "file.go: message" as an error in that file.
+		fmt.Fprintf(log, "wrote %d aliases to %s", res.Aliases, path)
 		if len(res.Renamed) > 0 {
-			fmt.Fprintf(log, ", %d renamed to avoid conflicts", len(res.Renamed))
-		}
-		if len(res.UserNames) > 0 {
-			fmt.Fprintf(log, ", %d of them because your package declares the name", len(res.UserNames))
+			fmt.Fprintf(log, " (%d renamed to avoid conflicts", len(res.Renamed))
+			if len(res.UserNames) > 0 {
+				fmt.Fprintf(log, ", %d of them because your package declares the name", len(res.UserNames))
+			}
+			fmt.Fprint(log, ")")
 		}
 		fmt.Fprintln(log)
 		for _, q := range res.UserNames {
