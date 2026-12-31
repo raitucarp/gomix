@@ -85,6 +85,11 @@ func (machine *MachineValue[Status]) Is(state Status) hyperscript.Expression {
 	return machine.choice.Is(state)
 }
 
+// IsOneOf is true while the machine is in any of states.
+func (machine *MachineValue[Status]) IsOneOf(states ...Status) hyperscript.Expression {
+	return machine.choice.IsOneOf(states...)
+}
+
 // Cases gives each state the component shown while the machine is in it,
 // for Matches.
 func (machine *MachineValue[Status]) Cases(cases ...MatchCase[Status]) *Matching[Status] {
