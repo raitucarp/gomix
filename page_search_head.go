@@ -38,6 +38,7 @@ func (page *Page) searchHead(title string) []element.IsHeadElement {
 			element.Link().Rel(element.RelCanonical).Href(address),
 			element.Meta().Name(element.MetaNameRobots).Content(robotsLargePreviews),
 		)
+		head = append(head, page.languageAlternates()...)
 	}
 	head = append(head, page.previewHead(title, address)...)
 	if script := page.structuredDataScript(); script != nil {
