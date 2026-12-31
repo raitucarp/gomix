@@ -283,6 +283,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	if own := page.ownStylesheet(theLayout); strings.TrimSpace(own) != "" {
 		head = append(head, element.Style(own))
 	}
+	shareRepeatedIcons(theLayout.Element().GetNode())
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {
