@@ -1,6 +1,8 @@
 package slider
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -48,7 +50,6 @@ func (slider *RootComponent) render() {
 	recipe.Set(slider.element, keyMode, mode)
 	recipe.Set(slider.element, KeyOrientation, string(slider.orientation))
 	slider.options.Orientation = slider.orientation
-	slider.options.Labels = slider.thumbLabels()
 	sliderData.Attach(slider.element, slider.options)
 
 	if slider.label != "" || slider.showValue {
@@ -90,15 +91,12 @@ func (slider *RootComponent) inputId(index int) string {
 	return id
 }
 
-// thumbLabels names the ends of a range for assistive technology.
-func (slider *RootComponent) thumbLabels() []string {
-	if !slider.isRange() {
-		return []string{slider.label}
-	}
+// endLabels name the ends of a range for assistive technology.
+func (slider *RootComponent) endLabels() [2]i18n.Phrase {
 	if slider.label == "" {
-		return []string{"Minimum", "Maximum"}
+		return [2]i18n.Phrase{Messages.Minimum(), Messages.Maximum()}
 	}
-	return []string{slider.label + " minimum", slider.label + " maximum"}
+	return [2]i18n.Phrase{Messages.NamedMinimum(slider.label), Messages.NamedMaximum(slider.label)}
 }
 
 // header renders the label and the value text above the track.
@@ -142,10 +140,8 @@ func (slider *RootComponent) input(index int) *HtmlElement {
 	input.AddAttribute("max", formatNumber(slider.options.Maximum))
 	input.AddAttribute("step", formatNumber(slider.options.Step))
 	input.AddAttribute("value", formatNumber(slider.values[index]))
-	if slider.isRange() || slider.label == "" {
-		if label := slider.thumbLabels()[index]; label != "" {
-			input.Aria("label", label)
-		}
+	if slider.isRange() {
+		input.AriaTranslation("label", slider.endLabels()[index])
 	}
 	if slider.orientation == OrientationVertical {
 		input.Aria("orientation", string(OrientationVertical))

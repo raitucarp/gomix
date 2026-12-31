@@ -1,5 +1,7 @@
 package tags_input
 
+import "github.com/raitucarp/gomix/i18n"
+
 // item renders one tag: its text, the hidden input that submits it, and the
 // button that removes it, hidden until the behaviour script runs. An empty
 // text renders the template the script copies for new tags; it then also
@@ -18,7 +20,7 @@ func item(text string, name string) *HtmlElement {
 	remove.Children(GlyphRender(GlyphClose))
 	recipe.Part(remove, partDeleteTrigger)
 	remove.AddAttribute("tabindex", "-1") // Backspace and Delete remove tags from the keyboard
-	remove.Aria("label", removeLabel(text))
+	remove.AriaTranslation("label", removeLabel(text))
 	remove.AddAttributeBool("hidden") // shown once the script runs
 	deleteTriggerBinding.Bind(remove)
 
@@ -29,11 +31,11 @@ func item(text string, name string) *HtmlElement {
 	return element
 }
 
-// removeLabel names a tag's remove button; the script appends the text of
-// tags it adds.
-func removeLabel(text string) string {
+// removeLabel names a tag's remove button by the tag; the script names
+// the buttons of tags it adds the same way.
+func removeLabel(text string) i18n.Phrase {
 	if text == "" {
-		return "Remove"
+		return Messages.Remove()
 	}
-	return "Remove " + text
+	return Messages.RemoveItem(text)
 }

@@ -26,21 +26,20 @@ func defaultDropzoneContent() []IsComponent {
 	icon := Span(GlyphRender(CloudUpload)).Element()
 	recipe.Part(icon, partDropzoneIcon)
 	icon.Aria("hidden", "true")
-	return []IsComponent{icon, DropzoneText("Drag and drop files here"), DropzoneHint("or click to browse")}
+	return []IsComponent{icon, dropzoneLine(partDropzoneText, Translation(Messages.DropFilesHere())), dropzoneLine(partDropzoneHint, Translation(Messages.OrClickToBrowse()))}
 }
 
 // DropzoneText renders the main line of a drop area.
-func DropzoneText(text string) IsComponent {
-	element := Span(Text(text)).Element()
-	recipe.Part(element, partDropzoneText)
-	return element
-}
+func DropzoneText(text string) IsComponent { return dropzoneLine(partDropzoneText, Text(text)) }
 
 // DropzoneHint renders a quieter line of a drop area, e.g. the accepted
 // types and the size limit.
-func DropzoneHint(text string) IsComponent {
-	element := Span(Text(text)).Element()
-	recipe.Part(element, partDropzoneHint)
+func DropzoneHint(text string) IsComponent { return dropzoneLine(partDropzoneHint, Text(text)) }
+
+// dropzoneLine renders a line of a drop area as part.
+func dropzoneLine(part string, words IsComponent) IsComponent {
+	element := Span(words).Element()
+	recipe.Part(element, part)
 	return element
 }
 

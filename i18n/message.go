@@ -9,8 +9,8 @@ import (
 // message is one message in one language: a single text, or a form per
 // plural category chosen by the number named selector.
 type message struct {
-	text         template
-	forms        map[PluralCategory]template
+	text         pattern
+	forms        map[PluralCategory]pattern
 	selector     string
 	placeholders []Placeholder
 }
@@ -20,7 +20,7 @@ type message struct {
 func parseMessage(raw json.RawMessage) (message, error) {
 	var text string
 	if err := json.Unmarshal(raw, &text); err == nil {
-		parts, err := parseTemplate(text)
+		parts, err := parsePattern(text)
 		if err != nil {
 			return message{}, err
 		}
@@ -34,19 +34,19 @@ func parseMessage(raw json.RawMessage) (message, error) {
 	if _, found := written[PluralOther]; !found {
 		return message{}, fmt.Errorf("plural forms need other")
 	}
-	parsed := message{forms: map[PluralCategory]template{}}
+	parsed := message{forms: map[PluralCategory]pattern{}}
 	categories := make([]string, 0, len(written))
 	for category := range written {
 		categories = append(categories, string(category))
 	}
 	sort.Strings(categories)
-	var all []template
+	var all []pattern
 	for _, name := range categories {
 		category := PluralCategory(name)
 		if !pluralCategories[category] {
 			return message{}, fmt.Errorf("%q is not a plural category", category)
 		}
-		parts, err := parseTemplate(written[category])
+		parts, err := parsePattern(written[category])
 		if err != nil {
 			return message{}, err
 		}

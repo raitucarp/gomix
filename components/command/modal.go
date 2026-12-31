@@ -17,7 +17,7 @@ func Modal(palette *RootComponent) *ModalComponent {
 	recipe.Part(element, partModal)
 	element.Id(palette.identifier)
 	element.AddAttribute("closedby", "any")
-	element.Aria("label", "Command palette")
+	element.AriaTranslation("label", Messages.CommandPalette())
 	dialogBinding.Bind(element)
 	modal := &ModalComponent{element: element}
 	modal.update()

@@ -25,12 +25,30 @@ type messageSet struct{}
 // or check its translations.
 func (messageSet) Catalog() *i18n.Catalog { return messageCatalog }
 
+// Templates are the messages for a browser to finish, as a script does
+// once it knows the values: a page writes each in its own language with
+// the placeholders left in.
+func (messageSet) Templates() templateSet { return templateSet{} }
+
+// templateSet has a template for each message of messages/en.json.
+type templateSet struct{}
+
 // Greeting says “Good morning, {name}”.
 func (messageSet) Greeting(name string) i18n.Phrase {
 	return messageCatalog.Phrase("Greeting", i18n.Text("name", name))
 }
 
+// Greeting is the template of “Good morning, {name}”, for a browser to finish.
+func (templateSet) Greeting() i18n.Template {
+	return messageCatalog.Template("Greeting")
+}
+
 // LoavesInBasket says “{count} loaves in the basket”.
 func (messageSet) LoavesInBasket(count int) i18n.Phrase {
 	return messageCatalog.Phrase("LoavesInBasket", i18n.Number("count", count))
+}
+
+// LoavesInBasket is the template of “{count} loaves in the basket”, for a browser to finish.
+func (templateSet) LoavesInBasket() i18n.Template {
+	return messageCatalog.Template("LoavesInBasket")
 }

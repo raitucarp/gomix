@@ -108,6 +108,9 @@ func TestScriptDefinesEveryBinding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err := CheckMessages(scripts, colorPickerData, areaValueMessage); err != nil {
+		t.Error(err)
+	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {

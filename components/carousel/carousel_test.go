@@ -1,6 +1,8 @@
 package carousel
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"regexp"
 	"strings"
 	"testing"
@@ -19,7 +21,7 @@ func photos() *RootComponent {
 }
 
 func TestRendersTheCarouselPattern(t *testing.T) {
-	html := photos().Element().Render()
+	html := photos().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`role="region"`, `aria-roledescription="carousel"`, `aria-label="Holiday photos"`,
 		`role="group"`, `aria-roledescription="slide"`, `aria-label="2 of 3"`,
@@ -39,7 +41,7 @@ func TestRendersTheCarouselPattern(t *testing.T) {
 }
 
 func TestBehaviourAttributes(t *testing.T) {
-	html := photos().Element().Render()
+	html := photos().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`x-data="gomixCarousel({&#34;count&#34;:3,&#34;slidesPerPage&#34;:1})"`,
 		`x-bind="itemGroup"`, `x-bind="previous"`, `x-bind="next"`, `x-bind="indicator"`,
@@ -51,7 +53,7 @@ func TestBehaviourAttributes(t *testing.T) {
 }
 
 func TestAutoplayAddsAPauseButtonFirst(t *testing.T) {
-	html := photos().Autoplay(5 * time.Second).Element().Render()
+	html := photos().Autoplay(5 * time.Second).Element().RenderIn(i18n.English)
 	if !strings.Contains(html, `&#34;loop&#34;:true,&#34;autoplay&#34;:5000`) {
 		t.Errorf("autoplay options missing:\n%s", html)
 	}
@@ -64,7 +66,7 @@ func TestAutoplayAddsAPauseButtonFirst(t *testing.T) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}
-	if again := photos().Autoplay(time.Second).Autoplay(2 * time.Second).Element().Render(); strings.Count(again, `data-part="autoplay-trigger"`) != 1 {
+	if again := photos().Autoplay(time.Second).Autoplay(2 * time.Second).Element().RenderIn(i18n.English); strings.Count(again, `data-part="autoplay-trigger"`) != 1 {
 		t.Errorf("pause button added twice:\n%s", again)
 	}
 }
@@ -83,7 +85,7 @@ func TestSlidesPerPageAndSpacingSetTheCustomProperties(t *testing.T) {
 }
 
 func TestOptionsSetTheirAttributes(t *testing.T) {
-	html := photos().Loop().Vertical().HideIndicators().Element().Render()
+	html := photos().Loop().Vertical().HideIndicators().Element().RenderIn(i18n.English)
 	for _, want := range []string{`&#34;loop&#34;:true`, `data-orientation="vertical"`, `gomix-carousel__indicator-group" data-scope="carousel" data-part="indicator-group" hidden=""`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -92,8 +94,8 @@ func TestOptionsSetTheirAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := photos().Palette(PaletteBlue).Element().Render()
-	short := photos().PaletteBlue().Element().Render()
+	long := photos().Palette(PaletteBlue).Element().RenderIn(i18n.English)
+	short := photos().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -101,6 +103,9 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
 	if err := CheckScript(scripts, carouselData, itemGroupBinding, previousBinding, nextBinding, indicatorBinding, autoplayBinding, autoplayGlyphBinding); err != nil {
+		t.Error(err)
+	}
+	if err := CheckMessages(scripts, carouselData, startRotationMessage, stopRotationMessage); err != nil {
 		t.Error(err)
 	}
 	bundle, err := Script()
@@ -134,7 +139,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestIndicatorsFollowTheStoppingPositions(t *testing.T) {
-	html := photos().SlidesPerPage(2).Element().Render()
+	html := photos().SlidesPerPage(2).Element().RenderIn(i18n.English)
 	if strings.Count(html, `data-index="2" aria-label="Go to slide 3" x-bind="indicator" hidden=""`) != 1 {
 		t.Errorf("the third indicator should be hidden with two slides to a page:\n%s", html)
 	}
@@ -144,7 +149,7 @@ func TestIndicatorsFollowTheStoppingPositions(t *testing.T) {
 }
 
 func TestAutoplayGlyphsHideWithTheirAttribute(t *testing.T) {
-	html := photos().Autoplay(time.Second).Element().Render()
+	html := photos().Autoplay(time.Second).Element().RenderIn(i18n.English)
 	if strings.Count(html, `data-part="autoplay-glyph"`) != 2 {
 		t.Errorf("autoplay glyphs not marked:\n%s", html)
 	}

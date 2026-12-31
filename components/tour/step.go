@@ -1,6 +1,10 @@
 package tour
 
-import "strconv"
+import (
+	"strconv"
+
+	"github.com/raitucarp/gomix/i18n"
+)
 
 // StepComponent is one step of a tour: a dialog next to its target.
 type StepComponent struct {
@@ -26,7 +30,7 @@ func Step(target string, children ...IsComponent) *StepComponent {
 	closeButton := Button(GlyphRender(GlyphClose)).Element()
 	recipe.Part(closeButton, partCloseTrigger)
 	closeButton.AddAttribute("type", "button")
-	closeButton.Aria("label", "Skip tour")
+	closeButton.AriaTranslation("label", Messages.SkipTour())
 	closeBinding.Bind(closeButton)
 	element.Children(closeButton)
 
@@ -48,18 +52,18 @@ func Step(target string, children ...IsComponent) *StepComponent {
 // last.
 func (step *StepComponent) number(index int, count int) {
 	step.element.AddAttribute("data-index", strconv.Itoa(index))
-	progress := Span(Text("Step " + strconv.Itoa(index+1) + " of " + strconv.Itoa(count))).Element()
+	progress := Span(Translation(Messages.StepOf(index+1, count))).Element()
 	recipe.Part(progress, partProgressText)
 
 	actions := Div().Element()
 	recipe.Part(actions, partActions)
 	if index > 0 {
-		actions.Children(newAction("Back", previousBinding, "secondary"))
+		actions.Children(newAction(Messages.Back(), previousBinding, "secondary"))
 	}
 	if index < count-1 {
-		actions.Children(newAction("Next", nextBinding, "primary"))
+		actions.Children(newAction(Messages.Next(), nextBinding, "primary"))
 	} else {
-		actions.Children(newAction("Finish", nextBinding, "primary"))
+		actions.Children(newAction(Messages.Finish(), nextBinding, "primary"))
 	}
 	step.control = Div(progress, actions).Element()
 	recipe.Part(step.control, partControl)
@@ -68,8 +72,8 @@ func (step *StepComponent) number(index int, count int) {
 
 // newAction renders a step button; importance is "primary" or
 // "secondary".
-func newAction(label string, binding ScriptBinding, importance string) *HtmlElement {
-	element := Button(Text(label)).Element()
+func newAction(label i18n.Phrase, binding ScriptBinding, importance string) *HtmlElement {
+	element := Button(Translation(label)).Element()
 	recipe.Part(element, partActionTrigger)
 	element.AddAttribute("type", "button")
 	element.AddAttribute("data-importance", importance)

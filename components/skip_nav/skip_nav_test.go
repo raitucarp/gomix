@@ -1,6 +1,8 @@
 package skipnav
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"strings"
 	"testing"
 
@@ -9,13 +11,13 @@ import (
 )
 
 func TestLinkPointsAtTheContent(t *testing.T) {
-	html := Root().Element().Render()
+	html := Root().Element().RenderIn(i18n.English)
 	for _, want := range []string{`<a class="gomix-skip-nav"`, `href="#gomix-skip-nav"`, ">Skip to content</a>"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}
-	content := Content(Text("Main")).Element().Render()
+	content := Content(Text("Main")).Element().RenderIn(i18n.English)
 	for _, want := range []string{`id="gomix-skip-nav"`, `tabindex="-1"`, ">Main</div>"} {
 		if !strings.Contains(content, want) {
 			t.Errorf("missing %s:\n%s", want, content)
@@ -24,8 +26,8 @@ func TestLinkPointsAtTheContent(t *testing.T) {
 }
 
 func TestTargetAndIdPairACustomTarget(t *testing.T) {
-	link := Root(Text("Skip to results")).Target("results").Element().Render()
-	content := Content().Id("results").Element().Render()
+	link := Root(Text("Skip to results")).Target("results").Element().RenderIn(i18n.English)
+	content := Content().Id("results").Element().RenderIn(i18n.English)
 	if !strings.Contains(link, `href="#results"`) || !strings.Contains(link, ">Skip to results</a>") {
 		t.Errorf("unexpected link:\n%s", link)
 	}
@@ -35,7 +37,7 @@ func TestTargetAndIdPairACustomTarget(t *testing.T) {
 }
 
 func TestPaletteIsAShortcut(t *testing.T) {
-	if Root().Palette(PaletteGreen).Element().Render() != Root().PaletteGreen().Element().Render() {
+	if Root().Palette(PaletteGreen).Element().RenderIn(i18n.English) != Root().PaletteGreen().Element().RenderIn(i18n.English) {
 		t.Error("shortcut differs from the option")
 	}
 }

@@ -195,7 +195,7 @@ func (field *RootComponent) Clearable() *RootComponent {
 	if field.clear == nil {
 		field.clear = Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
 		recipe.Part(field.clear, partClearTrigger)
-		field.clear.Aria("label", "Clear selection")
+		field.clear.AriaTranslation("label", Messages.ClearSelection())
 		clearTriggerBinding.Bind(field.clear)
 		field.control.Children(field.clear)
 	}

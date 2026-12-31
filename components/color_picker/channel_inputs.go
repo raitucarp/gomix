@@ -88,7 +88,7 @@ func (field channelField) render() *HtmlElement {
 func formatSelect(selected Format) *HtmlElement {
 	element := Select().Element()
 	recipe.Part(element, partFormatSelect)
-	element.Aria("label", "Colour format")
+	element.AriaTranslation("label", Messages.ColourFormat())
 	for _, format := range []Format{FormatHexadecimal, FormatRgb, FormatHsl} {
 		option := Option(Text(formatNames[format])).Element()
 		option.AddAttribute("value", string(format))

@@ -1,10 +1,6 @@
 package statistic
 
-// Words that tell assistive technology which way a value moved.
-const (
-	increasedText = "Increased by"
-	decreasedText = "Decreased by"
-)
+import "github.com/raitucarp/gomix/i18n"
 
 // IndicatorComponent marks which way a value moved.
 type IndicatorComponent struct {
@@ -15,23 +11,23 @@ type IndicatorComponent struct {
 // UpIndicator marks a rise, with a green upward arrow and the words
 // "Increased by" for assistive technology. Follow it with the amount.
 func UpIndicator(children ...IsComponent) *IndicatorComponent {
-	return indicator(TrendUp, PaletteGreen, increasedText, children)
+	return indicator(TrendUp, PaletteGreen, Messages.IncreasedBy(), children)
 }
 
 // DownIndicator marks a fall, with a red downward arrow and the words
 // "Decreased by" for assistive technology. Follow it with the amount.
 func DownIndicator(children ...IsComponent) *IndicatorComponent {
-	return indicator(TrendDown, PaletteRed, decreasedText, children)
+	return indicator(TrendDown, PaletteRed, Messages.DecreasedBy(), children)
 }
 
 // indicator renders an arrow glyph in palette, with text read in its
 // place, followed by children.
-func indicator(arrow GlyphName, palette Palette, text string, children []IsComponent) *IndicatorComponent {
+func indicator(arrow GlyphName, palette Palette, text i18n.Phrase, children []IsComponent) *IndicatorComponent {
 	element := Span().Element()
 	recipe.Part(element, partIndicator)
 	element.AddAttribute("data-trend", string(arrow))
 	SetPalette(element, palette)
-	hidden := Span(Text(text + " ")).Element().Style(SrOnly())
+	hidden := Span(Translation(text), Text(" ")).Element().Style(SrOnly())
 	element.Children(GlyphRender(arrow), hidden)
 	for _, child := range children {
 		element.Children(child.Element())

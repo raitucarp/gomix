@@ -10,7 +10,7 @@ type CloseTriggerComponent struct {
 func CloseTrigger() *CloseTriggerComponent {
 	element := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
 	recipe.Part(element, partCloseTrigger)
-	element.Aria("label", "Clear selection")
+	element.AriaTranslation("label", Messages.ClearSelection())
 	return &CloseTriggerComponent{element: element}
 }
 

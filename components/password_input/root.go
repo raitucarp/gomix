@@ -44,7 +44,7 @@ func toggle() *HtmlElement {
 
 	button := Button(showGlyph, hideGlyph).Type(ButtonTypeButton).Element()
 	recipe.Part(button, partToggle)
-	button.Aria("label", "Show password")
+	button.AriaTranslation("label", Messages.ShowPassword())
 	button.Aria("pressed", "false")
 	button.AddAttributeBool("hidden") // shown once the script runs
 	toggleBinding.Bind(button)
@@ -108,10 +108,13 @@ func (password *RootComponent) DefaultVisible() *RootComponent {
 // typed, from "Too weak" to "Strong". Pass five labels to word the ratings
 // yourself, weakest first.
 func (password *RootComponent) Strength(labels ...string) *RootComponent {
-	if len(labels) != len(strengthLabels) {
-		labels = strengthLabels
+	password.options.Labels = nil
+	if len(labels) == len(strengthMessages) {
+		password.options.Labels = labels
 	}
-	password.options.Labels = labels
+	for _, said := range strengthMessages {
+		said.message.Attach(password.element, said.template)
+	}
 	password.attach()
 	if password.strength == nil {
 		password.strength = strength()
@@ -120,15 +123,12 @@ func (password *RootComponent) Strength(labels ...string) *RootComponent {
 	return password
 }
 
-// strengthLabels word the five ratings, weakest first.
-var strengthLabels = []string{"Too weak", "Weak", "Fair", "Good", "Strong"}
-
 // strength renders the meter and its rating text. The meter's low, high and
 // optimum let the browser colour it red, yellow or green.
 func strength() *HtmlElement {
 	meter := Meter(Text("")).Min(0).Max(4).Low(2).High(3).Optimum(4).Value(0).Element()
 	recipe.Part(meter, partMeter)
-	meter.Aria("label", "Password strength")
+	meter.AriaTranslation("label", Messages.PasswordStrength())
 	meterBinding.Bind(meter)
 
 	text := Span().Element()

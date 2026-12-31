@@ -12,5 +12,5 @@
 //	ToastTrigger(Button(Text("Save")), Toast("Saved").Description("All changes are stored."))
 package toast
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/button,components/close_button,components/spinner -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/button,components/close_button,components/spinner,components/internal/messages -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

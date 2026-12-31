@@ -77,6 +77,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
+	var messages []ScriptMessage
+	for _, said := range tagsInputMessages {
+		messages = append(messages, said.message)
+	}
+	if err := CheckMessages(scripts, tagsInputData, messages...); err != nil {
+		t.Error(err)
+	}
 	if err := CheckScript(scripts, tagsInputData, controlBinding, inputBinding, deleteTriggerBinding); err != nil {
 		t.Fatal(err)
 	}

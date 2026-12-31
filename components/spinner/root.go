@@ -10,7 +10,7 @@ func Root() *RootComponent {
 	spinner := &RootComponent{element: Span().Element()}
 	recipe.Part(spinner.element, RootPart)
 	spinner.element.Role("status")
-	spinner.element.Aria("label", "Loading")
+	spinner.element.AriaTranslation("label", Messages.Loading())
 	return spinner
 }
 

@@ -12,7 +12,7 @@ func Root(children ...IsComponent) *RootComponent {
 	recipe.Part(element, RootPart)
 	element.AddAttribute("href", "#"+DefaultTarget)
 	if len(children) == 0 {
-		children = []IsComponent{Text("Skip to content")}
+		children = []IsComponent{Translation(Messages.SkipToContent())}
 	}
 	for _, child := range children {
 		element.Children(child.Element())

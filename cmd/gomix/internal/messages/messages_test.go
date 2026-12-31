@@ -74,6 +74,9 @@ func TestRendersAMethodPerMessage(t *testing.T) {
 		"func (messageSet) FilesChosen(count int) i18n.Phrase",
 		"// PageOf says \u201cPage {page} of {total}\u201d.",
 		"func (messageSet) Typed(typeValue string, rangeValue int) i18n.Phrase",
+		"func (messageSet) Templates() templateSet",
+		"func (templateSet) FilesChosen() i18n.Template {",
+		`return messageCatalog.Template("FilesChosen")`,
 	} {
 		if !strings.Contains(written, want) {
 			t.Errorf("the file lacks %s:\n%s", want, written)
@@ -88,10 +91,11 @@ func TestRendersAMethodPerMessage(t *testing.T) {
 // command before it writes anything.
 func TestRefusesWhatCannotBeGenerated(t *testing.T) {
 	for name, english := range map[string]string{
-		"a lower-case key":   `{"close": "Close"}`,
-		"a key with a space": `{"Close it": "Close"}`,
-		"a reserved name":    `{"Catalog": "Catalog"}`,
-		"a broken message":   `{"Close": "Close {"}`,
+		"a lower-case key":      `{"close": "Close"}`,
+		"a key with a space":    `{"Close it": "Close"}`,
+		"a reserved name":       `{"Catalog": "Catalog"}`,
+		"another reserved name": `{"Templates": "Templates"}`,
+		"a broken message":      `{"Close": "Close {"}`,
 	} {
 		if _, err := generate(t, shop(t, english)); err == nil {
 			t.Errorf("%s: generated", name)

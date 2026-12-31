@@ -49,6 +49,7 @@ func (picker *RootComponent) render() {
 		node.RemoveChild(child)
 	}
 	colorPickerData.Attach(picker.element, picker.options)
+	areaValueMessage.Attach(picker.element, Messages.Templates().SaturationAndBrightnessValue())
 	id := picker.baseId()
 
 	if picker.label != "" {

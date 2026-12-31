@@ -18,5 +18,5 @@
 //		)
 package datepicker
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,components/calendar,components/date_input -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,components/calendar,components/date_input,components/internal/messages -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

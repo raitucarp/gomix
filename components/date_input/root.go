@@ -114,7 +114,7 @@ func (input *RootComponent) segments() *HtmlElement {
 		recipe.Part(segment, partSegment)
 		segment.Role("spinbutton")
 		segment.AddAttribute("data-segment", name)
-		segment.Aria("label", segmentLabels[name])
+		segment.AriaTranslation("label", segmentLabels[name])
 		segment.Aria("valuemin", "1")
 		segment.Aria("valuemax", strconv.Itoa(segmentMaximums[name]))
 		segment.AddAttribute("inputmode", "numeric")
@@ -123,7 +123,7 @@ func (input *RootComponent) segments() *HtmlElement {
 			segment.Aria("valuetext", values[name])
 			segment.Children(Text(padded(values[name], name)))
 		} else {
-			segment.Aria("valuetext", "Empty")
+			segment.AriaTranslation("valuetext", Messages.Empty())
 			segment.AddAttributeBool("data-placeholder-shown")
 			segment.Children(Text(segmentPlaceholders[name]))
 		}

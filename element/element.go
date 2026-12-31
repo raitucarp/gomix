@@ -105,6 +105,7 @@ func (e *HtmlElement) AddAttribute(key string, value string) {
 	} else {
 		e.node.Attr = append(e.node.Attr, html.Attribute{Namespace: "", Key: key, Val: value})
 	}
+	e.node.Attr = withoutTranslation(e.node.Attr, key)
 }
 
 func (e *HtmlElement) AddAttributeBool(key string) {

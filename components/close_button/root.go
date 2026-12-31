@@ -7,7 +7,9 @@ type RootComponent struct {
 
 // Root renders a close button labelled "Close".
 func Root() *RootComponent {
-	return &RootComponent{button: IconButton("Close", RenderGlyph(GlyphClose)).Variant(IconButtonGhost)}
+	button := IconButton("", RenderGlyph(GlyphClose)).Variant(IconButtonGhost)
+	button.Element().AriaTranslation("label", Messages.Close())
+	return &RootComponent{button: button}
 }
 
 // Label renames the button for assistive technology, e.g. "Close

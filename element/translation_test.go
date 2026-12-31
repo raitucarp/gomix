@@ -50,3 +50,55 @@ func TestTranslateAtTheRoot(t *testing.T) {
 		t.Errorf("got %s", rendered)
 	}
 }
+
+// A template attribute holds the template in the page's language, with its
+// placeholders left in for a script, and leaves no mark.
+func TestTranslateWritesTemplatesInTheLanguage(t *testing.T) {
+	region := Div().Element().TemplateTranslation("data-message-basket", shopCatalog.Template("Basket"))
+	if rendered := region.Render(); !strings.Contains(rendered, `{count} loaves`) {
+		t.Errorf("untranslated: %s", rendered)
+	}
+	TranslateNode(region.GetNode(), i18n.Indonesian)
+	rendered := region.Render()
+	if want := `data-message-basket="{&#34;selector&#34;:&#34;count&#34;,&#34;forms&#34;:{&#34;other&#34;:&#34;{count} roti&#34;}}"`; !strings.Contains(rendered, want) {
+		t.Errorf("want %s in %s", want, rendered)
+	}
+	if strings.Contains(rendered, "data-gomix-template") {
+		t.Errorf("a mark was left behind: %s", rendered)
+	}
+}
+
+// A value set on an attribute later replaces the phrase it was given, so
+// a component's own label wins over its default.
+func TestALaterValueReplacesAPhrase(t *testing.T) {
+	button := Button().Element().AriaTranslation("label", shopCatalog.Phrase("Close"))
+	button.Aria("label", "Dismiss the offer")
+	TranslateNode(button.GetNode(), i18n.Indonesian)
+	if rendered := button.Render(); !strings.Contains(rendered, `aria-label="Dismiss the offer"`) || strings.Contains(rendered, "Tutup") {
+		t.Errorf("the default came back: %s", rendered)
+	}
+}
+
+// RenderIn says the phrases of a copy, leaving the element as it was.
+func TestRenderInSaysACopy(t *testing.T) {
+	button := Button(Translation(shopCatalog.Phrase("Close"))).Element()
+	if got, want := button.RenderIn(i18n.Indonesian), "<button>Tutup</button>"; got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+	if !strings.Contains(button.Render(), "data-gomix-phrase") {
+		t.Errorf("the element itself was translated: %s", button.Render())
+	}
+}
+
+// A part of a page marked with another lang says its phrases in that
+// language.
+func TestAPartWithItsOwnLanguage(t *testing.T) {
+	part := Div(
+		Button(Translation(shopCatalog.Phrase("Close"))),
+		Section(Button(Translation(shopCatalog.Phrase("Close")))).Element().InLanguage(i18n.Indonesian),
+	).Element()
+	want := "<div><button>Close</button><section lang=\"id\" dir=\"ltr\"><button>Tutup</button></section></div>"
+	if got := part.RenderIn(i18n.English); got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+}

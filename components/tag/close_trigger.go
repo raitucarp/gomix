@@ -1,8 +1,5 @@
 package tag
 
-// defaultCloseLabel names a close trigger that was not given a label.
-const defaultCloseLabel = "Remove"
-
 // CloseTriggerComponent is the button that removes a tag.
 type CloseTriggerComponent struct {
 	element *HtmlElement
@@ -15,7 +12,7 @@ type CloseTriggerComponent struct {
 func CloseTrigger() *CloseTriggerComponent {
 	element := Button().Type(ButtonTypeButton).Element()
 	recipe.Part(element, partCloseTrigger)
-	element.Aria("label", defaultCloseLabel)
+	element.AriaTranslation("label", Messages.Remove())
 	element.Children(GlyphRender(Close))
 	return &CloseTriggerComponent{element: element}
 }

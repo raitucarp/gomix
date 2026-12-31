@@ -1,6 +1,9 @@
 package element
 
 import (
+	"slices"
+	"strings"
+
 	"github.com/raitucarp/gomix/i18n"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
@@ -11,10 +14,12 @@ import (
 // phraseAttribute; one in an attribute waits in a companion attribute,
 // named phraseAttributePrefix and the attribute's name. Both already hold
 // the phrase in its source language, so a tree rendered outside a page
-// still reads well.
+// still reads well. A template waits the same way, in a companion
+// attribute named templateAttributePrefix and the attribute's name.
 const (
-	phraseAttribute       = "data-gomix-phrase"
-	phraseAttributePrefix = "data-gomix-phrase-"
+	phraseAttribute         = "data-gomix-phrase"
+	phraseAttributePrefix   = "data-gomix-phrase-"
+	templateAttributePrefix = "data-gomix-template-"
 )
 
 // Translation is text that a page says in its own language: a phrase from
@@ -51,4 +56,25 @@ func (e *HtmlElement) AriaTranslation(aria string, phrase i18n.Phrase) *HtmlElem
 // page says in its own language.
 func (e *HtmlElement) TitleTranslation(phrase i18n.Phrase) *HtmlElement {
 	return e.AttributeTranslation("title", phrase)
+}
+
+// TemplateTranslation sets an attribute to a template, a message a script
+// finishes in the browser: the page writes it in its own language, with
+// the placeholders left in.
+func (e *HtmlElement) TemplateTranslation(name string, template i18n.Template) *HtmlElement {
+	e.AddAttribute(name, template.String())
+	e.AddAttribute(templateAttributePrefix+name, template.Encode())
+	return e
+}
+
+// withoutTranslation leaves out a phrase or template waiting for the
+// attribute named key, so a value set on it later stays: a component's
+// own label replaces its default, said in the page's language.
+func withoutTranslation(attributes []html.Attribute, key string) []html.Attribute {
+	if strings.HasPrefix(key, phraseAttribute) || strings.HasPrefix(key, templateAttributePrefix) {
+		return attributes
+	}
+	return slices.DeleteFunc(attributes, func(attribute html.Attribute) bool {
+		return attribute.Key == phraseAttributePrefix+key || attribute.Key == templateAttributePrefix+key
+	})
 }

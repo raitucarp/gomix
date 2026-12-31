@@ -23,6 +23,7 @@ const (
 
 	anchorMagic magicName = "gomixAnchor"
 	stateMagic  magicName = "gomixState"
+	sayMagic    magicName = "gomixSay"
 
 	// groupBinding is gomixRovingFocus's binding for the group element.
 	groupBinding bindingName = "group"
@@ -34,7 +35,7 @@ const (
 // has its script.
 var (
 	dataNames  = []dataName{rovingFocusData, collectionData}
-	magicNames = []magicName{anchorMagic, stateMagic}
+	magicNames = []magicName{anchorMagic, stateMagic, sayMagic}
 )
 
 // with is the x-data value that creates the data object with options.

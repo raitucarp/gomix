@@ -6,6 +6,8 @@
 // this script runs.
 function gomixPasswordInput(options) {
   const o = Object.assign({ visible: false, labels: [] }, options || {});
+  // strengthMessages word the ratings, weakest first, unless labels do.
+  const strengthMessages = ["too-weak", "weak", "fair", "good", "strong"];
   return {
     visible: o.visible,
     score: 0,
@@ -44,7 +46,7 @@ function gomixPasswordInput(options) {
     },
 
     strengthText: {
-      "x-text"() { return o.labels[this.score] || ""; },
+      "x-text"() { return o.labels[this.score] || this.$gomixSay(strengthMessages[this.score]); },
     },
 
     // measure scores a password: one point for each of length 8, length

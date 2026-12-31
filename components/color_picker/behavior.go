@@ -36,3 +36,6 @@ type options struct {
 	Format Format `json:"format"`
 	Alpha  bool   `json:"alpha"`
 }
+
+// areaValueMessage is what gomixColorPicker says the area's thumb holds.
+const areaValueMessage ScriptMessage = "saturation-and-brightness-value"

@@ -132,3 +132,33 @@ func TestMatch(t *testing.T) {
 		}
 	}
 }
+
+// A template writes a message's forms in a language, for a browser to fill.
+func TestTemplate(t *testing.T) {
+	catalog := load(t)
+	for _, test := range []struct {
+		key      string
+		language Language
+		want     string
+	}{
+		{"FilesChosen", Indonesian, `{"selector":"count","forms":{"other":"{count} berkas dipilih"}}`},
+		{"FilesChosen", English, `{"selector":"count","forms":{"one":"{count} file chosen","other":"{count} files chosen"}}`},
+		{"Close", PortugueseBrazil, `{"forms":{"other":"Fechar"}}`},
+		{"Braces", English, `{"forms":{"other":"{{literal}} {name}"}}`},
+	} {
+		if got := catalog.Template(test.key).In(test.language); got != test.want {
+			t.Errorf("%s in %s: got %s, want %s", test.key, test.language, got, test.want)
+		}
+	}
+	template := catalog.Template("FilesChosen")
+	decoded, ok := DecodeTemplate(template.Encode())
+	if !ok || decoded.In(Arabic) != template.In(Arabic) {
+		t.Errorf("the template does not decode: %v", decoded)
+	}
+	if _, ok := DecodeTemplate(catalog.Phrase("Close").Encode()); !ok {
+		t.Error("a phrase with no arguments does not decode as a template")
+	}
+	if _, ok := DecodeTemplate(catalog.Phrase("PageOf", Number("page", 1), Number("total", 2)).Encode()); ok {
+		t.Error("a phrase with arguments decodes as a template")
+	}
+}
