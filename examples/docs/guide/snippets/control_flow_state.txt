@@ -1,0 +1,15 @@
+open := StateFlag(false)
+status := StateChoice(Boarding)
+basket := StateList(Item{Id: 1, Name: "Bread"})
+
+State(Stack(
+	State(Card(...)).ShowsWhen(open),       // hides, keeping focus and typed text
+	State(Box(Map(...))).RendersWhen(open), // adds and removes the children
+	State(Ul()).Lists(basket.Each(func(item StateListed[Item]) IsComponent {
+		return Li(Text(item.Text(func(item *Item) any { return &item.Name })))
+	}).KeyedBy(func(item *Item) any { return &item.Id }).Empty(Li(Text("Empty")))),
+	State(Box()).Matches(status.Cases(
+		StateCase(Boarding, Alert(...)),
+		StateCase(Arrived, Alert(...)),
+	).Otherwise(Alert(...))),
+)).Holds(open, status, basket)

@@ -34,7 +34,9 @@ func controlFlow() IsComponent {
 		Example("Placeholders and stars", controlFlowRepeat),
 
 		Subheading("On the page, as values change"),
-		Paragraph("These choose once, as the page is written. To choose again in the browser, as a value changes, the hyperscript addon has the same ideas: HyperScriptTemplateIf and HyperScriptTemplateFor in a template, and HyperScriptShow and HyperScriptHide with When on the page. The state addon's Follows runs them whenever a value they read changes."),
+		Paragraph("These choose once, as the page is written. To choose again in the browser, as a value changes, the state addon keeps the same words as its reactions. ShowsWhen and RendersWhen are If: the first hides, keeping focus and typed text, and the second adds and removes. Lists with a list's Each is Each, KeyedBy pairs items as they move, and Empty works as here. Matches with a choice's Cases is Match, with StateCase typed to the choice's options."),
+		CodeListing(controlFlowStateSnippet),
+		Paragraph("The server writes each starting state, so the page reads before any script runs. Under them is the hyperscript addon, whose templates, HyperScriptTemplateIf and HyperScriptTemplateFor, and HyperScriptShow and HyperScriptHide with When, can be used directly."),
 		ExternalLink("Read about the hyperscript addon", "/addons/hyperscript"),
 		ExternalLink("Read about the state addon", "/addons/state"),
 	)
