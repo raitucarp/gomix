@@ -55,6 +55,8 @@ type webPage struct {
 	files []generatedFile
 	// sitemap is whether the app lists its pages at /sitemap.xml.
 	sitemap bool
+	// pageCards draw a preview picture for each page; see PageCards.
+	pageCards *PageCardSettings
 }
 
 func WebAddons(addons ...AppParam) AppParam {

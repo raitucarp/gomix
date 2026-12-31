@@ -209,11 +209,6 @@ func (app *Application) resolvePages() (pages []*Page) {
 		p.addLayouts(layouts...)
 		p.headElements = append(append([]element.IsHeadElement{}, app.web.headElements...), p.headElements...)
 		p.inheritDescription(app.web.description)
-		p.siteAddress = app.web.siteAddress
-		p.siteName = app.name
-		if p.socialImage == nil {
-			p.socialImage = app.web.socialImage
-		}
 		p.addStylesheets(app.web.stylesheets...)
 		p.addResetStylesheets(app.web.resetStylesheets...)
 		p.addScripts(app.web.scripts...)
@@ -226,6 +221,9 @@ func (app *Application) resolvePages() (pages []*Page) {
 		if len(p.children) > 0 {
 			pages = append(pages, p.flattenPages()...)
 		}
+	}
+	for _, p := range pages {
+		app.describeForSearch(p)
 	}
 	return
 }

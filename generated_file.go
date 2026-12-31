@@ -38,6 +38,8 @@ func (file generatedFile) handler(w http.ResponseWriter, r *http.Request) {
 
 // writeFiles writes every generated file into the static site.
 func (app *Application) writeFiles() {
+	// Resolving the pages adds their preview pictures.
+	app.flattenPages()
 	for _, file := range app.web.files {
 		data, err := file.contents()
 		if err != nil {

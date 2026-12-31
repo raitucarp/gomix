@@ -120,3 +120,36 @@ func TestRobotsAndFeed(t *testing.T) {
 		t.Errorf("entry id = %q", parsed.Entries[0].Id)
 	}
 }
+
+func TestPageCardsPictureEachIndexedPage(t *testing.T) {
+	var drawn []PageCard
+	app := newApplication(Name("Bakery"), Web(
+		SiteAddress("https://bakery.example"),
+		PageCards(PageCardSettings{Folder: "/cards/", Width: 1200, Height: 630, Format: PicturePng, Draw: func(card PageCard) ([]byte, error) {
+			drawn = append(drawn, card)
+			return []byte("picture of " + card.Title), nil
+		}}),
+		PageAt("/", PageTitle("Home"), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("home")) })),
+		PageAt("/rye", PageTitle("Rye"), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("rye")) })),
+		PageAt("/own", PageTitle("Own"), PageSocialImage("/own.png", 1200, 630, "Its own"),
+			PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("own")) })),
+		PageAt("/draft", PageTitle("Draft"), PageNoIndex(), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("draft")) })),
+	))
+	router := app.getMuxRouter()
+	rye := get(t, router, "/rye").Body.String()
+	if !strings.Contains(rye, `<meta property="og:image" content="https://bakery.example/cards/rye.png">`) {
+		t.Errorf("the rye page names no card of its own:\n%.2000s", rye)
+	}
+	if !strings.Contains(get(t, router, "/").Body.String(), `content="https://bakery.example/cards/home.png"`) {
+		t.Error("the home page's card must be named home")
+	}
+	if body := get(t, router, "/cards/rye.png").Body.String(); body != "picture of Rye" {
+		t.Errorf("the rye card is %q", body)
+	}
+	if !strings.Contains(get(t, router, "/own").Body.String(), `content="https://bakery.example/own.png"`) {
+		t.Error("a page's own picture must win over a card")
+	}
+	if get(t, router, "/cards/draft.png").Code == 200 || get(t, router, "/cards/own.png").Code == 200 {
+		t.Error("a page kept out of results, or with its own picture, got a card")
+	}
+}
