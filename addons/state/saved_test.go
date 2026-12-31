@@ -33,3 +33,12 @@ func TestASavedPageWideValueKeepsWhatTheStoreHolds(t *testing.T) {
 		t.Errorf("got  %s\nwant %s...", got, want)
 	}
 }
+
+// A control bound to a saved value takes the saved value as the page
+// starts, rather than writing its own starting text over it.
+func TestAControlBoundToASavedValueTakesIt(t *testing.T) {
+	const noteKey StorageKey = "note"
+	note := Text("").SavedInBrowser(noteKey)
+	field := State(element.TextArea()).Binds(note)
+	expect(t, featuresOf(field), "bind me to "+note.HyperscriptExpression())
+}

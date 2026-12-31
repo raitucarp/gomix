@@ -133,15 +133,16 @@ func TestAListWritesItsItemsAsLiterals(t *testing.T) {
 	}
 }
 
-// A bound control starts with the value, and hyperscript keeps them in step.
+// A bound control starts with the value, and hyperscript keeps them in step;
+// the control is named first, so it takes a value the page starts with.
 func TestBindsWritesTheStartingValue(t *testing.T) {
 	name := Text("Ann")
 	agreed := Flag(true)
 	field := State(element.Input()).Binds(name)
 	box := State(element.Input()).Binds(agreed)
-	expect(t, featuresOf(field), "bind "+name.HyperscriptExpression()+" to me")
+	expect(t, featuresOf(field), "bind me to "+name.HyperscriptExpression())
 	expect(t, field.Element().GetAttribute("value"), "Ann")
-	expect(t, featuresOf(box), "bind "+agreed.HyperscriptExpression()+" to me")
+	expect(t, featuresOf(box), "bind me to "+agreed.HyperscriptExpression())
 	if !strings.Contains(box.Render(), "checked") {
 		t.Errorf("a set flag should check its box: %s", box.Render())
 	}

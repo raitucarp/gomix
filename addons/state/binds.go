@@ -13,10 +13,12 @@ type Bindable interface {
 
 // Binds keeps the component, a form control, and bound in step both ways:
 // typing changes the value, and changing the value changes the control.
-// The control starts with the value's starting value.
+// The server writes the control with the value's starting value, and the
+// control takes the value the page starts with, such as one saved in the
+// browser.
 func (reactions *Reactions) Binds(bound Bindable) *Reactions {
 	bound.control(reactions.Element())
-	reactions.script.Features(hyperscript.Bind(bound, hyperscript.Me()))
+	reactions.script.Features(hyperscript.BindControl(hyperscript.Me(), bound))
 	return reactions
 }
 
