@@ -11,7 +11,7 @@ func sectionIndex(pages []DocumentationPage, section SiteSection) DocumentationP
 		Content: func() IsComponent {
 			var cards []IsComponent
 			for _, page := range pagesIn(pages, section) {
-				cards = append(cards, GalleryCard(page.Title, page.Summary, page.Path(), sectionIcon(section), sectionBlend(section)))
+				cards = append(cards, SectionGalleryCard(section, page.Title, page.Summary, page.Path()))
 			}
 			return Content(
 				Headline(section.Title),

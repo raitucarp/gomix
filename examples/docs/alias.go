@@ -3297,6 +3297,7 @@ var (
 	Routes                         = site.Routes
 	RuleSet                        = site.RuleSet
 	Sailboat                       = site.Sailboat
+	SectionGalleryCard             = site.SectionGalleryCard
 	SourceExample                  = site.SourceExample
 	SourceExcerpt                  = site.SourceExcerpt
 	SourceFile                     = site.SourceFile
