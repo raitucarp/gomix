@@ -53,7 +53,7 @@ func (matching *Matching[Option]) branches() []branch {
 	for index, matchCase := range matching.cases {
 		test := matching.choice.Is(matchCase.option)
 		branches = append(branches, branch{component: matchCase.component, test: test})
-		startsMatched = startsMatched || matchCase.option == matching.choice.initial
+		startsMatched = startsMatched || matching.choice.startsAt(matchCase.option)
 		if index == 0 {
 			anyCase = test.(condition).Value
 		} else {

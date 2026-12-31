@@ -40,13 +40,14 @@ func TestAMachineTakesTransitionsInOrder(t *testing.T) {
 
 	expect(t, featuresOf(holder), strings.Join([]string{
 		`init set ` + s + ` to "closed" end`,
+		`live set @` + string(door.attribute()) + ` to ` + s + ` end`,
 		`live set @data-state to ` + s + ` end`,
 		`on ` + opened.Name() + ` if ` + s + ` is "closed" then set ` + s + ` to "open" then wait 0ms then set @aria-expanded to true` +
 			` else if (` + s + ` is "locked") and ` + k + ` then set ` + s + ` to "open" then wait 0ms then set @aria-expanded to true end end`,
 		`on ` + locked.Name() + ` if (` + s + ` is "closed") and ` + k + ` then set ` + s + ` to "locked" end end`,
 		`on ` + closed.Name() + ` if ` + s + ` is "open" then set @aria-expanded to false then focus me then set ` + s + ` to "closed" end end`,
 	}, "\n"))
-	mustContain(t, holder.Render(), `data-state="closed"`, `data-machine="gomixMachine`)
+	mustContain(t, holder.Render(), `data-state="closed"`, string(door.attribute())+`="closed"`)
 }
 
 // Entering does not run as the machine starts, so a page does not move
@@ -80,7 +81,8 @@ func TestAMachineStylesItsStates(t *testing.T) {
 	panel := element.Div()
 	panel.Element().Style(door.Styles(doorOpen, styles.Hidden()), door.StylesInside(doorLocked, styles.Hidden()))
 	css := components.ExtractCSS(panel)
-	mustContain(t, css, `[data-state="open"]`, `:where([data-machine="`+door.name+`"][data-state="locked"])`)
+	attribute := string(door.attribute())
+	mustContain(t, css, `[`+attribute+`="open"]`, `:where([`+attribute+`="locked"])`)
 }
 
 // toastStatus is a set of states for the timed transition test.
