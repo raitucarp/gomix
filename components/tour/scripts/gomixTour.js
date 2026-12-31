@@ -46,16 +46,33 @@ function gomixTour(options) {
       root = this.$el;
       root.addEventListener("command", (event) => { if (event.command === "--start") this.start(); });
       if (!("command" in HTMLButtonElement.prototype)) {
-        document.addEventListener("click", (event) => {
+        this.started = (event) => {
+          if (!root.isConnected) {
+            this.destroy();
+            return;
+          }
           const button = event.target.closest(`[commandfor="${root.id}"][command="--start"]`);
           if (button) this.start();
-        });
+        };
+        document.addEventListener("click", this.started);
       }
-      const reposition = () => { if (this.index >= 0) this.place(true); };
-      addEventListener("resize", reposition);
-      addEventListener("scroll", reposition, true);
+      this.reposition = () => {
+        if (!root.isConnected) this.destroy();
+        else if (this.index >= 0) this.place(true);
+      };
+      addEventListener("resize", this.reposition);
+      addEventListener("scroll", this.reposition, true);
       const progress = load();
       if (o.autoStart && !progress.done) this.$nextTick(() => this.start(progress.step || 0));
+    },
+
+    // destroy stops listening once the tour leaves the page, as when a
+    // playground swaps in another version of it: Alpine calls it, and so
+    // does the next event after the tour has gone.
+    destroy() {
+      if (this.started) document.removeEventListener("click", this.started);
+      removeEventListener("resize", this.reposition);
+      removeEventListener("scroll", this.reposition, true);
     },
 
     part(name) {
