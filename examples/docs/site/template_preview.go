@@ -40,14 +40,16 @@ func (template TemplatePage) previewPath() LocationPath {
 }
 
 // RegisterTemplate adds a template's page to the site and serves the
-// template alone at its preview path. Each template file calls it from
-// init.
+// template alone at its preview path, for its frame. The preview stays
+// out of search results: the template's page is the one to find. Each
+// template file calls it from init.
 func RegisterTemplate(template TemplatePage) {
 	registered = append(registered, withIcon(withSourceFile(template.documentationPage(), 2)))
 	render := template.Render
 	RegisterWebParameters(PageAt(template.previewPath(),
 		PageTitle(template.Title+" template"),
 		PageComponent(func(*Page) IsComponent { return render() }),
+		PageNoIndex(),
 	))
 }
 
