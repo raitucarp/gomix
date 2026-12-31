@@ -1225,6 +1225,7 @@ const (
 	HyperScriptMethodConcat                         = hyperscript.MethodConcat
 	HyperScriptMethodDebug                          = hyperscript.MethodDebug
 	HyperScriptMethodError                          = hyperscript.MethodError
+	HyperScriptMethodEvery                          = hyperscript.MethodEvery
 	HyperScriptMethodFilter                         = hyperscript.MethodFilter
 	HyperScriptMethodFind                           = hyperscript.MethodFind
 	HyperScriptMethodFocus                          = hyperscript.MethodFocus
@@ -1247,6 +1248,7 @@ const (
 	HyperScriptMethodShowModal                      = hyperscript.MethodShowModal
 	HyperScriptMethodShowPopover                    = hyperscript.MethodShowPopover
 	HyperScriptMethodSlice                          = hyperscript.MethodSlice
+	HyperScriptMethodSome                           = hyperscript.MethodSome
 	HyperScriptMethodSort                           = hyperscript.MethodSort
 	HyperScriptMethodSplice                         = hyperscript.MethodSplice
 	HyperScriptMethodStopPropagation                = hyperscript.MethodStopPropagation
