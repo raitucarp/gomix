@@ -28,8 +28,8 @@ type TemplateScript struct {
 // Element returns the template's script element.
 func (template *TemplateScript) Element() *element.HtmlElement { return template.element }
 
-// Render writes the template's script element.
-func (template *TemplateScript) Render() string { return template.element.Render() }
+// Render writes the template's script element, as a page writes it.
+func (template *TemplateScript) Render() string { return components.Render(template) }
 
 // HyperscriptExpression reads the template, for Render.
 func (template *TemplateScript) HyperscriptExpression() string {
@@ -46,12 +46,40 @@ func (template *TemplateScript) Content(parts ...TemplatePart) *TemplateScript {
 }
 
 // setContent writes parts as the text of a template's script element.
+// The markup's elements go beside the text as StylesOnly, so the page's
+// stylesheet covers the elements the template writes.
 func setContent(script *element.HtmlElement, parts []TemplatePart) {
-	var written strings.Builder
+	var written templateWriter
 	writeParts(&written, parts)
 	script.GetNode().FirstChild = nil
 	script.GetNode().LastChild = nil
-	script.Children(element.Text("\n" + written.String()))
+	script.Children(element.Text("\n" + written.text.String()))
+	if len(written.styled) > 0 {
+		script.Children(components.StylesOnly(written.styled...))
+	}
+}
+
+// templateWriter writes a template's text, and keeps a copy of each
+// element of its markup for the page's stylesheet.
+type templateWriter struct {
+	text   strings.Builder
+	styled []components.IsComponent
+}
+
+// markup writes source as the template writes it: with its utility
+// styles as the classes the page writes them under, since the page
+// styles its own tree after the template's text is written, and with
+// its interpolations read. A copy as it is goes to the page's styles.
+func (written *templateWriter) markup(source *element.HtmlElement) string {
+	written.styled = append(written.styled, source.Clone())
+	return writeMarkup(source.Clone())
+}
+
+// writeMarkup writes copied, a copy of markup the template holds, with
+// its utility styles as classes and its interpolations read.
+func writeMarkup(copied *element.HtmlElement) string {
+	components.UseUtilityClasses(copied)
+	return fillInterpolations(copied.Render())
 }
 
 // Passing gives parameter its value, for Render.
@@ -61,11 +89,11 @@ func Passing(parameter Value, value Expression) Field {
 
 // TemplatePart is a part of a template: markup, a condition or a loop.
 type TemplatePart interface {
-	writeTemplate(written *strings.Builder)
+	writeTemplate(written *templateWriter)
 }
 
 // writeParts writes parts one after another.
-func writeParts(written *strings.Builder, parts []TemplatePart) {
+func writeParts(written *templateWriter, parts []TemplatePart) {
 	for _, part := range parts {
 		part.writeTemplate(written)
 	}
@@ -82,8 +110,8 @@ type markup struct {
 	component components.IsComponent
 }
 
-func (part markup) writeTemplate(written *strings.Builder) {
-	written.WriteString(fillInterpolations(part.component.Element().Render()) + "\n")
+func (part markup) writeTemplate(written *templateWriter) {
+	written.text.WriteString(written.markup(part.component.Element()) + "\n")
 }
 
 // Around writes component's opening tag, then parts, then its closing tag,
@@ -98,14 +126,15 @@ type around struct {
 	parts     []TemplatePart
 }
 
-func (part around) writeTemplate(written *strings.Builder) {
+func (part around) writeTemplate(written *templateWriter) {
 	marker := GeneratedName("Inside") + "x"
-	part.component.Element().Children(element.Text(marker))
-	rendered := fillInterpolations(part.component.Element().Render())
-	opening, closing, _ := strings.Cut(rendered, marker)
-	written.WriteString(opening + "\n")
+	written.styled = append(written.styled, part.component.Element().Clone())
+	marked := part.component.Element().Clone()
+	marked.Children(element.Text(marker))
+	opening, closing, _ := strings.Cut(writeMarkup(marked), marker)
+	written.text.WriteString(opening + "\n")
 	writeParts(written, part.parts)
-	written.WriteString(closing + "\n")
+	written.text.WriteString(closing + "\n")
 }
 
 // Interpolate is text that stands for expression in a template's Markup:
@@ -161,14 +190,14 @@ func (condition *TemplateCondition) Else(parts ...TemplatePart) *TemplateConditi
 	return condition
 }
 
-func (condition *TemplateCondition) writeTemplate(written *strings.Builder) {
-	written.WriteString("#if " + condition.condition.HyperscriptExpression() + "\n")
+func (condition *TemplateCondition) writeTemplate(written *templateWriter) {
+	written.text.WriteString("#if " + condition.condition.HyperscriptExpression() + "\n")
 	writeParts(written, condition.parts)
 	if len(condition.otherwise) > 0 {
-		written.WriteString("#else\n")
+		written.text.WriteString("#else\n")
 		writeParts(written, condition.otherwise)
 	}
-	written.WriteString("#end\n")
+	written.text.WriteString("#end\n")
 }
 
 // TemplateFor writes the parts body gives for each item of collection.
@@ -198,18 +227,18 @@ func (loop *TemplateLoop) Else(parts ...TemplatePart) *TemplateLoop {
 	return loop
 }
 
-func (loop *TemplateLoop) writeTemplate(written *strings.Builder) {
-	written.WriteString("#for " + loop.item.source + " in " + operand(loop.collection))
+func (loop *TemplateLoop) writeTemplate(written *templateWriter) {
+	written.text.WriteString("#for " + loop.item.source + " in " + operand(loop.collection))
 	if loop.filter != nil {
-		written.WriteString(" where " + loop.filter.HyperscriptExpression())
+		written.text.WriteString(" where " + loop.filter.HyperscriptExpression())
 	}
-	written.WriteString("\n")
+	written.text.WriteString("\n")
 	writeParts(written, loop.parts)
 	if len(loop.otherwise) > 0 {
-		written.WriteString("#else\n")
+		written.text.WriteString("#else\n")
 		writeParts(written, loop.otherwise)
 	}
-	written.WriteString("#end\n")
+	written.text.WriteString("#end\n")
 }
 
 // TemplateBreak stops the loop it is in.
@@ -220,6 +249,6 @@ func TemplateContinue() TemplatePart { return directive("#continue") }
 
 type directive string
 
-func (part directive) writeTemplate(written *strings.Builder) {
-	written.WriteString(string(part) + "\n")
+func (part directive) writeTemplate(written *templateWriter) {
+	written.text.WriteString(string(part) + "\n")
 }
