@@ -8,8 +8,11 @@ import (
 )
 
 // TranslateNode says every phrase in the tree under root in language: each
-// Translation becomes plain text and each translated attribute takes the
-// phrase's words, leaving no mark behind. A page does this as it renders.
+// Translation becomes plain text, each translated attribute takes the
+// phrase's words and each template attribute the template in language,
+// leaving no mark behind. A part of the tree marked with another lang is
+// said in that language, as a script reading the closest lang would.
+// A page does this as it renders.
 func TranslateNode(root *html.Node, language i18n.Language) {
 	var spans []*html.Node
 	for node := range selfAndDescendants(root) {
@@ -18,6 +21,7 @@ func TranslateNode(root *html.Node, language i18n.Language) {
 		}
 		kept := node.Attr[:0]
 		var translated []html.Attribute
+		said := languageAt(node, language)
 		for _, attribute := range node.Attr {
 			if attribute.Key == phraseAttribute {
 				spans = append(spans, node)
@@ -26,7 +30,13 @@ func TranslateNode(root *html.Node, language i18n.Language) {
 			}
 			if name, found := strings.CutPrefix(attribute.Key, phraseAttributePrefix); found {
 				if phrase, ok := i18n.Decode(attribute.Val); ok {
-					translated = append(translated, html.Attribute{Key: name, Val: phrase.In(language)})
+					translated = append(translated, html.Attribute{Key: name, Val: phrase.In(said)})
+				}
+				continue
+			}
+			if name, found := strings.CutPrefix(attribute.Key, templateAttributePrefix); found {
+				if template, ok := i18n.DecodeTemplate(attribute.Val); ok {
+					translated = append(translated, html.Attribute{Key: name, Val: template.In(said)})
 				}
 				continue
 			}
@@ -40,7 +50,7 @@ func TranslateNode(root *html.Node, language i18n.Language) {
 	for _, span := range spans {
 		said := textOf(span)
 		if phrase, ok := i18n.Decode(attributeOf(span, phraseAttribute)); ok {
-			said = phrase.In(language)
+			said = phrase.In(languageAt(span, language))
 		}
 		text := &html.Node{Type: html.TextNode, Data: said}
 		if span.Parent == nil {
@@ -55,6 +65,25 @@ func TranslateNode(root *html.Node, language i18n.Language) {
 		span.Parent.InsertBefore(text, span)
 		span.Parent.RemoveChild(span)
 	}
+}
+
+// languageAt is the language of node's closest lang, or the page's
+// language where none names one gomix can read.
+func languageAt(node *html.Node, page i18n.Language) i18n.Language {
+	for ; node != nil; node = node.Parent {
+		if node.Type != html.ElementNode {
+			continue
+		}
+		for _, attribute := range node.Attr {
+			if attribute.Key != "lang" {
+				continue
+			}
+			if language, err := i18n.Parse(attribute.Val); err == nil {
+				return language
+			}
+		}
+	}
+	return page
 }
 
 // selfAndDescendants yields node and every node under it.
