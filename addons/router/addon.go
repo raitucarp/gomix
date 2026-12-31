@@ -16,9 +16,14 @@ const AddonName = "Router"
 //go:embed router.js
 var script string
 
+// settleDeferred ends the loading of the parts Deferred loads.
+//
+//go:embed deferred.js
+var settleDeferred string
+
 // Addon adds the router to every page, and htmx with it, which loads the
-// parts of a page that come later and handles their attributes after
-// each swap.
+// parts of a page that come later, made with Deferred, and handles their
+// attributes after each swap.
 func Addon(options ...Option) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
 		return gomix.WebScope, func(params ...any) {
@@ -34,7 +39,7 @@ func Addon(options ...Option) gomix.AppParam {
 				option(&chosen)
 			}
 			app.Apply(scope, gomix.Head(settingsOf(chosen)...))
-			app.Apply(scope, gomix.JavaScripts(script))
+			app.Apply(scope, gomix.JavaScripts(script, settleDeferred))
 		}
 	}
 }

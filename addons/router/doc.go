@@ -29,6 +29,14 @@
 // page is often there before the click; Preload changes when, for a link
 // or a region. Links marked CurrentPage or CurrentSection follow the page
 // on show, and ViewTransitions animates each swap.
+//
+// Deferred leaves part of a page out and loads it after, from a fragment,
+// with content to show while it loads and if it cannot:
+//
+//	Deferred(reviewsAddress).
+//		Pending(Skeleton()).
+//		Failed(Alert(AlertTitle(Text("The reviews could not load.")))).
+//		OnSight()
 package router
 
 //gomix:alias Router
