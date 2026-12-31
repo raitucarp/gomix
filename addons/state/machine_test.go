@@ -3,6 +3,7 @@ package state
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/raitucarp/gomix/addons/hyperscript"
 	"github.com/raitucarp/gomix/components"
@@ -80,4 +81,37 @@ func TestAMachineStylesItsStates(t *testing.T) {
 	panel.Element().Style(door.Styles(doorOpen, styles.Hidden()), door.StylesInside(doorLocked, styles.Hidden()))
 	css := components.ExtractCSS(panel)
 	mustContain(t, css, `[data-state="open"]`, `:where([data-machine="`+door.name+`"][data-state="locked"])`)
+}
+
+// toastStatus is a set of states for the timed transition test.
+type toastStatus string
+
+const (
+	toastShowing toastStatus = "showing"
+	toastHeld    toastStatus = "held"
+	toastGone    toastStatus = "gone"
+)
+
+// A timed transition starts its wait as its state is entered, the first
+// state included, counts each entry, and is taken only if the machine has
+// not moved since. Browser events take transitions too.
+func TestATimedTransitionWaitsInItsState(t *testing.T) {
+	toast := Machine(toastShowing).
+		From(toastShowing,
+			TransitionAfter(5*time.Second, toastGone),
+			Transition(hyperscript.EventMouseEnter, toastHeld),
+		).
+		From(toastHeld, Transition(hyperscript.EventMouseLeave, toastShowing))
+	start := toast.transitions[0].transition.timer.start.Name()
+	s, e := toast.HyperscriptExpression(), toast.entries.HyperscriptExpression()
+	features := featuresOf(State(element.Div()).Runs(toast))
+
+	mustContain(t, features,
+		`init send `+start+` end`,
+		`on mouseenter if `+s+` is "showing" then increment `+e+` by 1 then set `+s+` to "held" end end`,
+		`on mouseleave if `+s+` is "held" then increment `+e+` by 1 then set `+s+` to "showing" then send `+start+` end end`,
+		`on every `+start+` set gomixLocal`,
+		` to `+e+` then wait 5s then if (`+e+` is gomixLocal`,
+		`) and (`+s+` is "showing") then increment `+e+` by 1 then set `+s+` to "gone" end end`,
+	)
 }

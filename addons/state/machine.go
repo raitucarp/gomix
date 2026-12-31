@@ -15,6 +15,7 @@ import (
 // design does not allow, such as a dialog both opening and closing.
 type MachineValue[Status comparable] struct {
 	choice      *ChoiceValue[Status]
+	entries     *NumberValue
 	name        string
 	transitions []fromTransition[Status]
 	entering    map[Status][]hyperscript.Command
@@ -33,6 +34,7 @@ type fromTransition[Status comparable] struct {
 func Machine[Status comparable](initial Status) *MachineValue[Status] {
 	return &MachineValue[Status]{
 		choice:   Choice(initial),
+		entries:  Number(0),
 		name:     hyperscript.GeneratedName("Machine"),
 		entering: map[Status][]hyperscript.Command{},
 		leaving:  map[Status][]hyperscript.Command{},
@@ -72,7 +74,7 @@ func (machine *MachineValue[Status]) Leaving(state Status, commands ...hyperscri
 	return machine
 }
 
-// Send sends event from the element it runs on. The event rises to the
+// Send sends event, one of your own, from the element it runs on. The event rises to the
 // component the machine runs on, so use Send inside that component; from
 // elsewhere, send the event to the component with hyperscript.Send(event).To.
 func (machine *MachineValue[Status]) Send(event hyperscript.CustomEvent) hyperscript.Command {

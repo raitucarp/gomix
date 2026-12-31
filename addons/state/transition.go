@@ -1,24 +1,51 @@
 package state
 
-import "github.com/raitucarp/gomix/addons/hyperscript"
+import (
+	"time"
 
-// MachineTransition goes to a state on an event, made with Transition.
+	"github.com/raitucarp/gomix/addons/hyperscript"
+)
+
+// MachineTransition goes to a state on an event, made with Transition, or
+// after a time in a state, made with TransitionAfter.
 type MachineTransition[Status comparable] struct {
-	event   hyperscript.CustomEvent
+	event   hyperscript.Handler
+	timer   *machineTimer
 	target  Status
 	guard   hyperscript.Expression
 	actions []hyperscript.Command
 }
 
-// Transition goes to target when event comes, for a machine's From. The
-// target's type is the machine's states, so a transition to a state of
-// another machine does not compile.
-func Transition[Status comparable](event hyperscript.CustomEvent, target Status) MachineTransition[Status] {
+// machineTimer is the wait of a transition made with TransitionAfter, and
+// the event that starts it as its state is entered.
+type machineTimer struct {
+	delay time.Duration
+	start hyperscript.CustomEvent
+}
+
+// Transition goes to target when event comes, for a machine's From: an
+// event of your own from hyperscript.NewEvent, or one of the browser such
+// as hyperscript.EventMouseEnter, which the component the machine runs on
+// hears. The target's type is the machine's states, so a transition to a
+// state of another machine does not compile.
+func Transition[Status comparable](event hyperscript.Handler, target Status) MachineTransition[Status] {
 	return MachineTransition[Status]{event: event, target: target}
 }
 
+// TransitionAfter goes to target once the machine has been in the state
+// for delay, for a machine's From, such as a message that leaves after a
+// few seconds. Leaving the state stops the wait, and entering it again
+// starts a new one. Give the reader a way to stop or lengthen it, such as
+// a state without the timer while the pointer or focus is on the
+// component, so no one is hurried.
+func TransitionAfter[Status comparable](delay time.Duration, target Status) MachineTransition[Status] {
+	return MachineTransition[Status]{timer: &machineTimer{delay: delay, start: hyperscript.NewEvent()}, target: target}
+}
+
 // When takes the transition only while test holds, such as a flag. When
-// it does not, the state's next transition for the event is tried.
+// it does not, the state's next transition for the event is tried. A
+// timed transition whose test does not hold when its time comes is not
+// taken.
 func (transition MachineTransition[Status]) When(test hyperscript.Expression) MachineTransition[Status] {
 	transition.guard = test
 	return transition
