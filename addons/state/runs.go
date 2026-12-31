@@ -25,6 +25,7 @@ func (reactions *Reactions) Runs(machines ...Runner) *Reactions {
 }
 
 func (machine *MachineValue[Status]) runningOn(reactions *Reactions) {
+	machine.requireFinalStatesEnd()
 	reactions.Holds(machine.choice)
 	if machine.remembers() {
 		reactions.Holds(machine.left)
@@ -40,6 +41,9 @@ func (machine *MachineValue[Status]) runningOn(reactions *Reactions) {
 				reactions.On(hyperscript.Listen(each.transition.timer.start).Every(), machine.waiting(each)...)
 			}
 		}
+	}
+	if machine.eventless() {
+		machine.settling(reactions)
 	}
 	for _, nested := range machine.nested() {
 		nested.runningOn(reactions)

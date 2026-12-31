@@ -81,6 +81,10 @@
 // nested machines back in the states they were in, and ResumingAll does
 // so at every depth: history states, in the words of statecharts.
 //
+// Final marks the states in which a machine is done; entering one sends
+// its Finished, for the machine around it. TransitionAlways is taken with
+// no event, as soon as its state and its When hold.
+//
 // Values are hyperscript expressions and places, so every command and
 // operator of the hyperscript addon works with them: Send an event made
 // with hyperscript.NewEvent, Set an attribute named by a constant such as

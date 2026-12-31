@@ -39,7 +39,7 @@ func (machine *MachineValue[Status]) enteringState(state Status, resuming histor
 	}
 	now = append(now, machine.choice.Set(state))
 	now = append(now, machine.startTimers(state)...)
-	shown = append(shown, machine.entering[state]...)
+	shown = append(shown, machine.shownIn(state)...)
 	for _, nested := range machine.regions[state] {
 		nestedNow, nestedShown := nested.entered(resuming)
 		now = append(now, nestedNow...)
@@ -115,6 +115,21 @@ func (machine *MachineValue[Status]) exiting() []hyperscript.Command {
 		commands = append(commands, machine.left.set(machine.choice))
 	}
 	return append(commands, machine.choice.unset())
+}
+
+// shownIn are the commands that run once the page shows state: its
+// Entering commands, then Finished for a final state. A machine with
+// transitions taken without an event may leave the state before the page
+// shows it, so they run only while it is still in it.
+func (machine *MachineValue[Status]) shownIn(state Status) []hyperscript.Command {
+	shown := append([]hyperscript.Command{}, machine.entering[state]...)
+	if machine.isFinal(state) {
+		shown = append(shown, hyperscript.Send(machine.finished))
+	}
+	if len(shown) > 0 && machine.eventless() {
+		return []hyperscript.Command{hyperscript.If(machine.inState(state), shown...)}
+	}
+	return shown
 }
 
 // afterShown runs commands once the page shows a new state: the page
