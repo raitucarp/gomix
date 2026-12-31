@@ -147,3 +147,15 @@ func TestIDRenamesThePanels(t *testing.T) {
 		t.Errorf("ID not applied in a viewport:\n%s", viewport)
 	}
 }
+
+// A trigger marked current says so with aria-current, which the recipe
+// styles, so the bar shows the reader's place while its panel is shut.
+func TestCurrentMarksTheTrigger(t *testing.T) {
+	rendered := Root(Item("docs", Trigger(Text("Docs")).Current(), Content(Link("/guide", Text("Guide"))))).Element().Render()
+	if !strings.Contains(rendered, `aria-current="true"`) {
+		t.Errorf("a current trigger renders %s", rendered)
+	}
+	if all := strings.Join(recipe.CSS(ThemeDefault), "\n"); !strings.Contains(all, "trigger") || !strings.Contains(all, "aria-current") {
+		t.Error("the recipe does not style a current trigger")
+	}
+}
