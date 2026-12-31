@@ -1,0 +1,23 @@
+/* The caret after the text of a message still being written. */
+
+.gomix-chat-message__content[data-streaming]::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.5em;
+  block-size: 1em;
+  margin-inline-start: 0.125em;
+  vertical-align: -0.125em;
+  background: currentColor;
+  animation: gomix-chat-caret 1s steps(1, end) infinite;
+}
+
+@keyframes gomix-chat-caret {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gomix-chat-message__content[data-streaming]::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
