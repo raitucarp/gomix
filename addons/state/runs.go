@@ -26,6 +26,9 @@ func (reactions *Reactions) Runs(machines ...Runner) *Reactions {
 
 func (machine *MachineValue[Status]) runningOn(reactions *Reactions) {
 	reactions.Holds(machine.choice)
+	if machine.remembers() {
+		reactions.Holds(machine.left)
+	}
 	machine.mirror(reactions, machine.attribute())
 	if machine.timed() {
 		reactions.Holds(machine.entries)

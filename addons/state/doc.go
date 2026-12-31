@@ -77,6 +77,10 @@
 //		While(Playing, speed)
 //	State(Box(...)).Runs(player, sound)
 //
+// A transition marked Resuming enters its target as it was left, its
+// nested machines back in the states they were in, and ResumingAll does
+// so at every depth: history states, in the words of statecharts.
+//
 // Values are hyperscript expressions and places, so every command and
 // operator of the hyperscript addon works with them: Send an event made
 // with hyperscript.NewEvent, Set an attribute named by a constant such as
