@@ -56,13 +56,14 @@ func TestMarksSetTheAttributesTheScriptReads(t *testing.T) {
 		return element.A(element.Text("Button")).Href("/components/button/").Element()
 	}
 	for want, navigation := range map[string]*router.Navigation{
-		`data-router-outlet="page"`:       router.Router(element.Div()).Outlet("page"),
-		`data-router-current="page"`:      router.Router(link()).CurrentPage(),
-		`data-router-current="section"`:   router.Router(link()).Current(router.CurrentSection),
-		`data-router-preload="sight"`:     router.Router(link()).PreloadOnSight(),
-		`data-router-preload="never"`:     router.Router(element.Nav()).Preload(router.PreloadNever),
-		`data-router="off"`:               router.Router(element.Div()).NoRouting(),
-		`data-router-transition="mascot"`: router.Router(element.Img()).TransitionName("mascot"),
+		`data-router-outlet="page"`:                   router.Router(element.Div()).Outlet("page"),
+		`data-router-current="page"`:                  router.Router(link()).CurrentPage(),
+		`data-router-current="section"`:               router.Router(link()).Current(router.CurrentSection),
+		`data-router-addresses="/elements/ /styles/"`: router.Router(element.Button()).CurrentUnder("/elements/", "/styles/"),
+		`data-router-preload="sight"`:                 router.Router(link()).PreloadOnSight(),
+		`data-router-preload="never"`:                 router.Router(element.Nav()).Preload(router.PreloadNever),
+		`data-router="off"`:                           router.Router(element.Div()).NoRouting(),
+		`data-router-transition="mascot"`:             router.Router(element.Img()).TransitionName("mascot"),
 	} {
 		if rendered := navigation.Render(); !strings.Contains(rendered, want) {
 			t.Errorf("want %s in %s", want, rendered)
