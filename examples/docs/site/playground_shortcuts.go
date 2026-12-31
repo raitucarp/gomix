@@ -166,7 +166,9 @@ func combined(render func() IsComponent, picked []playgroundChoice) playgroundCo
 	subject := reflect.ValueOf(render())
 	for index, choice := range picked {
 		keys[index] = choice.value
-		if choice.method != "" {
+		if choice.apply != nil {
+			subject = choice.apply(subject)
+		} else if choice.method != "" {
 			subject = subject.MethodByName(choice.method).Call(nil)[0]
 		}
 	}

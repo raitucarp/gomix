@@ -35,10 +35,16 @@ type playgroundAxis struct {
 	unset string
 }
 
-// playgroundChoice is one value of an axis and the method that picks it.
+// playgroundChoice is one value of an axis and the method that picks it,
+// with the arguments it is called with, written as code, when it takes
+// any.
 type playgroundChoice struct {
-	value  string
-	method string
+	value     string
+	method    string
+	arguments string
+	// apply calls the method on a component, for a choice that takes
+	// arguments; a choice without one is called by its name.
+	apply func(reflect.Value) reflect.Value
 }
 
 // palettes are the colour scales a playground offers.
@@ -57,6 +63,9 @@ var palettes = []Palette{
 // example's code calls that component and not a layout around it. A page whose
 // first example offers no choice gets none.
 func playgroundFor(component ComponentPage) (playground, bool) {
+	if component.Playground.subject != nil {
+		return component.Playground.playground()
+	}
 	if len(component.Examples) == 0 {
 		return playground{}, false
 	}
