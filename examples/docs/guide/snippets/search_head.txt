@@ -1,0 +1,16 @@
+<title>Rye | Bakery</title>
+<meta name="description" content="Rye bread, step by step.">
+<link rel="canonical" href="https://bakery.example/rye/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rye">
+<meta property="og:url" content="https://bakery.example/rye/">
+<meta property="og:site_name" content="Bakery">
+<meta property="og:description" content="Rye bread, step by step.">
+<meta property="article:modified_time" content="2026-12-30T09:00:00Z">
+<meta property="og:image" content="https://bakery.example/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A loaf on a board">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Bakery news" href="/feed.xml">
