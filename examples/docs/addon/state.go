@@ -108,6 +108,12 @@ func statePage() IsComponent {
 		Paragraph("The corner shop is two pages with a cart. Add something on one page, go to the other, and the cart still holds it."),
 		pageLinks(pageLink{"Visit the corner shop", stateShopRoute.Href(stateShopAddress{Item: shopItems[0].slug})}),
 
+		Subheading("Values saved in the browser"),
+		Paragraph("SavedInBrowser keeps a value in the browser's local storage under a key, so it outlives the visit and every tab of the site shares it. The key is a StateStorageKey, declared once as a constant; give it a new name when the kind of value saved under it changes."),
+		Paragraph("The server writes the starting value, so the page reads before any script runs; as the page starts, it takes the saved value instead, when the browser keeps one. Every change is written back, an item added to a list included, and a change made in another tab arrives here too. A value both AcrossPage and saved reads the browser only while the store is empty."),
+		Example("A note kept between visits", stateSavedNote),
+		Paragraph("Type a note and reload the page: the note and the count come back. Open the page in a second tab and type there; this tab follows."),
+
 		Subheading("Commands"),
 		Paragraph("A reaction's changes are hyperscript commands, so anything the hyperscript addon writes goes in a reaction beside a value's own changes, and a value goes wherever hyperscript reads one:"),
 		Bullets(

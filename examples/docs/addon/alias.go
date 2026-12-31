@@ -305,6 +305,7 @@ type (
 	StateNumberValue                          = state.NumberValue
 	StateReactions                            = state.Reactions
 	StateRunner                               = state.Runner
+	StateStorageKey                           = state.StorageKey
 	StateTextValue                            = state.TextValue
 	StateValue                                = state.Value
 	ThreeGeometry                             = three.Geometry
@@ -1418,6 +1419,7 @@ const (
 	HyperScriptMethodFilter                         = hyperscript.MethodFilter
 	HyperScriptMethodFind                           = hyperscript.MethodFind
 	HyperScriptMethodFocus                          = hyperscript.MethodFocus
+	HyperScriptMethodGetItem                        = hyperscript.MethodGetItem
 	HyperScriptMethodIncludes                       = hyperscript.MethodIncludes
 	HyperScriptMethodIndexOf                        = hyperscript.MethodIndexOf
 	HyperScriptMethodInfo                           = hyperscript.MethodInfo
@@ -1428,11 +1430,13 @@ const (
 	HyperScriptMethodPush                           = hyperscript.MethodPush
 	HyperScriptMethodQuerySelector                  = hyperscript.MethodQuerySelector
 	HyperScriptMethodRemove                         = hyperscript.MethodRemove
+	HyperScriptMethodRemoveItem                     = hyperscript.MethodRemoveItem
 	HyperScriptMethodReplace                        = hyperscript.MethodReplace
 	HyperScriptMethodReportValidity                 = hyperscript.MethodReportValidity
 	HyperScriptMethodRequestSubmit                  = hyperscript.MethodRequestSubmit
 	HyperScriptMethodReset                          = hyperscript.MethodReset
 	HyperScriptMethodScrollIntoView                 = hyperscript.MethodScrollIntoView
+	HyperScriptMethodSetItem                        = hyperscript.MethodSetItem
 	HyperScriptMethodShift                          = hyperscript.MethodShift
 	HyperScriptMethodShowModal                      = hyperscript.MethodShowModal
 	HyperScriptMethodShowPopover                    = hyperscript.MethodShowPopover
@@ -1484,9 +1488,11 @@ const (
 	HyperScriptPropertyLength                       = hyperscript.PropertyLength
 	HyperScriptPropertyLocation                     = hyperscript.PropertyLocation
 	HyperScriptPropertyMetaKey                      = hyperscript.PropertyMetaKey
+	HyperScriptPropertyNewValue                     = hyperscript.PropertyNewValue
 	HyperScriptPropertyNextElementSibling           = hyperscript.PropertyNextElementSibling
 	HyperScriptPropertyOffsetHeight                 = hyperscript.PropertyOffsetHeight
 	HyperScriptPropertyOffsetWidth                  = hyperscript.PropertyOffsetWidth
+	HyperScriptPropertyOldValue                     = hyperscript.PropertyOldValue
 	HyperScriptPropertyOpen                         = hyperscript.PropertyOpen
 	HyperScriptPropertyOuterHtml                    = hyperscript.PropertyOuterHtml
 	HyperScriptPropertyParentElement                = hyperscript.PropertyParentElement
@@ -1500,6 +1506,7 @@ const (
 	HyperScriptPropertySelectedIndex                = hyperscript.PropertySelectedIndex
 	HyperScriptPropertyShiftKey                     = hyperscript.PropertyShiftKey
 	HyperScriptPropertySrc                          = hyperscript.PropertySrc
+	HyperScriptPropertyStorageArea                  = hyperscript.PropertyStorageArea
 	HyperScriptPropertyStyle                        = hyperscript.PropertyStyle
 	HyperScriptPropertyTagName                      = hyperscript.PropertyTagName
 	HyperScriptPropertyTarget                       = hyperscript.PropertyTarget
@@ -7536,6 +7543,7 @@ var (
 	HyperScriptBeep                            = hyperscript.Beep
 	HyperScriptBeeping                         = hyperscript.Beeping
 	HyperScriptBind                            = hyperscript.Bind
+	HyperScriptBindControl                     = hyperscript.BindControl
 	HyperScriptBlur                            = hyperscript.Blur
 	HyperScriptBody                            = hyperscript.Body
 	HyperScriptBoolean                         = hyperscript.Boolean
@@ -7608,6 +7616,7 @@ var (
 	HyperScriptLength                          = hyperscript.Length
 	HyperScriptListen                          = hyperscript.Listen
 	HyperScriptLive                            = hyperscript.Live
+	HyperScriptLocalStorage                    = hyperscript.LocalStorage
 	HyperScriptLocalVariable                   = hyperscript.LocalVariable
 	HyperScriptLog                             = hyperscript.Log
 	HyperScriptMake                            = hyperscript.Make
@@ -7673,6 +7682,7 @@ var (
 	HyperScriptSelection                       = hyperscript.Selection
 	HyperScriptSelectorOf                      = hyperscript.SelectorOf
 	HyperScriptSend                            = hyperscript.Send
+	HyperScriptSessionStorage                  = hyperscript.SessionStorage
 	HyperScriptSet                             = hyperscript.Set
 	HyperScriptSetOn                           = hyperscript.SetOn
 	HyperScriptSettle                          = hyperscript.Settle
