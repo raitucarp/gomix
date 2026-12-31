@@ -47,6 +47,7 @@ import (
 	file_upload "github.com/raitucarp/gomix/components/file_upload"
 	flex "github.com/raitucarp/gomix/components/flex"
 	floating_panel "github.com/raitucarp/gomix/components/floating_panel"
+	form "github.com/raitucarp/gomix/components/form"
 	formatbyte "github.com/raitucarp/gomix/components/format_byte"
 	formatdate "github.com/raitucarp/gomix/components/format_date"
 	formatnumber "github.com/raitucarp/gomix/components/format_number"
@@ -70,6 +71,8 @@ import (
 	marquee "github.com/raitucarp/gomix/components/marquee"
 	menu "github.com/raitucarp/gomix/components/menu"
 	meter "github.com/raitucarp/gomix/components/meter"
+	native_checkbox "github.com/raitucarp/gomix/components/native_checkbox"
+	native_radio "github.com/raitucarp/gomix/components/native_radio"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
 	number_input "github.com/raitucarp/gomix/components/number_input"
@@ -142,9 +145,13 @@ type (
 	PageParams                         = gomix.PageParams
 	PageSetup                          = gomix.PageSetup
 	Pages                              = gomix.Pages
+	Route[Address any]                 = gomix.Route[Address]
 	Scope                              = gomix.Scope
 	Comp                               = components.Comp
+	EachComponent[Item any]            = components.EachComponent[Item]
 	IsComponent                        = components.IsComponent
+	MatchCase[Value comparable]        = components.MatchCase[Value]
+	MatchComponent[Value comparable]   = components.MatchComponent[Value]
 	PageStyler                         = components.PageStyler
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
@@ -179,6 +186,7 @@ type (
 	BleedRootComponent                 = bleed.RootComponent
 	BlockquoteAlignment                = blockquote.Alignment
 	BlockquoteCaptionComponent         = blockquote.CaptionComponent
+	BlockquoteCiteComponent            = blockquote.CiteComponent
 	BlockquoteContentComponent         = blockquote.ContentComponent
 	BlockquoteIconComponent            = blockquote.IconComponent
 	BlockquoteRootComponent            = blockquote.RootComponent
@@ -364,6 +372,8 @@ type (
 	FloatingPanelStageTriggerComponent = floating_panel.StageTriggerComponent
 	FloatingPanelTitleComponent        = floating_panel.TitleComponent
 	FloatingPanelTriggerComponent      = floating_panel.TriggerComponent
+	FormMethod                         = form.Method
+	FormRootComponent                  = form.RootComponent
 	FormatByteLocale                   = formatbyte.Locale
 	FormatByteRootComponent            = formatbyte.RootComponent
 	FormatByteUnit                     = formatbyte.Unit
@@ -472,6 +482,8 @@ type (
 	MeterSize                          = meter.Size
 	MeterValueTextComponent            = meter.ValueTextComponent
 	MeterVariant                       = meter.Variant
+	NativeCheckboxRootComponent        = native_checkbox.RootComponent
+	NativeRadioRootComponent           = native_radio.RootComponent
 	NativeSelectOptionComponent        = native_select.OptionComponent
 	NativeSelectOptionGroupComponent   = native_select.OptionGroupComponent
 	NativeSelectRootComponent          = native_select.RootComponent
@@ -716,20 +728,24 @@ type (
 	AnchorTarget                       = element.AnchorTarget
 	AreaShape                          = element.AreaShape
 	AudioPreload                       = element.AudioPreload
+	AutoCapitalize                     = element.AutoCapitalize
 	AutoComplete                       = element.AutoComplete
 	CrossOrigin                        = element.CrossOrigin
+	DialogClosedBy                     = element.DialogClosedBy
 	Direction                          = element.Direction
 	EncType                            = element.EncType
-	FormMethod                         = element.FormMethod
-	FormMinMaxValue                    = element.FormMinMaxValue
+	FetchPriority                      = element.FetchPriority
 	FormRel                            = element.FormRel
 	FormTarget                         = element.FormTarget
+	HtmlButtonCommand                  = element.ButtonCommand
 	HtmlButtonType                     = element.ButtonType
 	HtmlElement                        = element.HtmlElement
+	HtmlFormMethod                     = element.FormMethod
 	HtmlInputType                      = element.InputType
 	HttpEquiv                          = element.HttpEquiv
 	IframeReferrerPolicy               = element.IframeReferrerPolicy
 	IframeSandbox                      = element.IframeSandbox
+	ImageDecoding                      = element.ImageDecoding
 	ImageReferrerPolicy                = element.ImageReferrerPolicy
 	InputAccept                        = element.InputAccept
 	InputAutoCompleteValue             = element.InputAutoCompleteValue
@@ -741,11 +757,14 @@ type (
 	IsHeadElement                      = element.IsHeadElement
 	KeyHint                            = element.KeyHint
 	LanguageCode                       = element.LanguageCode
+	LinkDestination                    = element.LinkDestination
 	LinkRelationship                   = element.LinkRelationship
 	Loading                            = element.Loading
 	MetaName                           = element.MetaName
+	OrderedListType                    = element.OrderedListType
 	PopoverTargetAction                = element.PopoverTargetAction
 	RefererPolicy                      = element.RefererPolicy
+	ShadowRootMode                     = element.ShadowRootMode
 	TargetAction                       = element.TargetAction
 	TextAreaWrap                       = element.TextAreaWrap
 	ThScope                            = element.ThScope
@@ -761,13 +780,17 @@ type (
 	StyleProp                          = styles.StyleProp
 	StyleVariant                       = styles.StyleVariant
 	Angle                              = value.Angle
+	ColorStopValue                     = value.ColorStopValue
 	CustomProperty                     = value.CustomProperty
 	Hexcolor                           = value.Hexcolor
 	HslaColor                          = value.HslaColor
+	LayersValue                        = value.LayersValue
+	LightDarkColorValue                = value.LightDarkColorValue
 	LiteralValue                       = value.LiteralValue
 	NumberValue[T value.Numeric]       = value.NumberValue[T]
 	Numeric                            = value.Numeric
 	PercentageValue                    = value.PercentageValue
+	RadialGradientValue                = value.RadialGradientValue
 	RatioValue                         = value.RatioValue
 	RgbaColor                          = value.RgbaColor
 	Unit[T value.Numeric]              = value.Unit[T]
@@ -1229,6 +1252,9 @@ const (
 	FloatingPanelStageDefault                       = floating_panel.StageDefault
 	FloatingPanelStageMaximized                     = floating_panel.StageMaximized
 	FloatingPanelStageMinimized                     = floating_panel.StageMinimized
+	FormDialog                                      = form.Dialog
+	FormGet                                         = form.Get
+	FormPost                                        = form.Post
 	FormatByteBrazilianPortuguese                   = formatbyte.BrazilianPortuguese
 	FormatByteBritishEnglish                        = formatbyte.BritishEnglish
 	FormatByteEnglish                               = formatbyte.English
@@ -2045,7 +2071,6 @@ const (
 	TreeViewSizeXs                                  = treeview.SizeXs
 	TreeViewSolid                                   = treeview.Solid
 	TreeViewSubtle                                  = treeview.Subtle
-	AlpineVersion                                   = ui.AlpineVersion
 	DefaultPalette                                  = ui.DefaultPalette
 	GlyphCalendar                                   = ui.GlyphCalendar
 	GlyphCheck                                      = ui.GlyphCheck
@@ -2116,64 +2141,44 @@ const (
 	SizeSmall                                       = ui.SizeSmall
 	SizeXl                                          = ui.SizeXl
 	SizeXs                                          = ui.SizeXs
-	TokenBackground                                 = ui.TokenBackground
-	TokenBackgroundBackdrop                         = ui.TokenBackgroundBackdrop
-	TokenBackgroundEmphasized                       = ui.TokenBackgroundEmphasized
-	TokenBackgroundError                            = ui.TokenBackgroundError
-	TokenBackgroundInfo                             = ui.TokenBackgroundInfo
-	TokenBackgroundInverted                         = ui.TokenBackgroundInverted
-	TokenBackgroundMuted                            = ui.TokenBackgroundMuted
-	TokenBackgroundPanel                            = ui.TokenBackgroundPanel
-	TokenBackgroundSubtle                           = ui.TokenBackgroundSubtle
-	TokenBackgroundSuccess                          = ui.TokenBackgroundSuccess
-	TokenBackgroundWarning                          = ui.TokenBackgroundWarning
-	TokenBg                                         = ui.TokenBg
-	TokenBgBackdrop                                 = ui.TokenBgBackdrop
-	TokenBgEmphasized                               = ui.TokenBgEmphasized
-	TokenBgError                                    = ui.TokenBgError
-	TokenBgInfo                                     = ui.TokenBgInfo
-	TokenBgInverted                                 = ui.TokenBgInverted
-	TokenBgMuted                                    = ui.TokenBgMuted
-	TokenBgPanel                                    = ui.TokenBgPanel
-	TokenBgSubtle                                   = ui.TokenBgSubtle
-	TokenBgSuccess                                  = ui.TokenBgSuccess
-	TokenBgWarning                                  = ui.TokenBgWarning
-	TokenBorder                                     = ui.TokenBorder
-	TokenBorderEmphasized                           = ui.TokenBorderEmphasized
-	TokenBorderError                                = ui.TokenBorderError
-	TokenBorderInfo                                 = ui.TokenBorderInfo
-	TokenBorderInverted                             = ui.TokenBorderInverted
-	TokenBorderMuted                                = ui.TokenBorderMuted
-	TokenBorderSubtle                               = ui.TokenBorderSubtle
-	TokenBorderSuccess                              = ui.TokenBorderSuccess
-	TokenBorderWarning                              = ui.TokenBorderWarning
-	TokenFg                                         = ui.TokenFg
-	TokenFgError                                    = ui.TokenFgError
-	TokenFgInfo                                     = ui.TokenFgInfo
-	TokenFgInverted                                 = ui.TokenFgInverted
-	TokenFgMuted                                    = ui.TokenFgMuted
-	TokenFgSubtle                                   = ui.TokenFgSubtle
-	TokenFgSuccess                                  = ui.TokenFgSuccess
-	TokenFgWarning                                  = ui.TokenFgWarning
-	TokenFocusRing                                  = ui.TokenFocusRing
-	TokenForeground                                 = ui.TokenForeground
-	TokenForegroundError                            = ui.TokenForegroundError
-	TokenForegroundInfo                             = ui.TokenForegroundInfo
-	TokenForegroundInverted                         = ui.TokenForegroundInverted
-	TokenForegroundMuted                            = ui.TokenForegroundMuted
-	TokenForegroundSubtle                           = ui.TokenForegroundSubtle
-	TokenForegroundSuccess                          = ui.TokenForegroundSuccess
-	TokenForegroundWarning                          = ui.TokenForegroundWarning
-	TokenPaletteBorder                              = ui.TokenPaletteBorder
-	TokenPaletteContrast                            = ui.TokenPaletteContrast
-	TokenPaletteEmphasized                          = ui.TokenPaletteEmphasized
-	TokenPaletteFg                                  = ui.TokenPaletteFg
-	TokenPaletteFocusRing                           = ui.TokenPaletteFocusRing
-	TokenPaletteForeground                          = ui.TokenPaletteForeground
-	TokenPaletteMuted                               = ui.TokenPaletteMuted
-	TokenPaletteSolid                               = ui.TokenPaletteSolid
-	TokenPaletteSolidHover                          = ui.TokenPaletteSolidHover
-	TokenPaletteSubtle                              = ui.TokenPaletteSubtle
+	TokenEdge                                       = ui.TokenEdge
+	TokenEdgeError                                  = ui.TokenEdgeError
+	TokenEdgeFaint                                  = ui.TokenEdgeFaint
+	TokenEdgeInfo                                   = ui.TokenEdgeInfo
+	TokenEdgeInverse                                = ui.TokenEdgeInverse
+	TokenEdgeSoft                                   = ui.TokenEdgeSoft
+	TokenEdgeStrong                                 = ui.TokenEdgeStrong
+	TokenEdgeSuccess                                = ui.TokenEdgeSuccess
+	TokenEdgeWarning                                = ui.TokenEdgeWarning
+	TokenHalo                                       = ui.TokenHalo
+	TokenInk                                        = ui.TokenInk
+	TokenInkError                                   = ui.TokenInkError
+	TokenInkFaint                                   = ui.TokenInkFaint
+	TokenInkInfo                                    = ui.TokenInkInfo
+	TokenInkInverse                                 = ui.TokenInkInverse
+	TokenInkSoft                                    = ui.TokenInkSoft
+	TokenInkSuccess                                 = ui.TokenInkSuccess
+	TokenInkWarning                                 = ui.TokenInkWarning
+	TokenPaletteEdge                                = ui.TokenPaletteEdge
+	TokenPaletteFill                                = ui.TokenPaletteFill
+	TokenPaletteFillHover                           = ui.TokenPaletteFillHover
+	TokenPaletteHalo                                = ui.TokenPaletteHalo
+	TokenPaletteInk                                 = ui.TokenPaletteInk
+	TokenPaletteOnFill                              = ui.TokenPaletteOnFill
+	TokenPaletteSurfaceSoft                         = ui.TokenPaletteSurfaceSoft
+	TokenPaletteSurfaceStrong                       = ui.TokenPaletteSurfaceStrong
+	TokenPaletteSurfaceTint                         = ui.TokenPaletteSurfaceTint
+	TokenSurface                                    = ui.TokenSurface
+	TokenSurfaceCard                                = ui.TokenSurfaceCard
+	TokenSurfaceError                               = ui.TokenSurfaceError
+	TokenSurfaceInfo                                = ui.TokenSurfaceInfo
+	TokenSurfaceInverse                             = ui.TokenSurfaceInverse
+	TokenSurfaceScrim                               = ui.TokenSurfaceScrim
+	TokenSurfaceSoft                                = ui.TokenSurfaceSoft
+	TokenSurfaceStrong                              = ui.TokenSurfaceStrong
+	TokenSurfaceSuccess                             = ui.TokenSurfaceSuccess
+	TokenSurfaceTint                                = ui.TokenSurfaceTint
+	TokenSurfaceWarning                             = ui.TokenSurfaceWarning
 	WrapAlignBaseline                               = wrap.AlignBaseline
 	WrapAlignCenter                                 = wrap.AlignCenter
 	WrapAlignEnd                                    = wrap.AlignEnd
@@ -2190,20 +2195,48 @@ const (
 	AreaShapeDefault                                = element.AreaShapeDefault
 	AreaShapePoly                                   = element.AreaShapePoly
 	AreaShapeRect                                   = element.AreaShapeRect
+	AsAudio                                         = element.AsAudio
+	AsDocument                                      = element.AsDocument
+	AsEmbed                                         = element.AsEmbed
+	AsFetch                                         = element.AsFetch
+	AsFont                                          = element.AsFont
+	AsImage                                         = element.AsImage
+	AsObject                                        = element.AsObject
+	AsScript                                        = element.AsScript
+	AsStyle                                         = element.AsStyle
+	AsTrack                                         = element.AsTrack
+	AsVideo                                         = element.AsVideo
+	AsWorker                                        = element.AsWorker
 	AudioPreloadAuto                                = element.AudioPreloadAuto
 	AudioPreloadMetadata                            = element.AudioPreloadMetadata
 	AudioPreloadNone                                = element.AudioPreloadNone
 	Author                                          = element.Author
+	AutoCapitalizeCharacters                        = element.AutoCapitalizeCharacters
+	AutoCapitalizeNone                              = element.AutoCapitalizeNone
+	AutoCapitalizeSentences                         = element.AutoCapitalizeSentences
+	AutoCapitalizeWords                             = element.AutoCapitalizeWords
 	Bookmark                                        = element.Bookmark
 	ButtonInputType                                 = element.ButtonInputType
 	CheckboxInputType                               = element.CheckboxInputType
+	ClosedByAny                                     = element.ClosedByAny
+	ClosedByCloseRequest                            = element.ClosedByCloseRequest
+	ClosedByNone                                    = element.ClosedByNone
 	ColorInputType                                  = element.ColorInputType
+	CommandClose                                    = element.CommandClose
+	CommandHidePopover                              = element.CommandHidePopover
+	CommandRequestClose                             = element.CommandRequestClose
+	CommandShowModal                                = element.CommandShowModal
+	CommandShowPopover                              = element.CommandShowPopover
+	CommandTogglePopover                            = element.CommandTogglePopover
 	ContentSecurityPolicy                           = element.ContentSecurityPolicy
 	ContentType                                     = element.ContentType
 	CrossOriginAnonymous                            = element.CrossOriginAnonymous
 	CrossOriginUseCredentials                       = element.CrossOriginUseCredentials
 	DateInputType                                   = element.DateInputType
 	DateTimeLocalInputType                          = element.DateTimeLocalInputType
+	DecodingAsync                                   = element.DecodingAsync
+	DecodingAuto                                    = element.DecodingAuto
+	DecodingSync                                    = element.DecodingSync
 	DefaultStyle                                    = element.DefaultStyle
 	DialogFormMethod                                = element.DialogFormMethod
 	DirectionAuto                                   = element.DirectionAuto
@@ -2211,6 +2244,9 @@ const (
 	DirectionRtl                                    = element.DirectionRtl
 	EmailInputType                                  = element.EmailInputType
 	External                                        = element.External
+	FetchPriorityAuto                               = element.FetchPriorityAuto
+	FetchPriorityHigh                               = element.FetchPriorityHigh
+	FetchPriorityLow                                = element.FetchPriorityLow
 	FileInputType                                   = element.FileInputType
 	FormRelExternal                                 = element.FormRelExternal
 	FormRelHelp                                     = element.FormRelHelp
@@ -2562,6 +2598,11 @@ const (
 	Noopener                                        = element.Noopener
 	Noreferrer                                      = element.Noreferrer
 	NumberInputType                                 = element.NumberInputType
+	OrderedListLowerLetters                         = element.OrderedListLowerLetters
+	OrderedListLowerRoman                           = element.OrderedListLowerRoman
+	OrderedListNumbers                              = element.OrderedListNumbers
+	OrderedListUpperLetters                         = element.OrderedListUpperLetters
+	OrderedListUpperRoman                           = element.OrderedListUpperRoman
 	OriginTrial                                     = element.OriginTrial
 	PasswordInputType                               = element.PasswordInputType
 	PopoverTargetActionHide                         = element.PopoverTargetActionHide
@@ -2580,11 +2621,13 @@ const (
 	RefererPolicyUnsafeUrl                          = element.RefererPolicyUnsafeUrl
 	Refresh                                         = element.Refresh
 	RelAlternate                                    = element.RelAlternate
+	RelAppleTouchIcon                               = element.RelAppleTouchIcon
 	RelAuthor                                       = element.RelAuthor
 	RelDnsPrefetch                                  = element.RelDnsPrefetch
 	RelHelp                                         = element.RelHelp
 	RelIcon                                         = element.RelIcon
 	RelLicense                                      = element.RelLicense
+	RelManifest                                     = element.RelManifest
 	RelNext                                         = element.RelNext
 	RelPingback                                     = element.RelPingback
 	RelPreconnect                                   = element.RelPreconnect
@@ -2601,6 +2644,8 @@ const (
 	ScopeRowGrp                                     = element.ScopeRowGrp
 	SearchInputType                                 = element.SearchInputType
 	SearchRel                                       = element.SearchRel
+	ShadowRootClosed                                = element.ShadowRootClosed
+	ShadowRootOpen                                  = element.ShadowRootOpen
 	SubmitInputType                                 = element.SubmitInputType
 	TargetActionHide                                = element.TargetActionHide
 	TargetActionShow                                = element.TargetActionShow
@@ -2634,11 +2679,17 @@ const (
 var (
 	Addons                         = gomix.Addons
 	App                            = gomix.App
+	AppleTouchIcon                 = gomix.AppleTouchIcon
 	Assets                         = gomix.Assets
+	BrowserColor                   = gomix.BrowserColor
 	DefaultTitle                   = gomix.DefaultTitle
+	Description                    = gomix.Description
+	Favicon                        = gomix.Favicon
 	Features                       = gomix.Features
 	FragmentAt                     = gomix.FragmentAt
 	FragmentComponent              = gomix.FragmentComponent
+	FragmentStaticGenerationPath   = gomix.FragmentStaticGenerationPath
+	Head                           = gomix.Head
 	JavaScripts                    = gomix.JavaScripts
 	Layout                         = gomix.Layout
 	Logger                         = gomix.Logger
@@ -2647,7 +2698,9 @@ var (
 	NotFoundPage                   = gomix.NotFoundPage
 	PageAt                         = gomix.PageAt
 	PageComponent                  = gomix.PageComponent
+	PageDescription                = gomix.PageDescription
 	PageFragmentComponent          = gomix.PageFragmentComponent
+	PageHead                       = gomix.PageHead
 	PageLayout                     = gomix.PageLayout
 	PageTheme                      = gomix.PageTheme
 	PageTitle                      = gomix.PageTitle
@@ -2665,12 +2718,21 @@ var (
 	TitleTemplate                  = gomix.TitleTemplate
 	Web                            = gomix.Web
 	WebAddons                      = gomix.WebAddons
+	AppendToPage                   = components.AppendToPage
 	ApplyLayout                    = components.ApplyLayout
 	Component                      = components.Component
 	ExtractCSS                     = components.ExtractCSS
+	If                             = components.If
+	IfElse                         = components.IfElse
 	PageStyles                     = components.PageStyles
+	PrependToPage                  = components.PrependToPage
 	RegisterPageStyler             = components.RegisterPageStyler
 	Render                         = components.Render
+	Repeat                         = components.Repeat
+	StylesOnly                     = components.StylesOnly
+	UseUtilityClasses              = components.UseUtilityClasses
+	Uses                           = components.Uses
+	When                           = components.When
 	Accordion                      = accordion.Root
 	AccordionContent               = accordion.Content
 	AccordionItem                  = accordion.Item
@@ -2691,6 +2753,7 @@ var (
 	Bleed                          = bleed.Root
 	Blockquote                     = blockquote.Root
 	BlockquoteCaption              = blockquote.Caption
+	BlockquoteCite                 = blockquote.Cite
 	BlockquoteContent              = blockquote.Content
 	BlockquoteIcon                 = blockquote.Icon
 	Box                            = box.Root
@@ -2816,6 +2879,7 @@ var (
 	FloatingPanelStageTrigger      = floating_panel.StageTrigger
 	FloatingPanelTitle             = floating_panel.Title
 	FloatingPanelTrigger           = floating_panel.Trigger
+	Form                           = form.Root
 	FormatByte                     = formatbyte.Root
 	FormatDate                     = formatdate.Root
 	FormatNumber                   = formatnumber.Root
@@ -2874,6 +2938,8 @@ var (
 	Meter                          = meter.Root
 	MeterLabel                     = meter.Label
 	MeterValueText                 = meter.ValueText
+	NativeCheckbox                 = native_checkbox.Root
+	NativeRadio                    = native_radio.Root
 	NativeSelect                   = native_select.Root
 	NativeSelectOption             = native_select.Option
 	NativeSelectOptionGroup        = native_select.OptionGroup
@@ -3082,7 +3148,6 @@ var (
 	FigCaption                     = element.FigCaption
 	Figure                         = element.Figure
 	Footer                         = element.Footer
-	Form                           = element.Form
 	H1                             = element.H1
 	H2                             = element.H2
 	H3                             = element.H3
@@ -3090,7 +3155,6 @@ var (
 	H5                             = element.H5
 	H6                             = element.H6
 	HGroup                         = element.HGroup
-	Head                           = element.Head
 	Header                         = element.Header
 	Hr                             = element.Hr
 	Html                           = element.Html
@@ -3100,7 +3164,9 @@ var (
 	HtmlDataList                   = element.DataList
 	HtmlDialog                     = element.Dialog
 	HtmlEm                         = element.Em
+	HtmlForm                       = element.Form
 	HtmlFragment                   = element.Fragment
+	HtmlHead                       = element.Head
 	HtmlInput                      = element.Input
 	HtmlKbd                        = element.Kbd
 	HtmlLink                       = element.Link
@@ -7854,6 +7920,7 @@ var (
 	ColorBurnBlend                 = value.ColorBurnBlend
 	ColorDodgeBlend                = value.ColorDodgeBlend
 	ColorMix                       = value.ColorMix
+	ColorStop                      = value.ColorStop
 	ConicGradient                  = value.ConicGradient
 	Cos                            = value.Cos
 	CubicBezier                    = value.CubicBezier
@@ -7871,6 +7938,8 @@ var (
 	HueBlend                       = value.HueBlend
 	Infinity                       = value.Infinity
 	Large                          = value.Large
+	Layers                         = value.Layers
+	LightDarkColor                 = value.LightDarkColor
 	LightenBlend                   = value.LightenBlend
 	Literal                        = value.Literal
 	LuminosityBlend                = value.LuminosityBlend
@@ -7885,6 +7954,7 @@ var (
 	Percent                        = value.Percent
 	Pi                             = value.Pi
 	Property                       = value.Property
+	RadialGradient                 = value.RadialGradient
 	Radian                         = value.Radian
 	Ratio                          = value.Ratio
 	Rgb                            = value.Rgb
@@ -7893,6 +7963,7 @@ var (
 	ScreenBlend                    = value.ScreenBlend
 	SoftLightBlend                 = value.SoftLightBlend
 	Subtract                       = value.Subtract
+	Transparent                    = value.Transparent
 	Turn                           = value.Turn
 	Url                            = value.Url
 	ValueBlur                      = value.Blur
@@ -7905,6 +7976,22 @@ var (
 	XXSmall                        = value.XXSmall
 	XXXLarge                       = value.XXXLarge
 )
+
+func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
+	return gomix.NewRoute[Address](p0)
+}
+
+func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
+	return components.Case[Value](p0, p1)
+}
+
+func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsComponent) *components.EachComponent[Item] {
+	return components.Each[Item](p0, p1)
+}
+
+func Match[Value comparable](p0 Value, p1 ...components.MatchCase[Value]) *components.MatchComponent[Value] {
+	return components.Match[Value](p0, p1...)
+}
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {
 	return utility.ForEach[T](p0...)

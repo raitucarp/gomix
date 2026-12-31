@@ -6,18 +6,19 @@ type base struct {
 	el *HtmlElement
 }
 
-func (b *base) Href(url string) *HtmlElement {
+func (b *base) Href(url string) *base {
 	b.el.AddAttribute("href", url)
-	return b.el
+	return b
 }
 
-func (b *base) Target(target AnchorTarget) *HtmlElement {
+func (b *base) Target(target AnchorTarget) *base {
 	b.el.AddAttribute("target", string(target))
-	return b.el
+	return b
 }
 
 func (b *base) Component()            {}
 func (b *base) isHtml()               {}
+func (b *base) InsideHead()           {}
 func (b *base) Element() *HtmlElement { return b.el }
 func (b *base) Render() string        { return b.el.Render() }
 

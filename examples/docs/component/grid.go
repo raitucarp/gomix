@@ -24,41 +24,41 @@ func init() {
 
 func gridColumns() IsComponent {
 	return Grid(
-		layoutTile("1"), layoutTile("2"), layoutTile("3"),
-		layoutTile("4"), layoutTile("5"), layoutTile("6"),
+		LayoutTile("1"), LayoutTile("2"), LayoutTile("3"),
+		LayoutTile("4"), LayoutTile("5"), LayoutTile("6"),
 	).Columns(3).Gap(4)
 }
 
 func gridColumnSpan() IsComponent {
 	return Grid(
-		GridItem(layoutTile("Header")).ColumnSpanFull(),
-		GridItem(layoutTile("Sidebar")),
-		GridItem(layoutTile("Content")).ColumnSpan(3),
-		GridItem(layoutTile("Footer")).ColumnSpanFull(),
+		GridItem(LayoutTile("Header")).ColumnSpanFull(),
+		GridItem(LayoutTile("Sidebar")),
+		GridItem(LayoutTile("Content")).ColumnSpan(3),
+		GridItem(LayoutTile("Footer")).ColumnSpanFull(),
 	).Columns(4).Gap(3)
 }
 
 func gridRowSpan() IsComponent {
 	return Grid(
-		GridItem(layoutTile("Featured").Style(HFull())).RowSpan(2),
-		layoutTile("Second"), layoutTile("Third"),
-		layoutTile("Fourth"), layoutTile("Fifth"),
+		GridItem(LayoutTile("Featured").Style(HFull())).RowSpan(2),
+		LayoutTile("Second"), LayoutTile("Third"),
+		LayoutTile("Fourth"), LayoutTile("Fifth"),
 	).Columns(3).Gap(3)
 }
 
 func gridLines() IsComponent {
 	return Grid(
-		GridItem(layoutTile("From line 2 to 4")).ColumnStart(2).ColumnEnd(4),
-		GridItem(layoutTile("From line 1")).ColumnStart(1),
+		GridItem(LayoutTile("From line 2 to 4")).ColumnStart(2).ColumnEnd(4),
+		GridItem(LayoutTile("From line 1")).ColumnStart(1),
 	).Columns(4).Gap(3)
 }
 
 func gridDenseFlow() IsComponent {
 	return Grid(
-		layoutTile("1"),
-		GridItem(layoutTile("2 wide")).ColumnSpan(2),
-		GridItem(layoutTile("3 wide")).ColumnSpan(2),
-		layoutTile("4"),
-		layoutTile("5"),
+		LayoutTile("1"),
+		GridItem(LayoutTile("2 wide")).ColumnSpan(2),
+		GridItem(LayoutTile("3 wide")).ColumnSpan(2),
+		LayoutTile("4"),
+		LayoutTile("5"),
 	).Columns(3).Gap(3).AutoFlowDense()
 }

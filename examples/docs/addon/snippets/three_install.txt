@@ -1,0 +1,9 @@
+Web(
+	ThreeAddon(), // three.js ThreeVersion
+	PageAt("/", Page(
+		ThreeScene(
+			ThreeAmbientLight(),
+			ThreeMesh(ThreeBox(1, 1, 1), ThreeNormalMaterial()).Spin(20, 30, 0),
+		),
+	)),
+)

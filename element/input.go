@@ -62,10 +62,18 @@ type InputMediaType string
 
 func (InputMediaType) IsInputAccept() {}
 
-func (i *input) Accept(file isInputAccept) *input {
-	if i.inputType != FileInputType {
+// Accept sets the kinds of file a file input takes: media types such as
+// InputImage, other media types, or file extensions such as ".pdf". It
+// writes nothing unless the input's type is file.
+func (i *input) Accept(kinds ...isInputAccept) *input {
+	if i.inputType != FileInputType || len(kinds) == 0 {
 		return i
 	}
+	names := make([]string, len(kinds))
+	for index, kind := range kinds {
+		names[index] = fmt.Sprint(kind)
+	}
+	i.el.AddAttribute("accept", strings.Join(names, ","))
 	return i
 }
 
@@ -225,30 +233,45 @@ func (i *input) List(datalistId string) *input {
 	return i
 }
 
-type FormMinMaxValue int
-
-func (i FormMinMaxValue) String() string {
-	return strconv.Itoa(int(i))
-}
-
-func (i *input) Max(value fmt.Stringer) *input {
-	if i.inputType != NumberInputType &&
-		i.inputType != RangeInputType &&
-		i.inputType != DateInputType &&
-		i.inputType != MonthInputType &&
-		i.inputType != WeekInputType &&
-		i.inputType != TimeInputType &&
-		i.inputType != DateTimeLocalInputType {
+// Max sets the largest value a number, range, date or time input takes,
+// such as "10" or "2026-12-31". It writes nothing for other types.
+func (i *input) Max(value string) *input {
+	if !i.takesRange() {
 		return i
 	}
-
-	i.el.AddAttribute("max", value.String())
+	i.el.AddAttribute("max", value)
 	return i
 }
 
-func (i *input) Maxlength(value int) *input {
+// MaxLength sets the most characters the reader may type.
+func (i *input) MaxLength(value int) *input {
 	i.el.AddAttribute("maxlength", strconv.Itoa(value))
 	return i
+}
+
+// Min sets the smallest value a number, range, date or time input takes,
+// such as "0" or "2026-01-01". It writes nothing for other types.
+func (i *input) Min(value string) *input {
+	if !i.takesRange() {
+		return i
+	}
+	i.el.AddAttribute("min", value)
+	return i
+}
+
+// MinLength sets the fewest characters the reader must type.
+func (i *input) MinLength(value int) *input {
+	i.el.AddAttribute("minlength", strconv.Itoa(value))
+	return i
+}
+
+// takesRange reports whether the input's type takes min, max and step.
+func (i *input) takesRange() bool {
+	switch i.inputType {
+	case NumberInputType, RangeInputType, DateInputType, MonthInputType, WeekInputType, TimeInputType, DateTimeLocalInputType:
+		return true
+	}
+	return false
 }
 
 func (i *input) Multiple() *input {
@@ -315,13 +338,22 @@ func (i *input) Src(url string) *input {
 	return i
 }
 
-func (i *input) Step(step int) *input {
-	if i.inputType != NumberInputType && i.inputType != RangeInputType && i.inputType != DateInputType &&
-		i.inputType != MonthInputType && i.inputType != WeekInputType && i.inputType != TimeInputType &&
-		i.inputType != DateTimeLocalInputType {
+// Step sets the interval between allowed values, such as 1 or 0.01. It
+// writes nothing unless the input takes a range.
+func (i *input) Step(step float64) *input {
+	if !i.takesRange() {
 		return i
 	}
-	i.el.AddAttribute("step", strconv.Itoa(step))
+	i.el.AddAttribute("step", strconv.FormatFloat(step, 'f', -1, 64))
+	return i
+}
+
+// StepAny allows any value between Min and Max, with no interval.
+func (i *input) StepAny() *input {
+	if !i.takesRange() {
+		return i
+	}
+	i.el.AddAttribute("step", "any")
 	return i
 }
 

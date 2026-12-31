@@ -23,6 +23,6 @@ func simpleIconsExample() IsComponent {
 		SiGithub().Element().Style(W(6), H(6)),
 		SiDocker().Element().Style(W(6), H(6)),
 		SiGooglecloud().Element().Style(W(6), H(6)),
-		SiGo().Element().Style(W(8), H(8), TextColor(TokenPaletteFg)),
+		SiGo().Element().Style(W(8), H(8), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

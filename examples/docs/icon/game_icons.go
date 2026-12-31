@@ -24,6 +24,6 @@ func gameIconsExample() IsComponent {
 		GiDragonHead().Element().Style(W(6), H(6)),
 		GiCrossedSwords().Element().Style(W(6), H(6)),
 		GiCastle().Element().Style(W(6), H(6)),
-		GiTreasureMap().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
+		GiTreasureMap().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

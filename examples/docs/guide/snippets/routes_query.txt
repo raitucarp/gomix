@@ -1,0 +1,9 @@
+// CatalogueAddress is a page of the catalogue: a section in the path,
+// and a page number and tags in the query string.
+type CatalogueAddress struct {
+	Section string   `route:"section"`
+	Page    int      `query:"page"`
+	Tags    []string `query:"tag"`
+}
+
+var CatalogueRoute = NewRoute[CatalogueAddress]("/catalogue/{section}")

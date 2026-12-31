@@ -28,44 +28,43 @@ func init() {
 func basicPresence() IsComponent {
 	return ShowScope("visible", false,
 		ShowToggle("visible", Text("Show the message")),
-		Presence("visible", presenceCard("Your changes were saved.")),
+		Presence("visible", PresenceCard("Your changes were saved.")),
 	)
 }
 
 func presenceAnimations() IsComponent {
 	return ShowScope("visible", false,
 		ShowToggle("visible", Text("Show them all")),
-		Div(
-			Presence("visible", presenceCard("Fade")).AnimationFade(),
-			Presence("visible", presenceCard("Scale")).AnimationScale(),
-			Presence("visible", presenceCard("Slide from top")).AnimationSlideFromTop(),
-			Presence("visible", presenceCard("Slide from bottom")).AnimationSlideFromBottom(),
-			Presence("visible", presenceCard("Slide from start")).AnimationSlideFromStart(),
-			Presence("visible", presenceCard("Slide from end")).AnimationSlideFromEnd(),
-		).Element().Style(CssGrid(), GridCols(3), Gap(3)),
+		SimpleGrid(
+			Presence("visible", PresenceCard("Fade")).AnimationFade(),
+			Presence("visible", PresenceCard("Scale")).AnimationScale(),
+			Presence("visible", PresenceCard("Slide from top")).AnimationSlideFromTop(),
+			Presence("visible", PresenceCard("Slide from bottom")).AnimationSlideFromBottom(),
+			Presence("visible", PresenceCard("Slide from start")).AnimationSlideFromStart(),
+			Presence("visible", PresenceCard("Slide from end")).AnimationSlideFromEnd(),
+		).Columns(3).Gap(3),
 	)
 }
 
 func presenceSpeeds() IsComponent {
 	return ShowScope("visible", false,
 		ShowToggle("visible", Text("Show them all")),
-		Div(
-			Presence("visible", presenceCard("Fast")).SpeedFast(),
-			Presence("visible", presenceCard("Normal")).SpeedNormal(),
-			Presence("visible", presenceCard("Slow")).SpeedSlow(),
-		).Element().Style(CssGrid(), GridCols(3), Gap(3)),
+		SimpleGrid(
+			Presence("visible", PresenceCard("Fast")).SpeedFast(),
+			Presence("visible", PresenceCard("Normal")).SpeedNormal(),
+			Presence("visible", PresenceCard("Slow")).SpeedSlow(),
+		).Columns(3).Gap(3),
 	)
 }
 
 func presentFromTheStart() IsComponent {
 	return ShowScope("visible", true,
 		ShowToggle("visible", Text("Keep the banner")),
-		Presence("visible", presenceCard("Free shipping this week.")).Present().AnimationSlideFromTop(),
+		Presence("visible", PresenceCard("Free shipping this week.")).Present().AnimationSlideFromTop(),
 	)
 }
 
-// presenceCard is a small panel for the examples.
-func presenceCard(message string) IsComponent {
-	return Div(Text(message)).Element().
-		Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenBorder), BgColor(TokenBgPanel))
+// PresenceCard is a small panel for the presence examples.
+func PresenceCard(message string) *BoxRootComponent {
+	return Box(Text(message)).Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceCard))
 }

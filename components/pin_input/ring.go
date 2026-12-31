@@ -9,13 +9,13 @@ type ring struct {
 	color Value
 }
 
-// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-focus-ring)".
+// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-halo)".
 func (line ring) Value() string {
 	return strings.Join([]string{"0", "0", "0", line.width.Value(), line.color.Value()}, " ")
 }
 
 // focusRing is the ring a focused cell shows.
-var focusRing = ring{width: ValuePx(1), color: TokenPaletteFocusRing}
+var focusRing = ring{width: ValuePx(1), color: TokenPaletteHalo}
 
 // errorRing is the ring a focused invalid cell shows.
-var errorRing = ring{width: ValuePx(1), color: TokenBorderError}
+var errorRing = ring{width: ValuePx(1), color: TokenEdgeError}

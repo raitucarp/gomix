@@ -35,8 +35,9 @@ func init() {
 	})
 }
 
-// pricingPlans names each group, so groups on one page do not share a selection.
-func pricingPlans(name string) *RadioCardGroupComponent {
+// PricingPlanCards is the plan choice the examples below restyle; name keeps
+// each group apart, so groups on one page do not share a selection.
+func PricingPlanCards(name string) *RadioCardGroupComponent {
 	return RadioCardGroup(
 		RadioCard(RadioCardLabel(Text("Hobby")), RadioCardDescription(Text("One project, community help."))).Value("hobby"),
 		RadioCard(RadioCardLabel(Text("Pro")), RadioCardDescription(Text("Unlimited projects, email help."))).Value("pro"),
@@ -45,24 +46,28 @@ func pricingPlans(name string) *RadioCardGroupComponent {
 }
 
 func basicRadioCards() IsComponent {
-	return pricingPlans("plan")
+	return RadioCardGroup(
+		RadioCard(RadioCardLabel(Text("Hobby")), RadioCardDescription(Text("One project, community help."))).Value("hobby"),
+		RadioCard(RadioCardLabel(Text("Pro")), RadioCardDescription(Text("Unlimited projects, email help."))).Value("pro"),
+		RadioCard(RadioCardLabel(Text("Team")), RadioCardDescription(Text("Shared projects and roles."))).Value("team"),
+	).Name("plan").DefaultValue("pro")
 }
 
 func radioCardVariants() IsComponent {
-	return Div(
-		pricingPlans("plan-outline").VariantOutline(),
-		pricingPlans("plan-surface").VariantSurface(),
-		pricingPlans("plan-subtle").VariantSubtle(),
-		pricingPlans("plan-solid").VariantSolid(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		PricingPlanCards("plan-outline").VariantOutline(),
+		PricingPlanCards("plan-surface").VariantSurface(),
+		PricingPlanCards("plan-subtle").VariantSubtle(),
+		PricingPlanCards("plan-solid").VariantSolid(),
+	).Gap(6)
 }
 
 func radioCardSizes() IsComponent {
-	return Div(
-		pricingPlans("plan-small").SizeSmall(),
-		pricingPlans("plan-medium").SizeMedium(),
-		pricingPlans("plan-large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		PricingPlanCards("plan-small").SizeSmall(),
+		PricingPlanCards("plan-medium").SizeMedium(),
+		PricingPlanCards("plan-large").SizeLarge(),
+	).Gap(6)
 }
 
 func radioCardsWithAddons() IsComponent {
@@ -90,17 +95,17 @@ func radioCardsWithoutIndicator() IsComponent {
 }
 
 func radioCardStates() IsComponent {
-	return Div(
-		pricingPlans("plan-invalid").Invalid(),
-		pricingPlans("plan-read-only").ReadOnly(),
-		pricingPlans("plan-disabled").Disabled(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		PricingPlanCards("plan-invalid").Invalid(),
+		PricingPlanCards("plan-read-only").ReadOnly(),
+		PricingPlanCards("plan-disabled").Disabled(),
+	).Gap(6)
 }
 
 func verticalRadioCards() IsComponent {
 	return Field(
 		FieldLabel(Text("Plan")),
-		pricingPlans("plan-vertical").OrientationVertical().PaletteBlue(),
+		PricingPlanCards("plan-vertical").OrientationVertical().PaletteBlue(),
 		FieldHelperText(Text("You can change plans at any time.")),
 	)
 }

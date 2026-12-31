@@ -23,7 +23,7 @@ func (i *ins) DateTime(date time.Time) *ins {
 func (i *ins) Element() *HtmlElement { return i.el }
 func (i *ins) Render() string        { return i.el.Render() }
 
-func Ins(children IsElement) *ins {
+func Ins(children ...IsElement) *ins {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -31,7 +31,7 @@ func Ins(children IsElement) *ins {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	i := &ins{el: el}
 

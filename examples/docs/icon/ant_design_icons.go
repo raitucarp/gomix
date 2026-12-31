@@ -23,6 +23,6 @@ func antDesignIconsExample() IsComponent {
 		AiOutlineHome().Element().Style(W(6), H(6)),
 		AiOutlineSearch().Element().Style(W(6), H(6)),
 		AiOutlineSetting().Element().Style(W(6), H(6)),
-		AiFillHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		AiFillHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

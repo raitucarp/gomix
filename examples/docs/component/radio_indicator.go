@@ -34,7 +34,7 @@ func basicRadioIndicator() IsComponent {
 }
 
 func radioIndicatorStates() IsComponent {
-	return radioIndicatorRow(
+	return RadioIndicatorRow(
 		RadioIndicator(),
 		RadioIndicator().Checked(),
 		RadioIndicator().Checked().Disabled(),
@@ -43,16 +43,16 @@ func radioIndicatorStates() IsComponent {
 }
 
 func radioIndicatorVariants() IsComponent {
-	return Div(
-		radioIndicatorRow(RadioIndicator().VariantSolid(), RadioIndicator().VariantSolid().Checked()),
-		radioIndicatorRow(RadioIndicator().VariantSubtle(), RadioIndicator().VariantSubtle().Checked()),
-		radioIndicatorRow(RadioIndicator().VariantOutline(), RadioIndicator().VariantOutline().Checked()),
-		radioIndicatorRow(RadioIndicator().VariantInverted(), RadioIndicator().VariantInverted().Checked()),
-	).Element().Style(CssGrid(), Gap(3))
+	return Stack(
+		RadioIndicatorRow(RadioIndicator().VariantSolid(), RadioIndicator().VariantSolid().Checked()),
+		RadioIndicatorRow(RadioIndicator().VariantSubtle(), RadioIndicator().VariantSubtle().Checked()),
+		RadioIndicatorRow(RadioIndicator().VariantOutline(), RadioIndicator().VariantOutline().Checked()),
+		RadioIndicatorRow(RadioIndicator().VariantInverted(), RadioIndicator().VariantInverted().Checked()),
+	).Gap(3)
 }
 
 func radioIndicatorSizes() IsComponent {
-	return radioIndicatorRow(
+	return RadioIndicatorRow(
 		RadioIndicator().Checked().SizeExtraSmall(),
 		RadioIndicator().Checked().SizeSmall(),
 		RadioIndicator().Checked().SizeMedium(),
@@ -61,7 +61,7 @@ func radioIndicatorSizes() IsComponent {
 }
 
 func radioIndicatorPalettes() IsComponent {
-	return radioIndicatorRow(
+	return RadioIndicatorRow(
 		RadioIndicator().Checked().PaletteGray(),
 		RadioIndicator().Checked().PaletteBlue(),
 		RadioIndicator().Checked().PaletteGreen(),
@@ -72,29 +72,28 @@ func radioIndicatorPalettes() IsComponent {
 }
 
 func radioIndicatorFilled() IsComponent {
-	return radioIndicatorRow(
+	return RadioIndicatorRow(
 		RadioIndicator().Filled(),
 		RadioIndicator().Filled().VariantOutline().Checked(),
-	).Style(BgColor(TokenBgMuted), Px(3), Py(3), RoundedMd())
+	).Component().BgColor(TokenSurfaceTint).Px(3).Py(3).RoundedMd()
 }
 
 func radioIndicatorWithNativeRadios() IsComponent {
-	return Div(
-		radioIndicatorChoice("Standard shipping", HtmlInput().Type(RadioInputType).Name("shipping").Checked()),
-		radioIndicatorChoice("Express shipping", HtmlInput().Type(RadioInputType).Name("shipping")),
-		radioIndicatorChoice("Same day (unavailable)", HtmlInput().Type(RadioInputType).Name("shipping").Disabled()),
-	).Element().Style(CssGrid(), Gap(2))
+	return Stack(
+		RadioIndicatorChoice("Standard shipping", NativeRadio().Name("shipping").Checked()),
+		RadioIndicatorChoice("Express shipping", NativeRadio().Name("shipping")),
+		RadioIndicatorChoice("Same day (unavailable)", NativeRadio().Name("shipping").Disabled()),
+	).Gap(2)
 }
 
-// radioIndicatorChoice labels a native radio button, hidden from sight and
+// RadioIndicatorChoice labels a native radio button, hidden from sight and
 // drawn by the radio indicator right after it.
-func radioIndicatorChoice(label string, radio IsComponent) IsComponent {
-	return Label(VisuallyHiddenOf(radio)).Element().
-		Children(RadioIndicator(), Text(label)).
-		Style(InlineFlex(), ItemsCenter(), Gap(2), CursorPointer())
+func RadioIndicatorChoice(label string, radio IsComponent) IsComponent {
+	return StyledText(VisuallyHiddenOf(radio), RadioIndicator(), Text(label)).
+		AsLabel().Component().InlineFlex().ItemsCenter().Gap(2).CursorPointer()
 }
 
-// radioIndicatorRow lines radio indicators up.
-func radioIndicatorRow(marks ...IsElement) *HtmlElement {
-	return Div(marks...).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+// RadioIndicatorRow lines radio indicators up.
+func RadioIndicatorRow(indicators ...IsComponent) *StackRootComponent {
+	return HStack(indicators...).Gap(3)
 }

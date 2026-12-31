@@ -42,17 +42,14 @@ func orderedList() IsComponent {
 }
 
 func listMarkerStyles() IsComponent {
-	steps := func() []*ListItemComponent {
-		return []*ListItemComponent{ListItem(Text("Plan")), ListItem(Text("Build")), ListItem(Text("Ship"))}
-	}
-	return Div(
-		List(steps()...).MarkerCircle(),
-		List(steps()...).MarkerSquare(),
-		List(steps()...).Ordered().MarkerDecimalLeadingZero(),
-		List(steps()...).Ordered().MarkerLowerAlpha(),
-		List(steps()...).Ordered().MarkerUpperRoman(),
-		List(steps()...).MarkerNone(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		List(ProjectStepListItems()...).MarkerCircle(),
+		List(ProjectStepListItems()...).MarkerSquare(),
+		List(ProjectStepListItems()...).Ordered().MarkerDecimalLeadingZero(),
+		List(ProjectStepListItems()...).Ordered().MarkerLowerAlpha(),
+		List(ProjectStepListItems()...).Ordered().MarkerUpperRoman(),
+		List(ProjectStepListItems()...).MarkerNone(),
+	).Columns(3).Gap(6)
 }
 
 func listWithIcons() IsComponent {
@@ -81,4 +78,10 @@ func nestedList() IsComponent {
 			List(ListItem(Text("Text")), ListItem(Text("Heading")), ListItem(Text("Link"))).MarkerCircle(),
 		),
 	)
+}
+
+// ProjectStepListItems are the items the marker example lists: Plan, Build
+// and Ship, made afresh for each list.
+func ProjectStepListItems() []*ListItemComponent {
+	return []*ListItemComponent{ListItem(Text("Plan")), ListItem(Text("Build")), ListItem(Text("Ship"))}
 }

@@ -1,0 +1,15 @@
+speed := StateMachine(normal).
+	From(normal, StateTransition(sped, fast)).
+	From(fast, StateTransition(sped, normal))
+
+playback := StateMachine(stopped).
+	From(stopped, StateTransition(played, playing)).
+	From(playing, StateTransition(paused, pausedState)).
+	From(pausedState, StateTransition(played, playing).Resuming()). // back at the same speed
+	While(playing, speed) // speed runs only while playing
+
+sound := StateMachine(heard).
+	From(heard, StateTransition(muted, mutedState)).
+	From(mutedState, StateTransition(muted, heard))
+
+State(radio).Runs(playback, sound) // side by side

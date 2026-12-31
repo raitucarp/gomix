@@ -14,7 +14,7 @@ func init() {
 		Parts: []AnatomyPart{
 			Anatomy("ToggleTip", "span", "Holds the button and the tip, and the tip's options."),
 			Anatomy("ToggleTipTrigger", "button", "Shows and hides the tip; an info glyph unless given children."),
-			Anatomy("ToggleTipContent", "div[popover]", "The tip, anchored to the button."),
+			Anatomy("ToggleTipContent", "span[popover]", "The tip, anchored to the button. A span, so the tip can sit in a sentence."),
 		},
 		Keyboard: []KeyBinding{
 			Keystroke("Enter, Space", "On the button, shows or hides the tip."),
@@ -36,22 +36,22 @@ func basicToggleTip() IsComponent {
 }
 
 func labelledToggleTip() IsComponent {
-	return Div(
-		Span(Text("Two-factor authentication")),
+	return HStack(
+		StyledText(Text("Two-factor authentication")).AsSpan(),
 		ToggleTip("two-factor-tip",
 			ToggleTipTrigger().Label("About two-factor authentication"),
 			ToggleTipContent(Text("Sign-ins need a code from your phone as well as your password.")),
 		).PlacementRight().ShowArrow(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(2))
+	).Gap(2)
 }
 
 func toggleTipSizes() IsComponent {
-	return Div(
+	return Flex(
 		ToggleTip("tip-extra-small", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the extra small size."))).SizeExtraSmall(),
 		ToggleTip("tip-small", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the small size, which fits a sentence or two."))).SizeSmall(),
 		ToggleTip("tip-medium", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the medium size, which fits a sentence or two."))).SizeMedium(),
 		ToggleTip("tip-large", ToggleTipTrigger(), ToggleTipContent(Text("A tip in the large size, for a longer explanation of a setting."))).SizeLarge(),
-	).Element().Style(CssFlex(), Gap(4))
+	).Gap(4)
 }
 
 func textToggleTip() IsComponent {

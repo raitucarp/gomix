@@ -36,7 +36,7 @@ func overview() IsComponent {
 
 		Subheading("Sets and their prefixes"),
 		Paragraph("Each set's page has its module, its licence and a gallery of every icon with its Go name."),
-		setTable(),
+		setGallery(),
 
 		Subheading("Size and colour"),
 		Paragraph("Most icons draw with currentColor, so they take the colour of the text around them: set TextColor with a token on the icon or on its parent, and the icon follows the palette and the colour scheme. Size them with W and H, which override the width and height the SVG files carry. Multicoloured sets, such as Flat Color Icons, keep their own colours."),
@@ -68,12 +68,12 @@ func iconSizes() IsComponent {
 }
 
 func iconColours() IsComponent {
-	success := LuCircleCheck().Element().Style(W(8), H(8), TextColor(TokenPaletteFg))
+	success := LuCircleCheck().Element().Style(W(8), H(8), TextColor(TokenPaletteInk))
 	SetPalette(success, PaletteGreen)
 	return Div(
-		LuInfo().Element().Style(W(8), H(8), TextColor(TokenFgInfo)),
-		LuTriangleAlert().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
-		LuHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		LuInfo().Element().Style(W(8), H(8), TextColor(TokenInkInfo)),
+		LuTriangleAlert().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
+		LuHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 		success,
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }
@@ -84,13 +84,13 @@ func decorativeIcon() IsComponent {
 		Text("Download the report"),
 	).Element().Style(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2), RoundedMd(),
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 }
 
 func meaningfulIcon() IsComponent {
 	return P(
 		Text("Invoice 2041 "),
-		LuCircleCheck().Element().Role("img").Aria("label", "paid").Style(W(5), H(5), TextColor(TokenFgSuccess)),
+		LuCircleCheck().Element().Role("img").Aria("label", "paid").Style(W(5), H(5), TextColor(TokenInkSuccess)),
 	).Element().Style(InlineFlex(), ItemsCenter(), Gap(2))
 }

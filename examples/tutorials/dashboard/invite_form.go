@@ -3,7 +3,7 @@ package dashboard
 // inviteForm invites a colleague. It is a plain HTML form: the browser
 // validates the address and sends the fields to the action.
 func inviteForm() IsComponent {
-	return Form(
+	return HtmlForm(
 		Label(Div(
 			Text("Email address"),
 			HtmlInput().Type(EmailInputType).Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),

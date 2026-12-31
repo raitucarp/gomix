@@ -24,6 +24,6 @@ func goviconsExample() IsComponent {
 		GviSearch().Element().Style(W(6), H(6)),
 		GviUser().Element().Style(W(6), H(6)),
 		GviLibertyBell().Element().Style(W(6), H(6)),
-		GviWhiteHouse().Element().Style(W(8), H(8), TextColor(TokenPaletteFg)),
+		GviWhiteHouse().Element().Style(W(8), H(8), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

@@ -21,20 +21,20 @@ func init() {
 
 func simpleGridColumns() IsComponent {
 	return SimpleGrid(
-		layoutTile("Plan"), layoutTile("Design"), layoutTile("Build"), layoutTile("Ship"),
+		LayoutTile("Plan"), LayoutTile("Design"), LayoutTile("Build"), LayoutTile("Ship"),
 	).Columns(2).Gap(4)
 }
 
 func simpleGridMinChildWidth() IsComponent {
 	return SimpleGrid(
-		layoutTile("Oslo"), layoutTile("Lisbon"), layoutTile("Kyoto"),
-		layoutTile("Lima"), layoutTile("Nairobi"), layoutTile("Hobart"),
+		LayoutTile("Oslo"), LayoutTile("Lisbon"), LayoutTile("Kyoto"),
+		LayoutTile("Lima"), LayoutTile("Nairobi"), LayoutTile("Hobart"),
 	).MinChildWidth(Rem(9)).Gap(3)
 }
 
 func simpleGridGaps() IsComponent {
 	return SimpleGrid(
-		layoutTile("1"), layoutTile("2"), layoutTile("3"),
-		layoutTile("4"), layoutTile("5"), layoutTile("6"),
+		LayoutTile("1"), LayoutTile("2"), LayoutTile("3"),
+		LayoutTile("4"), LayoutTile("5"), LayoutTile("6"),
 	).Columns(3).ColumnGap(8).RowGap(2)
 }

@@ -9,14 +9,15 @@ func init() {
 		AlsoKnownAs: []string{"Preview card", "Interest invoker (Open UI)"},
 		Examples: []Demonstration{
 			Demonstrate("Basic", basicHoverCard),
+			Demonstrate("In a sentence", hoverCardInSentence),
 			Demonstrate("Placements", hoverCardPlacements),
 			Demonstrate("Delays", hoverCardDelays),
 		},
 		Parts: []AnatomyPart{
 			Anatomy("HoverCard", "span", "Holds the link and the card, and the card's options."),
 			Anatomy("HoverCardTrigger", "a", "The link whose details the card shows."),
-			Anatomy("HoverCardContent", "div[popover=hint]", "The card, anchored to the link."),
-			Anatomy("HoverCardArrow", "div", "Points from the card to the link."),
+			Anatomy("HoverCardContent", "span[popover=hint]", "The card, anchored to the link. A span, so the card can sit in a sentence."),
+			Anatomy("HoverCardArrow", "span", "Points from the card to the link."),
 		},
 		Keyboard: []KeyBinding{
 			Keystroke("Tab", "Focusing the link shows the card after its delay; moving focus away hides it."),
@@ -31,40 +32,45 @@ func init() {
 }
 
 func basicHoverCard() IsComponent {
-	return Div(
-		Text("Written by "),
-		HoverCard("ada-card",
-			HoverCardTrigger("#ada", Text("@ada")),
-			HoverCardContent(
-				HoverCardArrow(),
-				Div(
-					Strong(Text("Ada Lovelace")),
-					Div(Text("Writes about engines and numbers. 1,815 followers.")),
-				).Element().Style(CssGrid(), Gap(1)),
-			),
+	return HoverCard("ada-card",
+		HoverCardTrigger("#ada", Text("@ada")),
+		HoverCardContent(
+			HoverCardArrow(),
+			Stack(
+				StyledText(Text("Ada Lovelace")).AsStrong(),
+				StyledText(Text("Writes about engines and numbers. 1,815 followers.")),
+			).Gap(1),
 		),
+	)
+}
+
+func hoverCardInSentence() IsComponent {
+	return StyledText(
+		Text("Written by "),
+		ProfileHoverCard("grace-sentence-card", "@grace"),
 		Text(", 10 December."),
 	)
 }
 
 func hoverCardPlacements() IsComponent {
-	return Div(
-		profileCard("card-top", "Top").PlacementTop(),
-		profileCard("card-right", "Right").PlacementRight(),
-		profileCard("card-bottom", "Bottom").PlacementBottom(),
-		profileCard("card-left", "Left").PlacementLeft(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6), Py(16), JustifyCenter())
+	return Wrap(
+		ProfileHoverCard("card-top", "Top").PlacementTop(),
+		ProfileHoverCard("card-right", "Right").PlacementRight(),
+		ProfileHoverCard("card-bottom", "Bottom").PlacementBottom(),
+		ProfileHoverCard("card-left", "Left").PlacementLeft(),
+	).Gap(6).JustifyCenter().Component().Py(16)
 }
 
 func hoverCardDelays() IsComponent {
-	return Div(
-		profileCard("card-quick", "Quick").OpenDelay(100*time.Millisecond).CloseDelay(100*time.Millisecond),
-		profileCard("card-slow", "Slow").OpenDelay(1500*time.Millisecond),
-	).Element().Style(CssFlex(), Gap(6))
+	return HStack(
+		ProfileHoverCard("card-quick", "Quick").OpenDelay(100*time.Millisecond).CloseDelay(100*time.Millisecond),
+		ProfileHoverCard("card-slow", "Slow").OpenDelay(1500*time.Millisecond),
+	).Gap(6)
 }
 
-// profileCard is the hover card the placement and delay examples show.
-func profileCard(identifier string, label string) *HoverCardRootComponent {
+// ProfileHoverCard is the hover card the placement and delay examples
+// show: a link labelled label whose card is about Grace Hopper.
+func ProfileHoverCard(identifier string, label string) *HoverCardRootComponent {
 	return HoverCard(identifier,
 		HoverCardTrigger("#"+identifier, Text(label)),
 		HoverCardContent(HoverCardArrow(), Text("Grace Hopper wrote the first compiler.")),

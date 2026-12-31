@@ -34,20 +34,47 @@ func emitReference(packages []referencePackage) string {
 	builder.WriteString(generatedHeader + "package reference\n\n")
 	builder.WriteString("var packages = []ReferencePackage{\n")
 	for _, documented := range packages {
-		fmt.Fprintf(&builder, "{Path: %s, Name: %s, Synopsis: %s, Documentation: %s, Groups: []ReferenceGroup{\n",
+		fmt.Fprintf(&builder, "{Path: %s, Name: %s, Synopsis: %s, Documentation: %s,\n",
 			quote(documented.path), quote(documented.name), quote(documented.synopsis), emitCommentBlocks(documented.documentation))
-		for _, group := range documented.groups {
-			fmt.Fprintf(&builder, "{File: %s, Items: []ReferenceItem{\n", quote(group.file))
-			for _, item := range group.items {
-				fmt.Fprintf(&builder, "{Kind: %s, Name: %s, Declaration: %s, Documentation: %s},\n",
-					declarationKinds[item.kind], quote(item.name), quote(item.declaration), emitCommentBlocks(item.documentation))
+		emitItems(&builder, "Constants", documented.constants)
+		emitItems(&builder, "Variables", documented.variables)
+		emitItems(&builder, "Functions", documented.functions)
+		if len(documented.types) > 0 {
+			builder.WriteString("Types: []ReferenceType{\n")
+			for _, typ := range documented.types {
+				builder.WriteString("{ReferenceItem: " + emitItem(typ.item) + "\n")
+				emitItems(&builder, "Constants", typ.constants)
+				emitItems(&builder, "Variables", typ.variables)
+				emitItems(&builder, "Constructors", typ.constructors)
+				emitItems(&builder, "Methods", typ.methods)
+				builder.WriteString("},\n")
 			}
-			builder.WriteString("}},\n")
+			builder.WriteString("},\n")
 		}
-		builder.WriteString("}},\n")
+		builder.WriteString("},\n")
 	}
 	builder.WriteString("}\n")
 	return builder.String()
+}
+
+// emitItems writes a field holding a list of declarations, if there are
+// any.
+func emitItems(builder *strings.Builder, field string, items []referenceItem) {
+	if len(items) == 0 {
+		return
+	}
+	builder.WriteString(field + ": []ReferenceItem{\n")
+	for _, item := range items {
+		builder.WriteString(emitItem(item) + "\n")
+	}
+	builder.WriteString("},\n")
+}
+
+// emitItem renders one declaration as a composite literal, with its
+// trailing comma.
+func emitItem(item referenceItem) string {
+	return fmt.Sprintf("ReferenceItem{Kind: %s, Name: %s, Declaration: %s, Documentation: %s, File: %s, Line: %d},",
+		declarationKinds[item.kind], quote(item.name), quote(item.declaration), emitCommentBlocks(item.documentation), quote(item.file), item.line)
 }
 
 // emitDemos renders the demo sources as a Go source file.

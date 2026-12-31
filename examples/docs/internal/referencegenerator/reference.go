@@ -89,32 +89,51 @@ func loadPackage(directory string, relative string) (referencePackage, bool, err
 		return referencePackage{}, false, err
 	}
 
-	byFile := map[string][]positionedItem{}
-	add := func(node ast.Node, item referenceItem) {
-		position := fileSet.Position(node.Pos())
-		file := filepath.Base(position.Filename)
-		byFile[file] = append(byFile[file], positionedItem{position.Offset, item})
+	result := referencePackage{
+		path:          relative,
+		name:          documented.Name,
+		synopsis:      documented.Synopsis(documented.Doc),
+		documentation: commentBlocks(documented, documented.Doc),
 	}
-	addValues := func(values []*doc.Value) {
-		for _, value := range values {
+	// placed records where a declaration is, for its source link.
+	placed := func(node ast.Node, item referenceItem) referenceItem {
+		position := fileSet.Position(node.Pos())
+		item.file = filepath.Base(position.Filename)
+		item.line = position.Line
+		return item
+	}
+	values := func(list []*doc.Value) []referenceItem {
+		var items []referenceItem
+		for _, value := range list {
 			if !anyExported(value.Names) {
 				continue
 			}
-			add(value.Decl, referenceItem{
+			items = append(items, placed(value.Decl, referenceItem{
 				kind:          value.Decl.Tok.String(),
 				name:          strings.Join(value.Names, ", "),
 				declaration:   source(fileSet, value.Decl),
 				documentation: commentBlocks(documented, value.Doc),
-			})
+			}))
 		}
+		return items
 	}
-	addValues(documented.Consts)
-	addValues(documented.Vars)
-	for _, function := range documented.Funcs {
-		if ast.IsExported(function.Name) {
-			add(function.Decl, functionItem(fileSet, documented, function, "func", function.Name))
+	functions := func(list []*doc.Func, kind string, receiver string) []referenceItem {
+		var items []referenceItem
+		for _, function := range list {
+			if !ast.IsExported(function.Name) {
+				continue
+			}
+			name := function.Name
+			if receiver != "" {
+				name = receiver + "." + name
+			}
+			items = append(items, placed(function.Decl, functionItem(fileSet, documented, function, kind, name)))
 		}
+		return items
 	}
+	result.constants = values(documented.Consts)
+	result.variables = values(documented.Vars)
+	result.functions = functions(documented.Funcs, "func", "")
 	for _, typ := range documented.Types {
 		if !ast.IsExported(typ.Name) && !hasExportedMethod(typ) {
 			continue
@@ -124,53 +143,20 @@ func loadPackage(directory string, relative string) (referencePackage, bool, err
 		if !ast.IsExported(typ.Name) {
 			declaration = "type " + typ.Name // its fields are not API
 		}
-		add(typ.Decl, referenceItem{
-			kind:          "type",
-			name:          typ.Name,
-			declaration:   declaration,
-			documentation: commentBlocks(documented, typ.Doc),
+		result.types = append(result.types, referenceType{
+			item: placed(typ.Decl, referenceItem{
+				kind:          "type",
+				name:          typ.Name,
+				declaration:   declaration,
+				documentation: commentBlocks(documented, typ.Doc),
+			}),
+			constants:    values(typ.Consts),
+			variables:    values(typ.Vars),
+			constructors: functions(typ.Funcs, "func", ""),
+			methods:      functions(typ.Methods, "method", typ.Name),
 		})
-		addValues(typ.Consts)
-		addValues(typ.Vars)
-		for _, function := range typ.Funcs {
-			if ast.IsExported(function.Name) {
-				add(function.Decl, functionItem(fileSet, documented, function, "func", function.Name))
-			}
-		}
-		for _, method := range typ.Methods {
-			if !ast.IsExported(method.Name) {
-				continue
-			}
-			add(method.Decl, functionItem(fileSet, documented, method, "method", typ.Name+"."+method.Name))
-		}
-	}
-
-	result := referencePackage{
-		path:          relative,
-		name:          documented.Name,
-		synopsis:      documented.Synopsis(documented.Doc),
-		documentation: commentBlocks(documented, documented.Doc),
-	}
-	fileNames := make([]string, 0, len(byFile))
-	for file := range byFile {
-		fileNames = append(fileNames, file)
-	}
-	sort.Strings(fileNames)
-	for _, file := range fileNames {
-		items := byFile[file]
-		sort.SliceStable(items, func(i, j int) bool { return items[i].offset < items[j].offset })
-		group := referenceGroup{file: file}
-		for _, positioned := range items {
-			group.items = append(group.items, positioned.item)
-		}
-		result.groups = append(result.groups, group)
 	}
 	return result, true, nil
-}
-
-type positionedItem struct {
-	offset int
-	item   referenceItem
 }
 
 func functionItem(fileSet *token.FileSet, documented *doc.Package, function *doc.Func, kind string, name string) referenceItem {

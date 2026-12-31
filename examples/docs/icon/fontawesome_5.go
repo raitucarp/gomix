@@ -25,6 +25,6 @@ func fontawesome5Example() IsComponent {
 		FaSolidHome().Element().Style(W(6), H(6)),
 		FaSolidSearch().Element().Style(W(6), H(6)),
 		FaSolidCog().Element().Style(W(6), H(6)),
-		FaSolidUserCircle().Element().Style(W(8), H(8), TextColor(TokenPaletteFg)),
+		FaSolidUserCircle().Element().Style(W(8), H(8), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

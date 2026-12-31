@@ -26,41 +26,41 @@ func init() {
 }
 
 func basicSkeleton() IsComponent {
-	return Skeleton().Element().Style(H(24))
+	return Skeleton(Box().Style(H(24)))
 }
 
 func skeletonCard() IsComponent {
-	return Div(
-		Div(
+	return Stack(
+		HStack(
 			SkeletonCircle().SizeLarge(),
-			SkeletonText(2).Element().Style(Grow()),
-		).Element().Style(CssFlex(), ItemsCenter(), Gap(4)),
-		Skeleton().Element().Style(H(40)),
-	).Element().Style(CssGrid(), Gap(4), MaxW(96))
+			Box(SkeletonText(2)).Style(Grow()),
+		).Gap(4),
+		Skeleton().Component().H(40),
+	).Gap(4).Component().MaxW(96)
 }
 
 func skeletonAroundContent() IsComponent {
-	return Skeleton(H3(Text("Ada Lovelace")))
+	return Skeleton(Heading(Text("Ada Lovelace")).AsLevel3())
 }
 
 func loadedSkeleton() IsComponent {
-	return Skeleton(H3(Text("Ada Lovelace"))).Loading(false)
+	return Skeleton(Heading(Text("Ada Lovelace")).AsLevel3()).Loading(false)
 }
 
 func skeletonVariants() IsComponent {
-	return Div(
+	return Stack(
 		SkeletonText(2).VariantPulse(),
 		SkeletonText(2).VariantShine(),
 		SkeletonText(2).VariantStill(),
-	).Element().Style(CssGrid(), Gap(6), MaxW(96))
+	).Gap(6).Component().MaxW(96)
 }
 
 func skeletonCircleSizes() IsComponent {
-	return Div(
+	return HStack(
 		SkeletonCircle().SizeExtraSmall(),
 		SkeletonCircle().SizeSmall(),
 		SkeletonCircle().SizeMedium(),
 		SkeletonCircle().SizeLarge(),
 		SkeletonCircle().SizeExtraLarge(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
+	).Gap(4)
 }

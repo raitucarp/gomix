@@ -1,7 +1,7 @@
 // Package themescope applies a colour palette, a colour scheme or both to
 // part of a page, such as forcing a subtree into light or dark mode.
 //
-// Inside a dark scope the semantic tokens (TokenBg, TokenFg, ...) and
+// Inside a dark scope the semantic tokens (TokenSurface, TokenInk, ...) and
 // every palette take their dark values whatever the reader's preference,
 // and native controls draw dark; a light scope does the opposite. Scopes
 // nest, the innermost winning. A palette makes the palette tokens of the

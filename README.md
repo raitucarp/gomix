@@ -1,3 +1,5 @@
+<img src="examples/docs/site/public/favicon.svg" alt="" width="96">
+
 # gomix
 
 gomix is a Go framework for building applications entirely in Go. Its first

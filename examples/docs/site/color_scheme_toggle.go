@@ -1,0 +1,19 @@
+package site
+
+// colorSchemeToggle switches between light and dark; colorSchemeScript
+// does the switching and remembers the choice. The moon shows in light
+// mode and the sun in dark mode.
+func colorSchemeToggle() IsComponent {
+	toggle := IconButton("Dark mode", Span(
+		Icon(LuMoon()).Element().Style(moonStyle...),
+		Icon(LuSun()).Element().Style(sunStyle...),
+	)).VariantGhost()
+	toggle.Element().AddAttributeBool("data-color-scheme-toggle")
+	toggle.Element().Aria("pressed", "false")
+	return toggle
+}
+
+var (
+	moonStyle = []ApplyProp{Block(), In(SelectorParam("[aria-pressed=true]"), Hidden())}
+	sunStyle  = []ApplyProp{Hidden(), In(SelectorParam("[aria-pressed=true]"), Block())}
+)

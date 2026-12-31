@@ -2,4 +2,4 @@
 // gomix package, generated from the Go source (packages.go).
 package reference
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site,icons/lucide -tidy=false

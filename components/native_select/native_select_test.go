@@ -21,7 +21,7 @@ func countries() *RootComponent {
 
 func TestSelectIsNativeWithAnIndicator(t *testing.T) {
 	html := countries().Name("country").Required().Element().Render()
-	for _, want := range []string{"<select", `name="country"`, "required", `<option value="nl">Netherlands</option>`, `<optgroup label="Asia">`, `data-glyph="chevron-down"`} {
+	for _, want := range []string{"<select", `name="country"`, "required", `value="nl">Netherlands</option>`, `label="Asia">`, `data-glyph="chevron-down"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
@@ -38,7 +38,7 @@ func TestPlaceholderIsTheFirstEmptyChoice(t *testing.T) {
 
 func TestDefaultValueSelectsOneOption(t *testing.T) {
 	html := countries().Placeholder("Choose").DefaultValue("id").Element().Render()
-	if strings.Count(html, "selected") != 1 || !strings.Contains(html, `<option value="id" selected="">`) {
+	if strings.Count(html, "selected") != 1 || !strings.Contains(html, `value="id" selected="">`) {
 		t.Errorf("wrong option selected:\n%s", html)
 	}
 }
@@ -97,4 +97,19 @@ func recipeCSS(t *testing.T) string {
 		}
 	}
 	return strings.Join(rules, "\n")
+}
+
+// Options carry the theme's surface and ink, so the open list follows a
+// dark theme in browsers that draw it on white otherwise.
+func TestOptionsCarryTheThemeColours(t *testing.T) {
+	html := Root(OptionGroup("Fruit", Option("apple", Text("Apple")))).Element().Render()
+	for _, want := range []string{`<option class="gomix-native-select__option"`, `<optgroup class="gomix-native-select__option-group"`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("select lacks %s:\n%s", want, html)
+		}
+	}
+	css := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	if !strings.Contains(css, ".gomix-native-select__option") || !strings.Contains(css, "background-color") {
+		t.Errorf("no option rule in:\n%s", css)
+	}
 }

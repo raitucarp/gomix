@@ -24,6 +24,6 @@ func radixIconsExample() IsComponent {
 		RxHome().Element().Style(W(6), H(6)),
 		RxGear().Element().Style(W(6), H(6)),
 		RxStar().Element().Style(W(6), H(6)),
-		RxHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		RxHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

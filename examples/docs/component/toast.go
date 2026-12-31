@@ -8,11 +8,11 @@ func init() {
 		Summary:     "A brief message in a corner of the page that leaves on its own.",
 		AlsoKnownAs: []string{"Snackbar", "Notification", "Toaster"},
 		Examples: []Demonstration{
+			Demonstrate("A toast in the page", renderedToast),
 			Demonstrate("Basic", basicToast),
 			Demonstrate("Types", toastTypes),
 			Demonstrate("With an action", toastWithAction),
 			Demonstrate("Persistent and closable", persistentToast),
-			Demonstrate("A toast in the page", renderedToast),
 		},
 		Parts: []AnatomyPart{
 			Anatomy("Toaster", "section", "The region toasts appear in, watched by assistive technology."),
@@ -36,26 +36,21 @@ func init() {
 	})
 }
 
-// toaster is the one region on this page that the examples' toasts go to.
-func toaster() *ToasterComponent {
-	return Toaster().PlacementBottomEnd()
-}
-
 func basicToast() IsComponent {
-	return Div(
+	return Box(
 		ToastTrigger(Button(Text("Show a toast")), Toast("Your changes are saved.")),
-		toaster(),
+		Toaster().PlacementBottomEnd(),
 	)
 }
 
 func toastTypes() IsComponent {
-	return Div(
+	return Wrap(
 		ToastTrigger(Button(Text("Info")).VariantOutline(), Toast("A new version is available.")),
 		ToastTrigger(Button(Text("Success")).VariantOutline(), Toast("Profile saved").Description("Your changes are live.").TypeSuccess()),
 		ToastTrigger(Button(Text("Warning")).VariantOutline(), Toast("Storage almost full").TypeWarning()),
 		ToastTrigger(Button(Text("Error")).VariantOutline(), Toast("Upload failed").Description("The file is too large.").TypeError()),
 		ToastTrigger(Button(Text("Loading")).VariantOutline(), Toast("Uploading…").TypeLoading().Closable()),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	).Gap(3)
 }
 
 func toastWithAction() IsComponent {

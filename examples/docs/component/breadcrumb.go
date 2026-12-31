@@ -40,26 +40,26 @@ func basicBreadcrumb() IsComponent {
 }
 
 func breadcrumbVariants() IsComponent {
-	return Div(
-		trail().VariantPlain(),
-		trail().VariantUnderlined(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		DocumentationBreadcrumb().VariantPlain(),
+		DocumentationBreadcrumb().VariantUnderlined(),
+	).Gap(4)
 }
 
 func breadcrumbSizes() IsComponent {
-	return Div(
-		trail().SizeSmall(),
-		trail().SizeMedium(),
-		trail().SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		DocumentationBreadcrumb().SizeSmall(),
+		DocumentationBreadcrumb().SizeMedium(),
+		DocumentationBreadcrumb().SizeLarge(),
+	).Gap(4)
 }
 
 func breadcrumbSeparator() IsComponent {
-	return Div(
-		trail().Separator(Text("/")),
-		trail().Separator(Text("·")),
-		trail().Separator(Text("→")),
-	).Element().Style(CssGrid(), Gap(4))
+	return Stack(
+		DocumentationBreadcrumb().Separator(Text("/")),
+		DocumentationBreadcrumb().Separator(Text("·")),
+		DocumentationBreadcrumb().Separator(Text("→")),
+	).Gap(4)
 }
 
 func longBreadcrumb() IsComponent {
@@ -74,18 +74,18 @@ func longBreadcrumb() IsComponent {
 }
 
 func breadcrumbEntries() IsComponent {
-	return Div(
+	return Stack(
 		Breadcrumb(
 			BreadcrumbLink("/", Text("Home")),
-			BreadcrumbItem(Span(Text("Settings")).Element().Style(TextColor(TokenFgMuted))),
+			BreadcrumbItem(StyledText(Text("Settings")).AsSpan().ToneMuted()),
 			BreadcrumbCurrentLink(Text("Notifications")),
 		).PaletteBlue(),
-		trail().VariantUnderlined().PaletteGreen(),
-	).Element().Style(CssGrid(), Gap(4))
+		DocumentationBreadcrumb().VariantUnderlined().PaletteGreen(),
+	).Gap(4)
 }
 
-// trail is the breadcrumb the examples above restyle.
-func trail() *BreadcrumbRootComponent {
+// DocumentationBreadcrumb is the breadcrumb the examples above restyle.
+func DocumentationBreadcrumb() *BreadcrumbRootComponent {
 	return Breadcrumb(
 		BreadcrumbLink("/", Text("Home")),
 		BreadcrumbLink("/docs", Text("Docs")),

@@ -5,21 +5,23 @@ import "golang.org/x/net/html"
 type LinkRelationship string
 
 const (
-	RelAlternate   LinkRelationship = "alternate"
-	RelAuthor      LinkRelationship = "author"
-	RelDnsPrefetch LinkRelationship = "dns-prefetch"
-	RelHelp        LinkRelationship = "help"
-	RelIcon        LinkRelationship = "icon"
-	RelLicense     LinkRelationship = "license"
-	RelNext        LinkRelationship = "next"
-	RelPingback    LinkRelationship = "pingback"
-	RelPreconnect  LinkRelationship = "preconnect"
-	RelPrefetch    LinkRelationship = "prefetch"
-	RelPreload     LinkRelationship = "preload"
-	RelPrerender   LinkRelationship = "prerender"
-	RelPrev        LinkRelationship = "prev"
-	RelSearch      LinkRelationship = "search"
-	RelStylesheet  LinkRelationship = "stylesheet"
+	RelAlternate      LinkRelationship = "alternate"
+	RelAppleTouchIcon LinkRelationship = "apple-touch-icon"
+	RelAuthor         LinkRelationship = "author"
+	RelDnsPrefetch    LinkRelationship = "dns-prefetch"
+	RelHelp           LinkRelationship = "help"
+	RelIcon           LinkRelationship = "icon"
+	RelLicense        LinkRelationship = "license"
+	RelManifest       LinkRelationship = "manifest"
+	RelNext           LinkRelationship = "next"
+	RelPingback       LinkRelationship = "pingback"
+	RelPreconnect     LinkRelationship = "preconnect"
+	RelPrefetch       LinkRelationship = "prefetch"
+	RelPreload        LinkRelationship = "preload"
+	RelPrerender      LinkRelationship = "prerender"
+	RelPrev           LinkRelationship = "prev"
+	RelSearch         LinkRelationship = "search"
+	RelStylesheet     LinkRelationship = "stylesheet"
 )
 
 type link struct {
@@ -79,5 +81,67 @@ func Link() *link {
 
 	l := &link{el: el}
 
+	return l
+}
+
+// LinkDestination is the kind of resource a preload fetches.
+type LinkDestination string
+
+const (
+	AsAudio    LinkDestination = "audio"
+	AsDocument LinkDestination = "document"
+	AsEmbed    LinkDestination = "embed"
+	AsFetch    LinkDestination = "fetch"
+	AsFont     LinkDestination = "font"
+	AsImage    LinkDestination = "image"
+	AsObject   LinkDestination = "object"
+	AsScript   LinkDestination = "script"
+	AsStyle    LinkDestination = "style"
+	AsTrack    LinkDestination = "track"
+	AsVideo    LinkDestination = "video"
+	AsWorker   LinkDestination = "worker"
+)
+
+// As sets the kind of resource a preload or a module preload fetches.
+func (l *link) As(destination LinkDestination) *link {
+	l.el.AddAttribute("as", string(destination))
+	return l
+}
+
+// Blocking holds the page's rendering back until the resource has loaded.
+func (l *link) Blocking() *link {
+	l.el.AddAttribute("blocking", "render")
+	return l
+}
+
+// Disabled turns a stylesheet link off.
+func (l *link) Disabled() *link {
+	l.el.AddAttributeBool("disabled")
+	return l
+}
+
+// FetchPriority sets the priority of the resource's fetch.
+func (l *link) FetchPriority(priority FetchPriority) *link {
+	l.el.AddAttribute("fetchpriority", string(priority))
+	return l
+}
+
+// ImageSizes sets the sizes of the image a preload fetches, as for an
+// img's sizes.
+func (l *link) ImageSizes(sizes string) *link {
+	l.el.AddAttribute("imagesizes", sizes)
+	return l
+}
+
+// ImageSrcSet sets the candidates of the image a preload fetches, as for
+// an img's srcset.
+func (l *link) ImageSrcSet(candidates string) *link {
+	l.el.AddAttribute("imagesrcset", candidates)
+	return l
+}
+
+// Integrity sets a hash the fetched resource must match.
+func (l *link) Integrity(hash string) *link {
+	l.el.AddAttribute("integrity", hash)
 	return l
 }

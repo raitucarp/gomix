@@ -1,7 +1,11 @@
 // Command referencegenerator generates the docs site's data from Go
 // source, so neither can drift from the code: the API reference of every
 // public gomix package (reference/packages.go) and the source of every
-// example function of the site's pages (site/example_sources.go).
+// example function of the site's pages (site/example_sources.go), and the
+// files each page's Code button shows (site/page_sources.go), and the
+// a call and examples of every utility (utility/property_examples.go) and a
+// constructor call for every element (markup/element_builders.go) and an
+// example of every element method (markup/method_examples.go).
 package main
 
 import (
@@ -28,6 +32,38 @@ func main() {
 		log.Fatal(err)
 	}
 	if err := writeGoFile(*site+"/site/example_sources.go", emitDemos(demos)); err != nil {
+		log.Fatal(err)
+	}
+
+	sources, err := loadPageSources(*site)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/site/page_sources.go", emitPageSources(sources)); err != nil {
+		log.Fatal(err)
+	}
+
+	properties, err := loadPropertyPages(*root, *site)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/utility/property_examples.go", emitPropertyPages(properties)); err != nil {
+		log.Fatal(err)
+	}
+
+	builders, err := loadElementBuilders(*root, *site+"/markup/alias.go")
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/markup/element_builders.go", emitElementBuilders(builders)); err != nil {
+		log.Fatal(err)
+	}
+
+	examples, err := loadMethodExamples(*root, *site+"/markup/alias.go", builders)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := writeGoFile(*site+"/markup/method_examples.go", emitMethodExamples(examples)); err != nil {
 		log.Fatal(err)
 	}
 }

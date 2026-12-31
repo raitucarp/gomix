@@ -64,17 +64,17 @@ func restrictedDatePicker() IsComponent {
 }
 
 func datePickerVariants() IsComponent {
-	return Div(
+	return Wrap(
 		DatePicker("picker-outline").Label("Outline").VariantOutline(),
 		DatePicker("picker-subtle").Label("Subtle").VariantSubtle(),
 		DatePicker("picker-flushed").Label("Flushed").VariantFlushed(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(6))
+	).Gap(6)
 }
 
 func datePickerSizes() IsComponent {
-	return Div(
+	return Wrap(
 		DatePicker("picker-small").Label("Small").SizeSmall(),
 		DatePicker("picker-medium").Label("Medium").SizeMedium(),
 		DatePicker("picker-large").Label("Large").SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsEnd(), Gap(6))
+	).AlignEnd().Gap(6)
 }

@@ -7,6 +7,7 @@ func init() {
 		Slug:    "modern-normalize",
 		Title:   "modern-normalize",
 		Summary: "Even out browser defaults in the lowest cascade layer.",
+		Icon:    AddonIcon("modern-normalize"),
 		Content: modernNormalizePage,
 	})
 }

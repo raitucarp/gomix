@@ -37,30 +37,30 @@ func basicAlert() IsComponent {
 }
 
 func alertStatuses() IsComponent {
-	return Div(
+	return Stack(
 		Alert(AlertTitle(Text("A new version is available."))).StatusInfo(),
 		Alert(AlertTitle(Text("Your profile is saved."))).StatusSuccess(),
 		Alert(AlertTitle(Text("Your storage is almost full."))).StatusWarning(),
 		Alert(AlertTitle(Text("The payment did not go through."))).StatusError(),
 		Alert(AlertTitle(Text("Maintenance is planned for Sunday."))).StatusNeutral(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func alertVariants() IsComponent {
-	return Div(
+	return Stack(
 		Alert(AlertTitle(Text("Subtle"))).StatusSuccess().VariantSubtle(),
 		Alert(AlertTitle(Text("Surface"))).StatusSuccess().VariantSurface(),
 		Alert(AlertTitle(Text("Outline"))).StatusSuccess().VariantOutline(),
 		Alert(AlertTitle(Text("Solid"))).StatusSuccess().VariantSolid(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func alertSizes() IsComponent {
-	return Div(
+	return Stack(
 		Alert(AlertTitle(Text("Small"))).SizeSmall(),
 		Alert(AlertTitle(Text("Medium"))).SizeMedium(),
 		Alert(AlertTitle(Text("Large"))).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func describedAlert() IsComponent {

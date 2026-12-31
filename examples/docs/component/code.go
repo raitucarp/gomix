@@ -27,33 +27,33 @@ func basicCode() IsComponent {
 }
 
 func codeVariants() IsComponent {
-	return Div(
+	return Wrap(
 		Code(Text("solid")).VariantSolid(),
 		Code(Text("subtle")).VariantSubtle(),
 		Code(Text("outline")).VariantOutline(),
 		Code(Text("surface")).VariantSurface(),
 		Code(Text("plain")).VariantPlain(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Gap(4).AlignCenter()
 }
 
 func codeSizes() IsComponent {
-	return Div(
+	return Wrap(
 		Code(Text("ExtraSmall")).SizeExtraSmall(),
 		Code(Text("Small")).SizeSmall(),
 		Code(Text("Medium")).SizeMedium(),
 		Code(Text("Large")).SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(4))
+	).Gap(4).AlignCenter()
 }
 
 func codePalettes() IsComponent {
-	return Div(
+	return Wrap(
 		Code(Text("gray")).PaletteGray(),
 		Code(Text("blue")).PaletteBlue(),
 		Code(Text("green")).PaletteGreen(),
 		Code(Text("orange")).PaletteOrange(),
 		Code(Text("purple")).PalettePurple(),
 		Code(Text("pink")).PalettePink(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(4))
+	).Gap(4)
 }
 
 func codeWithinText() IsComponent {

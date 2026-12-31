@@ -11,28 +11,28 @@ func init() {
 	})
 }
 
-// cataloguePage lists every component; those with a page are links.
+// cataloguePage shows every documented component as a card, by category.
 func cataloguePage() IsComponent {
-	documented := map[string]LocationPath{}
+	documented := map[string]DocumentationPage{}
 	for _, page := range registered {
 		if page.Section == Components && page.Slug != "" {
-			documented[page.Title] = page.Path()
+			documented[page.Title] = page
 		}
 	}
 	blocks := []IsElement{
 		Headline("Components"),
-		Lead("Every Open UI component concept and the components common across UI libraries: one gomix component per concept."),
+		Lead("Every Open UI component concept and the components common across UI libraries: one gomix component per concept, each live on its page."),
 	}
 	for _, category := range Catalogue {
-		chips := Ul().Element().Style(chipListStyle...)
+		var cards []IsComponent
 		for _, name := range category.Components {
-			if address, found := documented[name]; found {
-				chips.Children(Li(A(Text(name)).Href(string(address)).Element().Style(chipLinkStyle...)))
-			} else {
-				chips.Children(Li(Span(Text(name)).Element().Style(chipStyle...)))
+			if page, found := documented[name]; found {
+				cards = append(cards, GalleryCard(page.Title, page.Summary, page.Path(), LuBlocks(), MotionBlendLagoon))
 			}
 		}
-		blocks = append(blocks, Subheading(category.Title), chips)
+		if len(cards) > 0 {
+			blocks = append(blocks, Subheading(category.Title), Motion(Gallery(cards...)).EntranceRise().Stagger(30))
+		}
 	}
 	return Content(blocks...)
 }

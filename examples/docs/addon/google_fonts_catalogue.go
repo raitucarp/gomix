@@ -63,7 +63,7 @@ func (part cataloguePart) page() IsComponent {
 		Headline("Google Fonts: "+part.label()),
 		Lead(strconv.Itoa(len(fonts))+" families. Load one with its loader and Install, or with a link to its Link; apply it with its style."),
 		catalogueNavigation(),
-		catalogueTable(fonts),
+		catalogueCards(fonts),
 		catalogueNavigation(),
 	)
 }
@@ -79,19 +79,28 @@ func catalogueNavigation() *HtmlElement {
 	return navigation
 }
 
-// catalogueTable lists fonts with their style and loader names.
-func catalogueTable(fonts []CatalogueFont) *HtmlElement {
-	head := Tr().Element()
-	for _, column := range []string{"Family", "Style", "Loader"} {
-		head.Children(catalogueRecipe.Part(Th(Text(column)).Element(), catalogueHeading))
-	}
-	body := TBody().Element()
+// catalogueSampleText is the word each card writes in its family's
+// typeface. Its loader downloads these letters alone.
+const catalogueSampleText = "Handgloves"
+
+// catalogueCards shows each font as a card: its family, a sample word in
+// the family's own typeface, and the Go names of its style and its loader.
+// The family's name stays in the site's typeface, so an icon or symbol
+// font still reads. A card links its font's stylesheet only once it comes
+// near the viewport, so a page loads the fonts a reader scrolls to, not
+// every family it lists.
+func catalogueCards(fonts []CatalogueFont) *HtmlElement {
+	grid := catalogueRecipe.Part(Div().Element(), RootPart)
 	for _, font := range fonts {
-		body.Children(Tr(
-			catalogueRecipe.Part(Td(Text(font.Family)).Element(), catalogueCell),
-			catalogueRecipe.Part(Td(Text(font.Style)).Element(), catalogueName),
-			catalogueRecipe.Part(Td(Text(font.Loader)).Element(), catalogueName),
-		))
+		sample := Span(Text(catalogueSampleText)).Element().Style(font.Apply)
+		sample.Aria("hidden", "true")
+		card := catalogueRecipe.Part(Div(
+			catalogueRecipe.Part(Span(Text(font.Family)).Element(), catalogueFamily),
+			catalogueRecipe.Part(sample, catalogueSample),
+			catalogueRecipe.Part(Span(Text(font.Style)).Element(), catalogueName),
+			catalogueRecipe.Part(Span(Text(font.Loader)).Element(), catalogueName),
+		).Element(), catalogueCard)
+		grid.Children(LazyStylesheet(card, font.Sample.Link()))
 	}
-	return catalogueRecipe.Part(Table(THead(head), body).Element(), RootPart)
+	return grid
 }

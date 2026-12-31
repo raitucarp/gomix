@@ -57,8 +57,8 @@ const (
 var specimenRecipe = NewRecipe("addon-specimens",
 	RecipeBase(
 		RootStyle(CssGrid(), GridCols(1), Md(GridCols(2)), Gap(4), Mb(8)),
-		PartStyle(specimenCard, CssFlex(), FlexCol(), Gap(1), Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenBorder)),
-		PartStyle(specimenFamily, TextXs(), TextColor(TokenFgMuted)),
+		PartStyle(specimenCard, CssFlex(), FlexCol(), Gap(1), Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge)),
+		PartStyle(specimenFamily, TextXs(), TextColor(TokenInkSoft)),
 	),
 )
 

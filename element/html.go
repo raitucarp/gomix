@@ -8,7 +8,10 @@ type htmlTag struct {
 
 func (h *htmlTag) Element() *HtmlElement { return h.el }
 func (h *htmlTag) Render() string        { return h.el.Render() }
+
+// Lang sets the language of the whole document.
 func (h *htmlTag) Lang(lang LanguageCode) *htmlTag {
+	h.el.AddAttribute("lang", string(lang))
 	return h
 }
 

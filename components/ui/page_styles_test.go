@@ -69,15 +69,20 @@ func TestPageStylesEmitsOnlyWhatIsUsed(t *testing.T) {
 
 	assertValidCSS(t, components.LayerOrder+out)
 	assertOrder(t, out,
-		"@layer gomix.tokens{:root{",
-		"--gomix-bg:var(--color-white)",
-		"--gomix-palette-solid:var(--color-gray-700)",
+		"@layer gomix.tokens{:root{color-scheme:light dark}",
+		"--gomix-surface:var(--color-white)",
+		"--gomix-palette-fill:var(--color-gray-700)",
 		`[data-palette="yellow"]{`,
-		"--gomix-palette-solid:var(--color-yellow-700)",
-		"--gomix-palette-contrast:var(--color-gray-950)",
-		"@media (prefers-color-scheme: dark){:root{",
-		"--gomix-bg:var(--color-gray-dark-25)",
-		"--gomix-palette-solid:var(--color-yellow-dark-700)",
+		"--gomix-palette-fill:var(--color-yellow-700)",
+		"--gomix-palette-on-fill:var(--color-gray-950)",
+		"@media (prefers-color-scheme: dark){:root:not([data-color-scheme=light]){",
+		"--gomix-surface:var(--color-gray-dark-25)",
+		`:root:not([data-color-scheme=light]) [data-palette="yellow"]{`,
+		"--gomix-palette-fill:var(--color-yellow-dark-700)",
+		":root[data-color-scheme=dark]{",
+		"--gomix-surface:var(--color-gray-dark-25)",
+		`:root[data-color-scheme=dark] [data-palette="yellow"]{`,
+		"--gomix-palette-fill:var(--color-yellow-dark-700)",
 		"@layer gomix.recipes{",
 		".gomix-test-accordion__item{color:item}",
 	)
@@ -91,9 +96,9 @@ func TestPageStylesEmitsTokensUsedByElementStyles(t *testing.T) {
 	if css := pageStyles(theme.Default, plain.GetNode()); css != "" {
 		t.Fatalf("page without tokens got styles: %s", css)
 	}
-	themed := element.Div().Element().Style(styles.BgColor(TokenBg))
+	themed := element.Div().Element().Style(styles.BgColor(TokenSurface))
 	css := pageStyles(theme.Default, themed.GetNode())
-	if !strings.Contains(css, TokenBg.Property()+":") {
+	if !strings.Contains(css, TokenSurface.Property()+":") {
 		t.Errorf("token used by an element style was not defined: %s", css)
 	}
 }

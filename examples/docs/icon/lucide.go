@@ -22,7 +22,7 @@ func lucideExample() IsComponent {
 	return Div(
 		LuHouse().Element().Style(W(6), H(6)),
 		LuSearch().Element().Style(W(6), H(6)),
-		LuBell().Element().Style(W(6), H(6), TextColor(TokenFgWarning)),
-		LuHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		LuBell().Element().Style(W(6), H(6), TextColor(TokenInkWarning)),
+		LuHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

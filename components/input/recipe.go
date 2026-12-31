@@ -33,8 +33,8 @@ func recipeOptions() []RecipeOption {
 		RecipeBase(
 			RootStyle(
 				BoxBorder(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
-				TextColor(TokenFg), TransitionColors(),
-				Placeholder(TextColor(TokenFgSubtle)),
+				TextColor(TokenInk), TransitionColors(),
+				Placeholder(TextColor(TokenInkFaint)),
 				CssData(SelectorParam("attached-start"), RoundedSNone()),
 				CssData(SelectorParam("attached-end"), RoundedENone()),
 			),
@@ -44,24 +44,24 @@ func recipeOptions() []RecipeOption {
 				Absolute(), InsetY(0), Start(0), Z(2), Flex(), ItemsCenter(), JustifyCenter(),
 				// Clicks go through to the input, unless the element holds a
 				// button or a link.
-				W(10), TextColor(TokenFgMuted),
+				W(10), TextColor(TokenInkSoft),
 				Is(SelectorParam(":not(:has(button, a))"), PointerEventsNone()),
 			),
 			PartStyle(partEndElement,
 				Absolute(), InsetY(0), End(0), Z(2), Flex(), ItemsCenter(), JustifyCenter(),
 				// Clicks go through to the input, unless the element holds a
 				// button or a link.
-				W(10), TextColor(TokenFgMuted),
+				W(10), TextColor(TokenInkSoft),
 				Is(SelectorParam(":not(:has(button, a))"), PointerEventsNone()),
 			),
 			PartStyle(partAddon,
 				Flex(), ItemsCenter(), FlexNone(), Px(3), RoundedMd(), WhitespaceNowrap(),
-				Border(), BorderColor(TokenBorder), BgColor(TokenBgMuted), TextColor(TokenFgMuted),
+				Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint), TextColor(TokenInkSoft),
 				CssData(SelectorParam("side=start"), RoundedENone(), BorderE(Number(0))),
 				CssData(SelectorParam("side=end"), RoundedSNone(), BorderS(Number(0))),
 			),
-			addonWhen(KeyVariant, string(Subtle), BorderColor(TokenBgEmphasized), BgColor(TokenBgEmphasized)),
-			addonWhen(KeyVariant, string(Flushed), BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenBorder), RoundedNone(), BgTransparent()),
+			addonWhen(KeyVariant, string(Subtle), BorderColor(TokenSurfaceStrong), BgColor(TokenSurfaceStrong)),
+			addonWhen(KeyVariant, string(Flushed), BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenEdge), RoundedNone(), BgTransparent()),
 		),
 	}
 
@@ -76,15 +76,15 @@ func recipeOptions() []RecipeOption {
 
 	return append(options,
 		RecipeVariant(KeyVariant, string(Outline),
-			RootStyle(Border(), BorderColor(TokenBorder), BgTransparent()),
+			RootStyle(Border(), BorderColor(TokenEdge), BgTransparent()),
 		),
 		RecipeVariant(KeyVariant, string(Subtle),
-			RootStyle(Border(), BorderColor(TokenBgMuted), BgColor(TokenBgMuted)),
+			RootStyle(Border(), BorderColor(TokenSurfaceTint), BgColor(TokenSurfaceTint)),
 		),
 		RecipeVariant(KeyVariant, string(Flushed),
 			RootStyle(
-				BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenBorder), RoundedNone(), Px(0), BgTransparent(),
-				FocusVisible(OutlineNone(), BorderColor(TokenPaletteFocusRing)),
+				BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenEdge), RoundedNone(), Px(0), BgTransparent(),
+				FocusVisible(OutlineNone(), BorderColor(TokenPaletteHalo)),
 			),
 		),
 
@@ -92,8 +92,8 @@ func recipeOptions() []RecipeOption {
 		// variant so they win over the variants' borders and padding.
 		RecipeCompound(map[VariantKey]string{},
 			RootStyle(
-				FocusVisible(OutlineSolid(), OutlineWidth(1), OutlineColor(TokenPaletteFocusRing), BorderColor(TokenPaletteFocusRing), Z(1)),
-				StateInvalid(BorderColor(TokenBorderError), FocusVisible(OutlineColor(TokenBorderError))),
+				FocusVisible(OutlineSolid(), OutlineWidth(1), OutlineColor(TokenPaletteHalo), BorderColor(TokenPaletteHalo), Z(1)),
+				StateInvalid(BorderColor(TokenEdgeError), FocusVisible(OutlineColor(TokenEdgeError))),
 				StateDisabled(Opacity(Number(0.5)), CursorNotAllowed()),
 				CssData(SelectorParam("start-element"), Ps(10)),
 				CssData(SelectorParam("end-element"), Pe(10)),

@@ -36,8 +36,9 @@ func init() {
 	})
 }
 
-// shippingSpeeds names each group, so groups on one page do not share a selection.
-func shippingSpeeds(name string) *RadioGroupComponent {
+// ShippingSpeedRadioGroup offers three shipping speeds; name names the group,
+// so groups on one page do not share a selection.
+func ShippingSpeedRadioGroup(name string) *RadioGroupComponent {
 	return RadioGroup(
 		Radio(Text("Standard, 5 to 7 days")).Value("standard"),
 		Radio(Text("Express, 2 days")).Value("express"),
@@ -46,24 +47,28 @@ func shippingSpeeds(name string) *RadioGroupComponent {
 }
 
 func basicRadioGroup() IsComponent {
-	return shippingSpeeds("shipping")
+	return RadioGroup(
+		Radio(Text("Standard, 5 to 7 days")).Value("standard"),
+		Radio(Text("Express, 2 days")).Value("express"),
+		Radio(Text("Overnight")).Value("overnight"),
+	).Name("shipping").DefaultValue("standard")
 }
 
 func radioVariants() IsComponent {
-	return Div(
-		shippingSpeeds("shipping-solid").VariantSolid(),
-		shippingSpeeds("shipping-outline").VariantOutline(),
-		shippingSpeeds("shipping-subtle").VariantSubtle(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
+	return Wrap(
+		ShippingSpeedRadioGroup("shipping-solid").VariantSolid(),
+		ShippingSpeedRadioGroup("shipping-outline").VariantOutline(),
+		ShippingSpeedRadioGroup("shipping-subtle").VariantSubtle(),
+	).Gap(10)
 }
 
 func radioSizes() IsComponent {
-	return Div(
-		shippingSpeeds("shipping-extra-small").SizeExtraSmall(),
-		shippingSpeeds("shipping-small").SizeSmall(),
-		shippingSpeeds("shipping-medium").SizeMedium(),
-		shippingSpeeds("shipping-large").SizeLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
+	return Wrap(
+		ShippingSpeedRadioGroup("shipping-extra-small").SizeExtraSmall(),
+		ShippingSpeedRadioGroup("shipping-small").SizeSmall(),
+		ShippingSpeedRadioGroup("shipping-medium").SizeMedium(),
+		ShippingSpeedRadioGroup("shipping-large").SizeLarge(),
+	).Gap(10)
 }
 
 func horizontalRadioGroup() IsComponent {
@@ -83,11 +88,11 @@ func radioGroupWithDisabledOption() IsComponent {
 }
 
 func radioGroupStates() IsComponent {
-	return Div(
-		shippingSpeeds("shipping-invalid").Invalid(),
-		shippingSpeeds("shipping-read-only").ReadOnly(),
-		shippingSpeeds("shipping-disabled").Disabled(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(10))
+	return Wrap(
+		ShippingSpeedRadioGroup("shipping-invalid").Invalid(),
+		ShippingSpeedRadioGroup("shipping-read-only").ReadOnly(),
+		ShippingSpeedRadioGroup("shipping-disabled").Disabled(),
+	).Gap(10)
 }
 
 func radioGroupInField() IsComponent {

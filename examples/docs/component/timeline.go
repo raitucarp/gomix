@@ -40,29 +40,29 @@ func basicTimeline() IsComponent {
 
 func timelineWithIcons() IsComponent {
 	return Timeline(
-		TimelineItem(TimelineIndicator(Icon(LuCreditCard())), event("Paid", "Monday, 09:12")),
-		TimelineItem(TimelineIndicator(Icon(LuPackage())), event("Packed", "Monday, 14:30")),
-		TimelineItem(TimelineIndicator(Icon(LuTruck())), event("Shipped", "Tuesday, 08:05")),
-		TimelineItem(TimelineIndicator(Icon(LuHouse())), event("Delivered", "Wednesday, 11:47")),
+		TimelineItem(TimelineIndicator(Icon(LuCreditCard())), TimelineEvent("Paid", "Monday, 09:12")),
+		TimelineItem(TimelineIndicator(Icon(LuPackage())), TimelineEvent("Packed", "Monday, 14:30")),
+		TimelineItem(TimelineIndicator(Icon(LuTruck())), TimelineEvent("Shipped", "Tuesday, 08:05")),
+		TimelineItem(TimelineIndicator(Icon(LuHouse())), TimelineEvent("Delivered", "Wednesday, 11:47")),
 	).SizeLarge().PaletteGreen()
 }
 
 func timelineVariants() IsComponent {
-	return Div(
-		shipping().VariantSolid(),
-		shipping().VariantSubtle(),
-		shipping().VariantOutline(),
-		shipping().VariantPlain(),
-	).Element().Style(CssGrid(), GridCols(4), Gap(6))
+	return SimpleGrid(
+		ShippingTimeline().VariantSolid(),
+		ShippingTimeline().VariantSubtle(),
+		ShippingTimeline().VariantOutline(),
+		ShippingTimeline().VariantPlain(),
+	).Columns(4).Gap(6)
 }
 
 func timelineSizes() IsComponent {
-	return Div(
-		shipping().SizeSmall(),
-		shipping().SizeMedium(),
-		shipping().SizeLarge(),
-		shipping().SizeExtraLarge(),
-	).Element().Style(CssGrid(), GridCols(4), Gap(6))
+	return SimpleGrid(
+		ShippingTimeline().SizeSmall(),
+		ShippingTimeline().SizeMedium(),
+		ShippingTimeline().SizeLarge(),
+		ShippingTimeline().SizeExtraLarge(),
+	).Columns(4).Gap(6)
 }
 
 func timelineWithTimes() IsComponent {
@@ -78,10 +78,10 @@ func timelineWithTimes() IsComponent {
 
 func alternatingTimeline() IsComponent {
 	return Timeline(
-		TimelineItem(TimelineIndicator(Text("1")), event("Idea", "January")),
-		TimelineItem(TimelineIndicator(Text("2")), event("Prototype", "March")),
-		TimelineItem(TimelineIndicator(Text("3")), event("Beta", "June")),
-		TimelineItem(TimelineIndicator(Text("4")), event("Launch", "September")),
+		TimelineItem(TimelineIndicator(Text("1")), TimelineEvent("Idea", "January")),
+		TimelineItem(TimelineIndicator(Text("2")), TimelineEvent("Prototype", "March")),
+		TimelineItem(TimelineIndicator(Text("3")), TimelineEvent("Beta", "June")),
+		TimelineItem(TimelineIndicator(Text("4")), TimelineEvent("Launch", "September")),
 	).Alternating().SizeLarge().PalettePurple()
 }
 
@@ -104,16 +104,16 @@ func timelineWithCards() IsComponent {
 	).VariantPlain().SizeLarge()
 }
 
-// shipping is the timeline the examples share.
-func shipping() *TimelineRootComponent {
+// ShippingTimeline is the timeline the examples share.
+func ShippingTimeline() *TimelineRootComponent {
 	return Timeline(
-		TimelineItem(TimelineIndicator(), event("Ordered", "Monday")),
-		TimelineItem(TimelineIndicator(), event("Shipped", "Tuesday")),
-		TimelineItem(TimelineIndicator(), event("Delivered", "Wednesday")),
+		TimelineItem(TimelineIndicator(), TimelineEvent("Ordered", "Monday")),
+		TimelineItem(TimelineIndicator(), TimelineEvent("Shipped", "Tuesday")),
+		TimelineItem(TimelineIndicator(), TimelineEvent("Delivered", "Wednesday")),
 	)
 }
 
-// event is the content of a timeline item: a title and when it happened.
-func event(title, when string) *TimelineContentComponent {
+// TimelineEvent is the content of a timeline item: a title and when it happened.
+func TimelineEvent(title, when string) *TimelineContentComponent {
 	return TimelineContent(TimelineTitle(Text(title)), TimelineDescription(Text(when)))
 }

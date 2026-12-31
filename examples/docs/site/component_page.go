@@ -57,6 +57,8 @@ func (component ComponentPage) documentationPage() DocumentationPage {
 		Slug:    slug(component.Name),
 		Title:   component.Name,
 		Summary: component.Summary,
+		Group:   catalogueCategory(component.Name),
+		Icon:    componentIcons[component.Name],
 		Content: component.render,
 	}
 }
@@ -65,6 +67,13 @@ func (component ComponentPage) render() IsComponent {
 	blocks := []IsElement{Headline(component.Name), Lead(component.Summary)}
 	if len(component.AlsoKnownAs) > 0 {
 		blocks = append(blocks, Paragraph("Also known as "+strings.Join(component.AlsoKnownAs, ", ")+"."))
+	}
+	if play, found := playgroundFor(component); found {
+		blocks = append(blocks,
+			Subheading("Playground"),
+			Paragraph(play.introduction(component.Name)),
+			play.view(),
+		)
 	}
 	if len(component.Examples) > 0 {
 		blocks = append(blocks, Subheading("Examples"))

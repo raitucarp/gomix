@@ -1,11 +1,18 @@
 module github.com/raitucarp/gomix/examples/docs
 
-go 1.25.3
+go 1.26.0
 
 require (
 	github.com/raitucarp/gomix v0.0.36
 	github.com/raitucarp/gomix/addons/alpinejs v0.2.2
+	github.com/raitucarp/gomix/addons/chart v0.0.0
+	github.com/raitucarp/gomix/addons/diagram v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
+	github.com/raitucarp/gomix/addons/highlight v0.0.0
+	github.com/raitucarp/gomix/addons/markdown v0.0.0-00010101000000-000000000000
+	github.com/raitucarp/gomix/addons/math v0.0.0
+	github.com/raitucarp/gomix/addons/motion v0.0.0
+	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
@@ -45,17 +52,19 @@ require (
 	github.com/raitucarp/gomix/icons/vscode-icons v0.1.1
 	github.com/raitucarp/gomix/icons/weather-icons v0.1.1
 	github.com/raitucarp/gomix/icons/zondicons v0.1.1
-	github.com/tdewolff/parse/v2 v2.8.4
-	golang.org/x/net v0.46.0
+	github.com/tdewolff/parse/v2 v2.25.0
+	golang.org/x/net v0.65.0
 )
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
 	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
 	github.com/gorilla/mux v1.8.1 // indirect
-	github.com/tdewolff/minify/v2 v2.24.4 // indirect
+	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
+	github.com/yuin/goldmark v1.8.8 // indirect
+	github.com/yuin/goldmark-emoji v1.0.6 // indirect
 )
 
 replace github.com/raitucarp/gomix v0.0.36 => ../../
@@ -67,3 +76,17 @@ replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 
 replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/theming
+
+replace github.com/raitucarp/gomix/addons/highlight => ../../addons/highlight
+
+replace github.com/raitucarp/gomix/addons/motion => ../../addons/motion
+
+replace github.com/raitucarp/gomix/addons/math => ../../addons/math
+
+replace github.com/raitucarp/gomix/addons/chart => ../../addons/chart
+
+replace github.com/raitucarp/gomix/addons/three => ../../addons/three
+
+replace github.com/raitucarp/gomix/addons/diagram => ../../addons/diagram
+
+replace github.com/raitucarp/gomix/addons/markdown => ../../addons/markdown

@@ -1,0 +1,84 @@
+package highlight
+
+import (
+	"iter"
+	"strings"
+
+	"github.com/alecthomas/chroma/v2"
+	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
+)
+
+// highlightBlock replaces the text of a block with a span per line and a
+// span per token, and yields the token types it used.
+func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
+	lines := tokenize(textOf(b.code), b.language)
+	marked := parseLineRanges(attribute(b.pre, highlightLinesAttribute) + "," + attribute(b.code, highlightLinesAttribute))
+
+	addClass(b.pre, containerClass)
+	if chosen.lineNumbers && !hasAttribute(b.pre, lineNumbersAttribute) {
+		b.pre.Attr = append(b.pre.Attr, html.Attribute{Key: lineNumbersAttribute})
+	}
+	if chosen.transparentBackground && !hasAttribute(b.pre, transparentAttribute) {
+		b.pre.Attr = append(b.pre.Attr, html.Attribute{Key: transparentAttribute})
+	}
+	if hasAttribute(b.code, lineNumbersAttribute) && !hasAttribute(b.pre, lineNumbersAttribute) {
+		b.pre.Attr = append(b.pre.Attr, html.Attribute{Key: lineNumbersAttribute})
+	}
+
+	for child := b.code.FirstChild; child != nil; child = b.code.FirstChild {
+		b.code.RemoveChild(child)
+	}
+	used := map[chroma.TokenType]bool{}
+	wraps := hasAttribute(b.pre, wrapAttribute)
+	for index, line := range lines {
+		lineSpan := span(lineClass)
+		if wraps {
+			markIndent(lineSpan, line)
+		}
+		if marked[index+1] {
+			lineSpan.Attr = append(lineSpan.Attr, html.Attribute{Key: highlightedAttribute})
+		}
+		for _, s := range line {
+			if s.tokenType == chroma.Text || s.tokenType == chroma.TextWhitespace {
+				lineSpan.AppendChild(&html.Node{Type: html.TextNode, Data: s.text})
+				continue
+			}
+			used[s.tokenType] = true
+			token := span(tokenClass(s.tokenType))
+			token.AppendChild(&html.Node{Type: html.TextNode, Data: s.text})
+			lineSpan.AppendChild(token)
+		}
+		// Each line ends with a newline, so copied code keeps its lines.
+		lineSpan.AppendChild(&html.Node{Type: html.TextNode, Data: "\n"})
+		b.code.AppendChild(lineSpan)
+	}
+	return func(yield func(chroma.TokenType) bool) {
+		for tokenType := range used {
+			if !yield(tokenType) {
+				return
+			}
+		}
+	}
+}
+
+// span makes a <span> with a class.
+func span(class string) *html.Node {
+	return &html.Node{
+		Type:     html.ElementNode,
+		Data:     "span",
+		DataAtom: atom.Span,
+		Attr:     []html.Attribute{{Key: "class", Val: class}},
+	}
+}
+
+// textOf returns the text under node.
+func textOf(node *html.Node) string {
+	var out strings.Builder
+	for descendant := range node.Descendants() {
+		if descendant.Type == html.TextNode {
+			out.WriteString(descendant.Data)
+		}
+	}
+	return out.String()
+}

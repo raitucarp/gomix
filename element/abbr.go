@@ -16,7 +16,7 @@ func (a *abbreviation) isHtml()               {}
 func (a *abbreviation) Element() *HtmlElement { return a.el }
 func (a *abbreviation) Render() string        { return a.el.Render() }
 
-func Abbr(child *HtmlElement) *abbreviation {
+func Abbr(children ...IsElement) *abbreviation {
 	comp := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -24,7 +24,7 @@ func Abbr(child *HtmlElement) *abbreviation {
 		},
 	}
 
-	comp.Children(child)
+	comp.Children(children...)
 	abbr := &abbreviation{el: comp}
 	return abbr
 }

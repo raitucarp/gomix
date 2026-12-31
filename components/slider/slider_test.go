@@ -88,7 +88,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	rules := recipe.CSS(ThemeDefault)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
-	for _, want := range []string{"accent-color:var(--gomix-palette-solid)", "writing-mode:vertical-lr", "margin-top:-10px", "border-width:2px", ".gomix-slider__track:is([hidden])"} {
+	for _, want := range []string{"accent-color:var(--gomix-palette-fill)", "writing-mode:vertical-lr", "margin-top:-10px", "border-width:2px", ".gomix-slider__track:is([hidden])"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
@@ -121,6 +121,27 @@ func assertValidCSS(t *testing.T, rules []string) {
 		}
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
+		}
+	}
+}
+
+// TestEndMarksLineUpWithTheEnds checks that a mark at either end of the
+// track says which, and that a horizontal slider lines its label up with
+// that end, so a label wider than the thumb stays inside the slider.
+func TestEndMarksLineUpWithTheEnds(t *testing.T) {
+	markup := render(Root().Minimum(0).Maximum(10).Marks(0, 5, 10))
+	for _, want := range []string{`data-value="0" data-edge="start"`, `data-value="10" data-edge="end"`} {
+		if !strings.Contains(markup, want) {
+			t.Errorf("missing %s:\n%s", want, markup)
+		}
+	}
+	if strings.Count(markup, "data-edge") != 2 {
+		t.Errorf("a mark inside the track is marked as an end:\n%s", markup)
+	}
+	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	for _, want := range []string{`[data-edge="start"]`, `[data-edge="end"]`, "align-self"} {
+		if !strings.Contains(all, want) {
+			t.Errorf("recipe CSS lacks %s", want)
 		}
 	}
 }

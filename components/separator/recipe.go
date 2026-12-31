@@ -3,9 +3,9 @@ package separator
 // recipe is the separator's default look. Apps can extend it.
 var recipe = NewRecipe("separator",
 	RecipeBase(
-		RootStyle(M(0), Border(Number(0)), BorderColor(TokenBorder), FlexNone()),
-		PartStyle(partLine, Grow(), Border(Number(0)), BorderColor(TokenBorder)),
-		PartStyle(partLabel, FlexNone(), TextSm(), TextColor(TokenFgMuted)),
+		RootStyle(M(0), Border(Number(0)), BorderColor(TokenEdge), FlexNone()),
+		PartStyle(partLine, Grow(), Border(Number(0)), BorderColor(TokenEdge)),
+		PartStyle(partLabel, FlexNone(), TextSm(), TextColor(TokenInkSoft)),
 	),
 
 	RecipeVariant(KeyVariant, string(Solid), RootStyle(BorderSolid()), PartStyle(partLine, BorderSolid())),

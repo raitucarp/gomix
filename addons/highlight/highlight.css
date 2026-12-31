@@ -1,0 +1,110 @@
+.gomix-syntax {
+  background-color: var(--gomix-syntax-surface);
+  color: var(--gomix-syntax-ink);
+  overflow-x: auto;
+  tab-size: var(--gomix-syntax-tab-size, 4);
+}
+
+.gomix-syntax[data-transparent] {
+  background-color: transparent;
+}
+
+.gomix-syntax > code {
+  display: block;
+  min-width: max-content;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.gomix-syntax[data-wrap] {
+  overflow-x: visible;
+  white-space: pre-wrap;
+}
+
+.gomix-syntax[data-wrap] > code {
+  min-width: 0;
+}
+
+/* A wrapped line continues under its own text, two characters further in,
+   so the continuation neither reads as a line of its own nor falls back to
+   the edge of the block. The width it hangs by is the line's indentation,
+   which the highlighter writes on each line as counts of tabs and spaces,
+   and the gutter the line numbers take, when there are any. */
+.gomix-syntax[data-wrap] .gomix-syntax__line {
+  --gomix-syntax-hang: calc(
+    (var(--gomix-syntax-indent-tabs, 0) * var(--gomix-syntax-tab-size, 4) + var(--gomix-syntax-indent-spaces, 0) + 2) * 1ch
+    + var(--gomix-syntax-gutter, 0ch)
+  );
+  overflow-wrap: anywhere;
+  padding-inline-start: calc(0.25rem + var(--gomix-syntax-hang));
+  text-indent: calc(-1 * var(--gomix-syntax-hang));
+}
+
+.gomix-syntax[data-wrap][data-line-numbers] .gomix-syntax__line {
+  --gomix-syntax-gutter: 4ch;
+}
+
+.gomix-syntax__line[data-indent-tabs="1"] { --gomix-syntax-indent-tabs: 1; }
+.gomix-syntax__line[data-indent-tabs="2"] { --gomix-syntax-indent-tabs: 2; }
+.gomix-syntax__line[data-indent-tabs="3"] { --gomix-syntax-indent-tabs: 3; }
+.gomix-syntax__line[data-indent-tabs="4"] { --gomix-syntax-indent-tabs: 4; }
+.gomix-syntax__line[data-indent-tabs="5"] { --gomix-syntax-indent-tabs: 5; }
+.gomix-syntax__line[data-indent-tabs="6"] { --gomix-syntax-indent-tabs: 6; }
+.gomix-syntax__line[data-indent-tabs="7"] { --gomix-syntax-indent-tabs: 7; }
+.gomix-syntax__line[data-indent-tabs="8"] { --gomix-syntax-indent-tabs: 8; }
+.gomix-syntax__line[data-indent-tabs="9"] { --gomix-syntax-indent-tabs: 9; }
+.gomix-syntax__line[data-indent-tabs="10"] { --gomix-syntax-indent-tabs: 10; }
+.gomix-syntax__line[data-indent-tabs="11"] { --gomix-syntax-indent-tabs: 11; }
+.gomix-syntax__line[data-indent-tabs="12"] { --gomix-syntax-indent-tabs: 12; }
+
+.gomix-syntax__line[data-indent-spaces="1"] { --gomix-syntax-indent-spaces: 1; }
+.gomix-syntax__line[data-indent-spaces="2"] { --gomix-syntax-indent-spaces: 2; }
+.gomix-syntax__line[data-indent-spaces="3"] { --gomix-syntax-indent-spaces: 3; }
+.gomix-syntax__line[data-indent-spaces="4"] { --gomix-syntax-indent-spaces: 4; }
+.gomix-syntax__line[data-indent-spaces="5"] { --gomix-syntax-indent-spaces: 5; }
+.gomix-syntax__line[data-indent-spaces="6"] { --gomix-syntax-indent-spaces: 6; }
+.gomix-syntax__line[data-indent-spaces="7"] { --gomix-syntax-indent-spaces: 7; }
+.gomix-syntax__line[data-indent-spaces="8"] { --gomix-syntax-indent-spaces: 8; }
+.gomix-syntax__line[data-indent-spaces="9"] { --gomix-syntax-indent-spaces: 9; }
+.gomix-syntax__line[data-indent-spaces="10"] { --gomix-syntax-indent-spaces: 10; }
+.gomix-syntax__line[data-indent-spaces="11"] { --gomix-syntax-indent-spaces: 11; }
+.gomix-syntax__line[data-indent-spaces="12"] { --gomix-syntax-indent-spaces: 12; }
+.gomix-syntax__line[data-indent-spaces="13"] { --gomix-syntax-indent-spaces: 13; }
+.gomix-syntax__line[data-indent-spaces="14"] { --gomix-syntax-indent-spaces: 14; }
+.gomix-syntax__line[data-indent-spaces="15"] { --gomix-syntax-indent-spaces: 15; }
+.gomix-syntax__line[data-indent-spaces="16"] { --gomix-syntax-indent-spaces: 16; }
+.gomix-syntax__line[data-indent-spaces="17"] { --gomix-syntax-indent-spaces: 17; }
+.gomix-syntax__line[data-indent-spaces="18"] { --gomix-syntax-indent-spaces: 18; }
+.gomix-syntax__line[data-indent-spaces="19"] { --gomix-syntax-indent-spaces: 19; }
+.gomix-syntax__line[data-indent-spaces="20"] { --gomix-syntax-indent-spaces: 20; }
+.gomix-syntax__line[data-indent-spaces="21"] { --gomix-syntax-indent-spaces: 21; }
+.gomix-syntax__line[data-indent-spaces="22"] { --gomix-syntax-indent-spaces: 22; }
+.gomix-syntax__line[data-indent-spaces="23"] { --gomix-syntax-indent-spaces: 23; }
+.gomix-syntax__line[data-indent-spaces="24"] { --gomix-syntax-indent-spaces: 24; }
+
+.gomix-syntax__line {
+  display: block;
+  padding-inline: 0.25rem;
+  border-inline-start: 3px solid transparent;
+}
+
+.gomix-syntax__line[data-highlighted] {
+  background-color: var(--gomix-syntax-marked);
+  border-inline-start-color: var(--gomix-syntax-marker);
+}
+
+.gomix-syntax[data-line-numbers] > code {
+  counter-reset: gomix-syntax-line;
+}
+
+.gomix-syntax[data-line-numbers] .gomix-syntax__line::before {
+  counter-increment: gomix-syntax-line;
+  content: counter(gomix-syntax-line);
+  display: inline-block;
+  min-width: 2.5ch;
+  margin-inline-end: 1.5ch;
+  text-align: end;
+  color: var(--gomix-syntax-line-number);
+  user-select: none;
+}

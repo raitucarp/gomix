@@ -24,6 +24,6 @@ func grommetIconsExample() IsComponent {
 		GrHome().Element().Style(W(6), H(6)),
 		GrSearch().Element().Style(W(6), H(6)),
 		GrSettingsOption().Element().Style(W(6), H(6)),
-		GrStar().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
+		GrStar().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

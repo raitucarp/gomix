@@ -31,7 +31,8 @@ func TestTheme_RawCSS(t *testing.T) {
 		"--gray-5:#adb5bd",
 		"--shadow-1:0 1px 2px -1px hsl(var(--shadow-color) / var(--shadow-strength-10))",
 		"@keyframes fade-in{",
-		"@media (prefers-color-scheme: dark){:root{",
+		"@media (prefers-color-scheme: dark){:root:not([data-color-scheme=light]){",
+		":root[data-color-scheme=dark]{",
 		"@supports (background: linear-gradient(to right in oklab, #000, #fff)){:root{",
 		// aliases onto gomix's own variables
 		"--fontweight-bold:var(--font-weight-7)",

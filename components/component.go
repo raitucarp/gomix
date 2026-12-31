@@ -143,17 +143,36 @@ func ExtractCSS(c IsComponent) string {
 
 	css := styles.ExtractCSSFromStyle(variantClassMap, variantPropsMap)
 
-	for desc := range selfAndDescendants(el.GetNode()) {
+	applyUtilityClasses(el.GetNode())
+
+	return strings.Join(css, "\n")
+}
+
+// UseUtilityClasses turns the utility styles of component's elements
+// into classes, as rendering a page does, without writing their CSS. It is
+// for markup written out before the page renders, such as a template's
+// text, whose CSS the page writes from another copy of the same markup.
+func UseUtilityClasses(component IsComponent) {
+	applyUtilityClasses(component.Element().GetNode())
+}
+
+// applyUtilityClasses joins each element's utility class to its own
+// classes and drops the attributes the utility styles were recorded in.
+func applyUtilityClasses(root *html.Node) {
+	for desc := range selfAndDescendants(root) {
 		if desc.Type == html.ElementNode {
 			newAttr := []html.Attribute{}
-			className := ""
+			// The element's own classes and its utility class are joined
+			// whatever order their attributes come in: a page styler may
+			// add a class after the utility class was recorded.
+			ownClass, utilityClass := "", ""
 			for _, attr := range desc.Attr {
 				if attr.Key == "class" {
-					className = attr.Val
+					ownClass = attr.Val
 				}
 
 				if attr.Key == "data-classname" {
-					className = className + " " + attr.Val
+					utilityClass = attr.Val
 				}
 
 				if !styleAttrPattern.MatchString(attr.Key) && attr.Key != "data-classname" {
@@ -161,6 +180,7 @@ func ExtractCSS(c IsComponent) string {
 					continue
 				}
 			}
+			className := strings.TrimSpace(ownClass + " " + utilityClass)
 
 			classIndex := slices.IndexFunc(newAttr, func(a html.Attribute) bool { return a.Key == "class" })
 			if classIndex > -1 {
@@ -171,8 +191,6 @@ func ExtractCSS(c IsComponent) string {
 			desc.Attr = newAttr
 		}
 	}
-
-	return strings.Join(css, "\n")
 }
 
 // selfAndDescendants yields n and then every node below it.

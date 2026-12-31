@@ -1,49 +1,24 @@
 package site
 
-// Every style of the site's own chrome and prose, in one place. Colours are
-// semantic tokens, so the site follows the reader's light or dark scheme.
+// The styles of the prose blocks pages are written in. Colours are
+// semantic and palette tokens, so the prose follows the reader's light or
+// dark scheme. Each part of the site's chrome keeps its styles in its own
+// file.
 var (
-	frameStyle       = []ApplyProp{MinHScreen(), BgColor(TokenBg), TextColor(TokenFg)}
-	headerStyle      = []ApplyProp{BorderB(), BorderColor(TokenBorder), Sticky(), Top(0), BgColor(TokenBg), Z(10)}
-	headerInnerStyle = []ApplyProp{CssFlex(), ItemsCenter(), JustifyBetween(), MaxW(screenWidth), MxAuto(), Px(8), Py(4)}
-	brandStyle       = []ApplyProp{TextXl(), FontBold(), TextColor(TokenFg), NoUnderline()}
-	navigationStyle  = []ApplyProp{CssFlex(), Gap(6), TextSm(), OverflowXAuto()}
-	navigationLink   = []ApplyProp{
-		TextColor(TokenFgMuted), NoUnderline(), WhitespaceNowrap(),
-		Hover(TextColor(TokenFg)),
-		Aria(SelectorParam("current=page"), TextColor(TokenFg), FontSemibold()),
+	headlineStyle   = []ApplyProp{Text4xl(), FontExtraBold(), TrackingTight(), Mb(3), TextBalance()}
+	leadStyle       = []ApplyProp{TextXl(), TextColor(TokenInkSoft), Leading(8), Mb(10), TextPretty()}
+	subheadingStyle = []ApplyProp{Text2xl(), FontBold(), TrackingTight(), Mt(14), Mb(4), ScrollMt(24)}
+	minorStyle      = []ApplyProp{TextLg(), FontSemibold(), Mt(8), Mb(3), ScrollMt(24)}
+	paragraphStyle  = []ApplyProp{Leading(7), Mb(5), TextPretty()}
+	bulletsStyle    = []ApplyProp{ListDisc(), Pl(6), Leading(7), Mb(5), CssFlex(), FlexCol(), Gap(1.5)}
+	noteStyle       = []ApplyProp{
+		TextSm(), Leading(6), Px(5), Py(4), Mb(6), RoundedLg(), BorderL(ValuePx(4)),
+		BorderColor(TokenPaletteFill), BgColor(TokenPaletteSurfaceSoft), TextColor(TokenInk),
 	}
-	bodyStyle         = []ApplyProp{CssFlex(), MaxW(screenWidth), MxAuto()}
-	sidebarStyle      = []ApplyProp{W(64), FlexNone(), Px(8), Py(10), BorderR(), BorderColor(TokenBorder), Hidden(), Md(Block())}
-	sidebarTitleStyle = []ApplyProp{TextXs(), Uppercase(), TrackingWide(), TextColor(TokenFgMuted), FontSemibold(), Mb(3)}
-	sidebarListStyle  = []ApplyProp{ListNone(), CssFlex(), FlexCol(), Gap(1), TextSm()}
-	mainStyle         = []ApplyProp{Grow(), Px(8), Py(10), OverflowXAuto()}
-	articleStyle      = []ApplyProp{MaxW3xl(), WFull()}
-	pagerStyle        = []ApplyProp{CssFlex(), JustifyBetween(), Mt(16), Py(6), BorderT(), BorderColor(TokenBorder), TextSm()}
-	footerStyle       = []ApplyProp{TextXs(), TextColor(TokenFgMuted), Mt(6)}
-
-	headlineStyle   = []ApplyProp{Text3xl(), FontBold(), TrackingTight(), Mb(2)}
-	leadStyle       = []ApplyProp{TextLg(), TextColor(TokenFgMuted), Mb(8)}
-	subheadingStyle = []ApplyProp{TextXl(), FontSemibold(), Mt(10), Mb(3)}
-	minorStyle      = []ApplyProp{TextLg(), FontSemibold(), Mt(6), Mb(2)}
-	paragraphStyle  = []ApplyProp{Leading(7), Mb(4)}
-	bulletsStyle    = []ApplyProp{ListDisc(), Pl(6), Leading(7), Mb(4)}
-	noteStyle       = []ApplyProp{TextSm(), TextColor(TokenFgMuted), Px(4), Py(3), Border(), BorderColor(TokenBorder), RoundedMd(), Mb(6)}
-	linkStyle       = []ApplyProp{TextColor(TokenPaletteFg)}
-	codeBlockStyle  = []ApplyProp{BgColor(TokenBgSubtle), Px(4), Py(3), RoundedLg(), OverflowXAuto(), Mb(4), Border(), BorderColor(TokenBorder)}
-	codeStyle       = []ApplyProp{FontMono(), TextSm()}
-	inlineCodeStyle = []ApplyProp{FontMono(), TextSm(), TextColor(TokenPaletteFg)}
-	exampleStyle    = []ApplyProp{Mb(8)}
-	exampleTitle    = []ApplyProp{TextSm(), FontSemibold(), TextColor(TokenFgMuted), Mb(2)}
-	exampleCanvas   = []ApplyProp{Px(6), Py(6), Border(), BorderColor(TokenBorder), RoundedLg(), Mb(2)}
-	tableStyle      = []ApplyProp{WFull(), Mb(6)}
-	headCellStyle   = []ApplyProp{Px(3), Py(2), TextXs(), Uppercase(), TrackingWide(), TextColor(TokenFgMuted)}
-	rowStyle        = []ApplyProp{BorderT(), BorderColor(TokenBorder)}
-	cellStyle       = []ApplyProp{Px(3), Py(2), TextSm()}
-	chipStyle       = []ApplyProp{TextSm(), Px(3), Py(1), RoundedMd(), Border(), BorderColor(TokenBorder), TextColor(TokenFgMuted)}
-	chipLinkStyle   = []ApplyProp{TextSm(), Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted), TextColor(TokenFg), NoUnderline(), Hover(BgColor(TokenBgEmphasized))}
-	chipListStyle   = []ApplyProp{CssFlex(), FlexWrap(), Gap(2), Mb(4)}
+	linkStyle       = []ApplyProp{TextColor(TokenPaletteInk), FontMedium(), UnderlineOffset(4), Hover(Underline())}
+	inlineCodeStyle = []ApplyProp{FontMono(), Px(1.5), Py(0.5), RoundedMd(), BgColor(TokenSurfaceTint), TextColor(TokenInk)}
+	tableStyle      = []ApplyProp{WFull(), Mb(8), TextLeft(), BorderCollapse()}
+	headCellStyle   = []ApplyProp{Px(3), Py(2.5), TextXs(), FontSemibold(), Uppercase(), TrackingWider(), TextColor(TokenInkFaint), BorderB(), BorderColor(TokenEdge)}
+	rowStyle        = []ApplyProp{BorderB(), BorderColor(TokenEdgeFaint), Hover(BgColor(TokenSurfaceSoft))}
+	cellStyle       = []ApplyProp{Px(3), Py(2.5), TextSm(), AlignTop()}
 )
-
-// screenWidth is the widest the site gets, in spacing units.
-const screenWidth = 360

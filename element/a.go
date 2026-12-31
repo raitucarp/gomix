@@ -64,13 +64,8 @@ func (a *anchor) HrefLang(code LanguageCode) *anchor {
 	return a
 }
 
-func (a *anchor) Media(media string) *anchor {
-	a.el.AddAttribute("media", media)
-	return a
-}
-
 func (a *anchor) Ping(urls ...string) *anchor {
-	a.el.AddAttribute("ping", strings.Join(urls, ", "))
+	a.el.AddAttribute("ping", strings.Join(urls, " "))
 	return a
 }
 

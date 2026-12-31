@@ -7,7 +7,8 @@ import (
 )
 
 // Render returns the component as HTML. Each fragment is replaced by its
-// children, which take the fragment's attributes, and slots are left out.
+// children, which take the fragment's attributes, and slots and StylesOnly
+// markup are left out.
 //
 // Render changes the component's tree in place, as page rendering does
 // anyway, rather than rendering it, parsing the result and rendering that:
@@ -16,7 +17,7 @@ import (
 func Render(c IsComponent) string {
 	root := c.Element().GetNode()
 	removeFragment(root)
-	removeSlots(root)
+	removeLeftOut(root)
 
 	var buffer bytes.Buffer
 	for _, node := range rendered(root) {
@@ -25,16 +26,19 @@ func Render(c IsComponent) string {
 	return buffer.String()
 }
 
-// removeSlots takes every slot element out of the tree below root.
-func removeSlots(root *html.Node) {
-	var slots []*html.Node
+// removeLeftOut takes every slot element and all StylesOnly markup out of
+// the tree below root.
+func removeLeftOut(root *html.Node) {
+	var leftOut []*html.Node
 	for node := range root.Descendants() {
-		if node.Type == html.ElementNode && node.Data == "slot" {
-			slots = append(slots, node)
+		if node.Type == html.ElementNode && (node.Data == "slot" || node.Data == stylesOnlyTag) {
+			leftOut = append(leftOut, node)
 		}
 	}
-	for _, slot := range slots {
-		slot.Parent.RemoveChild(slot)
+	for _, node := range leftOut {
+		if node.Parent != nil {
+			node.Parent.RemoveChild(node)
+		}
 	}
 }
 

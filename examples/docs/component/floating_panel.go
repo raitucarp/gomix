@@ -42,7 +42,7 @@ func basicFloatingPanel() IsComponent {
 		FloatingPanelContent(
 			FloatingPanelHeader(
 				FloatingPanelTitle(Text("Notes")),
-				panelControls(),
+				FloatingPanelStageControls(),
 			),
 			FloatingPanelBody(Text("Drag the header to move this panel, and its edges to resize it.")),
 		),
@@ -55,7 +55,7 @@ func placedFloatingPanel() IsComponent {
 		FloatingPanelContent(
 			FloatingPanelHeader(
 				FloatingPanelTitle(Text("Inspector")),
-				panelControls(),
+				FloatingPanelStageControls(),
 			),
 			FloatingPanelBody(Text("This panel opens 24 pixels from the top-left corner at 400 by 300 pixels.")),
 		),
@@ -75,8 +75,9 @@ func fixedFloatingPanel() IsComponent {
 	).DisableDrag().DisableResize()
 }
 
-// panelControls are the stage and close triggers of the examples above.
-func panelControls() IsComponent {
+// FloatingPanelStageControls are the stage and close triggers of the
+// examples above.
+func FloatingPanelStageControls() IsComponent {
 	return FloatingPanelControl(
 		FloatingPanelStageTrigger(FloatingPanelStageMinimized),
 		FloatingPanelStageTrigger(FloatingPanelStageMaximized),

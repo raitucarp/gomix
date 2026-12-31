@@ -12,7 +12,7 @@ const linkItem = "link"
 var linksRecipe = NewRecipe("addon-links",
 	RecipeBase(
 		RootStyle(CssFlex(), FlexCol(), Gap(2), Mb(6), TextSm()),
-		PartStyle(linkItem, TextColor(TokenPaletteFg), FontMedium()),
+		PartStyle(linkItem, TextColor(TokenPaletteInk), FontMedium()),
 	),
 )
 

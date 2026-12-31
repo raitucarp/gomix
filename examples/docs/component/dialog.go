@@ -60,15 +60,15 @@ func basicDialog() IsComponent {
 }
 
 func dialogSizes() IsComponent {
-	return Div(
-		sizedDialog("dialog-extra-small", "Extra small").SizeExtraSmall(),
-		sizedDialog("dialog-small", "Small").SizeSmall(),
-		sizedDialog("dialog-medium", "Medium").SizeMedium(),
-		sizedDialog("dialog-large", "Large").SizeLarge(),
-		sizedDialog("dialog-extra-large", "Extra large").SizeExtraLarge(),
-		sizedDialog("dialog-cover", "Cover").SizeCover(),
-		sizedDialog("dialog-full", "Full").SizeFull(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		SizedDialog("dialog-extra-small", "Extra small").SizeExtraSmall(),
+		SizedDialog("dialog-small", "Small").SizeSmall(),
+		SizedDialog("dialog-medium", "Medium").SizeMedium(),
+		SizedDialog("dialog-large", "Large").SizeLarge(),
+		SizedDialog("dialog-extra-large", "Extra large").SizeExtraLarge(),
+		SizedDialog("dialog-cover", "Cover").SizeCover(),
+		SizedDialog("dialog-full", "Full").SizeFull(),
+	).Gap(3)
 }
 
 func centredDialog() IsComponent {
@@ -85,10 +85,10 @@ func centredDialog() IsComponent {
 }
 
 func dialogScrollBehaviors() IsComponent {
-	return Div(
-		longDialog("scroll-inside", "Scroll inside").ScrollBehaviorInside(),
-		longDialog("scroll-outside", "Scroll outside").ScrollBehaviorOutside(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		LongDialog("scroll-inside", "Scroll inside").ScrollBehaviorInside(),
+		LongDialog("scroll-outside", "Scroll outside").ScrollBehaviorOutside(),
+	).Gap(3)
 }
 
 func alertDialog() IsComponent {
@@ -115,7 +115,7 @@ func nestedDialog() IsComponent {
 		DialogContent(
 			DialogHeader(DialogTitle(Text("Account settings"))),
 			DialogBody(
-				P(Text("Closing your account removes everything in it.")),
+				StyledText(Text("Closing your account removes everything in it.")).AsParagraph(),
 				Dialog("close-account",
 					DialogTrigger(Text("Close account")),
 					DialogBackdrop(),
@@ -133,8 +133,8 @@ func nestedDialog() IsComponent {
 	)
 }
 
-// sizedDialog is the dialog the size example opens in each size.
-func sizedDialog(identifier string, label string) *DialogRootComponent {
+// SizedDialog is the dialog the size example opens in each size.
+func SizedDialog(identifier string, label string) *DialogRootComponent {
 	return Dialog(identifier,
 		DialogTrigger(Text(label)),
 		DialogBackdrop(),
@@ -147,18 +147,18 @@ func sizedDialog(identifier string, label string) *DialogRootComponent {
 	)
 }
 
-// longDialog is a dialog taller than the window.
-func longDialog(identifier string, label string) *DialogRootComponent {
+// LongDialog is a dialog taller than the window.
+func LongDialog(identifier string, label string) *DialogRootComponent {
 	paragraphs := []IsComponent{}
 	for range 20 {
-		paragraphs = append(paragraphs, P(Text("Terms apply to every order. Read them before you agree; they explain returns, refunds and delivery.")))
+		paragraphs = append(paragraphs, StyledText(Text("Terms apply to every order. Read them before you agree; they explain returns, refunds and delivery.")).AsParagraph())
 	}
 	return Dialog(identifier,
 		DialogTrigger(Text(label)),
 		DialogBackdrop(),
 		DialogContent(
 			DialogHeader(DialogTitle(Text("Terms of service"))),
-			DialogBody(paragraphs...).Element().Style(CssGrid(), Gap(3)),
+			DialogBody(Stack(paragraphs...).Gap(3)),
 			DialogFooter(DialogActionTrigger(Text("Agree")).VariantSolid()),
 			DialogCloseTrigger(),
 		),

@@ -31,35 +31,35 @@ func basicIconButton() IsComponent {
 }
 
 func iconButtonVariants() IsComponent {
-	return Div(
+	return Wrap(
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantSolid(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantSubtle(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantSurface(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantOutline(),
 		IconButton("Add", RenderGlyph(GlyphPlus)).VariantGhost(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).AlignCenter().Gap(3)
 }
 
 func iconButtonSizes() IsComponent {
-	return Div(
+	return Wrap(
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeExtraSmall(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeSmall(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeMedium(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeLarge(),
 		IconButton("Favourite", RenderGlyph(GlyphStar)).SizeExtraLarge(),
-	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+	).AlignCenter().Gap(3)
 }
 
 func iconButtonStates() IsComponent {
-	return Div(
+	return HStack(
 		IconButton("Upload", RenderGlyph(GlyphUpload)).Loading(),
 		IconButton("Upload", RenderGlyph(GlyphUpload)).VariantOutline().Disabled(),
-	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+	).Gap(3)
 }
 
 func iconButtonInvoker() IsComponent {
-	return Div(
+	return Popover("more-actions",
 		IconButton("More actions", RenderGlyph(GlyphMore)).VariantOutline().CommandFor("more-actions").CommandTogglePopover(),
-		Div(Text("A popover opened by the browser.")).Element().Id("more-actions").Popover(),
+		PopoverContent(PopoverBody(Text("A popover opened by the browser."))),
 	)
 }

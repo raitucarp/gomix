@@ -17,7 +17,7 @@ type RootComponent struct {
 func Root(source string, alternative string) *RootComponent {
 	frame := Span().Element()
 	recipe.Part(frame, RootPart)
-	picture := Img(nil).Src(source).Alt(alternative).Loading(LoadingLazy).Element()
+	picture := Img().Src(source).Alt(alternative).Loading(LoadingLazy).Element()
 	picture.AddAttribute("decoding", "async")
 	recipe.Part(picture, partPicture)
 	frame.Children(picture)

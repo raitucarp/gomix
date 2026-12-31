@@ -1,0 +1,8 @@
+Web(
+	MathAddon(), // KaTeX MathVersion; or MathAddon("0.16.22") for another release
+	PageAt("/", Page(StyledText(
+		Text("The area of a circle is "),
+		MathFormula(`\pi r^2`),
+		Text("."),
+	))),
+)

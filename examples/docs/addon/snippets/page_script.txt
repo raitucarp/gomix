@@ -1,6 +1,6 @@
 func content() IsComponent {
 	return Div(
-		Script().Src("https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"),
+		Script().Src("https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js"),
 		Link().Rel(RelStylesheet).Href(UseGoogleFontLora().Link()),
 		// ... the page's content
 	)

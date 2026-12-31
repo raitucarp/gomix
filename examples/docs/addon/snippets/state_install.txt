@@ -1,0 +1,4 @@
+Web(
+	StateAddon(),
+	PageAt("/", PageComponent(home)),
+)

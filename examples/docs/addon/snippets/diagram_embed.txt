@@ -1,0 +1,6 @@
+//go:embed checkout.mmd
+var checkoutSequence string
+
+func checkout() IsComponent {
+	return Diagram(checkoutSequence).Label("How a checkout reaches the bank")
+}

@@ -80,23 +80,23 @@ func checkboxTreeView() IsComponent {
 }
 
 func treeViewVariants() IsComponent {
-	return Div(
-		smallTree("subtle").VariantSubtle(),
-		smallTree("solid").VariantSolid(),
-	).Element().Style(CssGrid(), GridCols(2), Gap(6))
+	return SimpleGrid(
+		SmallFileTree("subtle").VariantSubtle(),
+		SmallFileTree("solid").VariantSolid(),
+	).Columns(2).Gap(6)
 }
 
 func treeViewSizes() IsComponent {
-	return Div(
-		smallTree("extra-small").SizeExtraSmall(),
-		smallTree("small").SizeSmall(),
-		smallTree("medium").SizeMedium(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		SmallFileTree("extra-small").SizeExtraSmall(),
+		SmallFileTree("small").SizeSmall(),
+		SmallFileTree("medium").SizeMedium(),
+	).Columns(3).Gap(6)
 }
 
-// smallTree is the tree the examples above restyle; name keeps each one's
+// SmallFileTree is the tree the examples above restyle; name keeps each one's
 // ids apart.
-func smallTree(name string) *TreeViewRootComponent {
+func SmallFileTree(name string) *TreeViewRootComponent {
 	return TreeView("tree-"+name,
 		TreeViewItem("docs", "docs",
 			TreeViewItem("docs/guide.md", "guide.md"),

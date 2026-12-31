@@ -1,0 +1,8 @@
+searched := HyperScriptNewEvent()
+results := Stack(resultCards...)
+
+State(Input()).
+	On(HyperScriptEventKeyDown, HyperScriptHaltEventDefault()).
+	OnChange(query, HyperScriptSend(searched).To(HyperScriptElement(results)))
+
+State(results).On(searched, HyperScriptFocus(HyperScriptMe()))

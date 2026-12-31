@@ -10,11 +10,6 @@ type meter struct {
 	el *HtmlElement
 }
 
-func (m *meter) Form(formId string) *meter {
-	m.el.AddAttribute("form", formId)
-	return m
-}
-
 func (m *meter) High(high int) *meter {
 	m.el.AddAttribute("high", strconv.Itoa(high))
 	return m
@@ -48,7 +43,7 @@ func (m *meter) Value(value int) *meter {
 func (m *meter) Element() *HtmlElement { return m.el }
 func (m *meter) Render() string        { return m.el.Render() }
 
-func Meter(children IsElement) *meter {
+func Meter(children ...IsElement) *meter {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -56,7 +51,7 @@ func Meter(children IsElement) *meter {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 
 	m := &meter{el: el}
 

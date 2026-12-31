@@ -65,8 +65,8 @@ func TestRecipeExtendReplacesRegistration(t *testing.T) {
 }
 
 func TestTokenIsAStyleValue(t *testing.T) {
-	out := strings.Join(styles.Rules(theme.Default, ".x", styles.BgColor(TokenPaletteSolid)), "")
-	if !strings.Contains(out, "background-color:var(--gomix-palette-solid)") {
+	out := strings.Join(styles.Rules(theme.Default, ".x", styles.BgColor(TokenPaletteFill)), "")
+	if !strings.Contains(out, "background-color:var(--gomix-palette-fill)") {
 		t.Errorf("token not rendered as a value: %s", out)
 	}
 }

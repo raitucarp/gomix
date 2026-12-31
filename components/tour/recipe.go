@@ -17,25 +17,25 @@ var recipe = NewRecipe("tour",
 		),
 		PartStyle(partContent,
 			Flex(), FlexCol(), Gap(2), MaxWBy(Calc(Subtract(Percent(100), Rem(2)))), CssP(4),
-			RoundedLg(), Border(), BorderColor(TokenBorder), BgColor(TokenBgPanel), TextColor(TokenFg), ShadowLg(),
+			RoundedLg(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceCard), TextColor(TokenInk), ShadowLg(),
 			Not(SelectorParam(":popover-open"), Hidden()),
-			FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+			FocusVisible(OutlineColor(TokenPaletteHalo)),
 		),
 		PartStyle(partCloseTrigger,
 			Absolute(), CssTop(2), End(2), InlineFlex(), ItemsCenter(), JustifyCenter(), W(7), H(7), RoundedMd(),
-			Border(Number(0)), BgTransparent(), TextColor(TokenFgMuted), CursorPointer(),
-			Hover(BgColor(TokenBgMuted), TextColor(TokenFg)),
-			FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+			Border(Number(0)), BgTransparent(), TextColor(TokenInkSoft), CursorPointer(),
+			Hover(BgColor(TokenSurfaceTint), TextColor(TokenInk)),
+			FocusVisible(OutlineColor(TokenPaletteHalo)),
 		),
 		PartStyle(partTitle, M(0), Pe(8), FontSemibold(), TextBase()),
-		PartStyle(partDescription, TextSm(), TextColor(TokenFgMuted)),
+		PartStyle(partDescription, TextSm(), TextColor(TokenInkSoft)),
 		PartStyle(partControl, Flex(), ItemsCenter(), JustifyBetween(), Gap(3), Mt(2)),
-		PartStyle(partProgressText, TextXs(), TextColor(TokenFgMuted)),
+		PartStyle(partProgressText, TextXs(), TextColor(TokenInkSoft)),
 		PartStyle(partActions, Flex(), Gap(2)),
 		PartStyle(partActionTrigger,
 			buttonStyle(
 				CssData(append([]ApplyProp{SelectorParam("importance=primary")}, primaryStyle...)...),
-				CssData(SelectorParam("importance=secondary"), BgTransparent(), BorderColor(TokenBorder), Hover(BgColor(TokenBgMuted))),
+				CssData(SelectorParam("importance=secondary"), BgTransparent(), BorderColor(TokenEdge), Hover(BgColor(TokenSurfaceTint))),
 			)...,
 		),
 		PartStyle(partTrigger, buttonStyle(primaryStyle...)...),
@@ -50,16 +50,16 @@ var recipe = NewRecipe("tour",
 
 // primaryStyle fills a button with the palette's colour.
 var primaryStyle = []ApplyProp{
-	BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast), BorderTransparent(),
-	Hover(BgColor(TokenPaletteSolidHover)),
+	BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BorderTransparent(),
+	Hover(BgColor(TokenPaletteFillHover)),
 }
 
 // buttonStyle is the shape of the tour's buttons, with extra props.
 func buttonStyle(extra ...ApplyProp) []ApplyProp {
 	return append([]ApplyProp{
 		InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(2), H(8), Px(3), RoundedMd(),
-		TextSm(), FontMedium(), TextColor(TokenFg), Border(), CursorPointer(),
+		TextSm(), FontMedium(), TextColor(TokenInk), Border(), CursorPointer(),
 		TransitionColors(), Duration(150),
-		FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+		FocusVisible(OutlineColor(TokenPaletteHalo)),
 	}, extra...)
 }

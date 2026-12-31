@@ -16,19 +16,19 @@ var buttonRecipe = NewRecipe("tide-button",
 	RecipeBase(RootStyle(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2),
 		Rounded(OpenPropsRadius2), FontSemibold(), TextSm(), CursorPointer(),
-		FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+		FocusVisible(OutlineColor(TokenPaletteHalo)),
 	)),
 	RecipeVariant(KeyVariant, string(ButtonSolid), RootStyle(
-		BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast), Shadow(OpenPropsShadow2),
-		Hover(BgColor(TokenPaletteSolidHover)),
+		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), Shadow(OpenPropsShadow2),
+		Hover(BgColor(TokenPaletteFillHover)),
 	)),
 	RecipeVariant(KeyVariant, string(ButtonOutline), RootStyle(
-		Border(), BorderColor(TokenPaletteBorder), TextColor(TokenPaletteFg),
-		Hover(BgColor(TokenPaletteSubtle)),
+		Border(), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk),
+		Hover(BgColor(TokenPaletteSurfaceSoft)),
 	)),
 	RecipeVariant(KeyVariant, string(ButtonGhost), RootStyle(
-		TextColor(TokenPaletteFg),
-		Hover(BgColor(TokenPaletteMuted)),
+		TextColor(TokenPaletteInk),
+		Hover(BgColor(TokenPaletteSurfaceTint)),
 	)),
 	RecipeDefault(KeyVariant, string(ButtonSolid)),
 )

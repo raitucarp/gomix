@@ -5,7 +5,7 @@ package tutorial
 func preview(component IsComponent) *HtmlElement {
 	return Div(component).Element().Style(
 		Px(6), Py(6), Mb(6),
-		Border(), BorderColor(TokenBorder), RoundedLg(),
-		BgColor(TokenBgSubtle),
+		Border(), BorderColor(TokenEdge), RoundedLg(),
+		BgColor(TokenSurfaceSoft),
 	)
 }

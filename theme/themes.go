@@ -118,6 +118,18 @@ func (t *Theme) RawCSS() string {
 	sort.Strings(conditions)
 	for _, condition := range conditions {
 		tokens := t.conditions[condition]
+		if condition == DarkMode && len(tokens.variables) > 0 {
+			// Dark variables also follow a colour scheme the page picks;
+			// keyframes cannot be scoped, so they stay under the media query.
+			variables := declarations(tokens.variables)
+			css = append(css, DarkModeCSS(func(scope DarkModeScope) string {
+				return scope(":root") + "{" + variables + "}"
+			}))
+			if len(tokens.keyframes) > 0 {
+				css = append(css, condition+"{"+strings.Join(keyframeRules(tokens.keyframes), "")+"}")
+			}
+			continue
+		}
 		inner := []string{}
 		if len(tokens.variables) > 0 {
 			inner = append(inner, fmt.Sprintf(":root{%s}", declarations(tokens.variables)))

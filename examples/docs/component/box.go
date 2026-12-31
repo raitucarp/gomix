@@ -22,15 +22,15 @@ func init() {
 func basicBox() IsComponent {
 	return Box(
 		Text("Free delivery on orders over 50 euros."),
-	).Style(Px(4), Py(3), Border(), BorderColor(TokenBorder), RoundedLg(), BgColor(TokenBgSubtle))
+	).Style(Px(4), Py(3), Border(), BorderColor(TokenEdge), RoundedLg(), BgColor(TokenSurfaceSoft))
 }
 
 func boxAsElement() IsComponent {
 	return Box(
 		Flex(
-			A(Text("Home")).Href("#"),
-			A(Text("Pricing")).Href("#"),
-			A(Text("Contact")).Href("#"),
+			Link(Text("Home")).Href("#"),
+			Link(Text("Pricing")).Href("#"),
+			Link(Text("Contact")).Href("#"),
 		).Gap(4),
 	).AsNavigation()
 }
@@ -38,17 +38,17 @@ func boxAsElement() IsComponent {
 func boxComposition() IsComponent {
 	return Box(
 		Stack(
-			Box(Text("Two bedrooms, one bathroom")).Style(TextXs(), Uppercase(), TextColor(TokenFgMuted)),
+			Box(Text("Two bedrooms, one bathroom")).Style(TextXs(), Uppercase(), TextColor(TokenInkSoft)),
 			Box(Text("Bright flat near the harbour")).Style(FontSemibold(), TextLg()),
-			Box(Text("1 450 euros a month")).Style(TextColor(TokenFgMuted)),
+			Box(Text("1 450 euros a month")).Style(TextColor(TokenInkSoft)),
 		).Gap(1),
-	).AsArticle().Style(Px(5), Py(4), MaxW(80), Border(), BorderColor(TokenBorder), RoundedLg())
+	).AsArticle().Style(Px(5), Py(4), MaxW(80), Border(), BorderColor(TokenEdge), RoundedLg())
 }
 
-// layoutTile is a labelled block the layout examples arrange.
-func layoutTile(label string) *BoxRootComponent {
+// LayoutTile is a labelled block the layout examples arrange.
+func LayoutTile(label string) *BoxRootComponent {
 	return Box(Text(label)).Style(
 		Px(4), Py(3), RoundedMd(), TextSm(), FontMedium(),
-		BgColor(TokenBgMuted), Border(), BorderColor(TokenBorder),
+		BgColor(TokenSurfaceTint), Border(), BorderColor(TokenEdge),
 	)
 }

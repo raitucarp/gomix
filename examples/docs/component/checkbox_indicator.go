@@ -35,69 +35,63 @@ func basicCheckboxIndicator() IsComponent {
 }
 
 func checkboxIndicatorStates() IsComponent {
-	return checkboxIndicatorRow(
+	return HStack(
 		CheckboxIndicator(),
 		CheckboxIndicator().Checked(),
 		CheckboxIndicator().Indeterminate(),
 		CheckboxIndicator().Checked().Disabled(),
 		CheckboxIndicator().Disabled(),
-	)
+	).Gap(3)
 }
 
 func checkboxIndicatorVariants() IsComponent {
-	return Div(
-		checkboxIndicatorRow(CheckboxIndicator().VariantSolid(), CheckboxIndicator().VariantSolid().Checked(), CheckboxIndicator().VariantSolid().Indeterminate()),
-		checkboxIndicatorRow(CheckboxIndicator().VariantOutline(), CheckboxIndicator().VariantOutline().Checked(), CheckboxIndicator().VariantOutline().Indeterminate()),
-		checkboxIndicatorRow(CheckboxIndicator().VariantSubtle(), CheckboxIndicator().VariantSubtle().Checked(), CheckboxIndicator().VariantSubtle().Indeterminate()),
-		checkboxIndicatorRow(CheckboxIndicator().VariantPlain(), CheckboxIndicator().VariantPlain().Checked(), CheckboxIndicator().VariantPlain().Indeterminate()),
-		checkboxIndicatorRow(CheckboxIndicator().VariantInverted(), CheckboxIndicator().VariantInverted().Checked(), CheckboxIndicator().VariantInverted().Indeterminate()),
-	).Element().Style(CssGrid(), Gap(3))
+	return Stack(
+		HStack(CheckboxIndicator().VariantSolid(), CheckboxIndicator().VariantSolid().Checked(), CheckboxIndicator().VariantSolid().Indeterminate()).Gap(3),
+		HStack(CheckboxIndicator().VariantOutline(), CheckboxIndicator().VariantOutline().Checked(), CheckboxIndicator().VariantOutline().Indeterminate()).Gap(3),
+		HStack(CheckboxIndicator().VariantSubtle(), CheckboxIndicator().VariantSubtle().Checked(), CheckboxIndicator().VariantSubtle().Indeterminate()).Gap(3),
+		HStack(CheckboxIndicator().VariantPlain(), CheckboxIndicator().VariantPlain().Checked(), CheckboxIndicator().VariantPlain().Indeterminate()).Gap(3),
+		HStack(CheckboxIndicator().VariantInverted(), CheckboxIndicator().VariantInverted().Checked(), CheckboxIndicator().VariantInverted().Indeterminate()).Gap(3),
+	).Gap(3)
 }
 
 func checkboxIndicatorSizes() IsComponent {
-	return checkboxIndicatorRow(
+	return HStack(
 		CheckboxIndicator().Checked().SizeExtraSmall(),
 		CheckboxIndicator().Checked().SizeSmall(),
 		CheckboxIndicator().Checked().SizeMedium(),
 		CheckboxIndicator().Checked().SizeLarge(),
-	)
+	).Gap(3)
 }
 
 func checkboxIndicatorPalettes() IsComponent {
-	return checkboxIndicatorRow(
+	return HStack(
 		CheckboxIndicator().Checked().PaletteGray(),
 		CheckboxIndicator().Checked().PaletteBlue(),
 		CheckboxIndicator().Checked().PaletteGreen(),
 		CheckboxIndicator().Checked().PaletteRed(),
 		CheckboxIndicator().Checked().PalettePurple(),
 		CheckboxIndicator().Checked().PaletteOrange(),
-	)
+	).Gap(3)
 }
 
 func checkboxIndicatorFilled() IsComponent {
-	return checkboxIndicatorRow(
+	return HStack(
 		CheckboxIndicator().Filled(),
 		CheckboxIndicator().Filled().VariantOutline().Checked(),
-	).Style(BgColor(TokenBgMuted), Px(3), Py(3), RoundedMd())
+	).Gap(3).Component().BgColor(TokenSurfaceTint).Px(3).Py(3).RoundedMd()
 }
 
 func checkboxIndicatorWithNativeCheckbox() IsComponent {
-	return Div(
-		checkboxIndicatorChoice("Email me updates", HtmlInput().Type(CheckboxInputType).Checked()),
-		checkboxIndicatorChoice("Text me updates", HtmlInput().Type(CheckboxInputType)),
-		checkboxIndicatorChoice("Call me (unavailable)", HtmlInput().Type(CheckboxInputType).Disabled()),
-	).Element().Style(CssGrid(), Gap(2))
+	return Stack(
+		CheckboxIndicatorChoice("Email me updates", NativeCheckbox().Checked()),
+		CheckboxIndicatorChoice("Text me updates", NativeCheckbox()),
+		CheckboxIndicatorChoice("Call me (unavailable)", NativeCheckbox().Disabled()),
+	).Gap(2)
 }
 
-// checkboxIndicatorChoice labels a native checkbox, hidden from sight and drawn
-// by the checkbox indicator right after it.
-func checkboxIndicatorChoice(label string, checkbox IsComponent) IsComponent {
-	return Label(VisuallyHiddenOf(checkbox)).Element().
-		Children(CheckboxIndicator(), Text(label)).
-		Style(InlineFlex(), ItemsCenter(), Gap(2), CursorPointer())
-}
-
-// checkboxIndicatorRow lines checkbox indicators up.
-func checkboxIndicatorRow(marks ...IsElement) *HtmlElement {
-	return Div(marks...).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
+// CheckboxIndicatorChoice labels a native checkbox, hidden from sight and
+// drawn by the checkbox indicator right after it.
+func CheckboxIndicatorChoice(label string, checkbox IsComponent) IsComponent {
+	return StyledText(VisuallyHiddenOf(checkbox), CheckboxIndicator(), Text(label)).AsLabel().
+		Component().InlineFlex().ItemsCenter().Gap(2).CursorPointer()
 }

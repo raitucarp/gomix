@@ -41,18 +41,18 @@ func basicMarquee() IsComponent {
 }
 
 func reverseMarquee() IsComponent {
-	return companies().Label("Companies that use gomix").Reverse()
+	return CompanyLogoMarquee().Label("Companies that use gomix").Reverse()
 }
 
 func marqueeSpeed() IsComponent {
-	return Div(
-		companies().Label("Slow").Duration(40*time.Second).SpacingExtraLarge(),
-		companies().Label("Fast").Duration(8*time.Second).SpacingSmall(),
-	).Element().Style(CssGrid(), Gap(6))
+	return Stack(
+		CompanyLogoMarquee().Label("Slow").Duration(40*time.Second).SpacingExtraLarge(),
+		CompanyLogoMarquee().Label("Fast").Duration(8*time.Second).SpacingSmall(),
+	).Gap(6)
 }
 
 func marqueeWithEdges() IsComponent {
-	return companies().Label("Companies that use gomix").Edges()
+	return CompanyLogoMarquee().Label("Companies that use gomix").Edges()
 }
 
 func verticalMarquee() IsComponent {
@@ -66,24 +66,25 @@ func verticalMarquee() IsComponent {
 }
 
 func pausedMarquee() IsComponent {
-	return companies().Label("Companies that use gomix").Paused()
+	return CompanyLogoMarquee().Label("Companies that use gomix").Paused()
 }
 
-// companies is the marquee of logos the examples share.
-func companies() *MarqueeRootComponent {
+// CompanyLogoMarquee is the marquee of logos the examples share.
+func CompanyLogoMarquee() *MarqueeRootComponent {
 	return Marquee(
-		company(LuHexagon(), "Hexa"),
-		company(LuTriangle(), "Delta"),
-		company(LuCircle(), "Orbit"),
-		company(LuSquare(), "Blocks"),
-		company(LuStar(), "Stellar"),
-		company(LuDiamond(), "Facet"),
+		CompanyLogo(LuHexagon(), "Hexa"),
+		CompanyLogo(LuTriangle(), "Delta"),
+		CompanyLogo(LuCircle(), "Orbit"),
+		CompanyLogo(LuSquare(), "Blocks"),
+		CompanyLogo(LuStar(), "Stellar"),
+		CompanyLogo(LuDiamond(), "Facet"),
 	)
 }
 
-// company is one logo of the marquee: an icon and a name.
-func company(logo IsComponent, name string) *MarqueeItemComponent {
-	item := MarqueeItem(Icon(logo).SizeLarge(), Span(Text(name)).Element().Style(TextLg(), FontSemibold()))
-	item.Element().Style(Gap(2), Opacity(Number(0.8)))
-	return item
+// CompanyLogo is one logo of the marquee: an icon and a name.
+func CompanyLogo(logo IsComponent, name string) IsComponent {
+	return HStack(
+		Icon(logo).SizeLarge(),
+		StyledText(Text(name)).AsSpan().SizeLg().WeightSemibold(),
+	).Gap(2).Component().Opacity(Number(0.8))
 }

@@ -65,7 +65,7 @@ func codeBlockFloatingCopy() IsComponent {
 }
 
 func codeBlockLanguages() IsComponent {
-	return Div(
+	return Stack(
 		CodeBlock(`def greet(name: str) -> str:
     # Say hello.
     return f"Hello, {name}!" * 2`).LanguagePython().Title("greet.py"),
@@ -78,23 +78,23 @@ func codeBlockLanguages() IsComponent {
 		CodeBlock(`SELECT name, count(*) FROM pages WHERE static = true GROUP BY name;`).LanguageSql(),
 		CodeBlock(`-	Serve(page)
 +	Serve(page, ":8080")`).LanguageDiff().Title("main.go"),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func codeBlockVariants() IsComponent {
-	return Div(
+	return Stack(
 		CodeBlock(`fmt.Println("subtle")`).LanguageGo().VariantSubtle(),
 		CodeBlock(`fmt.Println("outline")`).LanguageGo().VariantOutline(),
 		CodeBlock(`fmt.Println("plain")`).LanguageGo().VariantPlain(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func codeBlockSizes() IsComponent {
-	return Div(
+	return Stack(
 		CodeBlock(`size := "small"`).LanguageGo().SizeSmall(),
 		CodeBlock(`size := "medium"`).LanguageGo().SizeMedium(),
 		CodeBlock(`size := "large"`).LanguageGo().SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func codeBlockWrapped() IsComponent {

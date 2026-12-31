@@ -7,26 +7,26 @@ var recipe = NewRecipe("pagination",
 		PartStyle(partItem, controlStyle...),
 		PartStyle(partPrevTrigger, controlStyle...),
 		PartStyle(partNextTrigger, controlStyle...),
-		PartStyle(partEllipsis, InlineFlex(), ItemsCenter(), JustifyCenter(), TextColor(TokenFgMuted)),
+		PartStyle(partEllipsis, InlineFlex(), ItemsCenter(), JustifyCenter(), TextColor(TokenInkSoft)),
 		// The behaviour shows either the page or the ellipsis of each slot.
 		PartStyle(partItem, Is(SelectorParam("[hidden]"), Hidden())),
 		PartStyle(partEllipsis, Is(SelectorParam("[hidden]"), Hidden())),
-		PartStyle(partPageText, Px(2), TextColor(TokenFgMuted), WhitespaceNowrap()),
+		PartStyle(partPageText, Px(2), TextColor(TokenInkSoft), WhitespaceNowrap()),
 	),
 
 	RecipeVariant(KeyVariant, string(Solid),
 		PartStyle(partItem, StateCurrent(
-			BgColor(TokenPaletteSolid), TextColor(TokenPaletteContrast),
-			Hover(BgColor(TokenPaletteSolidHover)),
+			BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
+			Hover(BgColor(TokenPaletteFillHover)),
 		)),
 	),
 	RecipeVariant(KeyVariant, string(Outline),
-		PartStyle(partItem, StateCurrent(BorderColor(TokenBorderEmphasized), BgColor(TokenBg))),
+		PartStyle(partItem, StateCurrent(BorderColor(TokenEdgeStrong), BgColor(TokenSurface))),
 	),
 	RecipeVariant(KeyVariant, string(Subtle),
 		PartStyle(partItem, StateCurrent(
-			BgColor(TokenPaletteSubtle), TextColor(TokenPaletteFg),
-			Hover(BgColor(TokenPaletteMuted)),
+			BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk),
+			Hover(BgColor(TokenPaletteSurfaceTint)),
 		)),
 	),
 
@@ -41,11 +41,11 @@ var recipe = NewRecipe("pagination",
 // controlStyle is the look of the page and previous and next controls.
 var controlStyle = []ApplyProp{
 	InlineFlex(), ItemsCenter(), JustifyCenter(), RoundedMd(),
-	FontMedium(), TextColor(TokenFg), NoUnderline(), CursorPointer(), SelectNone(),
+	FontMedium(), TextColor(TokenInk), NoUnderline(), CursorPointer(), SelectNone(),
 	BgTransparent(), Border(), BorderTransparent(),
 	TransitionColors(), Duration(150),
-	Hover(BgColor(TokenBgMuted)),
-	FocusVisible(OutlineColor(TokenPaletteFocusRing)),
+	Hover(BgColor(TokenSurfaceTint)),
+	FocusVisible(OutlineColor(TokenPaletteHalo)),
 	StateDisabled(Opacity(Number(0.5)), PointerEventsNone()),
 }
 

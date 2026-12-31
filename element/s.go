@@ -11,7 +11,7 @@ type s struct {
 func (t *s) Element() *HtmlElement { return t.el }
 func (t *s) Render() string        { return t.el.Render() }
 
-func S(children IsElement) *s {
+func S(children ...IsElement) *s {
 	el := &HtmlElement{
 		node: &html.Node{
 			Type: html.ElementNode,
@@ -19,7 +19,7 @@ func S(children IsElement) *s {
 		},
 	}
 
-	el.Children(children)
+	el.Children(children...)
 	t := &s{el: el}
 
 	return t

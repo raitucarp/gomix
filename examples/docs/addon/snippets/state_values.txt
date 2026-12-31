@@ -1,0 +1,5 @@
+count := StateNumber(0)
+open := StateFlag(false)
+name := StateText("Ada Lovelace")
+status := StateChoice(Boarding)
+cart := StateList[Item]().AcrossPage()

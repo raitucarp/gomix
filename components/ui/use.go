@@ -6,9 +6,6 @@ import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
 )
 
-// AlpineVersion is the Alpine.js version Use installs.
-const AlpineVersion = "3.x.x"
-
 // Use installs what gomix components need in the browser: Alpine.js, its
 // focus plugin, and the shared behaviours (focus groups, selection,
 // anchored positioning). Add it once, in WebAddons.
@@ -19,8 +16,8 @@ func Use() gomix.AppParam {
 			if err != nil {
 				panic("gomix: invalid behaviour script: " + err.Error())
 			}
-			app.Apply(gomix.WebScope, alpinejs.FocusPlugin(AlpineVersion))
-			app.Apply(gomix.WebScope, alpinejs.Core(AlpineVersion))
+			app.Apply(gomix.WebScope, alpinejs.FocusPlugin())
+			app.Apply(gomix.WebScope, alpinejs.Core())
 			app.Apply(gomix.WebScope, gomix.JavaScripts(script))
 		}
 	}

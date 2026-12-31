@@ -27,18 +27,18 @@ var swatchLook = []ApplyProp{
 // buttonLook is the look of the small square buttons.
 var buttonLook = []ApplyProp{
 	InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
-	Border(), BorderColor(TokenBorder), RoundedMd(), BgColor(TokenBg), TextColor(TokenFg),
+	Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk),
 	CursorPointer(), TransitionColors(),
-	Hover(BgColor(TokenBgMuted)),
+	Hover(BgColor(TokenSurfaceTint)),
 	FocusVisible(OutlineNone(), Shadow(focusRing)),
 	Disabled(CursorNotAllowed(), Opacity(Number(0.5))),
 }
 
 // fieldLook is the look of the format select and the channel inputs.
 var fieldLook = []ApplyProp{
-	H(8), MinW(0), Border(), BorderColor(TokenBorder), RoundedSm(), BgColor(TokenBg),
-	TextColor(TokenFg), TextXs(), OutlineNone(),
-	Focus(BorderColor(TokenPaletteFocusRing), Shadow(focusRing)),
+	H(8), MinW(0), Border(), BorderColor(TokenEdge), RoundedSm(), BgColor(TokenSurface),
+	TextColor(TokenInk), TextXs(), OutlineNone(),
+	Focus(BorderColor(TokenPaletteHalo), Shadow(focusRing)),
 }
 
 // recipe is the colour picker's default look.
@@ -48,8 +48,8 @@ var recipe = NewRecipe("color-picker",
 			InlineGrid(), Gap(2), JustifyItemsStart(), TextSm(),
 			CssData(SelectorParam("disabled"), Opacity(Number(0.6))),
 		),
-		PartStyle(partLabel, FontMedium(), TextColor(TokenFg)),
-		PartStyle(partNativeInput, H(10), W(14), CssP(1), Border(), BorderColor(TokenBorder), RoundedMd(), BgColor(TokenBg), CursorPointer(), hiddenWhileHidden),
+		PartStyle(partLabel, FontMedium(), TextColor(TokenInk)),
+		PartStyle(partNativeInput, H(10), W(14), CssP(1), Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), CursorPointer(), hiddenWhileHidden),
 		PartStyle(partTrigger,
 			append(buttonLook, Gap(2), H(10), Px(2), Disabled(CursorNotAllowed()), hiddenWhileHidden)...,
 		),
@@ -57,7 +57,7 @@ var recipe = NewRecipe("color-picker",
 		PartStyle(partValueText, FontMono(), TabularNums()),
 		PartStyle(partContent,
 			Grid(), Gap(3), CssP(3), W(64), MaxWFull(),
-			Border(), BorderColor(TokenBorder), RoundedLg(), BgColor(TokenBg), TextColor(TokenFg), ShadowLg(),
+			Border(), BorderColor(TokenEdge), RoundedLg(), BgColor(TokenSurface), TextColor(TokenInk), ShadowLg(),
 			hiddenWhileHidden, closedPopover,
 		),
 		PartStyle(partArea, Relative(), H(40), RoundedMd(), CursorCrosshair(), TouchNone(), Shadow(hairline)),
@@ -77,7 +77,7 @@ var recipe = NewRecipe("color-picker",
 		PartStyle(partChannelGroup, Flex(), Gap(1), Grow(), MinW(0), hiddenWhileHidden),
 		PartStyle(partChannelField, Flex(), FlexColReverse(), ItemsCenter(), Gap(1), Grow(), MinW(0), hiddenWhileHidden),
 		PartStyle(partChannelInput, append(fieldLook, WFull(), Px(1), TextCenter(), TabularNums())...),
-		PartStyle(partChannelLabel, TextXs(), TextColor(TokenFgMuted)),
+		PartStyle(partChannelLabel, TextXs(), TextColor(TokenInkSoft)),
 		PartStyle(partSwatchGroup, Flex(), FlexWrap(), Gap(2)),
 		PartStyle(partSwatchTrigger,
 			Flex(), CssP(0), Border(Number(0)), BgTransparent(), RoundedSm(), CursorPointer(),

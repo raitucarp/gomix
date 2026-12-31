@@ -7,6 +7,7 @@ func init() {
 		AlsoKnownAs: []string{"AbsoluteCenter", "Square", "Circle"},
 		Examples: []Demonstration{
 			Demonstrate("Basic", basicCenter),
+			Demonstrate("A drop zone", centerDropZone),
 			Demonstrate("Square and circle", centerShapes),
 			Demonstrate("Inline", inlineCenter),
 			Demonstrate("Absolute", centerAbsolute),
@@ -25,44 +26,48 @@ func init() {
 }
 
 func basicCenter() IsComponent {
+	return Center(LayoutTile("Centred"))
+}
+
+func centerDropZone() IsComponent {
 	return Center(
 		Text("Drop files here to upload"),
-	).Element().Style(H(32), Border(), BorderDashed(), BorderColor(TokenBorder), RoundedLg(), TextColor(TokenFgMuted))
+	).Component().H(32).Border().BorderDashed().BorderColor(TokenEdge).RoundedLg().TextColor(TokenInkSoft)
 }
 
 func centerShapes() IsComponent {
 	return HStack(
-		Center(Text("12")).Square(10).Element().Style(BgColor(TokenBgMuted), RoundedMd()),
-		Center(Text("AL")).Circle(10).Element().Style(BgColor(TokenBgEmphasized), FontSemibold()),
-		Center(Text("3")).Circle(6).Element().Style(BgColor(TokenFgError), TextColor(TokenFgInverted), TextXs()),
+		Center(Text("12")).Square(10).Component().BgColor(TokenSurfaceTint).RoundedMd(),
+		Center(Text("AL")).Circle(10).Component().BgColor(TokenSurfaceStrong).FontSemibold(),
+		Center(Text("3")).Circle(6).Component().BgColor(TokenInkError).TextColor(TokenInkInverse).TextXs(),
 	).Gap(4)
 }
 
 func inlineCenter() IsComponent {
-	return P(
+	return StyledText(
 		Text("Read the "),
-		Center(Text("guide")).Inline().Element().Style(Px(2), RoundedFull(), BgColor(TokenBgMuted), TextSm()),
+		Center(Text("guide")).Inline().Component().Px(2).RoundedFull().BgColor(TokenSurfaceTint).TextSm(),
 		Text(" before you start."),
 	)
 }
 
 func centerAbsolute() IsComponent {
 	return Box(
-		Center(layoutTile("Centred")).AbsoluteBoth(),
-	).Style(Relative(), H(40), BgColor(TokenBgSubtle), RoundedLg())
+		Center(LayoutTile("Centred")).AbsoluteBoth(),
+	).Style(Relative(), H(40), BgColor(TokenSurfaceSoft), RoundedLg())
 }
 
 func centerAbsoluteAxis() IsComponent {
 	return SimpleGrid(
-		Box(Center(layoutTile("Horizontal")).AbsoluteHorizontal()).Style(Relative(), H(32), BgColor(TokenBgSubtle), RoundedLg()),
-		Box(Center(layoutTile("Vertical")).AbsoluteVertical()).Style(Relative(), H(32), BgColor(TokenBgSubtle), RoundedLg()),
-		Box(Center(layoutTile("Both")).AbsoluteBoth()).Style(Relative(), H(32), BgColor(TokenBgSubtle), RoundedLg()),
+		Box(Center(LayoutTile("Horizontal")).AbsoluteHorizontal()).Style(Relative(), H(32), BgColor(TokenSurfaceSoft), RoundedLg()),
+		Box(Center(LayoutTile("Vertical")).AbsoluteVertical()).Style(Relative(), H(32), BgColor(TokenSurfaceSoft), RoundedLg()),
+		Box(Center(LayoutTile("Both")).AbsoluteBoth()).Style(Relative(), H(32), BgColor(TokenSurfaceSoft), RoundedLg()),
 	).Columns(3).Gap(3)
 }
 
 func centerAbsoluteOverlay() IsComponent {
 	return Box(
-		Stack(Text("Quarterly report"), Text("Revenue, costs and margins by region.")).Gap(1),
-		Center(Text("Loading...")).AbsoluteBoth().Element().Style(Px(3), Py(1), RoundedMd(), BgColor(TokenBgPanel), Border(), BorderColor(TokenBorder)),
-	).Style(Relative(), Px(5), Py(8), Border(), BorderColor(TokenBorder), RoundedLg(), TextColor(TokenFgMuted))
+		Stack(StyledText(Text("Quarterly report")), StyledText(Text("Revenue, costs and margins by region."))).Gap(1),
+		Center(Text("Loading...")).AbsoluteBoth().Component().Px(3).Py(1).RoundedMd().BgColor(TokenSurfaceCard).Border().BorderColor(TokenEdge),
+	).Style(Relative(), Px(5), Py(8), Border(), BorderColor(TokenEdge), RoundedLg(), TextColor(TokenInkSoft))
 }

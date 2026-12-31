@@ -89,25 +89,25 @@ func remoteCombobox() IsComponent {
 }
 
 func comboboxVariants() IsComponent {
-	return Div(
-		fruitCombobox("outline").VariantOutline(),
-		fruitCombobox("subtle").VariantSubtle(),
-		fruitCombobox("flushed").VariantFlushed(),
-	).Element().Style(CssGrid(), GridCols(3), Gap(6))
+	return SimpleGrid(
+		FruitCombobox("outline").VariantOutline(),
+		FruitCombobox("subtle").VariantSubtle(),
+		FruitCombobox("flushed").VariantFlushed(),
+	).Columns(3).Gap(6)
 }
 
 func comboboxSizes() IsComponent {
-	return Div(
-		fruitCombobox("extra-small").SizeExtraSmall(),
-		fruitCombobox("small").SizeSmall(),
-		fruitCombobox("medium").SizeMedium(),
-		fruitCombobox("large").SizeLarge(),
-	).Element().Style(CssGrid(), GridCols(4), Gap(6))
+	return SimpleGrid(
+		FruitCombobox("extra-small").SizeExtraSmall(),
+		FruitCombobox("small").SizeSmall(),
+		FruitCombobox("medium").SizeMedium(),
+		FruitCombobox("large").SizeLarge(),
+	).Columns(4).Gap(6)
 }
 
-// fruitCombobox is the combobox the examples above restyle; name keeps
+// FruitCombobox is the combobox the examples above restyle; name keeps
 // each one's ids apart.
-func fruitCombobox(name string) *ComboboxRootComponent {
+func FruitCombobox(name string) *ComboboxRootComponent {
 	return Combobox("fruit-"+name,
 		ComboboxItem("apple", "Apple"),
 		ComboboxItem("banana", "Banana"),

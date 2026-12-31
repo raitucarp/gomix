@@ -21,4 +21,6 @@
   } else {
     fitAll();
   }
+  // A page the router swapped in has textareas of its own to fit.
+  document.addEventListener("gomix:navigated", fitAll);
 })();

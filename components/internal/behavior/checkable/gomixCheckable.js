@@ -29,4 +29,6 @@
   } else {
     markIndeterminate();
   }
+  // A page the router swapped in has checkboxes of its own to mark.
+  document.addEventListener("gomix:navigated", markIndeterminate);
 })();

@@ -42,7 +42,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 func TestRecipeCSSIsValid(t *testing.T) {
 	assertValidRecipe(t, recipe.CSS(ThemeDefault))
 	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, want := range []string{".gomix-badge", `[data-variant="surface"]`, `[data-size="xs"]`, "var(--gomix-palette-solid)"} {
+	for _, want := range []string{".gomix-badge", `[data-variant="surface"]`, `[data-size="xs"]`, "var(--gomix-palette-fill)"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}

@@ -31,35 +31,35 @@ func basicText() IsComponent {
 }
 
 func textSizes() IsComponent {
-	return Div(
+	return Stack(
 		StyledText(Text("Extra small, for fine print")).SizeExtraSmall(),
 		StyledText(Text("Small, for secondary text")).SizeSmall(),
 		StyledText(Text("Medium, for body text")).SizeMedium(),
 		StyledText(Text("Large, for lead paragraphs")).SizeLarge(),
 		StyledText(Text("Extra large, for callouts")).SizeExtraLarge(),
 		StyledText(Text("2xl, for statements")).Size2xl(),
-	).Element().Style(CssGrid(), Gap(3))
+	).Gap(3)
 }
 
 func textWeights() IsComponent {
-	return Div(
+	return Stack(
 		StyledText(Text("Light")).WeightLight(),
 		StyledText(Text("Normal")).WeightNormal(),
 		StyledText(Text("Medium")).WeightMedium(),
 		StyledText(Text("Semibold")).WeightSemibold(),
 		StyledText(Text("Bold")).WeightBold(),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func textTones() IsComponent {
-	return Div(
+	return Stack(
 		StyledText(Text("Muted: a description under a title.")).ToneMuted(),
 		StyledText(Text("Subtle: a hint that can be skipped.")).ToneSubtle(),
 		StyledText(Text("Error: the card was declined.")).ToneError(),
 		StyledText(Text("Warning: your trial ends in three days.")).ToneWarning(),
 		StyledText(Text("Success: your changes are saved.")).ToneSuccess(),
 		StyledText(Text("Info: a new version is available.")).ToneInfo(),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func textAsAnotherElement() IsComponent {
@@ -72,17 +72,17 @@ func textAsAnotherElement() IsComponent {
 }
 
 func truncatedText() IsComponent {
-	return Div(
+	return Box(
 		StyledText(Text("Release notes: faster recipes, dark mode for every component, and a new documentation site.")).Truncate(),
-	).Element().Style(MaxW(72))
+	).Style(MaxW(72))
 }
 
 func clampedText() IsComponent {
-	return Div(
+	return Box(
 		StyledText(Text("Components are styled by recipes: base styles for each part, variants chosen by data attributes, and defaults. " +
 			"A page includes the CSS of the recipes it uses once, however many times a component appears, " +
 			"in a cascade layer below utility styles, so a style set on one element always wins.")).LineClamp(2),
-	).Element().Style(MaxW(96))
+	).Style(MaxW(96))
 }
 
 func textWithInlineComponents() IsComponent {
@@ -94,5 +94,5 @@ func textWithInlineComponents() IsComponent {
 		Text(" after editing, and remember that recipes are compiled "),
 		Em(Text("once")),
 		Text(" per page."),
-	).Element().Style(Leading(8))
+	).Component().Leading(8)
 }

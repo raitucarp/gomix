@@ -57,23 +57,23 @@ func basicDrawer() IsComponent {
 }
 
 func drawerPlacements() IsComponent {
-	return Div(
-		edgeDrawer("drawer-start", "Start").PlacementStart(),
-		edgeDrawer("drawer-end", "End").PlacementEnd(),
-		edgeDrawer("drawer-top", "Top").PlacementTop(),
-		edgeDrawer("drawer-bottom", "Bottom").PlacementBottom(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		EdgeDrawer("drawer-start", "Start").PlacementStart(),
+		EdgeDrawer("drawer-end", "End").PlacementEnd(),
+		EdgeDrawer("drawer-top", "Top").PlacementTop(),
+		EdgeDrawer("drawer-bottom", "Bottom").PlacementBottom(),
+	).Gap(3)
 }
 
 func drawerSizes() IsComponent {
-	return Div(
-		edgeDrawer("drawer-extra-small", "Extra small").SizeExtraSmall(),
-		edgeDrawer("drawer-small", "Small").SizeSmall(),
-		edgeDrawer("drawer-medium", "Medium").SizeMedium(),
-		edgeDrawer("drawer-large", "Large").SizeLarge(),
-		edgeDrawer("drawer-extra-large", "Extra large").SizeExtraLarge(),
-		edgeDrawer("drawer-full", "Full").SizeFull(),
-	).Element().Style(CssFlex(), FlexWrap(), Gap(3))
+	return Wrap(
+		EdgeDrawer("drawer-extra-small", "Extra small").SizeExtraSmall(),
+		EdgeDrawer("drawer-small", "Small").SizeSmall(),
+		EdgeDrawer("drawer-medium", "Medium").SizeMedium(),
+		EdgeDrawer("drawer-large", "Large").SizeLarge(),
+		EdgeDrawer("drawer-extra-large", "Extra large").SizeExtraLarge(),
+		EdgeDrawer("drawer-full", "Full").SizeFull(),
+	).Gap(3)
 }
 
 func persistentDrawer() IsComponent {
@@ -89,8 +89,8 @@ func persistentDrawer() IsComponent {
 	).PreventLightDismiss()
 }
 
-// edgeDrawer is the drawer the placement and size examples open.
-func edgeDrawer(identifier string, label string) *DrawerRootComponent {
+// EdgeDrawer is the drawer the placement and size examples open.
+func EdgeDrawer(identifier string, label string) *DrawerRootComponent {
 	return Drawer(identifier,
 		DrawerTrigger(Text(label)),
 		DrawerBackdrop(),

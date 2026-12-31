@@ -28,6 +28,11 @@ const (
 	Focus Event = "focus"
 	// Blur is the element losing focus.
 	Blur Event = "blur"
+	// FocusIn is the element or one inside it getting focus; unlike
+	// Focus, it bubbles up from children.
+	FocusIn Event = "focusin"
+	// TouchStart is a finger touching the element.
+	TouchStart Event = "touchstart"
 	// Search is a search field's search, or its clearing.
 	Search Event = "search"
 	// Load is htmx's event for the element being loaded into the page.

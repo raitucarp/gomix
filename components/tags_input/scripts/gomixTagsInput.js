@@ -14,6 +14,11 @@ function gomixTagsInput(options) {
   const o = Object.assign({ delimiter: ",", max: 0, pattern: "", allowDuplicates: false }, options || {});
   const accepted = o.pattern ? new RegExp(`^(?:${o.pattern})$`, "u") : null;
 
+  // root is the component's root element. Alpine finds $root from the
+  // element a handler runs on, so once a delete button has removed its own
+  // item, $root is gone; this keeps the root for the rest of that handler.
+  let root;
+
   return {
     name: "",
     highlighted: null,
@@ -21,24 +26,25 @@ function gomixTagsInput(options) {
     message: "",
 
     init() {
+      root = this.$root;
       const field = this.field();
       this.name = field.name;
       field.removeAttribute("name");
-      this.invalid = this.$root.hasAttribute("data-invalid");
+      this.invalid = root.hasAttribute("data-invalid");
     },
 
     // markInvalid marks the text box and the root as holding rejected text.
     markInvalid(invalid) {
       this.invalid = invalid;
-      this.$root.toggleAttribute("data-invalid", invalid);
+      root.toggleAttribute("data-invalid", invalid);
     },
 
     field() {
-      return this.$root.querySelector("[data-part=input]");
+      return root.querySelector("[data-part=input]");
     },
 
     items() {
-      return [...this.$root.querySelectorAll("[data-part=control] > [data-part=item]")];
+      return [...root.querySelectorAll("[data-part=control] > [data-part=item]")];
     },
 
     tags() {
@@ -138,7 +144,7 @@ function gomixTagsInput(options) {
       if (accepted && !accepted.test(text)) return this.announce(`${text} is not valid`), false;
       if (!o.allowDuplicates && tags.includes(text)) return this.announce(`${text} is already added`), false;
 
-      const template = this.$root.querySelector("template[data-part=item-template]");
+      const template = root.querySelector("template[data-part=item-template]");
       const item = template.content.firstElementChild.cloneNode(true);
       item.dataset.value = text;
       item.querySelector("[data-part=item-text]").textContent = text;
@@ -163,11 +169,11 @@ function gomixTagsInput(options) {
 
     changed(message) {
       this.announce(message);
-      this.$root.dispatchEvent(new CustomEvent("tags-change", { detail: { value: this.tags() }, bubbles: true }));
+      root.dispatchEvent(new CustomEvent("tags-change", { detail: { value: this.tags() }, bubbles: true }));
     },
 
     announce(message) {
-      const region = this.$root.querySelector("[data-part=live-region]");
+      const region = root.querySelector("[data-part=live-region]");
       if (region) region.textContent = message;
     },
   };

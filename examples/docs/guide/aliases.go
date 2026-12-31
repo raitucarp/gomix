@@ -17,7 +17,7 @@ func aliasesAndShortcuts() IsComponent {
 	return Content(
 		Headline("Aliases and shortcuts in depth"),
 		Lead("gomix alias writes a file that re-exports the gomix API into your package; gomix shortcuts writes one method per value of a component's options. This guide covers both commands completely."),
-		ExternalLink("The short version is in Getting started", "/aliases"),
+		ExternalLink("The short version is in Start", "/start/aliases"),
 
 		Subheading("Where the command goes"),
 		Paragraph("Put a go:generate line in any file of the package that should use the aliases, usually its doc.go or main.go. The command runs in that package's folder and writes alias.go next to it, in the same package."),
@@ -47,7 +47,7 @@ func aliasesAndShortcuts() IsComponent {
 			[]string{"accordion.Variant (a type)", "AccordionVariant"},
 			[]string{"accordion.RootComponent", "AccordionRootComponent"},
 		),
-		Paragraph("Packages of shared pieces, such as components/ui with its tokens and recipes, are not flattened: TokenFg, NewRecipe and PaletteBlue keep their names."),
+		Paragraph("Packages of shared pieces, such as components/ui with its tokens and recipes, are not flattened: TokenInk, NewRecipe and PaletteBlue keep their names."),
 
 		Subheading("Conflicts and prefixes"),
 		Paragraph("When two packages want the same name, the one earlier in this order keeps it: the gomix package, then components, element, styles, and value. The others get their package's prefix; if that name is taken too, a longer prefix made from the import path."),

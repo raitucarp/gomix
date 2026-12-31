@@ -1,0 +1,17 @@
+digraph modules {
+  graph [rankdir=LR bgcolor="transparent"]
+  node [shape=box style="rounded" fontname="sans-serif"]
+
+  subgraph cluster_core {
+    label="core module"
+    gomix; element; styles; theme; components
+  }
+  subgraph cluster_addons {
+    label="addons"
+    htmx; math; chart; three; diagram
+  }
+
+  gomix -> {element styles theme components}
+  components -> {element styles theme}
+  {htmx math chart three diagram} -> gomix
+}

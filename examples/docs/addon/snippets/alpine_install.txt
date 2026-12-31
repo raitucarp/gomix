@@ -1,7 +1,7 @@
 WebAddons(
 	// Plugins load before the core, so they are ready when Alpine starts.
-	AlpineCollapsePlugin("3.x.x"),
-	AlpineIntersectPlugin("3.x.x"),
-	AlpineCore("3.x.x"),
+	AlpineCollapsePlugin(),
+	AlpineIntersectPlugin(),
+	AlpineCore(),
 	AlpineGlobalsEmbed(alpineFiles),
 )

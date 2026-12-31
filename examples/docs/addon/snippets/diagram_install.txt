@@ -1,0 +1,10 @@
+Web(
+	DiagramAddon(), // Mermaid DiagramVersion
+	PageAt("/", Page(
+		DiagramFlowchart(
+			DiagramNode("ask", "Question"),
+			DiagramNode("answer", "Answer").Round(),
+			DiagramLink("ask", "answer"),
+		),
+	)),
+)

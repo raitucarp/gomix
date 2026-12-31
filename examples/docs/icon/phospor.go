@@ -24,6 +24,6 @@ func phosporExample() IsComponent {
 		PiHouse().Element().Style(W(6), H(6)),
 		PiHouseBold().Element().Style(W(6), H(6)),
 		PiHouseFill().Element().Style(W(6), H(6)),
-		PiHouseDuotone().Element().Style(W(8), H(8), TextColor(TokenPaletteFg)),
+		PiHouseDuotone().Element().Style(W(8), H(8), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

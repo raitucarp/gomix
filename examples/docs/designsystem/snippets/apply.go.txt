@@ -1,0 +1,5 @@
+// Harbour styles this card and everything in it, and nothing else.
+Harbour.Apply(Card(CardBody(Text("Crossing at 07:40"))))
+
+// Modes take effect inside the element that turns them on.
+DesignSetMode(Div(timetable), "compact", "contrast")

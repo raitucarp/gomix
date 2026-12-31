@@ -57,26 +57,26 @@ func attachedPinInput() IsComponent {
 }
 
 func pinInputVariants() IsComponent {
-	return Div(
+	return Stack(
 		PinInput().Label("Outline").VariantOutline(),
 		PinInput().Label("Subtle").VariantSubtle(),
 		PinInput().Label("Flushed").VariantFlushed(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func pinInputSizes() IsComponent {
-	return Div(
+	return Stack(
 		PinInput().Label("Extra small").SizeExtraSmall(),
 		PinInput().Label("Small").SizeSmall(),
 		PinInput().Label("Medium").SizeMedium(),
 		PinInput().Label("Large").SizeLarge(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }
 
 func pinInputStates() IsComponent {
-	return Div(
+	return Stack(
 		PinInput().Label("Invalid").DefaultValue("1234").Invalid(),
 		PinInput().Label("Disabled").Disabled(),
 		PinInput().Label("Read only").DefaultValue("4821").ReadOnly(),
-	).Element().Style(CssGrid(), Gap(4))
+	).Gap(4)
 }

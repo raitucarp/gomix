@@ -7,6 +7,7 @@ func init() {
 		Slug:    "alpinejs",
 		Title:   "Alpine.js",
 		Summary: "Typed Alpine.js directives, with behaviour kept in JavaScript files.",
+		Icon:    AddonIcon("alpinejs"),
 		Content: alpinePage,
 	})
 }

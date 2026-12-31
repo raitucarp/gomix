@@ -2,7 +2,7 @@ package addon
 
 // alpinePluginVersion is the release of the Alpine plugins the Alpine
 // page loads.
-const alpinePluginVersion = "3.x.x"
+const alpinePluginVersion = AlpineVersion
 
 // alpinePluginScript is where a plugin's script is loaded from, as the
 // plugin functions of the addon load it.

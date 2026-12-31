@@ -7,6 +7,7 @@ func init() {
 		AlsoKnownAs: []string{"Highlighted text"},
 		Examples: []Demonstration{
 			Demonstrate("Basic", basicMark),
+			Demonstrate("In a sentence", markInSentence),
 			Demonstrate("Variants", markVariants),
 			Demonstrate("Palettes", markPalettes),
 		},
@@ -21,16 +22,20 @@ func init() {
 }
 
 func basicMark() IsComponent {
+	return Mark(Text("rendered on the server"))
+}
+
+func markInSentence() IsComponent {
 	return StyledText(Text("Pages are "), Mark(Text("rendered on the server")), Text(", then enhanced in the browser."))
 }
 
 func markVariants() IsComponent {
-	return Div(
+	return Stack(
 		StyledText(Text("Subtle: "), Mark(Text("tints the background")).VariantSubtle()),
 		StyledText(Text("Solid: "), Mark(Text("fills the background")).VariantSolid()),
 		StyledText(Text("Text only: "), Mark(Text("colours the letters")).VariantTextOnly()),
 		StyledText(Text("Plain: "), Mark(Text("keeps the text as it is")).VariantPlain()),
-	).Element().Style(CssGrid(), Gap(2))
+	).Gap(2)
 }
 
 func markPalettes() IsComponent {

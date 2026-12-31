@@ -1,0 +1,5 @@
+// harbour.tokens.json: the scales, settings, text styles and roles.
+tokens, err := Harbour.Tokens()
+
+// harbour.resolver.json: the tokens, dark mode and every mode, in one file.
+resolver, err := Harbour.Resolver()

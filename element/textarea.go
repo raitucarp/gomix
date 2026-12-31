@@ -94,3 +94,16 @@ func TextArea(children ...IsElement) *textarea {
 
 	return t
 }
+
+// AutoComplete says whether the browser may fill the text area in, and
+// with what.
+func (t *textarea) AutoComplete(value InputAutoCompleteValue) *textarea {
+	t.el.AddAttribute("autocomplete", string(value))
+	return t
+}
+
+// MinLength sets the fewest characters the reader must type.
+func (t *textarea) MinLength(length int) *textarea {
+	t.el.AddAttribute("minlength", strconv.Itoa(length))
+	return t
+}

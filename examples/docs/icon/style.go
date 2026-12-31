@@ -11,7 +11,7 @@ var galleryRecipe = NewRecipe("icons",
 		RootStyle(ListNone(), CssFlex(), FlexWrap(), Gap(2), Mb(8)),
 		PartStyle(galleryCell,
 			CssFlex(), FlexCol(), ItemsCenter(), Gap(2), W(32), Px(2), Py(3),
-			RoundedMd(), Border(), BorderColor(TokenBorderSubtle), TextColor(TokenFg),
+			RoundedMd(), Border(), BorderColor(TokenEdgeFaint), TextColor(TokenInk),
 			FontMono(), TextXs(), TextCenter(), BreakAll(),
 		),
 	),
@@ -21,7 +21,7 @@ var galleryRecipe = NewRecipe("icons",
 var (
 	partListStyle = []ApplyProp{ListNone(), CssFlex(), FlexWrap(), Gap(2), Mb(6)}
 	partLinkStyle = []ApplyProp{
-		TextSm(), Px(3), Py(1), RoundedMd(), BgColor(TokenBgMuted), TextColor(TokenFg),
-		NoUnderline(), Hover(BgColor(TokenBgEmphasized)),
+		TextSm(), Px(3), Py(1), RoundedMd(), BgColor(TokenSurfaceTint), TextColor(TokenInk),
+		NoUnderline(), Hover(BgColor(TokenSurfaceStrong)),
 	}
 )

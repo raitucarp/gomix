@@ -7,6 +7,7 @@ func init() {
 		Slug:    "htmx",
 		Title:   "htmx",
 		Summary: "Fetch HTML and swap it into the page, from typed attributes.",
+		Icon:    AddonIcon("htmx"),
 		Content: htmxPage,
 	})
 }

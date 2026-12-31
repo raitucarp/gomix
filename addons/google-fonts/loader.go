@@ -18,6 +18,7 @@ type googleFont struct {
 	display FontDisplay
 	subsets []string
 	weight  int
+	weights []int
 	text    string
 }
 
@@ -34,6 +35,12 @@ func (f *googleFont) variant() string {
 		italic = "italic"
 	}
 	switch {
+	case len(f.weights) > 0:
+		styles := make([]string, len(f.weights))
+		for index, weight := range f.weights {
+			styles[index] = strconv.Itoa(weight) + italic
+		}
+		return strings.Join(styles, ",")
 	case f.weight > 0:
 		return strconv.Itoa(f.weight) + italic
 	case f.bold:
@@ -98,6 +105,13 @@ func (f *googleFont) Subset(subsets ...string) *googleFont {
 // Weight loads one weight, such as 300 or 700; it wins over Bold.
 func (f *googleFont) Weight(weight int) *googleFont {
 	f.weight = weight
+	return f
+}
+
+// Weights loads several weights with one link, such as 400, 600 and 700;
+// it wins over Weight and Bold.
+func (f *googleFont) Weights(weights ...int) *googleFont {
+	f.weights = weights
 	return f
 }
 

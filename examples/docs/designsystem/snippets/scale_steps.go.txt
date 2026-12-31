@@ -1,0 +1,6 @@
+DesignColorScale("tide", "#0e7490",
+	// Keep the page background pure white in light mode,
+	DesignLightStep(25, "#ffffff"),
+	// and the strongest text step a touch softer in dark mode.
+	DesignDarkStep(950, "#d7ecf2"),
+)

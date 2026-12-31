@@ -50,6 +50,7 @@ func RegisterSet(set IconSetPage) {
 		Slug:    set.slug(),
 		Title:   set.Title,
 		Summary: set.Summary,
+		Icon:    setIcon(list.icons, set.Prefix),
 		Content: func() IsComponent { return set.render(list, parts) },
 	})
 	if len(parts) < 2 {
@@ -142,4 +143,15 @@ func (set IconSetPage) partLinks(parts []galleryPart, current int) *HtmlElement 
 		list.Children(Li(link))
 	}
 	return list
+}
+
+// setIcon draws a set in the sidebar with one of its own icons, the first
+// of the samples its card shows, so the sidebar previews each set's style.
+func setIcon(icons []GalleryIcon, prefix string) func() IsComponent {
+	samples := samplesOf(icons, prefix)
+	if len(samples) == 0 {
+		return nil
+	}
+	first := samples[0]
+	return func() IsComponent { return first.Icon() }
 }

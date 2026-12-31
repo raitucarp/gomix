@@ -23,6 +23,6 @@ func heroiconsExample() IsComponent {
 		HiOutlineHome().Element().Style(W(6), H(6)),
 		HiOutlineMagnifyingGlass().Element().Style(W(6), H(6)),
 		HiOutlineCog6Tooth().Element().Style(W(6), H(6)),
-		HiHeart().Element().Style(W(8), H(8), TextColor(TokenFgError)),
+		HiHeart().Element().Style(W(8), H(8), TextColor(TokenInkError)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

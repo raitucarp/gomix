@@ -1,0 +1,6 @@
+SimpleGrid(
+	ThemeScope(todaysBread(page)).
+		ColorSchemeLight().PaletteCyan().Transparent(),
+	ThemeScope(todaysBread(page)).
+		ColorSchemeDark().PaletteCyan().Transparent(),
+).MinChildWidth(Rem(14)).Gap(4)

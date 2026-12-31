@@ -61,3 +61,10 @@ func Select(children ...IsElement) *selectEl {
 
 	return s
 }
+
+// AutoComplete says whether the browser may choose the option, and with
+// what.
+func (s *selectEl) AutoComplete(value InputAutoCompleteValue) *selectEl {
+	s.el.AddAttribute("autocomplete", string(value))
+	return s
+}

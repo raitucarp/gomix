@@ -1,1 +1,3 @@
-WebAddons(HyperScriptAddon("0.9.14"))
+WebAddons(
+	HyperScriptAddon(HyperScriptExtensionComponent, HyperScriptExtensionWorker),
+)

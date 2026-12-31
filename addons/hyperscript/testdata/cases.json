@@ -1,0 +1,947 @@
+[
+  {
+    "name": "words",
+    "kind": "expression",
+    "written": "\"say \\\"hi\\\" \\\\ ${not} `x`\""
+  },
+  {
+    "name": "template",
+    "kind": "expression",
+    "written": "\"Hello, $\" + me.name + \"!`\""
+  },
+  {
+    "name": "number",
+    "kind": "expression",
+    "written": "2.5"
+  },
+  {
+    "name": "boolean",
+    "kind": "expression",
+    "written": "true"
+  },
+  {
+    "name": "null",
+    "kind": "expression",
+    "written": "null"
+  },
+  {
+    "name": "array",
+    "kind": "expression",
+    "written": "[1, \"two\"]"
+  },
+  {
+    "name": "object",
+    "kind": "expression",
+    "written": "{\"name\": \"Ada\", \"value\": 3}"
+  },
+  {
+    "name": "duration seconds",
+    "kind": "expression",
+    "written": "2s"
+  },
+  {
+    "name": "duration milliseconds",
+    "kind": "expression",
+    "written": "250ms"
+  },
+  {
+    "name": "length",
+    "kind": "expression",
+    "written": "12px"
+  },
+  {
+    "name": "lambda",
+    "kind": "expression",
+    "written": "[1].map(\\ gomixParameter16 -\u003e gomixParameter16 * 2)"
+  },
+  {
+    "name": "lambda of two",
+    "kind": "expression",
+    "written": "\\ gomixParameter17, gomixParameter18 -\u003e gomixParameter17 + gomixParameter18"
+  },
+  {
+    "name": "magic",
+    "kind": "expression",
+    "written": "[me, body, window, document, it, event, target, detail]"
+  },
+  {
+    "name": "variables",
+    "kind": "expression",
+    "written": "[gomixLocal4, :gomixElement5, ^gomixDom2, $gomixGlobal3]"
+  },
+  {
+    "name": "element",
+    "kind": "expression",
+    "written": "#{\"panel\"}"
+  },
+  {
+    "name": "generated id",
+    "kind": "expression",
+    "written": "#{\"gomixElement19\"}"
+  },
+  {
+    "name": "class",
+    "kind": "expression",
+    "written": ".gomixClass1"
+  },
+  {
+    "name": "query",
+    "kind": "expression",
+    "written": "\u003cnav button.gomixClass1:focus/\u003e"
+  },
+  {
+    "name": "query child",
+    "kind": "expression",
+    "written": "\u003cul \u003e li:not(*[hidden])/\u003e"
+  },
+  {
+    "name": "query attribute value",
+    "kind": "expression",
+    "written": "\u003cinput[type=\"checkbox\"]/\u003e"
+  },
+  {
+    "name": "attribute",
+    "kind": "expression",
+    "written": "@aria-expanded"
+  },
+  {
+    "name": "attribute of",
+    "kind": "expression",
+    "written": "@title of #{\"panel\"}"
+  },
+  {
+    "name": "style",
+    "kind": "expression",
+    "written": "*opacity"
+  },
+  {
+    "name": "style of",
+    "kind": "expression",
+    "written": "*color of #{\"panel\"}"
+  },
+  {
+    "name": "computed style",
+    "kind": "expression",
+    "written": "*computed-width"
+  },
+  {
+    "name": "closest",
+    "kind": "expression",
+    "written": "closest \u003cform/\u003e"
+  },
+  {
+    "name": "closest parent",
+    "kind": "expression",
+    "written": "closest parent \u003cdiv/\u003e"
+  },
+  {
+    "name": "closest to",
+    "kind": "expression",
+    "written": "closest \u003csection/\u003e to #{\"panel\"}"
+  },
+  {
+    "name": "next",
+    "kind": "expression",
+    "written": "next \u003cbutton/\u003e within #{\"panel\"} with wrapping"
+  },
+  {
+    "name": "previous",
+    "kind": "expression",
+    "written": "previous \u003cbutton/\u003e from #{\"panel\"}"
+  },
+  {
+    "name": "first last random",
+    "kind": "expression",
+    "written": "[first of \u003cli/\u003e, last of $gomixGlobal7, random of $gomixGlobal7]"
+  },
+  {
+    "name": "property",
+    "kind": "expression",
+    "written": "me.value"
+  },
+  {
+    "name": "at",
+    "kind": "expression",
+    "written": "$gomixGlobal7[0].name"
+  },
+  {
+    "name": "method",
+    "kind": "expression",
+    "written": "me.querySelector(\"input\")"
+  },
+  {
+    "name": "math",
+    "kind": "expression",
+    "written": "((((1 + 2) * 3) - 1) / 2) mod 5"
+  },
+  {
+    "name": "comparison",
+    "kind": "expression",
+    "written": "((^gomixDom2 is 1) or (^gomixDom2 is not 2)) and (^gomixDom2 \u003e= 0)"
+  },
+  {
+    "name": "strict",
+    "kind": "expression",
+    "written": "(^gomixDom2 is really 1) and (^gomixDom2 is not really null)"
+  },
+  {
+    "name": "ordering",
+    "kind": "expression",
+    "written": "((^gomixDom2 \u003c 1) or (^gomixDom2 \u003c= 2)) or (^gomixDom2 \u003e 3)"
+  },
+  {
+    "name": "matches",
+    "kind": "expression",
+    "written": "(me matches \u003cbutton:disabled/\u003e) or (me does not match \u003c*.gomixClass1/\u003e)"
+  },
+  {
+    "name": "pattern",
+    "kind": "expression",
+    "written": "\"abc\" matches \"^a\\\\w+$\""
+  },
+  {
+    "name": "contains",
+    "kind": "expression",
+    "written": "($gomixGlobal7 contains 1) or ($gomixGlobal7 does not contain 2)"
+  },
+  {
+    "name": "in",
+    "kind": "expression",
+    "written": "(1 is in $gomixGlobal7) or (2 is not in $gomixGlobal7)"
+  },
+  {
+    "name": "found in",
+    "kind": "expression",
+    "written": "\u003cp/\u003e in #{\"panel\"}"
+  },
+  {
+    "name": "text tests",
+    "kind": "expression",
+    "written": "(\"abc\" starts with \"a\") and (\"abc\" ends with \"C\" ignoring case)"
+  },
+  {
+    "name": "between",
+    "kind": "expression",
+    "written": "^gomixDom2 is between 1 and 10"
+  },
+  {
+    "name": "order of elements",
+    "kind": "expression",
+    "written": "(me precedes #{\"panel\"}) or (me follows #{\"panel\"})"
+  },
+  {
+    "name": "presence",
+    "kind": "expression",
+    "written": "(me exists) and (($gomixGlobal7 is empty) or ($gomixGlobal7 is not empty))"
+  },
+  {
+    "name": "not no some",
+    "kind": "expression",
+    "written": "((not ^gomixDom2) or (no $gomixGlobal7)) or (some $gomixGlobal7)"
+  },
+  {
+    "name": "as",
+    "kind": "expression",
+    "written": "\"5\" as Int | String"
+  },
+  {
+    "name": "fixed",
+    "kind": "expression",
+    "written": "3.14159 as Fixed:2"
+  },
+  {
+    "name": "asserts",
+    "kind": "expression",
+    "written": "^gomixDom2:Number + $gomixGlobal3:Number!"
+  },
+  {
+    "name": "where",
+    "kind": "expression",
+    "written": "($gomixGlobal7 where it.checked) sorted by it.name descending"
+  },
+  {
+    "name": "mapped",
+    "kind": "expression",
+    "written": "($gomixGlobal7 mapped to it.name) joined by \", \""
+  },
+  {
+    "name": "split",
+    "kind": "expression",
+    "written": "\"a,b\" split by \",\""
+  },
+  {
+    "name": "beeping",
+    "kind": "expression",
+    "written": "beep! ^gomixDom2"
+  },
+  {
+    "name": "function call",
+    "kind": "expression",
+    "written": "gomixFunction8(2)"
+  },
+  {
+    "name": "worker call",
+    "kind": "expression",
+    "written": "gomixWorker12.gomixFunction8(2)"
+  },
+  {
+    "name": "socket call",
+    "kind": "expression",
+    "written": "gomixSocket13.rpc.increment(41)"
+  },
+  {
+    "name": "component input",
+    "kind": "expression",
+    "written": "attrs[\"gomix-input-21\"]"
+  },
+  {
+    "name": "field name",
+    "kind": "expression",
+    "written": "me.open"
+  },
+  {
+    "name": "json",
+    "kind": "expression",
+    "written": "[{\"Hours\": 8, \"name\": \"Bakery \u0026 co\", \"open\": true}]"
+  },
+  {
+    "name": "console",
+    "kind": "expression",
+    "written": "console.warn(\"careful\")"
+  },
+  {
+    "name": "add classes",
+    "kind": "command",
+    "written": "add .gomixClass1 .gomixClass22 to #{\"panel\"} when it matches \u003c*/\u003e"
+  },
+  {
+    "name": "add attribute",
+    "kind": "command",
+    "written": "add @disabled"
+  },
+  {
+    "name": "add attribute value",
+    "kind": "command",
+    "written": "add @aria-busy=\"true\" to me"
+  },
+  {
+    "name": "add styles",
+    "kind": "command",
+    "written": "add {color: ${\"red\"}; font-size: ${2rem}}"
+  },
+  {
+    "name": "remove styles",
+    "kind": "command",
+    "written": "remove {color; font-size}"
+  },
+  {
+    "name": "remove",
+    "kind": "command",
+    "written": "remove .gomixClass1 from \u003cbutton/\u003e when it is not in [me]"
+  },
+  {
+    "name": "remove element",
+    "kind": "command",
+    "written": "remove #{\"panel\"}"
+  },
+  {
+    "name": "append",
+    "kind": "command",
+    "written": "append \"!\" to me"
+  },
+  {
+    "name": "toggle",
+    "kind": "command",
+    "written": "toggle .gomixClass1 on #{\"panel\"} for 1s"
+  },
+  {
+    "name": "toggle until",
+    "kind": "command",
+    "written": "toggle @disabled until mouseup from body"
+  },
+  {
+    "name": "toggle between",
+    "kind": "command",
+    "written": "toggle between .gomixClass1 and .gomixClass23"
+  },
+  {
+    "name": "toggle style",
+    "kind": "command",
+    "written": "toggle *display of #{\"panel\"}"
+  },
+  {
+    "name": "toggle style between",
+    "kind": "command",
+    "written": "toggle *opacity between 0, 0.5 and 1"
+  },
+  {
+    "name": "toggle value",
+    "kind": "command",
+    "written": "toggle $gomixGlobal3 between \"edit\" and \"preview\""
+  },
+  {
+    "name": "take",
+    "kind": "command",
+    "written": "take .gomixClass1 from \u003cbutton/\u003e for me"
+  },
+  {
+    "name": "take attribute",
+    "kind": "command",
+    "written": "take @aria-selected=\"true\" from \u003cbutton/\u003e giving \"false\" for me"
+  },
+  {
+    "name": "take leaving class",
+    "kind": "command",
+    "written": "take .gomixClass1 with .gomixClass24 from \u003cbutton/\u003e"
+  },
+  {
+    "name": "put into",
+    "kind": "command",
+    "written": "put \"hi\" into #{\"panel\"}"
+  },
+  {
+    "name": "put before",
+    "kind": "command",
+    "written": "put \"\u003cb\u003ea\u003c/b\u003e\" before me"
+  },
+  {
+    "name": "put after",
+    "kind": "command",
+    "written": "put \"z\" after me"
+  },
+  {
+    "name": "put at start",
+    "kind": "command",
+    "written": "put \"a\" at the start of me"
+  },
+  {
+    "name": "put at end",
+    "kind": "command",
+    "written": "put \"b\" at the end of me"
+  },
+  {
+    "name": "set",
+    "kind": "command",
+    "written": "set ^gomixDom2 to 1"
+  },
+  {
+    "name": "set property",
+    "kind": "command",
+    "written": "set me.textContent to \"x\""
+  },
+  {
+    "name": "set attribute",
+    "kind": "command",
+    "written": "set @aria-expanded of #{\"panel\"} to true"
+  },
+  {
+    "name": "set style",
+    "kind": "command",
+    "written": "set *background-color to \"teal\""
+  },
+  {
+    "name": "set on",
+    "kind": "command",
+    "written": "set {\"textContent\": \"x\", \"title\": \"y\"} on me"
+  },
+  {
+    "name": "default",
+    "kind": "command",
+    "written": "default $gomixGlobal3 to 0"
+  },
+  {
+    "name": "swap",
+    "kind": "command",
+    "written": "swap ^gomixDom2 with $gomixGlobal3"
+  },
+  {
+    "name": "increment",
+    "kind": "command",
+    "written": "increment ^gomixDom2 by 2"
+  },
+  {
+    "name": "decrement",
+    "kind": "command",
+    "written": "decrement @value"
+  },
+  {
+    "name": "if",
+    "kind": "command",
+    "written": "if ^gomixDom2 \u003e 2 then log \"many\" else if ^gomixDom2 is 1 then log \"one\" else log \"none\" end"
+  },
+  {
+    "name": "for each",
+    "kind": "command",
+    "written": "repeat for gomixItem25 in $gomixGlobal7 index gomixIndex26 put gomixItem25.name at the end of me then if gomixIndex26 \u003e 3 then break end else put \"empty\" into me end"
+  },
+  {
+    "name": "repeat each",
+    "kind": "command",
+    "written": "repeat in $gomixGlobal7 log it then continue end"
+  },
+  {
+    "name": "repeat while",
+    "kind": "command",
+    "written": "repeat while ^gomixDom2 \u003c 3 increment ^gomixDom2 end"
+  },
+  {
+    "name": "repeat until",
+    "kind": "command",
+    "written": "repeat until ^gomixDom2 \u003e= 3 increment ^gomixDom2 end"
+  },
+  {
+    "name": "repeat until event",
+    "kind": "command",
+    "written": "repeat until event click from #{\"panel\"} wait 1s end"
+  },
+  {
+    "name": "repeat times",
+    "kind": "command",
+    "written": "repeat 3 times increment ^gomixDom2 end"
+  },
+  {
+    "name": "repeat forever",
+    "kind": "command",
+    "written": "repeat forever wait 1s then if ^gomixDom2 \u003e 3 then exit end end"
+  },
+  {
+    "name": "repeat then while",
+    "kind": "command",
+    "written": "repeat increment ^gomixDom2 while ^gomixDom2 \u003c 3 end"
+  },
+  {
+    "name": "repeat then until",
+    "kind": "command",
+    "written": "repeat increment ^gomixDom2 until ^gomixDom2 \u003e= 3 end"
+  },
+  {
+    "name": "return",
+    "kind": "command",
+    "written": "return ^gomixDom2"
+  },
+  {
+    "name": "throw",
+    "kind": "command",
+    "written": "throw \"broken\""
+  },
+  {
+    "name": "halt",
+    "kind": "command",
+    "written": "halt"
+  },
+  {
+    "name": "halt bubbling",
+    "kind": "command",
+    "written": "halt bubbling"
+  },
+  {
+    "name": "halt default",
+    "kind": "command",
+    "written": "halt default"
+  },
+  {
+    "name": "halt event",
+    "kind": "command",
+    "written": "halt the event"
+  },
+  {
+    "name": "halt event bubbling",
+    "kind": "command",
+    "written": "halt the event's bubbling"
+  },
+  {
+    "name": "halt event default",
+    "kind": "command",
+    "written": "halt the event's default"
+  },
+  {
+    "name": "breakpoint",
+    "kind": "command",
+    "written": "breakpoint"
+  },
+  {
+    "name": "wait",
+    "kind": "command",
+    "written": "wait 1500ms"
+  },
+  {
+    "name": "wait for",
+    "kind": "command",
+    "written": "wait for transitionend or gomixEvent6 from body or 2s"
+  },
+  {
+    "name": "wait taking",
+    "kind": "command",
+    "written": "wait for mousemove(clientX)"
+  },
+  {
+    "name": "settle",
+    "kind": "command",
+    "written": "settle me"
+  },
+  {
+    "name": "call",
+    "kind": "command",
+    "written": "call me.focus()"
+  },
+  {
+    "name": "get",
+    "kind": "command",
+    "written": "get ^gomixDom2 + 1"
+  },
+  {
+    "name": "log",
+    "kind": "command",
+    "written": "log ^gomixDom2, $gomixGlobal3 with console.error"
+  },
+  {
+    "name": "beep",
+    "kind": "command",
+    "written": "beep! ^gomixDom2"
+  },
+  {
+    "name": "send",
+    "kind": "command",
+    "written": "send gomixEvent6(value: 1) to #{\"panel\"}"
+  },
+  {
+    "name": "send event",
+    "kind": "command",
+    "written": "send focus"
+  },
+  {
+    "name": "fetch",
+    "kind": "command",
+    "written": "fetch \"/api/tasks\" as JSON {\"method\": \"POST\", \"body\": \"{}\"} do not throw"
+  },
+  {
+    "name": "fetch template",
+    "kind": "command",
+    "written": "fetch (\"/api/\" + ^gomixDom2) as HTML"
+  },
+  {
+    "name": "go to",
+    "kind": "command",
+    "written": "go to url \"/about\" in new window"
+  },
+  {
+    "name": "go back",
+    "kind": "command",
+    "written": "go back"
+  },
+  {
+    "name": "scroll to",
+    "kind": "command",
+    "written": "scroll to the top center of #{\"panel\"} - 20px in body smoothly"
+  },
+  {
+    "name": "scroll to plain",
+    "kind": "command",
+    "written": "scroll to me"
+  },
+  {
+    "name": "scroll by",
+    "kind": "command",
+    "written": "scroll #{\"panel\"} down by 100px instantly"
+  },
+  {
+    "name": "show",
+    "kind": "command",
+    "written": "show #{\"panel\"} with *display: flex when ^gomixDom2 \u003e 0"
+  },
+  {
+    "name": "hide",
+    "kind": "command",
+    "written": "hide me with *opacity"
+  },
+  {
+    "name": "make",
+    "kind": "command",
+    "written": "make a URL from \"/a\", \"https://example.com\" called gomixLocal4"
+  },
+  {
+    "name": "make element",
+    "kind": "command",
+    "written": "make a \u003cp.gomixClass1/\u003e"
+  },
+  {
+    "name": "measure",
+    "kind": "command",
+    "written": "measure me"
+  },
+  {
+    "name": "measure keeping",
+    "kind": "command",
+    "written": "measure my width, height"
+  },
+  {
+    "name": "measure other",
+    "kind": "command",
+    "written": "measure #{\"panel\"}'s top"
+  },
+  {
+    "name": "morph",
+    "kind": "command",
+    "written": "morph #{\"panel\"} to \"\u003cdiv id='panel'\u003enew\u003c/div\u003e\""
+  },
+  {
+    "name": "pick first",
+    "kind": "command",
+    "written": "pick first 2 of $gomixGlobal7"
+  },
+  {
+    "name": "pick last",
+    "kind": "command",
+    "written": "pick last 2 of $gomixGlobal7"
+  },
+  {
+    "name": "pick random",
+    "kind": "command",
+    "written": "pick random of $gomixGlobal7"
+  },
+  {
+    "name": "pick random count",
+    "kind": "command",
+    "written": "pick random 2 of $gomixGlobal7"
+  },
+  {
+    "name": "pick item",
+    "kind": "command",
+    "written": "pick item 1 of $gomixGlobal7"
+  },
+  {
+    "name": "pick items",
+    "kind": "command",
+    "written": "pick items 1 to end inclusive of $gomixGlobal7"
+  },
+  {
+    "name": "pick characters",
+    "kind": "command",
+    "written": "pick characters start to 3 exclusive of \"hello\""
+  },
+  {
+    "name": "pick match",
+    "kind": "command",
+    "written": "pick match of \"(\\\\w+) (\\\\w+)\" of \"hello world\""
+  },
+  {
+    "name": "pick matches",
+    "kind": "command",
+    "written": "pick matches of \"\\\\d\" of \"a1b2\""
+  },
+  {
+    "name": "tell",
+    "kind": "command",
+    "written": "tell \u003cbutton/\u003e add .gomixClass1 to you end"
+  },
+  {
+    "name": "transition",
+    "kind": "command",
+    "written": "transition *opacity from 1 to 0 *width to 10px over 300ms"
+  },
+  {
+    "name": "transition of",
+    "kind": "command",
+    "written": "transition #{\"panel\"}'s *opacity to 1 using \"all 1s ease-in\""
+  },
+  {
+    "name": "view transition",
+    "kind": "command",
+    "written": "start a view transition using \"gomixTransition15\" put \"next\" into me end"
+  },
+  {
+    "name": "empty",
+    "kind": "command",
+    "written": "empty #{\"panel\"}"
+  },
+  {
+    "name": "focus blur",
+    "kind": "command",
+    "written": "focus me"
+  },
+  {
+    "name": "blur",
+    "kind": "command",
+    "written": "blur me"
+  },
+  {
+    "name": "select",
+    "kind": "command",
+    "written": "select me"
+  },
+  {
+    "name": "reset",
+    "kind": "command",
+    "written": "reset closest \u003cform/\u003e"
+  },
+  {
+    "name": "open",
+    "kind": "command",
+    "written": "open #{\"panel\"}"
+  },
+  {
+    "name": "close",
+    "kind": "command",
+    "written": "close #{\"panel\"}"
+  },
+  {
+    "name": "open fullscreen",
+    "kind": "command",
+    "written": "open fullscreen me"
+  },
+  {
+    "name": "close fullscreen",
+    "kind": "command",
+    "written": "close fullscreen"
+  },
+  {
+    "name": "ask",
+    "kind": "command",
+    "written": "ask \"Name?\""
+  },
+  {
+    "name": "answer",
+    "kind": "command",
+    "written": "answer \"Saved\""
+  },
+  {
+    "name": "answer choosing",
+    "kind": "command",
+    "written": "answer \"Delete?\" with \"yes\" or \"no\""
+  },
+  {
+    "name": "speak",
+    "kind": "command",
+    "written": "speak \"Hello\" with rate 1.2 with pitch 1 with volume 0.5"
+  },
+  {
+    "name": "javascript",
+    "kind": "command",
+    "written": "js return 1 + 1 end"
+  },
+  {
+    "name": "render",
+    "kind": "command",
+    "written": "render #{\"gomixTemplate27\"} with name: \"Ada\""
+  },
+  {
+    "name": "on",
+    "kind": "feature",
+    "written": "on click add .gomixClass1 end"
+  },
+  {
+    "name": "on options",
+    "kind": "feature",
+    "written": "on every click(ctrlKey)[ctrlKey] 2 to 4 from #{\"panel\"} debounced at 300ms log it end"
+  },
+  {
+    "name": "on once",
+    "kind": "feature",
+    "written": "on first click in \u003cli/\u003e log it end"
+  },
+  {
+    "name": "on elsewhere",
+    "kind": "feature",
+    "written": "on click 2 and on from elsewhere throttled at 1s remove .gomixClass1 end"
+  },
+  {
+    "name": "on or queue",
+    "kind": "feature",
+    "written": "on keydown 1 or gomixEvent6 queue all log it end"
+  },
+  {
+    "name": "on catch",
+    "kind": "feature",
+    "written": "on click call gomixFunction8(1) catch gomixError28 log gomixError28 finally log \"done\" end"
+  },
+  {
+    "name": "on mutation",
+    "kind": "feature",
+    "written": "on mutation of @title or @hidden put \"changed\" into me end"
+  },
+  {
+    "name": "on mutation kinds",
+    "kind": "feature",
+    "written": "on mutation of childList or subtree log it end"
+  },
+  {
+    "name": "on intersection",
+    "kind": "feature",
+    "written": "on intersection(intersecting) having margin \"10px\" and threshold 0.5 if intersecting then add .gomixClass1 end end"
+  },
+  {
+    "name": "on resize",
+    "kind": "feature",
+    "written": "on resize(width, height) put (\"\" + width + \"x\" + height) into me end"
+  },
+  {
+    "name": "on lifecycle",
+    "kind": "feature",
+    "written": "on fetch:error log detail end"
+  },
+  {
+    "name": "init",
+    "kind": "feature",
+    "written": "init set ^gomixDom2 to 0 end"
+  },
+  {
+    "name": "init immediately",
+    "kind": "feature",
+    "written": "init immediately log \"now\" end"
+  },
+  {
+    "name": "live",
+    "kind": "feature",
+    "written": "live set me.textContent to ^gomixDom2 end"
+  },
+  {
+    "name": "when",
+    "kind": "feature",
+    "written": "when ^gomixDom2 or $gomixGlobal3 changes log it end"
+  },
+  {
+    "name": "bind",
+    "kind": "feature",
+    "written": "bind ^gomixDom2 to me"
+  },
+  {
+    "name": "declare",
+    "kind": "feature",
+    "written": "set :gomixElement5 to 0"
+  },
+  {
+    "name": "javascript",
+    "kind": "feature",
+    "written": "js return { ready: true } end"
+  },
+  {
+    "name": "def",
+    "kind": "feature",
+    "written": "def gomixFunction8(gomixParameter9) return gomixParameter9 * 2 catch gomixError29 log gomixError29 finally log \"done\" end"
+  },
+  {
+    "name": "behavior",
+    "kind": "feature",
+    "written": "behavior gomixBehavior10(gomixParameter11)\non click log gomixParameter11 end\nend"
+  },
+  {
+    "name": "install",
+    "kind": "feature",
+    "written": "install gomixBehavior10(gomixParameter11: \"handle\")"
+  },
+  {
+    "name": "worker",
+    "kind": "feature",
+    "written": "worker gomixWorker12(\"/scripts/heavy.js\")\ndef gomixFunction8(gomixParameter9) return gomixParameter9 end\nend"
+  },
+  {
+    "name": "socket",
+    "kind": "feature",
+    "written": "socket gomixSocket13 wss://example.com/live with timeout 2s on message as JSON put it into me end"
+  },
+  {
+    "name": "event source",
+    "kind": "feature",
+    "written": "eventsource gomixEventSource14 from /events with credentials\non price as JSON log it end\nend"
+  }
+]

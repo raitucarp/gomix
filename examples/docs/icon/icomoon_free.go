@@ -23,6 +23,6 @@ func icomoonFreeExample() IsComponent {
 		ImHome().Element().Style(W(6), H(6)),
 		ImSearch().Element().Style(W(6), H(6)),
 		ImHeart().Element().Style(W(6), H(6)),
-		ImStarFull().Element().Style(W(8), H(8), TextColor(TokenFgWarning)),
+		ImStarFull().Element().Style(W(8), H(8), TextColor(TokenInkWarning)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

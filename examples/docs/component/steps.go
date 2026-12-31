@@ -37,7 +37,13 @@ func init() {
 }
 
 func basicSteps() IsComponent {
-	return checkout().DefaultStep(1)
+	return Steps(
+		StepsList(
+			StepsItem(StepsTitle(Text("Contact")), StepsDescription(Text("Email and phone"))),
+			StepsItem(StepsTitle(Text("Shipping")), StepsDescription(Text("Address"))),
+			StepsItem(StepsTitle(Text("Payment")), StepsDescription(Text("Card details"))),
+		),
+	).DefaultStep(1)
 }
 
 func interactiveSteps() IsComponent {
@@ -47,30 +53,30 @@ func interactiveSteps() IsComponent {
 			StepsItem(StepsTitle(Text("Workspace")), StepsDescription(Text("Name your team"))),
 			StepsItem(StepsTitle(Text("Invite")), StepsDescription(Text("Add colleagues"))),
 		),
-		StepsContent(0, P(Text("Tell us who you are."))),
-		StepsContent(1, P(Text("Choose a name your colleagues will recognise."))),
-		StepsContent(2, P(Text("Invite up to five people; you can add more later."))),
-		StepsCompletedContent(P(Text("All done. Your workspace is ready."))),
-		Div(
+		StepsContent(0, StyledText(Text("Tell us who you are."))),
+		StepsContent(1, StyledText(Text("Choose a name your colleagues will recognise."))),
+		StepsContent(2, StyledText(Text("Invite up to five people; you can add more later."))),
+		StepsCompletedContent(StyledText(Text("All done. Your workspace is ready."))),
+		HStack(
 			StepsPrevTrigger(Text("Back")),
 			StepsNextTrigger(Text("Next")),
-		).Element().Style(CssFlex(), Gap(2)),
+		).Gap(2),
 	)
 }
 
 func stepsVariants() IsComponent {
-	return Div(
-		checkout().DefaultStep(1).VariantSolid(),
-		checkout().DefaultStep(1).VariantSubtle(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		CheckoutSteps().DefaultStep(1).VariantSolid(),
+		CheckoutSteps().DefaultStep(1).VariantSubtle(),
+	).Gap(8)
 }
 
 func stepsSizes() IsComponent {
-	return Div(
-		checkout().DefaultStep(1).SizeSmall(),
-		checkout().DefaultStep(1).SizeMedium(),
-		checkout().DefaultStep(1).SizeLarge(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		CheckoutSteps().DefaultStep(1).SizeSmall(),
+		CheckoutSteps().DefaultStep(1).SizeMedium(),
+		CheckoutSteps().DefaultStep(1).SizeLarge(),
+	).Gap(8)
 }
 
 func verticalSteps() IsComponent {
@@ -91,22 +97,23 @@ func clickableSteps() IsComponent {
 			StepsItem(StepsTitle(Text("Design"))),
 			StepsItem(StepsTitle(Text("Review"))),
 		),
-		StepsContent(0, P(Text("Click any step to go straight to it."))),
-		StepsContent(1, P(Text("Pick a layout and colours."))),
-		StepsContent(2, P(Text("Check everything before you publish."))),
+		StepsContent(0, StyledText(Text("Click any step to go straight to it."))),
+		StepsContent(1, StyledText(Text("Pick a layout and colours."))),
+		StepsContent(2, StyledText(Text("Check everything before you publish."))),
 	).Clickable()
 }
 
 func stepsPalettes() IsComponent {
-	return Div(
-		checkout().DefaultStep(2).PaletteBlue(),
-		checkout().DefaultStep(2).PaletteGreen(),
-		checkout().DefaultStep(2).VariantSubtle().PalettePurple(),
-	).Element().Style(CssGrid(), Gap(8))
+	return Stack(
+		CheckoutSteps().DefaultStep(2).PaletteBlue(),
+		CheckoutSteps().DefaultStep(2).PaletteGreen(),
+		CheckoutSteps().DefaultStep(2).VariantSubtle().PalettePurple(),
+	).Gap(8)
 }
 
-// checkout is the steps the examples above restyle.
-func checkout() *StepsRootComponent {
+// CheckoutSteps is the steps the examples above restyle: contact,
+// shipping and payment.
+func CheckoutSteps() *StepsRootComponent {
 	return Steps(
 		StepsList(
 			StepsItem(StepsTitle(Text("Contact")), StepsDescription(Text("Email and phone"))),

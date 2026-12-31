@@ -6,14 +6,14 @@ type details struct {
 	el *HtmlElement
 }
 
-func (d *details) Open() *HtmlElement {
+func (d *details) Open() *details {
 	d.el.AddAttributeBool("open")
-	return d.el
+	return d
 }
 
-func (d *details) Name(groupname string) *HtmlElement {
+func (d *details) Name(groupname string) *details {
 	d.el.AddAttribute("name", groupname)
-	return d.el
+	return d
 }
 
 func (d *details) Component()            {}
