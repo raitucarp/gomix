@@ -13,6 +13,7 @@
 
   const outletAttribute = "data-router-outlet";
   const currentAttribute = "data-router-current";
+  const addressesAttribute = "data-router-addresses";
   const offSelector = '[data-router="off"]';
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -132,15 +133,25 @@
     }
   };
 
-  // markCurrent keeps the links that follow the page pointing at it: a link
-  // to a page is current on that page, and a link to a section on every
-  // page under it.
+  // targetsOf lists the paths a marked element follows: those it names, or
+  // the one a link points to.
+  const targetsOf = (marked) => {
+    const named = marked.getAttribute(addressesAttribute);
+    if (named !== null) {
+      return named.split(" ").filter(Boolean).map((address) => pathOf(new URL(address, location.href)));
+    }
+    return marked.href ? [pathOf(new URL(marked.href, location.href))] : [];
+  };
+
+  // markCurrent keeps the elements that follow the page pointing at it: a
+  // link to a page is current on that page, a link to a section on every
+  // page under it, and an element naming addresses on every page under
+  // one of them.
   const markCurrent = () => {
     const here = pathOf(location);
-    for (const link of document.querySelectorAll(`a[${currentAttribute}]`)) {
-      const target = pathOf(new URL(link.href, location.href));
-      const current =
-        link.getAttribute(currentAttribute) === "section" ? here === target || here.startsWith(target + "/") : here === target;
+    for (const link of document.querySelectorAll(`[${currentAttribute}]`)) {
+      const section = link.getAttribute(currentAttribute) === "section";
+      const current = targetsOf(link).some((target) => (section ? here === target || here.startsWith(target + "/") : here === target));
       if (current) {
         link.setAttribute("aria-current", "page");
         // A group folded around the current page opens, as it would on a

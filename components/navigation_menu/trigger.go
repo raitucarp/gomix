@@ -24,5 +24,13 @@ func Trigger(children ...IsComponent) *TriggerComponent {
 	return &TriggerComponent{element: element}
 }
 
+// Current marks the entry as holding the page the reader is on, as when one
+// of its panel's links is current, so the bar shows where the reader is
+// while the panel is shut.
+func (trigger *TriggerComponent) Current() *TriggerComponent {
+	trigger.element.Aria("current", "true")
+	return trigger
+}
+
 // Element returns the trigger's element.
 func (trigger *TriggerComponent) Element() *HtmlElement { return trigger.element }
