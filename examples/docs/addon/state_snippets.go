@@ -12,4 +12,6 @@ var (
 	stateCompiledSnippet string
 	//go:embed snippets/state_events.txt
 	stateEventsSnippet string
+	//go:embed snippets/state_machine.txt
+	stateMachineSnippet string
 )

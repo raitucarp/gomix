@@ -1,0 +1,22 @@
+type doorStatus string
+
+const (
+	closed doorStatus = "closed"
+	open   doorStatus = "open"
+	locked doorStatus = "locked"
+)
+
+opened, shut, turnedKey := HyperScriptNewEvent(), HyperScriptNewEvent(), HyperScriptNewEvent()
+hasKey := StateFlag(false)
+
+door := StateMachine(closed).
+	From(closed,
+		StateTransition(opened, open),
+		StateTransition(turnedKey, locked).When(hasKey),
+	).
+	From(open, StateTransition(shut, closed)).
+	From(locked, StateTransition(turnedKey, closed).When(hasKey))
+
+State(Box(
+	State(Button(Text("Open"))).OnClick(door.Send(opened)),
+)).Holds(hasKey).Runs(door)
