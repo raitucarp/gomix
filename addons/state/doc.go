@@ -55,6 +55,19 @@
 // The server writes each part as it starts, so the page reads before any
 // script runs.
 //
+// A Machine is a value that changes only through the transitions its
+// design allows, each taken on an event, in the words of statecharts:
+//
+//	door := Machine(Closed).
+//		From(Closed, Transition(opened, Open), Transition(locked, Locked).When(hasKey)).
+//		From(Open, Transition(closed, Closed)).
+//		Entering(Open, hyperscript.Focus(panel))
+//	State(Box(...)).Runs(door).Matches(door.Cases(...))
+//
+// An event the current state has no transition for is ignored, and of
+// several for it, the first whose When holds is taken. Runs keeps
+// data-state equal to the state, which Styles and StylesInside style.
+//
 // Values are hyperscript expressions and places, so every command and
 // operator of the hyperscript addon works with them: Send an event made
 // with hyperscript.NewEvent, Set an attribute named by a constant such as
