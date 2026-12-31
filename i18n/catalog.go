@@ -145,13 +145,22 @@ func (catalog *Catalog) Missing(language Language) []string {
 	return missing
 }
 
-// say writes a message in language, falling back to the language's base
-// and then to the source language.
+// say writes a message in language with its arguments, or its key when
+// the catalog has no such message.
 func (catalog *Catalog) say(language Language, key string, arguments map[string]Argument) string {
-	for _, tried := range append(language.fallbacks(), catalog.source) {
-		if written, found := catalog.messages[tried][key]; found {
-			return written.say(language, arguments)
-		}
+	if written, found := catalog.find(language, key); found {
+		return written.say(language, arguments)
 	}
 	return key
+}
+
+// find is a message as language has it, falling back to broader languages
+// and then to the source language.
+func (catalog *Catalog) find(language Language, key string) (message, bool) {
+	for _, tried := range append(language.fallbacks(), catalog.source) {
+		if written, found := catalog.messages[tried][key]; found {
+			return written, true
+		}
+	}
+	return message{}, false
 }

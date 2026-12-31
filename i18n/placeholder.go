@@ -14,9 +14,9 @@ type Placeholder struct {
 
 // placeholdersOf lists a message's placeholders in the order they first
 // appear, checking that each keeps one kind.
-func placeholdersOf(templates ...template) ([]Placeholder, error) {
+func placeholdersOf(patterns ...pattern) ([]Placeholder, error) {
 	var found []Placeholder
-	for _, parts := range templates {
+	for _, parts := range patterns {
 		for _, part := range parts {
 			if part.name == "" {
 				continue
