@@ -37,7 +37,7 @@ func stateHarbourRadio() IsComponent {
 	playback := StateMachine(radioStopped).
 		From(radioStopped, StateTransition(played, radioPlaying)).
 		From(radioPlaying, StateTransition(paused, radioPaused), StateTransition(stopped, radioStopped)).
-		From(radioPaused, StateTransition(played, radioPlaying), StateTransition(stopped, radioStopped)).
+		From(radioPaused, StateTransition(played, radioPlaying).Resuming(), StateTransition(stopped, radioStopped)).
 		While(radioPlaying, speed).
 		Entering(radioPlaying, HyperScriptFocus(HyperScriptElement(pause))).
 		Entering(radioPaused, HyperScriptFocus(HyperScriptElement(play))).
