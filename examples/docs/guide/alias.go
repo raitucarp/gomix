@@ -901,6 +901,7 @@ type (
 	LanguagePhrase                                = i18n.Phrase
 	LanguagePlaceholder                           = i18n.Placeholder
 	LanguagePluralCategory                        = i18n.PluralCategory
+	LanguageTemplate                              = i18n.Template
 	IconsIsIcon                                   = icons.IsIcon
 	ApplyProp                                     = styles.ApplyProp
 	CssStyle                                      = styles.Style
@@ -8812,6 +8813,7 @@ var (
 	Templates                                  = site.Templates
 	Tutorials                                  = site.Tutorials
 	LanguageDecode                             = i18n.Decode
+	LanguageDecodeTemplate                     = i18n.DecodeTemplate
 	LanguageLanguages                          = i18n.Languages
 	LanguageLoad                               = i18n.Load
 	LanguageMatch                              = i18n.Match
