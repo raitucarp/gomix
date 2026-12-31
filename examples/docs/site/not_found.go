@@ -7,10 +7,12 @@ package site
 func notFound(*Page) IsComponent {
 	pages := Pages()
 	search := searchModal()
+	current := DocumentationPage{SourceFile: "site/not_found.go"}
+	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		searchingHeader(pages, DocumentationPage{SourceFile: "site/not_found.go"}, search),
-		Router(Main(
+		searchingHeader(current, menu, search),
+		Router(Div(menu, Main(
 			Div(
 				notFoundPicture(),
 				Div(
@@ -24,7 +26,7 @@ func notFound(*Page) IsComponent {
 			).Element().Style(notFoundTopStyle...),
 			Nav(sectionLink(GettingStarted), sectionLink(Components), sectionLink(Reference)).
 				Element().Aria("label", "Sections").Element().Style(notFoundSectionsStyle...),
-		).Element().Style(notFoundStyle...).Id(mainContentId)).Outlet(pageOutlet),
+		).Element().Style(notFoundStyle...).Id(mainContentId))).Outlet(pageOutlet),
 		footer(pages),
 	)
 }
