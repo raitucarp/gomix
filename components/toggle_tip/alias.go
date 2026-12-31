@@ -22,6 +22,7 @@ type (
 	MatchCase[Value comparable]      = components.MatchCase[Value]
 	MatchComponent[Value comparable] = components.MatchComponent[Value]
 	PageStyler                       = components.PageStyler
+	PageStylesheets                  = components.PageStylesheets
 	CollectionOptions                = behavior.CollectionOptions
 	Expr                             = behavior.Expr
 	InterestOptions                  = behavior.InterestOptions
@@ -859,8 +860,10 @@ var (
 	If                                   = components.If
 	IfElse                               = components.IfElse
 	PageStyles                           = components.PageStyles
+	PageStylesheetsOf                    = components.PageStylesheetsOf
 	PrependToPage                        = components.PrependToPage
 	RegisterPageStyler                   = components.RegisterPageStyler
+	RegisterPageStylesheets              = components.RegisterPageStylesheets
 	Render                               = components.Render
 	Repeat                               = components.Repeat
 	StylesOnly                           = components.StylesOnly
