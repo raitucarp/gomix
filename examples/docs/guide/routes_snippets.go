@@ -13,6 +13,8 @@ var (
 	routesReadSnippet string
 	//go:embed snippets/routes_generate.txt
 	routesGenerateSnippet string
+	//go:embed snippets/routes_fragments.txt
+	routesFragmentsSnippet string
 	//go:embed snippets/routes_mismatch.txt
 	routesMismatchSnippet string
 )

@@ -94,8 +94,8 @@ func htmxPage() IsComponent {
 		Subheading("Fragments on a server"),
 		Paragraph("When your app runs as a server, answer htmx with a fragment: FragmentAt serves a component on its own, without the page around it, and FragmentComponent builds it from the request."),
 		CodeListing(htmxFragmentSnippet),
-		Paragraph("A fragment answers only requests that carry the HX-Request header, which htmx sends; others get a 404. A static build writes pages, not fragments."),
-		Paragraph("A fragment comes without CSS. A page turns its elements' styles into one stylesheet; a fragment is sent as it is, its elements still carrying the data-style attributes that stylesheet would be made from, and their classes match no rule the page has. Style fragment content with recipes or classes the page already uses."),
+		Paragraph("A fragment answers only requests that carry the HX-Request header, which htmx sends; others get a 404. A static build writes fragments too, each at its own path; one whose path has variables is written at the addresses FragmentStaticGenerationPath, or a typed route's GenerateFragments, lists."),
+		Paragraph("A fragment brings its own styles. It is led by a style element with what its markup needs: the styles of the components it renders, in the page's cascade layers, and its utility styles. The theme's variables and the layer order are already on the page, so they are not sent again."),
 		Paragraph("A fragment can update other parts of the page as well: an element marked with SwapOutOfBand replaces the element with its id, wherever it is."),
 		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "countBadge")),
 		pageLinks(

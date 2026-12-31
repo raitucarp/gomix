@@ -1,0 +1,14 @@
+var PreviewRoute = NewRoute[PostAddress]("/posts/{slug}/preview")
+
+FragmentAt(PreviewRoute.FragmentPath(),
+	FragmentComponent(postPreview),
+	PreviewRoute.GenerateFragments(postAddresses()...),
+)
+
+func postPreview(fragment *Fragment) IsComponent {
+	address, err := PreviewRoute.Address(fragment)
+	if err != nil {
+		return Text("No such post")
+	}
+	return PostCard(findPost(address.Slug))
+}
