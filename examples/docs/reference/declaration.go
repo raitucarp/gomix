@@ -47,36 +47,15 @@ func displayName(item ReferenceItem) string {
 	return item.Name
 }
 
-// signature shows a declaration's source with the name it declares in
-// bold, so the eye finds it in a long parameter list.
+// signature shows a declaration's source, highlighted, with the name it
+// declares in bold, so the eye finds it in a long parameter list. A block
+// of several constants or variables names them all, so none stands out.
 func signature(item ReferenceItem) *HtmlElement {
-	source := item.Declaration
-	name := displayName(item)
-	at := -1
-	switch item.Kind {
-	case DeclarationFunction, DeclarationMethod:
-		at = strings.Index(source, " "+name+"(")
-		if at < 0 {
-			at = strings.Index(source, " "+name+"[")
-		}
-	case DeclarationType:
-		at = strings.Index(source, " "+name+" ")
-		if at < 0 {
-			at = strings.Index(source, " "+name+"[")
-		}
+	block := HighlightCode(item.Declaration).Language(HighlightLanguageGo).Wrap()
+	if item.Kind != DeclarationConstant && item.Kind != DeclarationVariable {
+		block.Emphasize(displayName(item))
 	}
-	code := HtmlCode().Element()
-	if at < 0 {
-		code.Children(Text(source))
-	} else {
-		at++
-		code.Children(
-			Text(source[:at]),
-			Strong(Text(name)).Element().Style(signatureNameStyle...),
-			Text(source[at+len(name):]),
-		)
-	}
-	return Pre(code).Element().Style(signatureStyle...)
+	return block.Element().Style(signatureStyle...)
 }
 
 // kindLabels name each kind of declaration in its badge.
@@ -101,8 +80,6 @@ var (
 		MlAuto(), FontMono(), TextXs(), TextColor(TokenInkFaint), NoUnderline(), Hover(TextColor(TokenPaletteInk), Underline()),
 	}
 	signatureStyle = []ApplyProp{
-		M(0), Mt(3), Px(4), Py(3), RoundedLg(), BgColor(TokenSurfaceSoft), Border(), BorderColor(TokenEdgeFaint),
-		FontMono(), TextSm(), Leading(6), TextColor(TokenInkSoft), WhitespacePreWrap(), WrapBreakWord(),
+		M(0), Mt(3), Px(4), Py(3), RoundedLg(), Border(), BorderColor(TokenEdgeFaint), FontMono(), TextSm(), Leading(6),
 	}
-	signatureNameStyle = []ApplyProp{FontSemibold(), TextColor(TokenPaletteInk)}
 )

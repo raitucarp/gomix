@@ -4,6 +4,7 @@ package reference
 
 import (
 	gomix "github.com/raitucarp/gomix"
+	highlight "github.com/raitucarp/gomix/addons/highlight"
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
@@ -54,7 +55,7 @@ import (
 	grid "github.com/raitucarp/gomix/components/grid"
 	group "github.com/raitucarp/gomix/components/group"
 	heading "github.com/raitucarp/gomix/components/heading"
-	highlight "github.com/raitucarp/gomix/components/highlight"
+	componentshighlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
 	hstack "github.com/raitucarp/gomix/components/hstack"
 	icon "github.com/raitucarp/gomix/components/icon"
@@ -158,6 +159,10 @@ type (
 	RobotsRule                                    = gomix.RobotsRule
 	Route[Address any]                            = gomix.Route[Address]
 	Scope                                         = gomix.Scope
+	HighlightCodeComponent                        = highlight.CodeComponent
+	HighlightLanguage                             = highlight.Language
+	HighlightOption                               = highlight.Option
+	HighlightStyleName                            = highlight.StyleName
 	Comp                                          = components.Comp
 	EachComponent[Item any]                       = components.EachComponent[Item]
 	IsComponent                                   = components.IsComponent
@@ -413,8 +418,8 @@ type (
 	HeadingRootComponent                          = heading.RootComponent
 	HeadingSize                                   = heading.Size
 	HeadingWeight                                 = heading.Weight
-	HighlightRootComponent                        = highlight.RootComponent
-	HighlightVariant                              = highlight.Variant
+	HighlightRootComponent                        = componentshighlight.RootComponent
+	HighlightVariant                              = componentshighlight.Variant
 	HoverCardArrowComponent                       = hover_card.ArrowComponent
 	HoverCardContentComponent                     = hover_card.ContentComponent
 	HoverCardRootComponent                        = hover_card.RootComponent
@@ -831,6 +836,97 @@ const (
 	SSEScope                                        = gomix.SSEScope
 	SocketScope                                     = gomix.SocketScope
 	WebScope                                        = gomix.WebScope
+	HighlightAddonName                              = highlight.AddonName
+	HighlightLanguageCss                            = highlight.LanguageCss
+	HighlightLanguageDiff                           = highlight.LanguageDiff
+	HighlightLanguageDockerfile                     = highlight.LanguageDockerfile
+	HighlightLanguageGo                             = highlight.LanguageGo
+	HighlightLanguageGraphQL                        = highlight.LanguageGraphQL
+	HighlightLanguageHtml                           = highlight.LanguageHtml
+	HighlightLanguageJavaScript                     = highlight.LanguageJavaScript
+	HighlightLanguageJson                           = highlight.LanguageJson
+	HighlightLanguageMarkdown                       = highlight.LanguageMarkdown
+	HighlightLanguagePlainText                      = highlight.LanguagePlainText
+	HighlightLanguagePowerShell                     = highlight.LanguagePowerShell
+	HighlightLanguageShell                          = highlight.LanguageShell
+	HighlightLanguageSql                            = highlight.LanguageSql
+	HighlightLanguageToml                           = highlight.LanguageToml
+	HighlightLanguageTypeScript                     = highlight.LanguageTypeScript
+	HighlightLanguageYaml                           = highlight.LanguageYaml
+	HighlightStyleABAP                              = highlight.StyleABAP
+	HighlightStyleAlgol                             = highlight.StyleAlgol
+	HighlightStyleAlgolNu                           = highlight.StyleAlgolNu
+	HighlightStyleArduino                           = highlight.StyleArduino
+	HighlightStyleAshen                             = highlight.StyleAshen
+	HighlightStyleAuraThemeDark                     = highlight.StyleAuraThemeDark
+	HighlightStyleAuraThemeDarkSoft                 = highlight.StyleAuraThemeDarkSoft
+	HighlightStyleAutumn                            = highlight.StyleAutumn
+	HighlightStyleAverage                           = highlight.StyleAverage
+	HighlightStyleBase16Snazzy                      = highlight.StyleBase16Snazzy
+	HighlightStyleBlackAndWhite                     = highlight.StyleBlackAndWhite
+	HighlightStyleBorland                           = highlight.StyleBorland
+	HighlightStyleCatppuccinFrappe                  = highlight.StyleCatppuccinFrappe
+	HighlightStyleCatppuccinLatte                   = highlight.StyleCatppuccinLatte
+	HighlightStyleCatppuccinMacchiato               = highlight.StyleCatppuccinMacchiato
+	HighlightStyleCatppuccinMocha                   = highlight.StyleCatppuccinMocha
+	HighlightStyleColorful                          = highlight.StyleColorful
+	HighlightStyleDarcula                           = highlight.StyleDarcula
+	HighlightStyleDoomOne                           = highlight.StyleDoomOne
+	HighlightStyleDoomOne2                          = highlight.StyleDoomOne2
+	HighlightStyleDracula                           = highlight.StyleDracula
+	HighlightStyleEmacs                             = highlight.StyleEmacs
+	HighlightStyleEvergarden                        = highlight.StyleEvergarden
+	HighlightStyleFriendly                          = highlight.StyleFriendly
+	HighlightStyleFruity                            = highlight.StyleFruity
+	HighlightStyleGitHub                            = highlight.StyleGitHub
+	HighlightStyleGitHubDark                        = highlight.StyleGitHubDark
+	HighlightStyleGruvbox                           = highlight.StyleGruvbox
+	HighlightStyleGruvboxLight                      = highlight.StyleGruvboxLight
+	HighlightStyleHighContrast                      = highlight.StyleHighContrast
+	HighlightStyleHighContrastDark                  = highlight.StyleHighContrastDark
+	HighlightStyleIgor                              = highlight.StyleIgor
+	HighlightStyleKanagawaDragon                    = highlight.StyleKanagawaDragon
+	HighlightStyleKanagawaLotus                     = highlight.StyleKanagawaLotus
+	HighlightStyleKanagawaWave                      = highlight.StyleKanagawaWave
+	HighlightStyleLovelace                          = highlight.StyleLovelace
+	HighlightStyleManni                             = highlight.StyleManni
+	HighlightStyleModusOperandi                     = highlight.StyleModusOperandi
+	HighlightStyleModusVivendi                      = highlight.StyleModusVivendi
+	HighlightStyleMonokai                           = highlight.StyleMonokai
+	HighlightStyleMonokaiLight                      = highlight.StyleMonokaiLight
+	HighlightStyleMurphy                            = highlight.StyleMurphy
+	HighlightStyleNative                            = highlight.StyleNative
+	HighlightStyleNord                              = highlight.StyleNord
+	HighlightStyleNordic                            = highlight.StyleNordic
+	HighlightStyleOneDark                           = highlight.StyleOneDark
+	HighlightStyleOnesEnterprise                    = highlight.StyleOnesEnterprise
+	HighlightStyleParaisoDark                       = highlight.StyleParaisoDark
+	HighlightStyleParaisoLight                      = highlight.StyleParaisoLight
+	HighlightStylePastie                            = highlight.StylePastie
+	HighlightStylePerldoc                           = highlight.StylePerldoc
+	HighlightStylePygments                          = highlight.StylePygments
+	HighlightStyleRPGLE                             = highlight.StyleRPGLE
+	HighlightStyleRRT                               = highlight.StyleRRT
+	HighlightStyleRainbowDash                       = highlight.StyleRainbowDash
+	HighlightStyleRosePine                          = highlight.StyleRosePine
+	HighlightStyleRosePineDawn                      = highlight.StyleRosePineDawn
+	HighlightStyleRosePineMoon                      = highlight.StyleRosePineMoon
+	HighlightStyleSolarizedDark                     = highlight.StyleSolarizedDark
+	HighlightStyleSolarizedDark256                  = highlight.StyleSolarizedDark256
+	HighlightStyleSolarizedLight                    = highlight.StyleSolarizedLight
+	HighlightStyleSwapoff                           = highlight.StyleSwapoff
+	HighlightStyleTango                             = highlight.StyleTango
+	HighlightStyleTokyoNightDay                     = highlight.StyleTokyoNightDay
+	HighlightStyleTokyoNightMoon                    = highlight.StyleTokyoNightMoon
+	HighlightStyleTokyoNightNight                   = highlight.StyleTokyoNightNight
+	HighlightStyleTokyoNightStorm                   = highlight.StyleTokyoNightStorm
+	HighlightStyleTrac                              = highlight.StyleTrac
+	HighlightStyleVim                               = highlight.StyleVim
+	HighlightStyleVisualStudio                      = highlight.StyleVisualStudio
+	HighlightStyleVulcan                            = highlight.StyleVulcan
+	HighlightStyleWitchhazel                        = highlight.StyleWitchhazel
+	HighlightStyleXcode                             = highlight.StyleXcode
+	HighlightStyleXcodeDark                         = highlight.StyleXcodeDark
 	LayerOrder                                      = components.LayerOrder
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
@@ -1423,10 +1519,10 @@ const (
 	HeadingWeightMedium                             = heading.WeightMedium
 	HeadingWeightNormal                             = heading.WeightNormal
 	HeadingWeightSemibold                           = heading.WeightSemibold
-	HighlightPlain                                  = highlight.Plain
-	HighlightSolid                                  = highlight.Solid
-	HighlightSubtle                                 = highlight.Subtle
-	HighlightTextOnly                               = highlight.TextOnly
+	HighlightPlain                                  = componentshighlight.Plain
+	HighlightSolid                                  = componentshighlight.Solid
+	HighlightSubtle                                 = componentshighlight.Subtle
+	HighlightTextOnly                               = componentshighlight.TextOnly
 	HoverCardSizeExtraSmall                         = hover_card.SizeExtraSmall
 	HoverCardSizeLarge                              = hover_card.SizeLarge
 	HoverCardSizeLg                                 = hover_card.SizeLg
@@ -2779,6 +2875,14 @@ var (
 	TitleTemplate                     = gomix.TitleTemplate
 	Web                               = gomix.Web
 	WebAddons                         = gomix.WebAddons
+	HighlightAddon                    = highlight.Addon
+	HighlightBoth                     = highlight.Both
+	HighlightCode                     = highlight.Code
+	HighlightDark                     = highlight.Dark
+	HighlightLight                    = highlight.Light
+	HighlightLineNumbers              = highlight.LineNumbers
+	HighlightTabSize                  = highlight.TabSize
+	HighlightTransparentBackground    = highlight.TransparentBackground
 	AppendToPage                      = components.AppendToPage
 	ApplyLayout                       = components.ApplyLayout
 	Component                         = components.Component
@@ -2948,7 +3052,7 @@ var (
 	GridItem                          = grid.Item
 	Group                             = group.Root
 	Heading                           = heading.Root
-	Highlight                         = highlight.Root
+	Highlight                         = componentshighlight.Root
 	HoverCard                         = hover_card.Root
 	HoverCardArrow                    = hover_card.Arrow
 	HoverCardContent                  = hover_card.Content
