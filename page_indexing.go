@@ -17,8 +17,8 @@ func PageNoIndex() AppParam {
 
 // PageModified is when a page last changed in a way that matters to a
 // reader. The sitemap gives it to search engines, which trust it only
-// while it is true, and link previews read the page as an article. Give
-// it to PageAt.
+// while it is true, and link previews read the page as an article, unless
+// it is the home page, which stands for the site. Give it to PageAt.
 func PageModified(modified time.Time) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return PageScope, func(params ...any) {
