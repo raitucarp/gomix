@@ -7,13 +7,17 @@ func TestIllustrationOfBorrowsFromTheParent(t *testing.T) {
 	if len(illustrations.Tiles) == 0 {
 		t.Fatal("public/illustrations/index.json has no tiles")
 	}
-	own, found := illustrationOf("/reference/")
+	reference, found := illustrationOf("/reference/")
 	if !found {
 		t.Fatal("the reference page has no picture")
 	}
-	borrowed, found := illustrationOf("/reference/gomix/element")
+	own, found := illustrationOf("/reference/gomix/element")
+	if !found || own == reference {
+		t.Fatalf("a package page shows %v, want a picture of its own", own)
+	}
+	borrowed, found := illustrationOf("/reference/gomix/element/no-such-page")
 	if !found || borrowed != own {
-		t.Errorf("a package page shows %v, want the reference picture %v", borrowed, own)
+		t.Errorf("a page below a package shows %v, want the package's picture %v", borrowed, own)
 	}
 	if _, found := illustrationOf("/"); !found {
 		t.Error("the home page has no picture")
