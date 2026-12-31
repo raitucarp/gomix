@@ -5,7 +5,7 @@ package site
 // dark scheme. Each part of the site's chrome keeps its styles in its own
 // file.
 var (
-	headlineStyle   = []ApplyProp{Text4xl(), FontExtraBold(), TrackingTight(), Mb(3), TextBalance()}
+	headlineStyle   = []ApplyProp{Text4xl(), FontExtraBold(), TrackingTight(), Mb(3), TextBalance(), WrapAnywhere()}
 	leadStyle       = []ApplyProp{TextXl(), TextColor(TokenInkSoft), Leading(8), Mb(10), TextPretty()}
 	subheadingStyle = []ApplyProp{Text2xl(), FontBold(), TrackingTight(), Mt(14), Mb(4), ScrollMt(24)}
 	minorStyle      = []ApplyProp{TextLg(), FontSemibold(), Mt(8), Mb(3), ScrollMt(24)}

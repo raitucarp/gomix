@@ -15,5 +15,5 @@ func ElementTable(columns []string, rows ...[]IsElement) *HtmlElement {
 		}
 		body.Children(line)
 	}
-	return Div(Table(THead(head), body).Element().Style(tableStyle...)).Element().Style(OverflowXAuto(), OverflowYHidden())
+	return scrollingTable(Table(THead(head), body).Element().Style(tableStyle...))
 }

@@ -1,6 +1,7 @@
 package site
 
-// DataTable shows rows of text under column headings.
+// DataTable shows rows of text under column headings. A table wider
+// than the page scrolls on its own, so the page does not.
 func DataTable(columns []string, rows ...[]string) *HtmlElement {
 	head := Tr().Element()
 	for _, column := range columns {
@@ -14,5 +15,11 @@ func DataTable(columns []string, rows ...[]string) *HtmlElement {
 		}
 		body.Children(line)
 	}
-	return Table(THead(head), body).Element().Style(tableStyle...)
+	return scrollingTable(Table(THead(head), body).Element().Style(tableStyle...))
+}
+
+// scrollingTable puts table in a box that scrolls sideways when the
+// table is wider than the page, as on a phone.
+func scrollingTable(table *HtmlElement) *HtmlElement {
+	return Div(table).Element().Style(OverflowXAuto(), OverflowYHidden())
 }
