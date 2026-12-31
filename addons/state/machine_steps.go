@@ -13,7 +13,7 @@ func (machine *MachineValue[Status]) steps(each fromTransition[Status]) []hypers
 	var steps []hyperscript.Command
 	steps = append(steps, machine.leavingState(each.from)...)
 	steps = append(steps, each.transition.actions...)
-	now, shown := machine.enteringState(target)
+	now, shown := machine.enteringState(target, each.transition.history)
 	steps = append(steps, now...)
 	return append(steps, afterShown(shown)...)
 }
@@ -29,9 +29,9 @@ func (machine *MachineValue[Status]) leavingState(state Status) []hyperscript.Co
 }
 
 // enteringState moves the machine to state and starts its timers and the
-// machines nested in it: what runs at once, and what runs once the page
-// shows it.
-func (machine *MachineValue[Status]) enteringState(state Status) (now []hyperscript.Command, shown []hyperscript.Command) {
+// machines nested in it, afresh or resuming them: what runs at once, and
+// what runs once the page shows it.
+func (machine *MachineValue[Status]) enteringState(state Status, resuming history) (now []hyperscript.Command, shown []hyperscript.Command) {
 	if machine.timed() {
 		// Each entry is counted, so a timer started by an earlier entry
 		// into a state knows it is out of date.
@@ -41,15 +41,54 @@ func (machine *MachineValue[Status]) enteringState(state Status) (now []hyperscr
 	now = append(now, machine.startTimers(state)...)
 	shown = append(shown, machine.entering[state]...)
 	for _, nested := range machine.regions[state] {
-		nestedNow, nestedShown := nested.entered()
+		nestedNow, nestedShown := nested.entered(resuming)
 		now = append(now, nestedNow...)
 		shown = append(shown, nestedShown...)
 	}
 	return now, shown
 }
 
-func (machine *MachineValue[Status]) entered() (now []hyperscript.Command, shown []hyperscript.Command) {
-	return machine.enteringState(machine.choice.initial)
+func (machine *MachineValue[Status]) entered(resuming history) (now []hyperscript.Command, shown []hyperscript.Command) {
+	initial := machine.choice.initial
+	if resuming == historyNone || !machine.remembers() {
+		return machine.enteringState(initial, historyNone)
+	}
+	inner := historyNone
+	if resuming == historyDeep {
+		inner = historyDeep
+	}
+	// The state it was left in is known only on the page, so each state
+	// it could be in is a branch, and a machine never left starts in its
+	// first state.
+	var resume, show *hyperscript.IfCommand
+	add := func(chain **hyperscript.IfCommand, test hyperscript.Expression, commands []hyperscript.Command) {
+		if *chain == nil {
+			*chain = hyperscript.If(test, commands...)
+		} else {
+			(*chain).ElseIf(test, commands...)
+		}
+	}
+	var initialNow []hyperscript.Command
+	for _, state := range machine.states {
+		stateNow, stateShown := machine.enteringState(state, inner)
+		if state == initial {
+			initialNow = stateNow
+		} else {
+			add(&resume, machine.left.Value().Equals(hyperscript.Json(state)), stateNow)
+		}
+		if len(stateShown) > 0 {
+			add(&show, machine.inState(state), stateShown)
+		}
+	}
+	if resume == nil {
+		now = initialNow
+	} else {
+		now = []hyperscript.Command{resume.Else(initialNow...)}
+	}
+	if show != nil {
+		shown = []hyperscript.Command{show}
+	}
+	return now, shown
 }
 
 func (machine *MachineValue[Status]) exiting() []hyperscript.Command {
@@ -71,6 +110,9 @@ func (machine *MachineValue[Status]) exiting() []hyperscript.Command {
 	}
 	if machine.timed() {
 		commands = append(commands, machine.entries.Add(1))
+	}
+	if machine.remembers() {
+		commands = append(commands, machine.left.set(machine.choice))
 	}
 	return append(commands, machine.choice.unset())
 }

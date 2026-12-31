@@ -14,6 +14,7 @@ type MachineTransition[Status comparable] struct {
 	target  Status
 	guard   hyperscript.Expression
 	actions []hyperscript.Command
+	history history
 }
 
 // machineTimer is the wait of a transition made with TransitionAfter, and
@@ -58,3 +59,31 @@ func (transition MachineTransition[Status]) Then(commands ...hyperscript.Command
 	transition.actions = append(append([]hyperscript.Command{}, transition.actions...), commands...)
 	return transition
 }
+
+// Resuming enters the target as it was left: each machine nested in it
+// goes back to the state it was in when the target was last left, rather
+// than its first state, as a history state does in statecharts. Their own
+// nested machines start afresh; ResumingAll resumes them too. A machine
+// that has not yet been left starts in its first state.
+func (transition MachineTransition[Status]) Resuming() MachineTransition[Status] {
+	transition.history = historyShallow
+	return transition
+}
+
+// ResumingAll enters the target as it was left, at every depth: each
+// machine nested in it, and each nested in those, goes back to the state
+// it was in, as a deep history state does in statecharts.
+func (transition MachineTransition[Status]) ResumingAll() MachineTransition[Status] {
+	transition.history = historyDeep
+	return transition
+}
+
+// history is how a transition enters the machines nested in its target:
+// afresh, resuming their own states, or resuming every depth.
+type history int
+
+const (
+	historyNone history = iota
+	historyShallow
+	historyDeep
+)

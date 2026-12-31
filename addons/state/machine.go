@@ -20,9 +20,12 @@ type MachineValue[Status comparable] struct {
 	// states are the states the machine was told of, in the order it was
 	// told, so what it writes for them comes out the same each time.
 	states []Status
-	// activeAtStart, given when the machine is nested in another's state,
-	// says whether that state is where the page starts.
-	activeAtStart func() bool
+	// link, given when the machine is nested in another's state, is what
+	// it knows of that state.
+	link *nesting
+	// left is the state the machine was last left in, for a transition
+	// that resumes it.
+	left *ChoiceValue[Status]
 }
 
 // fromTransition is a transition and the state it leaves.
@@ -42,7 +45,9 @@ func Machine[Status comparable](initial Status) *MachineValue[Status] {
 		entering: map[Status][]hyperscript.Command{},
 		leaving:  map[Status][]hyperscript.Command{},
 		regions:  map[Status][]Runner{},
+		left:     Choice(initial),
 	}
+	machine.left.unsetAtStart = func() bool { return true }
 	machine.note(initial)
 	return machine
 }
