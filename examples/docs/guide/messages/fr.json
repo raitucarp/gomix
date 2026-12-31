@@ -1,0 +1,7 @@
+{
+  "Greeting": "Bonjour, {name}",
+  "LoavesInBasket": {
+    "one": "{count:number} pain dans le panier",
+    "other": "{count:number} pains dans le panier"
+  }
+}

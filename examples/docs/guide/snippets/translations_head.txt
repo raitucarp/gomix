@@ -1,0 +1,6 @@
+<html lang=id>
+<link rel=canonical href=https://bakery.example/id/rye/>
+<link rel=alternate hreflang=en href=https://bakery.example/rye/>
+<link rel=alternate hreflang=id href=https://bakery.example/id/rye/>
+<link rel=alternate hreflang=ar href=https://bakery.example/ar/rye/>
+<link rel=alternate hreflang=x-default href=https://bakery.example/rye/>

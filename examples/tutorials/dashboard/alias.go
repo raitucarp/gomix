@@ -2796,6 +2796,7 @@ var (
 	PictureJpeg                    = gomix.PictureJpeg
 	PicturePng                     = gomix.PicturePng
 	Port                           = gomix.Port
+	RegisterAddressAttribute       = gomix.RegisterAddressAttribute
 	ResetStylesheets               = gomix.ResetStylesheets
 	Rest                           = gomix.Rest
 	Robots                         = gomix.Robots
@@ -2805,6 +2806,7 @@ var (
 	Scripts                        = gomix.Scripts
 	ScriptsDefer                   = gomix.ScriptsDefer
 	SiteAddress                    = gomix.SiteAddress
+	SiteLanguages                  = gomix.SiteLanguages
 	Sitemap                        = gomix.Sitemap
 	SocialImage                    = gomix.SocialImage
 	Static                         = gomix.Static
@@ -3335,6 +3337,8 @@ var (
 	Title                          = element.Title
 	Tr                             = element.Tr
 	Track                          = element.Track
+	TranslateNode                  = element.TranslateNode
+	Translation                    = element.Translation
 	U                              = element.U
 	Ul                             = element.Ul
 	Var                            = element.Var

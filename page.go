@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/schema"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
@@ -66,6 +67,10 @@ type Page struct {
 	modified    time.Time
 	// structuredData describes the page for search engines.
 	structuredData []schema.Thing
+	// languages are the site's; language is the one this request's path
+	// asks for.
+	languages []i18n.Language
+	language  i18n.Language
 
 	flattened bool
 	request   *http.Request
@@ -109,6 +114,7 @@ func (page *Page) forRequest(w http.ResponseWriter, req *http.Request) *Page {
 	p := *page
 	p.request = req
 	p.response = w
+	p.language = languageOf(req.URL.Path, page.languages)
 	p.params = make(map[string]any, len(page.params))
 	for key, value := range page.params {
 		p.params[key] = value
@@ -186,7 +192,7 @@ func (page *Page) Response() http.ResponseWriter {
 }
 
 func (page *Page) write() {
-	body := page.Render("en")
+	body := page.Render(element.LanguageCode(page.Language()))
 
 	page.response.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if page.kind == pageNotFound {
@@ -247,6 +253,8 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		appliedLayout := pageLayout(page)
 		theLayout = components.ApplyLayout(theLayout, appliedLayout)
 	}
+	language := i18n.Language(lang)
+	translate(theLayout.Element().GetNode(), language, page.languages)
 
 	head := []element.IsHeadElement{
 		element.Meta().CharSet("UTF-8"),
@@ -286,14 +294,16 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		}
 	}
 
-	layout := components.Component(
-		element.Html(
-			element.Head(head...),
-			element.Body(
-				theLayout,
-			),
-		).Lang(lang),
-	)
+	document := element.Html(
+		element.Head(head...),
+		element.Body(
+			theLayout,
+		),
+	).Lang(lang)
+	if language.Direction() == i18n.RightToLeft {
+		document.Element().Dir(element.DirectionRtl)
+	}
+	layout := components.Component(document)
 
 	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))
 }

@@ -1,0 +1,4 @@
+// Package shop sells bread.
+package shop
+
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix messages

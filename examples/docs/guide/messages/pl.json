@@ -1,0 +1,9 @@
+{
+  "Greeting": "Dzień dobry, {name}",
+  "LoavesInBasket": {
+    "one": "{count:number} bochenek w koszyku",
+    "few": "{count:number} bochenki w koszyku",
+    "many": "{count:number} bochenków w koszyku",
+    "other": "{count:number} bochenka w koszyku"
+  }
+}

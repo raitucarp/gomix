@@ -1,0 +1,7 @@
+{
+  "Greeting": "Good morning, {name}",
+  "LoavesInBasket": {
+    "one": "{count:number} loaf in the basket",
+    "other": "{count:number} loaves in the basket"
+  }
+}

@@ -20,9 +20,9 @@ type elementBuilder struct {
 }
 
 // skippedConstructors make no element of their own kind: they wrap an
-// element or a node, or parse markup into an element another constructor
-// also makes.
-var skippedConstructors = map[string]bool{"Element": true, "CreateElementByNode": true, "SvgString": true}
+// element, a node or a phrase, or parse markup into an element another
+// constructor also makes.
+var skippedConstructors = map[string]bool{"Element": true, "CreateElementByNode": true, "SvgString": true, "Translation": true}
 
 // loadElementBuilders reads the element package's constructors and the
 // names aliasFile gives them, so the element pages can make each element

@@ -1,0 +1,18 @@
+messages/en.json
+{
+  "Close": "Close",
+  "PageOf": "Page {page:number} of {total:number}",
+  "Greeting": "Good morning, {name}",
+  "FilesChosen": {
+    "one": "{count:number} file chosen",
+    "other": "{count:number} files chosen"
+  }
+}
+
+messages/id.json
+{
+  "Close": "Tutup",
+  "PageOf": "Halaman {page:number} dari {total:number}",
+  "Greeting": "Selamat pagi, {name}",
+  "FilesChosen": {"other": "{count:number} berkas dipilih"}
+}

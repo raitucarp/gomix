@@ -1,0 +1,5 @@
+Nav(
+	Span(Translation(Messages.PageOf(2, 9))),
+	Button(Translation(Messages.Close())).Element().
+		AriaTranslation("label", Messages.Close()),
+)

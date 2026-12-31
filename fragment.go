@@ -9,6 +9,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 )
 
@@ -22,6 +23,11 @@ type Fragment struct {
 	// staticGenerationPaths are the addresses a static site holds the
 	// fragment at, for a path with variables.
 	staticGenerationPaths []string
+
+	// languages are the site's; language is the one this request's path
+	// asks for.
+	languages []i18n.Language
+	language  i18n.Language
 
 	request  *http.Request
 	response http.ResponseWriter
@@ -45,6 +51,7 @@ func (fragment *Fragment) Render() {
 
 func (fragment *Fragment) markup() string {
 	root := fragment.component(fragment)
+	translate(root.Element().GetNode(), fragment.Language(), fragment.languages)
 	stylesheet := joinNonBlank([]string{
 		components.PageStyles(fragment.theme, root.Element().GetNode()),
 		components.ExtractCSS(root),
@@ -80,6 +87,7 @@ func newFragment(path FragmentPath) *Fragment {
 		f := *fragment
 		f.request = req
 		f.response = w
+		f.language = languageOf(req.URL.Path, fragment.languages)
 		for key, value := range mux.Vars(req) {
 			req.SetPathValue(key, value)
 		}

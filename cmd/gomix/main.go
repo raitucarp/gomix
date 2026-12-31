@@ -4,6 +4,7 @@
 //
 //	gomix alias [flags]       generate alias.go for the current package
 //	gomix shortcuts [flags]   generate a method per value of every option
+//	gomix messages [flags]    generate a method per message of a catalog
 //	gomix generate [packages] run go generate in many packages at once
 //
 // Run it without installing:
@@ -26,6 +27,7 @@ Commands:
 
 	alias       generate alias.go, re-exporting the gomix API into your package
 	shortcuts   generate one method per value of every option of a component
+	messages    generate one method per message of the package's translations
 	generate    run go generate in many packages at once, in dependency order
 
 Run "gomix <command> -h" for a command's flags.
@@ -42,6 +44,8 @@ func main() {
 		runAlias(os.Args[2:])
 	case "shortcuts":
 		runShortcuts(os.Args[2:])
+	case "messages":
+		runMessages(os.Args[2:])
 	case "generate":
 		runGenerate(os.Args[2:])
 	case "-h", "-help", "--help", "help":

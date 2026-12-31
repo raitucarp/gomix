@@ -73,10 +73,11 @@ Flags:
 var inProcess = map[string]func(dir string, args []string, stdout, stderr io.Writer) error{
 	"alias":     aliasCommand,
 	"shortcuts": shortcutsCommand,
+	"messages":  messagesCommand,
 }
 
 // generatePackage returns the Runner for gomix generate. A package whose
-// directives are all gomix alias and gomix shortcuts runs them in this
+// directives are all gomix alias, shortcuts and messages runs them in this
 // process, which saves starting go generate, go run and the tool for each:
 // most of the time a component package takes. Any other package, or any
 // package when go generate flags are given, goes to go generate.

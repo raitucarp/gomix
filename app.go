@@ -244,13 +244,16 @@ func (app *Application) favicon(w http.ResponseWriter, r *http.Request) {
 
 func (app *Application) getMuxRouter() *mux.Router {
 	r := mux.NewRouter()
+	languages := app.siteLanguages()
 
 	for _, page := range app.flattenPages() {
 		switch page.kind {
 		case pageNotFound:
 			r.NotFoundHandler = http.HandlerFunc(page.handler)
 		case pageNormal:
-			r.HandleFunc(string(page.path), page.handler)
+			for _, language := range languages {
+				r.HandleFunc(languagePath(language, languages, string(page.path)), page.handler)
+			}
 		}
 	}
 
@@ -262,7 +265,10 @@ func (app *Application) getMuxRouter() *mux.Router {
 		if fragment.theme == nil {
 			fragment.theme = app.web.theme
 		}
-		r.HandleFunc(string(fragment.path), fragment.handler)
+		fragment.languages = languages
+		for _, language := range languages {
+			r.HandleFunc(languagePath(language, languages, string(fragment.path)), fragment.handler)
+		}
 	}
 
 	app.routeAssets(r)
@@ -296,7 +302,7 @@ func (app *Application) generateSSG() {
 				pathsToGenerate = page.staticGenerationPaths
 			}
 
-			for _, pathStr := range pathsToGenerate {
+			for _, pathStr := range app.everyLanguage(pathsToGenerate) {
 				req := httptest.NewRequest("GET", pathStr, nil)
 				w := httptest.NewRecorder()
 

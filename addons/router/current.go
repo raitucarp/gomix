@@ -1,6 +1,10 @@
 package router
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/raitucarp/gomix"
+)
 
 // Current says on which pages a link is the current one.
 type Current string
@@ -26,5 +30,12 @@ func (navigation *Navigation) Current(current Current) *Navigation {
 // is. Mark it current on such a page as well, for the first load.
 func (navigation *Navigation) CurrentUnder(addresses ...string) *Navigation {
 	navigation.set("data-router-current", string(CurrentSection))
-	return navigation.set("data-router-addresses", strings.Join(addresses, " "))
+	return navigation.set(addressesAttribute, strings.Join(addresses, " "))
 }
+
+// addressesAttribute lists the addresses CurrentUnder follows.
+const addressesAttribute = "data-router-addresses"
+
+// A page in another language follows the same addresses in its own
+// language, as its links go.
+func init() { gomix.RegisterAddressAttribute(addressesAttribute) }
