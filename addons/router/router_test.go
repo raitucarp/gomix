@@ -100,3 +100,22 @@ func TestAddonWritesItsSettings(t *testing.T) {
 	}
 }
 
+// The router merges the next page's icon sprite under the id pages give
+// it, so the icons a swapped page shows keep their drawings.
+func TestRouterKnowsTheIconSprite(t *testing.T) {
+	icon := func() components.IsComponent {
+		drawing := `<svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path><circle cx="12" cy="12" r="10"></circle></svg>`
+		first, _ := element.SvgString(drawing)
+		second, _ := element.SvgString(drawing)
+		return element.Div(first, second)
+	}
+	page := generate(t, icon, router.Addon())
+	sprite := regexp.MustCompile(`<svg id="?([a-z-]+)"? hidden`).FindStringSubmatch(page)
+	if sprite == nil {
+		t.Fatalf("the page has no icon sprite:\n%s", page)
+	}
+	script := page[strings.Index(page, "gomixRouter"):]
+	if !strings.Contains(script, `"`+sprite[1]+`"`) {
+		t.Errorf("the router does not look for the sprite %q", sprite[1])
+	}
+}

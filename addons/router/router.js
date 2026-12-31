@@ -74,6 +74,46 @@
   const scriptsOf = (page) => Array.from(page.head.querySelectorAll("script"), (script) => script.outerHTML).join("\n");
   const sameScripts = (next) => scriptsOf(document) === scriptsOf(next);
 
+  // loadStylesheets adds the stylesheets the next page links and this one
+  // lacks, such as a component's that only the next page renders, and
+  // waits until they load, so the next page never shows unstyled.
+  const loadStylesheets = (next) =>
+    Promise.all(
+      Array.from(next.head.querySelectorAll('link[rel="stylesheet"]'))
+        .filter((link) => !document.head.querySelector(`link[rel="stylesheet"][href="${CSS.escape(link.getAttribute("href"))}"]`))
+        .map((link) => {
+          const fresh = document.importNode(link, true);
+          const loaded = new Promise((resolve) => {
+            fresh.addEventListener("load", resolve);
+            fresh.addEventListener("error", resolve);
+          });
+          document.head.append(fresh);
+          return loaded;
+        }),
+    );
+
+  // adoptIcons adds the icons the next page draws once, in its hidden
+  // sprite, to this page's sprite, so every icon it shows finds its
+  // drawing. An icon's id names its drawing, so one already here is kept.
+  const iconSpriteId = "gomix-icons";
+  const adoptIcons = (next) => {
+    const incoming = next.getElementById(iconSpriteId);
+    if (!incoming) {
+      return;
+    }
+    const sprite = document.getElementById(iconSpriteId);
+    if (!sprite) {
+      document.body.append(document.importNode(incoming, true));
+      return;
+    }
+    const drawings = sprite.querySelector("defs");
+    for (const icon of incoming.querySelectorAll("defs > [id]")) {
+      if (!document.getElementById(icon.id)) {
+        drawings.append(document.importNode(icon, true));
+      }
+    }
+  };
+
   // adoptHead takes the next page's title, description and styles. Class
   // names are hashes of their rules, so the next page's stylesheet styles
   // everything that stays as well as everything that comes in.
@@ -395,9 +435,11 @@
       history.pushState({ gomixRouter: true }, "", finalAddress.href);
     }
     shownAddress = addressOf(finalAddress);
+    await loadStylesheets(next);
     const update = () => {
       closeOverlays();
       adoptHead(next);
+      adoptIcons(next);
       swap(swaps);
       markCurrent();
       nameTransitions(document);
