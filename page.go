@@ -3,11 +3,13 @@ package gomix
 import (
 	"io"
 	"net/http"
+	"time"
 
 	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/schema"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/valyala/fasttemplate"
@@ -53,6 +55,17 @@ type Page struct {
 	// description is the page's meta description; "" falls back to the
 	// app's.
 	description string
+	// plainTitle is the page's title before the title template, for link
+	// previews, which name the site apart.
+	plainTitle string
+	// siteAddress and siteName are the app's SiteAddress and Name.
+	siteAddress string
+	siteName    string
+	socialImage *socialImage
+	noIndex     bool
+	modified    time.Time
+	// structuredData describes the page for search engines.
+	structuredData []schema.Thing
 
 	flattened bool
 	request   *http.Request
@@ -152,6 +165,7 @@ func (page *Page) applyTitle(defaultTitle string, titleTemplate string) {
 	if page.title == "" {
 		page.title = defaultTitle
 	}
+	page.plainTitle = page.title
 
 	if titleTemplate != "" {
 		t := fasttemplate.New(titleTemplate, "{", "}")
@@ -244,6 +258,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	if page.description != "" {
 		head = append(head, element.Meta().Name(element.MetaNameDescription).Content(page.description))
 	}
+	head = append(head, page.searchHead(fasttemplate.New(page.plainTitle, "{", "}").ExecuteString(page.params))...)
 	for _, entry := range page.headElements {
 		// Pages share the app's head elements: each renders its own copy.
 		head = append(head, headCopy{entry.Element().Clone()})
