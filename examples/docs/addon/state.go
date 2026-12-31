@@ -66,6 +66,20 @@ func statePage() IsComponent {
 		Example("A timetable on request", stateTimetable),
 		Paragraph("The timetable is not on the page until it is asked for, and leaves when it is closed. The children wait in an inert template element; hyperscript starts any script among them as they come back."),
 
+		Subheading("State machines"),
+		Paragraph("Some components may only move between a few states, in a set order: a booking is chosen, then confirmed, then booked; a dialog is open or closed, never both. StateMachine keeps such a component's state as a value that changes only through the transitions its design allows, in the words of statecharts."),
+		Bullets(
+			"The states are a Go type, such as string constants, and StateMachine starts in one of them.",
+			"From gives a state its transitions, each made with StateTransition from an event to the state it goes to. The target has the machine's own type, so a transition to a state of another machine does not compile.",
+			"When takes a transition only while a test holds. Of a state's transitions for one event, the first whose When holds is taken, so a last one without When catches the rest. An event the current state has no transition for is ignored.",
+			"Then runs commands as a transition is taken, Leaving as a state is left, and Entering as one is entered, in that order. Entering waits until the page shows the new state, so it can focus what the state shows. It does not run as the machine starts, so a page does not move focus as it loads.",
+			"Send sends an event from inside the component the machine runs on.",
+		),
+		CodeListing(stateMachineSnippet),
+		Paragraph("Runs puts the machine on a component, which holds its state and keeps data-state equal to it, written by the server as it starts. Styles styles the component in a state, and StylesInside an element inside it. Read the state with Is, Cases and Shows, as a choice is read."),
+		Example("A booking", stateBooking),
+		Paragraph("There are two seats. Book one, then another, and the count falls to none; book again and the same Confirm puts you on the waiting list, because the transition to booked is tried first and only holds while a seat is left. Start again runs its Then, which puts the seats back. Each state's Entering moves focus to the button of the step it shows, so a keyboard reader goes on from where the step appears, and the steps are a polite live region screen readers follow."),
+
 		Subheading("A store for the whole page"),
 		Paragraph("AcrossPage puts a value in a store the whole page shares, rather than on the component that holds it. The router keeps the page as it swaps what changes, so the store keeps its values from page to page."),
 		Paragraph("The corner shop is two pages with a cart. Add something on one page, go to the other, and the cart still holds it."),
