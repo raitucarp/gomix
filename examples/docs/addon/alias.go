@@ -285,6 +285,7 @@ type (
 	MotionHover                         = motion.Hover
 	MotionTextEffect                    = motion.TextEffect
 	RouterCurrent                       = router.Current
+	RouterDeferredContent               = router.DeferredContent
 	RouterNavigation                    = router.Navigation
 	RouterOption                        = router.Option
 	RouterPreload                       = router.Preload
@@ -1138,6 +1139,7 @@ const (
 	HtmxClick                                       = htmx.Click
 	HtmxDoubleClick                                 = htmx.DoubleClick
 	HtmxFocus                                       = htmx.Focus
+	HtmxFocusIn                                     = htmx.FocusIn
 	HtmxInput                                       = htmx.Input
 	HtmxIntersect                                   = htmx.Intersect
 	HtmxKeyDown                                     = htmx.KeyDown
@@ -1171,6 +1173,7 @@ const (
 	HtmxSyncReplace                                 = htmx.SyncReplace
 	HtmxThis                                        = htmx.This
 	HtmxTop                                         = htmx.Top
+	HtmxTouchStart                                  = htmx.TouchStart
 	HtmxVersion                                     = htmx.Version
 	HyperScriptAddonName                            = hyperscript.AddonName
 	HyperScriptAttributeAccept                      = hyperscript.AttributeAccept
@@ -7712,6 +7715,7 @@ var (
 	Router                                     = router.Router
 	RouterAddon                                = router.Addon
 	RouterDefaultPreload                       = router.DefaultPreload
+	RouterDeferred                             = router.Deferred
 	RouterViewTransitions                      = router.ViewTransitions
 	State                                      = state.State
 	StateAddon                                 = state.Addon
@@ -7761,6 +7765,8 @@ var (
 	RegisterPageStyler                         = components.RegisterPageStyler
 	Render                                     = components.Render
 	Repeat                                     = components.Repeat
+	StylesOnly                                 = components.StylesOnly
+	UseUtilityClasses                          = components.UseUtilityClasses
 	Uses                                       = components.Uses
 	When                                       = components.When
 	Accordion                                  = accordion.Root

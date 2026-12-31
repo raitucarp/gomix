@@ -37,6 +37,10 @@ func controlFlow() IsComponent {
 		Paragraph("These choose once, as the page is written. To choose again in the browser, as a value changes, the state addon keeps the same words as its reactions. ShowsWhen and RendersWhen are If: the first hides, keeping focus and typed text, and the second adds and removes. Lists with a list's Each is Each, KeyedBy pairs items as they move, and Empty works as here. Matches with a choice's Cases is Match, with StateCase typed to the choice's options."),
 		CodeListing(controlFlowStateSnippet),
 		Paragraph("The server writes each starting state, so the page reads before any script runs. Under them is the hyperscript addon, whose templates, HyperScriptTemplateIf and HyperScriptTemplateFor, and HyperScriptShow and HyperScriptHide with When, can be used directly."),
+
+		Subheading("Content that comes later"),
+		Paragraph("A part of a page that is slow to make can wait until after the page. The router addon's RouterDeferred loads it from a fragment, shows Pending's content until it arrives and Failed's if it cannot load, as a live region screen readers follow. It loads with the page, on sight or on the reader's intent."),
+		ExternalLink("Read about parts that load later", "/addons/router#parts-that-load-later"),
 		ExternalLink("Read about the hyperscript addon", "/addons/hyperscript"),
 		ExternalLink("Read about the state addon", "/addons/state"),
 	)

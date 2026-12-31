@@ -1,0 +1,11 @@
+const reviewsAddress = "/cafe/reviews/"
+
+Web(
+	RouterAddon(),
+	FragmentAt(reviewsAddress, FragmentComponent(func(*Fragment) IsComponent { return reviews() })),
+)
+
+RouterDeferred(reviewsAddress).
+	Pending(Stack(Repeat(3, func(int) IsComponent { return Skeleton() }))).
+	Failed(Alert(AlertTitle(Text("The reviews could not load."))).StatusError()).
+	OnSight()
