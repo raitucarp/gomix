@@ -910,6 +910,11 @@
     "written": "bind ^gomixDom2 to me"
   },
   {
+    "name": "bind control",
+    "kind": "feature",
+    "written": "bind me to ^gomixDom2"
+  },
+  {
     "name": "declare",
     "kind": "feature",
     "written": "set :gomixElement5 to 0"

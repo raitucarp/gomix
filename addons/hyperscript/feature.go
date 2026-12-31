@@ -94,8 +94,17 @@ func When(watched Expression, commands ...Command) Feature {
 
 // Bind keeps two places equal, both ways: a variable and a control, or two
 // variables. A control's value, checked state or number is chosen for it.
+// As they start, first takes second's value, when second has one.
 func Bind(first Assignable, second Expression) Feature {
 	return feature("bind " + first.HyperscriptExpression() + " to " + operand(second))
+}
+
+// BindControl keeps a form control and a place equal, both ways, as Bind
+// does, but the control takes the place's value as they start, when the
+// place has one: a value read as the page starts, such as one saved in the
+// browser, is not replaced by what the control was written with.
+func BindControl(control Expression, place Assignable) Feature {
+	return feature("bind " + operand(control) + " to " + place.HyperscriptExpression())
 }
 
 // Declare gives an element variable its first value, as the element

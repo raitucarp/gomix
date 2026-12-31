@@ -234,6 +234,7 @@ func cases() []writtenCase {
 		feature("live", Live(Set(Me().Property(PropertyTextContent), count))),
 		feature("when", When(count.Or(total), Log(It()))),
 		feature("bind", Bind(count, Me())),
+		feature("bind control", BindControl(Me(), count)),
 		feature("declare", Declare(mine, Number(0))),
 		feature("javascript", JavaScript("return { ready: true }")),
 		feature("def", double.Def(Return(double.Parameter(0).Times(Number(2)))).Catch(func(thrown Value) []Command { return []Command{Log(thrown)} }).Finally(Log(Words("done")))),
