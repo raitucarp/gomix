@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Pages are dated by git, which needs the whole history.
+          fetch-depth: 0
 
       - uses: actions/setup-go@v5
         with:
