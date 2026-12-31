@@ -108,6 +108,33 @@ func TestRouteGenerate(t *testing.T) {
 	}
 }
 
+// A route types a fragment too: it is served at the route's pattern, reads
+// its address from the request, and a static build writes one file per
+// listed address.
+func TestRouteGenerateFragments(t *testing.T) {
+	directory := t.TempDir()
+	app := newApplication(
+		Static(directory),
+		Web(
+			PageAt("/", PageTitle("Home")),
+			FragmentAt(postRoute.FragmentPath(),
+				FragmentComponent(func(fragment *Fragment) components.IsComponent {
+					address, _ := postRoute.Address(fragment)
+					return components.Component(element.P(element.Text("preview " + address.Slug)))
+				}),
+				postRoute.GenerateFragments(postAddress{Slug: "hello"}, postAddress{Slug: "world", Page: 2}),
+			),
+		),
+	)
+	app.generateSSG()
+	for _, slug := range []string{"hello", "world"} {
+		fragment := readFile(t, filepath.Join(directory, "posts", slug, "index.html"))
+		if !strings.Contains(fragment, "preview "+slug) || strings.Contains(fragment, "<html") {
+			t.Errorf("%s: want the fragment alone, got %s", slug, fragment)
+		}
+	}
+}
+
 // A route whose address does not fit its path fails as it is declared.
 func TestNewRouteRefusesAMismatchedAddress(t *testing.T) {
 	type missing struct{}
