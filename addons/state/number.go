@@ -23,6 +23,14 @@ func (number *NumberValue) AcrossPage() *NumberValue {
 	return number
 }
 
+// SavedInBrowser saves the number in the browser under key, so it is
+// kept between visits and shared by the site's tabs. The server writes the
+// starting number; the page reads the saved one as it starts.
+func (number *NumberValue) SavedInBrowser(key StorageKey) *NumberValue {
+	number.saveInBrowser(key)
+	return number
+}
+
 // Add adds amount to the number.
 func (number *NumberValue) Add(amount float64) hyperscript.Command {
 	return hyperscript.Increment(number).By(hyperscript.Number(amount))

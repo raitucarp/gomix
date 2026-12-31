@@ -23,6 +23,14 @@ func (flag *FlagValue) AcrossPage() *FlagValue {
 	return flag
 }
 
+// SavedInBrowser saves the flag in the browser under key, so it is
+// kept between visits and shared by the site's tabs. The server writes the
+// starting flag; the page reads the saved one as it starts.
+func (flag *FlagValue) SavedInBrowser(key StorageKey) *FlagValue {
+	flag.saveInBrowser(key)
+	return flag
+}
+
 // Toggle turns the flag over.
 func (flag *FlagValue) Toggle() hyperscript.Command { return flag.set(hyperscript.Not(flag)) }
 

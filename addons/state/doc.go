@@ -21,6 +21,14 @@
 //
 //	theme := Text("light").AcrossPage()
 //
+// SavedInBrowser keeps a value in the browser's local storage under a
+// key, so it outlives the visit and the site's tabs share it. The server
+// writes the starting value, the page reads the saved one as it starts,
+// and every change is written back:
+//
+//	const cartKey StorageKey = "cart"
+//	cart := List[Item]().SavedInBrowser(cartKey)
+//
 // # Reactions
 //
 // State takes a component and returns its Reactions, in the way of Motion
