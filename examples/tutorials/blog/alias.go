@@ -141,6 +141,9 @@ type (
 	Fragment                           = gomix.Fragment
 	FragmentParam                      = gomix.FragmentParam
 	FragmentPath                       = gomix.FragmentPath
+	LanguageModelIndexSettings         = gomix.LanguageModelIndexSettings
+	LanguageModelLink                  = gomix.LanguageModelLink
+	LanguageModelSection               = gomix.LanguageModelSection
 	LocationPath                       = gomix.LocationPath
 	Page                               = gomix.Page
 	PageCard                           = gomix.PageCard
@@ -2720,6 +2723,7 @@ var (
 	GeneratedFile                  = gomix.GeneratedFile
 	Head                           = gomix.Head
 	JavaScripts                    = gomix.JavaScripts
+	LanguageModelIndex             = gomix.LanguageModelIndex
 	Layout                         = gomix.Layout
 	Logger                         = gomix.Logger
 	Metadata                       = gomix.Metadata
