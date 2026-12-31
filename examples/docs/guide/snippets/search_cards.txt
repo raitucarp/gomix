@@ -1,0 +1,17 @@
+style := SocialCardStandard()
+PageCards(PageCardSettings{
+	Folder: "/cards/",
+	Width:  style.Width,
+	Height: style.Height,
+	Format: PictureJpeg,
+	Draw: func(page PageCard) ([]byte, error) {
+		return SocialCardJpeg(SocialCardContent{
+			Eyebrow:     "Recipes",
+			Title:       page.Title,
+			Description: page.Description,
+			SiteName:    "Bakery",
+			Address:     "bakery.example",
+			Picture:     loafPicture,
+		}, style)
+	},
+})

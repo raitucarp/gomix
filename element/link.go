@@ -8,20 +8,22 @@ const (
 	RelAlternate      LinkRelationship = "alternate"
 	RelAppleTouchIcon LinkRelationship = "apple-touch-icon"
 	RelAuthor         LinkRelationship = "author"
-	RelDnsPrefetch    LinkRelationship = "dns-prefetch"
-	RelHelp           LinkRelationship = "help"
-	RelIcon           LinkRelationship = "icon"
-	RelLicense        LinkRelationship = "license"
-	RelManifest       LinkRelationship = "manifest"
-	RelNext           LinkRelationship = "next"
-	RelPingback       LinkRelationship = "pingback"
-	RelPreconnect     LinkRelationship = "preconnect"
-	RelPrefetch       LinkRelationship = "prefetch"
-	RelPreload        LinkRelationship = "preload"
-	RelPrerender      LinkRelationship = "prerender"
-	RelPrev           LinkRelationship = "prev"
-	RelSearch         LinkRelationship = "search"
-	RelStylesheet     LinkRelationship = "stylesheet"
+	// RelCanonical names the one address of a page reached by several.
+	RelCanonical   LinkRelationship = "canonical"
+	RelDnsPrefetch LinkRelationship = "dns-prefetch"
+	RelHelp        LinkRelationship = "help"
+	RelIcon        LinkRelationship = "icon"
+	RelLicense     LinkRelationship = "license"
+	RelManifest    LinkRelationship = "manifest"
+	RelNext        LinkRelationship = "next"
+	RelPingback    LinkRelationship = "pingback"
+	RelPreconnect  LinkRelationship = "preconnect"
+	RelPrefetch    LinkRelationship = "prefetch"
+	RelPreload     LinkRelationship = "preload"
+	RelPrerender   LinkRelationship = "prerender"
+	RelPrev        LinkRelationship = "prev"
+	RelSearch      LinkRelationship = "search"
+	RelStylesheet  LinkRelationship = "stylesheet"
 )
 
 type link struct {
@@ -65,6 +67,13 @@ func (l *link) Sizes(sizes string) *link {
 
 func (l *link) Type(media_type string) *link {
 	l.el.AddAttribute("type", media_type)
+	return l
+}
+
+// Title names what the link leads to, as a feed's name does for a link
+// to it with RelAlternate.
+func (l *link) Title(title string) *link {
+	l.el.AddAttribute("title", title)
 	return l
 }
 func (l *link) InsideHead()           {}

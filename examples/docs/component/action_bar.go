@@ -9,6 +9,7 @@ func init() {
 			Demonstrate("Basic", basicActionBar),
 			Demonstrate("Placements", actionBarPlacements),
 		},
+		Playground: Play(playedActionBar, actionBarFrame),
 		Parts: []AnatomyPart{
 			Anatomy("ActionBar", "div", "Holds the bar and its options."),
 			Anatomy("(positioner)", "div[popover=manual][role=toolbar]", "The popover element fixed to the bottom of the page."),
@@ -56,5 +57,24 @@ func actionBarPlacements() IsComponent {
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarCloseTrigger(),
 		).Selection("end-files").PlacementBottomEnd(),
+	).Gap(2)
+}
+
+// playedActionBar is the action bar of the playground.
+func playedActionBar() *ActionBarRootComponent {
+	return ActionBar("playground-actions",
+		ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
+		ActionBarSeparator(),
+		Button(Text("Share")).Type(ButtonTypeButton),
+		ActionBarCloseTrigger(),
+	).Selection("playground-files")
+}
+
+// actionBarFrame puts the checkboxes the bar counts above it.
+func actionBarFrame(bar *ActionBarRootComponent) IsComponent {
+	return Stack(
+		Checkbox(Text("Check me to show the bar")).Name("playground-files").Value("first"),
+		Checkbox(Text("And me")).Name("playground-files").Value("second"),
+		bar,
 	).Gap(2)
 }

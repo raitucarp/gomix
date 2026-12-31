@@ -1,0 +1,22 @@
+App(
+	Name("Bakery"),
+	Web(
+		// Where the site is published: every page now names its canonical
+		// address and describes itself for link previews.
+		SiteAddress("https://bakery.example"),
+		Description("Bread, baked daily."),
+		// The picture previews show for a page without its own.
+		SocialImage("/card.jpg", 1200, 630, "A loaf on a board"),
+
+		Sitemap(),
+		Robots(RobotsDisallow("/drafts/"), RobotsDisallowFragments()),
+		Feed(FeedSettings{
+			Address: "/feed.xml",
+			Title:   "Bakery news",
+			Entries: news,
+		}),
+
+		PageAt("/", PageTitle("Home"), PageComponent(home)),
+	),
+	serve(*static),
+)

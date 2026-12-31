@@ -1,0 +1,20 @@
+PageAt("/rye",
+	PageTitle("Rye"),
+	PageDescription("Rye bread, step by step."),
+	// When the page last changed for a reader: the sitemap and the
+	// preview give it, so keep it true or leave it out.
+	PageModified(ryeChanged),
+	// Facts about the page in the schema.org vocabulary.
+	PageStructuredData(
+		SchemaBreadcrumbs(
+			SchemaStep("Home", "https://bakery.example/"),
+			SchemaStep("Recipes", "https://bakery.example/recipes/"),
+			SchemaStep("Rye", ""),
+		),
+		SchemaTechArticle{Headline: "Rye", Modified: ryeChanged},
+	),
+	PageComponent(rye),
+)
+
+// A page that repeats another stays out of results and the sitemap.
+PageAt("/rye/print", PageTitle("Rye, to print"), PageNoIndex(), PageComponent(ryePrint))

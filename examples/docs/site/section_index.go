@@ -1,5 +1,8 @@
 package site
 
+// sectionIndexSource is the file of every section's gallery.
+const sectionIndexSource = "site/section_index.go"
+
 // sectionIndex is the first page of a section that has no page of its
 // own there: a gallery of the section's pages.
 func sectionIndex(pages []DocumentationPage, section SiteSection) DocumentationPage {
@@ -7,11 +10,11 @@ func sectionIndex(pages []DocumentationPage, section SiteSection) DocumentationP
 		Section:    section,
 		Title:      section.Title,
 		Summary:    section.Summary,
-		SourceFile: "site/section_index.go",
+		SourceFile: sectionIndexSource,
 		Content: func() IsComponent {
 			var cards []IsComponent
 			for _, page := range pagesIn(pages, section) {
-				cards = append(cards, GalleryCard(page.Title, page.Summary, page.Path(), sectionIcon(section), sectionBlend(section)))
+				cards = append(cards, SectionGalleryCard(section, page.Title, page.Summary, page.Path()))
 			}
 			return Content(
 				Headline(section.Title),

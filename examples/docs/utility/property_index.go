@@ -1,24 +1,24 @@
 package utility
 
-// propertyIndex links to every property's page, under its group.
-func propertyIndex() *HtmlElement {
+// propertyIndex is a gallery of the property pages for each group of
+// utilities, a card for each property with its picture and what it does.
+func propertyIndex() IsElement {
 	groups := []IsElement{}
 	for _, category := range utilityCategories {
-		links := []IsElement{}
+		cards := []IsComponent{}
 		for _, family := range category.Families {
-			links = append(links, Li(A(Text(propertyTitle(family.Property))).Href("/styles/"+propertySlug(family.Property))).Element().Style(indexLinkStyle...))
+			address := LocationPath("/styles/" + propertySlug(family.Property))
+			cards = append(cards, SectionGalleryCard(Styles, propertyTitle(family.Property), propertyDescriptions[family.Property], address))
 		}
-		groups = append(groups, Div(
+		groups = append(groups, Section(
 			H3(Text(category.Title)).Element().Style(indexGroupTitleStyle...),
-			Ul(links...).Element().Style(indexListStyle...),
-		).Element())
+			Gallery(cards...),
+		).Element().Style(indexGroupStyle...))
 	}
-	return Div(groups...).Element().Style(indexStyle...)
+	return Div(groups...).Element()
 }
 
 var (
-	indexStyle           = []ApplyProp{CssGrid(), GridCols(1), Md(GridCols(2)), Lg(GridCols(3)), Gap(6), Mb(8)}
-	indexGroupTitleStyle = []ApplyProp{TextSm(), FontSemibold(), TextColor(TokenInk), Mb(2)}
-	indexListStyle       = []ApplyProp{CssFlex(), FlexCol(), Gap(1)}
-	indexLinkStyle       = []ApplyProp{TextSm(), FontMono(), TextColor(TokenPaletteInk), Hover(Underline())}
+	indexGroupStyle      = []ApplyProp{Mb(10)}
+	indexGroupTitleStyle = []ApplyProp{TextLg(), FontSemibold(), TextColor(TokenInk), Mb(4)}
 )

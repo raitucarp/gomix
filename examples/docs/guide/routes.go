@@ -39,6 +39,10 @@ func typedRoutes() IsComponent {
 		CodeListing(routesGenerateSnippet),
 		ExternalLink("See it in the blog tutorial", "/tutorials/blog"),
 
+		Subheading("Fragments"),
+		Paragraph("A route types a fragment's address as well. FragmentPath gives FragmentAt the route's pattern, Address reads the address from the fragment's request, and GenerateFragments lists the fragments a static build writes, as Generate does for pages."),
+		CodeListing(routesFragmentsSnippet),
+
 		Subheading("What an address can hold"),
 		Bullets(
 			"Strings, bools and numbers of every size.",

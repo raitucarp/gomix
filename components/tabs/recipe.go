@@ -82,6 +82,13 @@ var recipe = NewRecipe("tabs",
 		),
 	),
 
+	// After the looks, so its tabs stay off the list's bottom line in
+	// every one of them.
+	RecipeVariant(keyScrollable, "true",
+		PartStyle(partList, MaxWFull(), OverflowXAuto(), OverflowYHidden(), ScrollbarNone()),
+		PartStyle(partTrigger, MbBy(Number(0))),
+	),
+
 	RecipeVariant(KeySize, string(SizeSm),
 		PartStyle(partTrigger, H(8), Px(3), TextSm()),
 	),

@@ -78,11 +78,7 @@ func (route *Route[Address]) Link(address Address, children ...element.IsElement
 // each address. A static file has no query string, so only the path of
 // each address counts.
 func (route *Route[Address]) Generate(addresses ...Address) AppParam {
-	paths := make([]string, len(addresses))
-	for index, address := range addresses {
-		paths[index] = route.pathOf(address)
-	}
-	return StaticGenerationPath(paths...)
+	return StaticGenerationPath(route.paths(addresses)...)
 }
 
 // requested is what a route reads an address from: a page or a fragment,

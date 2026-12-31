@@ -1,0 +1,4 @@
+# Dates from git need the whole history, not the last commit alone.
+- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0

@@ -1,0 +1,27 @@
+LanguageModelIndex(LanguageModelIndexSettings{
+	Summary: "Bread, baked daily, and the recipes for it.",
+	Details: "Weights are in grams; times assume a home oven.",
+	Sections: []LanguageModelSection{
+		{Title: "Recipes", Links: []LanguageModelLink{
+			{Title: "Rye", Address: "/rye", Description: "Rye bread, step by step."},
+		}},
+		{Title: "Optional", Links: []LanguageModelLink{
+			{Title: "Our history", Address: "/history"},
+		}},
+	},
+})
+
+// /llms.txt
+# Bakery
+
+> Bread, baked daily, and the recipes for it.
+
+Weights are in grams; times assume a home oven.
+
+## Recipes
+
+- [Rye](https://bakery.example/rye/): Rye bread, step by step.
+
+## Optional
+
+- [Our history](https://bakery.example/history/)

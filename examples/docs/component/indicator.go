@@ -11,6 +11,7 @@ func init() {
 			Demonstrate("Offset", indicatorOffset),
 			Demonstrate("Count on an icon", indicatorCount),
 		},
+		Playground: Play(playedIndicator, indicatorFrame, Choose("Offset", (*IndicatorRootComponent).Offset, 1, 2, 3)),
 		Parts: []AnatomyPart{
 			Anatomy("Indicator", "div", "Pinned to a corner or edge of the nearest positioned ancestor."),
 		},
@@ -55,5 +56,18 @@ func indicatorCount() IsComponent {
 	return Box(
 		Center(Text("Inbox")).Component().Px(4).Py(2).Border().BorderColor(TokenEdge).RoundedMd(),
 		Indicator(Center(Text("12")).Component().Px(2).MinW(5).H(5).RoundedFull().TextXs().BgColor(TokenInkError).TextColor(TokenInkInverse)),
+	).Style(Relative(), InlineBlock())
+}
+
+// playedIndicator is the count the playground pins.
+func playedIndicator() *IndicatorRootComponent {
+	return Indicator(Center(Text("3")).Circle(5).Component().BgColor(TokenInkInfo).TextColor(TokenInkInverse).TextXs().FontSemibold())
+}
+
+// indicatorFrame is the avatar the count is pinned to.
+func indicatorFrame(count *IndicatorRootComponent) IsComponent {
+	return Box(
+		Center(Text("AL")).Circle(14).Component().BgColor(TokenSurfaceStrong).FontSemibold(),
+		count,
 	).Style(Relative(), InlineBlock())
 }

@@ -38,7 +38,12 @@ func exampleId(render func() IsComponent) string {
 
 // sourceOf finds a function's source among those the generator extracted.
 func sourceOf(function func() IsComponent) string {
-	name := functionName(function)
+	return sourceNamed(functionName(function))
+}
+
+// sourceNamed is the source of the example function with the full name
+// name.
+func sourceNamed(name string) string {
 	source, found := exampleSources[name]
 	if !found {
 		panic("no source for " + name + ": run go generate")
@@ -48,7 +53,7 @@ func sourceOf(function func() IsComponent) string {
 
 // functionName is a function's full name, such as
 // github.com/raitucarp/gomix/examples/docs/component.basicButton.
-func functionName(function func() IsComponent) string {
+func functionName(function any) string {
 	return runtime.FuncForPC(reflect.ValueOf(function).Pointer()).Name()
 }
 

@@ -28,6 +28,14 @@ func (choice *ChoiceValue[Option]) AcrossPage() *ChoiceValue[Option] {
 	return choice
 }
 
+// SavedInBrowser saves the choice in the browser under key, so it is
+// kept between visits and shared by the site's tabs. The server writes the
+// starting choice; the page reads the saved one as it starts.
+func (choice *ChoiceValue[Option]) SavedInBrowser(key StorageKey) *ChoiceValue[Option] {
+	choice.saveInBrowser(key)
+	return choice
+}
+
 // Set chooses option.
 func (choice *ChoiceValue[Option]) Set(option Option) hyperscript.Command {
 	return choice.set(hyperscript.Json(option))

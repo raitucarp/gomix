@@ -24,6 +24,14 @@ func (list *ListValue[Item]) AcrossPage() *ListValue[Item] {
 	return list
 }
 
+// SavedInBrowser saves the list in the browser under key, so it is
+// kept between visits and shared by the site's tabs. The server writes the
+// starting list; the page reads the saved one as it starts.
+func (list *ListValue[Item]) SavedInBrowser(key StorageKey) *ListValue[Item] {
+	list.saveInBrowser(key)
+	return list
+}
+
 // Append adds item at the end of the list.
 func (list *ListValue[Item]) Append(item Item) hyperscript.Command {
 	return hyperscript.Call(list.Value().Method(hyperscript.MethodPush, hyperscript.Json(item)))

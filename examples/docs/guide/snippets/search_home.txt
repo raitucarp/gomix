@@ -1,0 +1,9 @@
+// On the home page: the site's name in search results, and who runs it.
+PageAt("/", PageTitle("Home"), PageComponent(home), PageStructuredData(
+	SchemaWebSite{
+		Name:          "Bakery",
+		AlternateName: "The Bakery on the Hill",
+		Address:       "https://bakery.example/",
+		Publisher:     &SchemaOrganization{Name: "Bakery", Logo: "https://bakery.example/logo.png"},
+	},
+))

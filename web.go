@@ -46,6 +46,17 @@ type webPage struct {
 	headElements []element.IsHeadElement
 	// description describes the pages that do not describe themselves.
 	description string
+	// siteAddress is where the site is published; see SiteAddress.
+	siteAddress string
+	// socialImage is the preview picture of pages without their own.
+	socialImage *socialImage
+	// files are served and written by a static build beside the pages;
+	// see GeneratedFile.
+	files []generatedFile
+	// sitemap is whether the app lists its pages at /sitemap.xml.
+	sitemap bool
+	// pageCards draw a preview picture for each page; see PageCards.
+	pageCards *PageCardSettings
 }
 
 func WebAddons(addons ...AppParam) AppParam {

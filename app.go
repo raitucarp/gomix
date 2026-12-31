@@ -222,6 +222,9 @@ func (app *Application) resolvePages() (pages []*Page) {
 			pages = append(pages, p.flattenPages()...)
 		}
 	}
+	for _, p := range pages {
+		app.describeForSearch(p)
+	}
 	return
 }
 
@@ -249,6 +252,10 @@ func (app *Application) getMuxRouter() *mux.Router {
 		case pageNormal:
 			r.HandleFunc(string(page.path), page.handler)
 		}
+	}
+
+	for _, file := range app.web.files {
+		r.HandleFunc(string(file.address), file.handler)
 	}
 
 	for _, fragment := range app.web.fragments {
@@ -305,6 +312,7 @@ func (app *Application) generateSSG() {
 	}
 
 	app.generateFragments(r)
+	app.writeFiles()
 
 	// generate 404
 	req := httptest.NewRequest("GET", "/404", nil)

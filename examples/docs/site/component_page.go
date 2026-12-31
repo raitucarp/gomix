@@ -13,6 +13,9 @@ type ComponentPage struct {
 	Keyboard    []KeyBinding
 	// Accessibility notes the roles and attributes the component renders.
 	Accessibility []string
+	// Playground, set up with Play, replaces the playground made from
+	// the first example.
+	Playground PlaygroundSetup
 }
 
 // Demonstration is one live example of a component.

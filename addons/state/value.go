@@ -17,10 +17,12 @@ type displayed interface {
 }
 
 // place is where a value is kept: with the component that holds it, or
-// in the page-wide store.
+// in the page-wide store, and saved in the browser when saved names a
+// key.
 type place struct {
 	variable hyperscript.Place
 	pageWide bool
+	saved    StorageKey
 }
 
 // newPlace keeps a value with the component that holds it.
@@ -44,10 +46,14 @@ func (value *place) HyperscriptAssignable() {}
 // Equals or IsGreaterThan.
 func (value *place) Value() hyperscript.Value { return value.variable.Value }
 
-// starting gives the value initial. A page-wide value keeps what the store
-// holds already, so a value outlives the page that set it.
+// starting gives the value initial. A saved value starts from what the
+// browser keeps instead, when it keeps one. A page-wide value keeps what
+// the store holds already, so a value outlives the page that set it.
 func (value *place) starting(initial hyperscript.Expression) hyperscript.Command {
 	set := hyperscript.Set(value.variable, initial)
+	if value.saved != "" {
+		set = value.fromStorage(set)
+	}
 	if value.pageWide {
 		return hyperscript.If(value.variable.Equals(hyperscript.Null()), set)
 	}

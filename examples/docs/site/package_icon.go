@@ -21,6 +21,7 @@ var addonIcons = map[string]func() IsComponent{
 	"motion":           func() IsComponent { return LuWandSparkles() },
 	"router":           func() IsComponent { return LuRoute() },
 	"state":            func() IsComponent { return LuToggleRight() },
+	"socialcard":       func() IsComponent { return LuImage() },
 }
 
 // coreIcons draw the packages everything else is built on, by their path
@@ -30,6 +31,7 @@ var coreIcons = map[string]func() IsComponent{
 	"components":              func() IsComponent { return LuBlocks() },
 	"constants":               func() IsComponent { return LuVariable() },
 	"design":                  func() IsComponent { return LuDraftingCompass() },
+	"schema":                  func() IsComponent { return LuBraces() },
 	"element":                 func() IsComponent { return LuCodeXml() },
 	"icons":                   func() IsComponent { return LuShapes() },
 	"styles":                  func() IsComponent { return LuPaintbrush() },

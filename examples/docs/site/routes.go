@@ -1,5 +1,9 @@
 package site
 
+// siteSummary describes the site to pages that do not describe
+// themselves, and to search engines.
+const siteSummary = "gomix is a Go framework for the web: typed HTML, utility styles, themes and components, rendered on the server or as a static site."
+
 // Routes serves the home page, every registered page and subpage in the
 // site's frame, a gallery for each section without a page of its own, the
 // parts of pages loaded later, and the web parameters pages registered.
@@ -11,7 +15,7 @@ func Routes() []AppParam {
 		publicFiles(),
 		Favicon("/favicon.svg"),
 		BrowserColor("#ffffff", "#111113"),
-		Description("gomix is a Go framework for the web: typed HTML, utility styles, themes and components, rendered on the server or as a static site."),
+		Description(siteSummary),
 		JavaScripts(colorSchemeScript, tableOfContentsScript, playgroundScript, templatePreviewScript, notFoundScript, lazyStylesheetsScript),
 		WebAddons(
 			HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)),
@@ -21,7 +25,7 @@ func Routes() []AppParam {
 		),
 		Layout(Frame()),
 		NotFoundPage(PageTitle("Page not found"), PageComponent(notFound)),
-		PageAt("/", PageTitle("Build the web in Go"), PageComponent(landing)),
+		PageAt("/", PageTitle("Build the web in Go"), PageComponent(landing), siteDescription()),
 	}
 	listed := append([]DocumentationPage{}, pages...)
 	for _, section := range sections {
@@ -29,6 +33,7 @@ func Routes() []AppParam {
 			listed = append(listed, sectionIndex(pages, section))
 		}
 	}
+	routes = append(append(routes, searchEngineParameters(pages, listed)...), pageCards())
 	for _, documentationPage := range append(listed, subpages...) {
 		parameters := []AppParam{
 			PageTitle(documentationPage.Title),
@@ -37,6 +42,7 @@ func Routes() []AppParam {
 		if documentationPage.Summary != "" {
 			parameters = append(parameters, PageDescription(documentationPage.Summary))
 		}
+		parameters = append(parameters, pageSearchParameters(pages, documentationPage)...)
 		routes = append(routes, PageAt(documentationPage.Path(), append(parameters, documentationPage.Parameters...)...))
 	}
 	routes = append(routes, pageFragments(pages)...)

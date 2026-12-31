@@ -10,6 +10,7 @@ func init() {
 			Demonstrate("Placement", tourPlacement),
 			Demonstrate("Sizes and palettes", tourSizes),
 		},
+		Playground: Play(playedTour, tourFrame),
 		Parts: []AnatomyPart{
 			Anatomy("Tour", "div", "Holds the steps and the spotlight, hidden until the tour starts."),
 			Anatomy("TourStep", "div", "One step: a dialog in a popover, placed next to its target."),
@@ -97,4 +98,30 @@ func SizesTour(identifier string) *TourRootComponent {
 		TourStep("#sizes-target", TourTitle(Text("A step")), TourDescription(Text("Steps come in three widths, and take the palette's colour for their buttons."))),
 		TourStep("#sizes-target", TourTitle(Text("Another step")), TourDescription(Text("Back and Finish appear as the tour goes on."))),
 	).ID(identifier)
+}
+
+// playedTour is the tour of the playground.
+func playedTour() *TourRootComponent {
+	return Tour(
+		TourStep("#playground-search",
+			TourTitle(Text("Search")),
+			TourDescription(Text("Find any page, person or file from here.")),
+		),
+		TourStep("#playground-help",
+			TourTitle(Text("Help")),
+			TourDescription(Text("Guides and support are always one click away.")),
+		).PlacementBottomEnd(),
+	).ID("playground-tour")
+}
+
+// tourFrame is the toolbar the tour walks through, and its trigger.
+func tourFrame(tour *TourRootComponent) IsComponent {
+	return Stack(
+		HStack(
+			Button(Text("Search")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("playground-search"),
+			Button(Text("Help")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("playground-help"),
+		).Gap(2).Component().P(2).RoundedLg().Border().BorderColor(TokenEdge),
+		TourTrigger(tour, Text("Take the tour")),
+		tour,
+	).Gap(4).AlignStart()
 }

@@ -18,7 +18,9 @@ func elementExample(title string, render func() IsComponent, preview bool) *Html
 	contents := []*TabsContentComponent{}
 	if preview {
 		triggers = append(triggers, TabsTrigger("preview", Icon(LuEye()).SizeSm(), Text("Preview")))
-		contents = append(contents, TabsContent("preview", Div(made).Element().Style(exampleCanvasStyle...)))
+		contents = append(contents, TabsContent("preview", Div(
+			Div(made).Element().Style(exampleScrollerStyle...),
+		).Element().Style(exampleCanvasStyle...)))
 	}
 	triggers = append(triggers,
 		TabsTrigger("code", Icon(LuCode()).SizeSm(), Text("Go")),

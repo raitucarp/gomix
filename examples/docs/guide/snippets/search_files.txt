@@ -1,0 +1,12 @@
+# robots.txt
+User-agent: *
+Disallow: /drafts/
+Disallow: /code/
+
+Sitemap: https://bakery.example/sitemap.xml
+
+# sitemap.xml
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bakery.example/</loc></url>
+  <url><loc>https://bakery.example/rye/</loc><lastmod>2026-12-30T09:00:00Z</lastmod></url>
+</urlset>

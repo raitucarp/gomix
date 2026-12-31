@@ -12,6 +12,7 @@ require (
 	github.com/raitucarp/gomix/addons/markdown v0.0.0-00010101000000-000000000000
 	github.com/raitucarp/gomix/addons/math v0.0.0
 	github.com/raitucarp/gomix/addons/motion v0.0.0
+	github.com/raitucarp/gomix/addons/socialcard v0.0.0
 	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
@@ -53,6 +54,7 @@ require (
 	github.com/raitucarp/gomix/icons/weather-icons v0.1.1
 	github.com/raitucarp/gomix/icons/zondicons v0.1.1
 	github.com/tdewolff/parse/v2 v2.25.0
+	golang.org/x/image v0.49.0
 	golang.org/x/net v0.65.0
 )
 
@@ -65,6 +67,8 @@ require (
 	github.com/valyala/fasttemplate v1.2.2 // indirect
 	github.com/yuin/goldmark v1.8.8 // indirect
 	github.com/yuin/goldmark-emoji v1.0.6 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
 
 replace github.com/raitucarp/gomix v0.0.36 => ../../
@@ -90,3 +94,5 @@ replace github.com/raitucarp/gomix/addons/three => ../../addons/three
 replace github.com/raitucarp/gomix/addons/diagram => ../../addons/diagram
 
 replace github.com/raitucarp/gomix/addons/markdown => ../../addons/markdown
+
+replace github.com/raitucarp/gomix/addons/socialcard => ../../addons/socialcard

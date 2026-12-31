@@ -12,6 +12,12 @@ func GalleryCard(title string, summary string, address LocationPath, icon IsComp
 	return Motion(A(card).Href(string(address)).Element().Aria("label", title).Element().Style(galleryLinkStyle...)).HoverLift()
 }
 
+// SectionGalleryCard is a gallery card of a page of section: a page with no
+// picture yet shows the section's icon on the section's blend.
+func SectionGalleryCard(section SiteSection, title string, summary string, address LocationPath) IsComponent {
+	return GalleryCard(title, summary, address, sectionIcon(section), sectionBlend(section))
+}
+
 // galleryArt is the picture at the top of a gallery card.
 func galleryArt(address LocationPath, icon IsComponent, blend MotionBlend) IsComponent {
 	if tile, found := illustrationOf(address); found {

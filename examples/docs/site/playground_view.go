@@ -12,8 +12,11 @@ const (
 	// playgroundAxisAttribute names, on a select's wrapper, the attribute
 	// the select sets.
 	playgroundAxisAttribute = "data-playground-axis"
-	// playgroundMethodAttribute names, on an option, the method it adds.
-	playgroundMethodAttribute = "data-playground-method"
+	// playgroundMethodAttribute names, on an option, the method it adds,
+	// and playgroundArgumentsAttribute the arguments it calls it with,
+	// when it takes any.
+	playgroundMethodAttribute    = "data-playground-method"
+	playgroundArgumentsAttribute = "data-playground-arguments"
 	// playgroundSourceAttribute holds the code the methods are added to.
 	playgroundSourceAttribute = "data-playground-source"
 	// playgroundRenderedAttribute marks a playground whose choices swap
@@ -61,6 +64,9 @@ func (play playground) control(axis playgroundAxis) IsComponent {
 	for _, choice := range axis.choices {
 		option := NativeSelectOption(choice.value, Text(choice.value))
 		option.Element().AddAttribute(playgroundMethodAttribute, choice.method)
+		if choice.arguments != "" {
+			option.Element().AddAttribute(playgroundArgumentsAttribute, choice.arguments)
+		}
 		options = append(options, option)
 	}
 	identifier := "playground-" + strings.TrimPrefix(axis.attribute, "data-")

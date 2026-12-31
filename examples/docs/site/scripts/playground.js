@@ -1,23 +1,33 @@
 // Plays with a component: each select of a playground sets its attribute
 // on the component on the stage, and on the parts that carry it, and the
-// code beneath shows the methods of every choice that is not the default.
+// code beneath shows the methods of every choice that is not the default,
+// with the numbers a method is called with.
 // A rendered playground instead swaps in the version of the component
 // rendered ahead for the chosen values, kept in a template.
 (() => {
   const start = (scope = document) => {
-    const methodSpans = (methods) =>
-      methods.flatMap((method) => {
-        const dot = document.createElement("span");
-        dot.className = "gomix-syntax__punctuation";
-        dot.textContent = ".";
-        const name = document.createElement("span");
-        name.className = "gomix-syntax__name-function";
-        name.textContent = method;
-        const call = document.createElement("span");
-        call.className = "gomix-syntax__punctuation";
-        call.textContent = "()";
-        return [dot, name, call];
+    const span = (className, text) => {
+      const element = document.createElement("span");
+      element.className = className;
+      element.textContent = text;
+      return element;
+    };
+    // Each call is a method's name and the arguments it takes, written as
+    // code: whole numbers, or none.
+    const methodSpans = (calls) =>
+      calls.flatMap(({ method, arguments: written }) => {
+        const spans = [span("gomix-syntax__punctuation", "."), span("gomix-syntax__name-function", method)];
+        if (!written) {
+          return [...spans, span("gomix-syntax__punctuation", "()")];
+        }
+        return [
+          ...spans,
+          span("gomix-syntax__punctuation", "("),
+          span("gomix-syntax__literal-number-integer", written),
+          span("gomix-syntax__punctuation", ")"),
+        ];
       });
+    const callText = ({ method, arguments: written }) => `.${method}(${written ?? ""})`;
 
     for (const playground of scope.querySelectorAll("[data-playground]")) {
       const stage = playground.querySelector("[data-playground-stage]");
@@ -65,13 +75,15 @@
       };
 
       const writeCode = () => {
-        const methods = selects
+        const calls = selects
           .filter((select) => select.value !== defaults.get(select))
-          .map((select) => select.selectedOptions[0].dataset.playgroundMethod);
-        chain.replaceChildren(...methodSpans(methods));
+          .map((select) => {
+            const option = select.selectedOptions[0];
+            return { method: option.dataset.playgroundMethod, arguments: option.dataset.playgroundArguments };
+          });
+        chain.replaceChildren(...methodSpans(calls));
         if (clipboard) {
-          clipboard.dataset.value =
-            playground.dataset.playgroundSource + methods.map((method) => `.${method}()`).join("");
+          clipboard.dataset.value = playground.dataset.playgroundSource + calls.map(callText).join("");
         }
       };
 

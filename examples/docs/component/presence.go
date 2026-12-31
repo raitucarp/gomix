@@ -11,6 +11,7 @@ func init() {
 			Demonstrate("Speeds", presenceSpeeds),
 			Demonstrate("Present from the start", presentFromTheStart),
 		},
+		Playground: Play(playedPresence, presenceFrame),
 		Parts: []AnatomyPart{
 			Anatomy("Presence", "div", "The content; Alpine's x-show and x-transition animate it in and out."),
 		},
@@ -67,4 +68,17 @@ func presentFromTheStart() IsComponent {
 // PresenceCard is a small panel for the presence examples.
 func PresenceCard(message string) *BoxRootComponent {
 	return Box(Text(message)).Style(Px(4), Py(3), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceCard))
+}
+
+// playedPresence is the message the playground shows and hides.
+func playedPresence() *PresenceRootComponent {
+	return Presence("visible", PresenceCard("Your changes were saved."))
+}
+
+// presenceFrame is the switch the message follows.
+func presenceFrame(message *PresenceRootComponent) IsComponent {
+	return ShowScope("visible", false,
+		ShowToggle("visible", Text("Show the message")),
+		message,
+	)
 }

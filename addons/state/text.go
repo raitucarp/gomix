@@ -19,6 +19,14 @@ func (text *TextValue) AcrossPage() *TextValue {
 	return text
 }
 
+// SavedInBrowser saves the text in the browser under key, so it is
+// kept between visits and shared by the site's tabs. The server writes the
+// starting text; the page reads the saved one as it starts.
+func (text *TextValue) SavedInBrowser(key StorageKey) *TextValue {
+	text.saveInBrowser(key)
+	return text
+}
+
 // Set gives the text a new value.
 func (text *TextValue) Set(to string) hyperscript.Command {
 	return text.set(hyperscript.Words(to))

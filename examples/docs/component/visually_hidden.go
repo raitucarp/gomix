@@ -10,6 +10,7 @@ func init() {
 			Demonstrate("Hiding an element itself", visuallyHiddenOf),
 			Demonstrate("Shown on focus", focusableVisuallyHidden),
 		},
+		Playground: Play(playedVisuallyHidden, visuallyHiddenFrame),
 		Parts: []AnatomyPart{
 			Anatomy("VisuallyHidden", "span", "Clipped to a single pixel, out of the layout, but in the accessibility tree."),
 		},
@@ -43,4 +44,14 @@ func focusableVisuallyHidden() IsComponent {
 		Text("Press Tab inside this example."),
 		VisuallyHidden(Link(Text("Jump to the footer")).Href("#footer")).Focusable(),
 	).Gap(2)
+}
+
+// playedVisuallyHidden is the hidden link of the playground.
+func playedVisuallyHidden() *VisuallyHiddenRootComponent {
+	return VisuallyHidden(Link(Text("Jump to the footer")).Href("#footer"))
+}
+
+// visuallyHiddenFrame tells the reader how to reach the link.
+func visuallyHiddenFrame(hidden *VisuallyHiddenRootComponent) IsComponent {
+	return Stack(Text("Press Tab inside this playground."), hidden).Gap(2)
 }

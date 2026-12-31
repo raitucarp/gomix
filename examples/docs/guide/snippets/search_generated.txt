@@ -1,0 +1,4 @@
+// Served by the app and written by a static build, like a page.
+GeneratedFile("/humans.txt", "text/plain; charset=utf-8", func() ([]byte, error) {
+	return []byte("Baked by the people of the hill.\n"), nil
+})

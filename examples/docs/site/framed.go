@@ -36,9 +36,11 @@ const pageOutlet = "page"
 const mainContentId = "content"
 
 var (
-	bodyStyle    = []ApplyProp{CssFlex(), MaxW(screenWidth), MxAuto(), Gap(10), Px(4), Md(Px(8))}
-	mainStyle    = []ApplyProp{Grow(), MinW(0), Py(10)}
-	articleStyle = []ApplyProp{MaxW3xl(), WFull()}
+	bodyStyle = []ApplyProp{CssFlex(), MaxW(screenWidth), MxAuto(), Gap(10), Px(4), Md(Px(8))}
+	mainStyle = []ApplyProp{Grow(), MinW(0), Py(10)}
+	// A word too long for the line, such as a module path or a chain of
+	// methods, breaks rather than widening the page on a phone.
+	articleStyle = []ApplyProp{MaxW3xl(), WFull(), WrapBreakWord()}
 )
 
 // screenWidth is the widest the site gets, in spacing units.

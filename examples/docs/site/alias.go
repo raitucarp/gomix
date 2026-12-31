@@ -13,6 +13,7 @@ import (
 	math "github.com/raitucarp/gomix/addons/math"
 	motion "github.com/raitucarp/gomix/addons/motion"
 	router "github.com/raitucarp/gomix/addons/router"
+	socialcard "github.com/raitucarp/gomix/addons/socialcard"
 	state "github.com/raitucarp/gomix/addons/state"
 	three "github.com/raitucarp/gomix/addons/three"
 	components "github.com/raitucarp/gomix/components"
@@ -141,6 +142,7 @@ import (
 	design "github.com/raitucarp/gomix/design"
 	element "github.com/raitucarp/gomix/element"
 	lu "github.com/raitucarp/gomix/icons/lucide"
+	schema "github.com/raitucarp/gomix/schema"
 	styles "github.com/raitucarp/gomix/styles"
 	theme "github.com/raitucarp/gomix/theme"
 	value "github.com/raitucarp/gomix/value"
@@ -151,15 +153,24 @@ type (
 	AppParam                                  = gomix.AppParam
 	Application                               = gomix.Application
 	CSS                                       = gomix.CSS
+	FeedEntry                                 = gomix.FeedEntry
+	FeedSettings                              = gomix.FeedSettings
 	Fragment                                  = gomix.Fragment
 	FragmentParam                             = gomix.FragmentParam
 	FragmentPath                              = gomix.FragmentPath
 	GomixPages                                = gomix.Pages
+	LanguageModelIndexSettings                = gomix.LanguageModelIndexSettings
+	LanguageModelLink                         = gomix.LanguageModelLink
+	LanguageModelSection                      = gomix.LanguageModelSection
 	LocationPath                              = gomix.LocationPath
 	Page                                      = gomix.Page
+	PageCard                                  = gomix.PageCard
+	PageCardSettings                          = gomix.PageCardSettings
 	PageParam                                 = gomix.PageParam
 	PageParams                                = gomix.PageParams
 	PageSetup                                 = gomix.PageSetup
+	PictureFormat                             = gomix.PictureFormat
+	RobotsRule                                = gomix.RobotsRule
 	Route[Address any]                        = gomix.Route[Address]
 	Scope                                     = gomix.Scope
 	ChartComponent                            = chart.ChartComponent
@@ -282,6 +293,8 @@ type (
 	RouterNavigation                          = router.Navigation
 	RouterOption                              = router.Option
 	RouterPreload                             = router.Preload
+	SocialCardContent                         = socialcard.Content
+	SocialCardStyle                           = socialcard.Style
 	StateBindable                             = state.Bindable
 	StateChoiceValue[Option comparable]       = state.ChoiceValue[Option]
 	StateFlagValue                            = state.FlagValue
@@ -297,6 +310,7 @@ type (
 	StateNumberValue                          = state.NumberValue
 	StateReactions                            = state.Reactions
 	StateRunner                               = state.Runner
+	StateStorageKey                           = state.StorageKey
 	StateTextValue                            = state.TextValue
 	StateValue                                = state.Value
 	ThreeGeometry                             = three.Geometry
@@ -928,9 +942,11 @@ type (
 	LinkRelationship                          = element.LinkRelationship
 	Loading                                   = element.Loading
 	MetaName                                  = element.MetaName
+	MetaProperty                              = element.MetaProperty
 	OrderedListType                           = element.OrderedListType
 	PopoverTargetAction                       = element.PopoverTargetAction
 	RefererPolicy                             = element.RefererPolicy
+	ScriptType                                = element.ScriptType
 	ShadowRootMode                            = element.ShadowRootMode
 	TargetAction                              = element.TargetAction
 	TextAreaWrap                              = element.TextAreaWrap
@@ -938,6 +954,13 @@ type (
 	TrackKind                                 = element.TrackKind
 	TranslateOptions                          = element.TranslateOptions
 	VideoPreload                              = element.VideoPreload
+	SchemaBreadcrumbList                      = schema.BreadcrumbList
+	SchemaListItem                            = schema.ListItem
+	SchemaOrganization                        = schema.Organization
+	SchemaSoftwareSourceCode                  = schema.SoftwareSourceCode
+	SchemaTechArticle                         = schema.TechArticle
+	SchemaThing                               = schema.Thing
+	SchemaWebSite                             = schema.WebSite
 	ApplyProp                                 = styles.ApplyProp
 	CssStyle                                  = styles.Style
 	Prop                                      = styles.Prop
@@ -1391,6 +1414,7 @@ const (
 	HyperScriptMethodFilter                         = hyperscript.MethodFilter
 	HyperScriptMethodFind                           = hyperscript.MethodFind
 	HyperScriptMethodFocus                          = hyperscript.MethodFocus
+	HyperScriptMethodGetItem                        = hyperscript.MethodGetItem
 	HyperScriptMethodIncludes                       = hyperscript.MethodIncludes
 	HyperScriptMethodIndexOf                        = hyperscript.MethodIndexOf
 	HyperScriptMethodInfo                           = hyperscript.MethodInfo
@@ -1401,11 +1425,13 @@ const (
 	HyperScriptMethodPush                           = hyperscript.MethodPush
 	HyperScriptMethodQuerySelector                  = hyperscript.MethodQuerySelector
 	HyperScriptMethodRemove                         = hyperscript.MethodRemove
+	HyperScriptMethodRemoveItem                     = hyperscript.MethodRemoveItem
 	HyperScriptMethodReplace                        = hyperscript.MethodReplace
 	HyperScriptMethodReportValidity                 = hyperscript.MethodReportValidity
 	HyperScriptMethodRequestSubmit                  = hyperscript.MethodRequestSubmit
 	HyperScriptMethodReset                          = hyperscript.MethodReset
 	HyperScriptMethodScrollIntoView                 = hyperscript.MethodScrollIntoView
+	HyperScriptMethodSetItem                        = hyperscript.MethodSetItem
 	HyperScriptMethodShift                          = hyperscript.MethodShift
 	HyperScriptMethodShowModal                      = hyperscript.MethodShowModal
 	HyperScriptMethodShowPopover                    = hyperscript.MethodShowPopover
@@ -1457,9 +1483,11 @@ const (
 	HyperScriptPropertyLength                       = hyperscript.PropertyLength
 	HyperScriptPropertyLocation                     = hyperscript.PropertyLocation
 	HyperScriptPropertyMetaKey                      = hyperscript.PropertyMetaKey
+	HyperScriptPropertyNewValue                     = hyperscript.PropertyNewValue
 	HyperScriptPropertyNextElementSibling           = hyperscript.PropertyNextElementSibling
 	HyperScriptPropertyOffsetHeight                 = hyperscript.PropertyOffsetHeight
 	HyperScriptPropertyOffsetWidth                  = hyperscript.PropertyOffsetWidth
+	HyperScriptPropertyOldValue                     = hyperscript.PropertyOldValue
 	HyperScriptPropertyOpen                         = hyperscript.PropertyOpen
 	HyperScriptPropertyOuterHtml                    = hyperscript.PropertyOuterHtml
 	HyperScriptPropertyParentElement                = hyperscript.PropertyParentElement
@@ -1473,6 +1501,7 @@ const (
 	HyperScriptPropertySelectedIndex                = hyperscript.PropertySelectedIndex
 	HyperScriptPropertyShiftKey                     = hyperscript.PropertyShiftKey
 	HyperScriptPropertySrc                          = hyperscript.PropertySrc
+	HyperScriptPropertyStorageArea                  = hyperscript.PropertyStorageArea
 	HyperScriptPropertyStyle                        = hyperscript.PropertyStyle
 	HyperScriptPropertyTagName                      = hyperscript.PropertyTagName
 	HyperScriptPropertyTarget                       = hyperscript.PropertyTarget
@@ -3500,7 +3529,23 @@ const (
 	MetaNameReferrer                                = element.MetaNameReferrer
 	MetaNameRobots                                  = element.MetaNameRobots
 	MetaNameThemeColor                              = element.MetaNameThemeColor
+	MetaNameTwitterCard                             = element.MetaNameTwitterCard
+	MetaNameTwitterDescription                      = element.MetaNameTwitterDescription
+	MetaNameTwitterImage                            = element.MetaNameTwitterImage
+	MetaNameTwitterImageAlt                         = element.MetaNameTwitterImageAlt
+	MetaNameTwitterTitle                            = element.MetaNameTwitterTitle
 	MetaNameViewport                                = element.MetaNameViewport
+	MetaPropertyAddress                             = element.MetaPropertyAddress
+	MetaPropertyDescription                         = element.MetaPropertyDescription
+	MetaPropertyImage                               = element.MetaPropertyImage
+	MetaPropertyImageAlt                            = element.MetaPropertyImageAlt
+	MetaPropertyImageHeight                         = element.MetaPropertyImageHeight
+	MetaPropertyImageWidth                          = element.MetaPropertyImageWidth
+	MetaPropertyLocale                              = element.MetaPropertyLocale
+	MetaPropertyModified                            = element.MetaPropertyModified
+	MetaPropertySiteName                            = element.MetaPropertySiteName
+	MetaPropertyTitle                               = element.MetaPropertyTitle
+	MetaPropertyType                                = element.MetaPropertyType
 	MonthInputType                                  = element.MonthInputType
 	MultiPartFormData                               = element.MultiPartFormData
 	Next                                            = element.Next
@@ -3533,6 +3578,7 @@ const (
 	RelAlternate                                    = element.RelAlternate
 	RelAppleTouchIcon                               = element.RelAppleTouchIcon
 	RelAuthor                                       = element.RelAuthor
+	RelCanonical                                    = element.RelCanonical
 	RelDnsPrefetch                                  = element.RelDnsPrefetch
 	RelHelp                                         = element.RelHelp
 	RelIcon                                         = element.RelIcon
@@ -3552,6 +3598,8 @@ const (
 	ScopeColGrp                                     = element.ScopeColGrp
 	ScopeRow                                        = element.ScopeRow
 	ScopeRowGrp                                     = element.ScopeRowGrp
+	ScriptTypeModule                                = element.ScriptTypeModule
+	ScriptTypeStructuredData                        = element.ScriptTypeStructuredData
 	SearchInputType                                 = element.SearchInputType
 	SearchRel                                       = element.SearchRel
 	ShadowRootClosed                                = element.ShadowRootClosed
@@ -3619,30 +3667,47 @@ var (
 	Description                                = gomix.Description
 	Favicon                                    = gomix.Favicon
 	Features                                   = gomix.Features
+	Feed                                       = gomix.Feed
 	FragmentAt                                 = gomix.FragmentAt
 	FragmentComponent                          = gomix.FragmentComponent
 	FragmentStaticGenerationPath               = gomix.FragmentStaticGenerationPath
+	GeneratedFile                              = gomix.GeneratedFile
 	GomixAddons                                = gomix.Addons
 	Head                                       = gomix.Head
 	JavaScripts                                = gomix.JavaScripts
+	LanguageModelIndex                         = gomix.LanguageModelIndex
 	Layout                                     = gomix.Layout
 	Logger                                     = gomix.Logger
 	Metadata                                   = gomix.Metadata
 	Name                                       = gomix.Name
 	NotFoundPage                               = gomix.NotFoundPage
 	PageAt                                     = gomix.PageAt
+	PageCards                                  = gomix.PageCards
 	PageComponent                              = gomix.PageComponent
 	PageDescription                            = gomix.PageDescription
 	PageFragmentComponent                      = gomix.PageFragmentComponent
 	PageHead                                   = gomix.PageHead
 	PageLayout                                 = gomix.PageLayout
+	PageModified                               = gomix.PageModified
+	PageNoIndex                                = gomix.PageNoIndex
+	PageSocialImage                            = gomix.PageSocialImage
+	PageStructuredData                         = gomix.PageStructuredData
 	PageTheme                                  = gomix.PageTheme
 	PageTitle                                  = gomix.PageTitle
+	PictureJpeg                                = gomix.PictureJpeg
+	PicturePng                                 = gomix.PicturePng
 	Port                                       = gomix.Port
 	ResetStylesheets                           = gomix.ResetStylesheets
 	Rest                                       = gomix.Rest
+	Robots                                     = gomix.Robots
+	RobotsAllow                                = gomix.RobotsAllow
+	RobotsDisallow                             = gomix.RobotsDisallow
+	RobotsDisallowFragments                    = gomix.RobotsDisallowFragments
 	Scripts                                    = gomix.Scripts
 	ScriptsDefer                               = gomix.ScriptsDefer
+	SiteAddress                                = gomix.SiteAddress
+	Sitemap                                    = gomix.Sitemap
+	SocialImage                                = gomix.SocialImage
 	Static                                     = gomix.Static
 	StaticGenerationPath                       = gomix.StaticGenerationPath
 	Style                                      = gomix.Style
@@ -7502,6 +7567,7 @@ var (
 	HyperScriptBeep                            = hyperscript.Beep
 	HyperScriptBeeping                         = hyperscript.Beeping
 	HyperScriptBind                            = hyperscript.Bind
+	HyperScriptBindControl                     = hyperscript.BindControl
 	HyperScriptBlur                            = hyperscript.Blur
 	HyperScriptBody                            = hyperscript.Body
 	HyperScriptBoolean                         = hyperscript.Boolean
@@ -7574,6 +7640,7 @@ var (
 	HyperScriptLength                          = hyperscript.Length
 	HyperScriptListen                          = hyperscript.Listen
 	HyperScriptLive                            = hyperscript.Live
+	HyperScriptLocalStorage                    = hyperscript.LocalStorage
 	HyperScriptLocalVariable                   = hyperscript.LocalVariable
 	HyperScriptLog                             = hyperscript.Log
 	HyperScriptMake                            = hyperscript.Make
@@ -7639,6 +7706,7 @@ var (
 	HyperScriptSelection                       = hyperscript.Selection
 	HyperScriptSelectorOf                      = hyperscript.SelectorOf
 	HyperScriptSend                            = hyperscript.Send
+	HyperScriptSessionStorage                  = hyperscript.SessionStorage
 	HyperScriptSet                             = hyperscript.Set
 	HyperScriptSetOn                           = hyperscript.SetOn
 	HyperScriptSettle                          = hyperscript.Settle
@@ -7684,6 +7752,10 @@ var (
 	RouterDefaultPreload                       = router.DefaultPreload
 	RouterDeferred                             = router.Deferred
 	RouterViewTransitions                      = router.ViewTransitions
+	SocialCardImage                            = socialcard.Image
+	SocialCardJpeg                             = socialcard.Jpeg
+	SocialCardPng                              = socialcard.Png
+	SocialCardStandard                         = socialcard.Standard
 	State                                      = state.State
 	StateAddon                                 = state.Addon
 	StateFlag                                  = state.Flag
@@ -9900,6 +9972,9 @@ var (
 	LuZapOff                                   = lu.LuZapOff
 	LuZoomIn                                   = lu.LuZoomIn
 	LuZoomOut                                  = lu.LuZoomOut
+	SchemaBreadcrumbs                          = schema.Breadcrumbs
+	SchemaDocument                             = schema.Document
+	SchemaStep                                 = schema.Step
 	Absolute                                   = styles.Absolute
 	Accent                                     = styles.Accent
 	AccentAmber                                = styles.AccentAmber
