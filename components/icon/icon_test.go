@@ -10,7 +10,7 @@ import (
 
 func TestIconIsDecorativeUntilLabelled(t *testing.T) {
 	html := Glyph(Check).Element().Render()
-	for _, want := range []string{"<svg", `class="`, "gomix-icon", `data-scope="icon"`, `aria-hidden="true"`, `focusable="false"`, `data-glyph="check"`} {
+	for _, want := range []string{"<svg", `class="`, "gomix-icon", `data-scope="icon"`, `aria-hidden="true"`, `data-glyph="check"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("icon lacks %s:\n%s", want, html)
 		}

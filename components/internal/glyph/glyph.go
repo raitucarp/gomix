@@ -49,7 +49,6 @@ func Render(name Name) *element.HtmlElement {
 	el.AddAttribute("width", "1em")
 	el.AddAttribute("height", "1em")
 	el.AddAttribute("aria-hidden", "true")
-	el.AddAttribute("focusable", "false")
 	el.AddAttribute("data-glyph", string(name))
 	return el
 }
