@@ -15,6 +15,7 @@ require (
 	github.com/raitucarp/gomix/addons/socialcard v0.0.0
 	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
@@ -74,6 +75,8 @@ require (
 replace github.com/raitucarp/gomix v0.0.36 => ../../
 
 replace github.com/raitucarp/gomix/examples/tutorials/blog => ../tutorials/blog
+
+replace github.com/raitucarp/gomix/examples/tutorials/chat => ../tutorials/chat
 
 replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/dashboard
 
