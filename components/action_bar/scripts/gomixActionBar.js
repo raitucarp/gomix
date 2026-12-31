@@ -19,13 +19,25 @@ function gomixActionBar(options) {
         }
       });
       if (options.selection) {
-        document.addEventListener("change", (event) => {
+        this.followed = (event) => {
+          if (!bar.isConnected) {
+            this.destroy();
+            return;
+          }
           if (event.target.matches(this.selector())) this.update();
-        });
+        };
+        document.addEventListener("change", this.followed);
         this.update();
       } else if (options.open) {
         this.show();
       }
+    },
+
+    // destroy stops following the checkboxes once the bar leaves the
+    // page, as when a playground swaps in another version of it: Alpine
+    // calls it, and so does the next change after the bar has gone.
+    destroy() {
+      if (this.followed) document.removeEventListener("change", this.followed);
     },
 
     selector() {
