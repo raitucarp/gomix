@@ -10,3 +10,6 @@ const (
 
 // keyFitted is the variant key of tabs that share the list's width.
 const keyFitted VariantKey = "fitted"
+
+// keyScrollable is the variant key of a list that scrolls sideways.
+const keyScrollable VariantKey = "scrollable"

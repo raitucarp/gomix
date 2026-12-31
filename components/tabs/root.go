@@ -118,6 +118,17 @@ func (tabs *RootComponent) Fitted() *RootComponent {
 	return tabs
 }
 
+// Scrollable lets the list scroll sideways when its tabs are wider than
+// it, as on a phone, rather than widening the page. It shows no
+// scrollbar: a tab cut off at the edge shows there is more, a swipe
+// scrolls, and a tab the keyboard focuses scrolls into view. The tabs sit
+// above the list's bottom line rather than over it, so scrolling clips
+// none of them.
+func (tabs *RootComponent) Scrollable() *RootComponent {
+	recipe.Set(tabs.element, keyScrollable, "true")
+	return tabs
+}
+
 // ID names the tabs' elements, which link each tab to its panel. Set it
 // when two tabs on one page have the same tab values.
 func (tabs *RootComponent) ID(id string) *RootComponent {

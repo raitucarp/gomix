@@ -169,3 +169,23 @@ func hasAttribute(element *HtmlElement, key string) bool {
 	}
 	return false
 }
+
+// A scrollable list scrolls sideways without a scrollbar, and its rules
+// come after the looks', so its tabs stay off the line in every look.
+func TestScrollableListScrollsAfterTheLooks(t *testing.T) {
+	html := settings().VariantLine().Scrollable().Element().Render()
+	if !strings.Contains(html, `data-scrollable="true"`) {
+		t.Errorf("Scrollable sets no attribute:\n%s", html)
+	}
+	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	scrollable := strings.Index(all, `[data-scrollable="true"]`)
+	line := strings.Index(all, `[data-variant="line"]`)
+	if scrollable < 0 || line < 0 || scrollable < line {
+		t.Errorf("the scrollable rules must follow the line look's: scrollable at %d, line at %d", scrollable, line)
+	}
+	for _, want := range []string{"overflow-x:auto", "scrollbar-width:none"} {
+		if !strings.Contains(all[scrollable:], want) {
+			t.Errorf("the scrollable rules lack %s", want)
+		}
+	}
+}
