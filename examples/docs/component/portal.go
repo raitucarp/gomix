@@ -11,6 +11,7 @@ func init() {
 			Demonstrate("Out of a clipping box", portalOutOfClipping),
 			Demonstrate("Disabled", disabledPortal),
 		},
+		Playground: Play(playedPortal, portalFrame),
 		Parts: []AnatomyPart{
 			Anatomy("Portal", "div", "Stays where it is written, giving the content its Alpine scope."),
 			Anatomy("Template", "template", "Holds the content; Alpine's x-teleport renders it into the container."),
@@ -59,4 +60,19 @@ func disabledPortal() IsComponent {
 func PortalToast(message string) *BoxRootComponent {
 	return Box(Text(message)).
 		Style(Fixed(), Bottom(4), End(4), Z(50), Px(4), Py(2), RoundedMd(), ShadowLg(), BgColor(TokenSurfaceInverse), TextColor(TokenInkInverse))
+}
+
+// playedPortal is the toast the playground renders elsewhere.
+func playedPortal() *PortalRootComponent {
+	return Portal(
+		Show(false, PortalToast("Rendered at the end of the page body.")).Bind("toast"),
+	)
+}
+
+// portalFrame is the switch that shows the toast.
+func portalFrame(portal *PortalRootComponent) IsComponent {
+	return ShowScope("toast", false,
+		ShowToggle("toast", Text("Show a toast")),
+		portal,
+	)
 }

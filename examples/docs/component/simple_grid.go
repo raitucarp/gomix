@@ -10,6 +10,7 @@ func init() {
 			Demonstrate("As many as fit", simpleGridMinChildWidth),
 			Demonstrate("Row and column gaps", simpleGridGaps),
 		},
+		Playground: Play(playedSimpleGrid, nil, Choose("Columns", (*SimpleGridRootComponent).Columns, 1, 2, 3, 6), Choose("Gap", (*SimpleGridRootComponent).Gap, 2, 4, 8)),
 		Parts: []AnatomyPart{
 			Anatomy("SimpleGrid", "div", "Lays its children out in equal columns."),
 		},
@@ -37,4 +38,12 @@ func simpleGridGaps() IsComponent {
 		LayoutTile("1"), LayoutTile("2"), LayoutTile("3"),
 		LayoutTile("4"), LayoutTile("5"), LayoutTile("6"),
 	).Columns(3).ColumnGap(8).RowGap(2)
+}
+
+// playedSimpleGrid is the grid of the playground.
+func playedSimpleGrid() *SimpleGridRootComponent {
+	return SimpleGrid(
+		LayoutTile("1"), LayoutTile("2"), LayoutTile("3"),
+		LayoutTile("4"), LayoutTile("5"), LayoutTile("6"),
+	)
 }
