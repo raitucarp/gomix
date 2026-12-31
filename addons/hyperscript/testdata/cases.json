@@ -65,6 +65,11 @@
     "written": "[me, body, window, document, it, event, target, detail]"
   },
   {
+    "name": "storage",
+    "kind": "expression",
+    "written": "[localStorage.getItem(\"theme\"), sessionStorage.setItem(\"tab\", \"open\"), event.newValue]"
+  },
+  {
     "name": "variables",
     "kind": "expression",
     "written": "[gomixLocal4, :gomixElement5, ^gomixDom2, $gomixGlobal3]"

@@ -63,6 +63,7 @@ func cases() []writtenCase {
 		expression("lambda", Array(Number(1)).Method(MethodMap, Lambda(func(item Value) Expression { return item.Times(Number(2)) }))),
 		expression("lambda of two", LambdaOfTwo(func(first, second Value) Expression { return first.Plus(second) })),
 		expression("magic", Array(Me(), Body(), Window(), Document(), It(), CurrentEvent(), EventTarget(), EventDetail())),
+		expression("storage", Array(LocalStorage().Method(MethodGetItem, Words("theme")), SessionStorage().Method(MethodSetItem, Words("tab"), Words("open")), CurrentEvent().Property(PropertyNewValue))),
 		expression("variables", Array(local, mine, count, total)),
 		expression("element", Element(panel)),
 		expression("generated id", Element(button)),
