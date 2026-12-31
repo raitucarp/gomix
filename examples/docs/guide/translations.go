@@ -33,13 +33,18 @@ func translations() IsComponent {
 		Subheading("Saying a phrase"),
 		Paragraph("A method returns a phrase: a message with its arguments, in no language yet. Translation puts one in a page as text, and AriaTranslation, TitleTranslation and AttributeTranslation put one in an attribute. The page says each in its own language as it renders, so the HTML it sends is already translated, before any script runs."),
 		CodeListing(translationsUseSnippet),
-		Paragraph("A phrase's In says it in a language you name. This site speaks only English, so the first line is English; the second names Indonesian."),
+		Paragraph("A part of a page can be in another language: InLanguage sets its lang, and dir from its script, and the phrases inside are said in that language. This site speaks only English, so the first line is English; the second sits in a part marked Indonesian. A phrase's In says it in any language you name, for text outside a page."),
 		Example("A phrase on this page, and in Indonesian", greetingOnThisPage),
 
 		Subheading("Plural forms"),
 		Paragraph("Languages count differently. English has a form for one and another for the rest; Indonesian and Japanese have one form for every count; French uses its singular for 0 as well as 1; Russian and Polish change form with the last digits; Arabic has six forms. gomix follows the plural rules of the Unicode CLDR for every language, so one call gives each its right form."),
 		Example("One message in seven languages", basketInSevenLanguages),
 		Paragraph("Each card sets lang and dir from its language, so screen readers pronounce it and the Arabic card runs right to left."),
+
+		Subheading("Components in every language"),
+		Paragraph("gomix's own components speak the forty languages below with nothing for you to write: a close button's label, a carousel's slide controls, a calendar's month buttons and a file upload's dropzone are said in the page's language, or a part's InLanguage, before any script runs."),
+		Paragraph("Some words are only known once the reader acts, such as how many files were chosen or how strong a password is. For these a page writes a template: the message in its language with the placeholders left in. The component's script finishes it with the gomixSay Alpine magic, which picks the plural form with the browser's own CLDR rules for the closest lang. Choose files or type a password in each card."),
+		Example("The same components in four languages", componentsInFourLanguages),
 
 		Subheading("A site in many languages"),
 		Paragraph("SiteLanguages names the languages a site speaks, its default first. Every page is served in the default language at its own path and in each other language under its tag: /rye/ and /id/rye/. A static build writes them all."),
@@ -61,7 +66,7 @@ func translations() IsComponent {
 
 		Subheading("Every language"),
 		Paragraph("What gomix knows of languages comes from the Unicode CLDR, through the golang.org/x/text module, so any BCP 47 tag works: its plural rules, its writing direction, taken from its script, and its Name, its name in itself for a language picker. Parse writes a tag the standard way, so zh-tw becomes zh-TW and the old tag in becomes id, and Match takes the CLDR's view of which languages are close, so a reader asking for zh-TW gets zh-Hant."),
-		Paragraph("Forty languages have constants, the ones gomix's own components will speak: English, Indonesian, Malay, Javanese, Chinese in simplified and traditional script, Japanese, Korean, Vietnamese, Thai, Filipino, Hindi, Bengali, Urdu, Tamil, Telugu, Marathi, Arabic, Hebrew, Persian, Turkish, Russian, Ukrainian, Polish, Czech, German, Dutch, French, Spanish, Portuguese for Brazil and Portugal, Italian, Swedish, Danish, Norwegian, Finnish, Greek, Romanian, Hungarian and Swahili."),
+		Paragraph("Forty languages have constants, the ones gomix's own components speak: English, Indonesian, Malay, Javanese, Chinese in simplified and traditional script, Japanese, Korean, Vietnamese, Thai, Filipino, Hindi, Bengali, Urdu, Tamil, Telugu, Marathi, Arabic, Hebrew, Persian, Turkish, Russian, Ukrainian, Polish, Czech, German, Dutch, French, Spanish, Portuguese for Brazil and Portugal, Italian, Swedish, Danish, Norwegian, Finnish, Greek, Romanian, Hungarian and Swahili."),
 
 		Subheading("Code samples from files"),
 		Paragraph("These are this guide's code samples, kept in files:"),
