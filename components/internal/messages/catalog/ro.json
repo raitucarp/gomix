@@ -97,5 +97,15 @@
   "AlreadyAdded": "{name} a fost deja adăugat",
   "GoToSlide": "Mergi la diapozitivul {slide:number}",
   "SlideOf": "{slide:number} din {total:number}",
-  "StepOf": "Pasul {step:number} din {total:number}"
+  "StepOf": "Pasul {step:number} din {total:number}",
+  "Conversation": "Conversație",
+  "Message": "Mesaj",
+  "SendMessage": "Trimite mesajul",
+  "IsTyping": "{name} scrie",
+  "SomeoneIsTyping": "Cineva scrie",
+  "MessageSending": "Se trimite",
+  "MessageSent": "Trimis",
+  "MessageDelivered": "Livrat",
+  "MessageRead": "Citit",
+  "MessageFailed": "Netrimis"
 }

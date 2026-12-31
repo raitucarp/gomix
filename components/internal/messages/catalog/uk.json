@@ -100,5 +100,15 @@
   "AlreadyAdded": "{name}: уже додано",
   "GoToSlide": "Перейти до слайда {slide:number}",
   "SlideOf": "{slide:number} з {total:number}",
-  "StepOf": "Крок {step:number} з {total:number}"
+  "StepOf": "Крок {step:number} з {total:number}",
+  "Conversation": "Розмова",
+  "Message": "Повідомлення",
+  "SendMessage": "Надіслати повідомлення",
+  "IsTyping": "{name} друкує",
+  "SomeoneIsTyping": "Хтось друкує",
+  "MessageSending": "Надсилання",
+  "MessageSent": "Надіслано",
+  "MessageDelivered": "Доставлено",
+  "MessageRead": "Прочитано",
+  "MessageFailed": "Не надіслано"
 }

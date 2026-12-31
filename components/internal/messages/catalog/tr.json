@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} zaten eklendi",
   "GoToSlide": "{slide:number}. slayta git",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "Adım {step:number} / {total:number}"
+  "StepOf": "Adım {step:number} / {total:number}",
+  "Conversation": "Sohbet",
+  "Message": "Mesaj",
+  "SendMessage": "Mesaj gönder",
+  "IsTyping": "{name} yazıyor",
+  "SomeoneIsTyping": "Biri yazıyor",
+  "MessageSending": "Gönderiliyor",
+  "MessageSent": "Gönderildi",
+  "MessageDelivered": "İletildi",
+  "MessageRead": "Okundu",
+  "MessageFailed": "Gönderilemedi"
 }

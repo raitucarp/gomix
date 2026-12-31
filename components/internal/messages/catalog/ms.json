@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name} sudah ditambah",
   "GoToSlide": "Pergi ke slaid {slide:number}",
   "SlideOf": "{slide:number} daripada {total:number}",
-  "StepOf": "Langkah {step:number} daripada {total:number}"
+  "StepOf": "Langkah {step:number} daripada {total:number}",
+  "Conversation": "Perbualan",
+  "Message": "Mesej",
+  "SendMessage": "Hantar mesej",
+  "IsTyping": "{name} sedang menaip",
+  "SomeoneIsTyping": "Seseorang sedang menaip",
+  "MessageSending": "Menghantar",
+  "MessageSent": "Dihantar",
+  "MessageDelivered": "Diterima",
+  "MessageRead": "Dibaca",
+  "MessageFailed": "Tidak dihantar"
 }

@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name} ถูกเพิ่มแล้ว",
   "GoToSlide": "ไปยังสไลด์ {slide:number}",
   "SlideOf": "{slide:number} จาก {total:number}",
-  "StepOf": "ขั้นตอนที่ {step:number} จาก {total:number}"
+  "StepOf": "ขั้นตอนที่ {step:number} จาก {total:number}",
+  "Conversation": "การสนทนา",
+  "Message": "ข้อความ",
+  "SendMessage": "ส่งข้อความ",
+  "IsTyping": "{name} กำลังพิมพ์",
+  "SomeoneIsTyping": "มีคนกำลังพิมพ์",
+  "MessageSending": "กำลังส่ง",
+  "MessageSent": "ส่งแล้ว",
+  "MessageDelivered": "ส่งถึงแล้ว",
+  "MessageRead": "อ่านแล้ว",
+  "MessageFailed": "ส่งไม่สำเร็จ"
 }

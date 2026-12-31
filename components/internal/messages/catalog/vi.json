@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name} đã được thêm",
   "GoToSlide": "Đến trang chiếu {slide:number}",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "Bước {step:number} / {total:number}"
+  "StepOf": "Bước {step:number} / {total:number}",
+  "Conversation": "Cuộc trò chuyện",
+  "Message": "Tin nhắn",
+  "SendMessage": "Gửi tin nhắn",
+  "IsTyping": "{name} đang nhập",
+  "SomeoneIsTyping": "Ai đó đang nhập",
+  "MessageSending": "Đang gửi",
+  "MessageSent": "Đã gửi",
+  "MessageDelivered": "Đã nhận",
+  "MessageRead": "Đã xem",
+  "MessageFailed": "Chưa gửi được"
 }

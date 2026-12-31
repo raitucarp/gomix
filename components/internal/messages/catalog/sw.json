@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} tayari imeongezwa",
   "GoToSlide": "Nenda kwenye slaidi {slide:number}",
   "SlideOf": "{slide:number} kati ya {total:number}",
-  "StepOf": "Hatua {step:number} kati ya {total:number}"
+  "StepOf": "Hatua {step:number} kati ya {total:number}",
+  "Conversation": "Mazungumzo",
+  "Message": "Ujumbe",
+  "SendMessage": "Tuma ujumbe",
+  "IsTyping": "{name} anaandika",
+  "SomeoneIsTyping": "Mtu anaandika",
+  "MessageSending": "Inatuma",
+  "MessageSent": "Imetumwa",
+  "MessageDelivered": "Imefika",
+  "MessageRead": "Imesomwa",
+  "MessageFailed": "Haijatumwa"
 }

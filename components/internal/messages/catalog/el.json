@@ -94,5 +94,15 @@
   "AlreadyAdded": "Το {name} έχει ήδη προστεθεί",
   "GoToSlide": "Μετάβαση στη διαφάνεια {slide:number}",
   "SlideOf": "{slide:number} από {total:number}",
-  "StepOf": "Βήμα {step:number} από {total:number}"
+  "StepOf": "Βήμα {step:number} από {total:number}",
+  "Conversation": "Συνομιλία",
+  "Message": "Μήνυμα",
+  "SendMessage": "Αποστολή μηνύματος",
+  "IsTyping": "{name} πληκτρολογεί",
+  "SomeoneIsTyping": "Κάποιος πληκτρολογεί",
+  "MessageSending": "Αποστολή",
+  "MessageSent": "Στάλθηκε",
+  "MessageDelivered": "Παραδόθηκε",
+  "MessageRead": "Διαβάστηκε",
+  "MessageFailed": "Δεν στάλθηκε"
 }

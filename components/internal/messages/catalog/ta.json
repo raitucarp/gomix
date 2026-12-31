@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} ஏற்கனவே சேர்க்கப்பட்டது",
   "GoToSlide": "ஸ்லைடு {slide:number} க்குச் செல்",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "படி {step:number} / {total:number}"
+  "StepOf": "படி {step:number} / {total:number}",
+  "Conversation": "உரையாடல்",
+  "Message": "செய்தி",
+  "SendMessage": "செய்தியை அனுப்பு",
+  "IsTyping": "{name} தட்டச்சு செய்கிறார்",
+  "SomeoneIsTyping": "யாரோ தட்டச்சு செய்கிறார்",
+  "MessageSending": "அனுப்புகிறது",
+  "MessageSent": "அனுப்பப்பட்டது",
+  "MessageDelivered": "சென்றடைந்தது",
+  "MessageRead": "படிக்கப்பட்டது",
+  "MessageFailed": "அனுப்பப்படவில்லை"
 }

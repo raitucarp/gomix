@@ -94,5 +94,15 @@
   "AlreadyAdded": "Naidagdag na ang {name}",
   "GoToSlide": "Pumunta sa slide {slide:number}",
   "SlideOf": "{slide:number} ng {total:number}",
-  "StepOf": "Hakbang {step:number} ng {total:number}"
+  "StepOf": "Hakbang {step:number} ng {total:number}",
+  "Conversation": "Usapan",
+  "Message": "Mensahe",
+  "SendMessage": "Ipadala ang mensahe",
+  "IsTyping": "Nagta-type si {name}",
+  "SomeoneIsTyping": "May nagta-type",
+  "MessageSending": "Ipinapadala",
+  "MessageSent": "Naipadala",
+  "MessageDelivered": "Naihatid",
+  "MessageRead": "Nabasa",
+  "MessageFailed": "Hindi naipadala"
 }

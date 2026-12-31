@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} پہلے ہی شامل ہے",
   "GoToSlide": "سلائیڈ {slide:number} پر جائیں",
   "SlideOf": "{slide:number} از {total:number}",
-  "StepOf": "مرحلہ {step:number} از {total:number}"
+  "StepOf": "مرحلہ {step:number} از {total:number}",
+  "Conversation": "گفتگو",
+  "Message": "پیغام",
+  "SendMessage": "پیغام بھیجیں",
+  "IsTyping": "{name} ٹائپ کر رہے ہیں",
+  "SomeoneIsTyping": "کوئی ٹائپ کر رہا ہے",
+  "MessageSending": "بھیجا جا رہا ہے",
+  "MessageSent": "بھیج دیا گیا",
+  "MessageDelivered": "پہنچ گیا",
+  "MessageRead": "پڑھ لیا گیا",
+  "MessageFailed": "نہیں بھیجا گیا"
 }

@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name}은(는) 이미 추가되었습니다",
   "GoToSlide": "{slide:number}번 슬라이드로 이동",
   "SlideOf": "{total:number}개 중 {slide:number}번째",
-  "StepOf": "{total:number}단계 중 {step:number}단계"
+  "StepOf": "{total:number}단계 중 {step:number}단계",
+  "Conversation": "대화",
+  "Message": "메시지",
+  "SendMessage": "메시지 보내기",
+  "IsTyping": "{name} 님이 입력 중",
+  "SomeoneIsTyping": "누군가 입력 중",
+  "MessageSending": "보내는 중",
+  "MessageSent": "보냄",
+  "MessageDelivered": "전달됨",
+  "MessageRead": "읽음",
+  "MessageFailed": "보내지 못함"
 }

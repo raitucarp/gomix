@@ -223,6 +223,16 @@ func (templateSet) Commands() i18n.Template {
 	return messageCatalog.Template("Commands")
 }
 
+// Conversation says “Conversation”.
+func (messageSet) Conversation() i18n.Phrase {
+	return messageCatalog.Phrase("Conversation")
+}
+
+// Conversation is the template of “Conversation”, for a browser to finish.
+func (templateSet) Conversation() i18n.Template {
+	return messageCatalog.Template("Conversation")
+}
+
 // Copied says “Copied”.
 func (messageSet) Copied() i18n.Phrase {
 	return messageCatalog.Phrase("Copied")
@@ -373,6 +383,16 @@ func (templateSet) IncreasedBy() i18n.Template {
 	return messageCatalog.Template("IncreasedBy")
 }
 
+// IsTyping says “{name} is typing”.
+func (messageSet) IsTyping(name string) i18n.Phrase {
+	return messageCatalog.Phrase("IsTyping", i18n.Text("name", name))
+}
+
+// IsTyping is the template of “{name} is typing”, for a browser to finish.
+func (templateSet) IsTyping() i18n.Template {
+	return messageCatalog.Template("IsTyping")
+}
+
 // ItemAdded says “{name} added”.
 func (messageSet) ItemAdded(name string) i18n.Phrase {
 	return messageCatalog.Phrase("ItemAdded", i18n.Text("name", name))
@@ -441,6 +461,66 @@ func (messageSet) Maximum() i18n.Phrase {
 // Maximum is the template of “Maximum”, for a browser to finish.
 func (templateSet) Maximum() i18n.Template {
 	return messageCatalog.Template("Maximum")
+}
+
+// Message says “Message”.
+func (messageSet) Message() i18n.Phrase {
+	return messageCatalog.Phrase("Message")
+}
+
+// Message is the template of “Message”, for a browser to finish.
+func (templateSet) Message() i18n.Template {
+	return messageCatalog.Template("Message")
+}
+
+// MessageDelivered says “Delivered”.
+func (messageSet) MessageDelivered() i18n.Phrase {
+	return messageCatalog.Phrase("MessageDelivered")
+}
+
+// MessageDelivered is the template of “Delivered”, for a browser to finish.
+func (templateSet) MessageDelivered() i18n.Template {
+	return messageCatalog.Template("MessageDelivered")
+}
+
+// MessageFailed says “Not sent”.
+func (messageSet) MessageFailed() i18n.Phrase {
+	return messageCatalog.Phrase("MessageFailed")
+}
+
+// MessageFailed is the template of “Not sent”, for a browser to finish.
+func (templateSet) MessageFailed() i18n.Template {
+	return messageCatalog.Template("MessageFailed")
+}
+
+// MessageRead says “Read”.
+func (messageSet) MessageRead() i18n.Phrase {
+	return messageCatalog.Phrase("MessageRead")
+}
+
+// MessageRead is the template of “Read”, for a browser to finish.
+func (templateSet) MessageRead() i18n.Template {
+	return messageCatalog.Template("MessageRead")
+}
+
+// MessageSending says “Sending”.
+func (messageSet) MessageSending() i18n.Phrase {
+	return messageCatalog.Phrase("MessageSending")
+}
+
+// MessageSending is the template of “Sending”, for a browser to finish.
+func (templateSet) MessageSending() i18n.Template {
+	return messageCatalog.Template("MessageSending")
+}
+
+// MessageSent says “Sent”.
+func (messageSet) MessageSent() i18n.Phrase {
+	return messageCatalog.Phrase("MessageSent")
+}
+
+// MessageSent is the template of “Sent”, for a browser to finish.
+func (templateSet) MessageSent() i18n.Template {
+	return messageCatalog.Template("MessageSent")
 }
 
 // Minimize says “Minimize”.
@@ -753,6 +833,16 @@ func (templateSet) SearchCommands() i18n.Template {
 	return messageCatalog.Template("SearchCommands")
 }
 
+// SendMessage says “Send message”.
+func (messageSet) SendMessage() i18n.Phrase {
+	return messageCatalog.Phrase("SendMessage")
+}
+
+// SendMessage is the template of “Send message”, for a browser to finish.
+func (templateSet) SendMessage() i18n.Template {
+	return messageCatalog.Template("SendMessage")
+}
+
 // ShowPassword says “Show password”.
 func (messageSet) ShowPassword() i18n.Phrase {
 	return messageCatalog.Phrase("ShowPassword")
@@ -811,6 +901,16 @@ func (messageSet) SmallerThan(size string) i18n.Phrase {
 // SmallerThan is the template of “smaller than {size}”, for a browser to finish.
 func (templateSet) SmallerThan() i18n.Template {
 	return messageCatalog.Template("SmallerThan")
+}
+
+// SomeoneIsTyping says “Someone is typing”.
+func (messageSet) SomeoneIsTyping() i18n.Phrase {
+	return messageCatalog.Phrase("SomeoneIsTyping")
+}
+
+// SomeoneIsTyping is the template of “Someone is typing”, for a browser to finish.
+func (templateSet) SomeoneIsTyping() i18n.Template {
+	return messageCatalog.Template("SomeoneIsTyping")
 }
 
 // StartSlideRotation says “Start slide rotation”.

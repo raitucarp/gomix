@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name} 已添加",
   "GoToSlide": "转到第 {slide:number} 张幻灯片",
   "SlideOf": "第 {slide:number} 张，共 {total:number} 张",
-  "StepOf": "第 {step:number} 步，共 {total:number} 步"
+  "StepOf": "第 {step:number} 步，共 {total:number} 步",
+  "Conversation": "对话",
+  "Message": "消息",
+  "SendMessage": "发送消息",
+  "IsTyping": "{name} 正在输入",
+  "SomeoneIsTyping": "有人正在输入",
+  "MessageSending": "正在发送",
+  "MessageSent": "已发送",
+  "MessageDelivered": "已送达",
+  "MessageRead": "已读",
+  "MessageFailed": "发送失败"
 }

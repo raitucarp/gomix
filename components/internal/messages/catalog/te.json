@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} ఇప్పటికే జోడించబడింది",
   "GoToSlide": "స్లయిడ్ {slide:number}కు వెళ్లు",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "దశ {step:number} / {total:number}"
+  "StepOf": "దశ {step:number} / {total:number}",
+  "Conversation": "సంభాషణ",
+  "Message": "సందేశం",
+  "SendMessage": "సందేశం పంపండి",
+  "IsTyping": "{name} టైప్ చేస్తున్నారు",
+  "SomeoneIsTyping": "ఎవరో టైప్ చేస్తున్నారు",
+  "MessageSending": "పంపుతోంది",
+  "MessageSent": "పంపబడింది",
+  "MessageDelivered": "చేరింది",
+  "MessageRead": "చదవబడింది",
+  "MessageFailed": "పంపబడలేదు"
 }

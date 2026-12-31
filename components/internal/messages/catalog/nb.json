@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} er allerede lagt til",
   "GoToSlide": "Gå til lysbilde {slide:number}",
   "SlideOf": "{slide:number} av {total:number}",
-  "StepOf": "Trinn {step:number} av {total:number}"
+  "StepOf": "Trinn {step:number} av {total:number}",
+  "Conversation": "Samtale",
+  "Message": "Melding",
+  "SendMessage": "Send melding",
+  "IsTyping": "{name} skriver",
+  "SomeoneIsTyping": "Noen skriver",
+  "MessageSending": "Sender",
+  "MessageSent": "Sendt",
+  "MessageDelivered": "Levert",
+  "MessageRead": "Lest",
+  "MessageFailed": "Ikke sendt"
 }

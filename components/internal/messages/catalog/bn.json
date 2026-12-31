@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} আগেই যোগ করা হয়েছে",
   "GoToSlide": "স্লাইড {slide:number}-এ যান",
   "SlideOf": "{slide:number}, মোট {total:number}",
-  "StepOf": "ধাপ {step:number}, মোট {total:number}"
+  "StepOf": "ধাপ {step:number}, মোট {total:number}",
+  "Conversation": "কথোপকথন",
+  "Message": "বার্তা",
+  "SendMessage": "বার্তা পাঠান",
+  "IsTyping": "{name} লিখছেন",
+  "SomeoneIsTyping": "কেউ লিখছেন",
+  "MessageSending": "পাঠানো হচ্ছে",
+  "MessageSent": "পাঠানো হয়েছে",
+  "MessageDelivered": "পৌঁছেছে",
+  "MessageRead": "পড়া হয়েছে",
+  "MessageFailed": "পাঠানো যায়নি"
 }
