@@ -6,6 +6,8 @@ type RootComponent struct {
 	identifier string
 	content    *ContentComponent
 	modal      ModalOptions
+	dock       Dock
+	backdrop   bool
 }
 
 // Root renders a drawer. identifier is the id of its drawer element, and
@@ -22,6 +24,7 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 			drawer.content = part
 		case *BackdropComponent:
 			backdrop = true
+			drawer.backdrop = true
 			continue
 		}
 		drawer.element.Children(part.Element())
@@ -40,14 +43,17 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 // action triggers close it, and the title and description label it.
 func (drawer *RootComponent) wire() {
 	titled, described := false, false
+	open, close := drawer.commands()
 	EachPart(drawer.element, recipe.Name(), func(part WiredPart) {
 		switch part.Name {
 		case partTrigger:
-			part.Invoke(drawer.identifier, CommandShowModal)
-			part.SetAttribute("aria-haspopup", "drawer")
+			part.Invoke(drawer.identifier, open)
+			if drawer.dock == "" {
+				part.SetAttribute("aria-haspopup", "drawer")
+			}
 			part.SetAttribute("aria-controls", drawer.identifier)
 		case partCloseTrigger, partActionTrigger:
-			part.Invoke(drawer.identifier, CommandClose)
+			part.Invoke(drawer.identifier, close)
 		case partTitle:
 			if part.Index == 0 {
 				part.SetAttribute("id", drawer.identifier+"-title")
@@ -65,6 +71,10 @@ func (drawer *RootComponent) wire() {
 			return
 		}
 		part.SetAttribute("id", drawer.identifier)
+		// A docked drawer's popover is no window, so nothing names it.
+		if drawer.dock != "" {
+			return
+		}
 		if titled {
 			part.SetAttribute("aria-labelledby", drawer.identifier+"-title")
 		}
@@ -77,7 +87,7 @@ func (drawer *RootComponent) wire() {
 // applyModal gives the dialog element the modal behaviour with the
 // current options.
 func (drawer *RootComponent) applyModal() {
-	if drawer.content != nil {
+	if drawer.content != nil && drawer.dock == "" {
 		Modal(drawer.content.element, drawer.modal)
 	}
 }

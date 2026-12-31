@@ -12,6 +12,21 @@ func (component *ActionTriggerComponent) VariantSolid() *ActionTriggerComponent 
 	return component.Variant(VariantSolid)
 }
 
+// DockSm is Dock(DockSm).
+func (component *RootComponent) DockSm() *RootComponent { return component.Dock(DockSm) }
+
+// DockMd is Dock(DockMd).
+func (component *RootComponent) DockMd() *RootComponent { return component.Dock(DockMd) }
+
+// DockLg is Dock(DockLg).
+func (component *RootComponent) DockLg() *RootComponent { return component.Dock(DockLg) }
+
+// DockXl is Dock(DockXl).
+func (component *RootComponent) DockXl() *RootComponent { return component.Dock(DockXl) }
+
+// Dock2xl is Dock(Dock2xl).
+func (component *RootComponent) Dock2xl() *RootComponent { return component.Dock(Dock2xl) }
+
 // PaletteBlue is Palette(PaletteBlue).
 func (component *RootComponent) PaletteBlue() *RootComponent { return component.Palette(PaletteBlue) }
 

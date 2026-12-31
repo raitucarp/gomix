@@ -70,6 +70,12 @@ var recipe = NewRecipe("drawer",
 	RecipeCompound(map[VariantKey]string{keyPlacement: string(PlacementTop)}, PartStyle(partPositioner, MaxWNone())),
 	RecipeCompound(map[VariantKey]string{keyPlacement: string(PlacementBottom)}, PartStyle(partPositioner, MaxWNone())),
 
+	dockVariant(DockSm, Sm),
+	dockVariant(DockMd, Md),
+	dockVariant(DockLg, Lg),
+	dockVariant(DockXl, Xl),
+	dockVariant(Dock2xl, TwoXl),
+
 	RecipeDefault(keyPlacement, string(PlacementEnd)),
 	RecipeDefault(KeySize, string(SizeXs)),
 )
