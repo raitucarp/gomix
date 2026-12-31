@@ -61,6 +61,11 @@
    "row": 0,
    "sheet": "sheet-gallery-29"
   },
+  "addons/highlight": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-32"
+  },
   "addons/htmx": {
    "column": 2,
    "row": 0,
@@ -85,6 +90,21 @@
    "column": 3,
    "row": 1,
    "sheet": "sheet-gallery-29"
+  },
+  "addons/motion": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-32"
+  },
+  "addons/router": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-32"
+  },
+  "addons/state": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-32"
   },
   "addons/three": {
    "column": 0,
@@ -1331,6 +1351,11 @@
    "row": 1,
    "sheet": "sheet-gallery-01"
   },
+  "guides/control-flow": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-32"
+  },
   "guides/elements": {
    "column": 2,
    "row": 1,
@@ -1385,6 +1410,11 @@
    "column": 1,
    "row": 0,
    "sheet": "sheet-gallery-02"
+  },
+  "guides/typed-routes": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-32"
   },
   "guides/your-own-component": {
    "column": 2,
@@ -1441,10 +1471,910 @@
    "row": 3,
    "sheet": "sheet-gallery-29"
   },
+  "icons/ant-design-icons": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/bootstrap-icons": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/box-icons": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/circum-icons": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/css-gg": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/devicons": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/eva-icons": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/feather": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/flat-color-icons": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/fluentui-system-icons": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-32"
+  },
+  "icons/fontawesome-5": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/fontawesome-6": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/game-icons": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/govicons": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/grommet-icons": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/heroicons": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/icomoon-free": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/iconoir": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/iconpark": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/icons8-line-awesome": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/line-icons": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/lucide": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/octicons": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/phospor": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/radix-icons": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/remix-icon": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-33"
+  },
+  "icons/simple-icons": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/simple-line-icons": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/tabler-icons": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/themify-icons": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/typicons": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/vscode-icons": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/weather-icons": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-34"
+  },
+  "icons/zondicons": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-34"
+  },
   "reference": {
    "column": 3,
    "row": 3,
    "sheet": "sheet-gallery-29"
+  },
+  "reference/addons/alpinejs": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/chart": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/diagram": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/google-fonts": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/highlight": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/htmx": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/hyperscript": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/markdown": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-34"
+  },
+  "reference/addons/math": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/addons/modern-normalize": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/addons/motion": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/addons/router": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/addons/state": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/addons/three": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/accordion": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/action_bar": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/alert": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/aspect_ratio": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/avatar": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/badge": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/bleed": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/blockquote": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/box": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/breadcrumb": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-35"
+  },
+  "reference/components/button": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/calendar": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/card": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/carousel": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/center": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/checkbox": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/checkbox_card": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/checkbox_indicator": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/client_only": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/clipboard": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/close_button": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/code": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/code_block": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/collapsible": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/color_picker": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/color_swatch": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-36"
+  },
+  "reference/components/combobox": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/command": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/container": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/data_list": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/date_input": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/date_picker": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/dialog": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/download_button": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/drawer": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/em": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/empty_state": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/field": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/fieldset": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/file_upload": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/flex": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/floating_panel": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-37"
+  },
+  "reference/components/form": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/format_byte": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/format_date": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/format_number": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/grid": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/group": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/heading": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/highlight": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/hover_card": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/hstack": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/icon": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/icon_button": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/image": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/indicator": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/inline_edit": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-38"
+  },
+  "reference/components/input": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/kbd": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/link": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/list": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/listbox": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/mark": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/marquee": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/menu": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/meter": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/native_checkbox": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/native_radio": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/native_select": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/navigation_menu": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/number_input": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/pagination": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/password_input": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-39"
+  },
+  "reference/components/pin_input": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/popover": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/portal": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/presence": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/progress": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/progress_circle": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/prose": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/qr_code": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/radio": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/radio_card": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/radio_indicator": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/rating": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/scroll_area": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/segmented_control": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/select": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/separator": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-40"
+  },
+  "reference/components/show": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/simple_grid": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/skeleton": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/skip_nav": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/slider": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/spinner": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/splitter": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/stack": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/statistic": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/status": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/steps": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/stretched_link": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/switch": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/table": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/tabs": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/tag": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-41"
+  },
+  "reference/components/tags_input": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/text": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/textarea": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/theme_scope": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/timeline": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/toast": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/toggle": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/toggle_tip": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/toolbar": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/tooltip": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/tour": {
+   "column": 2,
+   "row": 2,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/tree_view": {
+   "column": 3,
+   "row": 2,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/ui": {
+   "column": 0,
+   "row": 3,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/utility": {
+   "column": 1,
+   "row": 3,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/visually_hidden": {
+   "column": 2,
+   "row": 3,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/vstack": {
+   "column": 3,
+   "row": 3,
+   "sheet": "sheet-gallery-42"
+  },
+  "reference/components/wrap": {
+   "column": 0,
+   "row": 0,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/constants": {
+   "column": 1,
+   "row": 0,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/design": {
+   "column": 2,
+   "row": 0,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/element": {
+   "column": 3,
+   "row": 0,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/gomix": {
+   "column": 0,
+   "row": 1,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/icons": {
+   "column": 1,
+   "row": 1,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/styles": {
+   "column": 2,
+   "row": 1,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/theme": {
+   "column": 3,
+   "row": 1,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/theme/presets/openprops": {
+   "column": 0,
+   "row": 2,
+   "sheet": "sheet-gallery-43"
+  },
+  "reference/value": {
+   "column": 1,
+   "row": 2,
+   "sheet": "sheet-gallery-43"
   },
   "router/layouts-and-outlets": {
    "column": 2,
