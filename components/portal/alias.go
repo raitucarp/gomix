@@ -15,109 +15,116 @@ import (
 )
 
 type (
-	AlpineEvent                  = alpinejs.Event
-	AlpineKey                    = alpinejs.Key
-	Comp                         = components.Comp
-	IsComponent                  = components.IsComponent
-	PageStyler                   = components.PageStyler
-	CollectionOptions            = behavior.CollectionOptions
-	Expr                         = behavior.Expr
-	InterestOptions              = behavior.InterestOptions
-	InvokerCommand               = behavior.InvokerCommand
-	ModalOptions                 = behavior.ModalOptions
-	Orientation                  = behavior.Orientation
-	Placement                    = behavior.Placement
-	RovingOptions                = behavior.RovingOptions
-	ScriptBinding                = behavior.ScriptBinding
-	ScriptData                   = behavior.ScriptData
-	TransitionClasses            = behavior.TransitionClasses
-	WiredPart                    = behavior.WiredPart
-	Icon                         = glyph.Icon
-	Name                         = glyph.Name
-	ComponentSize                = ui.ComponentSize
-	GlyphIcon                    = ui.GlyphIcon
-	GlyphName                    = ui.GlyphName
-	Palette                      = ui.Palette
-	PartProps                    = ui.PartProps
-	Recipe                       = ui.Recipe
-	RecipeOption                 = ui.RecipeOption
-	Token                        = ui.Token
-	UiOrientation                = ui.Orientation
-	UiPlacement                  = ui.Placement
-	VariantKey                   = ui.VariantKey
-	AnchorRel                    = element.AnchorRel
-	AnchorTarget                 = element.AnchorTarget
-	AreaShape                    = element.AreaShape
-	AudioPreload                 = element.AudioPreload
-	AutoCapitalize               = element.AutoCapitalize
-	AutoComplete                 = element.AutoComplete
-	ButtonCommand                = element.ButtonCommand
-	ButtonType                   = element.ButtonType
-	CrossOrigin                  = element.CrossOrigin
-	DialogClosedBy               = element.DialogClosedBy
-	Direction                    = element.Direction
-	EncType                      = element.EncType
-	FetchPriority                = element.FetchPriority
-	FormMethod                   = element.FormMethod
-	FormRel                      = element.FormRel
-	FormTarget                   = element.FormTarget
-	HtmlElement                  = element.HtmlElement
-	HttpEquiv                    = element.HttpEquiv
-	IframeReferrerPolicy         = element.IframeReferrerPolicy
-	IframeSandbox                = element.IframeSandbox
-	ImageDecoding                = element.ImageDecoding
-	ImageReferrerPolicy          = element.ImageReferrerPolicy
-	InputAccept                  = element.InputAccept
-	InputAutoCompleteValue       = element.InputAutoCompleteValue
-	InputFileExtension           = element.InputFileExtension
-	InputMediaType               = element.InputMediaType
-	InputMode                    = element.InputMode
-	InputType                    = element.InputType
-	IsElement                    = element.IsElement
-	IsForm                       = element.IsForm
-	IsHeadElement                = element.IsHeadElement
-	KeyHint                      = element.KeyHint
-	LanguageCode                 = element.LanguageCode
-	LinkDestination              = element.LinkDestination
-	LinkRelationship             = element.LinkRelationship
-	Loading                      = element.Loading
-	MetaName                     = element.MetaName
-	OrderedListType              = element.OrderedListType
-	PopoverTargetAction          = element.PopoverTargetAction
-	RefererPolicy                = element.RefererPolicy
-	ShadowRootMode               = element.ShadowRootMode
-	TargetAction                 = element.TargetAction
-	TextAreaWrap                 = element.TextAreaWrap
-	ThScope                      = element.ThScope
-	TrackKind                    = element.TrackKind
-	TranslateOptions             = element.TranslateOptions
-	VideoPreload                 = element.VideoPreload
-	ApplyProp                    = styles.ApplyProp
-	CssStyle                     = styles.Style
-	Prop                         = styles.Prop
-	Properties                   = styles.Properties
-	Props                        = styles.Props
-	SpacingStep                  = styles.SpacingStep
-	StyleProp                    = styles.StyleProp
-	StyleVariant                 = styles.StyleVariant
-	Theme                        = theme.Theme
-	ThemeDarkModeScope           = theme.DarkModeScope
-	ThemeNamespace               = theme.Namespace
-	ThemeParam                   = theme.ThemeParam
-	ThemeUtilityClass            = theme.UtilityClass
-	ThemeVariables               = theme.Variables
-	Angle                        = value.Angle
-	CustomProperty               = value.CustomProperty
-	Hexcolor                     = value.Hexcolor
-	HslaColor                    = value.HslaColor
-	LiteralValue                 = value.LiteralValue
-	NumberValue[T value.Numeric] = value.NumberValue[T]
-	Numeric                      = value.Numeric
-	PercentageValue              = value.PercentageValue
-	RatioValue                   = value.RatioValue
-	RgbaColor                    = value.RgbaColor
-	Unit[T value.Numeric]        = value.Unit[T]
-	Value                        = value.Value
+	AlpineEvent                      = alpinejs.Event
+	AlpineKey                        = alpinejs.Key
+	Comp                             = components.Comp
+	EachComponent[Item any]          = components.EachComponent[Item]
+	IsComponent                      = components.IsComponent
+	MatchCase[Value comparable]      = components.MatchCase[Value]
+	MatchComponent[Value comparable] = components.MatchComponent[Value]
+	PageStyler                       = components.PageStyler
+	CollectionOptions                = behavior.CollectionOptions
+	Expr                             = behavior.Expr
+	InterestOptions                  = behavior.InterestOptions
+	InvokerCommand                   = behavior.InvokerCommand
+	ModalOptions                     = behavior.ModalOptions
+	Orientation                      = behavior.Orientation
+	Placement                        = behavior.Placement
+	RovingOptions                    = behavior.RovingOptions
+	ScriptBinding                    = behavior.ScriptBinding
+	ScriptData                       = behavior.ScriptData
+	TransitionClasses                = behavior.TransitionClasses
+	WiredPart                        = behavior.WiredPart
+	Icon                             = glyph.Icon
+	Name                             = glyph.Name
+	ComponentSize                    = ui.ComponentSize
+	GlyphIcon                        = ui.GlyphIcon
+	GlyphName                        = ui.GlyphName
+	Palette                          = ui.Palette
+	PartProps                        = ui.PartProps
+	Recipe                           = ui.Recipe
+	RecipeOption                     = ui.RecipeOption
+	Token                            = ui.Token
+	UiOrientation                    = ui.Orientation
+	UiPlacement                      = ui.Placement
+	VariantKey                       = ui.VariantKey
+	AnchorRel                        = element.AnchorRel
+	AnchorTarget                     = element.AnchorTarget
+	AreaShape                        = element.AreaShape
+	AudioPreload                     = element.AudioPreload
+	AutoCapitalize                   = element.AutoCapitalize
+	AutoComplete                     = element.AutoComplete
+	ButtonCommand                    = element.ButtonCommand
+	ButtonType                       = element.ButtonType
+	CrossOrigin                      = element.CrossOrigin
+	DialogClosedBy                   = element.DialogClosedBy
+	Direction                        = element.Direction
+	EncType                          = element.EncType
+	FetchPriority                    = element.FetchPriority
+	FormMethod                       = element.FormMethod
+	FormRel                          = element.FormRel
+	FormTarget                       = element.FormTarget
+	HtmlElement                      = element.HtmlElement
+	HttpEquiv                        = element.HttpEquiv
+	IframeReferrerPolicy             = element.IframeReferrerPolicy
+	IframeSandbox                    = element.IframeSandbox
+	ImageDecoding                    = element.ImageDecoding
+	ImageReferrerPolicy              = element.ImageReferrerPolicy
+	InputAccept                      = element.InputAccept
+	InputAutoCompleteValue           = element.InputAutoCompleteValue
+	InputFileExtension               = element.InputFileExtension
+	InputMediaType                   = element.InputMediaType
+	InputMode                        = element.InputMode
+	InputType                        = element.InputType
+	IsElement                        = element.IsElement
+	IsForm                           = element.IsForm
+	IsHeadElement                    = element.IsHeadElement
+	KeyHint                          = element.KeyHint
+	LanguageCode                     = element.LanguageCode
+	LinkDestination                  = element.LinkDestination
+	LinkRelationship                 = element.LinkRelationship
+	Loading                          = element.Loading
+	MetaName                         = element.MetaName
+	OrderedListType                  = element.OrderedListType
+	PopoverTargetAction              = element.PopoverTargetAction
+	RefererPolicy                    = element.RefererPolicy
+	ShadowRootMode                   = element.ShadowRootMode
+	TargetAction                     = element.TargetAction
+	TextAreaWrap                     = element.TextAreaWrap
+	ThScope                          = element.ThScope
+	TrackKind                        = element.TrackKind
+	TranslateOptions                 = element.TranslateOptions
+	VideoPreload                     = element.VideoPreload
+	ApplyProp                        = styles.ApplyProp
+	CssStyle                         = styles.Style
+	Prop                             = styles.Prop
+	Properties                       = styles.Properties
+	Props                            = styles.Props
+	SpacingStep                      = styles.SpacingStep
+	StyleProp                        = styles.StyleProp
+	StyleVariant                     = styles.StyleVariant
+	Theme                            = theme.Theme
+	ThemeDarkModeScope               = theme.DarkModeScope
+	ThemeNamespace                   = theme.Namespace
+	ThemeParam                       = theme.ThemeParam
+	ThemeUtilityClass                = theme.UtilityClass
+	ThemeVariables                   = theme.Variables
+	Angle                            = value.Angle
+	ColorStopValue                   = value.ColorStopValue
+	CustomProperty                   = value.CustomProperty
+	Hexcolor                         = value.Hexcolor
+	HslaColor                        = value.HslaColor
+	LayersValue                      = value.LayersValue
+	LightDarkColorValue              = value.LightDarkColorValue
+	LiteralValue                     = value.LiteralValue
+	NumberValue[T value.Numeric]     = value.NumberValue[T]
+	Numeric                          = value.Numeric
+	PercentageValue                  = value.PercentageValue
+	RadialGradientValue              = value.RadialGradientValue
+	RatioValue                       = value.RatioValue
+	RgbaColor                        = value.RgbaColor
+	Unit[T value.Numeric]            = value.Unit[T]
+	Value                            = value.Value
 )
 
 const (
@@ -858,11 +865,17 @@ var (
 	ApplyLayout                          = components.ApplyLayout
 	Component                            = components.Component
 	ExtractCSS                           = components.ExtractCSS
+	If                                   = components.If
+	IfElse                               = components.IfElse
 	PageStyles                           = components.PageStyles
 	PrependToPage                        = components.PrependToPage
 	RegisterPageStyler                   = components.RegisterPageStyler
 	Render                               = components.Render
+	Repeat                               = components.Repeat
+	StylesOnly                           = components.StylesOnly
+	UseUtilityClasses                    = components.UseUtilityClasses
 	Uses                                 = components.Uses
+	When                                 = components.When
 	Anchor                               = behavior.Anchor
 	BindState                            = behavior.BindState
 	CheckScript                          = behavior.CheckScript
@@ -5998,6 +6011,7 @@ var (
 	ColorBurnBlend                       = value.ColorBurnBlend
 	ColorDodgeBlend                      = value.ColorDodgeBlend
 	ColorMix                             = value.ColorMix
+	ColorStop                            = value.ColorStop
 	ConicGradient                        = value.ConicGradient
 	Cos                                  = value.Cos
 	CubicBezier                          = value.CubicBezier
@@ -6015,6 +6029,8 @@ var (
 	HueBlend                             = value.HueBlend
 	Infinity                             = value.Infinity
 	Large                                = value.Large
+	Layers                               = value.Layers
+	LightDarkColor                       = value.LightDarkColor
 	LightenBlend                         = value.LightenBlend
 	Literal                              = value.Literal
 	LuminosityBlend                      = value.LuminosityBlend
@@ -6029,6 +6045,7 @@ var (
 	Percent                              = value.Percent
 	Pi                                   = value.Pi
 	Property                             = value.Property
+	RadialGradient                       = value.RadialGradient
 	Radian                               = value.Radian
 	Ratio                                = value.Ratio
 	Rgb                                  = value.Rgb
@@ -6037,6 +6054,7 @@ var (
 	ScreenBlend                          = value.ScreenBlend
 	SoftLightBlend                       = value.SoftLightBlend
 	Subtract                             = value.Subtract
+	Transparent                          = value.Transparent
 	Turn                                 = value.Turn
 	Url                                  = value.Url
 	ValueAnchor                          = value.Anchor
@@ -6050,6 +6068,18 @@ var (
 	XXSmall                              = value.XXSmall
 	XXXLarge                             = value.XXXLarge
 )
+
+func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
+	return components.Case[Value](p0, p1)
+}
+
+func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsComponent) *components.EachComponent[Item] {
+	return components.Each[Item](p0, p1)
+}
+
+func Match[Value comparable](p0 Value, p1 ...components.MatchCase[Value]) *components.MatchComponent[Value] {
+	return components.Match[Value](p0, p1...)
+}
 
 func CssBottom[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Bottom[Step](p0)

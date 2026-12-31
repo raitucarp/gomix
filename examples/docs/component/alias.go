@@ -147,9 +147,13 @@ type (
 	PageParam                          = gomix.PageParam
 	PageParams                         = gomix.PageParams
 	PageSetup                          = gomix.PageSetup
+	Route[Address any]                 = gomix.Route[Address]
 	Scope                              = gomix.Scope
 	Comp                               = components.Comp
+	EachComponent[Item any]            = components.EachComponent[Item]
 	IsComponent                        = components.IsComponent
+	MatchCase[Value comparable]        = components.MatchCase[Value]
+	MatchComponent[Value comparable]   = components.MatchComponent[Value]
 	PageStyler                         = components.PageStyler
 	AccordionContentComponent          = accordion.ContentComponent
 	AccordionItemComponent             = accordion.ItemComponent
@@ -788,13 +792,17 @@ type (
 	StyleProp                          = styles.StyleProp
 	StyleVariant                       = styles.StyleVariant
 	Angle                              = value.Angle
+	ColorStopValue                     = value.ColorStopValue
 	CustomProperty                     = value.CustomProperty
 	Hexcolor                           = value.Hexcolor
 	HslaColor                          = value.HslaColor
+	LayersValue                        = value.LayersValue
+	LightDarkColorValue                = value.LightDarkColorValue
 	LiteralValue                       = value.LiteralValue
 	NumberValue[T value.Numeric]       = value.NumberValue[T]
 	Numeric                            = value.Numeric
 	PercentageValue                    = value.PercentageValue
+	RadialGradientValue                = value.RadialGradientValue
 	RatioValue                         = value.RatioValue
 	RgbaColor                          = value.RgbaColor
 	Unit[T value.Numeric]              = value.Unit[T]
@@ -2691,6 +2699,7 @@ var (
 	Features                          = gomix.Features
 	FragmentAt                        = gomix.FragmentAt
 	FragmentComponent                 = gomix.FragmentComponent
+	FragmentStaticGenerationPath      = gomix.FragmentStaticGenerationPath
 	GomixAddons                       = gomix.Addons
 	Head                              = gomix.Head
 	JavaScripts                       = gomix.JavaScripts
@@ -2725,11 +2734,17 @@ var (
 	ApplyLayout                       = components.ApplyLayout
 	Component                         = components.Component
 	ExtractCSS                        = components.ExtractCSS
+	If                                = components.If
+	IfElse                            = components.IfElse
 	PageStyles                        = components.PageStyles
 	PrependToPage                     = components.PrependToPage
 	RegisterPageStyler                = components.RegisterPageStyler
 	Render                            = components.Render
+	Repeat                            = components.Repeat
+	StylesOnly                        = components.StylesOnly
+	UseUtilityClasses                 = components.UseUtilityClasses
 	Uses                              = components.Uses
+	When                              = components.When
 	Accordion                         = accordion.Root
 	AccordionContent                  = accordion.Content
 	AccordionItem                     = accordion.Item
@@ -3230,6 +3245,7 @@ var (
 	Var                               = element.Var
 	Video                             = element.Video
 	Wbr                               = element.Wbr
+	AddonIcon                         = site.AddonIcon
 	Addons                            = site.Addons
 	Anatomy                           = site.Anatomy
 	Bullets                           = site.Bullets
@@ -3238,6 +3254,7 @@ var (
 	CodeFile                          = site.CodeFile
 	CodeListing                       = site.CodeListing
 	CompassDrawing                    = site.CompassDrawing
+	ComponentIcon                     = site.ComponentIcon
 	Components                        = site.Components
 	Content                           = site.Content
 	DataTable                         = site.DataTable
@@ -3250,6 +3267,8 @@ var (
 	ExternalLink                      = site.ExternalLink
 	FormattedMarkup                   = site.FormattedMarkup
 	Frame                             = site.Frame
+	Gallery                           = site.Gallery
+	GalleryCard                       = site.GalleryCard
 	GettingStarted                    = site.GettingStarted
 	Guides                            = site.Guides
 	HarbourDayImage                   = site.HarbourDayImage
@@ -3258,11 +3277,13 @@ var (
 	Icons                             = site.Icons
 	InlineCode                        = site.InlineCode
 	Keystroke                         = site.Keystroke
+	LazyStylesheet                    = site.LazyStylesheet
 	Lead                              = site.Lead
 	MarkupListing                     = site.MarkupListing
 	MethodExample                     = site.MethodExample
 	Minor                             = site.Minor
 	Note                              = site.Note
+	PackageIcon                       = site.PackageIcon
 	Pages                             = site.Pages
 	Paragraph                         = site.Paragraph
 	Reference                         = site.Reference
@@ -9605,6 +9626,7 @@ var (
 	ColorBurnBlend                    = value.ColorBurnBlend
 	ColorDodgeBlend                   = value.ColorDodgeBlend
 	ColorMix                          = value.ColorMix
+	ColorStop                         = value.ColorStop
 	ConicGradient                     = value.ConicGradient
 	Cos                               = value.Cos
 	CubicBezier                       = value.CubicBezier
@@ -9622,6 +9644,8 @@ var (
 	HueBlend                          = value.HueBlend
 	Infinity                          = value.Infinity
 	Large                             = value.Large
+	Layers                            = value.Layers
+	LightDarkColor                    = value.LightDarkColor
 	LightenBlend                      = value.LightenBlend
 	Literal                           = value.Literal
 	LuminosityBlend                   = value.LuminosityBlend
@@ -9636,6 +9660,7 @@ var (
 	Percent                           = value.Percent
 	Pi                                = value.Pi
 	Property                          = value.Property
+	RadialGradient                    = value.RadialGradient
 	Radian                            = value.Radian
 	Ratio                             = value.Ratio
 	Rgb                               = value.Rgb
@@ -9644,6 +9669,7 @@ var (
 	ScreenBlend                       = value.ScreenBlend
 	SoftLightBlend                    = value.SoftLightBlend
 	Subtract                          = value.Subtract
+	Transparent                       = value.Transparent
 	Turn                              = value.Turn
 	Url                               = value.Url
 	ValueBlur                         = value.Blur
@@ -9656,6 +9682,22 @@ var (
 	XXSmall                           = value.XXSmall
 	XXXLarge                          = value.XXXLarge
 )
+
+func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
+	return gomix.NewRoute[Address](p0)
+}
+
+func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
+	return components.Case[Value](p0, p1)
+}
+
+func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsComponent) *components.EachComponent[Item] {
+	return components.Each[Item](p0, p1)
+}
+
+func Match[Value comparable](p0 Value, p1 ...components.MatchCase[Value]) *components.MatchComponent[Value] {
+	return components.Match[Value](p0, p1...)
+}
 
 func ForEach[T any](p0 ...T) *utility.ForEachComponent[T] {
 	return utility.ForEach[T](p0...)
