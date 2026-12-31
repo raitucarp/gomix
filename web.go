@@ -2,6 +2,7 @@ package gomix
 
 import (
 	"fmt"
+	"github.com/raitucarp/gomix/i18n"
 	"io/fs"
 	"maps"
 	"slices"
@@ -57,6 +58,8 @@ type webPage struct {
 	sitemap bool
 	// pageCards draw a preview picture for each page; see PageCards.
 	pageCards *PageCardSettings
+	// languages are the languages the site speaks; see SiteLanguages.
+	languages []i18n.Language
 }
 
 func WebAddons(addons ...AppParam) AppParam {

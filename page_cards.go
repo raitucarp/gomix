@@ -49,10 +49,11 @@ func PageCards(settings PageCardSettings) AppParam {
 }
 
 // describeForSearch gives a resolved page what the app knows about the
-// site: its address and name, and a preview picture when the page has
-// none, a card of its own or the app's.
+// site: its address, name and languages, and a preview picture when the
+// page has none, a card of its own or the app's.
 func (app *Application) describeForSearch(page *Page) {
 	page.siteAddress = app.web.siteAddress
+	page.languages = app.siteLanguages()
 	page.siteName = app.name
 	if page.socialImage == nil {
 		page.socialImage = app.pageCard(page)
