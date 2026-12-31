@@ -344,6 +344,7 @@ type (
 	DrawerCloseTriggerComponent                   = drawer.CloseTriggerComponent
 	DrawerContentComponent                        = drawer.ContentComponent
 	DrawerDescriptionComponent                    = drawer.DescriptionComponent
+	DrawerDock                                    = drawer.Dock
 	DrawerFooterComponent                         = drawer.FooterComponent
 	DrawerHeaderComponent                         = drawer.HeaderComponent
 	DrawerPlacement                               = drawer.Placement
@@ -860,6 +861,7 @@ const (
 	ChartLegendTop                                  = chart.LegendTop
 	ChartVersion                                    = chart.Version
 	LayerOrder                                      = components.LayerOrder
+	LayerPaint                                      = components.LayerPaint
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
@@ -1252,6 +1254,11 @@ const (
 	DownloadButtonSolid                             = download_button.Solid
 	DownloadButtonSubtle                            = download_button.Subtle
 	DownloadButtonSurface                           = download_button.Surface
+	DrawerDock2xl                                   = drawer.Dock2xl
+	DrawerDockLg                                    = drawer.DockLg
+	DrawerDockMd                                    = drawer.DockMd
+	DrawerDockSm                                    = drawer.DockSm
+	DrawerDockXl                                    = drawer.DockXl
 	DrawerPlacementBottom                           = drawer.PlacementBottom
 	DrawerPlacementEnd                              = drawer.PlacementEnd
 	DrawerPlacementStart                            = drawer.PlacementStart

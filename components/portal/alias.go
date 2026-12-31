@@ -153,6 +153,7 @@ const (
 	AlpineKeyUp                                     = alpinejs.KeyUp
 	AlpineVersion                                   = alpinejs.Version
 	LayerOrder                                      = components.LayerOrder
+	LayerPaint                                      = components.LayerPaint
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens

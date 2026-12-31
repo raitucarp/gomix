@@ -142,6 +142,7 @@ type (
 
 const (
 	LayerOrder                                      = components.LayerOrder
+	LayerPaint                                      = components.LayerPaint
 	LayerRecipes                                    = components.LayerRecipes
 	LayerReset                                      = components.LayerReset
 	LayerTokens                                     = components.LayerTokens
