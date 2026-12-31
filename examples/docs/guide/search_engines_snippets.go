@@ -21,4 +21,6 @@ var (
 	searchGeneratedSnippet string
 	//go:embed snippets/search_workflow.txt
 	searchWorkflowSnippet string
+	//go:embed snippets/search_language_models.txt
+	searchLanguageModelsSnippet string
 )

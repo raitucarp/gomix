@@ -20,7 +20,7 @@ const licenseAddress = sourceAddress + "/blob/main/LICENSE"
 
 // searchEngineParameters tell search engines and link previews about the
 // site: where it lives, its pages in a sitemap, what crawlers may fetch,
-// and a feed of its guides and tutorials.
+// a feed of its guides and tutorials, and an index for language models.
 func searchEngineParameters(pages []DocumentationPage, listed []DocumentationPage) []AppParam {
 	return []AppParam{
 		SiteAddress(siteAddress),
@@ -32,7 +32,40 @@ func searchEngineParameters(pages []DocumentationPage, listed []DocumentationPag
 			Description: "New and changed guides and tutorials for gomix, the Go framework for the web.",
 			Entries:     func() []FeedEntry { return feedEntries(pages, listed) },
 		}),
+		LanguageModelIndex(LanguageModelIndexSettings{
+			Title:    siteName,
+			Summary:  siteSummary,
+			Details:  languageModelDetails,
+			Sections: languageModelSections(listed),
+		}),
 	}
+}
+
+// languageModelDetails tell a language model what it most needs to write
+// gomix code well.
+const languageModelDetails = "gomix code is plain Go. Pages, elements, styles and components are typed builders, so there are no templates and no class strings. " +
+	"Examples on these pages are written without package qualifiers: run `go run github.com/raitucarp/gomix/cmd/gomix alias` in a package to generate the aliases that allow it. " +
+	"Each page also shows the Go source that renders it."
+
+// languageModelSections are the site's sections in navigation order, each
+// with its pages and their summaries, the section's own page first.
+func languageModelSections(listed []DocumentationPage) []LanguageModelSection {
+	var found []LanguageModelSection
+	for _, section := range sections {
+		var links []LanguageModelLink
+		for _, page := range pagesIn(listed, section) {
+			link := LanguageModelLink{Title: page.Title, Address: page.Path(), Description: page.Summary}
+			if page.Path() == section.Path {
+				links = append([]LanguageModelLink{link}, links...)
+				continue
+			}
+			links = append(links, link)
+		}
+		if len(links) > 0 {
+			found = append(found, LanguageModelSection{Title: section.Title, Links: links})
+		}
+	}
+	return found
 }
 
 // feedEntries are the guides and tutorials git can date.

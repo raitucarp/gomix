@@ -6,7 +6,7 @@ func init() {
 		Order:   15,
 		Slug:    "search-engines",
 		Title:   "Search engines and link previews",
-		Summary: "Canonical addresses, previews, structured data, a sitemap, robots, a feed and a card for every page.",
+		Summary: "Canonical addresses, previews, structured data, a sitemap, robots, a feed, llms.txt and a card for every page.",
 		Content: searchEngines,
 	})
 }
@@ -14,7 +14,7 @@ func init() {
 func searchEngines() IsComponent {
 	return Content(
 		Headline("Search engines and link previews"),
-		Lead("Give an app the address it is published at, and every page tells search engines and chat apps what it is. A few more parameters add a sitemap, a robots file, a feed and a picture for every page."),
+		Lead("Give an app the address it is published at, and every page tells search engines and chat apps what it is. A few more parameters add a sitemap, a robots file, a feed, an index for language models and a picture for every page."),
 
 		Subheading("The site's address"),
 		Paragraph("SiteAddress names where the site lives. With it, each page names its one canonical address, so a search engine counts the page once however it was reached. Each page also describes itself in Open Graph and Twitter card tags, which link previews in chat apps and social sites read. The title, description and picture come from what the page already has."),
@@ -40,6 +40,11 @@ func searchEngines() IsComponent {
 		Paragraph("Sitemap lists every page search engines may show, with its date when it has one. Robots writes the robots file and points to the sitemap. RobotsDisallowFragments keeps crawlers away from fragments, which are parts of pages with no head of their own; each is kept out by the shortest path that holds it and no page. Feed serves an Atom feed and links it from every page, so feed readers find it."),
 		CodeListing(searchFilesSnippet),
 		Paragraph("Each is a generated file: served by the app, and written by a static build like a page. GeneratedFile serves one of your own the same way."),
+
+		Subheading("An index for language models"),
+		Paragraph("LanguageModelIndex serves /llms.txt, the Markdown index the llms.txt proposal describes: the site's title, a summary, the details a model most needs, and the pages in sections, each with what it holds. A section titled Optional holds pages a model may skip when it needs a shorter context."),
+		CodeListing(searchLanguageModelsSnippet),
+		Paragraph("This site serves one, with every page under its section."),
 		CodeListing(searchGeneratedSnippet),
 
 		Subheading("A card for every page"),
