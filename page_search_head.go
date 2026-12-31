@@ -49,8 +49,9 @@ func (page *Page) searchHead(title string) []element.IsHeadElement {
 // previewHead is the page's link preview, in Open Graph and Twitter card
 // tags.
 func (page *Page) previewHead(title string, address string) []element.IsHeadElement {
+	article := page.previewsAsArticle()
 	kind := previewWebsite
-	if !page.modified.IsZero() {
+	if article {
 		kind = previewArticle
 	}
 	head := []element.IsHeadElement{
@@ -64,7 +65,7 @@ func (page *Page) previewHead(title string, address string) []element.IsHeadElem
 	if page.description != "" {
 		head = append(head, element.Meta().Property(element.MetaPropertyDescription).Content(page.description))
 	}
-	if !page.modified.IsZero() {
+	if article {
 		head = append(head, element.Meta().Property(element.MetaPropertyModified).Content(page.modified.UTC().Format(time.RFC3339)))
 	}
 	card := "summary"
@@ -90,4 +91,11 @@ func (page *Page) requestPath() string {
 		return page.request.URL.Path
 	}
 	return string(page.path)
+}
+
+// previewsAsArticle reports whether a link preview reads the page as an
+// article: a dated page, but not the home page, which stands for the
+// whole site.
+func (page *Page) previewsAsArticle() bool {
+	return !page.modified.IsZero() && publishedPath(page.requestPath()) != "/"
 }

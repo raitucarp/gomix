@@ -34,7 +34,7 @@ func bakery() *Application {
 					{Title: "Rye", Address: "/rye", Summary: "Rye bread.", Updated: modified},
 				}
 			}}),
-			PageAt("/", PageTitle("Home"), content("home"),
+			PageAt("/", PageTitle("Home"), content("home"), PageModified(modified),
 				PageStructuredData(schema.WebSite{Name: "Bakery", Address: "https://bakery.example/"})),
 			PageAt("/rye", PageTitle("Rye"), PageDescription("Rye bread, step by step."), PageModified(modified), content("rye")),
 			PageAt("/draft", PageTitle("Draft"), PageNoIndex(), content("draft")),
@@ -71,7 +71,10 @@ func TestPagesDescribeThemselvesForSearchAndPreviews(t *testing.T) {
 	if !strings.Contains(home, `type=application/ld+json`) || !strings.Contains(home, `"@type":"WebSite"`) {
 		t.Errorf("the home page misses its structured data:\n%.2500s", home)
 	}
-	if !strings.Contains(home, `<meta property="og:type" content="website">`) {
+	if !strings.Contains(home, `<meta property="og:type" content="website">`) || strings.Contains(home, "article:modified_time") {
+		t.Error("the home page must preview as a website, dated or not")
+	}
+	if !strings.Contains(get(t, router, "/draft").Body.String(), `<meta property="og:type" content="website">`) {
 		t.Error("a page with no date must preview as a website")
 	}
 
@@ -91,8 +94,8 @@ func TestSitemapListsIndexedPages(t *testing.T) {
 	for _, entry := range list.Entries {
 		modified[entry.Address] = entry.Modified
 	}
-	if _, found := modified["https://bakery.example/"]; !found {
-		t.Errorf("the home page is missing: %v", modified)
+	if modified["https://bakery.example/"] != "2026-12-30T09:00:00Z" {
+		t.Errorf("the home page lacks its date: %v", modified)
 	}
 	if modified["https://bakery.example/rye/"] != "2026-12-30T09:00:00Z" {
 		t.Errorf("the rye page lacks its date: %v", modified)

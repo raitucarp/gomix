@@ -25,7 +25,7 @@ func Routes() []AppParam {
 		),
 		Layout(Frame()),
 		NotFoundPage(PageTitle("Page not found"), PageComponent(notFound)),
-		PageAt("/", PageTitle("Build the web in Go"), PageComponent(landing), siteDescription()),
+		PageAt("/", append([]AppParam{PageTitle("Build the web in Go"), PageComponent(landing)}, homePageParameters()...)...),
 	}
 	listed := append([]DocumentationPage{}, pages...)
 	for _, section := range sections {

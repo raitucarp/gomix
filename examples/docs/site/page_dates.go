@@ -39,6 +39,21 @@ var sourceDates = sync.OnceValue(func() map[string]time.Time {
 	return dates
 })
 
+// homePageSources are the files the home page is drawn from.
+const homePageSources = "site/landing"
+
+// homePageDate is when the home page last changed: the newest of its
+// files. It is zero when git cannot tell.
+func homePageDate() time.Time {
+	var newest time.Time
+	for file, date := range sourceDates() {
+		if strings.HasPrefix(file, homePageSources) && date.After(newest) {
+			newest = date
+		}
+	}
+	return newest
+}
+
 // pageDate is when a page last changed: when its file did, or for a
 // section's gallery, the newest of its pages. It is zero when git cannot
 // tell.

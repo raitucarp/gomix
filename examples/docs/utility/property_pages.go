@@ -19,7 +19,7 @@ func init() {
 				Title:      propertyTitle(family.Property),
 				Summary:    propertyDescriptions[family.Property],
 				Group:      group,
-				SourceFile: "property_examples.go",
+				SourceFile: "utility/property_examples.go",
 				Content:    func() IsComponent { return propertyPage(family) },
 			})
 			order++

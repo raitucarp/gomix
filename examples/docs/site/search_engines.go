@@ -105,6 +105,15 @@ func sitePublisher() *SchemaOrganization {
 	}
 }
 
+// homePageParameters date the home page and describe the site.
+func homePageParameters() []AppParam {
+	parameters := []AppParam{siteDescription()}
+	if modified := homePageDate(); !modified.IsZero() {
+		parameters = append(parameters, PageModified(modified))
+	}
+	return parameters
+}
+
 // siteDescription is the home page's structured data: the site, for its
 // name in search results, and the library it documents.
 func siteDescription() AppParam {
