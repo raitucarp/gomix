@@ -17,12 +17,15 @@ func TestAnimationsReachOnlyPagesThatRenderTheComponent(t *testing.T) {
 	with := element.Div().Element()
 	with.AddAttribute("data-scope", "test-spinner")
 	page := element.Div(with).Element()
-	css := animationStyles(nil, page.GetNode())
-	if !strings.HasPrefix(css, "@layer gomix.recipes{") || !strings.Contains(css, "@keyframes test-spin") {
+	stylesheets := animationStyles(nil, page.GetNode())
+	if len(stylesheets) != 1 {
+		t.Fatalf("page with the component got %q, want its own stylesheet", stylesheets)
+	}
+	if css := stylesheets[0]; !strings.HasPrefix(css, "@layer gomix.recipes{") || !strings.Contains(css, "@keyframes test-spin") {
 		t.Errorf("page with the component lacks its animations: %q", css)
 	}
-	if css := animationStyles(nil, element.Div().Element().GetNode()); css != "" {
-		t.Errorf("page without the component got %q", css)
+	if stylesheets := animationStyles(nil, element.Div().Element().GetNode()); len(stylesheets) > 0 {
+		t.Errorf("page without the component got %v", stylesheets)
 	}
 }
 

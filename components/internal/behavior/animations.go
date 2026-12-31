@@ -22,7 +22,7 @@ var componentAnimations = struct {
 }{css: map[string]string{}}
 
 func init() {
-	components.RegisterPageStyler(animationStyles)
+	components.RegisterPageStylesheets(animationStyles)
 }
 
 // RegisterAnimations adds a component's animations: every .css file in
@@ -59,26 +59,24 @@ func RegisterAnimations(component string, files fs.FS) {
 }
 
 // animationStyles returns the animations of the components a page
-// renders, in the recipes layer, or "" when it renders none of them.
-func animationStyles(_ *theme.Theme, root *html.Node) string {
+// renders, a stylesheet for each in the recipes layer, which every page
+// rendering the component shares.
+func animationStyles(_ *theme.Theme, root *html.Node) []string {
 	componentAnimations.RLock()
 	defer componentAnimations.RUnlock()
 	if len(componentAnimations.css) == 0 {
-		return ""
+		return nil
 	}
 
 	rendered := map[string]bool{}
 	scopes(root, rendered)
-	var rules []string
+	var stylesheets []string
 	for _, component := range slices.Sorted(maps.Keys(componentAnimations.css)) {
 		if rendered[component] {
-			rules = append(rules, componentAnimations.css[component])
+			stylesheets = append(stylesheets, "@layer "+components.LayerRecipes+"{"+componentAnimations.css[component]+"}")
 		}
 	}
-	if len(rules) == 0 {
-		return ""
-	}
-	return "@layer " + components.LayerRecipes + "{" + strings.Join(rules, "") + "}"
+	return stylesheets
 }
 
 // scopes records the data-scope of node and of every element below it.
