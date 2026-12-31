@@ -10,6 +10,7 @@
 //	count := Number(0)
 //	open := Flag(false)
 //	name := Text("Ada Lovelace")
+//	status := Choice(Boarding)
 //	cart := List[Item]()
 //
 // A value is a Go variable, and the page refers to it by a name made for
@@ -36,6 +37,23 @@
 // Follows runs changes again whenever what they read changes, OnChange
 // runs them when one value changes, Binds keeps a form control and a value
 // in step both ways, and OnStart runs changes once, as the element starts.
+//
+// # Lists and branches
+//
+// Four reactions choose again in the browser as values change, with the
+// words of the core control flow components:
+//
+//	State(Card(...)).ShowsWhen(open)       // hides, keeping focus
+//	State(Box(...)).RendersWhen(open)      // adds and removes the children
+//	State(Ul()).Lists(cart.Each(func(item Listed[Item]) components.IsComponent {
+//		return Li(Text(item.Text(func(item *Item) any { return &item.Name })))
+//	}).KeyedBy(func(item *Item) any { return &item.Id }).Empty(Li(Text("Empty"))))
+//	State(Box()).Matches(status.Cases(
+//		Case(Boarding, Alert(...)),
+//	).Otherwise(Alert(...)))
+//
+// The server writes each part as it starts, so the page reads before any
+// script runs.
 //
 // Values are hyperscript expressions and places, so every command and
 // operator of the hyperscript addon works with them: Send an event made
