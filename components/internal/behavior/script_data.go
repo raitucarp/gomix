@@ -48,20 +48,9 @@ func (binding ScriptBinding) Name() string { return string(binding) }
 // Component tests call it so a renamed function or binding fails the build
 // rather than the browser.
 func CheckScript(files fs.FS, data ScriptData, bindings ...ScriptBinding) error {
-	var source string
-	err := fs.WalkDir(files, ".", func(path string, entry fs.DirEntry, err error) error {
-		if err == nil && !entry.IsDir() && strings.HasSuffix(path, "/"+string(data)+".js") {
-			content, readError := fs.ReadFile(files, path)
-			source = string(content)
-			return readError
-		}
-		return err
-	})
+	source, err := scriptOf(files, data)
 	if err != nil {
 		return err
-	}
-	if source == "" {
-		return fmt.Errorf("no script %s.js", data)
 	}
 	if !regexp.MustCompile(`\bfunction ` + string(data) + `\(`).MatchString(source) {
 		return fmt.Errorf("%s.js does not define function %s", data, data)
@@ -78,4 +67,24 @@ func CheckScript(files fs.FS, data ScriptData, bindings ...ScriptBinding) error 
 		return fmt.Errorf("%s.js is not valid JavaScript: %w", data, err)
 	}
 	return nil
+}
+
+// scriptOf is the source of data's script file in files.
+func scriptOf(files fs.FS, data ScriptData) (string, error) {
+	var source string
+	err := fs.WalkDir(files, ".", func(path string, entry fs.DirEntry, err error) error {
+		if err == nil && !entry.IsDir() && strings.HasSuffix(path, "/"+string(data)+".js") {
+			content, readError := fs.ReadFile(files, path)
+			source = string(content)
+			return readError
+		}
+		return err
+	})
+	if err != nil {
+		return "", err
+	}
+	if source == "" {
+		return "", fmt.Errorf("no script %s.js", data)
+	}
+	return source, nil
 }
