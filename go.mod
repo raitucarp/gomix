@@ -12,6 +12,7 @@ require (
 	github.com/tdewolff/parse/v2 v2.25.0
 	github.com/valyala/fasttemplate v1.2.2
 	golang.org/x/net v0.65.0
+	golang.org/x/text v0.45.0
 )
 
 require (
