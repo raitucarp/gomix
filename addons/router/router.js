@@ -70,8 +70,14 @@
   };
 
   // sameScripts tells whether the next page runs the scripts this one does;
-  // a page that needs others loads whole, so they run.
-  const scriptsOf = (page) => Array.from(page.head.querySelectorAll("script"), (script) => script.outerHTML).join("\n");
+  // a page that needs others loads whole, so they run. Data a page holds in
+  // a script, such as its structured data, runs nothing, so it is left out.
+  const runs = (script) => !script.type || /^(module|text\/javascript|importmap)$/.test(script.type);
+  const scriptsOf = (page) =>
+    Array.from(page.head.querySelectorAll("script"))
+      .filter(runs)
+      .map((script) => script.outerHTML)
+      .join("\n");
   const sameScripts = (next) => scriptsOf(document) === scriptsOf(next);
 
   // loadStylesheets adds the stylesheets the next page links and this one
@@ -129,6 +135,9 @@
         document.head.append(document.importNode(link, true));
       }
     }
+    const data = Array.from(next.head.querySelectorAll("script")).filter((script) => !runs(script));
+    document.head.querySelectorAll("script").forEach((script) => runs(script) || script.remove());
+    document.head.append(...data.map((script) => document.importNode(script, true)));
     const styles = Array.from(next.head.querySelectorAll("style"), (style) => document.importNode(style, true));
     document.head.querySelectorAll("style").forEach((style) => style.remove());
     document.head.append(...styles);
