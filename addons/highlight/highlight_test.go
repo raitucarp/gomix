@@ -146,3 +146,19 @@ func TestCodeWraps(t *testing.T) {
 		t.Errorf("a wrapped block renders %s, without data-wrap", rendered)
 	}
 }
+
+// Emphasize sets the first token of each word in bold, and only whole
+// tokens.
+func TestCodeEmphasizesTheFirstTokenOfAWord(t *testing.T) {
+	block := Code("func Render(render Renderer) Render").Emphasize("Render").Element().Render()
+	rendered, _ := render(t, parse(t, block), defaults())
+	if strings.Count(rendered, `<strong class="gomix-syntax__emphasis">`) != 1 {
+		t.Fatalf("one token should be emphasized in %s", rendered)
+	}
+	if !strings.Contains(rendered, `<strong class="gomix-syntax__emphasis">Render</strong>`) {
+		t.Errorf("the declared name is not emphasized in %s", rendered)
+	}
+	if strings.Contains(rendered, `<strong class="gomix-syntax__emphasis">Renderer`) {
+		t.Errorf("part of a longer token was emphasized in %s", rendered)
+	}
+}

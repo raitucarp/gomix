@@ -171,6 +171,11 @@ func functionItem(fileSet *token.FileSet, documented *doc.Package, function *doc
 	}
 }
 
+// declarationPrinter prints declarations as gofmt does: tabs indent, and
+// spaces align the columns of a block of constants or fields, so they line
+// up whatever width a page gives a tab.
+var declarationPrinter = printer.Config{Mode: printer.UseSpaces | printer.TabIndent, Tabwidth: 8}
+
 // source prints a declaration without its comments.
 func source(fileSet *token.FileSet, node ast.Node) string {
 	if general, isGeneral := node.(*ast.GenDecl); isGeneral {
@@ -179,7 +184,7 @@ func source(fileSet *token.FileSet, node ast.Node) string {
 		node = &copied
 	}
 	var builder strings.Builder
-	printer.Fprint(&builder, fileSet, node)
+	declarationPrinter.Fprint(&builder, fileSet, node)
 	return builder.String()
 }
 
