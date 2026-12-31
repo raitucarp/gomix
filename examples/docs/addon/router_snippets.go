@@ -16,4 +16,6 @@ var (
 	routerTransitionsSnippet string
 	//go:embed snippets/router_event.txt
 	routerEventSnippet string
+	//go:embed snippets/router_deferred.txt
+	routerDeferredSnippet string
 )

@@ -19,7 +19,7 @@ func routerPage() IsComponent {
 		Note("This site uses the router. Follow any link in the sidebar: the sidebar stays where it is, and only the page beside it changes."),
 
 		Subheading("Install"),
-		Paragraph("RouterAddon adds the router to every page, and htmx with it, which loads the parts of a page that come later. Its options change how it behaves everywhere: RouterViewTransitions animates each swap, and RouterDefaultPreload says when pages are fetched ahead of the click."),
+		Paragraph("RouterAddon adds the router to every page, and htmx with it, which loads the parts of a page that come later, made with RouterDeferred. Its options change how it behaves everywhere: RouterViewTransitions animates each swap, and RouterDefaultPreload says when pages are fetched ahead of the click."),
 		CodeListing(routerInstallSnippet),
 
 		Subheading("Outlets"),
@@ -45,6 +45,22 @@ func routerPage() IsComponent {
 		),
 		Paragraph("A reader whose browser asks to save data gets no preloading. NoRouting makes the links in a region load their pages the ordinary way, such as links to pages that run scripts of their own as they load."),
 		CodeListing(routerPreloadSnippet),
+
+		Subheading("Parts that load later"),
+		Paragraph("Some of a page is slow to make or seldom read: reviews, a timetable, the news at the foot of a page. RouterDeferred leaves it out of the page and loads it after, from a fragment served with FragmentAt, which a static build writes too. Pending is shown until it arrives, and Failed if it cannot load."),
+		Bullets(
+			"OnLoad(), the default: as soon as the page has loaded.",
+			"OnSight(): once the part scrolls into view, for content far down a page.",
+			"OnIntent(): once the pointer comes onto the part, or focus or a touch comes into it. Give Pending something to focus, such as a button, so a keyboard reaches it.",
+			"TriggeredBy(...): any htmx trigger, such as HtmxEvery to load it again every half minute.",
+		),
+		CodeListing(routerDeferredSnippet),
+		Paragraph("The part is a live region from the start, marked busy while it loads, so screen readers wait for the content and read it when it arrives, or read Failed's message. The content takes Pending's place, so nothing on the page moves but the part itself. Failed's content waits in an inert template, out of the page until it is needed."),
+		Example("Reviews that load with the page", routerDeferredReviews),
+		Example("A timetable loaded on intent", routerDeferredTimetable),
+		Paragraph("Point at the button, or tab to it, and the timetable is fetched before the click."),
+		Example("A part that cannot load", routerDeferredWithdrawn),
+		Paragraph("Nothing is served at this part's address, so the request fails and the part shows Failed's message. The rest of the page is untouched."),
 
 		Subheading("View transitions"),
 		Paragraph("With RouterViewTransitions, each swap is a view transition: the old page fades into the new. TransitionName names an element, and when both pages hold an element of that name, the swap moves one into the other instead. The harbour walk's picture does that. Browsers without view transitions, and readers who ask for reduced motion, get the swap without animation."),
