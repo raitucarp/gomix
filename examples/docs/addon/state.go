@@ -97,6 +97,12 @@ func statePage() IsComponent {
 		Example("A harbour radio", stateHarbourRadio),
 		Paragraph("The playback and the sound run side by side: mute while stopped, playing or paused, and the playback does not change. The speed runs only while the radio plays, so Faster appears with Pause. Play after Pause is Resuming, so the speed comes back as it was; stop, and Play starts again at normal speed. The buttons say whether they are on through aria-pressed, and as Play and Pause trade places, Entering moves focus to the one shown."),
 
+		Subheading("Final states and transitions without an event"),
+		Paragraph("A nested machine can end. Final marks the states in which a machine is done, and entering one sends the machine's Finished, an event its parent can take a transition on, as a form moves on once its last step is done. IsFinished is true while the machine is in a final state, for a When that waits for machines side by side to finish together. A final state has no transitions of its own, and the server refuses to write one that does."),
+		Paragraph("StateTransitionAlways is taken without an event, as soon as the machine is in its state and its When holds: as the state is entered, and whenever a value the test reads changes while in it. The page watches the test, so a value changed anywhere, by any reaction, moves the machine. Without When it is taken as soon as the state is entered, so the state only chooses where to go next. Entering commands then run only if the page did show their state."),
+		Example("Checking in", stateCheckIn),
+		Paragraph("Finish both steps and the steps machine enters done, its final state; its Finished moves the check-in to boarded, and focus goes to the message. Let the minutes run out while checking in instead, and the transition without an event closes the gate: no button sends an event to the machine, the counter changing is enough. Each step's Entering moves focus to its button."),
+
 		Subheading("A store for the whole page"),
 		Paragraph("AcrossPage puts a value in a store the whole page shares, rather than on the component that holds it. The router keeps the page as it swaps what changes, so the store keeps its values from page to page."),
 		Paragraph("The corner shop is two pages with a cart. Add something on one page, go to the other, and the cart still holds it."),

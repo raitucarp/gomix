@@ -14743,6 +14743,10 @@ func StateTransitionAfter[Status comparable](p0 time.Duration, p1 Status) state.
 	return state.TransitionAfter[Status](p0, p1)
 }
 
+func StateTransitionAlways[Status comparable](p0 Status) state.MachineTransition[Status] {
+	return state.TransitionAlways[Status](p0)
+}
+
 func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
 	return components.Case[Value](p0, p1)
 }
