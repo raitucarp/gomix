@@ -38,6 +38,23 @@ func (choice *ChoiceValue[Option]) Is(option Option) hyperscript.Expression {
 	return condition{Value: choice.Value().Equals(hyperscript.Json(option)), starting: option == choice.initial}
 }
 
+// IsOneOf is true while any of options is chosen, such as the states in
+// which a notice is shown.
+func (choice *ChoiceValue[Option]) IsOneOf(options ...Option) hyperscript.Expression {
+	var test hyperscript.Value
+	starting := false
+	for index, option := range options {
+		equals := choice.Value().Equals(hyperscript.Json(option))
+		if index == 0 {
+			test = equals
+		} else {
+			test = test.Or(equals)
+		}
+		starting = starting || option == choice.initial
+	}
+	return condition{Value: test, starting: starting}
+}
+
 func (choice *ChoiceValue[Option]) start() hyperscript.Command {
 	return choice.starting(hyperscript.Json(choice.initial))
 }

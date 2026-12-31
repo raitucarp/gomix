@@ -64,6 +64,11 @@ func TestAMachineIsReadLikeAChoice(t *testing.T) {
 	if !door.Is(doorClosed).(startingTruth).startsTrue() || door.Is(doorOpen).(startingTruth).startsTrue() {
 		t.Error("the door starts closed")
 	}
+	if !door.IsOneOf(doorOpen, doorClosed).(startingTruth).startsTrue() || door.IsOneOf(doorOpen, doorLocked).(startingTruth).startsTrue() {
+		t.Error("IsOneOf knows whether the door starts in one of its states")
+	}
+	s := door.HyperscriptExpression()
+	expect(t, door.IsOneOf(doorOpen, doorLocked).HyperscriptExpression(), `(`+s+` is "open") or (`+s+` is "locked")`)
 	mustContain(t, State(element.Output()).Shows(door).Render(), ">closed</output>")
 	mustContain(t, State(element.Div()).ShowsWhen(door.Is(doorOpen)).Render(), `hidden=""`)
 }
