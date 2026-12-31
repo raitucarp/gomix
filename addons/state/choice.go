@@ -12,6 +12,9 @@ import (
 type ChoiceValue[Option comparable] struct {
 	place
 	initial Option
+	// unsetAtStart, when given, says the choice starts with no option, as
+	// a machine nested in a state the page does not start in.
+	unsetAtStart func() bool
 }
 
 // Choice keeps one of a set of options on the page, starting at initial.
@@ -35,7 +38,7 @@ func (choice *ChoiceValue[Option]) Reset() hyperscript.Command { return choice.S
 
 // Is is true while option is chosen.
 func (choice *ChoiceValue[Option]) Is(option Option) hyperscript.Expression {
-	return condition{Value: choice.Value().Equals(hyperscript.Json(option)), starting: option == choice.initial}
+	return condition{Value: choice.Value().Equals(hyperscript.Json(option)), starting: choice.startsAt(option)}
 }
 
 // IsOneOf is true while any of options is chosen, such as the states in
@@ -50,13 +53,36 @@ func (choice *ChoiceValue[Option]) IsOneOf(options ...Option) hyperscript.Expres
 		} else {
 			test = test.Or(equals)
 		}
-		starting = starting || option == choice.initial
+		starting = starting || choice.startsAt(option)
 	}
 	return condition{Value: test, starting: starting}
 }
 
+// startsUnset is whether the choice starts with no option.
+func (choice *ChoiceValue[Option]) startsUnset() bool {
+	return choice.unsetAtStart != nil && choice.unsetAtStart()
+}
+
+// startsAt is whether option is chosen as the page starts.
+func (choice *ChoiceValue[Option]) startsAt(option Option) bool {
+	return !choice.startsUnset() && option == choice.initial
+}
+
+// unset takes away the chosen option, so no option is chosen.
+func (choice *ChoiceValue[Option]) unset() hyperscript.Command {
+	return choice.set(hyperscript.Json(""))
+}
+
 func (choice *ChoiceValue[Option]) start() hyperscript.Command {
+	if choice.startsUnset() {
+		return choice.starting(hyperscript.Json(""))
+	}
 	return choice.starting(hyperscript.Json(choice.initial))
 }
 
-func (choice *ChoiceValue[Option]) display() string { return fmt.Sprint(choice.initial) }
+func (choice *ChoiceValue[Option]) display() string {
+	if choice.startsUnset() {
+		return ""
+	}
+	return fmt.Sprint(choice.initial)
+}

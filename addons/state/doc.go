@@ -65,8 +65,17 @@
 //	State(Box(...)).Runs(door).Matches(door.Cases(...))
 //
 // An event the current state has no transition for is ignored, and of
-// several for it, the first whose When holds is taken. Runs keeps
-// data-state equal to the state, which Styles and StylesInside style.
+// several for it, the first whose When holds is taken. TransitionAfter
+// leaves a state after a time. Runs keeps an attribute equal to the
+// state, which Styles and StylesInside style, and data-state too.
+//
+// While nests machines in a state, running only while the machine is in
+// it, and machines given together run side by side:
+//
+//	player := Machine(Stopped).
+//		From(Stopped, Transition(played, Playing)).
+//		While(Playing, speed)
+//	State(Box(...)).Runs(player, sound)
 //
 // Values are hyperscript expressions and places, so every command and
 // operator of the hyperscript addon works with them: Send an event made

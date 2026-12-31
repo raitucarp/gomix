@@ -1,11 +1,7 @@
 package state
 
 import (
-	"fmt"
-	"strconv"
-
 	"github.com/raitucarp/gomix/addons/hyperscript"
-	"github.com/raitucarp/gomix/styles"
 )
 
 // MachineValue is a state machine kept on the page: a set of states, a Go
@@ -20,6 +16,13 @@ type MachineValue[Status comparable] struct {
 	transitions []fromTransition[Status]
 	entering    map[Status][]hyperscript.Command
 	leaving     map[Status][]hyperscript.Command
+	regions     map[Status][]Runner
+	// states are the states the machine was told of, in the order it was
+	// told, so what it writes for them comes out the same each time.
+	states []Status
+	// activeAtStart, given when the machine is nested in another's state,
+	// says whether that state is where the page starts.
+	activeAtStart func() bool
 }
 
 // fromTransition is a transition and the state it leaves.
@@ -32,13 +35,16 @@ type fromTransition[Status comparable] struct {
 // gives each state its transitions; Runs puts the machine on a
 // component.
 func Machine[Status comparable](initial Status) *MachineValue[Status] {
-	return &MachineValue[Status]{
+	machine := &MachineValue[Status]{
 		choice:   Choice(initial),
 		entries:  Number(0),
 		name:     hyperscript.GeneratedName("Machine"),
 		entering: map[Status][]hyperscript.Command{},
 		leaving:  map[Status][]hyperscript.Command{},
+		regions:  map[Status][]Runner{},
 	}
+	machine.note(initial)
+	return machine
 }
 
 // AcrossPage keeps the machine's state in the page-wide store, so it
@@ -53,7 +59,9 @@ func (machine *MachineValue[Status]) AcrossPage() *MachineValue[Status] {
 // order given; an event no transition of the current state takes is
 // ignored.
 func (machine *MachineValue[Status]) From(state Status, transitions ...MachineTransition[Status]) *MachineValue[Status] {
+	machine.note(state)
 	for _, transition := range transitions {
+		machine.note(transition.target)
 		machine.transitions = append(machine.transitions, fromTransition[Status]{from: state, transition: transition})
 	}
 	return machine
@@ -64,25 +72,39 @@ func (machine *MachineValue[Status]) From(state Status, transitions ...MachineTr
 // run as the machine starts: the server writes the starting state, and
 // focus is not taken from the reader as the page loads.
 func (machine *MachineValue[Status]) Entering(state Status, commands ...hyperscript.Command) *MachineValue[Status] {
+	machine.note(state)
 	machine.entering[state] = append(machine.entering[state], commands...)
 	return machine
 }
 
 // Leaving runs commands each time the machine leaves state.
 func (machine *MachineValue[Status]) Leaving(state Status, commands ...hyperscript.Command) *MachineValue[Status] {
+	machine.note(state)
 	machine.leaving[state] = append(machine.leaving[state], commands...)
 	return machine
 }
 
-// Send sends event, one of your own, from the element it runs on. The event rises to the
-// component the machine runs on, so use Send inside that component; from
-// elsewhere, send the event to the component with hyperscript.Send(event).To.
+// note keeps state among the machine's states, once.
+func (machine *MachineValue[Status]) note(state Status) {
+	for _, known := range machine.states {
+		if known == state {
+			return
+		}
+	}
+	machine.states = append(machine.states, state)
+}
+
+// Send sends event, one of your own, from the element it runs on. The
+// event rises to the component the machine runs on, so use Send inside
+// that component; from elsewhere, send the event to the component with
+// hyperscript.Send(event).To.
 func (machine *MachineValue[Status]) Send(event hyperscript.CustomEvent) hyperscript.Command {
 	return hyperscript.Send(event)
 }
 
 // Is is true while the machine is in state, for ShowsWhen, RendersWhen or
-// a command's condition.
+// a command's condition. A machine nested in another's state is in none
+// of its states while that state is left.
 func (machine *MachineValue[Status]) Is(state Status) hyperscript.Expression {
 	return machine.choice.Is(state)
 }
@@ -99,39 +121,14 @@ func (machine *MachineValue[Status]) Cases(cases ...MatchCase[Status]) *Matching
 }
 
 // HyperscriptExpression reads the machine's state, for Shows or any
-// command.
+// command. It is empty while a nested machine's state is left.
 func (machine *MachineValue[Status]) HyperscriptExpression() string {
 	return machine.choice.HyperscriptExpression()
 }
 
 func (machine *MachineValue[Status]) display() string { return machine.choice.display() }
 
-// Styles styles the component the machine runs on while the machine is in
-// state, through the data-state attribute Runs keeps in step.
-func (machine *MachineValue[Status]) Styles(state Status, props ...styles.ApplyProp) styles.ApplyProp {
-	return styles.Data(append([]styles.ApplyProp{styles.SelectorParam(machine.stateMatch(state))}, props...)...)
+// inState is whether the machine is in state, as the page reads it.
+func (machine *MachineValue[Status]) inState(state Status) hyperscript.Value {
+	return machine.choice.Value().Equals(hyperscript.Json(state))
 }
-
-// StylesInside styles an element inside the component the machine runs
-// on while the machine is in state.
-func (machine *MachineValue[Status]) StylesInside(state Status, props ...styles.ApplyProp) styles.ApplyProp {
-	selector := "[" + machineAttribute + "=" + strconv.Quote(machine.name) + "][" + stateAttribute + "=" + strconv.Quote(stateText(state)) + "]"
-	return styles.In(append([]styles.ApplyProp{styles.SelectorParam(selector)}, props...)...)
-}
-
-// stateMatch is the data-state attribute's test for state, for Data.
-func (machine *MachineValue[Status]) stateMatch(state Status) string {
-	return "state=" + strconv.Quote(stateText(state))
-}
-
-// stateText is state as the data-state attribute holds it.
-func stateText[Status comparable](state Status) string { return fmt.Sprint(state) }
-
-// The attributes Runs writes on the component a machine runs on.
-const (
-	// stateAttribute holds the machine's state, for styles.
-	stateAttribute = string(hyperscript.AttributeDataState)
-	// machineAttribute names the machine, so StylesInside reads this
-	// machine's state and not another's around it.
-	machineAttribute = "data-machine"
-)
