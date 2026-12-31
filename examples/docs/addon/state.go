@@ -84,6 +84,18 @@ func statePage() IsComponent {
 		Example("A notice that leaves", stateSavedNotice),
 		Paragraph("Save, and the notice leaves after five seconds; save again and the wait starts over, because entering the state again starts a new one. A message that leaves on its own can leave before someone has read it, so while the pointer or focus is on the notice it is held, a state without the timer, and leaving it starts the wait again. The machine says so in its own states, with the browser's mouseenter, mouseleave, focusin and focusout as events. Dismissing it from the keyboard sends focus back to the button that showed it."),
 
+		Subheading("Nested and parallel states"),
+		Paragraph("A state can hold a machine of its own. While runs machines only while this machine is in a state: a speed control that exists only while the radio plays, a form's steps inside its editing state. Each nested machine has its own Go type of states, so its states and its parent's cannot be mixed up."),
+		Bullets(
+			"Entering the state starts each nested machine in its first state. Leaving it leaves theirs first, innermost first, running their Leaving commands and stopping their timers. While the state is left, they are in none of their states, so their Is is false and their attribute is empty.",
+			"An event goes first to the machines inside the current state. The parent takes it only if none of them did, so a nested machine can answer an event its parent would also answer.",
+			"Machines given together run side by side, parallel states in the words of statecharts: While with several machines, or Runs with several at the top. Each is in one of its states at once, and each takes the events it has transitions for, in the order given.",
+			"Each machine keeps its state in an attribute of its own on the component, so Styles styles each one apart. data-state holds the state when Runs is given one machine.",
+		),
+		CodeListing(stateMachineNestedSnippet),
+		Example("A harbour radio", stateHarbourRadio),
+		Paragraph("The playback and the sound run side by side: mute while stopped, playing or paused, and the playback does not change. The speed runs only while the radio plays, so Faster appears with Pause; pause or stop, and the speed is left, so playing again starts at normal speed. The buttons say whether they are on through aria-pressed, and as Play and Pause trade places, Entering moves focus to the one shown."),
+
 		Subheading("A store for the whole page"),
 		Paragraph("AcrossPage puts a value in a store the whole page shares, rather than on the component that holds it. The router keeps the page as it swaps what changes, so the store keeps its values from page to page."),
 		Paragraph("The corner shop is two pages with a cart. Add something on one page, go to the other, and the cart still holds it."),
