@@ -1,6 +1,9 @@
 package gomix
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // robotsAddress is where the robots file is served.
 const robotsAddress LocationPath = "/robots.txt"
@@ -10,6 +13,15 @@ const robotsAddress LocationPath = "/robots.txt"
 type RobotsRule struct {
 	allowed bool
 	path    LocationPath
+	// fragments stands for the paths of the app's fragments.
+	fragments bool
+}
+
+// RobotsDisallowFragments asks crawlers not to fetch the app's fragments:
+// parts of pages, with no head of their own, that scripts load into a
+// page. Each is kept out by the shortest path that holds it and no page.
+func RobotsDisallowFragments() []RobotsRule {
+	return []RobotsRule{{fragments: true}}
 }
 
 // RobotsDisallow asks crawlers not to fetch what lies under each path,
@@ -27,7 +39,7 @@ func RobotsAllow(paths ...LocationPath) []RobotsRule {
 func robotsRules(allowed bool, paths []LocationPath) []RobotsRule {
 	rules := make([]RobotsRule, len(paths))
 	for index, path := range paths {
-		rules[index] = RobotsRule{allowed, path}
+		rules[index] = RobotsRule{allowed: allowed, path: path}
 	}
 	return rules
 }
@@ -56,7 +68,7 @@ func (app *Application) robots(rules []RobotsRule) string {
 	if len(rules) == 0 {
 		lines = append(lines, "Allow: /")
 	}
-	for _, rule := range rules {
+	for _, rule := range app.expandRobotsRules(rules) {
 		verb := "Disallow: "
 		if rule.allowed {
 			verb = "Allow: "
@@ -67,4 +79,62 @@ func (app *Application) robots(rules []RobotsRule) string {
 		lines = append(lines, "", "Sitemap: "+absoluteAddress(app.web.siteAddress, string(sitemapAddress)))
 	}
 	return strings.Join(lines, "\n") + "\n"
+}
+
+// expandRobotsRules puts the paths of the app's fragments in place of a
+// rule that stands for them.
+func (app *Application) expandRobotsRules(rules []RobotsRule) []RobotsRule {
+	var expanded []RobotsRule
+	for _, rule := range rules {
+		if !rule.fragments {
+			expanded = append(expanded, rule)
+			continue
+		}
+		expanded = append(expanded, robotsRules(false, app.fragmentPrefixes())...)
+	}
+	return expanded
+}
+
+// fragmentPrefixes are the shortest paths that each hold a fragment of
+// the app and no page.
+func (app *Application) fragmentPrefixes() []LocationPath {
+	var pages []string
+	for _, page := range app.flattenPages() {
+		paths := page.staticGenerationPaths
+		if len(paths) == 0 {
+			paths = []string{string(page.path)}
+		}
+		for _, path := range paths {
+			pages = append(pages, publishedPath(path))
+		}
+	}
+	holdsPage := func(prefix string) bool {
+		return slices.ContainsFunc(pages, func(page string) bool { return strings.HasPrefix(page, prefix) })
+	}
+	var prefixes []LocationPath
+	for _, fragment := range app.web.fragments {
+		paths := fragment.staticGenerationPaths
+		if len(paths) == 0 {
+			paths = []string{string(fragment.path)}
+		}
+		for _, path := range paths {
+			prefix := shortestPrefixWithoutPages(publishedPath(path), holdsPage)
+			if !slices.Contains(prefixes, prefix) {
+				prefixes = append(prefixes, prefix)
+			}
+		}
+	}
+	slices.Sort(prefixes)
+	return prefixes
+}
+
+// shortestPrefixWithoutPages is the shortest folder of path, path itself
+// at the longest, for which holdsPage is false.
+func shortestPrefixWithoutPages(path string, holdsPage func(prefix string) bool) LocationPath {
+	for end := 1; end < len(path); end++ {
+		if path[end] == '/' && !holdsPage(path[:end+1]) {
+			return LocationPath(path[:end+1])
+		}
+	}
+	return LocationPath(path)
 }

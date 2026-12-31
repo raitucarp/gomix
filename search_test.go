@@ -25,7 +25,9 @@ func bakery() *Application {
 			Description("Bread, baked daily."),
 			SocialImage("/card.jpg", 1200, 630, "A loaf on a board"),
 			Sitemap(),
-			Robots(RobotsDisallow("/code/")),
+			Robots(RobotsDisallow("/private/"), RobotsDisallowFragments()),
+			FragmentAt("/code/rye/", FragmentComponent(func(*Fragment) components.IsComponent { return element.P(element.Text("code")) })),
+			FragmentAt("/rye/reviews/", FragmentComponent(func(*Fragment) components.IsComponent { return element.P(element.Text("reviews")) })),
 			Feed(FeedSettings{Address: "/feed.xml", Title: "Bakery news", Entries: func() []FeedEntry {
 				return []FeedEntry{
 					{Title: "Old", Address: "/old", Updated: modified.Add(-48 * time.Hour)},
@@ -103,7 +105,7 @@ func TestSitemapListsIndexedPages(t *testing.T) {
 func TestRobotsAndFeed(t *testing.T) {
 	router := bakery().getMuxRouter()
 	robots := get(t, router, "/robots.txt").Body.String()
-	if robots != "User-agent: *\nDisallow: /code/\n\nSitemap: https://bakery.example/sitemap.xml\n" {
+	if robots != "User-agent: *\nDisallow: /private/\nDisallow: /code/\nDisallow: /rye/reviews/\n\nSitemap: https://bakery.example/sitemap.xml\n" {
 		t.Errorf("robots.txt =\n%s", robots)
 	}
 	feed := get(t, router, "/feed.xml").Body.String()
