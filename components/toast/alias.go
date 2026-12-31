@@ -1051,6 +1051,8 @@ var (
 	Title                                = element.Title
 	Tr                                   = element.Tr
 	Track                                = element.Track
+	TranslateNode                        = element.TranslateNode
+	Translation                          = element.Translation
 	U                                    = element.U
 	Ul                                   = element.Ul
 	Var                                  = element.Var
