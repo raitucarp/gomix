@@ -25,8 +25,8 @@ func (script *Script) Element() *element.HtmlElement { return script.element }
 // Component returns the element as a component, to go on styling it.
 func (script *Script) Component() *components.Comp { return &components.Comp{El: script.element} }
 
-// Render writes the element.
-func (script *Script) Render() string { return script.element.Render() }
+// Render writes the element, as a page writes it.
+func (script *Script) Render() string { return components.Render(script.Component()) }
 
 // Features adds features to the element's script, after those it has.
 func (script *Script) Features(parts ...Feature) *Script {

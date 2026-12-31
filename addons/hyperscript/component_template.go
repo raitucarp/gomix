@@ -28,8 +28,8 @@ type ComponentTemplate struct {
 // each copy, as the copy starts.
 func (template *ComponentTemplate) Element() *element.HtmlElement { return template.element }
 
-// Render writes the template's script element.
-func (template *ComponentTemplate) Render() string { return template.element.Render() }
+// Render writes the template's script element, as a page writes it.
+func (template *ComponentTemplate) Render() string { return components.Render(template) }
 
 // Content gives the template its parts, in order.
 func (template *ComponentTemplate) Content(parts ...TemplatePart) *ComponentTemplate {
