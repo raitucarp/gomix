@@ -22,6 +22,8 @@ func sectionIcon(section SiteSection) IsComponent {
 		return LuShapes()
 	case Addons:
 		return LuPuzzle()
+	case Reference:
+		return LuFileCode()
 	}
 	return LuFileCode()
 }
