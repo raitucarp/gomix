@@ -15,6 +15,8 @@ type MachineTransition[Status comparable] struct {
 	guard   hyperscript.Expression
 	actions []hyperscript.Command
 	history history
+	// always is whether the transition is taken without an event.
+	always bool
 }
 
 // machineTimer is the wait of a transition made with TransitionAfter, and
@@ -41,6 +43,17 @@ func Transition[Status comparable](event hyperscript.Handler, target Status) Mac
 // component, so no one is hurried.
 func TransitionAfter[Status comparable](delay time.Duration, target Status) MachineTransition[Status] {
 	return MachineTransition[Status]{timer: &machineTimer{delay: delay, start: hyperscript.NewEvent()}, target: target}
+}
+
+// TransitionAlways goes to target, for a machine's From, as soon as the
+// machine is in the state and the transition's When holds: as the state is
+// entered, and whenever a value the test reads changes while in it, such as
+// moving to full once no seat is left. Without When it is taken as soon as
+// the state is entered, so the state only chooses where to go next. Of a
+// state's transitions taken without an event, the first whose When holds
+// is taken.
+func TransitionAlways[Status comparable](target Status) MachineTransition[Status] {
+	return MachineTransition[Status]{target: target, always: true}
 }
 
 // When takes the transition only while test holds, such as a flag. When

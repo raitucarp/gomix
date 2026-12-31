@@ -26,6 +26,12 @@ type MachineValue[Status comparable] struct {
 	// left is the state the machine was last left in, for a transition
 	// that resumes it.
 	left *ChoiceValue[Status]
+	// finals are the states in which the machine is done.
+	finals []Status
+	// finished is sent as the machine enters a final state.
+	finished hyperscript.CustomEvent
+	// settle asks the machine to take a transition without an event.
+	settle hyperscript.CustomEvent
 }
 
 // fromTransition is a transition and the state it leaves.
@@ -46,6 +52,8 @@ func Machine[Status comparable](initial Status) *MachineValue[Status] {
 		leaving:  map[Status][]hyperscript.Command{},
 		regions:  map[Status][]Runner{},
 		left:     Choice(initial),
+		finished: hyperscript.NewEvent(),
+		settle:   hyperscript.NewEvent(),
 	}
 	machine.left.unsetAtStart = func() bool { return true }
 	machine.note(initial)
