@@ -144,6 +144,7 @@ import (
 	styles "github.com/raitucarp/gomix/styles"
 	theme "github.com/raitucarp/gomix/theme"
 	value "github.com/raitucarp/gomix/value"
+	time "time"
 )
 
 type (
@@ -14942,8 +14943,12 @@ func StateMachine[Status comparable](p0 Status) *state.MachineValue[Status] {
 	return state.Machine[Status](p0)
 }
 
-func StateTransition[Status comparable](p0 hyperscript.CustomEvent, p1 Status) state.MachineTransition[Status] {
+func StateTransition[Status comparable](p0 hyperscript.Handler, p1 Status) state.MachineTransition[Status] {
 	return state.Transition[Status](p0, p1)
+}
+
+func StateTransitionAfter[Status comparable](p0 time.Duration, p1 Status) state.MachineTransition[Status] {
+	return state.TransitionAfter[Status](p0, p1)
 }
 
 func Case[Value comparable](p0 Value, p1 components.IsComponent) components.MatchCase[Value] {
