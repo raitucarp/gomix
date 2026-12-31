@@ -1,0 +1,11 @@
+{
+  "Greeting": "صباح الخير يا {name}",
+  "LoavesInBasket": {
+    "zero": "لا أرغفة في السلة",
+    "one": "رغيف واحد في السلة",
+    "two": "رغيفان في السلة",
+    "few": "{count:number} أرغفة في السلة",
+    "many": "{count:number} رغيفًا في السلة",
+    "other": "{count:number} رغيف في السلة"
+  }
+}

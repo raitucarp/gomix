@@ -1,0 +1,9 @@
+{
+  "Greeting": "Доброе утро, {name}",
+  "LoavesInBasket": {
+    "one": "{count:number} буханка в корзине",
+    "few": "{count:number} буханки в корзине",
+    "many": "{count:number} буханок в корзине",
+    "other": "{count:number} буханки в корзине"
+  }
+}

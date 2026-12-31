@@ -1,0 +1,13 @@
+// Messages are the package's messages, a method for each message of
+// messages/en.json. Each returns a phrase, which a page says in its own language.
+var Messages messageSet
+
+// PageOf says “Page {page} of {total}”.
+func (messageSet) PageOf(page int, total int) i18n.Phrase {
+	return messageCatalog.Phrase("PageOf", i18n.Number("page", page), i18n.Number("total", total))
+}
+
+// FilesChosen says “{count} files chosen”.
+func (messageSet) FilesChosen(count int) i18n.Phrase {
+	return messageCatalog.Phrase("FilesChosen", i18n.Number("count", count))
+}

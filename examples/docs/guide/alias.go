@@ -133,6 +133,7 @@ import (
 	wrap "github.com/raitucarp/gomix/components/wrap"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
+	i18n "github.com/raitucarp/gomix/i18n"
 	icons "github.com/raitucarp/gomix/icons"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
@@ -893,6 +894,13 @@ type (
 	RelatedLink                                   = site.RelatedLink
 	SiteSection                                   = site.SiteSection
 	TemplatePage                                  = site.TemplatePage
+	Language                                      = i18n.Language
+	LanguageArgument                              = i18n.Argument
+	LanguageCatalog                               = i18n.Catalog
+	LanguageDirection                             = i18n.Direction
+	LanguagePhrase                                = i18n.Phrase
+	LanguagePlaceholder                           = i18n.Placeholder
+	LanguagePluralCategory                        = i18n.PluralCategory
 	IconsIsIcon                                   = icons.IsIcon
 	ApplyProp                                     = styles.ApplyProp
 	CssStyle                                      = styles.Style
@@ -3403,6 +3411,54 @@ const (
 	WeekInputType                                   = element.WeekInputType
 	XUACompatible                                   = element.XUACompatible
 	XWWWFormUrlEncoded                              = element.XWWWFormUrlEncoded
+	LanguageArabic                                  = i18n.Arabic
+	LanguageBengali                                 = i18n.Bengali
+	LanguageChineseSimplified                       = i18n.ChineseSimplified
+	LanguageChineseTraditional                      = i18n.ChineseTraditional
+	LanguageCzech                                   = i18n.Czech
+	LanguageDanish                                  = i18n.Danish
+	LanguageDutch                                   = i18n.Dutch
+	LanguageEnglish                                 = i18n.English
+	LanguageFilipino                                = i18n.Filipino
+	LanguageFinnish                                 = i18n.Finnish
+	LanguageFrench                                  = i18n.French
+	LanguageGerman                                  = i18n.German
+	LanguageGreek                                   = i18n.Greek
+	LanguageHebrew                                  = i18n.Hebrew
+	LanguageHindi                                   = i18n.Hindi
+	LanguageHungarian                               = i18n.Hungarian
+	LanguageIndonesian                              = i18n.Indonesian
+	LanguageItalian                                 = i18n.Italian
+	LanguageJapanese                                = i18n.Japanese
+	LanguageJavanese                                = i18n.Javanese
+	LanguageKorean                                  = i18n.Korean
+	LanguageLeftToRight                             = i18n.LeftToRight
+	LanguageMalay                                   = i18n.Malay
+	LanguageMarathi                                 = i18n.Marathi
+	LanguageNorwegian                               = i18n.Norwegian
+	LanguagePersian                                 = i18n.Persian
+	LanguagePluralFew                               = i18n.PluralFew
+	LanguagePluralMany                              = i18n.PluralMany
+	LanguagePluralOne                               = i18n.PluralOne
+	LanguagePluralOther                             = i18n.PluralOther
+	LanguagePluralTwo                               = i18n.PluralTwo
+	LanguagePluralZero                              = i18n.PluralZero
+	LanguagePolish                                  = i18n.Polish
+	LanguagePortugueseBrazil                        = i18n.PortugueseBrazil
+	LanguagePortuguesePortugal                      = i18n.PortuguesePortugal
+	LanguageRightToLeft                             = i18n.RightToLeft
+	LanguageRomanian                                = i18n.Romanian
+	LanguageRussian                                 = i18n.Russian
+	LanguageSpanish                                 = i18n.Spanish
+	LanguageSwahili                                 = i18n.Swahili
+	LanguageSwedish                                 = i18n.Swedish
+	LanguageTamil                                   = i18n.Tamil
+	LanguageTelugu                                  = i18n.Telugu
+	LanguageThai                                    = i18n.Thai
+	LanguageTurkish                                 = i18n.Turkish
+	LanguageUkrainian                               = i18n.Ukrainian
+	LanguageUrdu                                    = i18n.Urdu
+	LanguageVietnamese                              = i18n.Vietnamese
 	ThemeAnimate                                    = theme.Animate
 	ThemeAspect                                     = theme.Aspect
 	ThemeBlur                                       = theme.Blur
@@ -4132,6 +4188,7 @@ var (
 	PictureJpeg                                = gomix.PictureJpeg
 	PicturePng                                 = gomix.PicturePng
 	Port                                       = gomix.Port
+	RegisterAddressAttribute                   = gomix.RegisterAddressAttribute
 	ResetStylesheets                           = gomix.ResetStylesheets
 	Rest                                       = gomix.Rest
 	Robots                                     = gomix.Robots
@@ -4141,6 +4198,7 @@ var (
 	Scripts                                    = gomix.Scripts
 	ScriptsDefer                               = gomix.ScriptsDefer
 	SiteAddress                                = gomix.SiteAddress
+	SiteLanguages                              = gomix.SiteLanguages
 	Sitemap                                    = gomix.Sitemap
 	SocialImage                                = gomix.SocialImage
 	Static                                     = gomix.Static
@@ -8688,6 +8746,8 @@ var (
 	Title                                      = element.Title
 	Tr                                         = element.Tr
 	Track                                      = element.Track
+	TranslateNode                              = element.TranslateNode
+	Translation                                = element.Translation
 	U                                          = element.U
 	Ul                                         = element.Ul
 	Var                                        = element.Var
@@ -8751,6 +8811,14 @@ var (
 	Subheading                                 = site.Subheading
 	Templates                                  = site.Templates
 	Tutorials                                  = site.Tutorials
+	LanguageDecode                             = i18n.Decode
+	LanguageLanguages                          = i18n.Languages
+	LanguageLoad                               = i18n.Load
+	LanguageMatch                              = i18n.Match
+	LanguageMustLoad                           = i18n.MustLoad
+	LanguageNumber                             = i18n.Number
+	LanguageParse                              = i18n.Parse
+	LanguageText                               = i18n.Text
 	IconsCreateSvgElementByFs                  = icons.CreateSvgElementByFs
 	LuAArrowDown                               = lu.LuAArrowDown
 	LuAArrowUp                                 = lu.LuAArrowUp

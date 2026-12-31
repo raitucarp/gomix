@@ -1,0 +1,8 @@
+func TestEveryLanguageHasEveryMessage(t *testing.T) {
+	catalog := Messages.Catalog()
+	for _, language := range catalog.Languages() {
+		if missing := catalog.Missing(language); len(missing) > 0 {
+			t.Errorf("%s lacks %v", language, missing)
+		}
+	}
+}

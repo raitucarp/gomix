@@ -1,0 +1,6 @@
+{
+  "Greeting": "Selamat pagi, {name}",
+  "LoavesInBasket": {
+    "other": "{count:number} roti di keranjang"
+  }
+}

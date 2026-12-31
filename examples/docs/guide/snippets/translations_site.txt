@@ -1,0 +1,9 @@
+App(
+	Web(
+		SiteAddress("https://bakery.example"),
+		SiteLanguages(LanguageEnglish, LanguageIndonesian, LanguageArabic),
+		Sitemap(),
+		PageAt("/", PageComponent(home)),
+		PageAt("/rye/", PageComponent(rye)),
+	),
+)

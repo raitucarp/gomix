@@ -1,0 +1,6 @@
+{
+  "Greeting": "{name}さん、おはようございます",
+  "LoavesInBasket": {
+    "other": "かごにパンが{count:number}個"
+  }
+}
