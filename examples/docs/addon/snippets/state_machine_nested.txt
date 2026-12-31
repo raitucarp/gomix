@@ -5,6 +5,7 @@ speed := StateMachine(normal).
 playback := StateMachine(stopped).
 	From(stopped, StateTransition(played, playing)).
 	From(playing, StateTransition(paused, pausedState)).
+	From(pausedState, StateTransition(played, playing).Resuming()). // back at the same speed
 	While(playing, speed) // speed runs only while playing
 
 sound := StateMachine(heard).
