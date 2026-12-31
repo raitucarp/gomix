@@ -3,6 +3,7 @@ package router_test
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -13,7 +14,11 @@ import (
 	"github.com/raitucarp/gomix/element"
 )
 
-// generate builds a one-page static site with addons and returns its page.
+// sharedFile is the address of a shared file a page links.
+var sharedFile = regexp.MustCompile(`(?:src|href)="?(/public/(?:css|js)/[^"> ]+)`)
+
+// generate builds a one-page static site with addons and returns its page,
+// followed by the shared scripts and stylesheets it links, as it runs.
 func generate(t *testing.T, body func() components.IsComponent, addons ...gomix.AppParam) string {
 	t.Helper()
 	directory := t.TempDir()
@@ -28,7 +33,15 @@ func generate(t *testing.T, body func() components.IsComponent, addons ...gomix.
 	if err != nil {
 		t.Fatal(err)
 	}
-	return string(page)
+	runs := string(page)
+	for _, match := range sharedFile.FindAllStringSubmatch(string(page), -1) {
+		file, err := os.ReadFile(filepath.Join(directory, filepath.FromSlash(match[1])))
+		if err != nil {
+			t.Fatal(err)
+		}
+		runs += "\n" + string(file)
+	}
+	return runs
 }
 
 // The router comes with htmx, once, even when htmx is added as well.
@@ -86,3 +99,4 @@ func TestAddonWritesItsSettings(t *testing.T) {
 		}
 	}
 }
+

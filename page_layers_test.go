@@ -10,15 +10,45 @@ import (
 	"golang.org/x/net/html"
 )
 
-// pageStyle returns the contents of the page's <style> element.
+// pageStyle returns the page's CSS as a browser applies it: each shared
+// stylesheet the page links, then its own <style>, in the page's order.
 func pageStyle(t *testing.T, body string) string {
 	t.Helper()
-	start := strings.Index(body, "<style>")
-	end := strings.Index(body, "</style>")
-	if start < 0 || end < start {
-		t.Fatalf("no <style> in page:\n%s", body)
+	var css []string
+	tokens := html.NewTokenizer(strings.NewReader(body))
+	for {
+		switch tokens.Next() {
+		case html.ErrorToken:
+			if len(css) == 0 {
+				t.Fatalf("no stylesheet in page:\n%s", body)
+			}
+			return strings.Join(css, "\n")
+		case html.StartTagToken, html.SelfClosingTagToken:
+			token := tokens.Token()
+			switch token.Data {
+			case "link":
+				if address := attributeValue(token, "href"); strings.HasPrefix(address, sharedAssetFolder) {
+					sharedAssets.RLock()
+					css = append(css, string(sharedAssets.byAddress[address].contents))
+					sharedAssets.RUnlock()
+				}
+			case "style":
+				if tokens.Next() == html.TextToken {
+					css = append(css, tokens.Token().Data)
+				}
+			}
+		}
 	}
-	return body[start+len("<style>") : end]
+}
+
+// attributeValue is the value of token's attribute named key.
+func attributeValue(token html.Token, key string) string {
+	for _, attribute := range token.Attr {
+		if attribute.Key == key {
+			return attribute.Val
+		}
+	}
+	return ""
 }
 
 // testStylerMarker is the attribute that makes testStyler contribute CSS.
