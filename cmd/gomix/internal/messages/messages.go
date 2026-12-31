@@ -38,7 +38,7 @@ func Load(directory string, settings Settings) (*i18n.Catalog, error) {
 
 // reservedNames are names a message cannot take: the methods the
 // generated type has of its own.
-var reservedNames = []string{"Catalog"}
+var reservedNames = []string{"Catalog", "Templates"}
 
 // Render writes the Go file for a catalog.
 func Render(settings Settings, catalog *i18n.Catalog) ([]byte, error) {
@@ -57,7 +57,10 @@ func Render(settings Settings, catalog *i18n.Catalog) ([]byte, error) {
 	fmt.Fprintf(&source, "var %s messageSet\n\n", settings.Name)
 	fmt.Fprintf(&source, "// messageSet has a method for each message of %s.\ntype messageSet struct{}\n\n", sourceFile)
 	source.WriteString("// Catalog is the catalog the messages come from, to list its languages\n// or check its translations.\n")
-	source.WriteString("func (messageSet) Catalog() *i18n.Catalog { return messageCatalog }\n")
+	source.WriteString("func (messageSet) Catalog() *i18n.Catalog { return messageCatalog }\n\n")
+	source.WriteString("// Templates are the messages for a browser to finish, as a script does\n// once it knows the values: a page writes each in its own language with\n// the placeholders left in.\n")
+	source.WriteString("func (messageSet) Templates() templateSet { return templateSet{} }\n\n")
+	fmt.Fprintf(&source, "// templateSet has a template for each message of %s.\ntype templateSet struct{}\n", sourceFile)
 
 	for _, key := range catalog.Keys() {
 		if !token.IsIdentifier(key) || !token.IsExported(key) || slices.Contains(reservedNames, key) {
@@ -78,8 +81,11 @@ func Render(settings Settings, catalog *i18n.Catalog) ([]byte, error) {
 		if len(arguments) > 0 {
 			call += ", " + strings.Join(arguments, ", ")
 		}
+		said := quoteForComment(catalog.Phrase(key, sample(catalog.Placeholders(key))...).String())
 		fmt.Fprintf(&source, "\n// %s says %s.\nfunc (messageSet) %s(%s) i18n.Phrase {\n\treturn messageCatalog.Phrase(%s)\n}\n",
-			key, quoteForComment(catalog.Phrase(key, sample(catalog.Placeholders(key))...).String()), key, strings.Join(parameters, ", "), call)
+			key, said, key, strings.Join(parameters, ", "), call)
+		fmt.Fprintf(&source, "\n// %s is the template of %s, for a browser to finish.\nfunc (templateSet) %s() i18n.Template {\n\treturn messageCatalog.Template(%s)\n}\n",
+			key, said, key, strconv.Quote(key))
 	}
 	return format.Source(source.Bytes())
 }

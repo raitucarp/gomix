@@ -75,6 +75,14 @@ Flags:
 	}
 	// The path never comes right before a colon: CI problem matchers read
 	// "file.go: message" as an error in that file.
-	fmt.Fprintf(stderr, "wrote %d messages in %d languages to %s\n", len(catalog.Keys()), len(catalog.Languages()), path)
+	fmt.Fprintf(stderr, "wrote %s in %s to %s\n", counted(len(catalog.Keys()), "message"), counted(len(catalog.Languages()), "language"), path)
 	return nil
+}
+
+// counted writes a count with its noun: 1 language, 40 languages.
+func counted(count int, noun string) string {
+	if count == 1 {
+		return fmt.Sprintf("%d %s", count, noun)
+	}
+	return fmt.Sprintf("%d %ss", count, noun)
 }
