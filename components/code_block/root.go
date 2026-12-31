@@ -172,9 +172,9 @@ func copyTrigger() *HtmlElement {
 
 	trigger := Button(copyIcon, copiedIcon).Element()
 	trigger.AddAttribute("type", "button")
-	trigger.Aria("label", copyLabel)
-	trigger.Title(copyLabel)
-	trigger.AddAttribute("data-copied-label", copiedLabel)
+	trigger.AriaTranslation("label", Messages.CopyCode())
+	trigger.TitleTranslation(Messages.CopyCode())
+	trigger.AttributeTranslation("data-copied-label", Messages.Copied())
 	recipe.Part(trigger, partCopyTrigger)
 	return trigger
 }

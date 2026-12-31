@@ -7,6 +7,7 @@ import (
 	button "github.com/raitucarp/gomix/components/button"
 	close_button "github.com/raitucarp/gomix/components/close_button"
 	behavior "github.com/raitucarp/gomix/components/internal/behavior"
+	messages "github.com/raitucarp/gomix/components/internal/messages"
 	spinner "github.com/raitucarp/gomix/components/spinner"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
@@ -42,6 +43,7 @@ type (
 	RovingOptions                    = behavior.RovingOptions
 	ScriptBinding                    = behavior.ScriptBinding
 	ScriptData                       = behavior.ScriptData
+	ScriptMessage                    = behavior.ScriptMessage
 	TransitionClasses                = behavior.TransitionClasses
 	WiredPart                        = behavior.WiredPart
 	SpinnerRootComponent             = spinner.RootComponent
@@ -885,6 +887,7 @@ var (
 	CloseButton                          = close_button.Root
 	Anchor                               = behavior.Anchor
 	BindState                            = behavior.BindState
+	CheckMessages                        = behavior.CheckMessages
 	CheckScript                          = behavior.CheckScript
 	CheckableIndeterminate               = behavior.CheckableIndeterminate
 	CheckableReadOnly                    = behavior.CheckableReadOnly
@@ -905,6 +908,7 @@ var (
 	RovingItem                           = behavior.RovingItem
 	Script                               = behavior.Script
 	TransitionPresence                   = behavior.TransitionPresence
+	Messages                             = messages.Messages
 	Spinner                              = spinner.Root
 	NewRecipe                            = ui.NewRecipe
 	OutlineWidth                         = ui.OutlineWidth

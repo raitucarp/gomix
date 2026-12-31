@@ -7,7 +7,7 @@ func area() *HtmlElement {
 	recipe.Part(thumb, partAreaThumb)
 	thumb.Role("slider")
 	thumb.AddAttribute("tabindex", "0")
-	thumb.Aria("label", "Saturation and brightness")
+	thumb.AriaTranslation("label", Messages.SaturationAndBrightness())
 	thumb.Aria("valuemin", "0")
 	thumb.Aria("valuemax", "100")
 	areaThumbBinding.Bind(thumb)

@@ -1,6 +1,8 @@
 package dateinput
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"regexp"
 	"strings"
 	"testing"
@@ -14,7 +16,7 @@ var fifthOfMarch = time.Date(2026, time.March, 5, 0, 0, 0, 0, time.UTC)
 
 func TestNativeInputIsTheDefault(t *testing.T) {
 	html := Root("birthday").Label("Birthday").DefaultValue(fifthOfMarch).
-		Min(time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC)).Required().Element().Render()
+		Min(time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC)).Required().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`<label class="gomix-date-input__label" data-scope="date-input" data-part="label" id="gomix-date-input-birthday-label" for="gomix-date-input-birthday">Birthday</label>`,
 		`type="date" name="birthday"`, `id="gomix-date-input-birthday"`, `value="2026-03-05"`, `min="1900-01-01"`, `required=""`, `data-mode="native"`,
@@ -29,7 +31,7 @@ func TestNativeInputIsTheDefault(t *testing.T) {
 }
 
 func TestSegmentsAreSpinButtonsInOrder(t *testing.T) {
-	html := Root("birthday").Label("Birthday").Order(DayMonthYear).Separator(".").DefaultValue(fifthOfMarch).Element().Render()
+	html := Root("birthday").Label("Birthday").Order(DayMonthYear).Separator(".").DefaultValue(fifthOfMarch).Element().RenderIn(i18n.English)
 	order := regexp.MustCompile(`data-segment="([a-z]+)"`).FindAllStringSubmatch(html, -1)
 	if len(order) != 3 || order[0][1] != "day" || order[1][1] != "month" || order[2][1] != "year" {
 		t.Errorf("segments are in order %v", order)
@@ -51,7 +53,7 @@ func TestSegmentsAreSpinButtonsInOrder(t *testing.T) {
 }
 
 func TestEmptySegmentsShowPlaceholders(t *testing.T) {
-	html := Root("start").Segmented().Element().Render()
+	html := Root("start").Segmented().Element().RenderIn(i18n.English)
 	for _, want := range []string{`aria-valuetext="Empty"`, "data-placeholder-shown", ">mm</span>", ">dd</span>", ">yyyy</span>", `value=""`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("empty date input lacks %s:\n%s", want, html)
@@ -60,7 +62,7 @@ func TestEmptySegmentsShowPlaceholders(t *testing.T) {
 }
 
 func TestDisabledSegmentsLeaveTheTabOrder(t *testing.T) {
-	html := Root("start").Segmented().DefaultValue(fifthOfMarch).Disabled().Element().Render()
+	html := Root("start").Segmented().DefaultValue(fifthOfMarch).Disabled().Element().RenderIn(i18n.English)
 	if strings.Contains(html, "tabindex") || !strings.Contains(html, `aria-disabled="true"`) || !strings.Contains(html, `value="2026-03-05" x-bind="hiddenInput" disabled=""`) &&
 		!strings.Contains(html, `disabled="" x-bind="hiddenInput"`) {
 		t.Errorf("disabled date input is still usable:\n%s", html)
@@ -68,8 +70,8 @@ func TestDisabledSegmentsLeaveTheTabOrder(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("start").Order(YearMonthDay).Variant(Flushed).Size(SizeLg).Palette(PaletteCyan).Element().Render()
-	short := Root("start").OrderYearMonthDay().VariantFlushed().SizeLarge().PaletteCyan().Element().Render()
+	long := Root("start").Order(YearMonthDay).Variant(Flushed).Size(SizeLg).Palette(PaletteCyan).Element().RenderIn(i18n.English)
+	short := Root("start").OrderYearMonthDay().VariantFlushed().SizeLarge().PaletteCyan().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -111,7 +113,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestEmbeddedInputIsNamedButNotSubmitted(t *testing.T) {
-	html := Root("start").Segmented().AccessibleName("Start date").Unsubmitted().Element().Render()
+	html := Root("start").Segmented().AccessibleName("Start date").Unsubmitted().Element().RenderIn(i18n.English)
 	if !strings.Contains(html, `aria-label="Start date"`) || strings.Contains(html, `name="start"`) {
 		t.Errorf("embedded date input is unnamed or submitted:\n%s", html)
 	}

@@ -17,7 +17,7 @@ type toasterOptions struct {
 func Toaster(toasts ...*RootComponent) *ToasterComponent {
 	element := Section().Element()
 	recipe.Part(element, partGroup)
-	element.Aria("label", "Notifications")
+	element.AriaTranslation("label", Messages.Notifications())
 	element.Aria("live", "polite")
 	element.Aria("relevant", "additions text")
 	element.TabIndex(-1)

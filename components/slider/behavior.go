@@ -28,5 +28,4 @@ type options struct {
 	LargeStep           float64     `json:"largeStep,omitempty"`
 	MinimumStepsBetween int         `json:"minStepsBetween,omitempty"`
 	Orientation         Orientation `json:"orientation"`
-	Labels              []string    `json:"labels"`
 }

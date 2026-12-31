@@ -14,7 +14,7 @@
 // Inputs and thumbs carry data-index; the track carries the hidden
 // attribute until this script runs. The root gets data-enhanced.
 function gomixSlider(options) {
-  const o = Object.assign({ min: 0, max: 100, step: 1, largeStep: 0, minStepsBetween: 0, orientation: "horizontal", labels: [] }, options || {});
+  const o = Object.assign({ min: 0, max: 100, step: 1, largeStep: 0, minStepsBetween: 0, orientation: "horizontal" }, options || {});
   const vertical = o.orientation === "vertical";
   const decimals = (String(o.step).split(".")[1] || "").length;
   const largeStep = o.largeStep || Math.max(o.step, (o.max - o.min) / 10);
@@ -103,7 +103,6 @@ function gomixSlider(options) {
       ":role"() { return this.isRange() ? "slider" : null; },
       ":tabindex"() { return this.isRange() && !this.disabled() ? "0" : null; },
       ":aria-hidden"() { return this.isRange() ? null : "true"; },
-      ":aria-label"() { return this.isRange() ? o.labels[this.index()] : null; },
       ":aria-orientation"() { return this.isRange() ? o.orientation : null; },
       ":aria-valuemin"() { return this.isRange() ? (this.index() === 0 ? o.min : this.values[0]) : null; },
       ":aria-valuemax"() { return this.isRange() ? (this.index() === 0 ? this.values[1] : o.max) : null; },

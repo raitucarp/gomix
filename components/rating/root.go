@@ -20,7 +20,7 @@ type RootComponent struct {
 
 // Root renders a rating of five stars, none chosen.
 func Root() *RootComponent {
-	rating := &RootComponent{element: Div().Element(), count: 5, label: "Rating"}
+	rating := &RootComponent{element: Div().Element(), count: 5}
 	recipe.Part(rating.element, RootPart)
 	rating.element.Role("radiogroup")
 	SetPalette(rating.element, PaletteOrange)
@@ -47,7 +47,11 @@ func (rating *RootComponent) render() {
 		hidden := Input().Type(HiddenInputType).Name(rating.name).Value(strconv.FormatFloat(rating.value, 'f', -1, 64)).Element()
 		rating.element.Children(hidden)
 	}
-	rating.element.Aria("label", rating.label)
+	if rating.label == "" {
+		rating.element.AriaTranslation("label", Messages.Rating())
+	} else {
+		rating.element.Aria("label", rating.label)
+	}
 }
 
 // step is the smallest score: half a star or one star.

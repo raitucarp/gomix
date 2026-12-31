@@ -37,6 +37,7 @@ type (
 	RovingOptions                    = behavior.RovingOptions
 	ScriptBinding                    = behavior.ScriptBinding
 	ScriptData                       = behavior.ScriptData
+	ScriptMessage                    = behavior.ScriptMessage
 	TransitionClasses                = behavior.TransitionClasses
 	WiredPart                        = behavior.WiredPart
 	Icon                             = glyph.Icon
@@ -887,6 +888,7 @@ var (
 	ButtonCustomCommand                  = button.CustomCommand
 	Anchor                               = behavior.Anchor
 	BindState                            = behavior.BindState
+	CheckMessages                        = behavior.CheckMessages
 	CheckScript                          = behavior.CheckScript
 	CheckableIndeterminate               = behavior.CheckableIndeterminate
 	CheckableReadOnly                    = behavior.CheckableReadOnly

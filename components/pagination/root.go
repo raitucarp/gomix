@@ -18,7 +18,7 @@ type RootComponent struct {
 func Root(count int) *RootComponent {
 	element := Nav().Element()
 	recipe.Part(element, RootPart)
-	element.Aria("label", "Pagination")
+	element.AriaTranslation("label", Messages.Pagination())
 	pagination := &RootComponent{element: element, count: count, pageSize: 10, page: 1, siblingCount: 1, boundaryCount: 1}
 	pagination.arrange()
 	return pagination

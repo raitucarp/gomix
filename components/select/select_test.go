@@ -1,6 +1,8 @@
 package selectbox
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"io/fs"
 	"strings"
 	"testing"
@@ -21,7 +23,7 @@ func frameworks() *RootComponent {
 }
 
 func TestNativeSelectHoldsTheValueAndOptions(t *testing.T) {
-	html := frameworks().Label("Framework").Placeholder("Choose").DefaultValue("vue").Element().Render()
+	html := frameworks().Label("Framework").Placeholder("Choose").DefaultValue("vue").Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`<select name="framework"`, `id="gomix-select-framework"`,
 		`<option value="" disabled="" hidden="">Choose</option>`,
@@ -36,7 +38,7 @@ func TestNativeSelectHoldsTheValueAndOptions(t *testing.T) {
 }
 
 func TestPlaceholderIsChosenUntilAValueIs(t *testing.T) {
-	html := frameworks().Placeholder("Choose").Element().Render()
+	html := frameworks().Placeholder("Choose").Element().RenderIn(i18n.English)
 	if !strings.Contains(html, `<option value="" disabled="" hidden="" selected="">Choose</option>`) {
 		t.Errorf("placeholder not selected:\n%s", html)
 	}
@@ -46,7 +48,7 @@ func TestPlaceholderIsChosenUntilAValueIs(t *testing.T) {
 }
 
 func TestScriptedPickerMirrorsTheItems(t *testing.T) {
-	html := frameworks().Label("Framework").DefaultValue("go").Element().Render()
+	html := frameworks().Label("Framework").DefaultValue("go").Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded="false"`,
 		`aria-controls="gomix-select-framework-content"`, `aria-labelledby="gomix-select-framework-label"`,
@@ -62,31 +64,31 @@ func TestScriptedPickerMirrorsTheItems(t *testing.T) {
 }
 
 func TestMultipleAndRichItemsUseTheScriptedPicker(t *testing.T) {
-	multiple := frameworks().Multiple().DefaultValue("react", "vue").Element().Render()
+	multiple := frameworks().Multiple().DefaultValue("react", "vue").Element().RenderIn(i18n.English)
 	for _, want := range []string{`multiple=""`, `aria-multiselectable="true"`, `&#34;multiple&#34;:true`, `&#34;value&#34;:[&#34;react&#34;,&#34;vue&#34;]`, ">React, Vue</span>"} {
 		if !strings.Contains(multiple, want) {
 			t.Errorf("multiple select lacks %s:\n%s", want, multiple)
 		}
 	}
-	rich := Root("plan", Item("pro", "Pro").Description("For teams")).Element().Render()
+	rich := Root("plan", Item("pro", "Pro").Description("For teams")).Element().RenderIn(i18n.English)
 	if !strings.Contains(rich, `&#34;custom&#34;:true`) || !strings.Contains(rich, "For teams") {
 		t.Errorf("a described item does not force the scripted picker:\n%s", rich)
 	}
 }
 
 func TestClearTriggerHidesWithoutAValue(t *testing.T) {
-	empty := frameworks().Clearable().Element().Render()
+	empty := frameworks().Clearable().Element().RenderIn(i18n.English)
 	if !strings.Contains(empty, `aria-label="Clear selection" x-bind="clearTrigger" hidden=""`) {
 		t.Errorf("clear trigger shown without a value:\n%s", empty)
 	}
-	chosen := frameworks().Clearable().DefaultValue("react").Element().Render()
+	chosen := frameworks().Clearable().DefaultValue("react").Element().RenderIn(i18n.English)
 	if strings.Contains(chosen, `x-bind="clearTrigger" hidden=""`) {
 		t.Errorf("clear trigger hidden with a value:\n%s", chosen)
 	}
 }
 
 func TestStatesReachTheNativeSelect(t *testing.T) {
-	html := frameworks().Disabled().Invalid().Required().Element().Render()
+	html := frameworks().Disabled().Invalid().Required().Element().RenderIn(i18n.English)
 	for _, want := range []string{"data-disabled", `disabled=""`, `aria-invalid="true"`, `required=""`, "data-invalid"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("select lacks %s:\n%s", want, html)
@@ -95,8 +97,8 @@ func TestStatesReachTheNativeSelect(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := frameworks().Variant(Subtle).Size(SizeLg).Palette(PaletteTeal).Placement(TopStart).Element().Render()
-	short := frameworks().VariantSubtle().SizeLarge().PaletteTeal().PlacementTopStart().Element().Render()
+	long := frameworks().Variant(Subtle).Size(SizeLg).Palette(PaletteTeal).Placement(TopStart).Element().RenderIn(i18n.English)
+	short := frameworks().VariantSubtle().SizeLarge().PaletteTeal().PlacementTopStart().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}

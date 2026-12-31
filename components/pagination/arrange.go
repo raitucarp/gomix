@@ -1,6 +1,10 @@
 package pagination
 
-import "strconv"
+import (
+	"strconv"
+
+	"github.com/raitucarp/gomix/i18n"
+)
 
 // arrange renders the controls for the current options: links when LinkTo
 // is set, otherwise buttons driven by the browser behaviour.
@@ -22,9 +26,11 @@ func (pagination *RootComponent) arrange() {
 			Page: page, TotalPages: total, SiblingCount: pagination.siblingCount, BoundaryCount: pagination.boundaryCount,
 		})
 		Controllable(pagination.element, "page")
+		pageNumberMessage.Attach(pagination.element, Messages.Templates().PageNumber())
+		pageOfMessage.Attach(pagination.element, Messages.Templates().PageOf())
 	}
 
-	list.Children(Li(pagination.trigger(partPrevTrigger, page-1, page <= 1, GlyphChevronLeft, "Previous page", previousBinding)))
+	list.Children(Li(pagination.trigger(partPrevTrigger, page-1, page <= 1, GlyphChevronLeft, Messages.PreviousPage(), previousBinding)))
 	if pagination.compact {
 		list.Children(Li(pagination.pageText(page, total)))
 	} else {
@@ -32,15 +38,15 @@ func (pagination *RootComponent) arrange() {
 			list.Children(pagination.slot(slot, entry, page))
 		}
 	}
-	list.Children(Li(pagination.trigger(partNextTrigger, page+1, page >= total, GlyphChevronRight, "Next page", nextBinding)))
+	list.Children(Li(pagination.trigger(partNextTrigger, page+1, page >= total, GlyphChevronRight, Messages.NextPage(), nextBinding)))
 }
 
 // trigger renders the previous or next control, which goes to target and
 // is disabled at the end of the pages.
-func (pagination *RootComponent) trigger(part string, target int, disabled bool, glyph GlyphName, label string, binding ScriptBinding) *HtmlElement {
+func (pagination *RootComponent) trigger(part string, target int, disabled bool, glyph GlyphName, label i18n.Phrase, binding ScriptBinding) *HtmlElement {
 	element := pagination.control(target, disabled)
 	recipe.Part(element, part)
-	element.Aria("label", label)
+	element.AriaTranslation("label", label)
 	element.Children(GlyphRender(glyph))
 	if pagination.linkTo == nil {
 		binding.Bind(element)
@@ -82,7 +88,7 @@ func (pagination *RootComponent) pageItem(entry int, page int) *HtmlElement {
 	if entry == ellipsis {
 		return element
 	}
-	element.Aria("label", "Page "+strconv.Itoa(entry))
+	element.AriaTranslation("label", Messages.PageNumber(entry))
 	element.Children(Text(strconv.Itoa(entry)))
 	if entry == page {
 		element.Aria("current", "page")
@@ -113,7 +119,7 @@ func (pagination *RootComponent) control(page int, disabled bool) *HtmlElement {
 
 // pageText renders "Page 3 of 12".
 func (pagination *RootComponent) pageText(page int, total int) *HtmlElement {
-	element := Span(Text("Page " + strconv.Itoa(page) + " of " + strconv.Itoa(total))).Element()
+	element := Span(Translation(Messages.PageOf(page, total))).Element()
 	recipe.Part(element, partPageText)
 	element.Aria("live", "polite")
 	if pagination.linkTo == nil {

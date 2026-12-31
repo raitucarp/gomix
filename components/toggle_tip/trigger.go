@@ -12,7 +12,7 @@ func Trigger(children ...IsComponent) *TriggerComponent {
 	recipe.Part(element, partTrigger)
 	if len(children) == 0 {
 		element.Children(GlyphRender(GlyphInfo))
-		element.Aria("label", "More information")
+		element.AriaTranslation("label", Messages.MoreInformation())
 	}
 	for _, child := range children {
 		element.Children(child.Element())

@@ -75,6 +75,9 @@ func (upload *RootComponent) setId(id string) {
 // attach (re)creates the behaviour with the current options.
 func (upload *RootComponent) attach() {
 	fileUploadData.Attach(upload.element, upload.options)
+	for _, said := range fileUploadMessages {
+		said.message.Attach(upload.element, said.template)
+	}
 }
 
 // Name names the files in the submitted form. Unless Id says otherwise,

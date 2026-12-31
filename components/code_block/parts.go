@@ -15,11 +15,5 @@ const (
 	partLineNumber  = "line-number"
 )
 
-// The copy button's label, and what is announced once the code is copied.
-const (
-	copyLabel   = "Copy code"
-	copiedLabel = "Copied"
-)
-
 // keyWrap is the variant key that wraps long lines, rendered as data-wrap.
 const keyWrap VariantKey = "wrap"

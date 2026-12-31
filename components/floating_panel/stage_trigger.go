@@ -1,5 +1,7 @@
 package floating_panel
 
+import "github.com/raitucarp/gomix/i18n"
+
 // StageTriggerComponent is a button that minimizes, maximizes or restores
 // the panel.
 type StageTriggerComponent struct {
@@ -9,11 +11,11 @@ type StageTriggerComponent struct {
 // stageLooks are the glyph and label of each stage trigger.
 var stageLooks = map[Stage]struct {
 	glyph GlyphName
-	label string
+	label i18n.Phrase
 }{
-	StageMinimized: {GlyphMinus, "Minimize"},
-	StageMaximized: {GlyphMaximize, "Maximize"},
-	StageDefault:   {GlyphRestore, "Restore"},
+	StageMinimized: {GlyphMinus, Messages.Minimize()},
+	StageMaximized: {GlyphMaximize, Messages.Maximize()},
+	StageDefault:   {GlyphRestore, Messages.Restore()},
 }
 
 // StageTrigger renders the button that moves the panel to stage. The
@@ -24,7 +26,7 @@ func StageTrigger(stage Stage) *StageTriggerComponent {
 	element := Button(GlyphRender(look.glyph)).Type(ButtonTypeButton).Element()
 	recipe.Part(element, partStageTrigger)
 	element.AddAttribute("data-stage", string(stage))
-	element.Aria("label", look.label)
+	element.AriaTranslation("label", look.label)
 	if stage == StageDefault {
 		element.AddAttributeBool("hidden")
 	}

@@ -1,8 +1,5 @@
 package clipboard
 
-// defaultTriggerLabel names a trigger that was not given a label.
-const defaultTriggerLabel = "Copy to clipboard"
-
 // TriggerComponent is the button that copies the clipboard's value.
 type TriggerComponent struct {
 	element *HtmlElement
@@ -13,7 +10,7 @@ type TriggerComponent struct {
 func Trigger(children ...IsComponent) *TriggerComponent {
 	element := Button().Type(ButtonTypeButton).Element()
 	recipe.Part(element, partTrigger)
-	element.Aria("label", defaultTriggerLabel)
+	element.AriaTranslation("label", Messages.CopyToClipboard())
 	if len(children) == 0 {
 		children = []IsComponent{Indicator()}
 	}

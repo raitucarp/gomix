@@ -3,6 +3,8 @@ package carousel
 import (
 	"strconv"
 	"time"
+
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // RootComponent is a carousel: the region holding the slides and their
@@ -26,7 +28,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	itemGroupBinding.Bind(group)
 	for index, item := range items {
 		item.element.AddAttribute("data-index", strconv.Itoa(index))
-		item.element.Aria("label", strconv.Itoa(index+1)+" of "+strconv.Itoa(len(items)))
+		item.element.AriaTranslation("label", Messages.SlideOf(index+1, len(items)))
 		group.Children(item.element)
 	}
 
@@ -36,9 +38,9 @@ func Root(items ...*ItemComponent) *RootComponent {
 		indicators.Children(newIndicator(index))
 	}
 	control := Div(
-		newTrigger(partPrevTrigger, GlyphChevronLeft, "Previous slide", previousBinding),
+		newTrigger(partPrevTrigger, GlyphChevronLeft, Messages.PreviousSlide(), previousBinding),
 		indicators,
-		newTrigger(partNextTrigger, GlyphChevronRight, "Next slide", nextBinding),
+		newTrigger(partNextTrigger, GlyphChevronRight, Messages.NextSlide(), nextBinding),
 	).Element()
 	recipe.Part(control, partControl)
 	control.AddAttributeBool("x-cloak") // the controls only work once the behaviour runs
@@ -47,7 +49,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	recipe.Part(element, RootPart)
 	element.Role("region")
 	element.Aria("roledescription", "carousel")
-	element.Aria("label", "Carousel")
+	element.AriaTranslation("label", Messages.Carousel())
 
 	carousel := &RootComponent{
 		element: element, group: group, control: control, indicators: indicators,
@@ -58,11 +60,11 @@ func Root(items ...*ItemComponent) *RootComponent {
 }
 
 // newTrigger renders the previous or next button.
-func newTrigger(part string, glyph GlyphName, label string, binding ScriptBinding) *HtmlElement {
+func newTrigger(part string, glyph GlyphName, label i18n.Phrase, binding ScriptBinding) *HtmlElement {
 	element := Button(GlyphRender(glyph)).Element()
 	recipe.Part(element, part)
 	element.AddAttribute("type", "button")
-	element.Aria("label", label)
+	element.AriaTranslation("label", label)
 	binding.Bind(element)
 	return element
 }
@@ -73,7 +75,7 @@ func newIndicator(index int) *HtmlElement {
 	recipe.Part(element, partIndicator)
 	element.AddAttribute("type", "button")
 	element.AddAttribute("data-index", strconv.Itoa(index))
-	element.Aria("label", "Go to slide "+strconv.Itoa(index+1))
+	element.AriaTranslation("label", Messages.GoToSlide(index+1))
 	if index == 0 {
 		element.Aria("current", "true")
 		element.AddAttributeBool("data-current")
@@ -129,8 +131,10 @@ func (carousel *RootComponent) Autoplay(delay time.Duration) *RootComponent {
 		carousel.autoplay = Button(pause, play).Element()
 		recipe.Part(carousel.autoplay, partAutoplayTrigger)
 		carousel.autoplay.AddAttribute("type", "button")
-		carousel.autoplay.Aria("label", "Start slide rotation")
+		carousel.autoplay.AriaTranslation("label", Messages.StartSlideRotation())
 		autoplayBinding.Bind(carousel.autoplay)
+		startRotationMessage.Attach(carousel.element, Messages.Templates().StartSlideRotation())
+		stopRotationMessage.Attach(carousel.element, Messages.Templates().StopSlideRotation())
 		node := carousel.control.GetNode()
 		node.InsertBefore(carousel.autoplay.GetNode(), node.FirstChild)
 	}

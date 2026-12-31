@@ -15,7 +15,7 @@ func swatchGroup(colors []string) *HtmlElement {
 	element := Div().Element()
 	recipe.Part(element, partSwatchGroup)
 	element.Role("group")
-	element.Aria("label", "Swatches")
+	element.AriaTranslation("label", Messages.Swatches())
 	for _, color := range colors {
 		button := Button(swatch(color)).Type(ButtonTypeButton).Element()
 		recipe.Part(button, partSwatchTrigger)
@@ -33,7 +33,7 @@ func eyeDropperTrigger() *HtmlElement {
 	element := Button().Type(ButtonTypeButton).Element()
 	element.Children(GlyphRender(Pipette))
 	recipe.Part(element, partEyeDropper)
-	element.Aria("label", "Pick a colour from the screen")
+	element.AriaTranslation("label", Messages.PickColourFromScreen())
 	element.AddAttributeBool("hidden")
 	eyeDropperTriggerBinding.Bind(element)
 	return element

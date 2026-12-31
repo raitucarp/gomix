@@ -32,7 +32,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		content:      Div().Element(),
 		list:         Div().Element(),
 		itemsHolder:  Div().Element(),
-		empty:        Div(Text("No results found")).Element(),
+		empty:        Div(Translation(Messages.NoResults())).Element(),
 		hiddenInputs: Div().Element(),
 		name:         name,
 		identifier:   identifier(name),
@@ -57,14 +57,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 
 	clear := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
 	recipe.Part(clear, partClearTrigger)
-	clear.Aria("label", "Clear")
+	clear.AriaTranslation("label", Messages.Clear())
 	clear.TabIndex(-1)
 	clear.AddAttributeBool("hidden")
 	clearTriggerBinding.Bind(clear)
 
 	trigger := Button(GlyphRender(GlyphChevronDown)).Type(ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
-	trigger.Aria("label", "Show suggestions")
+	trigger.AriaTranslation("label", Messages.ShowSuggestions())
 	trigger.Aria("expanded", "false")
 	trigger.Aria("controls", id+"-list")
 	trigger.TabIndex(-1)

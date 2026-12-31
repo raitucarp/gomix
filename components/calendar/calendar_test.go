@@ -1,6 +1,8 @@
 package calendar
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"regexp"
 	"strings"
 	"testing"
@@ -38,7 +40,7 @@ func TestGridShowsSixWeeksFromTheFirstDayOfWeek(t *testing.T) {
 		{time.Saturday, "2026-02-28"},
 		{time.Wednesday, "2026-02-25"},
 	} {
-		html := march().FirstDayOfWeek(test.first).Element().Render()
+		html := march().FirstDayOfWeek(test.first).Element().RenderIn(i18n.English)
 		shown := shownDates(html)
 		if len(shown) != 42 || shown[0] != test.start {
 			t.Errorf("weeks starting %s: %d days from %v, want 42 from %s", test.first, len(shown), shown[:1], test.start)
@@ -51,7 +53,7 @@ func TestGridShowsSixWeeksFromTheFirstDayOfWeek(t *testing.T) {
 }
 
 func TestGridFollowsTheGridPattern(t *testing.T) {
-	html := march().DefaultValue(date(time.March, 5)).Element().Render()
+	html := march().DefaultValue(date(time.March, 5)).Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`<table class="gomix-calendar__grid"`, `role="grid"`, `aria-labelledby="gomix-calendar-departure-heading"`,
 		`aria-live="polite" x-bind="heading">March 2026</div>`, `<th class="gomix-calendar__weekday" data-scope="calendar" data-part="weekday" scope="col" abbr="Sunday">Su</th>`,
@@ -72,18 +74,18 @@ func TestGridFollowsTheGridPattern(t *testing.T) {
 }
 
 func TestOutsideDaysAreMarked(t *testing.T) {
-	html := march().FirstDayOfWeek(time.Monday).Element().Render()
+	html := march().FirstDayOfWeek(time.Monday).Element().RenderIn(i18n.English)
 	if !strings.Contains(html, `data-date="2026-02-23" aria-label="Monday, 23 February 2026" tabindex="-1" data-outside-month=""`) {
 		t.Errorf("a February day is not marked outside the month:\n%s", html)
 	}
-	if !strings.Contains(march().HideOutsideDays().Element().Render(), "data-hide-outside-days") {
+	if !strings.Contains(march().HideOutsideDays().Element().RenderIn(i18n.English), "data-hide-outside-days") {
 		t.Error("HideOutsideDays does not mark the root")
 	}
 }
 
 func TestDisabledDaysCannotBeChosen(t *testing.T) {
 	html := march().Min(date(time.March, 3)).Max(date(time.March, 28)).
-		DisabledWeekdays(time.Sunday).DisabledDates(date(time.March, 17)).Element().Render()
+		DisabledWeekdays(time.Sunday).DisabledDates(date(time.March, 17)).Element().RenderIn(i18n.English)
 	for _, disabled := range []string{"2026-03-02", "2026-03-29", "2026-03-08", "2026-03-17"} {
 		if !regexp.MustCompile(`data-date="` + disabled + `"[^>]*aria-disabled="true"`).MatchString(html) {
 			t.Errorf("%s is not disabled", disabled)
@@ -104,7 +106,7 @@ func TestDisabledDaysCannotBeChosen(t *testing.T) {
 }
 
 func TestRangeSubmitsAnInterval(t *testing.T) {
-	html := march().DefaultRange(date(time.March, 12), date(time.March, 9)).Element().Render()
+	html := march().DefaultRange(date(time.March, 12), date(time.March, 9)).Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`aria-multiselectable="true"`, `data-mode="range"`,
 		`<input type="hidden" name="departure" value="2026-03-09/2026-03-12"/>`,
@@ -125,7 +127,7 @@ func TestRangeSubmitsAnInterval(t *testing.T) {
 }
 
 func TestLocaleNamesMonthsAndWeekdays(t *testing.T) {
-	html := march().Locale(German).Element().Render()
+	html := march().Locale(German).Element().RenderIn(i18n.English)
 	for _, want := range []string{">März 2026</div>", `abbr="Montag">Mo</th>`, `aria-label="Donnerstag, 5 März 2026"`, `data-date="2026-02-23"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("German calendar lacks %s", want)
@@ -137,15 +139,15 @@ func TestLocaleNamesMonthsAndWeekdays(t *testing.T) {
 }
 
 func TestChosenDateShowsItsMonth(t *testing.T) {
-	html := Root("return").Today(date(time.March, 10)).DefaultValue(date(time.July, 4)).Element().Render()
+	html := Root("return").Today(date(time.March, 10)).DefaultValue(date(time.July, 4)).Element().RenderIn(i18n.English)
 	if !strings.Contains(html, ">July 2026</div>") {
 		t.Errorf("calendar does not show the chosen month:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := march().Variant(Outline).Size(SizeLg).Palette(PaletteOrange).Element().Render()
-	short := march().VariantOutline().SizeLarge().PaletteOrange().Element().Render()
+	long := march().Variant(Outline).Size(SizeLg).Palette(PaletteOrange).Element().RenderIn(i18n.English)
+	short := march().VariantOutline().SizeLarge().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -187,16 +189,16 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestUnsubmittedCalendarHasNoHiddenInput(t *testing.T) {
-	html := march().DefaultValue(date(time.March, 5)).Unsubmitted().Element().Render()
+	html := march().DefaultValue(date(time.March, 5)).Unsubmitted().Element().RenderIn(i18n.English)
 	if strings.Contains(html, `type="hidden"`) || strings.Contains(html, `x-bind="hiddenInputs"`) {
 		t.Errorf("unsubmitted calendar still submits:\n%s", html)
 	}
 }
 
 func TestDayStatesRenderInAFixedOrder(t *testing.T) {
-	first := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render()
+	first := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().RenderIn(i18n.English)
 	for range 30 {
-		if html := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().Render(); html != first {
+		if html := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Element().RenderIn(i18n.English); html != first {
 			t.Fatal("a range calendar renders differently from one render to the next")
 		}
 	}

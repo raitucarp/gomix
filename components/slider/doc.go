@@ -13,5 +13,5 @@
 //	Slider().Name("price").DefaultValue(20, 80).Step(5).Marks(0, 50, 100)
 package slider
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,components/internal/messages -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

@@ -6,6 +6,7 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	behavior "github.com/raitucarp/gomix/components/internal/behavior"
 	glyph "github.com/raitucarp/gomix/components/internal/glyph"
+	messages "github.com/raitucarp/gomix/components/internal/messages"
 	popover "github.com/raitucarp/gomix/components/popover"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
@@ -31,6 +32,7 @@ type (
 	RovingOptions                    = behavior.RovingOptions
 	ScriptBinding                    = behavior.ScriptBinding
 	ScriptData                       = behavior.ScriptData
+	ScriptMessage                    = behavior.ScriptMessage
 	TransitionClasses                = behavior.TransitionClasses
 	WiredPart                        = behavior.WiredPart
 	Icon                             = glyph.Icon
@@ -867,6 +869,7 @@ var (
 	When                                 = components.When
 	Anchor                               = behavior.Anchor
 	BindState                            = behavior.BindState
+	CheckMessages                        = behavior.CheckMessages
 	CheckScript                          = behavior.CheckScript
 	CheckableIndeterminate               = behavior.CheckableIndeterminate
 	CheckableReadOnly                    = behavior.CheckableReadOnly
@@ -889,6 +892,7 @@ var (
 	TransitionPresence                   = behavior.TransitionPresence
 	GlyphRender                          = glyph.Render
 	Replace                              = glyph.Replace
+	Messages                             = messages.Messages
 	Popover                              = popover.Root
 	PopoverArrow                         = popover.Arrow
 	PopoverBody                          = popover.Body

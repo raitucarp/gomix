@@ -21,7 +21,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		element:    Div().Element(),
 		input:      Input().Type(SearchInputType).Element(),
 		list:       Div().Element(),
-		empty:      Div(Text("No results found")).Element(),
+		empty:      Div(Translation(Messages.NoResults())).Element(),
 		identifier: identifier(name),
 		options:    engineOptions{Loop: true},
 	}
@@ -41,14 +41,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 	palette.input.Aria("autocomplete", "list")
 	palette.input.Aria("expanded", "true")
 	palette.input.Aria("controls", id+"-list")
-	palette.input.Aria("label", "Search commands")
+	palette.input.AriaTranslation("label", Messages.SearchCommands())
 	inputBinding.Bind(palette.input)
 	control.Children(icon, palette.input)
 
 	recipe.Part(palette.list, partList)
 	palette.list.Id(id + "-list")
 	palette.list.Role("listbox")
-	palette.list.Aria("label", "Commands")
+	palette.list.AriaTranslation("label", Messages.Commands())
 
 	groups, commands := 0, 0
 	for _, entry := range entries {

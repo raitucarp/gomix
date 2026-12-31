@@ -175,7 +175,7 @@ function gomixColorPicker(options) {
 
     areaThumb: {
       ":style"() { return { left: `${this.s * 100}%`, top: `${(1 - this.v) * 100}%`, color: this.opaque }; },
-      ":aria-valuetext"() { return `Saturation ${Math.round(this.s * 100)}%, brightness ${Math.round(this.v * 100)}%`; },
+      ":aria-valuetext"() { return this.$gomixSay("saturation-and-brightness-value", { saturation: Math.round(this.s * 100), brightness: Math.round(this.v * 100) }); },
       ":aria-valuenow"() { return Math.round(this.s * 100); },
       "@keydown"(event) {
         const step = event.shiftKey ? 0.1 : 0.01;

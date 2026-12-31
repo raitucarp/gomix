@@ -20,6 +20,13 @@ const (
 	autoplayGlyphBinding ScriptBinding = "autoplayGlyph"
 )
 
+// The messages gomixCarousel says: the autoplay button's label, which
+// follows whether the slides turn.
+const (
+	startRotationMessage ScriptMessage = "start-slide-rotation"
+	stopRotationMessage  ScriptMessage = "stop-slide-rotation"
+)
+
 // carouselOptions is the options object gomixCarousel takes.
 type carouselOptions struct {
 	Count         int  `json:"count"`

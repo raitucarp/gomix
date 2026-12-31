@@ -1,6 +1,8 @@
 package floating_panel
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"io/fs"
 	"regexp"
 	"strings"
@@ -26,7 +28,7 @@ func notes() *RootComponent {
 }
 
 func TestTriggerTogglesAManualPopover(t *testing.T) {
-	html := notes().Element().Render()
+	html := notes().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`popovertarget="notes"`, `aria-controls="notes"`, `aria-haspopup="dialog"`,
 		`id="notes"`, `popover="manual"`, `role="dialog"`, `aria-labelledby="notes-title"`, `id="notes-title"`,
@@ -41,7 +43,7 @@ func TestTriggerTogglesAManualPopover(t *testing.T) {
 }
 
 func TestStageTriggersAndResizeTriggers(t *testing.T) {
-	html := notes().Element().Render()
+	html := notes().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`data-stage="minimized" aria-label="Minimize"`, `data-stage="maximized" aria-label="Maximize"`,
 		`data-stage="default" aria-label="Restore" hidden`, `data-glyph="maximize"`, `data-glyph="restore"`,
@@ -57,7 +59,7 @@ func TestStageTriggersAndResizeTriggers(t *testing.T) {
 
 func TestOptionsReachTheBehaviour(t *testing.T) {
 	html := notes().DefaultSize(400, 300).DefaultPosition(24, 48).MinimumSize(240, 160).
-		DisableDrag().DisableResize().KeepOnEscape().DefaultOpen().Element().Render()
+		DisableDrag().DisableResize().KeepOnEscape().DefaultOpen().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		"width&#34;:400", "height&#34;:300", "x&#34;:24", "y&#34;:48", "minimumWidth&#34;:240",
 		"disableDrag&#34;:true", "disableResize&#34;:true", "keepOnEscape&#34;:true", "open&#34;:true",
@@ -70,8 +72,8 @@ func TestOptionsReachTheBehaviour(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := notes().Size(SizeSm).Palette(PaletteOrange).Element().Render()
-	short := notes().SizeSmall().PaletteOrange().Element().Render()
+	long := notes().Size(SizeSm).Palette(PaletteOrange).Element().RenderIn(i18n.English)
+	short := notes().SizeSmall().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}

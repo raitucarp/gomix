@@ -1,6 +1,8 @@
 package pagination
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"reflect"
 	"regexp"
 	"strconv"
@@ -44,7 +46,7 @@ func articles() *RootComponent {
 }
 
 func TestLinksNeedNoScript(t *testing.T) {
-	html := articles().Element().Render()
+	html := articles().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`<nav`, `aria-label="Pagination"`, `href="/articles?page=1"`, `href="/articles?page=12"`,
 		`href="/articles?page=4"`, `href="/articles?page=6"`, `aria-current="page"`, `aria-label="Page 5"`,
@@ -62,18 +64,18 @@ func TestLinksNeedNoScript(t *testing.T) {
 }
 
 func TestEndsDisableTheirTrigger(t *testing.T) {
-	first := articles().Page(1).Element().Render()
+	first := articles().Page(1).Element().RenderIn(i18n.English)
 	if !strings.Contains(first, `role="link" aria-disabled="true"`) || strings.Contains(first, `href="/articles?page=0"`) {
 		t.Errorf("previous link not disabled on the first page:\n%s", first)
 	}
-	last := Root(30).Page(3).Element().Render()
+	last := Root(30).Page(3).Element().RenderIn(i18n.English)
 	if !strings.Contains(last, `disabled=""`) {
 		t.Errorf("next button not disabled on the last page:\n%s", last)
 	}
 }
 
 func TestButtonsCarryTheBehaviour(t *testing.T) {
-	html := Root(200).Page(5).Element().Render()
+	html := Root(200).Page(5).Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`x-data="gomixPagination({&#34;page&#34;:5,&#34;totalPages&#34;:20,&#34;siblingCount&#34;:1,&#34;boundaryCount&#34;:1})"`,
 		`x-modelable="page"`, `x-bind="pageItem"`, `x-bind="ellipsis"`, `x-bind="previous"`, `x-bind="next"`, `data-slot="6"`,
@@ -88,21 +90,21 @@ func TestButtonsCarryTheBehaviour(t *testing.T) {
 }
 
 func TestCompactShowsThePageText(t *testing.T) {
-	html := Root(120).Page(3).Compact().Element().Render()
+	html := Root(120).Page(3).Compact().Element().RenderIn(i18n.English)
 	if !strings.Contains(html, "Page 3 of 12") || strings.Contains(html, `aria-label="Page 4"`) {
 		t.Errorf("compact pagination wrong:\n%s", html)
 	}
 }
 
 func TestPageIsKeptWithinThePages(t *testing.T) {
-	if html := Root(25).Page(9).Element().Render(); !strings.Contains(html, `aria-current="page" aria-label="Page 3"`) && !strings.Contains(html, `aria-label="Page 3" aria-current="page"`) {
+	if html := Root(25).Page(9).Element().RenderIn(i18n.English); !strings.Contains(html, `aria-current="page" aria-label="Page 3"`) && !strings.Contains(html, `aria-label="Page 3" aria-current="page"`) {
 		t.Errorf("page past the end not clamped:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := articles().Variant(Solid).Size(SizeLg).Palette(PaletteBlue).Element().Render()
-	short := articles().VariantSolid().SizeLarge().PaletteBlue().Element().Render()
+	long := articles().Variant(Solid).Size(SizeLg).Palette(PaletteBlue).Element().RenderIn(i18n.English)
+	short := articles().VariantSolid().SizeLarge().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -114,6 +116,9 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
+	if err := CheckMessages(scripts, paginationData, pageNumberMessage, pageOfMessage); err != nil {
+		t.Error(err)
+	}
 	if err := CheckScript(scripts, paginationData, pageBinding, ellipsisBinding, previousBinding, nextBinding, pageTextBinding); err != nil {
 		t.Error(err)
 	}

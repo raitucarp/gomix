@@ -5,10 +5,6 @@ import (
 	"time"
 )
 
-// defaultCopiedMessage is announced after a copy unless CopiedMessage
-// sets another.
-const defaultCopiedMessage = "Copied"
-
 // RootComponent is a clipboard: a value and the parts that show and copy
 // it.
 type RootComponent struct {
@@ -29,7 +25,7 @@ func Root(value string, children ...IsComponent) *RootComponent {
 	status := Span().Element()
 	recipe.Part(status, partStatus)
 	status.Role("status")
-	status.AddAttribute("data-message", defaultCopiedMessage)
+	status.AttributeTranslation("data-message", Messages.Copied())
 	element.Children(status)
 	return &RootComponent{element: element, status: status}
 }

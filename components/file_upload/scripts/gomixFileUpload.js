@@ -15,7 +15,6 @@
 // rejected ones.
 function gomixFileUpload(options) {
   const o = Object.assign({ accept: [], maxFiles: 1, maxFileSize: 0, minFileSize: 0 }, options || {});
-  const sizes = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
   // root is the component's root element. Alpine finds $root from the
   // element a handler runs on, so once a delete button has removed its own
@@ -107,20 +106,20 @@ function gomixFileUpload(options) {
       this.sync();
       root.toggleAttribute("data-invalid", rejected.length > 0);
       if (rejected.length) {
-        this.announce(rejected.map(({ file, reason }) => `${file.name}: ${reason}`).join(". "));
+        this.announce(rejected.map(({ file, reason }) => this.$gomixSay("file-rejected", { name: file.name, reason })).join(" "));
         root.dispatchEvent(new CustomEvent("files-reject", { detail: { files: rejected }, bubbles: true }));
       } else {
-        this.announce(`${kept.length} ${kept.length === 1 ? "file" : "files"} chosen`);
+        this.announce(this.$gomixSay("files-chosen", { count: kept.length }));
       }
     },
 
     // reject says why a file cannot be added, or nothing when it can.
     reject(file, kept) {
-      if (o.maxFiles && kept.length >= o.maxFiles) return `at most ${o.maxFiles} ${o.maxFiles === 1 ? "file" : "files"}`;
-      if (o.accept.length && !o.accept.some((type) => this.matches(file, type))) return "type not accepted";
-      if (o.maxFileSize && file.size > o.maxFileSize) return `larger than ${this.size(o.maxFileSize)}`;
-      if (o.minFileSize && file.size < o.minFileSize) return `smaller than ${this.size(o.minFileSize)}`;
-      if (kept.some((other) => other.name === file.name && other.size === file.size && other.lastModified === file.lastModified)) return "already chosen";
+      if (o.maxFiles && kept.length >= o.maxFiles) return this.$gomixSay("at-most-files", { count: o.maxFiles });
+      if (o.accept.length && !o.accept.some((type) => this.matches(file, type))) return this.$gomixSay("type-not-accepted");
+      if (o.maxFileSize && file.size > o.maxFileSize) return this.$gomixSay("larger-than", { size: this.size(o.maxFileSize) });
+      if (o.minFileSize && file.size < o.minFileSize) return this.$gomixSay("smaller-than", { size: this.size(o.minFileSize) });
+      if (kept.some((other) => other.name === file.name && other.size === file.size && other.lastModified === file.lastModified)) return this.$gomixSay("already-chosen");
       return "";
     },
 
@@ -138,7 +137,7 @@ function gomixFileUpload(options) {
       const [file] = this.files.splice(index, 1);
       this.sync();
       root.removeAttribute("data-invalid");
-      if (file) this.announce(`${file.name} removed`);
+      if (file) this.announce(this.$gomixSay("item-removed", { name: file.name }));
       this.inputElement().focus();
     },
 
@@ -146,7 +145,7 @@ function gomixFileUpload(options) {
       this.files = [];
       this.sync();
       root.removeAttribute("data-invalid");
-      this.announce("All files removed");
+      this.announce(this.$gomixSay("all-files-removed"));
       this.inputElement().focus();
     },
 
@@ -173,7 +172,7 @@ function gomixFileUpload(options) {
         item.querySelector("[data-part=item-name]").textContent = file.name;
         item.querySelector("[data-part=item-size-text]").textContent = this.size(file.size);
         const remove = item.querySelector("[data-part=item-delete-trigger]");
-        remove.setAttribute("aria-label", `${remove.getAttribute("aria-label")} ${file.name}`);
+        remove.setAttribute("aria-label", this.$gomixSay("remove-item", { name: file.name }));
         const image = item.querySelector("[data-part=item-preview-image]");
         if (image && file.type.startsWith("image/")) {
           const url = URL.createObjectURL(file);
@@ -186,15 +185,16 @@ function gomixFileUpload(options) {
       });
     },
 
-    // size formats a byte count, e.g. "1.5 MB".
+    // size formats a byte count in the page's language, e.g. "1.5 MB".
     size(bytes) {
-      const units = ["B", "KB", "MB", "GB"];
+      const units = ["byte", "kilobyte", "megabyte", "gigabyte"];
       let unit = 0;
       while (bytes >= 1000 && unit < units.length - 1) {
         bytes /= 1000;
         unit++;
       }
-      return `${sizes.format(bytes)} ${units[unit]}`;
+      const language = root.closest("[lang]")?.lang || undefined;
+      return new Intl.NumberFormat(language, { style: "unit", unit: units[unit], unitDisplay: "short", maximumFractionDigits: 1 }).format(bytes);
     },
 
     announce(message) {

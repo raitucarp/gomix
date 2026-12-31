@@ -19,7 +19,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	recipe.Part(list, partList)
 	element := Nav(list).Element()
 	recipe.Part(element, RootPart)
-	element.Aria("label", "Breadcrumb")
+	element.AriaTranslation("label", Messages.Breadcrumb())
 	breadcrumb := &RootComponent{element: element, list: list, items: items}
 	breadcrumb.arrange()
 	return breadcrumb

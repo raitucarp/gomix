@@ -140,9 +140,9 @@ function gomixTagsInput(options) {
     add(text) {
       if (this.locked()) return false;
       const tags = this.tags();
-      if (o.max && tags.length >= o.max) return this.announce(`At most ${o.max} tags`), false;
-      if (accepted && !accepted.test(text)) return this.announce(`${text} is not valid`), false;
-      if (!o.allowDuplicates && tags.includes(text)) return this.announce(`${text} is already added`), false;
+      if (o.max && tags.length >= o.max) return this.announce(this.$gomixSay("at-most-tags", { count: o.max })), false;
+      if (accepted && !accepted.test(text)) return this.announce(this.$gomixSay("not-valid", { name: text })), false;
+      if (!o.allowDuplicates && tags.includes(text)) return this.announce(this.$gomixSay("already-added", { name: text })), false;
 
       const template = root.querySelector("template[data-part=item-template]");
       const item = template.content.firstElementChild.cloneNode(true);
@@ -152,9 +152,9 @@ function gomixTagsInput(options) {
       value.value = text;
       if (this.name) value.name = this.name;
       const remove = item.querySelector("[data-part=item-delete-trigger]");
-      remove.setAttribute("aria-label", `${remove.getAttribute("aria-label")} ${text}`);
+      remove.setAttribute("aria-label", this.$gomixSay("remove-item", { name: text }));
       this.field().before(item);
-      this.changed(`${text} added`);
+      this.changed(this.$gomixSay("item-added", { name: text }));
       return true;
     },
 
@@ -164,7 +164,7 @@ function gomixTagsInput(options) {
       item.remove();
       this.highlighted = null;
       this.field().focus();
-      this.changed(`${text} removed`);
+      this.changed(this.$gomixSay("item-removed", { name: text }));
     },
 
     changed(message) {

@@ -59,6 +59,9 @@ func (tags *RootComponent) render() {
 	}
 	tags.control.Children(tags.input)
 	tagsInputData.Attach(tags.element, tags.options)
+	for _, said := range tagsInputMessages {
+		said.message.Attach(tags.element, said.template)
+	}
 }
 
 // Name names the tags in the submitted form: each tag submits as its own

@@ -24,7 +24,7 @@ func Root(identifier string, children ...IsComponent) *RootComponent {
 	positioner.Id(identifier)
 	positioner.AddAttribute("popover", "manual")
 	positioner.Role("toolbar")
-	positioner.Aria("label", "Actions")
+	positioner.AriaTranslation("label", Messages.Actions())
 	element := Div(positioner).Element()
 	recipe.Part(element, RootPart)
 	bar := &RootComponent{element: element, positioner: positioner, panel: panel}

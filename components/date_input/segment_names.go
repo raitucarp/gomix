@@ -1,7 +1,9 @@
 package dateinput
 
+import "github.com/raitucarp/gomix/i18n"
+
 // segmentLabels name the segments for assistive technology.
-var segmentLabels = map[string]string{"day": "Day", "month": "Month", "year": "Year"}
+var segmentLabels = map[string]i18n.Phrase{"day": Messages.Day(), "month": Messages.Month(), "year": Messages.Year()}
 
 // segmentPlaceholders are shown in empty segments.
 var segmentPlaceholders = map[string]string{"day": "dd", "month": "mm", "year": "yyyy"}

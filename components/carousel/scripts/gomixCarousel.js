@@ -43,7 +43,7 @@ function gomixCarousel(options) {
     },
 
     autoplayTrigger: {
-      ":aria-label"() { return this.playing ? "Stop slide rotation" : "Start slide rotation"; },
+      ":aria-label"() { return this.playing ? this.$gomixSay("stop-slide-rotation") : this.$gomixSay("start-slide-rotation"); },
       ":data-pressed"() { return this.playing ? "" : null; },
       "@click"() { this.playing = !this.playing; },
     },

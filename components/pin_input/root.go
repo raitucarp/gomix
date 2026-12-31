@@ -72,11 +72,11 @@ func (pin *RootComponent) cell(index int, characters []rune) *HtmlElement {
 	if pin.placeholder != "" {
 		cell.AddAttribute("placeholder", pin.placeholder)
 	}
-	label := "Character"
 	if pin.kind == Numeric {
-		label = "Digit"
+		cell.AriaTranslation("label", Messages.DigitOf(index+1, pin.length))
+	} else {
+		cell.AriaTranslation("label", Messages.CharacterOf(index+1, pin.length))
 	}
-	cell.Aria("label", label+" "+strconv.Itoa(index+1)+" of "+strconv.Itoa(pin.length))
 	if pin.disabled {
 		cell.AddAttributeBool("disabled")
 	}

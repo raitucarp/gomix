@@ -11,7 +11,7 @@ func Trigger(children ...IsComponent) *TriggerComponent {
 	element := labelElement()
 	recipe.Part(element, partTrigger)
 	if len(children) == 0 {
-		element.Children(GlyphRender(GlyphUpload), Text("Choose files"))
+		element.Children(GlyphRender(GlyphUpload), Translation(Messages.ChooseFiles()))
 	}
 	for _, child := range children {
 		element.Children(child.Element())
@@ -33,7 +33,7 @@ func ClearTrigger(children ...IsComponent) *ClearTriggerComponent {
 	element := Button().Type(ButtonTypeButton).Element()
 	recipe.Part(element, partClearTrigger)
 	if len(children) == 0 {
-		element.Children(Text("Remove all"))
+		element.Children(Translation(Messages.RemoveAll()))
 	}
 	for _, child := range children {
 		element.Children(child.Element())

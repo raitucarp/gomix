@@ -1,6 +1,8 @@
 package file_upload
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"html"
 	"strings"
 	"testing"
@@ -78,6 +80,13 @@ func TestDisabledAndInvalid(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
+	var messages []ScriptMessage
+	for _, said := range fileUploadMessages {
+		messages = append(messages, said.message)
+	}
+	if err := CheckMessages(scripts, fileUploadData, messages...); err != nil {
+		t.Error(err)
+	}
 	if err := CheckScript(scripts, fileUploadData, inputBinding, dropzoneBinding, itemGroupBinding, itemDeleteTriggerBinding, clearTriggerBinding); err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +109,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
 func render(component IsComponent) string {
-	return html.UnescapeString(component.Element().Render())
+	return html.UnescapeString(component.Element().RenderIn(i18n.English))
 }
 
 func assertValidCSS(t *testing.T, rules []string) {

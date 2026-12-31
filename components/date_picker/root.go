@@ -1,6 +1,8 @@
 package datepicker
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"strings"
 	"time"
 )
@@ -86,7 +88,7 @@ func (picker *RootComponent) update() {
 	recipe.Part(trigger, partTrigger)
 	trigger.AddAttribute("popovertarget", id+"-content")
 	trigger.Aria("haspopup", "dialog")
-	trigger.Aria("label", map[bool]string{true: "Choose dates", false: "Choose a date"}[picker.isRange])
+	trigger.AriaTranslation("label", picker.chooseLabel())
 	if picker.disabled {
 		trigger.AddAttributeBool("disabled")
 	}
@@ -97,7 +99,7 @@ func (picker *RootComponent) update() {
 	content.Id(id + "-content")
 	content.AddAttribute("popover", "auto")
 	content.Role("dialog")
-	content.Aria("label", map[bool]string{true: "Choose dates", false: "Choose a date"}[picker.isRange])
+	content.AriaTranslation("label", picker.chooseLabel())
 	contentBinding.Bind(content)
 	if len(picker.presets) > 0 {
 		content.Children(picker.presetList())
@@ -183,7 +185,7 @@ func (picker *RootComponent) presetList() *HtmlElement {
 	list := Div().Element()
 	recipe.Part(list, partPresets)
 	list.Role("group")
-	list.Aria("label", "Presets")
+	list.AriaTranslation("label", Messages.Presets())
 	current := picker.serialized()
 	for _, preset := range picker.presets {
 		button := Button(Text(preset.Label)).Type(ButtonTypeButton).Element()
@@ -233,4 +235,13 @@ func (picker *RootComponent) calendarSize() CalendarSize {
 	default:
 		return CalendarSizeMd
 	}
+}
+
+// chooseLabel names the button and the panel that choose the date, or
+// the dates of a range.
+func (picker *RootComponent) chooseLabel() i18n.Phrase {
+	if picker.isRange {
+		return Messages.ChooseDates()
+	}
+	return Messages.ChooseDate()
 }

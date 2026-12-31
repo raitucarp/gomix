@@ -39,7 +39,7 @@ function gomixPagination(options) {
     pageItem: {
       ":hidden"() { return this.entry(this.$el) === 0; },
       ":aria-current"() { return this.entry(this.$el) === this.page ? "page" : null; },
-      ":aria-label"() { return `Page ${this.entry(this.$el)}`; },
+      ":aria-label"() { return this.$gomixSay("page-number", { page: this.entry(this.$el) }); },
       "x-text"() { return this.entry(this.$el); },
       "@click"() { this.goTo(this.entry(this.$el)); },
     },
@@ -59,7 +59,7 @@ function gomixPagination(options) {
     },
 
     pageText: {
-      "x-text"() { return `Page ${this.page} of ${o.totalPages}`; },
+      "x-text"() { return this.$gomixSay("page-of", { page: this.page, total: o.totalPages }); },
     },
 
     goTo(page) {

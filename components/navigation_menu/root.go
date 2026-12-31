@@ -27,7 +27,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	RovingFocus(list, RovingOptions{Orientation: OrientationHorizontal, NoTypeahead: true})
 	element := Nav(list).Element()
 	recipe.Part(element, RootPart)
-	element.Aria("label", "Main")
+	element.AriaTranslation("label", Messages.Main())
 
 	menu := &RootComponent{
 		element: element, list: list, items: items,

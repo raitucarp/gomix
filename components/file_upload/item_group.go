@@ -39,7 +39,7 @@ func itemTemplate() *HtmlElement {
 	remove := Button().Type(ButtonTypeButton).Element()
 	remove.Children(GlyphRender(GlyphClose))
 	recipe.Part(remove, partItemDeleteTrigger)
-	remove.Aria("label", "Remove")
+	remove.AriaTranslation("label", Messages.Remove())
 	itemDeleteTriggerBinding.Bind(remove)
 
 	item := Li(preview).Element()

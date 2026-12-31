@@ -1,6 +1,8 @@
 package slider
 
 import (
+	"github.com/raitucarp/gomix/i18n"
+
 	"html"
 	"strings"
 	"testing"
@@ -15,7 +17,7 @@ func TestSingleSliderIsANativeRange(t *testing.T) {
 		`<input type="range" class="gomix-slider__input"`, `name="volume"`, `min="0" max="100" step="1" value="40"`,
 		`<label for="` + Root().Name("volume").inputId(0) + `" class="gomix-slider__label"`,
 		`class="gomix-slider__value-text"`, `>40</output>`,
-		`data-mode="single"`, `x-data="gomixSlider({"min":0,"max":100,"step":1,"orientation":"horizontal","labels":["Volume"]})"`,
+		`data-mode="single"`, `x-data="gomixSlider({"min":0,"max":100,"step":1,"orientation":"horizontal"})"`,
 		`data-part="track" hidden=""`,
 	} {
 		if !strings.Contains(markup, want) {
@@ -32,7 +34,7 @@ func TestSingleSliderIsANativeRange(t *testing.T) {
 
 func TestRangeSliderSubmitsBothEnds(t *testing.T) {
 	markup := render(Root().Name("price").DefaultValue(80, 20).Step(5).MinimumStepsBetween(2))
-	for _, want := range []string{`value="20"`, `value="80"`, `aria-label="Minimum"`, `aria-label="Maximum"`, `data-mode="range"`, `"minStepsBetween":2`, `"labels":["Minimum","Maximum"]`, `-end"`} {
+	for _, want := range []string{`value="20"`, `value="80"`, `aria-label="Minimum"`, `aria-label="Maximum"`, `data-mode="range"`, `"minStepsBetween":2`, `-end"`} {
 		if !strings.Contains(markup, want) {
 			t.Errorf("range slider lacks %s:\n%s", want, markup)
 		}
@@ -103,7 +105,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
 func render(component IsComponent) string {
-	return html.UnescapeString(component.Element().Render())
+	return html.UnescapeString(component.Element().RenderIn(i18n.English))
 }
 
 func assertValidCSS(t *testing.T, rules []string) {
