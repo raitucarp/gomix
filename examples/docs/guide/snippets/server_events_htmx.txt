@@ -1,0 +1,15 @@
+WebAddons(
+	HtmxAddon(),
+	HtmxExtensionAddon(HtmxExtensionServerSentEvents),
+)
+
+// The stream sends components: each price event's markup replaces the quote.
+quote := Strong(Text("…"))
+Htmx(quote).SwapOnServerEvent(PriceChanged)
+
+// Or an element sends its own request each time the event comes.
+chart := Div()
+Htmx(chart).Get("/charts/GO").Trigger(HtmxServerEventOf(PriceChanged))
+
+board := Div(quote, chart)
+Htmx(board).ConnectEventStream(PricesRoute.Href(MarketAddress{Market: "GO"}))

@@ -99,11 +99,12 @@ func htmxPage() IsComponent {
 		Paragraph("A fragment can update other parts of the page as well: an element marked with SwapOutOfBand replaces the element with its id, wherever it is."),
 		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "countBadge")),
 
-		Subheading("Web sockets"),
-		Paragraph("htmx's ws extension keeps a web socket open instead of sending requests: the server sends HTML whenever it likes, and each element of it replaces the element of the page with its id. HtmxExtensionAddon loads the extension, and the app's WebSocket serves the socket, sending components as their markup."),
+		Subheading("Web sockets and event streams"),
+		Paragraph("htmx's ws extension keeps a web socket open instead of sending requests: the server sends HTML whenever it likes, and each element of it replaces the element of the page with its id. The sse extension reads a stream of server-sent events, and swaps each event's HTML into the elements that name it. HtmxExtensionAddon loads them, and the app's WebSocket and ServerSentEvents serve them, sending components as their markup."),
 		htmxSocketTable(),
 		pageLinks(
 			pageLink{"Guide: WebSockets", "/guides/websockets"},
+			pageLink{"Guide: Server-sent events", "/guides/server-sent-events"},
 			pageLink{"Guide: htmx fragments", "/guides/htmx"},
 			pageLink{"Tutorial: a dashboard that refreshes a panel with a fragment", "/tutorials/dashboard"},
 		),

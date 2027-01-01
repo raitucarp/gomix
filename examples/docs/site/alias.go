@@ -552,6 +552,7 @@ var (
 	LuPuzzle                          = lu.LuPuzzle
 	LuQrCode                          = lu.LuQrCode
 	LuQuote                           = lu.LuQuote
+	LuRadioTower                      = lu.LuRadioTower
 	LuRatio                           = lu.LuRatio
 	LuRectangleEllipsis               = lu.LuRectangleEllipsis
 	LuRectangleHorizontal             = lu.LuRectangleHorizontal

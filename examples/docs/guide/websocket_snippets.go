@@ -25,4 +25,20 @@ var (
 	webSocketPageSnippet string
 	//go:embed snippets/websocket_test.txt
 	webSocketTestSnippet string
+	//go:embed snippets/websocket_broker.txt
+	webSocketBrokerSnippet string
+)
+
+// The server-sent events guide's code, shown but not run there.
+var (
+	//go:embed snippets/server_events_app.txt
+	serverEventsAppSnippet string
+	//go:embed snippets/server_events_handler.txt
+	serverEventsHandlerSnippet string
+	//go:embed snippets/server_events_htmx.txt
+	serverEventsHtmxSnippet string
+	//go:embed snippets/server_events_hyperscript.txt
+	serverEventsHyperscriptSnippet string
+	//go:embed snippets/server_events_options.txt
+	serverEventsOptionsSnippet string
 )

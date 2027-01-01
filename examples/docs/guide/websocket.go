@@ -33,7 +33,7 @@ func webSockets() IsComponent {
 		Subheading("Topics"),
 		Paragraph("A Topic passes each message published to it to everyone who joined, such as everyone in a chat room. Topics holds a topic for each key, and lets a key's topic go when its last socket leaves. Joining lasts until the handler returns, and Publish never waits: each socket sends in its own time, and one that falls too far behind is closed with CloseTryAgainLater rather than slowing the rest."),
 		CodeListing(webSocketTopicsSnippet),
-		Paragraph("Topics live in the app's memory, so they reach the sockets of one server."),
+		Paragraph("Topics live in the app's memory, so they reach the sockets of one server, until ShareTopics shares them."),
 
 		Subheading("HTML for htmx"),
 		Paragraph("A socket whose messages are components sends each as its markup, and htmx's ws extension swaps every element of it into the element of the page with its id, as an out-of-band swap. ConnectSocket opens the socket from an element of the page, and SendToSocket sends a form over it. HtmxExtensionAddon loads the extension after htmx."),
@@ -75,6 +75,16 @@ func webSockets() IsComponent {
 		Subheading("JSON in the page"),
 		Paragraph("A socket of JSON messages can feed a page too: the hyperscript addon's socket reads each message, and puts what it holds into the page. Load it with HyperScriptExtensionSocket."),
 		CodeListing(webSocketPageSnippet),
+
+		Subheading("Many servers"),
+		Paragraph("An app on more than one server needs a message published on one to reach the sockets on all of them. ShareTopics shares topics through a Broker, such as Redis or NATS: each server hands it what is published there, and it passes every message to every server, which sends it to its own sockets and streams."),
+		CodeListing(webSocketBrokerSnippet),
+		Bullets(
+			"Each key of a Topics has a subject of its own, and a server subscribes to it only while it has sockets there, so it hears only the rooms it has someone in.",
+			"A message crosses the broker as JSON. A component crosses as its markup, rendered once on the server that published it; Subscribe's functions on other servers get no component, since markup cannot be read back into one.",
+			"A shared topic's Publish waits for the broker to take the message, and its subscribers, here too, hear it when the broker passes it back.",
+			"MemoryBroker shares topics within one process, so a test can run two apps as two servers.",
+		),
 
 		Subheading("Testing"),
 		Paragraph("AppHandler builds the app without starting a server; net/http/httptest serves it on a port of its own, and any WebSocket client talks to it, such as github.com/coder/websocket, which gomix serves its sockets with."),

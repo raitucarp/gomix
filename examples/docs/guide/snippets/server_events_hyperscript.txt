@@ -1,0 +1,8 @@
+// The JSON field the page reads, named once.
+const PriceCents HyperScriptPropertyName = "cents"
+
+address, _ := url.Parse(PricesRoute.Href(MarketAddress{Market: "GO"}))
+source := HyperScriptNewEventSource(address).
+	OnJson(PriceChanged, HyperScriptPut(HyperScriptIt().Property(PriceCents)).Into(HyperScriptElement(quote)))
+
+HyperScriptDefinitions(source)

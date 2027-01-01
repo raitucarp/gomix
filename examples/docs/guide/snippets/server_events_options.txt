@@ -1,0 +1,7 @@
+ServerSentEvents(
+	UseMiddleware(signedIn),
+	EventStreamAt(PricesRoute, prices,
+		EventStreamHeartbeatEvery(15*time.Second),
+		EventStreamReconnectAfter(5*time.Second),
+	),
+)

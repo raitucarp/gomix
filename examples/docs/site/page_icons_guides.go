@@ -21,6 +21,7 @@ var guidePageIcons = map[LocationPath]func() IsComponent{
 	"/guides/translations":          func() IsComponent { return LuLanguages() },
 	"/guides/rest-api":              func() IsComponent { return LuServer() },
 	"/guides/websockets":            func() IsComponent { return LuCable() },
+	"/guides/server-sent-events":    func() IsComponent { return LuRadioTower() },
 	"/guides/your-own-component":    func() IsComponent { return LuPuzzle() },
 	"/guides/icons":                 func() IsComponent { return LuShapes() },
 	"/guides/fonts":                 func() IsComponent { return LuTypeOutline() },
