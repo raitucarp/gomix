@@ -131,7 +131,7 @@ func TestRangeSubmitsAnInterval(t *testing.T) {
 
 func TestLocaleNamesMonthsAndWeekdays(t *testing.T) {
 	html := march().Locale(German).Element().RenderIn(i18n.English)
-	for _, want := range []string{">März 2026</div>", `abbr="Montag">Mo</th>`, `aria-label="Donnerstag, 5 März 2026"`, `data-date="2026-02-23"`} {
+	for _, want := range []string{">März 2026</div>", `abbr="Montag">Mo</th>`, `aria-label="Donnerstag, 5. März 2026"`, `data-date="2026-02-23"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("German calendar lacks %s", want)
 		}

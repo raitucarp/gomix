@@ -30,7 +30,10 @@ type engineOptions struct {
 	Today            string         `json:"today"`
 	FirstDay         time.Weekday   `json:"firstDay"`
 	Months           [12]string     `json:"months"`
+	MonthsInDates    [12]string     `json:"monthsInDates"`
 	Weekdays         [7]string      `json:"weekdays"`
+	MonthPattern     string         `json:"monthPattern"`
+	DayPattern       string         `json:"dayPattern"`
 	Min              string         `json:"min,omitempty"`
 	Max              string         `json:"max,omitempty"`
 	DisabledDates    []string       `json:"disabledDates,omitempty"`
