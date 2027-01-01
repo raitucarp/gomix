@@ -162,7 +162,9 @@ func (block *RootComponent) content() *element.HtmlElement {
 		code.Children(line)
 	}
 
-	content := element.Pre(code).Element()
+	// Code reads left to right in every language, on a page written right
+	// to left as well.
+	content := element.Pre(code).Element().Dir(element.DirectionLtr)
 	recipe.Part(content, partContent)
 	content.TabIndex(0) // the code may scroll sideways
 	return content

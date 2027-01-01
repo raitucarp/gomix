@@ -16,9 +16,11 @@ type CodeComponent struct {
 }
 
 // Code makes a block of source code, in Go unless Language says otherwise.
+// It reads left to right in every language, on a page written right to
+// left as well.
 func Code(source string) *CodeComponent {
 	code := element.Code(element.Text(source)).Element()
-	block := &CodeComponent{pre: element.Pre(code).Element(), code: code}
+	block := &CodeComponent{pre: element.Pre(code).Element().Dir(element.DirectionLtr), code: code}
 	return block.Language(LanguageGo)
 }
 
