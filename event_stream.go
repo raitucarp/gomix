@@ -7,13 +7,15 @@ import (
 	"net/http"
 	"sync"
 	"time"
+
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // EventStream is an open stream of server-sent events: the address it was
 // opened at, and the messages of type Message it sends the browser, each
 // as an event. Messages are JSON, but for a Message that is a component:
-// those are sent as their markup, for htmx to swap into the page. An
-// EventStream may be sent to from any goroutine.
+// those are sent as their markup, for htmx to swap into the page, in the
+// stream's Language. An EventStream may be sent to from any goroutine.
 //
 // The browser opens a stream again whenever it ends, as EventSource does.
 type EventStream[Address, Message any] struct {
@@ -106,6 +108,13 @@ func (stream *EventStream[Address, Message]) Cookie(name string) (string, bool) 
 		return "", false
 	}
 	return cookie.Value, true
+}
+
+// Language is the language the stream renders the components it sends in:
+// the language of the page that opened it, read from the stream's path as
+// a page's is, /id/events/prices in Indonesian.
+func (stream *EventStream[Address, Message]) Language() i18n.Language {
+	return stream.rendering.language
 }
 
 // Request is the request that opened the stream, as net/http holds it.

@@ -91,7 +91,7 @@ func streamHandler[Address, Message any](app *Application, route *Route[Address]
 			context:    opened,
 			cancel:     cancel,
 			outbox:     make(chan streamedMessage[Message], socketOutbox),
-			rendering:  app.messageRendering(),
+			rendering:  app.connectionRendering(request),
 			sent:       sentStyles{},
 		}
 		stream.running.Add(1)
