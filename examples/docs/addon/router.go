@@ -76,7 +76,7 @@ func routerPage() IsComponent {
 			"Scripts and stylesheets the next page needs, such as a chart's library, are added before the swapped content is announced.",
 			"A thin bar shows along the top while a page takes longer than a glance to arrive.",
 		),
-		Paragraph("Links to other sites, links that open elsewhere, downloads, a request that fails, a reply that is not a page and a page that runs other scripts all load the ordinary way."),
+		Paragraph("Links to other sites, links that open elsewhere, downloads, a request that fails, a reply that is not a page, a page in another language and a page that runs other scripts all load the ordinary way."),
 
 		Subheading("Scripts on swapped content"),
 		Paragraph("After each swap, the router fires gomix:navigated on every outlet it swapped, and htmx handles the outlet's attributes. Alpine starts on new markup by itself. A script of your own that sets elements up once the page loads does the same on the event; the addons of gomix already do."),
