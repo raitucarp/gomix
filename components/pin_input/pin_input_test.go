@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -65,7 +64,7 @@ func TestStatesReachEveryCell(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Type(Alphabetic).Palette(ui.PaletteTeal))
+	long := render(Root().VariantSubtle().SizeLg().TypeAlphabetic().PaletteTeal())
 	short := render(Root().VariantSubtle().SizeLarge().TypeAlphabetic().PaletteTeal())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

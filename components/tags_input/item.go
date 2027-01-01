@@ -16,13 +16,13 @@ func item(text string, name string) *element.HtmlElement {
 	label := element.Span(element.Text(text)).Element()
 	recipe.Part(label, partItemText)
 
-	value := element.Input().Type(element.HiddenInputType).Value(text).Element()
+	value := element.Input().TypeHidden().Value(text).Element()
 	recipe.Part(value, partItemValue)
 	if name != "" {
 		value.AddAttribute("name", name)
 	}
 
-	remove := element.Button().Type(element.ButtonTypeButton).Element()
+	remove := element.Button().TypeButton().Element()
 	remove.Children(glyph.Render(ui.GlyphClose))
 	recipe.Part(remove, partDeleteTrigger)
 	remove.AddAttribute("tabindex", "-1") // Backspace and Delete remove tags from the keyboard

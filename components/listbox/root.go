@@ -77,7 +77,7 @@ func (listbox *RootComponent) update() {
 		isSelected := slices.Contains(selected, item.value)
 		item.render(isSelected)
 		if isSelected {
-			listbox.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(listbox.name).Value(item.value))
+			listbox.hiddenInputs.Children(element.Input().TypeHidden().Name(listbox.name).Value(item.value))
 		}
 	}
 	listbox.options.Value = nil

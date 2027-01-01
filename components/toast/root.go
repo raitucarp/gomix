@@ -114,12 +114,12 @@ func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions optio
 	theElement.Children(indicator, content)
 
 	if toastOptions.Action != nil {
-		button := button.Root(element.Text(toastOptions.Action.Label)).Variant(button.Outline).Size(button.SizeXs).Element()
+		button := button.Root(element.Text(toastOptions.Action.Label)).VariantOutline().SizeXs().Element()
 		button.AddAttribute(actionAttribute, toastOptions.Action.Event)
 		theElement.Children(button)
 	}
 	if toastOptions.Closable {
-		button := close_button.Root().Size(close_button.SizeXs).Element()
+		button := close_button.Root().SizeXs().Element()
 		button.AddAttributeBool(closeAttribute)
 		theElement.Children(button)
 	}

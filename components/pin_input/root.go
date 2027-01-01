@@ -54,7 +54,7 @@ func (pin *RootComponent) render() {
 // cell renders the cell at index, holding its character of the default
 // value. Without JavaScript each cell is a one-character field of its own.
 func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElement {
-	cell := element.Input().Type(element.TextInputType).Element()
+	cell := element.Input().TypeText().Element()
 	recipe.Part(cell, partInput)
 	if pin.masked {
 		cell.AddAttribute("type", "password")

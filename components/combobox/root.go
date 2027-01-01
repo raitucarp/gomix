@@ -35,7 +35,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox := &RootComponent{
 		element:      element.Div().Element(),
 		control:      element.Div().Element(),
-		input:        element.Input().Type(element.TextInputType).Element(),
+		input:        element.Input().TypeText().Element(),
 		content:      element.Div().Element(),
 		list:         element.Div().Element(),
 		itemsHolder:  element.Div().Element(),
@@ -62,14 +62,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.input.AriaControls(id + "-list")
 	inputBinding.Bind(combobox.input)
 
-	clear := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
+	clear := element.Button(glyph.Render(ui.GlyphClose)).TypeButton().Element()
 	recipe.Part(clear, partClearTrigger)
 	clear.AriaLabelTranslation(messages.Messages.Clear())
 	clear.TabIndex(-1)
 	clear.AddAttributeBool("hidden")
 	clearTriggerBinding.Bind(clear)
 
-	trigger := element.Button(glyph.Render(ui.GlyphChevronDown)).Type(element.ButtonTypeButton).Element()
+	trigger := element.Button(glyph.Render(ui.GlyphChevronDown)).TypeButton().Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AriaLabelTranslation(messages.Messages.ShowSuggestions())
 	trigger.AriaExpanded(false)
@@ -126,7 +126,7 @@ func (combobox *RootComponent) update() {
 			combobox.input.AddAttribute("value", item.label)
 		}
 		if chosen && !combobox.disabled {
-			combobox.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(combobox.name).Value(item.value))
+			combobox.hiddenInputs.Children(element.Input().TypeHidden().Name(combobox.name).Value(item.value))
 		}
 	}
 	comboboxData.Attach(combobox.element, combobox.options)

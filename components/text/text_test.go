@@ -25,7 +25,7 @@ func TestSetsNoLookUntilAnOptionChoosesOne(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Hello")).As(Label).Size(SizeLg).Weight(WeightBold).Tone(ToneMuted).Element().Render()
+	long := Root(element.Text("Hello")).AsLabel().SizeLg().WeightBold().ToneMuted().Element().Render()
 	short := Root(element.Text("Hello")).AsLabel().SizeLarge().WeightBold().ToneMuted().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

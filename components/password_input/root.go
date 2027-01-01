@@ -24,7 +24,7 @@ func Root() *RootComponent {
 	password := &RootComponent{element: element.Div().Element()}
 	recipe.Part(password.element, ui.RootPart)
 
-	password.input = element.Input().Type(element.PasswordInputType).Element()
+	password.input = element.Input().TypePassword().Element()
 	recipe.Part(password.input, partInput)
 	password.input.AddAttribute("autocomplete", string(CurrentPassword))
 	password.input.AddAttribute("spellcheck", "false")
@@ -49,7 +49,7 @@ func toggle() *element.HtmlElement {
 	recipe.Part(showGlyph, partIndicator)
 	recipe.Part(hideGlyph, partIndicator)
 
-	button := element.Button(showGlyph, hideGlyph).Type(element.ButtonTypeButton).Element()
+	button := element.Button(showGlyph, hideGlyph).TypeButton().Element()
 	recipe.Part(button, partToggle)
 	button.AriaLabelTranslation(messages.Messages.ShowPassword())
 	button.AriaPressed(false)

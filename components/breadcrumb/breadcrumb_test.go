@@ -5,7 +5,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -78,7 +77,7 @@ func TestLabelNamesTheLandmark(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := trail().Variant(Underlined).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := trail().VariantUnderlined().SizeLg().PaletteBlue().Element().Render()
 	short := trail().VariantUnderlined().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

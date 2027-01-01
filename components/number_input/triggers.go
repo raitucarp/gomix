@@ -11,7 +11,7 @@ import (
 // keys do its job from the field, and hidden until the script runs.
 func trigger(part string, label string, theGlyph ui.GlyphName, binding behavior.ScriptBinding) *element.HtmlElement {
 	indicator := glyph.Render(theGlyph)
-	button := element.Button(indicator).Type(element.ButtonTypeButton).Element()
+	button := element.Button(indicator).TypeButton().Element()
 	recipe.Part(button, part)
 	button.AriaLabel(label)
 	button.AddAttribute("tabindex", "-1")

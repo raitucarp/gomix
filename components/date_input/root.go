@@ -77,7 +77,7 @@ func (input *RootComponent) update() {
 
 // native renders the browser's date input.
 func (input *RootComponent) native() *element.HtmlElement {
-	field := element.Input().Type(element.DateInputType).Name(input.name).Element()
+	field := element.Input().TypeDate().Name(input.name).Element()
 	recipe.Part(field, partInput)
 	field.Id(element.ElementIdentifier(input.identifier))
 	for attribute, value := range map[string]string{"value": input.value, "min": input.min, "max": input.max} {
@@ -150,7 +150,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
-	hidden := element.Input().Type(element.HiddenInputType).Name(input.name).Value(input.value).Element()
+	hidden := element.Input().TypeHidden().Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
 	if !input.submitted {
 		hidden.RemoveAttribute("name")

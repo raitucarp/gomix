@@ -1,7 +1,6 @@
 package mark
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
@@ -18,7 +17,7 @@ func TestRendersAYellowMarkUntilPaletteChoosesAnother(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("x")).Variant(TextOnly).Palette(ui.PaletteRed).Element().Render()
+	long := Root(element.Text("x")).VariantTextOnly().PaletteRed().Element().Render()
 	short := Root(element.Text("x")).VariantTextOnly().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

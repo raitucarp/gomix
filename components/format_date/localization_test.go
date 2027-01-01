@@ -23,7 +23,7 @@ func TestDateFollowsThePageLanguage(t *testing.T) {
 		{"en-GB", []string{">Tuesday 29 December 2026</time>"}, false},
 		{i18n.Korean, []string{">Tuesday, December 29, 2026</time>", `&#34;locale&#34;:&#34;ko&#34;`, `&#34;dateStyle&#34;:&#34;full&#34;`}, true},
 	} {
-		html := Root(launch).DateStyle(DateStyleFull).Element().RenderIn(test.language)
+		html := Root(launch).DateStyleFull().Element().RenderIn(test.language)
 		for _, want := range test.want {
 			if !strings.Contains(html, want) {
 				t.Errorf("%s date lacks %s:\n%s", test.language, want, html)
@@ -51,7 +51,7 @@ func TestRelativeTimeAndRefreshFollowThePageLanguage(t *testing.T) {
 	if !strings.Contains(reader, ">29.12.2026</time>") || strings.Contains(reader, "locale&#34;") {
 		t.Errorf("reader's date is not German first, or names a locale:\n%s", reader)
 	}
-	chosen := Root(launch).Locale(Spanish).Element().RenderIn(i18n.German)
+	chosen := Root(launch).LocaleSpanish().Element().RenderIn(i18n.German)
 	if !strings.Contains(chosen, ">29 dic 2026</time>") {
 		t.Errorf("the chosen locale gave way to the page's:\n%s", chosen)
 	}

@@ -20,7 +20,7 @@ const (
 // radio button and the star (or half star) it fills.
 func (rating *RootComponent) item(score float64, part half) *element.HtmlElement {
 	value := strconv.FormatFloat(score, 'f', -1, 64)
-	radio := element.Input().Type(element.RadioInputType).Element()
+	radio := element.Input().TypeRadio().Element()
 	recipe.Part(radio, partInput)
 	radio.AddAttribute("name", rating.groupName())
 	radio.AddAttribute("value", value)

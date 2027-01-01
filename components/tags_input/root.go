@@ -25,7 +25,7 @@ func Root() *RootComponent {
 	tags := &RootComponent{
 		element: element.Div().Element(),
 		control: element.Div().Element(),
-		input:   element.Input().Type(element.TextInputType).Element(),
+		input:   element.Input().TypeText().Element(),
 		options: options{Delimiter: ","},
 	}
 	recipe.Part(tags.element, ui.RootPart)

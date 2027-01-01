@@ -57,7 +57,7 @@ func TestReadOnlyUsesTheCheckableScript(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Surface).Size(SizeSmall).Element().Render()
+	long := Root().VariantSurface().SizeSmall().Element().Render()
 	short := Root().VariantSurface().SizeSm().Element().Render()
 	if long != short || !strings.Contains(short, `data-variant="surface"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

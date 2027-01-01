@@ -91,7 +91,7 @@ func (banner *ConsentBannerComponent) Element() *element.HtmlElement {
 
 // answer is the button that gives one answer, labelled label.
 func (banner *ConsentBannerComponent) answer(label components.IsComponent, consent Consent) *element.HtmlElement {
-	answer := button.Root(label).Variant(button.Outline).Element()
+	answer := button.Root(label).VariantOutline().Element()
 	answer.AddAttribute(answerAttribute, string(consent))
 	return answer
 }

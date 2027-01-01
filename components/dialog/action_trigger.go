@@ -13,7 +13,7 @@ type ActionTriggerComponent struct {
 
 // ActionTrigger renders a button that closes the dialog.
 func ActionTrigger(children ...components.IsComponent) *ActionTriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
+	element := element.Button().TypeButton().Element()
 	recipe.Part(element, partActionTrigger)
 	appendChildren(element, children)
 	element.AddAttribute("data-variant", string(VariantOutline))

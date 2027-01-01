@@ -14,7 +14,7 @@ type TriggerComponent struct {
 // Trigger renders the button that copies the clipboard's value, showing
 // children, or an Indicator when there are none.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, partTrigger)
 	tag.AriaLabelTranslation(messages.Messages.CopyToClipboard())
 	if len(children) == 0 {

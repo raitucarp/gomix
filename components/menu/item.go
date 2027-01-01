@@ -21,7 +21,7 @@ func Item(value string, children ...components.IsComponent) *ItemComponent {
 
 // newItem renders a focusable item button with role.
 func newItem(part string, role element.AriaRole, value string, children []components.IsComponent) *element.HtmlElement {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
+	element := element.Button().TypeButton().Element()
 	recipe.Part(element, part)
 	element.Role(role)
 	element.AddAttribute("data-value", value)

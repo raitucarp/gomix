@@ -1,7 +1,6 @@
 package skipnav
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
@@ -40,7 +39,7 @@ func TestTargetAndIdPairACustomTarget(t *testing.T) {
 }
 
 func TestPaletteIsAShortcut(t *testing.T) {
-	if Root().Palette(ui.PaletteGreen).Element().RenderIn(i18n.English) != Root().PaletteGreen().Element().RenderIn(i18n.English) {
+	if Root().PaletteGreen().Element().RenderIn(i18n.English) != Root().PaletteGreen().Element().RenderIn(i18n.English) {
 		t.Error("shortcut differs from the option")
 	}
 }

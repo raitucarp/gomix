@@ -16,7 +16,7 @@ type TriggerComponent struct {
 // Trigger renders the button that toggles the tip. With no children it
 // shows an info glyph and is named "More information".
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, partTrigger)
 	if len(children) == 0 {
 		tag.Children(glyph.Render(ui.GlyphInfo))

@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -42,7 +41,7 @@ func TestBeforeMarksTheItemAndItsContent(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := shipping().Variant(Outline).Size(SizeXl).Palette(ui.PaletteGreen).Alternating().ShowLastSeparator().Element().Render()
+	long := shipping().VariantOutline().SizeXl().PaletteGreen().Alternating().ShowLastSeparator().Element().Render()
 	short := shipping().VariantOutline().SizeExtraLarge().PaletteGreen().Alternating().ShowLastSeparator().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

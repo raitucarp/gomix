@@ -48,7 +48,7 @@ func (rating *RootComponent) render() {
 	if rating.readOnly && rating.name != "" && rating.value > 0 {
 		// Disabled radios are not submitted, so a read-only rating sends
 		// its score from a hidden field.
-		hidden := element.Input().Type(element.HiddenInputType).Name(rating.name).Value(strconv.FormatFloat(rating.value, 'f', -1, 64)).Element()
+		hidden := element.Input().TypeHidden().Name(rating.name).Value(strconv.FormatFloat(rating.value, 'f', -1, 64)).Element()
 		rating.element.Children(hidden)
 	}
 	if rating.label == "" {

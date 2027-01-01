@@ -105,7 +105,7 @@ func (deferred *DeferredContent) Element() *element.HtmlElement {
 	if len(triggers) == 0 {
 		triggers = []*htmx.TriggerSpecification{htmx.On(htmx.Load)}
 	}
-	htmx.Htmx(region).Get(deferred.address).Target(htmx.This).Swap(htmx.SwapInnerHTML).TriggerWith(triggers...)
+	htmx.Htmx(region).Get(deferred.address).TargetThis().SwapInnerHTML().TriggerWith(triggers...)
 	deferred.built = region
 	return region
 }

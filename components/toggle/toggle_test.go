@@ -41,7 +41,7 @@ func TestScriptIsRegistered(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("B")).Variant(Outline).Size(SizeLg).Palette(ui.PalettePurple).Element().Render()
+	long := Root(element.Text("B")).VariantOutline().SizeLg().PalettePurple().Element().Render()
 	short := Root(element.Text("B")).VariantOutline().SizeLarge().PalettePurple().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

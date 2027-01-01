@@ -21,8 +21,8 @@ func TestButtonIsANativeButtonOfTypeButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Save")).Variant(Outline).Size(Size2xl).Palette(ui.PaletteBlue).Type(TypeSubmit).
-		SpinnerPlacement(SpinnerPlacementEnd).CommandFor("dialog").Command(CommandShowModal).Element().Render()
+	long := Root(element.Text("Save")).VariantOutline().Size2xl().PaletteBlue().TypeSubmit().
+		SpinnerPlacement(SpinnerPlacementEnd).CommandFor("dialog").CommandShowModal().Element().Render()
 	short := Root(element.Text("Save")).VariantOutline().SizeExtraExtraLarge().PaletteBlue().TypeSubmit().
 		SpinnerPlacementEnd().CommandFor("dialog").CommandShowModal().Element().Render()
 	if long != short {

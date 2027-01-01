@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -20,7 +19,7 @@ func TestSpinnerIsALabelledStatus(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := Root().SizeLg().PaletteBlue().Element().Render()
 	short := Root().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

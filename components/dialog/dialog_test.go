@@ -5,7 +5,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -56,7 +55,7 @@ func TestBackdropDimsTheDialogElementInsteadOfRendering(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := rename().Size(SizeLg).Placement(PlacementCenter).ScrollBehavior(ScrollBehaviorOutside).Palette(ui.PaletteRed).Element().Render()
+	long := rename().SizeLg().PlacementCenter().ScrollBehaviorOutside().PaletteRed().Element().Render()
 	short := rename().SizeLarge().PlacementCenter().ScrollBehaviorOutside().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

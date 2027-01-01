@@ -55,7 +55,7 @@ func TestStates(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := countries().Variant(Subtle).Size(SizeExtraLarge).Element().Render()
+	long := countries().VariantSubtle().SizeExtraLarge().Element().Render()
 	short := countries().VariantSubtle().SizeXl().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="xl"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -60,7 +59,7 @@ func TestDisabledDisablesFieldAndTriggers(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Activation(ActivationDoubleClick).Submit(SubmitEnter).Size(SizeLg).Palette(ui.PalettePurple))
+	long := render(Root().ActivationDoubleClick().SubmitEnter().SizeLg().PalettePurple())
 	short := render(Root().ActivationDoubleClick().SubmitEnter().SizeLarge().PalettePurple())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

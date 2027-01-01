@@ -50,8 +50,8 @@ func Root(name string) *RootComponent {
 	calendar := &RootComponent{
 		element:      element.Div().Element(),
 		heading:      element.Div().Element(),
-		previous:     element.Button(glyph.Render(ui.GlyphChevronLeft)).Type(element.ButtonTypeButton).Element(),
-		next:         element.Button(glyph.Render(ui.GlyphChevronRight)).Type(element.ButtonTypeButton).Element(),
+		previous:     element.Button(glyph.Render(ui.GlyphChevronLeft)).TypeButton().Element(),
+		next:         element.Button(glyph.Render(ui.GlyphChevronRight)).TypeButton().Element(),
 		grid:         element.Table().Element(),
 		hiddenInputs: element.Div().Element(),
 		name:         name,
@@ -100,7 +100,7 @@ func Root(name string) *RootComponent {
 			cell.RoleGridCell()
 			cell.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
 			cellBinding.Bind(cell)
-			button := element.Button().Type(element.ButtonTypeButton).Element()
+			button := element.Button().TypeButton().Element()
 			recipe.Part(button, partDay)
 			button.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
 			dayBinding.Bind(button)

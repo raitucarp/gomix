@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -66,7 +65,7 @@ func TestDisabledDisablesFieldAndButtonsInEveryLayout(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Flushed).Size(SizeSm).Layout(Stepper).Palette(ui.PaletteGreen))
+	long := render(Root().VariantFlushed().SizeSm().LayoutStepper().PaletteGreen())
 	short := render(Root().VariantFlushed().SizeSmall().LayoutStepper().PaletteGreen())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

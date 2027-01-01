@@ -60,7 +60,7 @@ func TestGroupDisablesItsItems(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Subtle).Size(SizeLarge).Palette(ui.PaletteGreen).Element().Render()
+	long := Root().VariantSubtle().SizeLarge().PaletteGreen().Element().Render()
 	short := Root().VariantSubtle().SizeLg().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

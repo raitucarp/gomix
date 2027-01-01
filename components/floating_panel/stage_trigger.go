@@ -29,7 +29,7 @@ var stageLooks = map[Stage]struct {
 // is minimized or maximized.
 func StageTrigger(stage Stage) *StageTriggerComponent {
 	look := stageLooks[stage]
-	tag := element.Button(glyph.Render(look.glyph)).Type(element.ButtonTypeButton).Element()
+	tag := element.Button(glyph.Render(look.glyph)).TypeButton().Element()
 	recipe.Part(tag, partStageTrigger)
 	tag.AddAttribute("data-stage", string(stage))
 	tag.AriaLabelTranslation(look.label)

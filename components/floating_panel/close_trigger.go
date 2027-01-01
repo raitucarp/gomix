@@ -14,7 +14,7 @@ type CloseTriggerComponent struct {
 
 // CloseTrigger renders a button with a close glyph that closes the panel.
 func CloseTrigger() *CloseTriggerComponent {
-	tag := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
+	tag := element.Button(glyph.Render(ui.GlyphClose)).TypeButton().Element()
 	recipe.Part(tag, partCloseTrigger)
 	tag.AriaLabelTranslation(messages.Messages.Close())
 	return &CloseTriggerComponent{element: tag}

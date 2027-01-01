@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -46,7 +45,7 @@ func TestCloseTriggerIsALabelledButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := design().Variant(Solid).Size(SizeXl).Palette(ui.PaletteBlue).Element().Render()
+	long := design().Variant(Solid).SizeXl().PaletteBlue().Element().Render()
 	short := design().VariantSolid().SizeExtraLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

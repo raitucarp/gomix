@@ -10,10 +10,10 @@ func TestSearchAndPreviewTags(t *testing.T) {
 		element IsHeadElement
 		want    string
 	}{
-		{Meta().Property(MetaPropertyTitle).Content("Bread"), `property="og:title"`},
-		{Meta().Name(MetaNameTwitterCard).Content("summary"), `name="twitter:card"`},
-		{Link().Rel(RelCanonical).Href("https://example.com/"), `rel="canonical"`},
-		{Link().Rel(RelAlternate).Title("News"), `title="News"`},
+		{Meta().PropertyTitle().Content("Bread"), `property="og:title"`},
+		{Meta().NameTwitterCard().Content("summary"), `name="twitter:card"`},
+		{Link().RelCanonical().Href("https://example.com/"), `rel="canonical"`},
+		{Link().RelAlternate().Title("News"), `title="News"`},
 		{Script().TypeStructuredData(), `type="application/ld+json"`},
 	} {
 		if got := test.element.Element().Render(); !strings.Contains(got, test.want) {

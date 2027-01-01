@@ -25,7 +25,7 @@ func swatchGroup(colors []string) *element.HtmlElement {
 	theElement.RoleGroup()
 	theElement.AriaLabelTranslation(messages.Messages.Swatches())
 	for _, color := range colors {
-		button := element.Button(swatch(color)).Type(element.ButtonTypeButton).Element()
+		button := element.Button(swatch(color)).TypeButton().Element()
 		recipe.Part(button, partSwatchTrigger)
 		button.AddAttribute("data-value", color)
 		button.AriaLabel(color)
@@ -38,7 +38,7 @@ func swatchGroup(colors []string) *element.HtmlElement {
 // eyeDropperTrigger renders the button that picks a colour from the
 // screen, shown only where the browser has an eyedropper.
 func eyeDropperTrigger() *element.HtmlElement {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	tag.Children(glyph.Render(glyph.Pipette))
 	recipe.Part(tag, partEyeDropper)
 	tag.AriaLabelTranslation(messages.Messages.PickColourFromScreen())

@@ -20,24 +20,24 @@ func TestFormatsLikeIntlDateTimeFormat(t *testing.T) {
 		want string
 	}{
 		{Root(launch), "Dec 29, 2026"},
-		{Root(launch).DateStyle(DateStyleFull), "Tuesday, December 29, 2026"},
-		{Root(launch).DateStyle(DateStyleLong), "December 29, 2026"},
-		{Root(launch).DateStyle(DateStyleShort), "12/29/26"},
-		{Root(launch).DateStyle(DateStyleShort).TimeStyle(TimeStyleShort), "12/29/26, 3:04\u202fPM"},
-		{Root(launch).DateStyle(DateStyleLong).TimeStyle(TimeStyleShort), "December 29, 2026 at 3:04\u202fPM"},
-		{Root(launch).DateStyle(DateStyleNone).TimeStyle(TimeStyleMedium), "3:04:05\u202fPM"},
-		{Root(launch).DateStyle(DateStyleNone).TimeStyle(TimeStyleLong), "3:04:05\u202fPM UTC"},
-		{Root(launch).Locale(BritishEnglish).DateStyle(DateStyleMedium), "29 Dec 2026"},
-		{Root(launch).Locale(BritishEnglish).DateStyle(DateStyleShort).TimeStyle(TimeStyleShort), "29/12/2026, 15:04"},
-		{Root(launch).Locale(German).DateStyle(DateStyleFull), "Dienstag, 29. Dezember 2026"},
-		{Root(launch).Locale(German).DateStyle(DateStyleMedium), "29.12.2026"},
-		{Root(launch).Locale(French).DateStyle(DateStyleLong), "29 décembre 2026"},
-		{Root(launch).Locale(Spanish).DateStyle(DateStyleFull), "martes, 29 de diciembre de 2026"},
-		{Root(launch).Locale(BrazilianPortuguese).DateStyle(DateStyleMedium), "29 de dez. de 2026"},
-		{Root(launch).Locale(Japanese).DateStyle(DateStyleFull), "2026年12月29日火曜日"},
-		{Root(launch).Locale(Indonesian).DateStyle(DateStyleLong).TimeStyle(TimeStyleShort), "29 Desember 2026 pukul 15.04"},
-		{Root(launch).Locale("de-CH").DateStyle(DateStyleLong), "29. Dezember 2026"},
-		{Root(launch).TimeZone(time.FixedZone("WIB", 7*3600)).DateStyle(DateStyleNone).TimeStyle(TimeStyleLong), "10:04:05\u202fPM WIB"},
+		{Root(launch).DateStyleFull(), "Tuesday, December 29, 2026"},
+		{Root(launch).DateStyleLong(), "December 29, 2026"},
+		{Root(launch).DateStyleShort(), "12/29/26"},
+		{Root(launch).DateStyleShort().TimeStyleShort(), "12/29/26, 3:04\u202fPM"},
+		{Root(launch).DateStyleLong().TimeStyleShort(), "December 29, 2026 at 3:04\u202fPM"},
+		{Root(launch).DateStyleNone().TimeStyleMedium(), "3:04:05\u202fPM"},
+		{Root(launch).DateStyleNone().TimeStyleLong(), "3:04:05\u202fPM UTC"},
+		{Root(launch).LocaleBritishEnglish().DateStyleMedium(), "29 Dec 2026"},
+		{Root(launch).LocaleBritishEnglish().DateStyleShort().TimeStyleShort(), "29/12/2026, 15:04"},
+		{Root(launch).LocaleGerman().DateStyleFull(), "Dienstag, 29. Dezember 2026"},
+		{Root(launch).LocaleGerman().DateStyleMedium(), "29.12.2026"},
+		{Root(launch).LocaleFrench().DateStyleLong(), "29 décembre 2026"},
+		{Root(launch).LocaleSpanish().DateStyleFull(), "martes, 29 de diciembre de 2026"},
+		{Root(launch).LocaleBrazilianPortuguese().DateStyleMedium(), "29 de dez. de 2026"},
+		{Root(launch).LocaleJapanese().DateStyleFull(), "2026年12月29日火曜日"},
+		{Root(launch).LocaleIndonesian().DateStyleLong().TimeStyleShort(), "29 Desember 2026 pukul 15.04"},
+		{Root(launch).Locale("de-CH").DateStyleLong(), "29. Dezember 2026"},
+		{Root(launch).TimeZone(time.FixedZone("WIB", 7*3600)).DateStyleNone().TimeStyleLong(), "10:04:05\u202fPM WIB"},
 	}
 	for _, test := range cases {
 		if got := test.date.String(); got != test.want {
@@ -54,19 +54,19 @@ func TestRelativeTimesLikeIntlRelativeTimeFormat(t *testing.T) {
 		{Root(launch.Add(-3 * time.Hour)).RelativeTo(launch), "3 hours ago"},
 		{Root(launch.Add(90 * time.Second)).RelativeTo(launch), "in 2 minutes"},
 		{Root(launch.Add(-24 * time.Hour)).RelativeTo(launch), "yesterday"},
-		{Root(launch.Add(-24 * time.Hour)).RelativeTo(launch).Numeric(NumericAlways), "1 day ago"},
+		{Root(launch.Add(-24 * time.Hour)).RelativeTo(launch).NumericAlways(), "1 day ago"},
 		{Root(launch.Add(10 * 24 * time.Hour)).RelativeTo(launch), "next week"},
-		{Root(launch.Add(10 * 24 * time.Hour)).RelativeTo(launch).Numeric(NumericAlways), "in 1 week"},
+		{Root(launch.Add(10 * 24 * time.Hour)).RelativeTo(launch).NumericAlways(), "in 1 week"},
 		{Root(launch.Add(-75 * 24 * time.Hour)).RelativeTo(launch), "2 months ago"},
 		{Root(launch.Add(-360 * 24 * time.Hour)).RelativeTo(launch), "last year"},
 		{Root(launch.Add(-5 * 365 * 24 * time.Hour)).RelativeTo(launch), "5 years ago"},
 		{Root(launch).RelativeTo(launch), "now"},
-		{Root(launch.Add(-3 * time.Hour)).RelativeTo(launch).Locale(German), "vor 3 Stunden"},
-		{Root(launch.Add(48 * time.Hour)).RelativeTo(launch).Locale(French), "dans 2 jours"},
-		{Root(launch.Add(-time.Hour)).RelativeTo(launch).Locale(French), "il y a 1 heure"},
-		{Root(launch.Add(24 * time.Hour)).RelativeTo(launch).Locale(Spanish), "mañana"},
-		{Root(launch.Add(-3 * 24 * time.Hour)).RelativeTo(launch).Locale(Japanese), "3 日前"},
-		{Root(launch.Add(-3 * 24 * time.Hour)).RelativeTo(launch).Locale(Indonesian), "3 hari yang lalu"},
+		{Root(launch.Add(-3 * time.Hour)).RelativeTo(launch).LocaleGerman(), "vor 3 Stunden"},
+		{Root(launch.Add(48 * time.Hour)).RelativeTo(launch).LocaleFrench(), "dans 2 jours"},
+		{Root(launch.Add(-time.Hour)).RelativeTo(launch).LocaleFrench(), "il y a 1 heure"},
+		{Root(launch.Add(24 * time.Hour)).RelativeTo(launch).LocaleSpanish(), "mañana"},
+		{Root(launch.Add(-3 * 24 * time.Hour)).RelativeTo(launch).LocaleJapanese(), "3 日前"},
+		{Root(launch.Add(-3 * 24 * time.Hour)).RelativeTo(launch).LocaleIndonesian(), "3 hari yang lalu"},
 	}
 	for _, test := range cases {
 		if got := test.date.String(); got != test.want {
@@ -82,7 +82,7 @@ func TestRendersATimeElementWithTheMachineValue(t *testing.T) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}
-	timed := Root(launch).TimeStyle(TimeStyleShort).Element().Render()
+	timed := Root(launch).TimeStyleShort().Element().Render()
 	if !strings.Contains(timed, `datetime="2026-12-29T15:04:05Z"`) {
 		t.Errorf("a date with a time keeps the instant:\n%s", timed)
 	}
@@ -93,7 +93,7 @@ func TestRendersATimeElementWithTheMachineValue(t *testing.T) {
 }
 
 func TestRefreshFormatsAgainInTheBrowser(t *testing.T) {
-	html := Root(launch).DateStyle(DateStyleLong).Locale(German).Refresh().Element().Render()
+	html := Root(launch).DateStyleLong().LocaleGerman().Refresh().Element().Render()
 	for _, want := range []string{`x-data="gomixFormatDate(`, `&#34;locale&#34;:&#34;de-DE&#34;`, `&#34;dateStyle&#34;:&#34;long&#34;`, `&#34;timeZone&#34;:&#34;UTC&#34;`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -111,12 +111,12 @@ func TestRefreshFormatsAgainInTheBrowser(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameOptions(t *testing.T) {
-	long := Root(launch).DateStyle(DateStyleFull).TimeStyle(TimeStyleShort).Locale(Japanese).Element().Render()
+	long := Root(launch).DateStyleFull().TimeStyleShort().LocaleJapanese().Element().Render()
 	short := Root(launch).DateStyleFull().TimeStyleShort().LocaleJapanese().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
-	relativeLong := Root(launch).RelativeTo(launch).Numeric(NumericAlways).Element().Render()
+	relativeLong := Root(launch).RelativeTo(launch).NumericAlways().Element().Render()
 	relativeShort := Root(launch).RelativeTo(launch).NumericAlways().Element().Render()
 	if relativeLong != relativeShort {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", relativeLong, relativeShort)

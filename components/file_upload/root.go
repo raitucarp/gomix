@@ -25,7 +25,7 @@ type RootComponent struct {
 func Root(parts ...components.IsComponent) *RootComponent {
 	upload := &RootComponent{
 		element: element.Div().Element(),
-		input:   element.Input().Type(element.FileInputType).Element(),
+		input:   element.Input().TypeFile().Element(),
 		options: options{MaximumFiles: 1},
 	}
 	recipe.Part(upload.element, ui.RootPart)

@@ -20,16 +20,16 @@ func TestScalesToTheLargestUnitReached(t *testing.T) {
 		{Root(1_450_000), "1.45 MB"},
 		{Root(999_999), "1 MB"},
 		{Root(3_200_000_000_000), "3.2 TB"},
-		{Root(1_450_000).UnitSystem(UnitSystemBinary), "1.38 MiB"},
-		{Root(1024).UnitSystem(UnitSystemBinary).UnitDisplay(UnitDisplayLong), "1 kibibyte"},
-		{Root(1536).UnitSystem(UnitSystemBinary).UnitDisplay(UnitDisplayNarrow), "1.5KiB"},
-		{Root(512).UnitSystem(UnitSystemBinary), "512 byte"},
-		{Root(1_450_000).Unit(UnitBit), "1.45 Mb"},
-		{Root(1_450_000).UnitDisplay(UnitDisplayLong), "1.45 megabytes"},
-		{Root(1_450_000).UnitDisplay(UnitDisplayNarrow), "1.45MB"},
+		{Root(1_450_000).UnitSystemBinary(), "1.38 MiB"},
+		{Root(1024).UnitSystemBinary().UnitDisplayLong(), "1 kibibyte"},
+		{Root(1536).UnitSystemBinary().UnitDisplayNarrow(), "1.5KiB"},
+		{Root(512).UnitSystemBinary(), "512 byte"},
+		{Root(1_450_000).UnitBit(), "1.45 Mb"},
+		{Root(1_450_000).UnitDisplayLong(), "1.45 megabytes"},
+		{Root(1_450_000).UnitDisplayNarrow(), "1.45MB"},
 		{Root(1_234_567).MaximumFractionDigits(0), "1 MB"},
-		{Root(1500).Locale(German), "1,5 kB"},
-		{Root(1500).Locale(French), "1,5 ko"},
+		{Root(1500).LocaleGerman(), "1,5 kB"},
+		{Root(1500).LocaleFrench(), "1,5 ko"},
 	}
 	for _, test := range cases {
 		if got := test.size.String(); got != test.want {
@@ -48,7 +48,7 @@ func TestRendersADataElementWithTheExactCount(t *testing.T) {
 }
 
 func TestRefreshSendsTheScaledSizeToTheBrowser(t *testing.T) {
-	html := Root(1536).UnitSystem(UnitSystemBinary).Refresh().Element().Render()
+	html := Root(1536).UnitSystemBinary().Refresh().Element().Render()
 	for _, want := range []string{`x-data="gomixFormatByte(`, `&#34;value&#34;:1.5`, `&#34;label&#34;:&#34;KiB&#34;`, `&#34;locale&#34;:&#34;en-US&#34;`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -61,7 +61,7 @@ func TestRefreshSendsTheScaledSizeToTheBrowser(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameOptions(t *testing.T) {
-	long := Root(2048).Unit(UnitBit).UnitSystem(UnitSystemBinary).UnitDisplay(UnitDisplayLong).Locale(German).Element().Render()
+	long := Root(2048).UnitBit().UnitSystemBinary().UnitDisplayLong().LocaleGerman().Element().Render()
 	short := Root(2048).UnitBit().UnitSystemBinary().UnitDisplayLong().LocaleGerman().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

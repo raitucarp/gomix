@@ -15,7 +15,7 @@ type CloseTriggerComponent struct {
 // CloseTrigger renders a button with a close glyph that unchecks the
 // selected items and hides the bar.
 func CloseTrigger() *CloseTriggerComponent {
-	tag := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
+	tag := element.Button(glyph.Render(ui.GlyphClose)).TypeButton().Element()
 	recipe.Part(tag, partCloseTrigger)
 	tag.AriaLabelTranslation(messages.Messages.ClearSelection())
 	return &CloseTriggerComponent{element: tag}

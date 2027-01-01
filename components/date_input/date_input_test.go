@@ -2,7 +2,6 @@ package dateinput
 
 import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -34,7 +33,7 @@ func TestNativeInputIsTheDefault(t *testing.T) {
 }
 
 func TestSegmentsAreSpinButtonsInOrder(t *testing.T) {
-	html := Root("birthday").Label("Birthday").Order(DayMonthYear).Separator(".").DefaultValue(fifthOfMarch).Element().RenderIn(i18n.English)
+	html := Root("birthday").Label("Birthday").OrderDayMonthYear().Separator(".").DefaultValue(fifthOfMarch).Element().RenderIn(i18n.English)
 	order := regexp.MustCompile(`data-segment="([a-z]+)"`).FindAllStringSubmatch(html, -1)
 	if len(order) != 3 || order[0][1] != "day" || order[1][1] != "month" || order[2][1] != "year" {
 		t.Errorf("segments are in order %v", order)
@@ -73,7 +72,7 @@ func TestDisabledSegmentsLeaveTheTabOrder(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("start").Order(YearMonthDay).Variant(Flushed).Size(SizeLg).Palette(ui.PaletteCyan).Element().RenderIn(i18n.English)
+	long := Root("start").OrderYearMonthDay().VariantFlushed().SizeLg().PaletteCyan().Element().RenderIn(i18n.English)
 	short := Root("start").OrderYearMonthDay().VariantFlushed().SizeLarge().PaletteCyan().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

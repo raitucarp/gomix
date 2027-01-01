@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -30,7 +29,7 @@ func TestDefaultsAreSubtleAndSmall(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("New")).Variant(Solid).Size(SizeLg).Palette(ui.PaletteGreen).Element().Render()
+	long := Root(element.Text("New")).Variant(Solid).SizeLg().PaletteGreen().Element().Render()
 	short := Root(element.Text("New")).VariantSolid().SizeLarge().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

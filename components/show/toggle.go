@@ -15,7 +15,7 @@ type ToggleComponent struct {
 // declared by a Scope or by the app's own Alpine data: checking it sets
 // the state to true.
 func Toggle(state State, label ...components.IsComponent) *ToggleComponent {
-	input := element.Input().Type(element.CheckboxInputType).Element()
+	input := element.Input().TypeCheckbox().Element()
 	recipe.Part(input, partToggleInput)
 	alpinejs.Alpine(input).Model(string(state))
 

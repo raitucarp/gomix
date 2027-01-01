@@ -29,7 +29,7 @@ func TestLabelReplacesTheColourAsName(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("red").Size(SizeLg).Shape(Circle).Element().Render()
+	long := Root("red").SizeLg().ShapeCircle().Element().Render()
 	short := Root("red").SizeLarge().ShapeCircle().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

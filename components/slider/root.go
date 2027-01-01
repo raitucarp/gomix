@@ -134,7 +134,7 @@ func (slider *RootComponent) header() *element.HtmlElement {
 
 // input renders the native range input for the value at index.
 func (slider *RootComponent) input(index int) *element.HtmlElement {
-	input := element.Input().Type(element.RangeInputType).Element()
+	input := element.Input().TypeRange().Element()
 	recipe.Part(input, partInput)
 	input.AddAttribute("data-index", strconv.Itoa(index))
 	input.AddAttribute("id", slider.inputId(index))

@@ -56,7 +56,7 @@ func parameters(list []openapi.Parameter) *element.HtmlElement {
 
 // requiredNote says a field is required.
 func requiredNote() *element.HtmlElement {
-	return badge.Root(element.Translation(messages.Messages.ApiReferenceRequired())).Palette(ui.PaletteOrange).Element()
+	return badge.Root(element.Translation(messages.Messages.ApiReferenceRequired())).PaletteOrange().Element()
 }
 
 // contentFields are a body in each of its media types.

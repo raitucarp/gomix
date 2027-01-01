@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -21,7 +20,7 @@ func TestStatusIsADecorativeDotAndALabel(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Down")).Size(SizeLg).Palette(ui.PaletteRed).Element().Render()
+	long := Root(element.Text("Down")).SizeLg().PaletteRed().Element().Render()
 	short := Root(element.Text("Down")).SizeLarge().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

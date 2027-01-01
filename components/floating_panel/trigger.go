@@ -13,7 +13,7 @@ type TriggerComponent struct {
 // Trigger renders the button that opens the panel, and closes it when it
 // is open.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, partTrigger)
 	appendChildren(tag, children)
 	tag.AriaHasPopupDialog()

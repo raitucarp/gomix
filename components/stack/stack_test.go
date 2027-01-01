@@ -24,7 +24,7 @@ func TestStackIsAColumnByDefault(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := steps().Direction(DirectionRow).Align(AlignCenter).Justify(Between).Element().Render()
+	long := steps().DirectionRow().AlignCenter().Justify(Between).Element().Render()
 	short := steps().DirectionRow().AlignCenter().JustifyBetween().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

@@ -21,7 +21,7 @@ func TestSizeFollowsThePageLanguage(t *testing.T) {
 		{i18n.Indonesian, []string{">1,5 KiB</data>"}, false},
 		{i18n.Turkish, []string{">1.5 KiB</data>", `&#34;locale&#34;:&#34;tr&#34;`, `&#34;label&#34;:&#34;KiB&#34;`}, true},
 	} {
-		html := Root(1536).UnitSystem(UnitSystemBinary).Element().RenderIn(test.language)
+		html := Root(1536).UnitSystemBinary().Element().RenderIn(test.language)
 		for _, want := range test.want {
 			if !strings.Contains(html, want) {
 				t.Errorf("%s size lacks %s:\n%s", test.language, want, html)
@@ -43,7 +43,7 @@ func TestRefreshAndChosenLocaleInThePageLanguage(t *testing.T) {
 	if !strings.Contains(refreshed, `&#34;locale&#34;:&#34;fr&#34;`) || !strings.Contains(refreshed, `&#34;unit&#34;:&#34;kilobyte&#34;`) {
 		t.Errorf("refreshed size is not French:\n%s", refreshed)
 	}
-	chosen := Root(1536).UnitSystem(UnitSystemBinary).Locale(German).Element().RenderIn(i18n.English)
+	chosen := Root(1536).UnitSystemBinary().LocaleGerman().Element().RenderIn(i18n.English)
 	if !strings.Contains(chosen, ">1,5 KiB</data>") {
 		t.Errorf("the chosen locale gave way to the page's:\n%s", chosen)
 	}

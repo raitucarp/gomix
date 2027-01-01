@@ -92,7 +92,7 @@ func (picker *RootComponent) update() {
 		control.Children(picker.input("date", "Date", 0))
 	}
 
-	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).Type(element.ButtonTypeButton).Element()
+	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).TypeButton().Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AddAttribute("popovertarget", id+"-content")
 	trigger.AriaHasPopupDialog()
@@ -114,7 +114,7 @@ func (picker *RootComponent) update() {
 	}
 	content.Children(picker.calendar())
 
-	hidden := element.Input().Type(element.HiddenInputType).Name(picker.name).Value(picker.serialized()).Element()
+	hidden := element.Input().TypeHidden().Name(picker.name).Value(picker.serialized()).Element()
 	recipe.Part(hidden, partHiddenInput)
 	hiddenInputBinding.Bind(hidden)
 	if picker.disabled {
@@ -201,7 +201,7 @@ func (picker *RootComponent) presetList() *element.HtmlElement {
 	list.AriaLabelTranslation(messages.Messages.Presets())
 	current := picker.serialized()
 	for _, preset := range picker.presets {
-		button := element.Button(element.Text(preset.Label)).Type(element.ButtonTypeButton).Element()
+		button := element.Button(element.Text(preset.Label)).TypeButton().Element()
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)

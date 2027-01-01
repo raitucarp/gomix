@@ -39,7 +39,7 @@ func Root(name string) *RootComponent {
 // while it loads and if it fails to load: the avatar is then marked
 // data-state="error" and the picture hidden. The picture loads lazily.
 func (avatar *RootComponent) Image(source string) *RootComponent {
-	picture := element.Img().Src(source).Alt("").Loading(element.LoadingLazy).Element()
+	picture := element.Img().Src(source).Alt("").LoadingLazy().Element()
 	picture.AddAttribute("decoding", "async")
 	recipe.Part(picture, partImage)
 	avatar.element.Children(picture)

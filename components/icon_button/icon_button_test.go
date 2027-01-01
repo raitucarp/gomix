@@ -21,7 +21,7 @@ func TestIconButtonIsALabelledSquareButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("Menu", ui.RenderGlyph(ui.GlyphMenu)).Variant(Ghost).Size(SizeXs).Palette(ui.PaletteRed).CommandFor("menu").Command(CommandTogglePopover).Element().Render()
+	long := Root("Menu", ui.RenderGlyph(ui.GlyphMenu)).VariantGhost().SizeXs().PaletteRed().CommandFor("menu").CommandTogglePopover().Element().Render()
 	short := Root("Menu", ui.RenderGlyph(ui.GlyphMenu)).VariantGhost().SizeExtraSmall().PaletteRed().CommandFor("menu").CommandTogglePopover().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

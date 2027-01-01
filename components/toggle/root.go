@@ -16,7 +16,7 @@ type RootComponent struct {
 // Icons (LuBold(), RenderGlyph(GlyphStar)) are decoration; a toggle showing
 // only an icon needs a Label.
 func Root(children ...components.IsComponent) *RootComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, ui.RootPart)
 	for _, child := range children {
 		childElement := child.Element()

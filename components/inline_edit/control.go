@@ -53,7 +53,7 @@ func CancelTrigger(children ...components.IsComponent) *TriggerComponent {
 // trigger renders a trigger button, labelled by its children or, when it
 // only shows a glyph, by label.
 func trigger(part string, label string, theGlyph ui.GlyphName, binding behavior.ScriptBinding, children []components.IsComponent) *TriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, part)
 	if len(children) == 0 {
 		tag.Children(glyph.Render(theGlyph))

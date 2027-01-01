@@ -39,7 +39,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		element:    element.Div().Element(),
 		control:    element.Div().Element(),
 		native:     element.Select().Name(name).Element(),
-		trigger:    element.Button().Type(element.ButtonTypeButton).Element(),
+		trigger:    element.Button().TypeButton().Element(),
 		valueText:  element.Span().Element(),
 		content:    element.Div().Element(),
 		identifier: identifier(name),
@@ -198,7 +198,7 @@ func (field *RootComponent) Multiple() *RootComponent {
 // Clearable adds a button that clears the value.
 func (field *RootComponent) Clearable() *RootComponent {
 	if field.clear == nil {
-		field.clear = element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
+		field.clear = element.Button(glyph.Render(ui.GlyphClose)).TypeButton().Element()
 		recipe.Part(field.clear, partClearTrigger)
 		field.clear.AriaLabelTranslation(messages.Messages.ClearSelection())
 		clearTriggerBinding.Bind(field.clear)

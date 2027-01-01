@@ -19,8 +19,8 @@ func (page *Page) languageAlternates() []element.IsHeadElement {
 	var head []element.IsHeadElement
 	for _, language := range spoken {
 		address := absoluteAddress(page.siteAddress, publishedPath(languagePath(language, languages, path)))
-		head = append(head, element.Link().Rel(element.RelAlternate).HrefLang(element.LanguageCode(language)).Href(address))
+		head = append(head, element.Link().RelAlternate().HrefLang(element.LanguageCode(language)).Href(address))
 	}
 	defaultAddress := absoluteAddress(page.siteAddress, publishedPath(path))
-	return append(head, element.Link().Rel(element.RelAlternate).HrefLang(defaultAlternate).Href(defaultAddress))
+	return append(head, element.Link().RelAlternate().HrefLang(defaultAlternate).Href(defaultAddress))
 }

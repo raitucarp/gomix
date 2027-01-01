@@ -13,7 +13,7 @@ type TriggerComponent struct {
 // Trigger renders a button that shows the tooltip while hovered or
 // focused.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
+	element := element.Button().TypeButton().Element()
 	recipe.Part(element, partTrigger)
 	appendChildren(element, children)
 	return &TriggerComponent{element: element}

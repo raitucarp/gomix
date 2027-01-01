@@ -96,7 +96,7 @@ func (button *RootComponent) label() []element.IsElement {
 // spinner is the spinner shown while loading, sized to the text and
 // hidden from assistive technology, since the button says it is busy.
 func (button *RootComponent) spinner() *element.HtmlElement {
-	spinner := spinner.Root().Size(spinner.SizeInherit).Element()
+	spinner := spinner.Root().SizeInherit().Element()
 	spinner.RemoveAttribute("role")
 	spinner.RemoveAttribute("aria-label")
 	spinner.AriaHidden(true)

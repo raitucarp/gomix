@@ -1,7 +1,6 @@
 package hero
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 
@@ -48,7 +47,7 @@ func TestMediaFollowsTheText(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	if long, short := launch().Layout(LayoutSplit).Size(SizeLg).Palette(ui.PaletteTeal).Element().Render(), launch().LayoutSplit().SizeLarge().PaletteTeal().Element().Render(); long != short {
+	if long, short := launch().LayoutSplit().SizeLg().PaletteTeal().Element().Render(), launch().LayoutSplit().SizeLarge().PaletteTeal().Element().Render(); long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }

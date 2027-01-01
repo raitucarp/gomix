@@ -16,7 +16,7 @@ type CloseTriggerComponent struct {
 // cancels it, the tag hides itself and focus moves to the next tag's close
 // trigger, or the previous one's for the last tag.
 func CloseTrigger() *CloseTriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, partCloseTrigger)
 	tag.AriaLabelTranslation(messages.Messages.Remove())
 	tag.Children(glyph.Render(glyph.Close))

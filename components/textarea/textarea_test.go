@@ -43,7 +43,7 @@ func TestStatesUseNativeAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Flushed).Size(SizeSmall).Resize(None).Element().Render()
+	long := Root().VariantFlushed().SizeSmall().Resize(None).Element().Render()
 	short := Root().VariantFlushed().SizeSm().ResizeNone().Element().Render()
 	if long != short || !strings.Contains(short, `data-resize="none"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

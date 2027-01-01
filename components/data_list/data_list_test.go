@@ -38,7 +38,7 @@ func TestItemTakesSeveralValues(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := order().Variant(Bold).Size(SizeLg).Orientation(ui.OrientationHorizontal).Divided().Element().Render()
+	long := order().VariantBold().SizeLg().Orientation(ui.OrientationHorizontal).Divided().Element().Render()
 	short := order().VariantBold().SizeLarge().OrientationHorizontal().Divided().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

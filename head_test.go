@@ -15,10 +15,10 @@ func TestHeadParametersReachEveryPage(t *testing.T) {
 		AppleTouchIcon("/apple-touch-icon.png"),
 		BrowserColor("#ffffff", "#111111"),
 		Description("A site about bread."),
-		Head(element.Link().Rel(element.RelAlternate).Href("/feed.xml").TypeAtom()),
+		Head(element.Link().RelAlternate().Href("/feed.xml").TypeAtom()),
 		PageAt("/", PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("home")) })),
 		PageAt("/rye", PageDescription("Rye bread, step by step."),
-			PageHead(element.Link().Rel(element.RelPrefetch).Href("/next")),
+			PageHead(element.Link().RelPrefetch().Href("/next")),
 			PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("rye")) })),
 	))
 	router := app.handler()

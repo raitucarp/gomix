@@ -13,7 +13,7 @@ type RootComponent struct {
 
 // Root renders a native checkbox.
 func Root() *RootComponent {
-	element := element.Input().Type(element.CheckboxInputType).Element()
+	element := element.Input().TypeCheckbox().Element()
 	recipe.Part(element, ui.RootPart)
 	return &RootComponent{element: element}
 }

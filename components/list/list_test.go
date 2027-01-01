@@ -1,7 +1,6 @@
 package list
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
@@ -50,7 +49,7 @@ func TestAnItemHasOneIndicator(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := features().Marker(MarkerUpperRoman).Palette(ui.PaletteGreen).Element().Render()
+	long := features().MarkerUpperRoman().PaletteGreen().Element().Render()
 	short := features().MarkerUpperRoman().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

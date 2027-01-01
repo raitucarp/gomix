@@ -5,7 +5,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -48,7 +47,7 @@ func TestContentIsAnchoredToTheTrigger(t *testing.T) {
 }
 
 func TestPlacementReplacesThePreviousOne(t *testing.T) {
-	html := share().Placement(ui.PlacementTopEnd).Element().Render()
+	html := share().PlacementTopEnd().Element().Render()
 	if strings.Count(html, "position-area:") != 1 || !strings.Contains(html, "position-area:top span-left") {
 		t.Errorf("placement not replaced:\n%s", html)
 	}
@@ -58,7 +57,7 @@ func TestPlacementReplacesThePreviousOne(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := share().Size(SizeLg).Placement(ui.PlacementRightStart).Palette(ui.PaletteBlue).Element().Render()
+	long := share().SizeLg().PlacementRightStart().PaletteBlue().Element().Render()
 	short := share().SizeLarge().PlacementRightStart().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

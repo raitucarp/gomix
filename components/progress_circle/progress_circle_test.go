@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -38,7 +37,7 @@ func TestValueIsClampedAndRounded(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Value(5).Size(SizeXl).Palette(ui.PalettePink).Element().Render()
+	long := Root().Value(5).SizeXl().PalettePink().Element().Render()
 	short := Root().Value(5).SizeExtraLarge().PalettePink().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

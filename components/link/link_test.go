@@ -1,9 +1,7 @@
 package link
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
-	"github.com/raitucarp/gomix/i18n"
 	"strings"
 	"testing"
 )
@@ -34,7 +32,7 @@ func TestCurrentMarksThePage(t *testing.T) {
 }
 
 func TestLanguageNamesTheLanguageOfThePageAndOfTheWords(t *testing.T) {
-	html := Root(element.Text("Bahasa Indonesia")).Href("/id/").Language(i18n.Indonesian).Element().Render()
+	html := Root(element.Text("Bahasa Indonesia")).Href("/id/").LanguageIndonesian().Element().Render()
 	for _, want := range []string{`hreflang="id"`, `lang="id"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("language link lacks %s:\n%s", want, html)
@@ -43,7 +41,7 @@ func TestLanguageNamesTheLanguageOfThePageAndOfTheWords(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Guides")).Variant(Underlined).Palette(ui.PaletteTeal).Element().Render()
+	long := Root(element.Text("Guides")).VariantUnderlined().PaletteTeal().Element().Render()
 	short := Root(element.Text("Guides")).VariantUnderlined().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

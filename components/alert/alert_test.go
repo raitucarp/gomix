@@ -32,13 +32,13 @@ func TestStatusSetsRoleGlyphAndPalette(t *testing.T) {
 			t.Errorf("error alert lacks %s:\n%s", want, html)
 		}
 	}
-	if html := payment().Palette(ui.PalettePurple).StatusSuccess().Element().Render(); !strings.Contains(html, `data-palette="purple"`) {
+	if html := payment().PalettePurple().StatusSuccess().Element().Render(); !strings.Contains(html, `data-palette="purple"`) {
 		t.Errorf("status overrode the chosen palette:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := payment().Status(StatusWarning).Variant(Solid).Size(SizeLg).Element().Render()
+	long := payment().StatusWarning().Variant(Solid).SizeLg().Element().Render()
 	short := payment().StatusWarning().VariantSolid().SizeLarge().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

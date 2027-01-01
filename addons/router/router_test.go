@@ -71,10 +71,10 @@ func TestMarksSetTheAttributesTheScriptReads(t *testing.T) {
 	for want, navigation := range map[string]*router.Navigation{
 		`data-router-outlet="page"`:                   router.Router(element.Div()).Outlet("page"),
 		`data-router-current="page"`:                  router.Router(link()).CurrentPage(),
-		`data-router-current="section"`:               router.Router(link()).Current(router.CurrentSection),
+		`data-router-current="section"`:               router.Router(link()).CurrentSection(),
 		`data-router-addresses="/elements/ /styles/"`: router.Router(element.Button()).CurrentUnder("/elements/", "/styles/"),
 		`data-router-preload="sight"`:                 router.Router(link()).PreloadOnSight(),
-		`data-router-preload="never"`:                 router.Router(element.Nav()).Preload(router.PreloadNever),
+		`data-router-preload="never"`:                 router.Router(element.Nav()).PreloadNever(),
 		`data-router="off"`:                           router.Router(element.Div()).NoRouting(),
 		`data-router-transition="mascot"`:             router.Router(element.Img()).TransitionName("mascot"),
 	} {

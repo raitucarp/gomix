@@ -12,7 +12,7 @@ import (
 )
 
 func TestInputIsANativeTextInput(t *testing.T) {
-	html := Root().Type(TypeEmail).Name("email").Placeholder("you@example.com").AutoComplete("email").Required().Element().Render()
+	html := Root().TypeEmail().Name("email").Placeholder("you@example.com").AutoComplete("email").Required().Element().Render()
 	for _, want := range []string{"<input", `type="email"`, `name="email"`, `placeholder="you@example.com"`, `autocomplete="email"`, "required", "gomix-input"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -49,7 +49,7 @@ func TestGroupPlacesAddonsAndElements(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Subtle).Size(SizeLarge).Type(TypePassword).Element().Render()
+	long := Root().VariantSubtle().SizeLarge().TypePassword().Element().Render()
 	short := Root().VariantSubtle().SizeLg().TypePassword().Element().Render()
 	if long != short || !strings.Contains(short, `data-variant="subtle"`) || !strings.Contains(short, `data-size="lg"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

@@ -35,7 +35,7 @@ func TestElementAddress_GlobalAttributes(t *testing.T) {
 			element.Element(element.Address(element.Text("test"))).Data("dummy", "test").Render(),
 			`<address data-dummy="test">test</address>`},
 		{"dir attribute",
-			element.Element(element.Address(element.Text("test"))).Dir(element.DirectionLtr).Render(),
+			element.Element(element.Address(element.Text("test"))).DirLtr().Render(),
 			`<address dir="ltr">test</address>`},
 	}
 

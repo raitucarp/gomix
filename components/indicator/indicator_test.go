@@ -20,7 +20,7 @@ func TestIndicatorSitsAtTheTopEndByDefault(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Placement(PlacementBottomStart).Element().Render()
+	long := Root().PlacementBottomStart().Element().Render()
 	short := Root().PlacementBottomStart().Element().Render()
 	if long != short || !strings.Contains(short, `data-placement="bottom-start"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

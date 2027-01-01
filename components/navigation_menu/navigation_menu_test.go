@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -95,7 +94,7 @@ func TestVerticalOpensPanelsToTheSide(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := site().Variant(Solid).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := site().Variant(Solid).SizeLg().PaletteBlue().Element().Render()
 	short := site().VariantSolid().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

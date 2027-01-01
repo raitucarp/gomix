@@ -14,7 +14,7 @@ type TriggerComponent struct {
 // Trigger renders the menu button. Enter, Space and the down arrow open
 // the menu on its first item, the up arrow on its last.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag := element.Button().TypeButton().Element()
 	recipe.Part(tag, partTrigger)
 	appendChildren(tag, children)
 	tag.AriaHasPopupMenu()

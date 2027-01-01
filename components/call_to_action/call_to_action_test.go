@@ -1,7 +1,6 @@
 package call_to_action
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 
@@ -39,7 +38,7 @@ func TestActionsFollowTheText(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := band().Variant(Solid).Layout(LayoutSplit).Palette(ui.PaletteTeal).Element().Render()
+	long := band().Variant(Solid).LayoutSplit().PaletteTeal().Element().Render()
 	short := band().VariantSolid().LayoutSplit().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

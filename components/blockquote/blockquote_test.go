@@ -1,7 +1,6 @@
 package blockquote
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
@@ -25,7 +24,7 @@ func TestRendersAFigureWithABlockquoteAndACaption(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := quotation().Variant(Solid).Align(AlignCenter).Palette(ui.PaletteTeal).Element().Render()
+	long := quotation().Variant(Solid).AlignCenter().PaletteTeal().Element().Render()
 	short := quotation().VariantSolid().AlignCenter().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

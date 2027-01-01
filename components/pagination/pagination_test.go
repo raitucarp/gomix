@@ -2,7 +2,6 @@ package pagination
 
 import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -106,7 +105,7 @@ func TestPageIsKeptWithinThePages(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := articles().Variant(Solid).Size(SizeLg).Palette(ui.PaletteBlue).Element().RenderIn(i18n.English)
+	long := articles().Variant(Solid).SizeLg().PaletteBlue().Element().RenderIn(i18n.English)
 	short := articles().VariantSolid().SizeLarge().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

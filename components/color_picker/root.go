@@ -66,7 +66,7 @@ func (picker *RootComponent) render() {
 		picker.element.Children(label)
 	}
 
-	native := element.Input().Type(element.ColorInputType).Element()
+	native := element.Input().TypeColor().Element()
 	recipe.Part(native, partNativeInput)
 	native.AddAttribute("id", id)
 	native.AddAttribute("value", nativeValue(picker.options.Value))
@@ -104,7 +104,7 @@ func (picker *RootComponent) trigger(id string) *element.HtmlElement {
 	value.AddAttribute("id", id+"-value")
 	valueTextBinding.Bind(value)
 
-	tag := element.Button(preview).Type(element.ButtonTypeButton).Element()
+	tag := element.Button(preview).TypeButton().Element()
 	tag.Children(value)
 	recipe.Part(tag, partTrigger)
 	tag.AddAttribute("popovertarget", id+"-content")

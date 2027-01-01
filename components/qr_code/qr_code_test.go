@@ -6,7 +6,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -112,7 +111,7 @@ func TestRootDrawsTheCode(t *testing.T) {
 }
 
 func TestOptionsRedrawTheCode(t *testing.T) {
-	code := Root("gomix").Margin(1).ErrorCorrection(ErrorCorrectionHigh).Label("The word gomix")
+	code := Root("gomix").Margin(1).ErrorCorrectionHigh().Label("The word gomix")
 	html := code.Element().Render()
 	for _, want := range []string{`viewBox="0 0 23 23"`, `d="M1 1h7v1h-7z`, `data-error-correction="H"`, `aria-label="The word gomix"`} {
 		if !strings.Contains(html, want) {
@@ -163,7 +162,7 @@ func TestOverlayIsDecorative(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("gomix").Size(SizeLg).ErrorCorrection(ErrorCorrectionQuartile).Palette(ui.PaletteBlue).Element().Render()
+	long := Root("gomix").SizeLg().ErrorCorrectionQuartile().PaletteBlue().Element().Render()
 	short := Root("gomix").SizeLarge().ErrorCorrectionQuartile().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

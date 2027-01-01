@@ -45,7 +45,7 @@ func TestCalendarFollowsThePageLanguage(t *testing.T) {
 // language.
 func TestCalendarKeepsItsOptionsInThePageLanguage(t *testing.T) {
 	html := march().DefaultRange(date(time.March, 9), date(time.March, 12)).Min(date(time.March, 4)).
-		DisabledWeekdays(time.Sunday).FirstDayOfWeek(time.Saturday).HideOutsideDays().Size(SizeSm).Unsubmitted().
+		DisabledWeekdays(time.Sunday).FirstDayOfWeek(time.Saturday).HideOutsideDays().SizeSm().Unsubmitted().
 		Element().RenderIn(i18n.German)
 	if shown := shownDates(html); shown[0] != "2026-02-28" {
 		t.Errorf("calendar starts on %s, want the Saturday chosen", shown[0])

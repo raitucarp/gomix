@@ -22,7 +22,7 @@ func TestNumberFollowsThePageLanguage(t *testing.T) {
 		{"pt", []string{">€\u00a01.999,99</data>"}, false},
 		{i18n.Russian, []string{">€1,999.99</data>", `&#34;locale&#34;:&#34;ru&#34;`, `&#34;currency&#34;:&#34;EUR&#34;`}, true},
 	} {
-		html := Root(1999.99).Currency(Euro).Element().RenderIn(test.language)
+		html := Root(1999.99).CurrencyEuro().Element().RenderIn(test.language)
 		for _, want := range test.want {
 			if !strings.Contains(html, want) {
 				t.Errorf("%s number lacks %q:\n%s", test.language, want, html)
@@ -44,7 +44,7 @@ func TestRefreshAndChosenLocaleInThePageLanguage(t *testing.T) {
 	if !strings.Contains(refreshed, ">25\u00a0%</data>") || !strings.Contains(refreshed, `&#34;locale&#34;:&#34;de&#34;`) {
 		t.Errorf("refreshed number is not German:\n%s", refreshed)
 	}
-	chosen := Root(1234.5).Locale(German).Element().RenderIn(i18n.English)
+	chosen := Root(1234.5).LocaleGerman().Element().RenderIn(i18n.English)
 	if !strings.Contains(chosen, ">1.234,5</data>") {
 		t.Errorf("the chosen locale gave way to the page's:\n%s", chosen)
 	}

@@ -23,42 +23,42 @@ func TestFormatsLikeIntlNumberFormat(t *testing.T) {
 		{Root(1234567.891).NoGrouping(), "1234567.891"},
 		{Root(0.256).Percent(), "26%"},
 		{Root(0.256).Percent().MaximumFractionDigits(1), "25.6%"},
-		{Root(-1234.567).Currency(UnitedStatesDollar), "-$1,234.57"},
-		{Root(1234).Currency(SwissFranc), "CHF\u00a01,234.00"},
-		{Root(1500).Currency(JapaneseYen), "¥1,500"},
-		{Root(1234.5).Currency(UnitedStatesDollar).CurrencyDisplay(CurrencyDisplayCode), "USD\u00a01,234.50"},
-		{Root(1999.99).Currency(Euro).Locale(German), "1.999,99\u00a0€"},
-		{Root(1500).Currency(JapaneseYen).Locale(Japanese), "￥1,500"},
-		{Root(1234.56).Currency(IndonesianRupiah).Locale(Indonesian), "Rp\u00a01.234,56"},
-		{Root(1234.56).Currency(BrazilianReal).Locale(BrazilianPortuguese), "R$\u00a01.234,56"},
-		{Root(1234.5).Locale(French), "1\u202f234,5"},
-		{Root(0.5).Percent().Locale(French), "50\u202f%"},
-		{Root(1234).Locale(Spanish), "1234"},
-		{Root(12345).Locale(Spanish), "12.345"},
+		{Root(-1234.567).CurrencyUnitedStatesDollar(), "-$1,234.57"},
+		{Root(1234).CurrencySwissFranc(), "CHF\u00a01,234.00"},
+		{Root(1500).CurrencyJapaneseYen(), "¥1,500"},
+		{Root(1234.5).CurrencyUnitedStatesDollar().CurrencyDisplayCode(), "USD\u00a01,234.50"},
+		{Root(1999.99).CurrencyEuro().LocaleGerman(), "1.999,99\u00a0€"},
+		{Root(1500).CurrencyJapaneseYen().LocaleJapanese(), "￥1,500"},
+		{Root(1234.56).CurrencyIndonesianRupiah().LocaleIndonesian(), "Rp\u00a01.234,56"},
+		{Root(1234.56).CurrencyBrazilianReal().LocaleBrazilianPortuguese(), "R$\u00a01.234,56"},
+		{Root(1234.5).LocaleFrench(), "1\u202f234,5"},
+		{Root(0.5).Percent().LocaleFrench(), "50\u202f%"},
+		{Root(1234).LocaleSpanish(), "1234"},
+		{Root(12345).LocaleSpanish(), "12.345"},
 		{Root(1234.5).Locale("de-AT"), "1.234,5"},
 		{Root(1234.5).Locale("sv-SE"), "1,234.5"},
-		{Root(1234).Notation(NotationCompact), "1.2K"},
-		{Root(12345).Notation(NotationCompact), "12K"},
-		{Root(1_500_000).Notation(NotationCompact), "1.5M"},
-		{Root(999_950).Notation(NotationCompact), "1M"},
-		{Root(999).Notation(NotationCompact), "999"},
-		{Root(1234).Notation(NotationCompact).CompactDisplay(CompactDisplayLong), "1.2 thousand"},
-		{Root(2_500_000).Notation(NotationCompact).Locale(German), "2,5\u00a0Mio."},
-		{Root(1234).Notation(NotationCompact).Locale(German), "1.234"},
-		{Root(1_200_000).Notation(NotationCompact).Locale(Japanese), "120万"},
-		{Root(2_000_000).Notation(NotationCompact).CompactDisplay(CompactDisplayLong).Locale(French), "2 millions"},
-		{Root(123456).Notation(NotationScientific), "1.235E5"},
-		{Root(123456).Notation(NotationEngineering), "123.456E3"},
-		{Root(0.00042).Notation(NotationScientific), "4.2E-4"},
-		{Root(5).SignDisplay(SignDisplayAlways), "+5"},
-		{Root(0).SignDisplay(SignDisplayExceptZero), "0"},
-		{Root(-0.001).MaximumFractionDigits(0).SignDisplay(SignDisplayNegative), "0"},
-		{Root(16).Unit(KilometerPerHour), "16 km/h"},
-		{Root(16).Unit(KilometerPerHour).UnitDisplay(UnitDisplayLong), "16 kilometers per hour"},
-		{Root(1).Unit(Kilometer).UnitDisplay(UnitDisplayLong), "1 kilometer"},
-		{Root(20).Unit(Celsius), "20°C"},
-		{Root(20).Unit(Celsius).Locale(German), "20\u00a0°C"},
-		{Root(5).Unit(Megabyte).Locale(French), "5 Mo"},
+		{Root(1234).NotationCompact(), "1.2K"},
+		{Root(12345).NotationCompact(), "12K"},
+		{Root(1_500_000).NotationCompact(), "1.5M"},
+		{Root(999_950).NotationCompact(), "1M"},
+		{Root(999).NotationCompact(), "999"},
+		{Root(1234).NotationCompact().CompactDisplayLong(), "1.2 thousand"},
+		{Root(2_500_000).NotationCompact().LocaleGerman(), "2,5\u00a0Mio."},
+		{Root(1234).NotationCompact().LocaleGerman(), "1.234"},
+		{Root(1_200_000).NotationCompact().LocaleJapanese(), "120万"},
+		{Root(2_000_000).NotationCompact().CompactDisplayLong().LocaleFrench(), "2 millions"},
+		{Root(123456).NotationScientific(), "1.235E5"},
+		{Root(123456).NotationEngineering(), "123.456E3"},
+		{Root(0.00042).NotationScientific(), "4.2E-4"},
+		{Root(5).SignDisplayAlways(), "+5"},
+		{Root(0).SignDisplayExceptZero(), "0"},
+		{Root(-0.001).MaximumFractionDigits(0).SignDisplayNegative(), "0"},
+		{Root(16).UnitKilometerPerHour(), "16 km/h"},
+		{Root(16).UnitKilometerPerHour().UnitDisplayLong(), "16 kilometers per hour"},
+		{Root(1).UnitKilometer().UnitDisplayLong(), "1 kilometer"},
+		{Root(20).UnitCelsius(), "20°C"},
+		{Root(20).UnitCelsius().LocaleGerman(), "20\u00a0°C"},
+		{Root(5).UnitMegabyte().LocaleFrench(), "5 Mo"},
 	}
 	for _, test := range cases {
 		if got := test.number.String(); got != test.want {
@@ -77,7 +77,7 @@ func TestRendersADataElementWithTheMachineValue(t *testing.T) {
 }
 
 func TestRefreshFormatsAgainInTheBrowser(t *testing.T) {
-	html := Root(0.25).Percent().Locale(German).Refresh().Element().Render()
+	html := Root(0.25).Percent().LocaleGerman().Refresh().Element().Render()
 	for _, want := range []string{`x-data="gomixFormatNumber(`, `&#34;locale&#34;:&#34;de-DE&#34;`, `&#34;style&#34;:&#34;percent&#34;`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -94,10 +94,10 @@ func TestRefreshFormatsAgainInTheBrowser(t *testing.T) {
 
 func TestShortcutsSetTheSameOptions(t *testing.T) {
 	pairs := [][2]*RootComponent{
-		{Root(1).Locale(German).Currency(Euro), Root(1).LocaleGerman().CurrencyEuro()},
-		{Root(1).Unit(Kilometer).UnitDisplay(UnitDisplayLong), Root(1).UnitKilometer().UnitDisplayLong()},
-		{Root(1).Notation(NotationCompact).CompactDisplay(CompactDisplayLong), Root(1).NotationCompact().CompactDisplayLong()},
-		{Root(1).SignDisplay(SignDisplayAlways).Tabular(), Root(1).SignDisplayAlways().Tabular()},
+		{Root(1).LocaleGerman().CurrencyEuro(), Root(1).LocaleGerman().CurrencyEuro()},
+		{Root(1).UnitKilometer().UnitDisplayLong(), Root(1).UnitKilometer().UnitDisplayLong()},
+		{Root(1).NotationCompact().CompactDisplayLong(), Root(1).NotationCompact().CompactDisplayLong()},
+		{Root(1).SignDisplayAlways().Tabular(), Root(1).SignDisplayAlways().Tabular()},
 	}
 	for _, pair := range pairs {
 		if long, short := pair[0].Element().Render(), pair[1].Element().Render(); long != short {

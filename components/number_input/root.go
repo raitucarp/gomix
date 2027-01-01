@@ -24,7 +24,7 @@ func Root() *RootComponent {
 	number := &RootComponent{element: element.Div().Element(), layout: Stacked, options: options{Step: 1}}
 	recipe.Part(number.element, ui.RootPart)
 
-	number.input = element.Input().Type(element.NumberInputType).Element()
+	number.input = element.Input().TypeNumber().Element()
 	recipe.Part(number.input, partInput)
 	number.input.AddAttribute("step", "1")
 	inputBinding.Bind(number.input)

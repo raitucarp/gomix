@@ -75,7 +75,7 @@ func (calendar *RootComponent) update() {
 
 	removeChildren(calendar.hiddenInputs)
 	if submitted := calendar.submitted(); submitted != "" {
-		calendar.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(calendar.name).Value(submitted))
+		calendar.hiddenInputs.Children(element.Input().TypeHidden().Name(calendar.name).Value(submitted))
 	}
 
 	calendar.options.Month = calendar.month.Format(monthLayout)

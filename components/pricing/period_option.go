@@ -20,7 +20,7 @@ func PeriodOption(period Period, label components.IsComponent) *PeriodOptionComp
 // render writes the option as a radio button of the group name inside
 // its label, chosen when checked is true.
 func (option *PeriodOptionComponent) render(name string, checked bool) *element.HtmlElement {
-	input := element.Input().Type(element.RadioInputType).Name(name).Value(string(option.period))
+	input := element.Input().TypeRadio().Name(name).Value(string(option.period))
 	if checked {
 		input.Checked()
 	}

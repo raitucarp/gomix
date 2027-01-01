@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -94,7 +93,7 @@ func TestMultipleMarksTheTree(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := files().Variant(Solid).Size(SizeXs).Palette(ui.PaletteGreen).Element().Render()
+	long := files().Variant(Solid).SizeXs().PaletteGreen().Element().Render()
 	short := files().VariantSolid().SizeExtraSmall().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

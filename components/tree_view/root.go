@@ -93,7 +93,7 @@ func (view *RootComponent) update() {
 			item.row.AddAttributeBool("data-selected")
 		}
 		if (selected || (view.options.Checkboxes && checked[item.value] && len(item.children) == 0)) && !item.disabled {
-			view.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(view.name).Value(item.value))
+			view.hiddenInputs.Children(element.Input().TypeHidden().Name(view.name).Value(item.value))
 		}
 		if item.group != nil {
 			open := slices.Contains(view.options.Expanded, item.value)

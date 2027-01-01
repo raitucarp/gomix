@@ -47,7 +47,7 @@ func (toastType Type) indicator() *element.HtmlElement {
 	case TypeError:
 		icon = ui.RenderGlyph(ui.GlyphError)
 	case TypeLoading:
-		icon = spinner.Root().Size(spinner.SizeInherit).Element()
+		icon = spinner.Root().SizeInherit().Element()
 		icon.RemoveAttribute("role")
 		icon.RemoveAttribute("aria-label")
 	default:

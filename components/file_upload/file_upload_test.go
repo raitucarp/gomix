@@ -3,7 +3,6 @@ package file_upload
 import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -60,14 +59,14 @@ func TestItemTemplateWaitsForTheScript(t *testing.T) {
 }
 
 func TestOptionsReachTheScript(t *testing.T) {
-	markup := render(Root().MaximumFileSize(5_000_000).MinimumFileSize(10).Capture(CaptureEnvironment))
+	markup := render(Root().MaximumFileSize(5_000_000).MinimumFileSize(10).CaptureEnvironment())
 	if !strings.Contains(markup, `"maxFileSize":5000000,"minFileSize":10`) || !strings.Contains(markup, `capture="environment"`) {
 		t.Errorf("options missing:\n%s", markup)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Capture(CaptureUser).Palette(ui.PaletteGreen))
+	long := render(Root().CaptureUser().PaletteGreen())
 	short := render(Root().CaptureUser().PaletteGreen())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

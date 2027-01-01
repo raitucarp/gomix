@@ -49,7 +49,7 @@ func TestDisabledUsesTheNativeAttribute(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := contact().Size(SizeLarge).Element().Render()
+	long := contact().SizeLarge().Element().Render()
 	short := contact().SizeLg().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="lg"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

@@ -72,7 +72,7 @@ func TestDisabledInputsSubmitNothing(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Orientation(ui.OrientationVertical).Variant(Solid).Size(SizeLg).Palette(ui.PalettePink))
+	long := render(Root().Orientation(ui.OrientationVertical).Variant(Solid).SizeLg().PalettePink())
 	short := render(Root().OrientationVertical().VariantSolid().SizeLarge().PalettePink())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

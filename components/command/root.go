@@ -27,7 +27,7 @@ type RootComponent struct {
 func Root(name string, entries ...Entry) *RootComponent {
 	palette := &RootComponent{
 		element:    element.Div().Element(),
-		input:      element.Input().Type(element.SearchInputType).Element(),
+		input:      element.Input().TypeSearch().Element(),
 		list:       element.Div().Element(),
 		empty:      element.Div(element.Translation(messages.Messages.NoResults())).Element(),
 		identifier: identifier(name),

@@ -2,7 +2,6 @@ package selectbox
 
 import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -100,7 +99,7 @@ func TestStatesReachTheNativeSelect(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := frameworks().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteTeal).Placement(behavior.TopStart).Element().RenderIn(i18n.English)
+	long := frameworks().VariantSubtle().SizeLg().PaletteTeal().PlacementTopStart().Element().RenderIn(i18n.English)
 	short := frameworks().VariantSubtle().SizeLarge().PaletteTeal().PlacementTopStart().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

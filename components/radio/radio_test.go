@@ -55,7 +55,7 @@ func TestGroupStates(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := sizes().Variant(Outline).Size(SizeLarge).Orientation(ui.OrientationHorizontal).Element().Render()
+	long := sizes().VariantOutline().SizeLarge().Orientation(ui.OrientationHorizontal).Element().Render()
 	short := sizes().VariantOutline().SizeLg().OrientationHorizontal().Element().Render()
 	if long != short || !strings.Contains(short, `data-orientation="horizontal"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

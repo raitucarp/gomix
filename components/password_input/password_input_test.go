@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -60,7 +59,7 @@ func TestDisabledDisablesFieldAndToggle(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteBlue).AutoComplete(NewPassword))
+	long := render(Root().VariantSubtle().SizeLg().PaletteBlue().AutoCompleteNewPassword())
 	short := render(Root().VariantSubtle().SizeLarge().PaletteBlue().AutoCompleteNewPassword())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

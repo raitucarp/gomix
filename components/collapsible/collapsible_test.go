@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/raitucarp/gomix/value"
@@ -54,7 +53,7 @@ func TestDisabledTriggerLeavesTheFocusOrder(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := changelog().Palette(ui.PaletteBlue).Element().Render()
+	long := changelog().PaletteBlue().Element().Render()
 	short := changelog().PaletteBlue().Element().Render()
 	if long != short || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

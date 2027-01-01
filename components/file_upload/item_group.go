@@ -43,7 +43,7 @@ func itemTemplate() *element.HtmlElement {
 	text.Children(size)
 	recipe.Part(text, partItemText)
 
-	remove := element.Button().Type(element.ButtonTypeButton).Element()
+	remove := element.Button().TypeButton().Element()
 	remove.Children(glyph.Render(ui.GlyphClose))
 	recipe.Part(remove, partItemDeleteTrigger)
 	remove.AriaLabelTranslation(messages.Messages.Remove())

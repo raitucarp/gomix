@@ -34,7 +34,7 @@ func Composer(children ...components.IsComponent) *ComposerComponent {
 	composerRecipe.Part(holder, partInput)
 	holder.Children(field.Element())
 
-	send := button.Root(glyph.Render(ui.GlyphSend)).Type(button.TypeSubmit)
+	send := button.Root(glyph.Render(ui.GlyphSend)).TypeSubmit()
 	send.Element().AddAttributeBool("data-icon-only")
 	send.Element().AriaLabelTranslation(messages.Messages.SendMessage())
 

@@ -41,7 +41,7 @@ func TestElementAttachesTheTransitionOnce(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("open").Animation(AnimationSlideFromStart).Speed(SpeedSlow).Element().Render()
+	long := Root("open").AnimationSlideFromStart().SpeedSlow().Element().Render()
 	short := Root("open").AnimationSlideFromStart().SpeedSlow().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
