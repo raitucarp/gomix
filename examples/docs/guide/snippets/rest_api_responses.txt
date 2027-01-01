@@ -1,8 +1,9 @@
-JSON(book)                                  // 200 OK, in JSON
+OK(book)                                    // 200 OK, in the format the client asks for
+JSON(book)                                  // 200 OK, in JSON whatever is asked
 Created(book).Location(address)             // 201 Created
 Accepted(job)                               // 202 Accepted
 NoContent()                                 // 204 No Content, no body
 SeeOther("/thanks/")                        // 303 See Other, the answer to a form
 PlainText("pong")                           // 200 OK, as text
-JSON(book).Status(StatusPartialContent)     // any status
-JSON(book).Header(HeaderCacheControl, "no-cache").Cookie(&http.Cookie{Name: "seen", Value: "1"})
+OK(book).Status(StatusPartialContent)       // any status
+OK(book).Header(HeaderCacheControl, "no-cache").Cookie(&http.Cookie{Name: "seen", Value: "1"})

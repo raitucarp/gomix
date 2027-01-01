@@ -34,6 +34,7 @@ var coreIcons = map[string]func() IsComponent{
 	"design":                  func() IsComponent { return LuDraftingCompass() },
 	"schema":                  func() IsComponent { return LuBraces() },
 	"i18n":                    func() IsComponent { return LuLanguages() },
+	"openapi":                 func() IsComponent { return LuFileJson() },
 	"element":                 func() IsComponent { return LuCodeXml() },
 	"icons":                   func() IsComponent { return LuShapes() },
 	"styles":                  func() IsComponent { return LuPaintbrush() },

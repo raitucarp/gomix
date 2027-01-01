@@ -1,0 +1,16 @@
+App(
+	Web(
+		ApiReferencePageAt("/api/reference", PageTitle("Bookshop API")),
+	),
+	RestAPI(
+		APITitle("Bookshop"),
+		APIVersion("1.2.0"),
+		APIDescription("Books on the shelf, and who wrote them."),
+		OpenAPIAt("/api/openapi.json"),
+		Get(ShelfRoute, listBooks),
+		Get(BookRoute, showBook),
+	),
+)
+
+// Or write the document from a test or a command, without running the app:
+document := OpenAPIDocumentOf(RestAPI(Get(BookRoute, showBook)))

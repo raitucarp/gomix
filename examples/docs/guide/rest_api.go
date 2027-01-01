@@ -6,7 +6,7 @@ func init() {
 		Order:   17,
 		Slug:    "rest-api",
 		Title:   "REST APIs",
-		Summary: "An API beside your pages: typed routes, handlers that return JSON, bodies checked before they reach you, and problems reported the standard way.",
+		Summary: "An API beside your pages: typed routes, handlers that return values, bodies checked before they reach you, problems reported the standard way, and an OpenAPI document written from your types.",
 		Content: restAPI,
 	})
 }
@@ -34,13 +34,34 @@ func restAPI() IsComponent {
 		CodeListing(restAPIBodySnippet),
 
 		Subheading("Responses"),
-		Paragraph("A Response is a value, so a handler builds it and returns it, and a test can look at it. Each starts from the status it usually has, and Status, Header, Location and Cookie add to it."),
+		Paragraph("A Response is a value, so a handler builds it and returns it, and a test can look at it. Each starts from the status it usually has, and Status, Header, Location and Cookie add to it. OK, Created and Accepted answer in the format the client asks for; JSON always answers in JSON."),
 		CodeListing(restAPIResponsesSnippet),
 
 		Subheading("Problems"),
 		Paragraph("When a request cannot be answered, the handler returns a Problem as its error: NotFound, BadRequest, Unauthorized, Forbidden, Conflict, Gone, Unprocessable, TooManyRequests, or NewProblem with any status. It is sent as application/problem+json, the format of RFC 9457, with Field naming each part of the request that was wrong."),
 		CodeListing(restAPIProblemSnippet),
 		Paragraph("Any other error is answered with 500 Internal Server Error and a problem that says nothing of it, so a database's message never reaches the client; the error goes to the log. Because keeps the error behind a Problem, for the log and errors.Is."),
+
+		Subheading("Formats"),
+		Paragraph("An API reads and writes JSON unless BodyFormats says otherwise. With more than one, each answer is written in the format the request's Accept header prefers, weighing its q values, and says Vary: Accept so caches keep each apart. A request that accepts none of them is answered with 406 Not Acceptable. A body is read in any of the formats, by its Content-Type; JSONFormat also reads types such as application/merge-patch+json, and XMLFormat reads text/xml."),
+		CodeListing(restAPIFormatsSnippet),
+
+		Subheading("Groups and middleware"),
+		Paragraph("Middleware is what net/http calls it: a function that wraps a handler. UseMiddleware wraps every operation of its group, the first listed outermost, and OperationGroup makes a group of its own inside another, whose middleware runs inside the outer group's. GroupTags tags every operation in the group, for the OpenAPI document. A middleware turns a request down by writing a Problem, which is an http.Handler too."),
+		CodeListing(restAPIGroupSnippet),
+
+		Subheading("Describing operations"),
+		Paragraph("Options after the handler say what an operation is for, for the OpenAPI document and the reference page. OperationAnswers names the status it answers with when it succeeds, and OperationProblems the problems it may report, beside those gomix adds from its types."),
+		CodeListing(restAPIOptionsSnippet),
+
+		Subheading("The OpenAPI document"),
+		Paragraph("OpenAPIAt serves the API's OpenAPI 3.1 document, written from the handlers' types: each route's variables and query parameters, each body and answer as JSON Schema, read from the json tags as encoding/json reads them, and the problems each operation can report, such as 404 for an address with variables and 415 for a body. Tools read it to generate clients, tests and documentation. ApiReferencePageAt draws the same document as a page, in the page's language, so the reference is always the API as it is."),
+		CodeListing(restAPIOpenAPISnippet),
+		Bullets(
+			"A named struct becomes a schema of its own, referred to by name; a pointer may also be null, and a field with omitempty or omitzero may be left out.",
+			"time.Time is a date-time string, []byte is base64, and a type that marshals itself as text is a string.",
+			"An operation is named by OperationID, else by its handler's function name, else by its method and path.",
+		),
 
 		Subheading("The rest of the request"),
 		Paragraph("A Request also gives its headers by typed name, its cookies and its context, which ends when the client goes away. Request returns the request as net/http holds it, for anything else."),

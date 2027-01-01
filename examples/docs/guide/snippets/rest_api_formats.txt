@@ -1,0 +1,17 @@
+type Book struct {
+	XMLName xml.Name `json:"-" xml:"book"`
+	ID      int      `json:"id" xml:"id"`
+	Title   string   `json:"title" xml:"title"`
+}
+
+RestAPI(
+	BodyFormats(JSONFormat(), XMLFormat()),
+	Get(BookRoute, showBook), // Accept: application/xml gets <book>…</book>
+)
+
+// A format of your own: its media type, and how to write and read it.
+BodyFormat{
+	MediaType: "application/cbor",
+	Encode:    cbor.Marshal,
+	Decode:    cbor.Unmarshal,
+}

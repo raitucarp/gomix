@@ -19,7 +19,7 @@ var Catalogue = []CatalogueCategory{
 	{OverlaysGroup, []string{"Dialog", "Drawer", "Popover", "Tooltip", "ToggleTip", "HoverCard", "Menu", "ActionBar", "FloatingPanel"}},
 	{DisclosureGroup, []string{"Accordion", "Collapsible", "Tabs", "Breadcrumb", "Pagination", "Steps", "Carousel", "NavigationMenu", "Tour"}},
 	{FeedbackGroup, []string{"Alert", "Spinner", "Progress", "ProgressCircle", "Meter", "Skeleton", "Status", "EmptyState", "Toast"}},
-	{DataDisplayGroup, []string{"Badge", "Tag", "Avatar", "Card", "Chat", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Statistic", "Table", "Timeline"}},
+	{DataDisplayGroup, []string{"Badge", "Tag", "Avatar", "Card", "Chat", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Statistic", "Table", "Timeline", "ApiReference"}},
 	{DateAndTimeGroup, []string{"DateInput", "DatePicker", "Calendar"}},
 	{FormattingGroup, []string{"FormatNumber", "FormatByte", "FormatDate"}},
 	{MarketingGroup, []string{"Hero", "Pricing", "Testimonial", "CallToAction"}},
