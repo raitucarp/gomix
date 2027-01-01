@@ -168,6 +168,12 @@ func (component *htmx) TriggerFocus() *htmx { return component.Trigger(Focus) }
 // TriggerBlur is Trigger(Blur).
 func (component *htmx) TriggerBlur() *htmx { return component.Trigger(Blur) }
 
+// TriggerFocusIn is Trigger(FocusIn).
+func (component *htmx) TriggerFocusIn() *htmx { return component.Trigger(FocusIn) }
+
+// TriggerTouchStart is Trigger(TouchStart).
+func (component *htmx) TriggerTouchStart() *htmx { return component.Trigger(TouchStart) }
+
 // TriggerSearch is Trigger(Search).
 func (component *htmx) TriggerSearch() *htmx { return component.Trigger(Search) }
 
