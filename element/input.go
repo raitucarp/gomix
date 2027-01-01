@@ -188,12 +188,14 @@ func (i *input) FormAction(url string) *input {
 	return i
 }
 
-func (i *input) FormEncType(enctype EncType) *input {
+// FormEncoding says how the form's fields are encoded when this submit
+// or image input sends it, in place of the form's own.
+func (i *input) FormEncoding(encoding FormEncoding) *input {
 	if i.inputType != SubmitInputType && i.inputType != ImageInputType {
 		return i
 	}
 
-	i.el.AddAttribute("formenctype", string(enctype))
+	i.el.AddAttribute("formenctype", string(encoding))
 	return i
 }
 

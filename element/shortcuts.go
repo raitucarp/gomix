@@ -833,19 +833,19 @@ func (component *button) CommandTogglePopover() *button {
 	return component.Command(CommandTogglePopover)
 }
 
-// FormEncodingTypeXWWWFormUrlEncoded is FormEncodingType(XWWWFormUrlEncoded).
-func (component *button) FormEncodingTypeXWWWFormUrlEncoded() *button {
-	return component.FormEncodingType(XWWWFormUrlEncoded)
+// FormEncodingURLEncoded is FormEncoding(FormEncodingURLEncoded).
+func (component *button) FormEncodingURLEncoded() *button {
+	return component.FormEncoding(FormEncodingURLEncoded)
 }
 
-// FormEncodingTypeMultiPartFormData is FormEncodingType(MultiPartFormData).
-func (component *button) FormEncodingTypeMultiPartFormData() *button {
-	return component.FormEncodingType(MultiPartFormData)
+// FormEncodingMultipart is FormEncoding(FormEncodingMultipart).
+func (component *button) FormEncodingMultipart() *button {
+	return component.FormEncoding(FormEncodingMultipart)
 }
 
-// FormEncodingTypeTextPlainEncoding is FormEncodingType(TextPlainEncoding).
-func (component *button) FormEncodingTypeTextPlainEncoding() *button {
-	return component.FormEncodingType(TextPlainEncoding)
+// FormEncodingPlainText is FormEncoding(FormEncodingPlainText).
+func (component *button) FormEncodingPlainText() *button {
+	return component.FormEncoding(FormEncodingPlainText)
 }
 
 // FormMethodGet is FormMethod(GetFormMethod).
@@ -909,16 +909,14 @@ func (component *form) AcceptCharsetUTF8() *form {
 	return component.AcceptCharset(CharacterEncodingUTF8)
 }
 
-// EncTypeXWWWFormUrlEncoded is EncType(XWWWFormUrlEncoded).
-func (component *form) EncTypeXWWWFormUrlEncoded() *form {
-	return component.EncType(XWWWFormUrlEncoded)
-}
+// EncodingURLEncoded is Encoding(FormEncodingURLEncoded).
+func (component *form) EncodingURLEncoded() *form { return component.Encoding(FormEncodingURLEncoded) }
 
-// EncTypeMultiPartFormData is EncType(MultiPartFormData).
-func (component *form) EncTypeMultiPartFormData() *form { return component.EncType(MultiPartFormData) }
+// EncodingMultipart is Encoding(FormEncodingMultipart).
+func (component *form) EncodingMultipart() *form { return component.Encoding(FormEncodingMultipart) }
 
-// EncTypeTextPlainEncoding is EncType(TextPlainEncoding).
-func (component *form) EncTypeTextPlainEncoding() *form { return component.EncType(TextPlainEncoding) }
+// EncodingPlainText is Encoding(FormEncodingPlainText).
+func (component *form) EncodingPlainText() *form { return component.Encoding(FormEncodingPlainText) }
 
 // MethodGet is Method(GetFormMethod).
 func (component *form) MethodGet() *form { return component.Method(GetFormMethod) }
@@ -1501,19 +1499,19 @@ func (component *input) AutoCompleteWebAuthentication() *input {
 	return component.AutoComplete(InputAutoCompleteWebAuthentication)
 }
 
-// FormEncTypeXWWWFormUrlEncoded is FormEncType(XWWWFormUrlEncoded).
-func (component *input) FormEncTypeXWWWFormUrlEncoded() *input {
-	return component.FormEncType(XWWWFormUrlEncoded)
+// FormEncodingURLEncoded is FormEncoding(FormEncodingURLEncoded).
+func (component *input) FormEncodingURLEncoded() *input {
+	return component.FormEncoding(FormEncodingURLEncoded)
 }
 
-// FormEncTypeMultiPartFormData is FormEncType(MultiPartFormData).
-func (component *input) FormEncTypeMultiPartFormData() *input {
-	return component.FormEncType(MultiPartFormData)
+// FormEncodingMultipart is FormEncoding(FormEncodingMultipart).
+func (component *input) FormEncodingMultipart() *input {
+	return component.FormEncoding(FormEncodingMultipart)
 }
 
-// FormEncTypeTextPlainEncoding is FormEncType(TextPlainEncoding).
-func (component *input) FormEncTypeTextPlainEncoding() *input {
-	return component.FormEncType(TextPlainEncoding)
+// FormEncodingPlainText is FormEncoding(FormEncodingPlainText).
+func (component *input) FormEncodingPlainText() *input {
+	return component.FormEncoding(FormEncodingPlainText)
 }
 
 // FormMethodGet is FormMethod(GetFormMethod).
