@@ -40,4 +40,6 @@ var (
 	contactsRunCommands string
 	//go:embed snippets/cafe_run.txt
 	cafeRunCommands string
+	//go:embed snippets/booking_run.txt
+	bookingRunCommands string
 )

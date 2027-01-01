@@ -40,6 +40,12 @@ func tutorials() IsComponent {
 			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
 			tutorialCard("Build a multilingual site", "/tutorials/multilingual/", "A café in three languages: typed messages, plurals, numbers in each language's style, and a language switcher."),
 		),
+
+		Subheading("Advanced"),
+		Paragraph("Apps that hold up under many users at once: shared state kept safe, redirects, and pages that update themselves."),
+		Gallery(
+			tutorialCard("Build an event booking site", "/tutorials/booking/", "Seats that count down live, a box office that never oversells, a redirect after booking, and a ticket."),
+		),
 	)
 }
 

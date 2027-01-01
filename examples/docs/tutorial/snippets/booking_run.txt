@@ -1,0 +1,7 @@
+cd examples/tutorials/booking
+
+# serve it on http://localhost:3000
+go run ./cmd/booking
+
+# test the box office with the race detector
+go test -race .
