@@ -68,8 +68,9 @@ func (l *link) Sizes(sizes string) *link {
 	return l
 }
 
-func (l *link) Type(media_type string) *link {
-	l.el.AddAttribute("type", media_type)
+// Type says the kind of file the link points at.
+func (l *link) Type(mediaType MediaType) *link {
+	l.el.AddAttribute("type", string(mediaType))
 	return l
 }
 

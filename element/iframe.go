@@ -10,11 +10,6 @@ type iframe struct {
 	el *HtmlElement
 }
 
-func (i *iframe) Allow(v string) *iframe {
-	i.el.AddAttribute("allow", v)
-	return i
-}
-
 func (i *iframe) AllowFullscreen() *iframe {
 	i.el.AddAttributeBool("allowfullscreen")
 	return i

@@ -31,8 +31,10 @@ func (s *source) SrcSet(sources ...string) *source {
 	return s
 }
 
-func (s *source) Type(mimeType string) *source {
-	s.el.AddAttribute("type", mimeType)
+// Type says the kind of file the source is, so the browser can skip one
+// it cannot play.
+func (s *source) Type(mediaType MediaType) *source {
+	s.el.AddAttribute("type", string(mediaType))
 	return s
 }
 

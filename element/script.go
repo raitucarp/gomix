@@ -61,11 +61,6 @@ func (s *script) Content(content string) *script {
 	return s
 }
 
-func (s *script) Type(scripttype string) *script {
-	s.el.AddAttribute("type", scripttype)
-	return s
-}
-
 func Script() *script {
 	el := &HtmlElement{
 		node: &html.Node{

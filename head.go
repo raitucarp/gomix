@@ -98,14 +98,14 @@ func pageOf(params []any) (*Page, bool) {
 
 // iconMediaType is the media type of an icon file, by its extension, or ""
 // when the extension is not an icon format browsers agree on.
-func iconMediaType(address string) string {
+func iconMediaType(address string) element.MediaType {
 	switch strings.ToLower(path.Ext(strings.SplitN(address, "?", 2)[0])) {
 	case ".svg":
-		return "image/svg+xml"
+		return element.MediaTypeSVG
 	case ".png":
-		return "image/png"
+		return element.MediaTypePNG
 	case ".ico":
-		return "image/x-icon"
+		return element.MediaTypeIcon
 	}
 	return ""
 }

@@ -30,8 +30,9 @@ func (o *object) Name(name string) *object {
 	return o
 }
 
-func (o *object) Type(mediaType string) *object {
-	o.el.AddAttribute("type", mediaType)
+// Type says the kind of file the object shows.
+func (o *object) Type(mediaType MediaType) *object {
+	o.el.AddAttribute("type", string(mediaType))
 	return o
 }
 

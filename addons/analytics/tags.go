@@ -24,7 +24,7 @@ func tagsOf(chosen configuration) []*element.HtmlElement {
 		RespectDoNotTrack: chosen.respectDoNotTrack,
 		DryRun:            chosen.dryRun,
 	})
-	settings := element.Script().Type(settingsScriptType).Content(string(written)).Element()
+	settings := element.Script().TypeJSON().Content(string(written)).Element()
 	settings.AddAttributeBool(settingsAttribute)
 	tags := []*element.HtmlElement{settings}
 	for _, provider := range chosen.providers {

@@ -600,6 +600,90 @@ func (component *anchor) TargetParent() *anchor { return component.Target(Target
 // TargetTop is Target(TargetTop).
 func (component *anchor) TargetTop() *anchor { return component.Target(TargetTop) }
 
+// TypeJSON is Type(MediaTypeJSON).
+func (component *anchor) TypeJSON() *anchor { return component.Type(MediaTypeJSON) }
+
+// TypeProblemJSON is Type(MediaTypeProblemJSON).
+func (component *anchor) TypeProblemJSON() *anchor { return component.Type(MediaTypeProblemJSON) }
+
+// TypeForm is Type(MediaTypeForm).
+func (component *anchor) TypeForm() *anchor { return component.Type(MediaTypeForm) }
+
+// TypeMultipartForm is Type(MediaTypeMultipartForm).
+func (component *anchor) TypeMultipartForm() *anchor { return component.Type(MediaTypeMultipartForm) }
+
+// TypePlainText is Type(MediaTypePlainText).
+func (component *anchor) TypePlainText() *anchor { return component.Type(MediaTypePlainText) }
+
+// TypeHTML is Type(MediaTypeHTML).
+func (component *anchor) TypeHTML() *anchor { return component.Type(MediaTypeHTML) }
+
+// TypeCSS is Type(MediaTypeCSS).
+func (component *anchor) TypeCSS() *anchor { return component.Type(MediaTypeCSS) }
+
+// TypeJavaScript is Type(MediaTypeJavaScript).
+func (component *anchor) TypeJavaScript() *anchor { return component.Type(MediaTypeJavaScript) }
+
+// TypeEventStream is Type(MediaTypeEventStream).
+func (component *anchor) TypeEventStream() *anchor { return component.Type(MediaTypeEventStream) }
+
+// TypeXML is Type(MediaTypeXML).
+func (component *anchor) TypeXML() *anchor { return component.Type(MediaTypeXML) }
+
+// TypePDF is Type(MediaTypePDF).
+func (component *anchor) TypePDF() *anchor { return component.Type(MediaTypePDF) }
+
+// TypeOctetStream is Type(MediaTypeOctetStream).
+func (component *anchor) TypeOctetStream() *anchor { return component.Type(MediaTypeOctetStream) }
+
+// TypePNG is Type(MediaTypePNG).
+func (component *anchor) TypePNG() *anchor { return component.Type(MediaTypePNG) }
+
+// TypeJPEG is Type(MediaTypeJPEG).
+func (component *anchor) TypeJPEG() *anchor { return component.Type(MediaTypeJPEG) }
+
+// TypeWebP is Type(MediaTypeWebP).
+func (component *anchor) TypeWebP() *anchor { return component.Type(MediaTypeWebP) }
+
+// TypeAVIF is Type(MediaTypeAVIF).
+func (component *anchor) TypeAVIF() *anchor { return component.Type(MediaTypeAVIF) }
+
+// TypeGIF is Type(MediaTypeGIF).
+func (component *anchor) TypeGIF() *anchor { return component.Type(MediaTypeGIF) }
+
+// TypeSVG is Type(MediaTypeSVG).
+func (component *anchor) TypeSVG() *anchor { return component.Type(MediaTypeSVG) }
+
+// TypeIcon is Type(MediaTypeIcon).
+func (component *anchor) TypeIcon() *anchor { return component.Type(MediaTypeIcon) }
+
+// TypeWOFF2 is Type(MediaTypeWOFF2).
+func (component *anchor) TypeWOFF2() *anchor { return component.Type(MediaTypeWOFF2) }
+
+// TypeWOFF is Type(MediaTypeWOFF).
+func (component *anchor) TypeWOFF() *anchor { return component.Type(MediaTypeWOFF) }
+
+// TypeMP4 is Type(MediaTypeMP4).
+func (component *anchor) TypeMP4() *anchor { return component.Type(MediaTypeMP4) }
+
+// TypeWebM is Type(MediaTypeWebM).
+func (component *anchor) TypeWebM() *anchor { return component.Type(MediaTypeWebM) }
+
+// TypeMP3 is Type(MediaTypeMP3).
+func (component *anchor) TypeMP3() *anchor { return component.Type(MediaTypeMP3) }
+
+// TypeOgg is Type(MediaTypeOgg).
+func (component *anchor) TypeOgg() *anchor { return component.Type(MediaTypeOgg) }
+
+// TypeRSS is Type(MediaTypeRSS).
+func (component *anchor) TypeRSS() *anchor { return component.Type(MediaTypeRSS) }
+
+// TypeAtom is Type(MediaTypeAtom).
+func (component *anchor) TypeAtom() *anchor { return component.Type(MediaTypeAtom) }
+
+// TypeManifest is Type(MediaTypeManifest).
+func (component *anchor) TypeManifest() *anchor { return component.Type(MediaTypeManifest) }
+
 // ReferrerPolicyNoReferer is ReferrerPolicy(RefererPolicyNoReferer).
 func (component *area) ReferrerPolicyNoReferer() *area {
 	return component.ReferrerPolicy(RefererPolicyNoReferer)
@@ -749,6 +833,30 @@ func (component *button) CommandTogglePopover() *button {
 	return component.Command(CommandTogglePopover)
 }
 
+// FormEncodingTypeXWWWFormUrlEncoded is FormEncodingType(XWWWFormUrlEncoded).
+func (component *button) FormEncodingTypeXWWWFormUrlEncoded() *button {
+	return component.FormEncodingType(XWWWFormUrlEncoded)
+}
+
+// FormEncodingTypeMultiPartFormData is FormEncodingType(MultiPartFormData).
+func (component *button) FormEncodingTypeMultiPartFormData() *button {
+	return component.FormEncodingType(MultiPartFormData)
+}
+
+// FormEncodingTypeTextPlainEncoding is FormEncodingType(TextPlainEncoding).
+func (component *button) FormEncodingTypeTextPlainEncoding() *button {
+	return component.FormEncodingType(TextPlainEncoding)
+}
+
+// FormMethodGet is FormMethod(GetFormMethod).
+func (component *button) FormMethodGet() *button { return component.FormMethod(GetFormMethod) }
+
+// FormMethodPost is FormMethod(PostFormMethod).
+func (component *button) FormMethodPost() *button { return component.FormMethod(PostFormMethod) }
+
+// FormMethodDialog is FormMethod(DialogFormMethod).
+func (component *button) FormMethodDialog() *button { return component.FormMethod(DialogFormMethod) }
+
 // FormTargetTargetBlank is FormTarget(TargetBlank).
 func (component *button) FormTargetTargetBlank() *button { return component.FormTarget(TargetBlank) }
 
@@ -795,6 +903,11 @@ func (component *dialog) ClosedByCloseRequest() *dialog {
 
 // ClosedByNone is ClosedBy(ClosedByNone).
 func (component *dialog) ClosedByNone() *dialog { return component.ClosedBy(ClosedByNone) }
+
+// AcceptCharsetUTF8 is AcceptCharset(CharacterEncodingUTF8).
+func (component *form) AcceptCharsetUTF8() *form {
+	return component.AcceptCharset(CharacterEncodingUTF8)
+}
 
 // EncTypeXWWWFormUrlEncoded is EncType(XWWWFormUrlEncoded).
 func (component *form) EncTypeXWWWFormUrlEncoded() *form {
@@ -857,6 +970,103 @@ func (component *form) TargetParent() *form { return component.Target(FormTarget
 
 // TargetTop is Target(FormTargetTop).
 func (component *form) TargetTop() *form { return component.Target(FormTargetTop) }
+
+// AllowAccelerometer is Allow(PermissionAccelerometer).
+func (component *iframe) AllowAccelerometer() *iframe {
+	return component.Allow(PermissionAccelerometer)
+}
+
+// AllowAutoplay is Allow(PermissionAutoplay).
+func (component *iframe) AllowAutoplay() *iframe { return component.Allow(PermissionAutoplay) }
+
+// AllowBluetooth is Allow(PermissionBluetooth).
+func (component *iframe) AllowBluetooth() *iframe { return component.Allow(PermissionBluetooth) }
+
+// AllowCamera is Allow(PermissionCamera).
+func (component *iframe) AllowCamera() *iframe { return component.Allow(PermissionCamera) }
+
+// AllowClipboardRead is Allow(PermissionClipboardRead).
+func (component *iframe) AllowClipboardRead() *iframe {
+	return component.Allow(PermissionClipboardRead)
+}
+
+// AllowClipboardWrite is Allow(PermissionClipboardWrite).
+func (component *iframe) AllowClipboardWrite() *iframe {
+	return component.Allow(PermissionClipboardWrite)
+}
+
+// AllowDisplayCapture is Allow(PermissionDisplayCapture).
+func (component *iframe) AllowDisplayCapture() *iframe {
+	return component.Allow(PermissionDisplayCapture)
+}
+
+// AllowEncryptedMedia is Allow(PermissionEncryptedMedia).
+func (component *iframe) AllowEncryptedMedia() *iframe {
+	return component.Allow(PermissionEncryptedMedia)
+}
+
+// AllowGamepad is Allow(PermissionGamepad).
+func (component *iframe) AllowGamepad() *iframe { return component.Allow(PermissionGamepad) }
+
+// AllowGeolocation is Allow(PermissionGeolocation).
+func (component *iframe) AllowGeolocation() *iframe { return component.Allow(PermissionGeolocation) }
+
+// AllowGyroscope is Allow(PermissionGyroscope).
+func (component *iframe) AllowGyroscope() *iframe { return component.Allow(PermissionGyroscope) }
+
+// AllowLocalFonts is Allow(PermissionLocalFonts).
+func (component *iframe) AllowLocalFonts() *iframe { return component.Allow(PermissionLocalFonts) }
+
+// AllowMagnetometer is Allow(PermissionMagnetometer).
+func (component *iframe) AllowMagnetometer() *iframe { return component.Allow(PermissionMagnetometer) }
+
+// AllowMicrophone is Allow(PermissionMicrophone).
+func (component *iframe) AllowMicrophone() *iframe { return component.Allow(PermissionMicrophone) }
+
+// AllowMidi is Allow(PermissionMidi).
+func (component *iframe) AllowMidi() *iframe { return component.Allow(PermissionMidi) }
+
+// AllowPayment is Allow(PermissionPayment).
+func (component *iframe) AllowPayment() *iframe { return component.Allow(PermissionPayment) }
+
+// AllowPictureInPicture is Allow(PermissionPictureInPicture).
+func (component *iframe) AllowPictureInPicture() *iframe {
+	return component.Allow(PermissionPictureInPicture)
+}
+
+// AllowPublicKeyCredentials is Allow(PermissionPublicKeyCredentials).
+func (component *iframe) AllowPublicKeyCredentials() *iframe {
+	return component.Allow(PermissionPublicKeyCredentials)
+}
+
+// AllowScreenWakeLock is Allow(PermissionScreenWakeLock).
+func (component *iframe) AllowScreenWakeLock() *iframe {
+	return component.Allow(PermissionScreenWakeLock)
+}
+
+// AllowSerial is Allow(PermissionSerial).
+func (component *iframe) AllowSerial() *iframe { return component.Allow(PermissionSerial) }
+
+// AllowStorageAccess is Allow(PermissionStorageAccess).
+func (component *iframe) AllowStorageAccess() *iframe {
+	return component.Allow(PermissionStorageAccess)
+}
+
+// AllowUsb is Allow(PermissionUsb).
+func (component *iframe) AllowUsb() *iframe { return component.Allow(PermissionUsb) }
+
+// AllowWebShare is Allow(PermissionWebShare).
+func (component *iframe) AllowWebShare() *iframe { return component.Allow(PermissionWebShare) }
+
+// AllowWindowManagement is Allow(PermissionWindowManagement).
+func (component *iframe) AllowWindowManagement() *iframe {
+	return component.Allow(PermissionWindowManagement)
+}
+
+// AllowXrSpatialTracking is Allow(PermissionXrSpatialTracking).
+func (component *iframe) AllowXrSpatialTracking() *iframe {
+	return component.Allow(PermissionXrSpatialTracking)
+}
 
 // LoadingEager is Loading(LoadingEager).
 func (component *iframe) LoadingEager() *iframe { return component.Loading(LoadingEager) }
@@ -1547,6 +1757,93 @@ func (component *link) RelSearch() *link { return component.Rel(RelSearch) }
 // RelStylesheet is Rel(RelStylesheet).
 func (component *link) RelStylesheet() *link { return component.Rel(RelStylesheet) }
 
+// TypeJSON is Type(MediaTypeJSON).
+func (component *link) TypeJSON() *link { return component.Type(MediaTypeJSON) }
+
+// TypeProblemJSON is Type(MediaTypeProblemJSON).
+func (component *link) TypeProblemJSON() *link { return component.Type(MediaTypeProblemJSON) }
+
+// TypeForm is Type(MediaTypeForm).
+func (component *link) TypeForm() *link { return component.Type(MediaTypeForm) }
+
+// TypeMultipartForm is Type(MediaTypeMultipartForm).
+func (component *link) TypeMultipartForm() *link { return component.Type(MediaTypeMultipartForm) }
+
+// TypePlainText is Type(MediaTypePlainText).
+func (component *link) TypePlainText() *link { return component.Type(MediaTypePlainText) }
+
+// TypeHTML is Type(MediaTypeHTML).
+func (component *link) TypeHTML() *link { return component.Type(MediaTypeHTML) }
+
+// TypeCSS is Type(MediaTypeCSS).
+func (component *link) TypeCSS() *link { return component.Type(MediaTypeCSS) }
+
+// TypeJavaScript is Type(MediaTypeJavaScript).
+func (component *link) TypeJavaScript() *link { return component.Type(MediaTypeJavaScript) }
+
+// TypeEventStream is Type(MediaTypeEventStream).
+func (component *link) TypeEventStream() *link { return component.Type(MediaTypeEventStream) }
+
+// TypeXML is Type(MediaTypeXML).
+func (component *link) TypeXML() *link { return component.Type(MediaTypeXML) }
+
+// TypePDF is Type(MediaTypePDF).
+func (component *link) TypePDF() *link { return component.Type(MediaTypePDF) }
+
+// TypeOctetStream is Type(MediaTypeOctetStream).
+func (component *link) TypeOctetStream() *link { return component.Type(MediaTypeOctetStream) }
+
+// TypePNG is Type(MediaTypePNG).
+func (component *link) TypePNG() *link { return component.Type(MediaTypePNG) }
+
+// TypeJPEG is Type(MediaTypeJPEG).
+func (component *link) TypeJPEG() *link { return component.Type(MediaTypeJPEG) }
+
+// TypeWebP is Type(MediaTypeWebP).
+func (component *link) TypeWebP() *link { return component.Type(MediaTypeWebP) }
+
+// TypeAVIF is Type(MediaTypeAVIF).
+func (component *link) TypeAVIF() *link { return component.Type(MediaTypeAVIF) }
+
+// TypeGIF is Type(MediaTypeGIF).
+func (component *link) TypeGIF() *link { return component.Type(MediaTypeGIF) }
+
+// TypeSVG is Type(MediaTypeSVG).
+func (component *link) TypeSVG() *link { return component.Type(MediaTypeSVG) }
+
+// TypeIcon is Type(MediaTypeIcon).
+func (component *link) TypeIcon() *link { return component.Type(MediaTypeIcon) }
+
+// TypeWOFF2 is Type(MediaTypeWOFF2).
+func (component *link) TypeWOFF2() *link { return component.Type(MediaTypeWOFF2) }
+
+// TypeWOFF is Type(MediaTypeWOFF).
+func (component *link) TypeWOFF() *link { return component.Type(MediaTypeWOFF) }
+
+// TypeMP4 is Type(MediaTypeMP4).
+func (component *link) TypeMP4() *link { return component.Type(MediaTypeMP4) }
+
+// TypeWebM is Type(MediaTypeWebM).
+func (component *link) TypeWebM() *link { return component.Type(MediaTypeWebM) }
+
+// TypeMP3 is Type(MediaTypeMP3).
+func (component *link) TypeMP3() *link { return component.Type(MediaTypeMP3) }
+
+// TypeOgg is Type(MediaTypeOgg).
+func (component *link) TypeOgg() *link { return component.Type(MediaTypeOgg) }
+
+// TypeRSS is Type(MediaTypeRSS).
+func (component *link) TypeRSS() *link { return component.Type(MediaTypeRSS) }
+
+// TypeAtom is Type(MediaTypeAtom).
+func (component *link) TypeAtom() *link { return component.Type(MediaTypeAtom) }
+
+// TypeManifest is Type(MediaTypeManifest).
+func (component *link) TypeManifest() *link { return component.Type(MediaTypeManifest) }
+
+// CharSetUTF8 is CharSet(CharacterEncodingUTF8).
+func (component *meta) CharSetUTF8() *meta { return component.CharSet(CharacterEncodingUTF8) }
+
 // HttpEquivContentSecurityPolicy is HttpEquiv(ContentSecurityPolicy).
 func (component *meta) HttpEquivContentSecurityPolicy() *meta {
 	return component.HttpEquiv(ContentSecurityPolicy)
@@ -1653,6 +1950,90 @@ func (component *meta) PropertyImageAlt() *meta { return component.Property(Meta
 // PropertyModified is Property(MetaPropertyModified).
 func (component *meta) PropertyModified() *meta { return component.Property(MetaPropertyModified) }
 
+// TypeJSON is Type(MediaTypeJSON).
+func (component *object) TypeJSON() *object { return component.Type(MediaTypeJSON) }
+
+// TypeProblemJSON is Type(MediaTypeProblemJSON).
+func (component *object) TypeProblemJSON() *object { return component.Type(MediaTypeProblemJSON) }
+
+// TypeForm is Type(MediaTypeForm).
+func (component *object) TypeForm() *object { return component.Type(MediaTypeForm) }
+
+// TypeMultipartForm is Type(MediaTypeMultipartForm).
+func (component *object) TypeMultipartForm() *object { return component.Type(MediaTypeMultipartForm) }
+
+// TypePlainText is Type(MediaTypePlainText).
+func (component *object) TypePlainText() *object { return component.Type(MediaTypePlainText) }
+
+// TypeHTML is Type(MediaTypeHTML).
+func (component *object) TypeHTML() *object { return component.Type(MediaTypeHTML) }
+
+// TypeCSS is Type(MediaTypeCSS).
+func (component *object) TypeCSS() *object { return component.Type(MediaTypeCSS) }
+
+// TypeJavaScript is Type(MediaTypeJavaScript).
+func (component *object) TypeJavaScript() *object { return component.Type(MediaTypeJavaScript) }
+
+// TypeEventStream is Type(MediaTypeEventStream).
+func (component *object) TypeEventStream() *object { return component.Type(MediaTypeEventStream) }
+
+// TypeXML is Type(MediaTypeXML).
+func (component *object) TypeXML() *object { return component.Type(MediaTypeXML) }
+
+// TypePDF is Type(MediaTypePDF).
+func (component *object) TypePDF() *object { return component.Type(MediaTypePDF) }
+
+// TypeOctetStream is Type(MediaTypeOctetStream).
+func (component *object) TypeOctetStream() *object { return component.Type(MediaTypeOctetStream) }
+
+// TypePNG is Type(MediaTypePNG).
+func (component *object) TypePNG() *object { return component.Type(MediaTypePNG) }
+
+// TypeJPEG is Type(MediaTypeJPEG).
+func (component *object) TypeJPEG() *object { return component.Type(MediaTypeJPEG) }
+
+// TypeWebP is Type(MediaTypeWebP).
+func (component *object) TypeWebP() *object { return component.Type(MediaTypeWebP) }
+
+// TypeAVIF is Type(MediaTypeAVIF).
+func (component *object) TypeAVIF() *object { return component.Type(MediaTypeAVIF) }
+
+// TypeGIF is Type(MediaTypeGIF).
+func (component *object) TypeGIF() *object { return component.Type(MediaTypeGIF) }
+
+// TypeSVG is Type(MediaTypeSVG).
+func (component *object) TypeSVG() *object { return component.Type(MediaTypeSVG) }
+
+// TypeIcon is Type(MediaTypeIcon).
+func (component *object) TypeIcon() *object { return component.Type(MediaTypeIcon) }
+
+// TypeWOFF2 is Type(MediaTypeWOFF2).
+func (component *object) TypeWOFF2() *object { return component.Type(MediaTypeWOFF2) }
+
+// TypeWOFF is Type(MediaTypeWOFF).
+func (component *object) TypeWOFF() *object { return component.Type(MediaTypeWOFF) }
+
+// TypeMP4 is Type(MediaTypeMP4).
+func (component *object) TypeMP4() *object { return component.Type(MediaTypeMP4) }
+
+// TypeWebM is Type(MediaTypeWebM).
+func (component *object) TypeWebM() *object { return component.Type(MediaTypeWebM) }
+
+// TypeMP3 is Type(MediaTypeMP3).
+func (component *object) TypeMP3() *object { return component.Type(MediaTypeMP3) }
+
+// TypeOgg is Type(MediaTypeOgg).
+func (component *object) TypeOgg() *object { return component.Type(MediaTypeOgg) }
+
+// TypeRSS is Type(MediaTypeRSS).
+func (component *object) TypeRSS() *object { return component.Type(MediaTypeRSS) }
+
+// TypeAtom is Type(MediaTypeAtom).
+func (component *object) TypeAtom() *object { return component.Type(MediaTypeAtom) }
+
+// TypeManifest is Type(MediaTypeManifest).
+func (component *object) TypeManifest() *object { return component.Type(MediaTypeManifest) }
+
 // TypeNumbers is Type(OrderedListNumbers).
 func (component *ol) TypeNumbers() *ol { return component.Type(OrderedListNumbers) }
 
@@ -1726,13 +2107,27 @@ func (component *script) ReferrerPolicyUnsafeUrl() *script {
 	return component.ReferrerPolicy(RefererPolicyUnsafeUrl)
 }
 
-// TypeOfModule is TypeOf(ScriptTypeModule).
-func (component *script) TypeOfModule() *script { return component.TypeOf(ScriptTypeModule) }
+// TypeModule is Type(ScriptTypeModule).
+func (component *script) TypeModule() *script { return component.Type(ScriptTypeModule) }
 
-// TypeOfStructuredData is TypeOf(ScriptTypeStructuredData).
-func (component *script) TypeOfStructuredData() *script {
-	return component.TypeOf(ScriptTypeStructuredData)
+// TypeImportMap is Type(ScriptTypeImportMap).
+func (component *script) TypeImportMap() *script { return component.Type(ScriptTypeImportMap) }
+
+// TypeSpeculationRules is Type(ScriptTypeSpeculationRules).
+func (component *script) TypeSpeculationRules() *script {
+	return component.Type(ScriptTypeSpeculationRules)
 }
+
+// TypeJSON is Type(ScriptTypeJSON).
+func (component *script) TypeJSON() *script { return component.Type(ScriptTypeJSON) }
+
+// TypeStructuredData is Type(ScriptTypeStructuredData).
+func (component *script) TypeStructuredData() *script {
+	return component.Type(ScriptTypeStructuredData)
+}
+
+// TypeInert is Type(ScriptTypeInert).
+func (component *script) TypeInert() *script { return component.Type(ScriptTypeInert) }
 
 // AutoCompleteOn is AutoComplete(InputAutoCompleteOn).
 func (component *selectEl) AutoCompleteOn() *selectEl {
@@ -2012,6 +2407,148 @@ func (component *selectEl) AutoCompleteTelephoneExtension() *selectEl {
 // AutoCompleteInstantMessagingProtocol is AutoComplete(InputAutoCompleteInstantMessagingProtocol).
 func (component *selectEl) AutoCompleteInstantMessagingProtocol() *selectEl {
 	return component.AutoComplete(InputAutoCompleteInstantMessagingProtocol)
+}
+
+// TypeJSON is Type(MediaTypeJSON).
+func (component *source) TypeJSON() *source { return component.Type(MediaTypeJSON) }
+
+// TypeProblemJSON is Type(MediaTypeProblemJSON).
+func (component *source) TypeProblemJSON() *source { return component.Type(MediaTypeProblemJSON) }
+
+// TypeForm is Type(MediaTypeForm).
+func (component *source) TypeForm() *source { return component.Type(MediaTypeForm) }
+
+// TypeMultipartForm is Type(MediaTypeMultipartForm).
+func (component *source) TypeMultipartForm() *source { return component.Type(MediaTypeMultipartForm) }
+
+// TypePlainText is Type(MediaTypePlainText).
+func (component *source) TypePlainText() *source { return component.Type(MediaTypePlainText) }
+
+// TypeHTML is Type(MediaTypeHTML).
+func (component *source) TypeHTML() *source { return component.Type(MediaTypeHTML) }
+
+// TypeCSS is Type(MediaTypeCSS).
+func (component *source) TypeCSS() *source { return component.Type(MediaTypeCSS) }
+
+// TypeJavaScript is Type(MediaTypeJavaScript).
+func (component *source) TypeJavaScript() *source { return component.Type(MediaTypeJavaScript) }
+
+// TypeEventStream is Type(MediaTypeEventStream).
+func (component *source) TypeEventStream() *source { return component.Type(MediaTypeEventStream) }
+
+// TypeXML is Type(MediaTypeXML).
+func (component *source) TypeXML() *source { return component.Type(MediaTypeXML) }
+
+// TypePDF is Type(MediaTypePDF).
+func (component *source) TypePDF() *source { return component.Type(MediaTypePDF) }
+
+// TypeOctetStream is Type(MediaTypeOctetStream).
+func (component *source) TypeOctetStream() *source { return component.Type(MediaTypeOctetStream) }
+
+// TypePNG is Type(MediaTypePNG).
+func (component *source) TypePNG() *source { return component.Type(MediaTypePNG) }
+
+// TypeJPEG is Type(MediaTypeJPEG).
+func (component *source) TypeJPEG() *source { return component.Type(MediaTypeJPEG) }
+
+// TypeWebP is Type(MediaTypeWebP).
+func (component *source) TypeWebP() *source { return component.Type(MediaTypeWebP) }
+
+// TypeAVIF is Type(MediaTypeAVIF).
+func (component *source) TypeAVIF() *source { return component.Type(MediaTypeAVIF) }
+
+// TypeGIF is Type(MediaTypeGIF).
+func (component *source) TypeGIF() *source { return component.Type(MediaTypeGIF) }
+
+// TypeSVG is Type(MediaTypeSVG).
+func (component *source) TypeSVG() *source { return component.Type(MediaTypeSVG) }
+
+// TypeIcon is Type(MediaTypeIcon).
+func (component *source) TypeIcon() *source { return component.Type(MediaTypeIcon) }
+
+// TypeWOFF2 is Type(MediaTypeWOFF2).
+func (component *source) TypeWOFF2() *source { return component.Type(MediaTypeWOFF2) }
+
+// TypeWOFF is Type(MediaTypeWOFF).
+func (component *source) TypeWOFF() *source { return component.Type(MediaTypeWOFF) }
+
+// TypeMP4 is Type(MediaTypeMP4).
+func (component *source) TypeMP4() *source { return component.Type(MediaTypeMP4) }
+
+// TypeWebM is Type(MediaTypeWebM).
+func (component *source) TypeWebM() *source { return component.Type(MediaTypeWebM) }
+
+// TypeMP3 is Type(MediaTypeMP3).
+func (component *source) TypeMP3() *source { return component.Type(MediaTypeMP3) }
+
+// TypeOgg is Type(MediaTypeOgg).
+func (component *source) TypeOgg() *source { return component.Type(MediaTypeOgg) }
+
+// TypeRSS is Type(MediaTypeRSS).
+func (component *source) TypeRSS() *source { return component.Type(MediaTypeRSS) }
+
+// TypeAtom is Type(MediaTypeAtom).
+func (component *source) TypeAtom() *source { return component.Type(MediaTypeAtom) }
+
+// TypeManifest is Type(MediaTypeManifest).
+func (component *source) TypeManifest() *source { return component.Type(MediaTypeManifest) }
+
+// AspectRatioFitMeet is AspectRatioFit(AspectRatioFitMeet).
+func (component *svg) AspectRatioFitMeet() *svg { return component.AspectRatioFit(AspectRatioFitMeet) }
+
+// AspectRatioFitSlice is AspectRatioFit(AspectRatioFitSlice).
+func (component *svg) AspectRatioFitSlice() *svg {
+	return component.AspectRatioFit(AspectRatioFitSlice)
+}
+
+// PreserveAspectRatioNone is PreserveAspectRatio(AspectRatioAlignmentNone).
+func (component *svg) PreserveAspectRatioNone() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentNone)
+}
+
+// PreserveAspectRatioXMinYMin is PreserveAspectRatio(AspectRatioAlignmentXMinYMin).
+func (component *svg) PreserveAspectRatioXMinYMin() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMinYMin)
+}
+
+// PreserveAspectRatioXMidYMin is PreserveAspectRatio(AspectRatioAlignmentXMidYMin).
+func (component *svg) PreserveAspectRatioXMidYMin() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMidYMin)
+}
+
+// PreserveAspectRatioXMaxYMin is PreserveAspectRatio(AspectRatioAlignmentXMaxYMin).
+func (component *svg) PreserveAspectRatioXMaxYMin() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMaxYMin)
+}
+
+// PreserveAspectRatioXMinYMid is PreserveAspectRatio(AspectRatioAlignmentXMinYMid).
+func (component *svg) PreserveAspectRatioXMinYMid() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMinYMid)
+}
+
+// PreserveAspectRatioXMidYMid is PreserveAspectRatio(AspectRatioAlignmentXMidYMid).
+func (component *svg) PreserveAspectRatioXMidYMid() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMidYMid)
+}
+
+// PreserveAspectRatioXMaxYMid is PreserveAspectRatio(AspectRatioAlignmentXMaxYMid).
+func (component *svg) PreserveAspectRatioXMaxYMid() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMaxYMid)
+}
+
+// PreserveAspectRatioXMinYMax is PreserveAspectRatio(AspectRatioAlignmentXMinYMax).
+func (component *svg) PreserveAspectRatioXMinYMax() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMinYMax)
+}
+
+// PreserveAspectRatioXMidYMax is PreserveAspectRatio(AspectRatioAlignmentXMidYMax).
+func (component *svg) PreserveAspectRatioXMidYMax() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMidYMax)
+}
+
+// PreserveAspectRatioXMaxYMax is PreserveAspectRatio(AspectRatioAlignmentXMaxYMax).
+func (component *svg) PreserveAspectRatioXMaxYMax() *svg {
+	return component.PreserveAspectRatio(AspectRatioAlignmentXMaxYMax)
 }
 
 // ShadowRootModeOpen is ShadowRootMode(ShadowRootOpen).

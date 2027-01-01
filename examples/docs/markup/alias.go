@@ -32,6 +32,7 @@ type (
 )
 
 const (
+	MediaTypeJSON                  = gomix.MediaTypeJSON
 	TokenEdge                      = ui.TokenEdge
 	TokenEdgeFaint                 = ui.TokenEdgeFaint
 	TokenHalo                      = ui.TokenHalo
@@ -58,10 +59,13 @@ const (
 	AriaRoleAlert                  = element.AriaRoleAlert
 	AriaSortingAscending           = element.AriaSortingAscending
 	AsFont                         = element.AsFont
+	AspectRatioAlignmentNone       = element.AspectRatioAlignmentNone
+	AspectRatioFitMeet             = element.AspectRatioFitMeet
 	AudioPreloadAuto               = element.AudioPreloadAuto
 	AudioPreloadNone               = element.AudioPreloadNone
 	AutoCapitalizeNone             = element.AutoCapitalizeNone
 	ButtonInputType                = element.ButtonInputType
+	CharacterEncodingUTF8          = element.CharacterEncodingUTF8
 	CheckboxInputType              = element.CheckboxInputType
 	ClosedByAny                    = element.ClosedByAny
 	CommandClose                   = element.CommandClose
@@ -103,6 +107,7 @@ const (
 	NumberInputType                = element.NumberInputType
 	OrderedListNumbers             = element.OrderedListNumbers
 	OrderedListUpperRoman          = element.OrderedListUpperRoman
+	PermissionAccelerometer        = element.PermissionAccelerometer
 	PopoverTargetActionHide        = element.PopoverTargetActionHide
 	PostFormMethod                 = element.PostFormMethod
 	RadioInputType                 = element.RadioInputType

@@ -7,8 +7,10 @@ type meta struct {
 }
 
 func (m *meta) InsideHead() {}
-func (m *meta) CharSet(charset string) *meta {
-	m.el.AddAttribute("charset", charset)
+
+// CharSet says how the page's text is encoded: CharSetUTF8().
+func (m *meta) CharSet(encoding CharacterEncoding) *meta {
+	m.el.AddAttribute("charset", string(encoding))
 	return m
 }
 

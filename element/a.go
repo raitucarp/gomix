@@ -86,8 +86,10 @@ func (a *anchor) Target(target AnchorTarget) *anchor {
 	a.el.AddAttribute("target", string(target))
 	return a
 }
-func (a *anchor) Type(mediatype string) *anchor {
-	a.el.AddAttribute("type", mediatype)
+
+// Type says the kind of file the link leads to.
+func (a *anchor) Type(mediaType MediaType) *anchor {
+	a.el.AddAttribute("type", string(mediaType))
 	return a
 }
 

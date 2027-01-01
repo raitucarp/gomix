@@ -38,7 +38,7 @@ func Feed(settings FeedSettings) AppParam {
 				return app.feed(settings)
 			}})
 			app.web.headElements = append(app.web.headElements,
-				element.Link().Rel(element.RelAlternate).Type(mediaTypeAtomFeed).Title(settings.Title).Href(string(settings.Address)))
+				element.Link().Rel(element.RelAlternate).TypeAtom().Title(settings.Title).Href(string(settings.Address)))
 		}
 	}
 }

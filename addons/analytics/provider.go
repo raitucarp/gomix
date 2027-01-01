@@ -31,7 +31,7 @@ const (
 // provider's script, if it has one; options are written as JSON when
 // there are any.
 func inertTag(kind providerKind, source string, options any, afterConsent bool) *element.HtmlElement {
-	tag := element.Script().Type(inertScriptType).Element()
+	tag := element.Script().TypeInert().Element()
 	tag.AddAttribute(providerAttribute, string(kind))
 	if source != "" {
 		tag.AddAttribute(sourceAttribute, source)

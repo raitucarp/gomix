@@ -37,13 +37,17 @@ func (b *button) Form(identifier ElementIdentifier) *button {
 	return b
 }
 
-func (b *button) FormEncodingType(formenc string) *button {
-	b.el.AddAttribute("formenctype", formenc)
+// FormEncodingType says how the form's fields are encoded when this
+// button sends it, in place of the form's own.
+func (b *button) FormEncodingType(encoding EncType) *button {
+	b.el.AddAttribute("formenctype", string(encoding))
 	return b
 }
 
-func (b *button) FormMethod(method string) *button {
-	b.el.AddAttribute("formmethod", method)
+// FormMethod says how this button sends the form, in place of the form's
+// own method.
+func (b *button) FormMethod(method FormMethod) *button {
+	b.el.AddAttribute("formmethod", string(method))
 	return b
 }
 

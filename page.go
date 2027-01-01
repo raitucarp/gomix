@@ -264,7 +264,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	translate(theLayout.Element().GetNode(), language, page.languages, page.addressLanguages)
 
 	head := []element.IsHeadElement{
-		element.Meta().CharSet("UTF-8"),
+		element.Meta().CharSetUTF8(),
 		element.Meta().Name(element.MetaNameViewport).Content("width=device-width, initial-scale=1.0"),
 		element.Title(
 			fasttemplate.New(page.title, "{", "}").ExecuteString(page.params),
