@@ -110,5 +110,14 @@
   "MessageSent": "Wysłano",
   "MessageDelivered": "Dostarczono",
   "MessageRead": "Przeczytano",
-  "MessageFailed": "Nie wysłano"
+  "MessageFailed": "Nie wysłano",
+  "ApiReferenceParameters": "Parametry",
+  "ApiReferenceRequestBody": "Treść żądania",
+  "ApiReferenceResponses": "Odpowiedzi",
+  "ApiReferenceSchemas": "Schematy",
+  "ApiReferenceRequired": "wymagane",
+  "ApiReferenceDeprecated": "Przestarzałe",
+  "ApiReferenceOperations": "Operacje",
+  "ApiReferenceListOf": "lista {item}",
+  "ApiReferenceVersion": "Wersja {version}"
 }

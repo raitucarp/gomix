@@ -1,0 +1,22 @@
+func staffOnly(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+		if !isStaff(request) {
+			Forbidden("Only staff may do this.").ServeHTTP(writer, request)
+			return
+		}
+		next.ServeHTTP(writer, request)
+	})
+}
+
+RestAPI(
+	UseMiddleware(logRequests),
+	GroupTags("Books"),
+	Get(ShelfRoute, listBooks),
+	Get(BookRoute, showBook),
+	OperationGroup(
+		UseMiddleware(staffOnly),
+		GroupTags("Staff"),
+		Post(ShelfRoute, addBook),
+		Delete(BookRoute, removeBook),
+	),
+)

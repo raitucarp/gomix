@@ -1,10 +1,22 @@
 package gomix
 
-import "net/http"
+import (
+	"net/http"
 
-// restAPI is what RestAPI declares: the operations of the app's API.
+	"github.com/raitucarp/gomix/openapi"
+)
+
+// restAPI is what RestAPI declares: the operations of the app's API, and
+// what is said of it.
 type restAPI struct {
 	operations []operation
+	// group is what the group being declared names for its operations.
+	group restGroup
+	// formats are the formats the API reads and writes bodies in; see
+	// BodyFormats.
+	formats []BodyFormat
+	// info names the API in its document; see APITitle.
+	info openapi.Info
 }
 
 // RestAPI declares the app's API, a peer of Web: each operation a method at
@@ -25,12 +37,7 @@ type restAPI struct {
 func RestAPI(operations ...AppParam) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return AppScope, func(params ...any) {
-			for _, operation := range operations {
-				scope, declare := operation(app)
-				if scope == RestScope {
-					declare()
-				}
-			}
+			app.rest.declareGroup(app, operations)
 		}
 	}
 }

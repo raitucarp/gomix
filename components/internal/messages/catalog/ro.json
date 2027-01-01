@@ -107,5 +107,14 @@
   "MessageSent": "Trimis",
   "MessageDelivered": "Livrat",
   "MessageRead": "Citit",
-  "MessageFailed": "Netrimis"
+  "MessageFailed": "Netrimis",
+  "ApiReferenceParameters": "Parametri",
+  "ApiReferenceRequestBody": "Corpul cererii",
+  "ApiReferenceResponses": "Răspunsuri",
+  "ApiReferenceSchemas": "Scheme",
+  "ApiReferenceRequired": "obligatoriu",
+  "ApiReferenceDeprecated": "Învechit",
+  "ApiReferenceOperations": "Operații",
+  "ApiReferenceListOf": "listă de {item}",
+  "ApiReferenceVersion": "Versiunea {version}"
 }

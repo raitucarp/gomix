@@ -104,5 +104,14 @@
   "MessageSent": "Στάλθηκε",
   "MessageDelivered": "Παραδόθηκε",
   "MessageRead": "Διαβάστηκε",
-  "MessageFailed": "Δεν στάλθηκε"
+  "MessageFailed": "Δεν στάλθηκε",
+  "ApiReferenceParameters": "Παράμετροι",
+  "ApiReferenceRequestBody": "Σώμα αιτήματος",
+  "ApiReferenceResponses": "Αποκρίσεις",
+  "ApiReferenceSchemas": "Σχήματα",
+  "ApiReferenceRequired": "απαιτείται",
+  "ApiReferenceDeprecated": "Καταργημένο",
+  "ApiReferenceOperations": "Λειτουργίες",
+  "ApiReferenceListOf": "λίστα από {item}",
+  "ApiReferenceVersion": "Έκδοση {version}"
 }

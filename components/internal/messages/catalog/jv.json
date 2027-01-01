@@ -101,5 +101,14 @@
   "MessageSent": "Wis dikirim",
   "MessageDelivered": "Wis tekan",
   "MessageRead": "Wis diwaca",
-  "MessageFailed": "Ora kekirim"
+  "MessageFailed": "Ora kekirim",
+  "ApiReferenceParameters": "Paramèter",
+  "ApiReferenceRequestBody": "Isi panyuwunan",
+  "ApiReferenceResponses": "Wangsulan",
+  "ApiReferenceSchemas": "Skéma",
+  "ApiReferenceRequired": "wajib",
+  "ApiReferenceDeprecated": "Ora dianggo manèh",
+  "ApiReferenceOperations": "Operasi",
+  "ApiReferenceListOf": "dhaptar {item}",
+  "ApiReferenceVersion": "Vèrsi {version}"
 }

@@ -21,4 +21,12 @@ var (
 	restAPITestSnippet string
 	//go:embed snippets/rest_api_server.txt
 	restAPIServerSnippet string
+	//go:embed snippets/rest_api_group.txt
+	restAPIGroupSnippet string
+	//go:embed snippets/rest_api_formats.txt
+	restAPIFormatsSnippet string
+	//go:embed snippets/rest_api_options.txt
+	restAPIOptionsSnippet string
+	//go:embed snippets/rest_api_openapi.txt
+	restAPIOpenAPISnippet string
 )

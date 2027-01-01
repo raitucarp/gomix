@@ -104,5 +104,14 @@
   "MessageSent": "పంపబడింది",
   "MessageDelivered": "చేరింది",
   "MessageRead": "చదవబడింది",
-  "MessageFailed": "పంపబడలేదు"
+  "MessageFailed": "పంపబడలేదు",
+  "ApiReferenceParameters": "పారామితులు",
+  "ApiReferenceRequestBody": "అభ్యర్థన విషయం",
+  "ApiReferenceResponses": "ప్రతిస్పందనలు",
+  "ApiReferenceSchemas": "స్కీమాలు",
+  "ApiReferenceRequired": "తప్పనిసరి",
+  "ApiReferenceDeprecated": "నిలిపివేయబడింది",
+  "ApiReferenceOperations": "ఆపరేషన్లు",
+  "ApiReferenceListOf": "{item} జాబితా",
+  "ApiReferenceVersion": "వెర్షన్ {version}"
 }

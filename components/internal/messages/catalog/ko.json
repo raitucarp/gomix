@@ -101,5 +101,14 @@
   "MessageSent": "보냄",
   "MessageDelivered": "전달됨",
   "MessageRead": "읽음",
-  "MessageFailed": "보내지 못함"
+  "MessageFailed": "보내지 못함",
+  "ApiReferenceParameters": "매개변수",
+  "ApiReferenceRequestBody": "요청 본문",
+  "ApiReferenceResponses": "응답",
+  "ApiReferenceSchemas": "스키마",
+  "ApiReferenceRequired": "필수",
+  "ApiReferenceDeprecated": "사용 중단됨",
+  "ApiReferenceOperations": "작업",
+  "ApiReferenceListOf": "{item} 목록",
+  "ApiReferenceVersion": "버전 {version}"
 }

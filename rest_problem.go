@@ -115,6 +115,14 @@ func problemOf(err error) *Problem {
 	return NewProblem(StatusInternalServerError, "")
 }
 
+// ServeHTTP answers the request with the problem, so middleware can turn
+// a request down with one:
+//
+//	Unauthorized("Sign in first.").ServeHTTP(writer, request)
+func (problem *Problem) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
+	problem.write(writer)
+}
+
 // write sends the problem as the response, in JSON.
 func (problem *Problem) write(writer http.ResponseWriter) {
 	body, err := json.Marshal(problem)

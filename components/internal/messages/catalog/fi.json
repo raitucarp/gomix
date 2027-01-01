@@ -104,5 +104,14 @@
   "MessageSent": "Lähetetty",
   "MessageDelivered": "Toimitettu",
   "MessageRead": "Luettu",
-  "MessageFailed": "Ei lähetetty"
+  "MessageFailed": "Ei lähetetty",
+  "ApiReferenceParameters": "Parametrit",
+  "ApiReferenceRequestBody": "Pyynnön runko",
+  "ApiReferenceResponses": "Vastaukset",
+  "ApiReferenceSchemas": "Skeemat",
+  "ApiReferenceRequired": "pakollinen",
+  "ApiReferenceDeprecated": "Vanhentunut",
+  "ApiReferenceOperations": "Toiminnot",
+  "ApiReferenceListOf": "luettelo: {item}",
+  "ApiReferenceVersion": "Versio {version}"
 }

@@ -1,0 +1,9 @@
+Post(ShelfRoute, addBook,
+	OperationSummary("Add a book"),
+	OperationDescription("Adds a book to the shelf and answers where it is."),
+	OperationAnswers(StatusCreated),
+	OperationProblems(StatusConflict),
+	OperationTags("Catalogue"),
+)
+
+Get(OldShelfRoute, listBooks, OperationID("listBooksOld"), OperationDeprecated())

@@ -104,5 +104,14 @@
   "MessageSent": "بھیج دیا گیا",
   "MessageDelivered": "پہنچ گیا",
   "MessageRead": "پڑھ لیا گیا",
-  "MessageFailed": "نہیں بھیجا گیا"
+  "MessageFailed": "نہیں بھیجا گیا",
+  "ApiReferenceParameters": "پیرامیٹرز",
+  "ApiReferenceRequestBody": "درخواست کا متن",
+  "ApiReferenceResponses": "جوابات",
+  "ApiReferenceSchemas": "اسکیمے",
+  "ApiReferenceRequired": "لازمی",
+  "ApiReferenceDeprecated": "متروک",
+  "ApiReferenceOperations": "آپریشنز",
+  "ApiReferenceListOf": "{item} کی فہرست",
+  "ApiReferenceVersion": "ورژن {version}"
 }

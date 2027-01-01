@@ -101,5 +101,14 @@
   "MessageSent": "已发送",
   "MessageDelivered": "已送达",
   "MessageRead": "已读",
-  "MessageFailed": "发送失败"
+  "MessageFailed": "发送失败",
+  "ApiReferenceParameters": "参数",
+  "ApiReferenceRequestBody": "请求正文",
+  "ApiReferenceResponses": "响应",
+  "ApiReferenceSchemas": "模式",
+  "ApiReferenceRequired": "必填",
+  "ApiReferenceDeprecated": "已弃用",
+  "ApiReferenceOperations": "操作",
+  "ApiReferenceListOf": "{item} 列表",
+  "ApiReferenceVersion": "版本 {version}"
 }

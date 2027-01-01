@@ -104,5 +104,14 @@
   "MessageSent": "Imetumwa",
   "MessageDelivered": "Imefika",
   "MessageRead": "Imesomwa",
-  "MessageFailed": "Haijatumwa"
+  "MessageFailed": "Haijatumwa",
+  "ApiReferenceParameters": "Vigezo",
+  "ApiReferenceRequestBody": "Kiini cha ombi",
+  "ApiReferenceResponses": "Majibu",
+  "ApiReferenceSchemas": "Miundo",
+  "ApiReferenceRequired": "inahitajika",
+  "ApiReferenceDeprecated": "Imeachwa",
+  "ApiReferenceOperations": "Shughuli",
+  "ApiReferenceListOf": "orodha ya {item}",
+  "ApiReferenceVersion": "Toleo {version}"
 }

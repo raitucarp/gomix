@@ -104,5 +104,14 @@
   "MessageSent": "Gönderildi",
   "MessageDelivered": "İletildi",
   "MessageRead": "Okundu",
-  "MessageFailed": "Gönderilemedi"
+  "MessageFailed": "Gönderilemedi",
+  "ApiReferenceParameters": "Parametreler",
+  "ApiReferenceRequestBody": "İstek gövdesi",
+  "ApiReferenceResponses": "Yanıtlar",
+  "ApiReferenceSchemas": "Şemalar",
+  "ApiReferenceRequired": "zorunlu",
+  "ApiReferenceDeprecated": "Kullanımdan kaldırıldı",
+  "ApiReferenceOperations": "İşlemler",
+  "ApiReferenceListOf": "{item} listesi",
+  "ApiReferenceVersion": "Sürüm {version}"
 }

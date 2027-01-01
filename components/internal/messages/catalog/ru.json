@@ -110,5 +110,14 @@
   "MessageSent": "Отправлено",
   "MessageDelivered": "Доставлено",
   "MessageRead": "Прочитано",
-  "MessageFailed": "Не отправлено"
+  "MessageFailed": "Не отправлено",
+  "ApiReferenceParameters": "Параметры",
+  "ApiReferenceRequestBody": "Тело запроса",
+  "ApiReferenceResponses": "Ответы",
+  "ApiReferenceSchemas": "Схемы",
+  "ApiReferenceRequired": "обязательно",
+  "ApiReferenceDeprecated": "Устарело",
+  "ApiReferenceOperations": "Операции",
+  "ApiReferenceListOf": "список {item}",
+  "ApiReferenceVersion": "Версия {version}"
 }

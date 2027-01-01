@@ -104,5 +104,14 @@
   "MessageSent": "Elküldve",
   "MessageDelivered": "Kézbesítve",
   "MessageRead": "Elolvasva",
-  "MessageFailed": "Nincs elküldve"
+  "MessageFailed": "Nincs elküldve",
+  "ApiReferenceParameters": "Paraméterek",
+  "ApiReferenceRequestBody": "Kérés törzse",
+  "ApiReferenceResponses": "Válaszok",
+  "ApiReferenceSchemas": "Sémák",
+  "ApiReferenceRequired": "kötelező",
+  "ApiReferenceDeprecated": "Elavult",
+  "ApiReferenceOperations": "Műveletek",
+  "ApiReferenceListOf": "{item} listája",
+  "ApiReferenceVersion": "{version}. verzió"
 }
