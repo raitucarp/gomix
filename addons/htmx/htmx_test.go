@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix"
 	"github.com/raitucarp/gomix/element"
 )
 
@@ -78,6 +79,11 @@ func TestAttributes(t *testing.T) {
 			builder.Extensions("preload").ConnectSocket("/ws").Extensions(ExtensionWebSocket)
 		}, "hx-ext", "preload,ws"},
 		{"connect socket", func(builder *htmx) { builder.ConnectSocket("/ws/rooms/1") }, "ws-connect", "/ws/rooms/1"},
+		{"connect event stream", func(builder *htmx) { builder.ConnectEventStream("/events/1") }, "sse-connect", "/events/1"},
+		{"connect event stream turns it on", func(builder *htmx) { builder.ConnectEventStream("/events/1") }, "hx-ext", "sse"},
+		{"close on server event", func(builder *htmx) { builder.ConnectEventStream("/events/1", "done") }, "sse-close", "done"},
+		{"swap on server event", func(builder *htmx) { builder.SwapOnServerEvent(gomix.ServerMessage, "price") }, "sse-swap", "message,price"},
+		{"trigger on server event", func(builder *htmx) { builder.Trigger(ServerEventOf("price")) }, "hx-trigger", "sse:price"},
 		{"swap out of band with", func(builder *htmx) { builder.SwapOutOfBand(SwapBeforeEnd) }, "hx-swap-oob", "beforeend"},
 		{"swap out of band into", func(builder *htmx) { builder.SwapOutOfBandInto(SwapAfterBegin, "#messages") }, "hx-swap-oob", "afterbegin:#messages"},
 		{"inherit", func(builder *htmx) { builder.Inherit("hx-target", "hx-swap") }, "hx-inherit", "hx-target hx-swap"},

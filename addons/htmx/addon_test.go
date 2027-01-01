@@ -39,7 +39,7 @@ func TestExtensionAddonLoadsEachExtensionAfterHtmx(t *testing.T) {
 		gomix.Static(directory),
 		gomix.Web(
 			gomix.WebAddons(
-				htmx.ExtensionAddon(htmx.ExtensionWebSocket, "json-enc"),
+				htmx.ExtensionAddon(htmx.ExtensionWebSocket, "json-enc", htmx.ExtensionServerSentEvents),
 				htmx.ExtensionAddon(htmx.ExtensionWebSocket),
 			),
 			gomix.PageAt("/", gomix.PageComponent(func(page *gomix.Page) components.IsComponent {
@@ -55,6 +55,7 @@ func TestExtensionAddonLoadsEachExtensionAfterHtmx(t *testing.T) {
 		"https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js",
 		"https://cdn.jsdelivr.net/npm/htmx-ext-ws@2.0.4/dist/ws.min.js",
 		"https://cdn.jsdelivr.net/npm/htmx-ext-json-enc@2/dist/json-enc.min.js",
+		"https://cdn.jsdelivr.net/npm/htmx-ext-sse@2.2.4/dist/sse.min.js",
 	}
 	previous := -1
 	for _, script := range scripts {
