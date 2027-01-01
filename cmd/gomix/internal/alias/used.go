@@ -9,21 +9,21 @@ import (
 	"strings"
 )
 
-// usedNames returns the identifiers the target package's own files refer to,
-// tests in the package included, so the alias file can hold only those. The
-// files are parsed, not type-checked: a name the package starts using is
-// found while the code still fails to build for want of its alias.
+// usedNames returns the package-level names the target package's own files
+// refer to, tests in the package included, so the alias file can hold only
+// those. The files are parsed, not type-checked: a name the package starts
+// using is found while the code still fails to build for want of its alias.
 //
-// A selected name (value.Field, value.Method()) is a member, not a package
-// name, so it never counts; neither do the names of struct fields,
-// parameters and methods the package declares.
-func usedNames(dir, output, packageName string) (map[string]bool, error) {
+// Only names no block of the code declares count; see freeNames. The aliased
+// lookup finds the types the alias file can name, so a keyed literal of an
+// aliased struct type is known to hold field names; nil knows no types.
+func usedNames(dir, output, packageName string, aliased typeLookup) (map[string]bool, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err
 	}
-	used := map[string]bool{}
 	fileSet := token.NewFileSet()
+	var files []*ast.File
 	for _, entry := range entries {
 		name := entry.Name()
 		if entry.IsDir() || !strings.HasSuffix(name, ".go") || name == output {
@@ -36,42 +36,31 @@ func usedNames(dir, output, packageName string) (map[string]bool, error) {
 		if file.Name.Name != packageName {
 			continue // an external test package cannot see the aliases
 		}
-		ast.Inspect(file, func(node ast.Node) bool {
-			return collect(node, used)
-		})
+		files = append(files, file)
 	}
-	return used, nil
+	walker := &freeNames{used: map[string]bool{}, packageTypes: packageTypes(files), aliased: aliased}
+	for _, file := range files {
+		walker.file(file)
+	}
+	return walker.used, nil
 }
 
-// collect records an identifier and tells ast.Inspect whether to go on below
-// the node, walking only the parts of members and declarations that can name
-// an alias: the operand of a selector, the type of a field, and the receiver,
-// signature and body of a function.
-func collect(node ast.Node, used map[string]bool) bool {
-	walk := func(part ast.Node) {
-		ast.Inspect(part, func(inner ast.Node) bool { return collect(inner, used) })
+// packageTypes returns the type expression of each type declared at the
+// package level of the files.
+func packageTypes(files []*ast.File) map[string]ast.Expr {
+	types := map[string]ast.Expr{}
+	for _, file := range files {
+		for _, declaration := range file.Decls {
+			general, isGeneral := declaration.(*ast.GenDecl)
+			if !isGeneral || general.Tok != token.TYPE {
+				continue
+			}
+			for _, specification := range general.Specs {
+				if typeSpecification, isType := specification.(*ast.TypeSpec); isType {
+					types[typeSpecification.Name.Name] = typeSpecification.Type
+				}
+			}
+		}
 	}
-	switch node := node.(type) {
-	case *ast.Ident:
-		used[node.Name] = true
-		return false
-	case *ast.SelectorExpr:
-		walk(node.X)
-		return false
-	case *ast.Field:
-		if node.Type != nil {
-			walk(node.Type)
-		}
-		return false
-	case *ast.FuncDecl:
-		if node.Recv != nil {
-			walk(node.Recv)
-		}
-		walk(node.Type)
-		if node.Body != nil {
-			walk(node.Body)
-		}
-		return false
-	}
-	return true
+	return types
 }
