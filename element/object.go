@@ -15,8 +15,8 @@ func (o *object) Data(url string) *object {
 	return o
 }
 
-func (o *object) Form(formId string) *object {
-	o.el.AddAttribute("form", formId)
+func (o *object) Form(identifier ElementIdentifier) *object {
+	o.el.AddAttribute("form", string(identifier))
 	return o
 }
 
@@ -30,8 +30,9 @@ func (o *object) Name(name string) *object {
 	return o
 }
 
-func (o *object) Type(mediaType string) *object {
-	o.el.AddAttribute("type", mediaType)
+// Type says the kind of file the object shows.
+func (o *object) Type(mediaType MediaType) *object {
+	o.el.AddAttribute("type", string(mediaType))
 	return o
 }
 

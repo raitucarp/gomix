@@ -73,8 +73,8 @@ func (card *RootComponent) HideIndicator() *RootComponent {
 }
 
 // Id sets the id of the card's checkbox input.
-func (card *RootComponent) Id(identifier string) *RootComponent {
-	card.input.AddAttribute("id", identifier)
+func (card *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	card.input.AddAttribute("id", string(identifier))
 	return card
 }
 
@@ -102,7 +102,7 @@ func (card *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the card as wrong: its border turns red and assistive
 // technology announces it.
 func (card *RootComponent) Invalid() *RootComponent {
-	card.input.Aria("invalid", "true")
+	card.input.AriaInvalid(true)
 	card.element.AddAttributeBool("data-invalid")
 	return card
 }

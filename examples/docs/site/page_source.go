@@ -18,7 +18,7 @@ func pageSource(sourceFile string) IsComponent {
 	loading := P(Translation(SiteMessages.LoadingTheCode())).Element().Style(pageSourceLoadingStyle...)
 	Htmx(loading).Get(codeAddress(sourceFile)).TriggerWith(HtmxOn(HtmxIntersect).Once()).SwapOuterHTML()
 	trigger := DrawerTrigger(Icon(LuCodeXml()), Span(Translation(SiteMessages.Code())).Element().Style(pageSourceLabelStyle...))
-	trigger.Element().AriaTranslation("label", SiteMessages.ShowThePageCode())
+	trigger.Element().AriaLabelTranslation(SiteMessages.ShowThePageCode())
 	trigger.Element().Style(pageSourceTriggerStyle...)
 	return Drawer("page-source",
 		trigger,
@@ -54,7 +54,7 @@ func pageCode(sourceFile string) IsComponent {
 		triggers = append(triggers, TabsTrigger(value, Text(fileName(file))))
 		panels = append(panels, TabsContent(value, CodeFile(file, sourceFiles[file])))
 	}
-	return Tabs(TabsList(triggers...), panels...).ID("page-source-files").VariantLine().SizeSm()
+	return Tabs(TabsList(triggers...), panels...).Id("page-source-files").VariantLine().SizeSm()
 }
 
 // pageFragments are the parts of pages that htmx loads later: the search's

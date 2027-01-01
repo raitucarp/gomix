@@ -1,7 +1,6 @@
 package addon
 
 import (
-	"strconv"
 	"time"
 )
 
@@ -9,7 +8,7 @@ func hyperscriptMenu() IsComponent {
 	menu := Card(CardBody(Stack(Span(Text("Timetables")), Span(Text("Fares")), Span(Text("Ferries"))).Gap(2))).VariantOutline()
 	menu.Element().Hidden()
 	toggle := Button(Text("Menu"), Icon(LuChevronDown())).VariantOutline()
-	toggle.Element().Aria("expanded", "false")
+	toggle.Element().AriaExpanded(false)
 	HyperScript(toggle).On(HyperScriptEventClick,
 		HyperScriptToggle(HyperScriptAttribute(HyperScriptAttributeHidden)).On(HyperScriptElement(menu)),
 		HyperScriptSet(HyperScriptAttribute(HyperScriptAttributeAriaExpanded), HyperScriptNot(HyperScriptElement(menu).Property(HyperScriptPropertyHidden))),
@@ -25,7 +24,7 @@ func hyperscriptMenu() IsComponent {
 func hyperscriptSearch() IsComponent {
 	searches := HyperScriptDomVariable()
 	query := Input()
-	query.Element().Aria("label", "Search the timetable")
+	query.Element().AriaLabel("Search the timetable")
 	searched := Strong(Text("nothing yet"))
 	sent := Badge(Text("0"))
 	HyperScript(query).On(HyperScriptListen(HyperScriptEventInput).Debounced(400*time.Millisecond),
@@ -49,18 +48,18 @@ func hyperscriptTabs() IsComponent {
 		{"Evening", "The last ferry leaves at eleven."},
 	}
 	tabPanel := HyperScriptNewClass()
-	tabs := Div().Element().Role("tablist").Style(CssFlex(), Gap(2))
+	tabs := Div().Element().RoleTabList().Style(CssFlex(), Gap(2))
 	panels := Div().Element()
 	for index, period := range times {
 		panel := Card(CardBody(Text(period.text))).VariantOutline()
 		panel.Element().Class(tabPanel.Name())
-		panel.Element().Role("tabpanel")
+		panel.Element().RoleTabPanel()
 		if index > 0 {
 			panel.Element().Hidden()
 		}
 		tab := Button(Text(period.name)).VariantGhost()
-		tab.Element().Role("tab")
-		tab.Element().Aria("selected", strconv.FormatBool(index == 0))
+		tab.Element().RoleTab()
+		tab.Element().AriaSelected(index == 0)
 		tab.Element().Style(AriaSelected(BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk)))
 		HyperScript(tab).On(HyperScriptEventClick,
 			HyperScriptTakeAttribute(HyperScriptAttributeAriaSelected).Valued("true").
@@ -169,7 +168,7 @@ func hyperscriptTemplate() IsComponent {
 
 	showingOnlyOpen := HyperScriptDomVariable()
 	filter := Button(Icon(LuListFilter()), Text("Only open stalls")).VariantOutline()
-	filter.Element().Aria("pressed", "false")
+	filter.Element().AriaPressed(false)
 	filter.Element().Style(AriaPressed(BgColor(TokenPaletteSurfaceSoft)))
 	HyperScript(filter).On(HyperScriptEventClick,
 		HyperScriptSet(showingOnlyOpen, HyperScriptNot(showingOnlyOpen)),
@@ -212,7 +211,7 @@ func hyperscriptBehavior() IsComponent {
 	chips := Wrap().Gap(2)
 	for _, name := range []string{"Tea", "Coffee", "Cocoa", "Lemonade"} {
 		chip := Button(Text(name), Icon(LuX())).VariantOutline().SizeSm()
-		chip.Element().Aria("label", "Remove "+name)
+		chip.Element().AriaLabel("Remove " + name)
 		HyperScript(chip).Install(removable)
 		chips.Element().Children(chip)
 	}

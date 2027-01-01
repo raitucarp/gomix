@@ -64,8 +64,8 @@ func accountForm(title, action, path string, draft AccountDraft, signingUp bool)
 		If(draft.Problem != "", Alert(AlertTitle(Text(draft.Problem))).StatusError()),
 		Form(
 			Stack(
-				labelledField("Handle", draft.HandleProblem, Input().Name(handleField).Value(draft.Handle).Required().AutoComplete("username")),
-				If(signingUp, labelledField("Name", draft.NameProblem, Input().Name(nameField).Value(draft.Name).Required().AutoComplete("name"))),
+				labelledField("Handle", draft.HandleProblem, Input().Name(handleField).Value(draft.Handle).Required().AutoCompleteUsername()),
+				If(signingUp, labelledField("Name", draft.NameProblem, Input().Name(nameField).Value(draft.Name).Required().AutoCompleteName())),
 				labelledField("Password", "", password),
 				Button(Text(action)).TypeSubmit().PaletteTeal(),
 			).Gap(4).AlignStart(),

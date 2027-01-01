@@ -29,7 +29,7 @@ func Root(children ...components.IsComponent) *RootComponent {
 func (skeleton *RootComponent) Loading(loading bool) *RootComponent {
 	if loading {
 		skeleton.element.AddAttributeBool("data-loading")
-		skeleton.element.Aria("busy", "true")
+		skeleton.element.AriaBusy(true)
 	} else {
 		skeleton.element.RemoveAttribute("data-loading")
 		skeleton.element.RemoveAttribute("aria-busy")

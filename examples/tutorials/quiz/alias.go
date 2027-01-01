@@ -23,8 +23,6 @@ import (
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
-	styles "github.com/raitucarp/gomix/styles"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
@@ -34,10 +32,6 @@ type (
 	IsComponent        = components.IsComponent
 	RadioRootComponent = radio.RootComponent
 	StepsItemComponent = steps.ItemComponent
-)
-
-const (
-	HiddenInputType = element.HiddenInputType
 )
 
 var (
@@ -83,12 +77,4 @@ var (
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
-}
-
-func Right[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
-	return styles.Right[Step](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }

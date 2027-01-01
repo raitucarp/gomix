@@ -84,17 +84,14 @@ func templatePreview(template TemplatePage) *HtmlElement {
 		button := Button(Icon(size.icon), Translation(size.label)).VariantOutline().SizeSm()
 		button.Element().AddAttribute(templateWidthAttribute, size.width)
 		if size.width == "" {
-			button.Element().Aria("pressed", "true")
+			button.Element().AriaPressed(true)
 		} else {
-			button.Element().Aria("pressed", "false")
+			button.Element().AriaPressed(false)
 		}
 		buttons = append(buttons, button)
 	}
 	sizes := Group(buttons...).Attached().LabelTranslation(SiteMessages.FrameWidth())
-	frame := Iframe().Element()
-	frame.AddAttribute("src", string(template.previewPath()))
-	frame.AddAttribute("title", template.Title+" template")
-	frame.AddAttribute("loading", "lazy")
+	frame := Iframe().Src(string(template.previewPath())).LoadingLazy().Element().Title(template.Title + " template")
 	frame.Style(templateFrameStyle...)
 	preview := Div(
 		Div(

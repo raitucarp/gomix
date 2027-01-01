@@ -17,7 +17,7 @@ type ResizeTriggerComponent struct {
 func ResizeTrigger() *ResizeTriggerComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partResizeTrigger)
-	theElement.Role("separator")
+	theElement.RoleSeparator()
 	theElement.TabIndex(0)
 	alpinejs.Alpine(theElement).BindObject(string(resizeTriggerBinding))
 
@@ -29,7 +29,7 @@ func ResizeTrigger() *ResizeTriggerComponent {
 
 // Label names what the trigger resizes, as in "Resize sidebar".
 func (trigger *ResizeTriggerComponent) Label(label string) *ResizeTriggerComponent {
-	trigger.element.Aria("label", label)
+	trigger.element.AriaLabel(label)
 	return trigger
 }
 
@@ -37,7 +37,7 @@ func (trigger *ResizeTriggerComponent) Label(label string) *ResizeTriggerCompone
 // leaves the focus order and ignores the pointer.
 func (trigger *ResizeTriggerComponent) Disabled() *ResizeTriggerComponent {
 	trigger.element.AddAttributeBool("data-disabled")
-	trigger.element.Aria("disabled", "true")
+	trigger.element.AriaDisabled(true)
 	trigger.element.RemoveAttribute("tabindex")
 	return trigger
 }

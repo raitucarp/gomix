@@ -28,15 +28,15 @@ func Composer(children ...components.IsComponent) *ComposerComponent {
 	composerRecipe.Part(part, ui.RootPart)
 
 	field := textarea.Root().Name(defaultFieldName).Rows(1).Autoresize().Required()
-	field.Element().AriaTranslation("label", messages.Messages.Message())
+	field.Element().AriaLabelTranslation(messages.Messages.Message())
 	field.Element().AddAttributeBool(submitOnEnterAttribute)
 	holder := element.Div().Element()
 	composerRecipe.Part(holder, partInput)
 	holder.Children(field.Element())
 
-	send := button.Root(glyph.Render(ui.GlyphSend)).Type(button.TypeSubmit)
+	send := button.Root(glyph.Render(ui.GlyphSend)).TypeSubmit()
 	send.Element().AddAttributeBool("data-icon-only")
-	send.Element().AriaTranslation("label", messages.Messages.SendMessage())
+	send.Element().AriaLabelTranslation(messages.Messages.SendMessage())
 
 	var before, after []components.IsComponent
 	for _, child := range children {
@@ -75,7 +75,7 @@ func (composer *ComposerComponent) Placeholder(text string) *ComposerComponent {
 // Label renames the field for assistive technology, in place of
 // "Message".
 func (composer *ComposerComponent) Label(label string) *ComposerComponent {
-	composer.field.Element().Aria("label", label)
+	composer.field.Element().AriaLabel(label)
 	return composer
 }
 
@@ -93,8 +93,8 @@ func (composer *ComposerComponent) Action(address string) *ComposerComponent {
 }
 
 // Id sets the form's id.
-func (composer *ComposerComponent) Id(identifier string) *ComposerComponent {
-	composer.element.AddAttribute("id", identifier)
+func (composer *ComposerComponent) Id(identifier element.ElementIdentifier) *ComposerComponent {
+	composer.element.AddAttribute("id", string(identifier))
 	return composer
 }
 

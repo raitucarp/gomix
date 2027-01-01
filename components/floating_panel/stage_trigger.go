@@ -29,19 +29,19 @@ var stageLooks = map[Stage]struct {
 // is minimized or maximized.
 func StageTrigger(stage Stage) *StageTriggerComponent {
 	look := stageLooks[stage]
-	element := element.Button(glyph.Render(look.glyph)).Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partStageTrigger)
-	element.AddAttribute("data-stage", string(stage))
-	element.AriaTranslation("label", look.label)
+	tag := element.Button(glyph.Render(look.glyph)).TypeButton().Element()
+	recipe.Part(tag, partStageTrigger)
+	tag.AddAttribute("data-stage", string(stage))
+	tag.AriaLabelTranslation(look.label)
 	if stage == StageDefault {
-		element.AddAttributeBool("hidden")
+		tag.AddAttributeBool("hidden")
 	}
-	return &StageTriggerComponent{element: element}
+	return &StageTriggerComponent{element: tag}
 }
 
 // Label sets what the button is called for assistive technology.
 func (trigger *StageTriggerComponent) Label(label string) *StageTriggerComponent {
-	trigger.element.Aria("label", label)
+	trigger.element.AriaLabel(label)
 	return trigger
 }
 

@@ -24,7 +24,7 @@ func TestFlexHoldsItsChildren(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := toolbar().Direction(DirectionColumn).Align(AlignCenter).Justify(Between).Element().Render()
+	long := toolbar().DirectionColumn().AlignCenter().Justify(Between).Element().Render()
 	short := toolbar().DirectionColumn().AlignCenter().JustifyBetween().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

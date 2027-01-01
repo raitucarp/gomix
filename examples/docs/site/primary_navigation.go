@@ -46,7 +46,7 @@ func sectionMenuLink(section, current SiteSection, children ...IsComponent) *Nav
 // tagline.
 func sectionMenuEntry(section SiteSection) IsComponent {
 	return Div(
-		Span(Icon(sectionIcon(section)).SizeSm()).Element().Aria("hidden", "true").Element().Style(panelIconStyle...),
+		Span(Icon(sectionIcon(section)).SizeSm()).Element().AriaHidden(true).Element().Style(panelIconStyle...),
 		Div(
 			Span(Translation(section.Title)).Element().Style(panelTitleStyle...),
 			Span(Translation(section.Tagline)).Element().Style(panelTaglineStyle...),

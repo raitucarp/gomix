@@ -44,7 +44,7 @@ func basicField() IsComponent {
 func requiredField() IsComponent {
 	return Field(
 		FieldLabel(Text("Full name")),
-		Input().Name("name").AutoComplete("name"),
+		Input().Name("name").AutoCompleteName(),
 	).Required()
 }
 
@@ -115,15 +115,15 @@ func signUpForm() IsComponent {
 			FieldsetLegend(Text("Your account")),
 			FieldsetHelperText(Text("Everything here can be changed later.")),
 			FieldsetContent(
-				Field(FieldLabel(Text("Full name")), Input().Name("name").AutoComplete("name")).Required(),
+				Field(FieldLabel(Text("Full name")), Input().Name("name").AutoCompleteName()).Required(),
 				Field(
 					FieldLabel(Text("Email")),
-					Input().TypeEmail().Name("email").AutoComplete("email"),
+					Input().TypeEmail().Name("email").AutoCompleteEmail(),
 					FieldHelperText(Text("We send a link to confirm it.")),
 				).Required(),
 				Field(
 					FieldLabel(Text("Password")),
-					Input().TypePassword().Name("password").AutoComplete("new-password"),
+					Input().TypePassword().Name("password").AutoCompleteNewPassword(),
 					FieldHelperText(Text("At least 12 characters.")),
 				).Required(),
 				Field(

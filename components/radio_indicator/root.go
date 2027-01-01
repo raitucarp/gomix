@@ -16,11 +16,11 @@ func Root() *RootComponent {
 	dot := element.Span().Element()
 	recipe.Part(dot, partDot)
 
-	element := element.Span(dot).Element()
-	recipe.Part(element, ui.RootPart)
-	element.AddAttribute("data-state", stateUnchecked)
-	element.Aria("hidden", "true")
-	return &RootComponent{element: element}
+	tag := element.Span(dot).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AddAttribute("data-state", stateUnchecked)
+	tag.AriaHidden(true)
+	return &RootComponent{element: tag}
 }
 
 // Checked draws the dot.

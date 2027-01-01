@@ -58,7 +58,6 @@ var (
 	Slot           = utility.Slot
 	VisuallyHidden = visuallyhidden.Root
 	Text           = element.Text
-	Title          = element.Title
 	LuArrowLeft    = lu.LuArrowLeft
 	LuArrowRight   = lu.LuArrowRight
 	LuBookOpen     = lu.LuBookOpen

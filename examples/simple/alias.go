@@ -26,10 +26,6 @@ type (
 	Value        = value.Value
 )
 
-const (
-	TargetBlank = element.TargetBlank
-)
-
 var (
 	App                           = gomix.App
 	Features                      = gomix.Features

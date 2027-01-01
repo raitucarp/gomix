@@ -32,7 +32,7 @@ func stateSavedNotice() IsComponent {
 		)
 
 	region := Box(State(savedNoticeCard(notice, dismissed)).ShowsWhen(notice.IsOneOf(noticeShowing, noticeHeld)))
-	region.Element().Aria("live", "polite")
+	region.Element().AriaLivePolite()
 	State(region).Runs(notice)
 
 	return Stack(

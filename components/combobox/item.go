@@ -23,11 +23,11 @@ type ItemComponent struct {
 func Item(value string, label string) *ItemComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partItem)
-	theElement.Role("option")
+	theElement.RoleOption()
 	theElement.AddAttribute("data-option", "")
 	theElement.AddAttribute("data-value", value)
 	theElement.AddAttribute("data-label", label)
-	theElement.Aria("selected", "false")
+	theElement.AriaSelected(false)
 	optionBinding.Bind(theElement)
 
 	text := element.Span(element.Text(label)).Element()
@@ -50,7 +50,7 @@ func (item *ItemComponent) Description(description string) *ItemComponent {
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
-	holder.Aria("hidden", "true")
+	holder.AriaHidden(true)
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
 	return item
 }
@@ -64,7 +64,7 @@ func (item *ItemComponent) Keywords(keywords ...string) *ItemComponent {
 
 // Disabled shows the option but keeps it from being highlighted or chosen.
 func (item *ItemComponent) Disabled() *ItemComponent {
-	item.element.Aria("disabled", "true")
+	item.element.AriaDisabled(true)
 	item.element.AddAttributeBool("data-disabled")
 	return item
 }
@@ -72,10 +72,10 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 // render shows whether the option is chosen, for the first paint.
 func (item *ItemComponent) render(selected bool) {
 	if selected {
-		item.element.Aria("selected", "true")
+		item.element.AriaSelected(true)
 		item.element.AddAttributeBool("data-selected")
 	} else {
-		item.element.Aria("selected", "false")
+		item.element.AriaSelected(false)
 		item.element.RemoveAttribute("data-selected")
 	}
 }

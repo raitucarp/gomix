@@ -23,7 +23,7 @@ type RootComponent struct {
 func Root(source string, alternative string) *RootComponent {
 	frame := element.Span().Element()
 	recipe.Part(frame, ui.RootPart)
-	picture := element.Img().Src(source).Alt(alternative).Loading(element.LoadingLazy).Element()
+	picture := element.Img().Src(source).Alt(alternative).LoadingLazy().Element()
 	picture.AddAttribute("decoding", "async")
 	recipe.Part(picture, partPicture)
 	frame.Children(picture)
@@ -81,7 +81,7 @@ func (image *RootComponent) Fallback(children ...components.IsComponent) *RootCo
 	if image.fallback == nil {
 		image.fallback = element.Span().Element()
 		recipe.Part(image.fallback, partFallback)
-		image.fallback.AddAttribute("aria-hidden", "true")
+		image.fallback.AriaHidden(true)
 		image.element.Children(image.fallback)
 	}
 	if len(children) == 0 {

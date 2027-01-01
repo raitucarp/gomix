@@ -42,15 +42,10 @@ type (
 	RadioCardRootComponent = radio_card.RootComponent
 )
 
-const (
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
-)
-
 var (
 	FragmentAt           = gomix.FragmentAt
 	FragmentComponent    = gomix.FragmentComponent
 	Layout               = gomix.Layout
-	Name                 = gomix.Name
 	PageAt               = gomix.PageAt
 	PageComponent        = gomix.PageComponent
 	PageTitle            = gomix.PageTitle
@@ -100,9 +95,7 @@ var (
 	StyledText           = text.Root
 	Use                  = ui.Use
 	Slot                 = utility.Slot
-	Summary              = element.Summary
 	Text                 = element.Text
-	Title                = element.Title
 	LuTheater            = lu.LuTheater
 	LuTicket             = lu.LuTicket
 )

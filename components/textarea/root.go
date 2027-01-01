@@ -55,8 +55,8 @@ func (textarea *RootComponent) MaxLength(characters int) *RootComponent {
 }
 
 // Id sets the textarea's id.
-func (textarea *RootComponent) Id(identifier string) *RootComponent {
-	textarea.element.AddAttribute("id", identifier)
+func (textarea *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	textarea.element.AddAttribute("id", string(identifier))
 	return textarea
 }
 
@@ -82,7 +82,7 @@ func (textarea *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the text as wrong: the border turns red and assistive
 // technology announces it.
 func (textarea *RootComponent) Invalid() *RootComponent {
-	textarea.element.Aria("invalid", "true")
+	textarea.element.AriaInvalid(true)
 	textarea.element.AddAttributeBool("data-invalid")
 	return textarea
 }

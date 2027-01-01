@@ -16,17 +16,17 @@ type CloseTriggerComponent struct {
 // cancels it, the tag hides itself and focus moves to the next tag's close
 // trigger, or the previous one's for the last tag.
 func CloseTrigger() *CloseTriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partCloseTrigger)
-	element.AriaTranslation("label", messages.Messages.Remove())
-	element.Children(glyph.Render(glyph.Close))
-	return &CloseTriggerComponent{element: element}
+	tag := element.Button().TypeButton().Element()
+	recipe.Part(tag, partCloseTrigger)
+	tag.AriaLabelTranslation(messages.Messages.Remove())
+	tag.Children(glyph.Render(glyph.Close))
+	return &CloseTriggerComponent{element: tag}
 }
 
 // Label names the button for assistive technology, such as "Remove
 // design"; it is "Remove" by default.
 func (trigger *CloseTriggerComponent) Label(text string) *CloseTriggerComponent {
-	trigger.element.Aria("label", text)
+	trigger.element.AriaLabel(text)
 	return trigger
 }
 

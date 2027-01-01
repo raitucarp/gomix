@@ -34,7 +34,6 @@ type (
 
 var (
 	App                  = gomix.App
-	Description          = gomix.Description
 	Layout               = gomix.Layout
 	Name                 = gomix.Name
 	PageAt               = gomix.PageAt

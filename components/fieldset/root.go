@@ -56,7 +56,7 @@ func (fieldset *RootComponent) wire() {
 		}
 	}
 	if len(described) > 0 {
-		fieldset.element.Aria("describedby", strings.Join(described, " "))
+		fieldset.element.AriaDescribedBy(element.ElementIdentifier(strings.Join(described, " ")))
 	}
 }
 
@@ -71,9 +71,9 @@ func partIdentifier(fieldset string, kind string, index int) string {
 
 // Id sets the fieldset's id; its texts get ids derived from it. Without
 // it the ids are derived from the fieldset's content.
-func (fieldset *RootComponent) Id(identifier string) *RootComponent {
-	fieldset.identifier = identifier
-	fieldset.element.AddAttribute("id", identifier)
+func (fieldset *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	fieldset.identifier = string(identifier)
+	fieldset.element.AddAttribute("id", string(identifier))
 	fieldset.wire()
 	return fieldset
 }

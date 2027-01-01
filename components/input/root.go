@@ -45,10 +45,10 @@ func (input *RootComponent) Placeholder(text string) *RootComponent {
 	return input
 }
 
-// AutoComplete tells autofill what the value is, such as "email",
-// "given-name" or "one-time-code".
-func (input *RootComponent) AutoComplete(token string) *RootComponent {
-	input.element.AddAttribute("autocomplete", token)
+// AutoComplete tells autofill what the value is: AutoCompleteEmail(),
+// AutoCompleteGivenName(), AutoCompleteOneTimeCode().
+func (input *RootComponent) AutoComplete(value element.InputAutoCompleteValue) *RootComponent {
+	input.element.AddAttribute("autocomplete", string(value))
 	return input
 }
 
@@ -65,8 +65,8 @@ func (input *RootComponent) MaxLength(characters int) *RootComponent {
 }
 
 // Id sets the input's id.
-func (input *RootComponent) Id(identifier string) *RootComponent {
-	input.element.AddAttribute("id", identifier)
+func (input *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	input.element.AddAttribute("id", string(identifier))
 	return input
 }
 
@@ -92,7 +92,7 @@ func (input *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the value as wrong: the border turns red and assistive
 // technology announces it.
 func (input *RootComponent) Invalid() *RootComponent {
-	input.element.Aria("invalid", "true")
+	input.element.AriaInvalid(true)
 	input.element.AddAttributeBool("data-invalid")
 	return input
 }

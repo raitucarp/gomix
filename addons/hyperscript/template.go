@@ -16,7 +16,7 @@ const templateType = "text/hyperscript-template"
 // Content gives it its parts; Parameter declares what Render passes in.
 func NewTemplate() *TemplateScript {
 	tag := element.Script().Type(templateType)
-	tag.Element().Id(GeneratedName("Template"))
+	tag.Element().Id(element.ElementIdentifier(GeneratedName("Template")))
 	return &TemplateScript{element: tag.Element()}
 }
 

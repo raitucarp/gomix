@@ -28,13 +28,13 @@ const siteMenuId = "site-menu"
 
 // menuButton opens the site's navigation on small screens.
 func menuButton(menu *DrawerRootComponent) IsComponent {
-	return DrawerTrigger(Icon(LuMenu())).Opens(menu).Element().AriaTranslation("label", SiteMessages.Menu()).Style(menuButtonStyle...)
+	return DrawerTrigger(Icon(LuMenu())).Opens(menu).Element().AriaLabelTranslation(SiteMessages.Menu()).Style(menuButtonStyle...)
 }
 
 // sectionLinks are the sections, each with its icon, under the headings of
 // the bar's groups, for small screens, where the bar has no room for them.
 func sectionLinks(current DocumentationPage) IsComponent {
-	links := Nav().Element().AriaTranslation("label", SiteMessages.Sections()).Style(drawerSectionsStyle...)
+	links := Nav().Element().AriaLabelTranslation(SiteMessages.Sections()).Style(drawerSectionsStyle...)
 	for _, group := range navigationGroups {
 		lone := len(group.Sections) == 1
 		if !lone {
@@ -51,7 +51,7 @@ func sectionLinks(current DocumentationPage) IsComponent {
 			}
 			Router(link).CurrentSection()
 			if section == current.Section {
-				link.Aria("current", "page")
+				link.AriaCurrentPage()
 			}
 			links.Children(link)
 		}

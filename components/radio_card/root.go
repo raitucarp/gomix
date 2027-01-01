@@ -57,8 +57,8 @@ func (card *RootComponent) Checked() *RootComponent {
 }
 
 // Id sets the id of the card's radio input.
-func (card *RootComponent) Id(identifier string) *RootComponent {
-	card.input.AddAttribute("id", identifier)
+func (card *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	card.input.AddAttribute("id", string(identifier))
 	return card
 }
 

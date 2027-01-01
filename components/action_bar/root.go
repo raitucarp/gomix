@@ -27,10 +27,10 @@ func Root(identifier string, children ...components.IsComponent) *RootComponent 
 	}
 	positioner := element.Div(panel).Element()
 	recipe.Part(positioner, partPositioner)
-	positioner.Id(identifier)
+	positioner.Id(element.ElementIdentifier(identifier))
 	positioner.AddAttribute("popover", "manual")
-	positioner.Role("toolbar")
-	positioner.AriaTranslation("label", messages.Messages.Actions())
+	positioner.RoleToolbar()
+	positioner.AriaLabelTranslation(messages.Messages.Actions())
 	element := element.Div(positioner).Element()
 	recipe.Part(element, ui.RootPart)
 	bar := &RootComponent{element: element, positioner: positioner, panel: panel}
@@ -63,7 +63,7 @@ func (bar *RootComponent) DefaultOpen() *RootComponent {
 // Label names the bar for assistive technology. It is "Actions" unless
 // set.
 func (bar *RootComponent) Label(label string) *RootComponent {
-	bar.positioner.Aria("label", label)
+	bar.positioner.AriaLabel(label)
 	return bar
 }
 

@@ -42,7 +42,7 @@ func basicAccordion() IsComponent {
 			AccordionTrigger(Text("Returns")),
 			AccordionContent(Text("Return any item within 30 days.")),
 		),
-	).ID("basic-accordion").DefaultValue("shipping")
+	).Id("basic-accordion").DefaultValue("shipping")
 }
 
 func accordionVariants() IsComponent {
@@ -76,7 +76,7 @@ func disabledAccordionItem() IsComponent {
 			AccordionTrigger(Text("Gift wrapping (unavailable)")),
 			AccordionContent(Text("Not offered at the moment.")),
 		).Disabled(),
-	).ID("disabled-item-accordion")
+	).Id("disabled-item-accordion")
 }
 
 // ShippingAccordion is the accordion the examples above restyle.
@@ -84,5 +84,5 @@ func ShippingAccordion(id string) *AccordionRootComponent {
 	return Accordion(
 		AccordionItem("shipping", AccordionTrigger(Text("Shipping")), AccordionContent(Text("Two working days."))),
 		AccordionItem("returns", AccordionTrigger(Text("Returns")), AccordionContent(Text("Within 30 days."))),
-	).ID(id)
+	).Id(ElementIdentifier(id))
 }

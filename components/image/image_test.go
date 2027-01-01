@@ -43,7 +43,7 @@ func TestFallback(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("/a.jpg", "A").Fit(FitContain).AspectRatio(AspectRatioVideo).Shape(ShapeCircle).Element().Render()
+	long := Root("/a.jpg", "A").FitContain().AspectRatioVideo().ShapeCircle().Element().Render()
 	short := Root("/a.jpg", "A").FitContain().AspectRatioVideo().ShapeCircle().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/glyph"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -70,7 +69,7 @@ func TestIconReplacesTheInitials(t *testing.T) {
 }
 
 func TestStatusIsShownAndNamed(t *testing.T) {
-	html := Root("Ada Lovelace").Status(StatusOnline).Element().Render()
+	html := Root("Ada Lovelace").StatusOnline().Element().Render()
 	if !strings.Contains(html, `data-status="online"`) || !strings.Contains(html, `aria-label="Ada Lovelace (online)"`) {
 		t.Errorf("status missing:\n%s", html)
 	}
@@ -84,7 +83,7 @@ func TestPaletteFromNameIsStable(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("Ada").Variant(Solid).Size(Size2xl).Shape(ShapeSquare).Palette(ui.PaletteBlue).Element().Render()
+	long := Root("Ada").Variant(Solid).Size2xl().ShapeSquare().PaletteBlue().Element().Render()
 	short := Root("Ada").VariantSolid().SizeExtraExtraLarge().ShapeSquare().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

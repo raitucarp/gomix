@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -62,7 +61,7 @@ func TestValueIsRewrittenWithLaterOptions(t *testing.T) {
 }
 
 func TestDownIndicatorSaysItDecreased(t *testing.T) {
-	html := DownIndicator(element.Text("4%")).Label("Churn fell by").Palette(ui.PaletteGreen).Element().Render()
+	html := DownIndicator(element.Text("4%")).Label("Churn fell by").PaletteGreen().Element().Render()
 	for _, want := range []string{`data-glyph="trend-down"`, "Churn fell by", `data-palette="green"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("indicator lacks %s:\n%s", want, html)
@@ -74,7 +73,7 @@ func TestDownIndicatorSaysItDecreased(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Label(element.Text("Users"))).Size(SizeLg).Element().Render()
+	long := Root(Label(element.Text("Users"))).SizeLg().Element().Render()
 	short := Root(Label(element.Text("Users"))).SizeLarge().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="lg"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

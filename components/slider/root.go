@@ -71,7 +71,7 @@ func (slider *RootComponent) render() {
 	if len(slider.marks) > 0 {
 		group := element.Div().Element()
 		recipe.Part(group, partMarkerGroup)
-		group.Aria("hidden", "true")
+		group.AriaHidden(true)
 		for _, point := range slider.marks {
 			group.Children(slider.marker(point))
 		}
@@ -134,7 +134,7 @@ func (slider *RootComponent) header() *element.HtmlElement {
 
 // input renders the native range input for the value at index.
 func (slider *RootComponent) input(index int) *element.HtmlElement {
-	input := element.Input().Type(element.RangeInputType).Element()
+	input := element.Input().TypeRange().Element()
 	recipe.Part(input, partInput)
 	input.AddAttribute("data-index", strconv.Itoa(index))
 	input.AddAttribute("id", slider.inputId(index))
@@ -146,10 +146,10 @@ func (slider *RootComponent) input(index int) *element.HtmlElement {
 	input.AddAttribute("step", formatNumber(slider.options.Step))
 	input.AddAttribute("value", formatNumber(slider.values[index]))
 	if slider.isRange() {
-		input.AriaTranslation("label", slider.endLabels()[index])
+		input.AriaLabelTranslation(slider.endLabels()[index])
 	}
 	if slider.orientation == ui.OrientationVertical {
-		input.Aria("orientation", string(ui.OrientationVertical))
+		input.AriaOrientation(ui.OrientationVertical)
 	}
 	if slider.disabled {
 		input.AddAttributeBool("disabled")
@@ -190,8 +190,8 @@ func (slider *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the first input's id; a range's second input adds "-end".
-func (slider *RootComponent) Id(id string) *RootComponent {
-	slider.id = id
+func (slider *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	slider.id = string(string(id))
 	slider.render()
 	return slider
 }

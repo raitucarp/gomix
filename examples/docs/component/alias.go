@@ -201,6 +201,7 @@ type (
 	TreeViewRootComponent         = treeview.RootComponent
 	Palette                       = ui.Palette
 	VisuallyHiddenRootComponent   = visuallyhidden.RootComponent
+	ElementIdentifier             = element.ElementIdentifier
 	AnatomyPart                   = site.AnatomyPart
 	ComponentPage                 = site.ComponentPage
 	Demonstration                 = site.Demonstration
@@ -209,8 +210,6 @@ type (
 
 const (
 	StatusCreated                  = gomix.StatusCreated
-	AvatarStatusOnline             = avatar.StatusOnline
-	ButtonTypeButton               = button.TypeButton
 	ChatBubble                     = chat.Bubble
 	ChatPlain                      = chat.Plain
 	ChatStatusDelivered            = chat.StatusDelivered
@@ -218,7 +217,6 @@ const (
 	ChatStatusRead                 = chat.StatusRead
 	ChatStatusSending              = chat.StatusSending
 	ChatStatusSent                 = chat.StatusSent
-	DrawerDockMd                   = drawer.DockMd
 	FloatingPanelStageDefault      = floating_panel.StageDefault
 	FloatingPanelStageMaximized    = floating_panel.StageMaximized
 	FloatingPanelStageMinimized    = floating_panel.StageMinimized
@@ -274,7 +272,6 @@ var (
 	APITitle                  = gomix.APITitle
 	APIVersion                = gomix.APIVersion
 	GroupTags                 = gomix.GroupTags
-	Name                      = gomix.Name
 	OpenAPIDocumentOf         = gomix.OpenAPIDocumentOf
 	OperationAnswers          = gomix.OperationAnswers
 	OperationSummary          = gomix.OperationSummary
@@ -651,7 +648,6 @@ var (
 	VStack                    = vstack.Root
 	Wrap                      = wrap.Root
 	A                         = element.A
-	Address                   = element.Address
 	Div                       = element.Div
 	H1                        = element.H1
 	H2                        = element.H2
@@ -660,19 +656,16 @@ var (
 	HtmlBlockquote            = element.Blockquote
 	HtmlCode                  = element.Code
 	HtmlKbd                   = element.Kbd
-	Label                     = element.Label
 	Li                        = element.Li
 	Ol                        = element.Ol
 	P                         = element.P
 	Pre                       = element.Pre
 	Strong                    = element.Strong
-	Summary                   = element.Summary
 	TBody                     = element.TBody
 	THead                     = element.THead
 	Td                        = element.Td
 	Text                      = element.Text
 	Th                        = element.Th
-	Title                     = element.Title
 	Tr                        = element.Tr
 	Ul                        = element.Ul
 	Anatomy                   = site.Anatomy
@@ -793,10 +786,6 @@ func Px[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Py[Step](p0)
-}
-
-func Start[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
-	return styles.Start[Step](p0)
 }
 
 func Number[T value.Numeric](p0 T) *value.NumberValue[T] {

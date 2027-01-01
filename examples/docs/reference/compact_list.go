@@ -99,7 +99,7 @@ func compactLines(items []ReferenceItem) *HtmlElement {
 		} else {
 			code.Children(Text(line))
 		}
-		list.Children(Li(code).Element().Id(anchor(item)).Style(compactLineStyle...))
+		list.Children(Li(code).Element().Id(ElementIdentifier(anchor(item))).Style(compactLineStyle...))
 	}
 	return list
 }

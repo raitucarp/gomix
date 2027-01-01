@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // brokerPublishTimeout is how long a broker may take to take a message.
@@ -33,7 +34,9 @@ type SharedTopic struct {
 //	)
 //
 // A message crosses the broker as JSON, and a component as its markup,
-// rendered once, on the server that published it.
+// rendered on the server that published it once in each language the site
+// speaks, so a socket or stream on any server sends it in the language of
+// the page that opened it.
 func ShareTopics(broker Broker, topics ...SharedTopic) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return AppScope, func(...any) {
@@ -81,12 +84,31 @@ type topicLink struct {
 }
 
 // brokerEnvelope is a published message as it crosses the broker: encoded
-// as sockets and streams send it.
+// as sockets and streams send it, JSON once and a component in the
+// publishing server's default language, with its translations into each
+// of the server's other languages. A server sends a component in a
+// language the envelope lacks as it is in the default.
 type brokerEnvelope struct {
+	brokerEncoding
+	Component    bool                             `json:"component,omitempty"`
+	Translations map[i18n.Language]brokerEncoding `json:"translations,omitempty"`
+}
+
+// brokerEncoding is a message encoded as sockets and streams send it.
+type brokerEncoding struct {
 	Data      string `json:"data"`
 	Styles    string `json:"styles,omitempty"`
 	StylesKey uint64 `json:"stylesKey,omitempty"`
-	Component bool   `json:"component,omitempty"`
+}
+
+// brokerEncodingOf is encoded as it crosses the broker.
+func brokerEncodingOf(encoded encodedMessage) brokerEncoding {
+	return brokerEncoding{Data: string(encoded.data), Styles: encoded.styles, StylesKey: encoded.stylesKey}
+}
+
+// encodedMessage is the encoding as sockets and streams send it.
+func (encoding brokerEncoding) encodedMessage() encodedMessage {
+	return encodedMessage{data: []byte(encoding.Data), styles: encoding.Styles, stylesKey: encoding.StylesKey}
 }
 
 // sharing is the link that shares the topic, with its subject, or nil. The
@@ -143,31 +165,37 @@ func (topic *Topic[Message]) receive(payload []byte) {
 		log.Printf("gomix: a message from the broker cannot be read: %v", err)
 		return
 	}
-	published := receivedPublished[Message](encodedMessage{
-		data:      []byte(envelope.Data),
-		styles:    envelope.Styles,
-		stylesKey: envelope.StylesKey,
-	}, envelope.Component)
+	translations := make(map[i18n.Language]encodedMessage, len(envelope.Translations))
+	for language, encoding := range envelope.Translations {
+		translations[language] = encoding.encodedMessage()
+	}
+	published := receivedPublished[Message](envelope.encodedMessage(), translations, envelope.Component)
 	topic.lock.Lock()
 	defer topic.lock.Unlock()
 	topic.deliver(published)
 }
 
-// publishShared hands message to the broker under subject, encoded once
-// with the app's rendering.
+// publishShared hands message to the broker under subject, encoded with
+// the app's rendering: JSON once, and a component once in each of the
+// site's languages.
 func publishShared[Message any](link *topicLink, subject string, message Message) {
-	encoded, err := link.app.messageRendering().encode(message)
+	rendering := link.app.messageRendering()
+	encoded, err := rendering.encode(message)
 	if err != nil {
 		log.Printf("gomix: topic %s: a message cannot be published: %v", subject, err)
 		return
 	}
-	_, component := any(message).(components.IsComponent)
-	payload, err := json.Marshal(brokerEnvelope{
-		Data:      string(encoded.data),
-		Styles:    encoded.styles,
-		StylesKey: encoded.stylesKey,
-		Component: component,
-	})
+	envelope := brokerEnvelope{brokerEncoding: brokerEncodingOf(encoded)}
+	if component, isComponent := any(message).(components.IsComponent); isComponent {
+		envelope.Component = true
+		if others := rendering.languages[1:]; len(others) > 0 {
+			envelope.Translations = make(map[i18n.Language]brokerEncoding, len(others))
+			for _, language := range others {
+				envelope.Translations[language] = brokerEncodingOf(rendering.in(language).encodeComponent(component))
+			}
+		}
+	}
+	payload, err := json.Marshal(envelope)
 	if err != nil {
 		log.Printf("gomix: topic %s: a message cannot be published: %v", subject, err)
 		return

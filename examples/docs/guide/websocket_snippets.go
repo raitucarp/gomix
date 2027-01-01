@@ -41,4 +41,6 @@ var (
 	serverEventsHyperscriptSnippet string
 	//go:embed snippets/server_events_options.txt
 	serverEventsOptionsSnippet string
+	//go:embed snippets/server_events_resume.txt
+	serverEventsResumeSnippet string
 )

@@ -90,8 +90,8 @@ func (deferred *DeferredContent) Element() *element.HtmlElement {
 		return deferred.built
 	}
 	region := element.Div().Element()
-	region.Aria("live", "polite")
-	region.Aria("busy", "true")
+	region.AriaLivePolite()
+	region.AriaBusy(true)
 	region.AddAttributeBool(deferredAttribute)
 	if deferred.failed != nil {
 		kept := element.Template(deferred.failed.Element())
@@ -105,7 +105,7 @@ func (deferred *DeferredContent) Element() *element.HtmlElement {
 	if len(triggers) == 0 {
 		triggers = []*htmx.TriggerSpecification{htmx.On(htmx.Load)}
 	}
-	htmx.Htmx(region).Get(deferred.address).Target(htmx.This).Swap(htmx.SwapInnerHTML).TriggerWith(triggers...)
+	htmx.Htmx(region).Get(deferred.address).TargetThis().SwapInnerHTML().TriggerWith(triggers...)
 	deferred.built = region
 	return region
 }

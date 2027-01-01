@@ -24,7 +24,7 @@ func TestContainerDefaultsToTheExtraLargeSize(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := notes().Size(SizeMd).Element().Render()
+	long := notes().SizeMd().Element().Render()
 	short := notes().SizeMedium().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="md"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

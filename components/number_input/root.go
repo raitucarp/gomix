@@ -24,7 +24,7 @@ func Root() *RootComponent {
 	number := &RootComponent{element: element.Div().Element(), layout: Stacked, options: options{Step: 1}}
 	recipe.Part(number.element, ui.RootPart)
 
-	number.input = element.Input().Type(element.NumberInputType).Element()
+	number.input = element.Input().TypeNumber().Element()
 	recipe.Part(number.input, partInput)
 	number.input.AddAttribute("step", "1")
 	inputBinding.Bind(number.input)
@@ -75,8 +75,8 @@ func (number *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the field's id, so a label can point at it.
-func (number *RootComponent) Id(id string) *RootComponent {
-	number.input.AddAttribute("id", id)
+func (number *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	number.input.AddAttribute("id", string(id))
 	return number
 }
 
@@ -197,7 +197,7 @@ func (number *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (number *RootComponent) Invalid() *RootComponent {
-	number.input.Aria("invalid", "true")
+	number.input.AriaInvalid(true)
 	number.input.AddAttributeBool("data-invalid")
 	number.element.AddAttributeBool("data-invalid")
 	return number

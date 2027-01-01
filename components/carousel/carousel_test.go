@@ -3,7 +3,6 @@ package carousel
 import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
@@ -99,7 +98,7 @@ func TestOptionsSetTheirAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := photos().Palette(ui.PaletteBlue).Element().RenderIn(i18n.English)
+	long := photos().PaletteBlue().Element().RenderIn(i18n.English)
 	short := photos().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

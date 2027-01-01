@@ -32,18 +32,22 @@ func (b *button) Disabled() *button {
 	return b
 }
 
-func (b *button) Form(formId string) *button {
-	b.el.AddAttribute("form", formId)
+func (b *button) Form(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("form", string(identifier))
 	return b
 }
 
-func (b *button) FormEncodingType(formenc string) *button {
-	b.el.AddAttribute("formenctype", formenc)
+// FormEncodingType says how the form's fields are encoded when this
+// button sends it, in place of the form's own.
+func (b *button) FormEncodingType(encoding EncType) *button {
+	b.el.AddAttribute("formenctype", string(encoding))
 	return b
 }
 
-func (b *button) FormMethod(method string) *button {
-	b.el.AddAttribute("formmethod", method)
+// FormMethod says how this button sends the form, in place of the form's
+// own method.
+func (b *button) FormMethod(method FormMethod) *button {
+	b.el.AddAttribute("formmethod", string(method))
 	return b
 }
 
@@ -57,8 +61,8 @@ func (b *button) FormTarget(target AnchorTarget) *button {
 	return b
 }
 
-func (b *button) PopoverTarget(target string) *button {
-	b.el.AddAttribute("popovertarget", target)
+func (b *button) PopoverTarget(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("popovertarget", string(identifier))
 	return b
 }
 
@@ -123,8 +127,8 @@ func (b *button) Command(command ButtonCommand) *button {
 }
 
 // CommandFor sets the id of the element the button's command acts on.
-func (b *button) CommandFor(id string) *button {
-	b.el.AddAttribute("commandfor", id)
+func (b *button) CommandFor(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("commandfor", string(identifier))
 	return b
 }
 

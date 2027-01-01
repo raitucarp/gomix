@@ -26,12 +26,12 @@ func languageSwitcher(page *Page) IsComponent {
 		item := MenuItem(string(language), Span(Text(language.Name())).Element().Lang(code)).
 			Href(page.AddressIn(language)).HrefLang(language)
 		if language == page.Language() {
-			item.Element().Aria("current", "page")
+			item.Element().AriaCurrentPage()
 		}
 		items = append(items, item)
 	}
 	trigger := MenuTrigger(Icon(LuLanguages()), Span(Text(page.Language().Name())).Element().Style(languageNameStyle...))
-	trigger.Element().AriaTranslation("label", SiteMessages.Language()).Style(languageTriggerStyle...)
+	trigger.Element().AriaLabelTranslation(SiteMessages.Language()).Style(languageTriggerStyle...)
 	return Menu("site-languages", trigger, MenuContent(items...))
 }
 

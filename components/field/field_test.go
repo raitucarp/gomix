@@ -88,7 +88,7 @@ func TestStatePassesToANativeControl(t *testing.T) {
 
 func TestStatePassesToAWidgetRole(t *testing.T) {
 	slider := element.Div().Element()
-	slider.Role("slider")
+	slider.RoleSlider()
 	html := Root(Label(element.Text("Volume")), slider, HelperText(element.Text("0 to 10"))).Id("volume").Required().Disabled().ReadOnly().Invalid().Element().Render()
 	for _, want := range []string{
 		`aria-labelledby="volume-label"`, `id="volume-label"`, `aria-required="true"`,
@@ -124,7 +124,7 @@ func TestFindControlSkipsHiddenInputs(t *testing.T) {
 
 func TestGroupControlPassesStateToItsRadios(t *testing.T) {
 	group := element.Div().Element()
-	group.Role("radiogroup")
+	group.RoleRadioGroup()
 	for _, value := range []string{"door", "hand"} {
 		radio := element.Input().Element()
 		radio.AddAttribute("type", "radio")

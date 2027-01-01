@@ -16,7 +16,8 @@
 // day button and x-bind="hiddenInputs" on the hidden inputs' holder.
 function gomixCalendar(options) {
   const o = Object.assign({
-    range: false, firstDay: 0, months: [], weekdays: [],
+    range: false, firstDay: 0, months: [], monthsInDates: [], weekdays: [],
+    monthPattern: "{month} {year}", dayPattern: "{weekday}, {day} {month} {year}",
     min: "", max: "", disabledDates: [], disabledWeekdays: [],
   }, options || {});
 
@@ -25,6 +26,9 @@ function gomixCalendar(options) {
     return new Date(Date.UTC(y, m - 1, d));
   };
   const format = (date) => date.toISOString().slice(0, 10);
+  // fill writes a pattern of the locale, such as "{month} {year}", with
+  // the values of its placeholders.
+  const fill = (pattern, values) => pattern.replace(/\{(weekday|day|month|year)\}/g, (_, name) => values[name]);
   const addDays = (iso, days) => {
     const date = parse(iso);
     date.setUTCDate(date.getUTCDate() + days);
@@ -70,7 +74,7 @@ function gomixCalendar(options) {
     heading: {
       "x-text"() {
         const date = parse(this.month + "-01");
-        return o.months[date.getUTCMonth()] + " " + date.getUTCFullYear();
+        return fill(o.monthPattern, { month: o.months[date.getUTCMonth()], year: date.getUTCFullYear() });
       },
     },
 
@@ -111,7 +115,10 @@ function gomixCalendar(options) {
 
     labelOf(iso) {
       const date = parse(iso);
-      return o.weekdays[date.getUTCDay()] + ", " + date.getUTCDate() + " " + o.months[date.getUTCMonth()] + " " + date.getUTCFullYear();
+      return fill(o.dayPattern, {
+        weekday: o.weekdays[date.getUTCDay()], day: date.getUTCDate(),
+        month: (o.monthsInDates[0] ? o.monthsInDates : o.months)[date.getUTCMonth()], year: date.getUTCFullYear(),
+      });
     },
 
     isDisabled(iso) {

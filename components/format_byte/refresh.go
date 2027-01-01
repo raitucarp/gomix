@@ -45,8 +45,18 @@ func (choice refresh) attach(element *element.HtmlElement, locale Locale, writte
 	if choice == noRefresh {
 		return
 	}
-	options := refreshOptions{
-		Locale:                formatnumber.Locale(locale),
+	options := refreshOptionsOf(written)
+	options.Locale = formatnumber.Locale(locale)
+	if choice == refreshInReaderLocale {
+		options.Locale = ""
+	}
+	formatByteData.Attach(element, options)
+}
+
+// refreshOptionsOf are what the browser formats a written size with, but
+// for the locale.
+func refreshOptionsOf(written writtenSize) refreshOptions {
+	return refreshOptions{
 		Value:                 written.value,
 		MaximumFractionDigits: written.maximumFractionDigits,
 		Unit:                  written.unit,
@@ -54,10 +64,6 @@ func (choice refresh) attach(element *element.HtmlElement, locale Locale, writte
 		Label:                 written.label,
 		Separator:             written.separator,
 	}
-	if choice == refreshInReaderLocale {
-		options.Locale = ""
-	}
-	formatByteData.Attach(element, options)
 }
 
 // Refresh formats the size again in the browser with Intl.NumberFormat,

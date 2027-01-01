@@ -31,7 +31,7 @@ func multilingualBakery() *Application {
 			PageAt("/", PageTitle("Home"), PageComponent(func(page *Page) components.IsComponent {
 				return element.Div(
 					element.H1(element.Translation(bakeryMessages.Phrase("Welcome"))),
-					element.Nav().Element().AriaTranslation("label", bakeryMessages.Phrase("Menu")),
+					element.Nav().Element().AriaLabelTranslation(bakeryMessages.Phrase("Menu")),
 					element.A(element.Translation(bakeryMessages.Phrase("Order", i18n.Number("count", 3)))).Href("/rye/"),
 					element.A(element.Text("Feed")).Href("/feed.xml"),
 					element.A(element.Text("Top")).Href("#top"),

@@ -32,8 +32,8 @@ func Root(parts ...components.IsComponent) *RootComponent {
 		switch part := part.(type) {
 		case *LabelComponent:
 			id := labelID(part.element)
-			part.element.Id(id)
-			track.Aria("labelledby", id)
+			part.element.Id(element.ElementIdentifier(id))
+			track.AriaLabelledBy(element.ElementIdentifier(id))
 		case *ValueTextComponent:
 			meter.valueText = part
 		}
@@ -94,7 +94,7 @@ func (meter *RootComponent) Optimum(optimum float64) *RootComponent {
 
 // AriaLabel names a meter that has no Label, for assistive technology.
 func (meter *RootComponent) AriaLabel(text string) *RootComponent {
-	meter.track.Aria("label", text)
+	meter.track.AriaLabel(text)
 	return meter
 }
 

@@ -82,7 +82,7 @@ func (banner *ConsentBannerComponent) Element() *element.HtmlElement {
 	root := element.Section(title, message, actions).Element()
 	bannerRecipe.Part(root, partRoot)
 	bannerRecipe.Set(root, keyPlacement, string(banner.placement))
-	root.Aria("labelledby", bannerTitleIdentifier)
+	root.AriaLabelledBy(element.ElementIdentifier(bannerTitleIdentifier))
 	root.AddAttributeBool(bannerAttribute)
 	root.Hidden()
 	banner.built = root
@@ -91,7 +91,7 @@ func (banner *ConsentBannerComponent) Element() *element.HtmlElement {
 
 // answer is the button that gives one answer, labelled label.
 func (banner *ConsentBannerComponent) answer(label components.IsComponent, consent Consent) *element.HtmlElement {
-	answer := button.Root(label).Variant(button.Outline).Element()
+	answer := button.Root(label).VariantOutline().Element()
 	answer.AddAttribute(answerAttribute, string(consent))
 	return answer
 }

@@ -17,7 +17,7 @@ import (
 func darkPreview() *RootComponent {
 	badge := element.Span(element.Text("New")).Element()
 	ui.SetPalette(badge, ui.PaletteGreen)
-	return Root(element.Text("Preview"), components.Comp{El: badge}).ColorScheme(ColorSchemeDark).Palette(ui.PaletteTeal)
+	return Root(element.Text("Preview"), components.Comp{El: badge}).ColorSchemeDark().PaletteTeal()
 }
 
 func TestScopeSetsSchemeAndPaletteAttributes(t *testing.T) {
@@ -30,7 +30,7 @@ func TestScopeSetsSchemeAndPaletteAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().ColorScheme(ColorSchemeLight).Palette(ui.PalettePurple).Transparent().Element().Render()
+	long := Root().ColorSchemeLight().PalettePurple().Transparent().Element().Render()
 	short := Root().ColorSchemeLight().PalettePurple().Transparent().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

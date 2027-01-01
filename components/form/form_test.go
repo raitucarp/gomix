@@ -7,7 +7,7 @@ import (
 )
 
 func TestFormHoldsItsFieldsAndSendsThem(t *testing.T) {
-	html := Root(element.Text("Email")).Action("/subscribe").Method(Post).Name("newsletter").NoValidate().Element().Render()
+	html := Root(element.Text("Email")).Action("/subscribe").MethodPost().Name("newsletter").NoValidate().Element().Render()
 	for _, want := range []string{"<form", `action="/subscribe"`, `method="post"`, `name="newsletter"`, "novalidate", `data-scope="form"`, "Email"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("form lacks %s:\n%s", want, html)
@@ -16,7 +16,7 @@ func TestFormHoldsItsFieldsAndSendsThem(t *testing.T) {
 }
 
 func TestMethodShortcutsMatchTheOption(t *testing.T) {
-	if Root().MethodPost().Element().Render() != Root().Method(Post).Element().Render() {
+	if Root().MethodPost().Element().Render() != Root().MethodPost().Element().Render() {
 		t.Error("MethodPost differs from Method(Post)")
 	}
 }

@@ -35,8 +35,8 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 		tooltip.element.Children(part.Element())
 	}
 	if tooltip.trigger != nil && tooltip.content != nil {
-		tooltip.content.element.Id(identifier)
-		tooltip.trigger.element.Aria("describedby", identifier)
+		tooltip.content.element.Id(element.ElementIdentifier(identifier))
+		tooltip.trigger.element.AriaDescribedBy(element.ElementIdentifier(identifier))
 		tooltip.applyInterest()
 	}
 	return tooltip.Placement(ui.PlacementTop)
@@ -46,7 +46,7 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 // current options.
 func (tooltip *RootComponent) applyInterest() {
 	if tooltip.trigger != nil {
-		behavior.Interest(tooltip.trigger.element, tooltip.identifier, tooltip.interest)
+		behavior.Interest(tooltip.trigger.element, element.ElementIdentifier(tooltip.identifier), tooltip.interest)
 	}
 }
 
@@ -57,7 +57,7 @@ func (tooltip *RootComponent) Placement(placement behavior.Placement) *RootCompo
 		positioner := tooltip.content.element
 		positioner.RemoveAttribute("data-style-default")
 		positioner.RemoveAttribute("data-classname")
-		behavior.Anchor(tooltip.trigger.element, positioner, tooltip.identifier+"-trigger", placement)
+		behavior.Anchor(tooltip.trigger.element, positioner, element.ElementIdentifier(tooltip.identifier+"-trigger"), placement)
 	}
 	return tooltip
 }

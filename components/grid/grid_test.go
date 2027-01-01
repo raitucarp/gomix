@@ -56,7 +56,7 @@ func TestItemsSpanAndStart(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := layout().AutoFlow(AutoFlowColumnDense).Align(AlignCenter).Element().Render()
+	long := layout().AutoFlowColumnDense().AlignCenter().Element().Render()
 	short := layout().AutoFlowColumnDense().AlignCenter().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

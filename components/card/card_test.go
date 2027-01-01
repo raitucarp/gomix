@@ -50,7 +50,7 @@ func TestTitleLevel(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := plan().Variant(Elevated).Size(SizeLg).Orientation(ui.OrientationHorizontal).Element().Render()
+	long := plan().VariantElevated().SizeLg().Orientation(ui.OrientationHorizontal).Element().Render()
 	short := plan().VariantElevated().SizeLarge().OrientationHorizontal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

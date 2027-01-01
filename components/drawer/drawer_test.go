@@ -5,7 +5,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -45,7 +44,7 @@ func TestTriggerOpensTheDialogElement(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := filters().Placement(PlacementStart).Size(SizeLg).Palette(ui.PaletteGreen).Element().Render()
+	long := filters().PlacementStart().SizeLg().PaletteGreen().Element().Render()
 	short := filters().PlacementStart().SizeLarge().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

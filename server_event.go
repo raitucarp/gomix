@@ -14,14 +14,20 @@ type ServerEvent string
 // one a page listens to when it names none.
 const ServerMessage ServerEvent = "message"
 
+// serverEventFieldValue takes out of an event's name or id what would end
+// its line, and the NUL character, for which a browser drops an id.
+var serverEventFieldValue = strings.NewReplacer("\r", "", "\n", "", "\x00", "")
+
 // serverEventText writes an event as an event stream carries it: its
-// name, unless it is ServerMessage, then each line of data, then a blank
-// line.
-func serverEventText(event ServerEvent, data []byte) []byte {
+// name, unless it is ServerMessage, its id, if it has one, then each line
+// of data, then a blank line.
+func serverEventText(event ServerEvent, id ServerEventID, data []byte) []byte {
 	var text bytes.Buffer
 	if event != ServerMessage {
-		name := strings.NewReplacer("\r", "", "\n", "").Replace(string(event))
-		text.WriteString("event: " + name + "\n")
+		text.WriteString("event: " + serverEventFieldValue.Replace(string(event)) + "\n")
+	}
+	if kept := ServerEventID(serverEventFieldValue.Replace(string(id))); kept != noServerEventID {
+		text.WriteString("id: " + string(kept) + "\n")
 	}
 	lines := bytes.ReplaceAll(bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n")), []byte("\r"), []byte("\n"))
 	for line := range bytes.SplitSeq(lines, []byte("\n")) {

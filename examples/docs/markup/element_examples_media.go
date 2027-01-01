@@ -4,7 +4,7 @@ package markup
 
 func imgElement() IsComponent {
 	return Img().Src(harbourDayImage).Alt("A lighthouse at the end of a harbour wall").
-		Width(320).Height(180).Loading(LoadingLazy).Decoding(DecodingAsync)
+		Width(320).Height(180).LoadingLazy().DecodingAsync()
 }
 
 func pictureElement() IsComponent {
@@ -22,32 +22,32 @@ func sourceElement() IsComponent {
 }
 
 func videoElement() IsComponent {
-	return Video().Controls().Preload(VideoPreloadNone).Poster(harbourDayImage).Width(320).Height(180).PlaysInline()
+	return Video().Controls().PreloadNone().Poster(harbourDayImage).Width(320).Height(180).PlaysInline()
 }
 
 func audioElement() IsComponent {
-	return Audio(Text("Your browser cannot play audio.")).Controls().Preload(AudioPreloadNone)
+	return Audio(Text("Your browser cannot play audio.")).Controls().PreloadNone()
 }
 
 func trackElement() IsComponent {
 	return Video(
-		Track().Kind(TrackKindCaptions).Src("/captions/harbour.vtt").SrcLang(LangEnglish).Label("English").Default(),
+		Track().KindCaptions().Src("/captions/harbour.vtt").SrcLang(LangEnglish).Label("English").Default(),
 	).Controls().Width(320).Height(180).Poster(harbourDayImage)
 }
 
 func iframeElement() IsComponent {
 	return Iframe().
 		SrcDoc(P(Text("This paragraph is a whole document, shown inside the frame."))).
-		Width(320).Height(80).Loading(LoadingLazy).
+		Width(320).Height(80).LoadingLazy().
 		Element().Title("A document embedded with SrcDoc")
 }
 
 func objectElement() IsComponent {
-	return Object(Text("The harbour drawing")).Data(harbourDayImage).Type("image/svg+xml").Width(240).Height(135)
+	return Object(Text("The harbour drawing")).Data(harbourDayImage).TypeSVG().Width(240).Height(135)
 }
 
 func paramElement() IsComponent {
-	return Object(Text("The harbour drawing")).Data(harbourDayImage).Type("image/svg+xml").Width(240).Height(135).
+	return Object(Text("The harbour drawing")).Data(harbourDayImage).TypeSVG().Width(240).Height(135).
 		Element().Children(Param().Name("background").Value("transparent"))
 }
 
@@ -60,14 +60,14 @@ func mapElement() IsComponent {
 	return Div(
 		Img().Src(harbourDayImage).Alt("The harbour").Width(320).Height(180).UseMap("#harbour-map"),
 		Map(
-			Area().Shape(AreaShapeRect).Coords(0, 0, 160, 180).Href("/elements/media").Alt("The lighthouse"),
+			Area().ShapeRect().Coords(0, 0, 160, 180).Href("/elements/media").Alt("The lighthouse"),
 		).Name("harbour-map"),
 	)
 }
 
 func areaElement() IsComponent {
 	return Map(
-		Area().Shape(AreaShapeCircle).Coords(80, 90, 40).Href("/elements/media").Alt("The lighthouse"),
-		Area().Shape(AreaShapeRect).Coords(160, 0, 320, 180).Href("/elements/").Alt("The sea"),
+		Area().ShapeCircle().Coords(80, 90, 40).Href("/elements/media").Alt("The lighthouse"),
+		Area().ShapeRect().Coords(160, 0, 320, 180).Href("/elements/").Alt("The sea"),
 	).Name("harbour-areas")
 }

@@ -37,8 +37,8 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 		hoverCard.element.Children(part.Element())
 	}
 	if hoverCard.trigger != nil && hoverCard.content != nil {
-		hoverCard.content.element.Id(identifier)
-		hoverCard.trigger.element.Aria("details", identifier)
+		hoverCard.content.element.Id(element.ElementIdentifier(identifier))
+		hoverCard.trigger.element.AriaDetails(element.ElementIdentifier(identifier))
 		hoverCard.applyInterest()
 	}
 	return hoverCard.Placement(ui.PlacementBottom)
@@ -48,7 +48,7 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 // options.
 func (hoverCard *RootComponent) applyInterest() {
 	if hoverCard.trigger != nil {
-		behavior.Interest(hoverCard.trigger.element, hoverCard.identifier, hoverCard.interest)
+		behavior.Interest(hoverCard.trigger.element, element.ElementIdentifier(hoverCard.identifier), hoverCard.interest)
 	}
 }
 
@@ -59,7 +59,7 @@ func (hoverCard *RootComponent) Placement(placement behavior.Placement) *RootCom
 		positioner := hoverCard.content.element
 		positioner.RemoveAttribute("data-style-default")
 		positioner.RemoveAttribute("data-classname")
-		behavior.Anchor(hoverCard.trigger.element, positioner, hoverCard.identifier+"-trigger", placement)
+		behavior.Anchor(hoverCard.trigger.element, positioner, element.ElementIdentifier(hoverCard.identifier+"-trigger"), placement)
 	}
 	return hoverCard
 }

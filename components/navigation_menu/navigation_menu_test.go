@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -95,7 +94,7 @@ func TestVerticalOpensPanelsToTheSide(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := site().Variant(Solid).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := site().Variant(Solid).SizeLg().PaletteBlue().Element().Render()
 	short := site().VariantSolid().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -142,11 +141,11 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestIDRenamesThePanels(t *testing.T) {
-	html := site().ID("header").Element().Render()
+	html := site().Id("header").Element().Render()
 	if !strings.Contains(html, `popovertarget="header-products"`) || !strings.Contains(html, `id="header-products"`) {
 		t.Errorf("ID not applied:\n%s", html)
 	}
-	viewport := site().Viewport().ID("footer").Element().Render()
+	viewport := site().Viewport().Id("footer").Element().Render()
 	if !strings.Contains(viewport, `id="footer-viewport"`) || !strings.Contains(viewport, `aria-controls="footer-products"`) {
 		t.Errorf("ID not applied in a viewport:\n%s", viewport)
 	}

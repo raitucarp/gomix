@@ -54,7 +54,50 @@ func Find(directory string, output string) (string, []Shortcut, error) {
 	if err != nil {
 		return "", nil, err
 	}
-	return checked.Name(), shortcutsOf(checked), nil
+	return checked.Name(), shortcutsOf(checked, withoutShortcuts(files)), nil
+}
+
+// noShortcuts is the directive that keeps an option from having a method
+// for each value, written in its doc comment, for an option whose values
+// are too many to name one by one, such as a language code:
+//
+//	//gomix:noshortcuts
+const noShortcuts = "//gomix:noshortcuts"
+
+// withoutShortcuts lists the options whose doc comment holds noShortcuts,
+// as Receiver.Method.
+func withoutShortcuts(files []*ast.File) map[string]bool {
+	skipped := map[string]bool{}
+	for _, file := range files {
+		for _, declaration := range file.Decls {
+			function, isFunction := declaration.(*ast.FuncDecl)
+			if !isFunction || function.Recv == nil || function.Doc == nil || len(function.Recv.List) == 0 {
+				continue
+			}
+			for _, comment := range function.Doc.List {
+				if strings.TrimSpace(comment.Text) == noShortcuts {
+					skipped[receiverName(function.Recv.List[0].Type)+"."+function.Name.Name] = true
+				}
+			}
+		}
+	}
+	return skipped
+}
+
+// receiverName is the name of a method's receiver type, without its star
+// or type parameters.
+func receiverName(expression ast.Expr) string {
+	switch kind := expression.(type) {
+	case *ast.StarExpr:
+		return receiverName(kind.X)
+	case *ast.IndexExpr:
+		return receiverName(kind.X)
+	case *ast.IndexListExpr:
+		return receiverName(kind.X)
+	case *ast.Ident:
+		return kind.Name
+	}
+	return ""
 }
 
 // parseDirectory parses the package's files, except tests and output.
@@ -69,7 +112,7 @@ func parseDirectory(fileSet *token.FileSet, directory string, output string) ([]
 		if entry.IsDir() || !strings.HasSuffix(name, ".go") || strings.HasSuffix(name, "_test.go") || name == output {
 			continue
 		}
-		file, err := parser.ParseFile(fileSet, filepath.Join(directory, name), nil, parser.SkipObjectResolution)
+		file, err := parser.ParseFile(fileSet, filepath.Join(directory, name), nil, parser.SkipObjectResolution|parser.ParseComments)
 		if err != nil {
 			return nil, err
 		}
@@ -114,7 +157,7 @@ func standardLibrary(path string) bool {
 
 // shortcutsOf finds every option method of the package's types and the
 // constants it can take.
-func shortcutsOf(checked *types.Package) []Shortcut {
+func shortcutsOf(checked *types.Package, skipped map[string]bool) []Shortcut {
 	scope := checked.Scope()
 	constants := exportedConstants(checked, checked)
 
@@ -137,7 +180,7 @@ func shortcutsOf(checked *types.Package) []Shortcut {
 		for index := 0; index < named.NumMethods(); index++ {
 			method := named.Method(index)
 			parameter, ok := optionParameter(method, named)
-			if !ok {
+			if !ok || skipped[typeName.Name()+"."+method.Name()] {
 				continue
 			}
 			receiver := typeName.Name()
@@ -163,7 +206,7 @@ func shortcutsOf(checked *types.Package) []Shortcut {
 					if covered[value] {
 						continue
 					}
-					shortcutName = method.Name() + shortcutName
+					shortcutName = method.Name() + valueName(shortcutName, parameter)
 				}
 				covered[value] = true
 				if taken[shortcutName] {
@@ -201,6 +244,58 @@ func namedAfter(constant string, option string) bool {
 	}
 	next, _ := utf8.DecodeRuneInString(rest)
 	return unicode.IsUpper(next) || unicode.IsDigit(next)
+}
+
+// valueName is the part of a constant's name that names its value, once
+// the words it shares with the name of its type are left out: those it
+// starts with (ButtonTypeSubmit for ButtonType, InputAutoCompleteEmail for
+// InputAutoCompleteValue) or ends with (DateInputType for InputType). So
+// the option Type gets the shortcut TypeSubmit. A constant that shares no
+// word with its type, or would be left with only a number, as Level1
+// would, keeps its whole name.
+func valueName(constant string, parameter types.Type) string {
+	named, isNamed := types.Unalias(parameter).(*types.Named)
+	if !isNamed {
+		return constant
+	}
+	constantWords, typeWords := words(constant), words(named.Obj().Name())
+	shared := 0
+	for shared < len(constantWords) && shared < len(typeWords) && constantWords[shared] == typeWords[shared] {
+		shared++
+	}
+	rest := constantWords[shared:]
+	if shared == 0 {
+		ending := 0
+		for ending < len(constantWords) && ending < len(typeWords) && constantWords[len(constantWords)-1-ending] == typeWords[len(typeWords)-1-ending] {
+			ending++
+		}
+		if ending < len(typeWords) {
+			return constant
+		}
+		rest = constantWords[:len(constantWords)-ending]
+	}
+	if len(rest) == 0 {
+		return constant
+	}
+	if first, _ := utf8.DecodeRuneInString(rest[0]); !unicode.IsUpper(first) {
+		return constant
+	}
+	return strings.Join(rest, "")
+}
+
+// words splits a Go name into its words, each starting at a capital
+// letter: InputAutoCompleteEmail is Input, Auto, Complete, Email. Digits
+// stay with the word before them, or stand alone at the start of the rest.
+func words(name string) []string {
+	var split []string
+	start := 0
+	for index, letter := range name {
+		if index > 0 && unicode.IsUpper(letter) {
+			split = append(split, name[start:index])
+			start = index
+		}
+	}
+	return append(split, name[start:])
 }
 
 // optionParameter returns the parameter type of an option method: an

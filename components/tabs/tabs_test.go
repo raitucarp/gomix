@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -103,7 +102,7 @@ func TestVerticalTurnsTheArrowKeys(t *testing.T) {
 }
 
 func TestIDRenamesTheLinks(t *testing.T) {
-	html := settings().ID("profile").Element().Render()
+	html := settings().Id("profile").Element().Render()
 	for _, want := range []string{`id="profile-trigger-account"`, `aria-controls="profile-content-account"`, `aria-labelledby="profile-trigger-account"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -112,7 +111,7 @@ func TestIDRenamesTheLinks(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := settings().Variant(Enclosed).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := settings().VariantEnclosed().SizeLg().PaletteBlue().Element().Render()
 	short := settings().VariantEnclosed().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

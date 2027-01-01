@@ -2,7 +2,6 @@ package color_picker
 
 import (
 	"github.com/raitucarp/gomix/element"
-	"strconv"
 )
 
 // The channels a slider sets.
@@ -18,11 +17,11 @@ func channelSlider(channel string, label string, maximum int) *element.HtmlEleme
 	thumb := element.Div().Element()
 	recipe.Part(thumb, partChannelThumb)
 	thumb.AddAttribute("data-channel", channel)
-	thumb.Role("slider")
+	thumb.RoleSlider()
 	thumb.AddAttribute("tabindex", "0")
-	thumb.Aria("label", label)
-	thumb.Aria("valuemin", "0")
-	thumb.Aria("valuemax", strconv.Itoa(maximum))
+	thumb.AriaLabel(label)
+	thumb.AriaValueMinimum(0)
+	thumb.AriaValueMaximum(float64(maximum))
 	channelThumbBinding.Bind(thumb)
 
 	track := element.Div(thumb).Element()

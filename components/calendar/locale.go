@@ -1,12 +1,21 @@
 package calendar
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/i18n"
+	"strings"
+	"time"
+)
 
 // Locale names the months and weekdays a calendar shows, and the day its
 // weeks start on. Weekdays count from Sunday, as in Go's time package.
 type Locale struct {
-	// Months are the month names, January first.
+	// Months are the month names, January first, as a month's title
+	// writes them.
 	Months [12]string
+	// MonthsInDates are the month names as a full date writes them, where
+	// a language writes them otherwise, such as марта in Russian; Months
+	// when empty.
+	MonthsInDates [12]string
 	// Weekdays are the weekday names, Sunday first, read out by assistive
 	// technology.
 	Weekdays [7]string
@@ -14,7 +23,27 @@ type Locale struct {
 	ShortWeekdays [7]string
 	// FirstDayOfWeek is the day each week row starts on.
 	FirstDayOfWeek time.Weekday
+	// MonthPattern writes a month's title from {month} and {year};
+	// "{month} {year}" when empty.
+	MonthPattern string
+	// DayPattern writes a day's accessible name from {weekday}, {day},
+	// {month} and {year}; "{weekday}, {day} {month} {year}" when empty.
+	DayPattern string
 }
+
+// The placeholders of a locale's patterns.
+const (
+	weekdayPlaceholder = "{weekday}"
+	dayPlaceholder     = "{day}"
+	monthPlaceholder   = "{month}"
+	yearPlaceholder    = "{year}"
+)
+
+// The patterns of a locale that sets none.
+const (
+	defaultMonthPattern = monthPlaceholder + " " + yearPlaceholder
+	defaultDayPattern   = weekdayPlaceholder + ", " + dayPlaceholder + " " + monthPlaceholder + " " + yearPlaceholder
+)
 
 // English names the months and weekdays with Go's time package, and starts
 // weeks on Sunday.
@@ -33,57 +62,64 @@ func englishLocale() Locale {
 	return locale
 }
 
-// Indonesian names the months and weekdays in Indonesian, and starts weeks
-// on Monday.
-var Indonesian = Locale{
-	Months:         [12]string{"Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"},
-	Weekdays:       [7]string{"Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"},
-	ShortWeekdays:  [7]string{"Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"},
-	FirstDayOfWeek: time.Monday,
-}
-
-// German names the months and weekdays in German, and starts weeks on
-// Monday.
-var German = Locale{
-	Months:         [12]string{"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"},
-	Weekdays:       [7]string{"Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"},
-	ShortWeekdays:  [7]string{"So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"},
-	FirstDayOfWeek: time.Monday,
-}
-
-// French names the months and weekdays in French, and starts weeks on
-// Monday.
-var French = Locale{
-	Months:         [12]string{"janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"},
-	Weekdays:       [7]string{"dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"},
-	ShortWeekdays:  [7]string{"di", "lu", "ma", "me", "je", "ve", "sa"},
-	FirstDayOfWeek: time.Monday,
-}
-
-// Spanish names the months and weekdays in Spanish, and starts weeks on
-// Monday.
-var Spanish = Locale{
-	Months:         [12]string{"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"},
-	Weekdays:       [7]string{"domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"},
-	ShortWeekdays:  [7]string{"do", "lu", "ma", "mi", "ju", "vi", "sá"},
-	FirstDayOfWeek: time.Monday,
-}
-
-// Japanese names the months and weekdays in Japanese, and starts weeks on
-// Sunday.
-var Japanese = Locale{
-	Months:         [12]string{"1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"},
-	Weekdays:       [7]string{"日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"},
-	ShortWeekdays:  [7]string{"日", "月", "火", "水", "木", "金", "土"},
-	FirstDayOfWeek: time.Sunday,
-}
+// The locales of some of the languages gomix speaks, as the Unicode CLDR
+// writes them; ForLanguage gives the others.
+var (
+	// Indonesian names the months and weekdays in Indonesian, and starts
+	// weeks on Sunday.
+	Indonesian = ForLanguage(i18n.Indonesian)
+	// German names the months and weekdays in German, and starts weeks on
+	// Monday.
+	German = ForLanguage(i18n.German)
+	// French names the months and weekdays in French, and starts weeks on
+	// Monday.
+	French = ForLanguage(i18n.French)
+	// Spanish names the months and weekdays in Spanish, and starts weeks on
+	// Monday.
+	Spanish = ForLanguage(i18n.Spanish)
+	// Japanese names the months and weekdays in Japanese, titles a month
+	// 2026年3月, and starts weeks on Sunday.
+	Japanese = ForLanguage(i18n.Japanese)
+)
 
 // label is a day's accessible name, such as "Thursday, 5 March 2026".
 func (locale Locale) label(day time.Time) string {
-	return locale.Weekdays[day.Weekday()] + ", " + decimal(day.Day()) + " " + locale.Months[day.Month()-1] + " " + decimal(day.Year())
+	return strings.NewReplacer(
+		weekdayPlaceholder, locale.Weekdays[day.Weekday()],
+		dayPlaceholder, decimal(day.Day()),
+		monthPlaceholder, locale.datesMonths()[day.Month()-1],
+		yearPlaceholder, decimal(day.Year()),
+	).Replace(locale.dayPattern())
 }
 
 // heading is a month's title, such as "March 2026".
 func (locale Locale) heading(month time.Time) string {
-	return locale.Months[month.Month()-1] + " " + decimal(month.Year())
+	return strings.NewReplacer(
+		monthPlaceholder, locale.Months[month.Month()-1],
+		yearPlaceholder, decimal(month.Year()),
+	).Replace(locale.monthPattern())
+}
+
+// datesMonths are the month names a full date writes.
+func (locale Locale) datesMonths() [12]string {
+	if locale.MonthsInDates[0] == "" {
+		return locale.Months
+	}
+	return locale.MonthsInDates
+}
+
+// monthPattern is the pattern of a month's title.
+func (locale Locale) monthPattern() string {
+	if locale.MonthPattern == "" {
+		return defaultMonthPattern
+	}
+	return locale.MonthPattern
+}
+
+// dayPattern is the pattern of a day's accessible name.
+func (locale Locale) dayPattern() string {
+	if locale.DayPattern == "" {
+		return defaultDayPattern
+	}
+	return locale.DayPattern
 }

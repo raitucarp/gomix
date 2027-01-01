@@ -28,11 +28,11 @@ func SignInTemplate() IsComponent {
 					Stack(
 						Field(
 							FieldLabel(Text("Email")),
-							Input().TypeEmail().Name("email").AutoComplete("email").Placeholder("you@example.com").Required(),
+							Input().TypeEmail().Name("email").AutoCompleteEmail().Placeholder("you@example.com").Required(),
 						),
 						Field(
 							FieldLabel(Text("Password")),
-							PasswordInput().Name("password").AutoComplete("current-password").Required(),
+							PasswordInput().Name("password").AutoCompleteCurrentPassword().Required(),
 							FieldHelperText(Link(Text("Forgot your password?")).Href("#reset")),
 						),
 						Switch(Text("Keep me signed in")).Name("remember"),

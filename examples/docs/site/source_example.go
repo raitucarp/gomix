@@ -27,7 +27,7 @@ func SourceExample(title string, source string, made *HtmlElement, css string, p
 	)
 	return Section(
 		H3(Text(title)).Element().Style(exampleTitleStyle...),
-		Tabs(TabsList(triggers...), contents...).ID(id).VariantLine().SizeSm(),
+		Tabs(TabsList(triggers...), contents...).Id(ElementIdentifier(id)).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
 }
 

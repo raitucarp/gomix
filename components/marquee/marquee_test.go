@@ -36,7 +36,7 @@ func TestDurationSetsTheLoopTime(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Acme")).Orientation(ui.OrientationVertical).Spacing(SpacingLg).Reverse().Paused().Edges().Element().Render()
+	long := Root(element.Text("Acme")).Orientation(ui.OrientationVertical).SpacingLg().Reverse().Paused().Edges().Element().Render()
 	short := Root(element.Text("Acme")).OrientationVertical().SpacingLarge().Reverse().Paused().Edges().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

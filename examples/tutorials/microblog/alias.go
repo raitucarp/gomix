@@ -29,7 +29,6 @@ import (
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
 	element "github.com/raitucarp/gomix/element"
 	lu "github.com/raitucarp/gomix/icons/lucide"
-	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
 )
 
@@ -41,14 +40,6 @@ type (
 	IsComponent  = components.IsComponent
 	IsElement    = element.IsElement
 	Value        = value.Value
-)
-
-const (
-	HtmxRevealed       = htmx.Revealed
-	HtmxSwapAfterBegin = htmx.SwapAfterBegin
-	HtmxSwapOuterHTML  = htmx.SwapOuterHTML
-	HtmxThis           = htmx.This
-	Author             = element.Author
 )
 
 var (
@@ -102,13 +93,8 @@ var (
 	LuUserCheck           = lu.LuUserCheck
 	LuUserPlus            = lu.LuUserPlus
 	LuWaves               = lu.LuWaves
-	Before                = styles.Before
 )
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }

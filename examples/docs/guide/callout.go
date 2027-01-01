@@ -11,7 +11,7 @@ type CalloutComponent struct {
 // technology.
 func Callout(title string, body ...IsElement) *CalloutComponent {
 	icon := LuInfo().Element()
-	icon.AddAttribute("aria-hidden", "true")
+	icon.AriaHidden(true)
 	calloutRecipe.Part(icon, calloutIcon)
 
 	heading := P(Text(title)).Element()
@@ -20,7 +20,7 @@ func Callout(title string, body ...IsElement) *CalloutComponent {
 	content := Div(body...).Element()
 	calloutRecipe.Part(content, calloutBody)
 
-	root := Div(icon, Div(heading, content)).Element().Role("note")
+	root := Div(icon, Div(heading, content)).Element().RoleNote()
 	calloutRecipe.Part(root, RootPart)
 	return &CalloutComponent{element: root}
 }

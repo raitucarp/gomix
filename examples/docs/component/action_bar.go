@@ -38,8 +38,8 @@ func basicActionBar() IsComponent {
 		ActionBar("file-actions",
 			ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 			ActionBarSeparator(),
-			Button(Text("Share")).Type(ButtonTypeButton),
-			Button(Text("Delete")).Type(ButtonTypeButton),
+			Button(Text("Share")).TypeButton(),
+			Button(Text("Delete")).TypeButton(),
 			ActionBarCloseTrigger(),
 		).Selection("files"),
 	).Gap(2)
@@ -65,7 +65,7 @@ func playedActionBar() *ActionBarRootComponent {
 	return ActionBar("playground-actions",
 		ActionBarSelection(ActionBarSelectionCount(), Text(" selected")),
 		ActionBarSeparator(),
-		Button(Text("Share")).Type(ButtonTypeButton),
+		Button(Text("Share")).TypeButton(),
 		ActionBarCloseTrigger(),
 	).Selection("playground-files")
 }

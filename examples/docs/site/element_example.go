@@ -32,7 +32,7 @@ func elementExample(title string, render func() IsComponent, preview bool) *Html
 	)
 	return Section(
 		H3(Text(title)).Element().Style(exampleTitleStyle...),
-		Tabs(TabsList(triggers...), contents...).ID(exampleId(render)).VariantLine().SizeSm(),
+		Tabs(TabsList(triggers...), contents...).Id(ElementIdentifier(exampleId(render))).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
 }
 

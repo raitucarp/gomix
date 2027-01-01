@@ -1,7 +1,5 @@
 package icon_button
 
-import "github.com/raitucarp/gomix/components/button"
-
 // Disabled keeps the button from being used.
 func (icon *RootComponent) Disabled() *RootComponent {
 	icon.button.Disabled()
@@ -17,7 +15,7 @@ func (icon *RootComponent) Loading() *RootComponent {
 
 // Submit makes the button submit its form.
 func (icon *RootComponent) Submit() *RootComponent {
-	icon.button.Type(button.TypeSubmit)
+	icon.button.TypeSubmit()
 	return icon
 }
 

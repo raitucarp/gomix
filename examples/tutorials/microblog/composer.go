@@ -19,7 +19,7 @@ func Composer(text string, problem string) IsComponent {
 		).Gap(3).AlignEnd(),
 	).Action(publishPath).MethodPost()
 	return Box(
-		Htmx(form).Post(publishPath).Target(HtmxSelector("#" + timelineAnchor)).Swap(HtmxSwapAfterBegin),
+		Htmx(form).Post(publishPath).Target(HtmxSelector("#" + timelineAnchor)).SwapAfterBegin(),
 	).Component().Id(composerAnchor)
 }
 

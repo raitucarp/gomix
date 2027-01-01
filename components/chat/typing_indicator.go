@@ -22,11 +22,11 @@ type TypingIndicatorComponent struct {
 func TypingIndicator(name string) *TypingIndicatorComponent {
 	part := element.Div().Element()
 	typingRecipe.Part(part, ui.RootPart)
-	part.Role("status")
+	part.RoleStatus()
 
 	bubble := element.Span().Element()
 	typingRecipe.Part(bubble, partBubble)
-	bubble.Aria("hidden", "true")
+	bubble.AriaHidden(true)
 	for range 3 {
 		dot := element.Span().Element()
 		typingRecipe.Part(dot, partDot)
@@ -52,7 +52,7 @@ func TypingIndicator(name string) *TypingIndicatorComponent {
 func (indicator *TypingIndicatorComponent) Avatar(avatar components.IsComponent) *TypingIndicatorComponent {
 	holder := element.Div().Element()
 	typingRecipe.Part(holder, partAvatar)
-	holder.Aria("hidden", "true")
+	holder.AriaHidden(true)
 	holder.Children(avatar.Element())
 	node := indicator.element.GetNode()
 	node.InsertBefore(holder.GetNode(), node.FirstChild)
@@ -67,8 +67,8 @@ func (indicator *TypingIndicatorComponent) ShowLabel() *TypingIndicatorComponent
 }
 
 // Id sets the indicator's id, which htmx can target to replace it.
-func (indicator *TypingIndicatorComponent) Id(identifier string) *TypingIndicatorComponent {
-	indicator.element.AddAttribute("id", identifier)
+func (indicator *TypingIndicatorComponent) Id(identifier element.ElementIdentifier) *TypingIndicatorComponent {
+	indicator.element.AddAttribute("id", string(identifier))
 	return indicator
 }
 

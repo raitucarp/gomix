@@ -27,7 +27,7 @@ func Root(children ...components.IsComponent) *RootComponent {
 // Label names the chat for assistive technology, such as the person or
 // the topic of the conversation.
 func (chat *RootComponent) Label(label string) *RootComponent {
-	chat.element.Aria("label", label)
+	chat.element.AriaLabel(label)
 	return chat
 }
 

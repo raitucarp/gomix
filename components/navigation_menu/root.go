@@ -31,18 +31,18 @@ func Root(items ...*ItemComponent) *RootComponent {
 	list := element.Ul().Element()
 	recipe.Part(list, partList)
 	behavior.RovingFocus(list, behavior.RovingOptions{Orientation: ui.OrientationHorizontal, NoTypeahead: true})
-	element := element.Nav(list).Element()
-	recipe.Part(element, ui.RootPart)
-	element.AriaTranslation("label", messages.Messages.Main())
+	tag := element.Nav(list).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaLabelTranslation(messages.Messages.Main())
 
 	menu := &RootComponent{
-		element: element, list: list, items: items,
+		element: tag, list: list, items: items,
 		options: menuOptions{OpenDelay: defaultOpenDelay.Milliseconds(), CloseDelay: defaultCloseDelay.Milliseconds(), Hover: true},
 	}
 	for _, item := range items {
 		list.Children(item.element)
 		if item.content != nil {
-			element.Children(item.content.element)
+			tag.Children(item.content.element)
 		}
 	}
 	menu.identify(baseID(items))
@@ -84,12 +84,12 @@ func (menu *RootComponent) place() {
 		placement = ui.PlacementRightStart
 	}
 	if menu.viewport != nil {
-		behavior.Anchor(menu.list, menu.viewport, menu.viewport.GetAttribute("id")+"-anchor", placement)
+		behavior.Anchor(menu.list, menu.viewport, element.ElementIdentifier(menu.viewport.GetAttribute("id")+"-anchor"), placement)
 		return
 	}
 	for _, item := range menu.items {
 		if item.content != nil {
-			behavior.Anchor(item.trigger.element, item.content.element, item.content.element.GetAttribute("id")+"-trigger", placement)
+			behavior.Anchor(item.trigger.element, item.content.element, element.ElementIdentifier(item.content.element.GetAttribute("id")+"-trigger"), placement)
 		}
 	}
 }
@@ -167,22 +167,22 @@ func (menu *RootComponent) Delays(open time.Duration, close time.Duration) *Root
 
 // ID names the menu's panels, which their triggers address. Set it when
 // two menus on one page have the same item values.
-func (menu *RootComponent) ID(id string) *RootComponent {
-	menu.identify(id)
+func (menu *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	menu.identify(string(string(id)))
 	return menu
 }
 
 // Label names the navigation landmark for assistive technology; it is
 // "Main" by default.
 func (menu *RootComponent) Label(label string) *RootComponent {
-	menu.element.Aria("label", label)
+	menu.element.AriaLabel(label)
 	return menu
 }
 
 // LabelTranslation names the menu for assistive technology, said in the
 // page's language.
 func (menu *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
-	menu.element.AriaTranslation("label", phrase)
+	menu.element.AriaLabelTranslation(phrase)
 	return menu
 }
 

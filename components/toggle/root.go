@@ -16,20 +16,20 @@ type RootComponent struct {
 // Icons (LuBold(), RenderGlyph(GlyphStar)) are decoration; a toggle showing
 // only an icon needs a Label.
 func Root(children ...components.IsComponent) *RootComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, ui.RootPart)
+	tag := element.Button().TypeButton().Element()
+	recipe.Part(tag, ui.RootPart)
 	for _, child := range children {
 		childElement := child.Element()
 		if childElement.GetNode().Data == "svg" {
 			recipe.Part(childElement, partIcon)
-			childElement.Aria("hidden", "true")
+			childElement.AriaHidden(true)
 		}
-		element.Children(childElement)
+		tag.Children(childElement)
 	}
-	toggle := &RootComponent{element: element}
+	toggle := &RootComponent{element: tag}
 	toggle.press(false)
-	toggleBinding.Bind(element)
-	behavior.Controllable(element, "pressed")
+	toggleBinding.Bind(tag)
+	behavior.Controllable(tag, "pressed")
 	return toggle
 }
 
@@ -41,18 +41,14 @@ func (toggle *RootComponent) DefaultPressed() *RootComponent {
 
 // press sets the pressed state the page renders with.
 func (toggle *RootComponent) press(pressed bool) {
-	state := "false"
-	if pressed {
-		state = "true"
-	}
-	toggle.element.Aria("pressed", state)
+	toggle.element.AriaPressed(pressed)
 	toggleData.Attach(toggle.element, toggleOptions{Pressed: pressed})
 }
 
 // Label names the toggle for assistive technology when it shows only an
 // icon. The name must not change with the state: aria-pressed says it.
 func (toggle *RootComponent) Label(text string) *RootComponent {
-	toggle.element.Aria("label", text)
+	toggle.element.AriaLabel(text)
 	return toggle
 }
 

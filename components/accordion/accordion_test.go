@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -43,7 +42,7 @@ func TestDefaultValueOpensOnlyThatItem(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := faq().Variant(Enclosed).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := faq().VariantEnclosed().SizeLg().PaletteBlue().Element().Render()
 	short := faq().VariantEnclosed().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -99,7 +98,7 @@ func TestDisabledItemCannotBeToggled(t *testing.T) {
 }
 
 func TestIDNamesTheGroupAndLinksTriggersToContent(t *testing.T) {
-	html := faq().ID("faq").Element().Render()
+	html := faq().Id("faq").Element().Render()
 	for _, want := range []string{
 		`id="faq"`,
 		`name="faq"`,
@@ -118,7 +117,7 @@ func TestIDNamesTheGroupAndLinksTriggersToContent(t *testing.T) {
 }
 
 func TestAccordionsWithTheSameValuesStaySeparateWithIDs(t *testing.T) {
-	first, second := faq().ID("first").Element().Render(), faq().ID("second").Element().Render()
+	first, second := faq().Id("first").Element().Render(), faq().Id("second").Element().Render()
 	if strings.Contains(second, `name="first"`) || !strings.Contains(second, `name="second"`) || !strings.Contains(first, `name="first"`) {
 		t.Errorf("accordions share a group:\n%s\n%s", first, second)
 	}
@@ -139,7 +138,7 @@ func TestDefaultIDsLinkTriggersToContent(t *testing.T) {
 }
 
 func TestIDKeepsAMultipleAccordionUngrouped(t *testing.T) {
-	for _, accordion := range []*RootComponent{faq().Multiple().ID("faq"), faq().ID("faq").Multiple()} {
+	for _, accordion := range []*RootComponent{faq().Multiple().Id("faq"), faq().Id("faq").Multiple()} {
 		html := accordion.Element().Render()
 		if strings.Contains(html, `name="`) || !strings.Contains(html, `aria-controls="faq-content-shipping"`) {
 			t.Errorf("multiple accordion with an id is grouped or unlinked:\n%s", html)

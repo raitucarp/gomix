@@ -68,7 +68,7 @@ func structuralVariants() IsComponent {
 
 func pseudoElementVariants() IsComponent {
 	return Div(
-		HtmlInput().Type(SearchInputType).Placeholder("Search the timetable").Element().Style(
+		HtmlInput().TypeSearch().Placeholder("Search the timetable").Element().Style(
 			WFull(), Px(3), Py(2), RoundedMd(), Border(), BorderColor(TokenEdge), BgColor(TokenSurface),
 			Placeholder(TextColor(TokenInkFaint), Italic()),
 		),

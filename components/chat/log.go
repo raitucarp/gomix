@@ -19,8 +19,8 @@ type LogComponent struct {
 func Log(children ...components.IsComponent) *LogComponent {
 	part := element.Div().Element()
 	recipe.Part(part, partLog)
-	part.Role("log")
-	part.AriaTranslation("label", messages.Messages.Conversation())
+	part.RoleLog()
+	part.AriaLabelTranslation(messages.Messages.Conversation())
 	part.AddAttribute("tabindex", "0")
 	for _, child := range children {
 		part.Children(child.Element())
@@ -29,15 +29,15 @@ func Log(children ...components.IsComponent) *LogComponent {
 }
 
 // Id sets the log's id, which htmx can target to add messages at its end.
-func (log *LogComponent) Id(identifier string) *LogComponent {
-	log.element.AddAttribute("id", identifier)
+func (log *LogComponent) Id(identifier element.ElementIdentifier) *LogComponent {
+	log.element.AddAttribute("id", string(identifier))
 	return log
 }
 
 // Label renames the log for assistive technology, in place of
 // "Conversation".
 func (log *LogComponent) Label(label string) *LogComponent {
-	log.element.Aria("label", label)
+	log.element.AriaLabel(label)
 	return log
 }
 

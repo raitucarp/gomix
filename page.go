@@ -264,14 +264,14 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	translate(theLayout.Element().GetNode(), language, page.languages, page.addressLanguages)
 
 	head := []element.IsHeadElement{
-		element.Meta().CharSet("UTF-8"),
-		element.Meta().Name(element.MetaNameViewport).Content("width=device-width, initial-scale=1.0"),
+		element.Meta().CharSetUTF8(),
+		element.Meta().NameViewport().Content("width=device-width, initial-scale=1.0"),
 		element.Title(
 			fasttemplate.New(page.title, "{", "}").ExecuteString(page.params),
 		),
 	}
 	if page.description != "" {
-		head = append(head, element.Meta().Name(element.MetaNameDescription).Content(page.description))
+		head = append(head, element.Meta().NameDescription().Content(page.description))
 	}
 	head = append(head, page.searchHead(fasttemplate.New(page.plainTitle, "{", "}").ExecuteString(page.params))...)
 	for _, entry := range page.headElements {
@@ -317,7 +317,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		),
 	).Lang(lang)
 	if language.Direction() == i18n.RightToLeft {
-		document.Element().Dir(element.DirectionRtl)
+		document.Element().DirRtl()
 	}
 	layout := components.Component(document)
 

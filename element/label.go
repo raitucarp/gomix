@@ -8,8 +8,8 @@ type label struct {
 	el *HtmlElement
 }
 
-func (l *label) For(elementId string) *label {
-	l.el.AddAttribute("for", elementId)
+func (l *label) For(identifier ElementIdentifier) *label {
+	l.el.AddAttribute("for", string(identifier))
 	return l
 }
 

@@ -1,13 +1,26 @@
 package treeview
 
-// checkState is an item's aria-checked value: "true" when it, or every
-// enabled item without children inside it, is checked, "mixed" when only
-// some are, and "false" otherwise.
-func checkState(item *ItemComponent, checked map[string]bool) string {
-	leaves := item.leaves()
+// checkedState is how much of an item is checked, written as the
+// checkbox's data-state.
+type checkedState string
+
+const (
+	stateUnchecked     checkedState = "unchecked"
+	stateChecked       checkedState = "checked"
+	statePartlyChecked checkedState = "indeterminate"
+)
+
+// checkState is how much of an item is checked: all of it when it, or
+// every enabled item without children inside it, is checked, partly when
+// only some are, and not at all otherwise.
+func checkState(item *ItemComponent, checked map[string]bool) checkedState {
 	if len(item.children) == 0 {
-		return map[bool]string{true: "true", false: "false"}[checked[item.value]]
+		if checked[item.value] {
+			return stateChecked
+		}
+		return stateUnchecked
 	}
+	leaves := item.leaves()
 	count := 0
 	for _, leaf := range leaves {
 		if checked[leaf.value] {
@@ -16,10 +29,10 @@ func checkState(item *ItemComponent, checked map[string]bool) string {
 	}
 	switch {
 	case count == 0:
-		return "false"
+		return stateUnchecked
 	case count == len(leaves):
-		return "true"
+		return stateChecked
 	default:
-		return "mixed"
+		return statePartlyChecked
 	}
 }

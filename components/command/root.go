@@ -27,7 +27,7 @@ type RootComponent struct {
 func Root(name string, entries ...Entry) *RootComponent {
 	palette := &RootComponent{
 		element:    element.Div().Element(),
-		input:      element.Input().Type(element.SearchInputType).Element(),
+		input:      element.Input().TypeSearch().Element(),
 		list:       element.Div().Element(),
 		empty:      element.Div(element.Translation(messages.Messages.NoResults())).Element(),
 		identifier: identifier(name),
@@ -42,39 +42,39 @@ func Root(name string, entries ...Entry) *RootComponent {
 	icon := glyph.Render(ui.GlyphSearch)
 	recipe.Part(icon, partInputIcon)
 	recipe.Part(palette.input, partInput)
-	palette.input.Id(id + "-input")
-	palette.input.Role("combobox")
+	palette.input.Id(element.ElementIdentifier(id + "-input"))
+	palette.input.RoleCombobox()
 	palette.input.AddAttribute("autocomplete", "off")
 	palette.input.AddAttribute("spellcheck", "false")
-	palette.input.Aria("autocomplete", "list")
-	palette.input.Aria("expanded", "true")
-	palette.input.Aria("controls", id+"-list")
-	palette.input.AriaTranslation("label", messages.Messages.SearchCommands())
+	palette.input.AriaAutoCompleteList()
+	palette.input.AriaExpanded(true)
+	palette.input.AriaControls(element.ElementIdentifier(id + "-list"))
+	palette.input.AriaLabelTranslation(messages.Messages.SearchCommands())
 	inputBinding.Bind(palette.input)
 	control.Children(icon, palette.input)
 
 	recipe.Part(palette.list, partList)
-	palette.list.Id(id + "-list")
-	palette.list.Role("listbox")
-	palette.list.AriaTranslation("label", messages.Messages.Commands())
+	palette.list.Id(element.ElementIdentifier(id + "-list"))
+	palette.list.RoleListBox()
+	palette.list.AriaLabelTranslation(messages.Messages.Commands())
 
 	groups, commands := 0, 0
 	for _, entry := range entries {
 		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
 			heading := id + "-group-" + strconv.Itoa(groups)
-			group.label.Id(heading)
-			group.element.Aria("labelledby", heading)
+			group.label.Id(element.ElementIdentifier(heading))
+			group.element.AriaLabelledBy(element.ElementIdentifier(heading))
 			groups++
 		}
 		for _, item := range entry.items() {
-			item.element.Id(id + "-option-" + strconv.Itoa(commands))
+			item.element.Id(element.ElementIdentifier(id + "-option-" + strconv.Itoa(commands)))
 			commands++
 		}
 		palette.list.Children(entry.Element())
 	}
 
 	recipe.Part(palette.empty, partEmpty)
-	palette.empty.Role("status")
+	palette.empty.RoleStatus()
 	palette.empty.AddAttributeBool("hidden")
 	emptyBinding.Bind(palette.empty)
 
@@ -97,7 +97,7 @@ func (palette *RootComponent) Placeholder(text string) *RootComponent {
 // Label names the input for assistive technology; "Search commands" when
 // not set.
 func (palette *RootComponent) Label(text string) *RootComponent {
-	palette.input.Aria("label", text)
+	palette.input.AriaLabel(text)
 	return palette
 }
 
@@ -111,7 +111,7 @@ func (palette *RootComponent) PlaceholderTranslation(phrase i18n.Phrase) *RootCo
 // LabelTranslation names the input for assistive technology, said in the
 // page's language.
 func (palette *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
-	palette.input.AriaTranslation("label", phrase)
+	palette.input.AriaLabelTranslation(phrase)
 	return palette
 }
 

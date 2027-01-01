@@ -4,6 +4,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"strconv"
 	"time"
 )
@@ -11,16 +12,22 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element        *element.HtmlElement
-	label          *element.HtmlElement
-	field          *element.HtmlElement
-	name           string
-	identifier     string
-	value          string
-	min            string
-	max            string
-	order          Order
-	separator      string
+	element    *element.HtmlElement
+	label      *element.HtmlElement
+	labelText  string
+	field      *element.HtmlElement
+	name       string
+	identifier string
+	value      string
+	min        string
+	max        string
+	// order and separator are those the app chose, or empty to take the
+	// page's language's.
+	order     Order
+	separator string
+	// language is the language a page renders the input in, once its
+	// localizer runs; until then the input reads in English.
+	language       i18n.Language
 	segmented      bool
 	submitted      bool
 	accessibleName string
@@ -38,8 +45,6 @@ func Root(name string) *RootComponent {
 		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
-		order:      MonthDayYear,
-		separator:  "/",
 		submitted:  true,
 	}
 	recipe.Part(input.element, ui.RootPart)
@@ -67,20 +72,21 @@ func (input *RootComponent) update() {
 		input.element.AddAttributeBool("data-invalid")
 	}
 	input.element.AddAttribute("data-mode", map[bool]string{true: "segmented", false: "native"}[input.segmented])
+	input.followLanguage()
 }
 
 // native renders the browser's date input.
 func (input *RootComponent) native() *element.HtmlElement {
-	field := element.Input().Type(element.DateInputType).Name(input.name).Element()
+	field := element.Input().TypeDate().Name(input.name).Element()
 	recipe.Part(field, partInput)
-	field.Id(input.identifier)
+	field.Id(element.ElementIdentifier(input.identifier))
 	for attribute, value := range map[string]string{"value": input.value, "min": input.min, "max": input.max} {
 		if value != "" {
 			field.AddAttribute(attribute, value)
 		}
 	}
 	if input.accessibleName != "" {
-		field.Aria("label", input.accessibleName)
+		field.AriaLabel(input.accessibleName)
 	}
 	if !input.submitted {
 		field.RemoveAttribute("name")
@@ -94,41 +100,48 @@ func (input *RootComponent) native() *element.HtmlElement {
 func (input *RootComponent) segments() *element.HtmlElement {
 	control := element.Div().Element()
 	recipe.Part(control, partControl)
-	control.Id(input.identifier)
-	control.Role("group")
+	control.Id(element.ElementIdentifier(input.identifier))
+	control.RoleGroup()
 	if input.label != nil {
-		control.Aria("labelledby", input.identifier+"-label")
+		control.AriaLabelledBy(element.ElementIdentifier(input.identifier + "-label"))
 	}
 	if input.accessibleName != "" {
-		control.Aria("label", input.accessibleName)
+		control.AriaLabel(input.accessibleName)
 	}
 	values := map[string]string{}
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
 		values = map[string]string{"year": strconv.Itoa(parsed.Year()), "month": strconv.Itoa(int(parsed.Month())), "day": strconv.Itoa(parsed.Day())}
 	}
-	for index, name := range input.order.segments() {
+	written := input.writtenDate()
+	placeholders := map[string]string{}
+	for name, phrase := range segmentPlaceholders {
+		placeholders[name] = phrase.In(input.shownLanguage())
+	}
+	for index, name := range written.order.segments() {
 		if index > 0 {
-			separator := element.Span(element.Text(input.separator)).Element()
+			separator := element.Span(element.Text(written.separator)).Element()
 			recipe.Part(separator, partSeparator)
-			separator.Aria("hidden", "true")
+			separator.AriaHidden(true)
 			control.Children(separator)
 		}
 		segment := element.Span().Element()
 		recipe.Part(segment, partSegment)
-		segment.Role("spinbutton")
+		segment.RoleSpinButton()
 		segment.AddAttribute("data-segment", name)
-		segment.AriaTranslation("label", segmentLabels[name])
-		segment.Aria("valuemin", "1")
-		segment.Aria("valuemax", strconv.Itoa(segmentMaximums[name]))
+		segment.AriaLabelTranslation(segmentLabels[name])
+		segment.AriaValueMinimum(1)
+		segment.AriaValueMaximum(float64(segmentMaximums[name]))
 		segment.AddAttribute("inputmode", "numeric")
 		if values[name] != "" {
-			segment.Aria("valuenow", values[name])
-			segment.Aria("valuetext", values[name])
+			if number, err := strconv.ParseFloat(values[name], 64); err == nil {
+				segment.AriaValueNow(number)
+			}
+			segment.AriaValueText(values[name])
 			segment.Children(element.Text(padded(values[name], name)))
 		} else {
-			segment.AriaTranslation("valuetext", messages.Messages.Empty())
+			segment.AriaValueTextTranslation(messages.Messages.Empty())
 			segment.AddAttributeBool("data-placeholder-shown")
-			segment.Children(element.Text(segmentPlaceholders[name]))
+			segment.Children(element.Text(placeholders[name]))
 		}
 		if !input.disabled {
 			segment.TabIndex(0)
@@ -137,7 +150,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
-	hidden := element.Input().Type(element.HiddenInputType).Name(input.name).Value(input.value).Element()
+	hidden := element.Input().TypeHidden().Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
 	if !input.submitted {
 		hidden.RemoveAttribute("name")
@@ -148,7 +161,8 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	hiddenInputBinding.Bind(hidden)
 	control.Children(hidden)
 	rootBinding.Bind(input.element)
-	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: segmentPlaceholders})
+	emptyMessage.Attach(input.element, messages.Messages.Templates().Empty())
+	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: placeholders})
 	return control
 }
 
@@ -160,25 +174,25 @@ func (input *RootComponent) states(target *element.HtmlElement) {
 		if native {
 			target.AddAttributeBool("disabled")
 		} else {
-			target.Aria("disabled", "true")
+			target.AriaDisabled(true)
 		}
 	}
 	if input.readOnly {
 		if native {
 			target.AddAttributeBool("readonly")
 		} else {
-			target.Aria("readonly", "true")
+			target.AriaReadOnly(true)
 		}
 	}
 	if input.required {
 		if native {
 			target.AddAttributeBool("required")
 		} else {
-			target.Aria("required", "true")
+			target.AriaRequired(true)
 		}
 	}
 	if input.invalid {
-		target.Aria("invalid", "true")
+		target.AriaInvalid(true)
 	}
 }
 

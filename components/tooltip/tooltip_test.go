@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -50,7 +49,7 @@ func TestShowArrowAddsOnePopoverArrow(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := saveHint().Placement(ui.PlacementBottomEnd).Element().Render()
+	long := saveHint().PlacementBottomEnd().Element().Render()
 	short := saveHint().PlacementBottomEnd().Element().Render()
 	if long != short || !strings.Contains(short, `data-placement="bottom-end"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

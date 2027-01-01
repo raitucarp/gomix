@@ -30,7 +30,7 @@ type RootComponent struct {
 func Root() *RootComponent {
 	pin := &RootComponent{element: element.Div().Element(), length: 4, kind: Numeric, options: options{Type: Numeric}}
 	recipe.Part(pin.element, ui.RootPart)
-	pin.element.Role("group")
+	pin.element.RoleGroup()
 	pin.render()
 	return pin
 }
@@ -46,7 +46,7 @@ func (pin *RootComponent) render() {
 		pin.element.Children(pin.cell(index, characters))
 	}
 	if pin.label != "" {
-		pin.element.Aria("label", pin.label)
+		pin.element.AriaLabel(pin.label)
 	}
 	pinInputData.Attach(pin.element, pin.options)
 }
@@ -54,7 +54,7 @@ func (pin *RootComponent) render() {
 // cell renders the cell at index, holding its character of the default
 // value. Without JavaScript each cell is a one-character field of its own.
 func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElement {
-	cell := element.Input().Type(element.TextInputType).Element()
+	cell := element.Input().TypeText().Element()
 	recipe.Part(cell, partInput)
 	if pin.masked {
 		cell.AddAttribute("type", "password")
@@ -79,9 +79,9 @@ func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElemen
 		cell.AddAttribute("placeholder", pin.placeholder)
 	}
 	if pin.kind == Numeric {
-		cell.AriaTranslation("label", messages.Messages.DigitOf(index+1, pin.length))
+		cell.AriaLabelTranslation(messages.Messages.DigitOf(index+1, pin.length))
 	} else {
-		cell.AriaTranslation("label", messages.Messages.CharacterOf(index+1, pin.length))
+		cell.AriaLabelTranslation(messages.Messages.CharacterOf(index+1, pin.length))
 	}
 	if pin.disabled {
 		cell.AddAttributeBool("disabled")
@@ -93,7 +93,7 @@ func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElemen
 		cell.AddAttributeBool("required")
 	}
 	if pin.invalid {
-		cell.Aria("invalid", "true")
+		cell.AriaInvalid(true)
 	}
 	cellBinding.Bind(cell)
 	return cell

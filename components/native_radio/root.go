@@ -13,7 +13,7 @@ type RootComponent struct {
 
 // Root renders a native radio button.
 func Root() *RootComponent {
-	element := element.Input().Type(element.RadioInputType).Element()
+	element := element.Input().TypeRadio().Element()
 	recipe.Part(element, ui.RootPart)
 	return &RootComponent{element: element}
 }

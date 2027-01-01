@@ -2,7 +2,6 @@ package calendar
 
 import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -131,7 +130,7 @@ func TestRangeSubmitsAnInterval(t *testing.T) {
 
 func TestLocaleNamesMonthsAndWeekdays(t *testing.T) {
 	html := march().Locale(German).Element().RenderIn(i18n.English)
-	for _, want := range []string{">März 2026</div>", `abbr="Montag">Mo</th>`, `aria-label="Donnerstag, 5 März 2026"`, `data-date="2026-02-23"`} {
+	for _, want := range []string{">März 2026</div>", `abbr="Montag">Mo</th>`, `aria-label="Donnerstag, 5. März 2026"`, `data-date="2026-02-23"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("German calendar lacks %s", want)
 		}
@@ -149,7 +148,7 @@ func TestChosenDateShowsItsMonth(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := march().Variant(Outline).Size(SizeLg).Palette(ui.PaletteOrange).Element().RenderIn(i18n.English)
+	long := march().VariantOutline().SizeLg().PaletteOrange().Element().RenderIn(i18n.English)
 	short := march().VariantOutline().SizeLarge().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

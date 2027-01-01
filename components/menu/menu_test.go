@@ -7,9 +7,7 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
-	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -78,7 +76,7 @@ func TestSubmenuOpensBesideItsItem(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := file().Variant(Solid).Size(SizeSm).Placement(ui.PlacementTop).Palette(ui.PaletteTeal).Element().Render()
+	long := file().Variant(Solid).SizeSm().PlacementTop().PaletteTeal().Element().Render()
 	short := file().VariantSolid().SizeSmall().PlacementTop().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -131,7 +129,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // A link item can name the language of the page it links to.
 func TestLinkItemNamesItsLanguage(t *testing.T) {
-	html := Item("indonesian", element.Text("Bahasa Indonesia")).Href("/id/").HrefLang(i18n.Indonesian).Element().Render()
+	html := Item("indonesian", element.Text("Bahasa Indonesia")).Href("/id/").HrefLangIndonesian().Element().Render()
 	if !strings.Contains(html, `href="/id/"`) || !strings.Contains(html, `hreflang="id"`) {
 		t.Errorf("the link does not name its language: %s", html)
 	}

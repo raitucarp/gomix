@@ -87,9 +87,31 @@ func (s *svg) Height(height int) *svg {
 	return s
 }
 
-// PreserveAspectRatio sets how the view box fits the drawing's box when
-// their shapes differ, such as "xMidYMid meet" or "none".
-func (s *svg) PreserveAspectRatio(value string) *svg {
+// PreserveAspectRatio sets where the view box sits in the drawing's box
+// when their shapes differ, or that it stretches to fill it:
+// PreserveAspectRatioXMidYMid(), PreserveAspectRatioNone().
+func (s *svg) PreserveAspectRatio(alignment AspectRatioAlignment) *svg {
+	_, fit, _ := strings.Cut(s.el.GetAttribute("preserveAspectRatio"), " ")
+	return s.aspectRatio(string(alignment), fit)
+}
+
+// AspectRatioFit sets whether the view box fits inside the drawing's box
+// or covers it, when the two differ in shape: AspectRatioFitSlice().
+func (s *svg) AspectRatioFit(fit AspectRatioFit) *svg {
+	alignment, _, _ := strings.Cut(s.el.GetAttribute("preserveAspectRatio"), " ")
+	if alignment == "" {
+		alignment = string(AspectRatioAlignmentXMidYMid)
+	}
+	return s.aspectRatio(alignment, string(fit))
+}
+
+// aspectRatio writes preserveAspectRatio from its alignment and its fit,
+// which may be empty.
+func (s *svg) aspectRatio(alignment string, fit string) *svg {
+	value := alignment
+	if fit != "" {
+		value += " " + fit
+	}
 	s.el.AddAttribute("preserveAspectRatio", value)
 	return s
 }

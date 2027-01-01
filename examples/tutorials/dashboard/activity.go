@@ -8,7 +8,7 @@ const activityPath = FragmentPath("/fragments/activity")
 // activityPanel shows the latest activity, and a button that asks the
 // server for a fresh list and swaps it in, without reloading the page.
 func activityPanel() IsComponent {
-	refresh := Htmx(Button(Text("Refresh")).Type(ButtonTypeButton).Element().Style(buttonStyle...)).
+	refresh := Htmx(Button(Text("Refresh")).TypeButton().Element().Style(buttonStyle...)).
 		Get(string(activityPath)).
 		Target("#activity")
 	return Div(

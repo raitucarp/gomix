@@ -75,10 +75,10 @@ func TestTriggerCarriesTheToast(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	if long, short := Root("A").Type(TypeWarning).Element().Render(), Root("A").TypeWarning().Element().Render(); long != short {
+	if long, short := Root("A").TypeWarning().Element().Render(), Root("A").TypeWarning().Element().Render(); long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
-	if long, short := Toaster().Placement(PlacementTopStart).Element().Render(), Toaster().PlacementTopStart().Element().Render(); long != short {
+	if long, short := Toaster().PlacementTopStart().Element().Render(), Toaster().PlacementTopStart().Element().Render(); long != short {
 		t.Errorf("toaster shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }

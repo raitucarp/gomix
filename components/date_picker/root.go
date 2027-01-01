@@ -32,15 +32,18 @@ type RootComponent struct {
 	max              time.Time
 	disabledWeekdays []time.Weekday
 	disabledDates    []time.Time
-	locale           calendar.Locale
-	order            Order
-	presets          []Preset
-	placement        behavior.Placement
-	variant          Variant
-	size             Size
-	disabled         bool
-	required         bool
-	invalid          bool
+	// locale and order are those the app chose; without them the
+	// calendar and the inputs follow the page's language.
+	locale       calendar.Locale
+	localeChosen bool
+	order        Order
+	presets      []Preset
+	placement    behavior.Placement
+	variant      Variant
+	size         Size
+	disabled     bool
+	required     bool
+	invalid      bool
 }
 
 // Root renders a date picker for one date. name is the field name forms
@@ -51,8 +54,6 @@ func Root(name string) *RootComponent {
 		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
-		locale:     calendar.English,
-		order:      MonthDayYear,
 		placement:  behavior.BottomStart,
 		variant:    Outline,
 		size:       SizeMd,
@@ -71,31 +72,31 @@ func (picker *RootComponent) update() {
 	if picker.label != "" {
 		label := element.Label(element.Text(picker.label)).Element()
 		recipe.Part(label, partLabel)
-		label.Id(id + "-label")
+		label.Id(element.ElementIdentifier(id + "-label"))
 		picker.element.Children(label)
 	}
 
 	control := element.Div().Element()
 	recipe.Part(control, partControl)
-	control.Role("group")
+	control.RoleGroup()
 	if picker.label != "" {
-		control.Aria("labelledby", id+"-label")
+		control.AriaLabelledBy(element.ElementIdentifier(id + "-label"))
 	}
 	if picker.isRange {
 		control.Children(picker.input("start", "Start date", 0))
 		separator := element.Span(element.Text("–")).Element()
 		recipe.Part(separator, partRangeSeparator)
-		separator.Aria("hidden", "true")
+		separator.AriaHidden(true)
 		control.Children(separator, picker.input("end", "End date", 1))
 	} else {
 		control.Children(picker.input("date", "Date", 0))
 	}
 
-	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).Type(element.ButtonTypeButton).Element()
+	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).TypeButton().Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AddAttribute("popovertarget", id+"-content")
-	trigger.Aria("haspopup", "dialog")
-	trigger.AriaTranslation("label", picker.chooseLabel())
+	trigger.AriaHasPopupDialog()
+	trigger.AriaLabelTranslation(picker.chooseLabel())
 	if picker.disabled {
 		trigger.AddAttributeBool("disabled")
 	}
@@ -103,17 +104,17 @@ func (picker *RootComponent) update() {
 
 	content := element.Div().Element()
 	recipe.Part(content, partContent)
-	content.Id(id + "-content")
+	content.Id(element.ElementIdentifier(id + "-content"))
 	content.AddAttribute("popover", "auto")
-	content.Role("dialog")
-	content.AriaTranslation("label", picker.chooseLabel())
+	content.RoleDialog()
+	content.AriaLabelTranslation(picker.chooseLabel())
 	contentBinding.Bind(content)
 	if len(picker.presets) > 0 {
 		content.Children(picker.presetList())
 	}
 	content.Children(picker.calendar())
 
-	hidden := element.Input().Type(element.HiddenInputType).Name(picker.name).Value(picker.serialized()).Element()
+	hidden := element.Input().TypeHidden().Name(picker.name).Value(picker.serialized()).Element()
 	recipe.Part(hidden, partHiddenInput)
 	hiddenInputBinding.Bind(hidden)
 	if picker.disabled {
@@ -121,7 +122,7 @@ func (picker *RootComponent) update() {
 	}
 
 	picker.element.Children(control, content, hidden)
-	behavior.Anchor(control, content, id+"-control", picker.placement)
+	behavior.Anchor(control, content, element.ElementIdentifier(id+"-control"), picker.placement)
 	picker.element.RemoveAttribute("data-disabled")
 	if picker.disabled {
 		picker.element.AddAttributeBool("data-disabled")
@@ -132,8 +133,11 @@ func (picker *RootComponent) update() {
 // input renders one segmented date input: the date, or a range's start
 // or end.
 func (picker *RootComponent) input(part string, name string, index int) *dateinput.RootComponent {
-	input := dateinput.Root(picker.name + "-" + part).Order(dateinput.Order(picker.order)).Unsubmitted().
+	input := dateinput.Root(picker.name + "-" + part).Segmented().Unsubmitted().
 		Variant(dateinput.Variant(picker.variant)).Size(dateinput.Size(picker.size))
+	if picker.order != "" {
+		input.Order(dateinput.Order(picker.order))
+	}
 	if picker.label != "" {
 		name = picker.label + ", " + strings.ToLower(name[:1]) + name[1:]
 	}
@@ -162,8 +166,10 @@ func (picker *RootComponent) input(part string, name string, index int) *dateinp
 
 // calendar renders the popover's calendar with the picker's options.
 func (picker *RootComponent) calendar() *calendar.RootComponent {
-	calendar := calendar.Root(picker.name + "-calendar").Unsubmitted().Today(picker.today).Locale(picker.locale).
-		Size(picker.calendarSize())
+	calendar := calendar.Root(picker.name + "-calendar").Unsubmitted().Today(picker.today).Size(picker.calendarSize())
+	if picker.localeChosen {
+		calendar.Locale(picker.locale)
+	}
 	switch {
 	case picker.isRange && len(picker.value) == 2:
 		calendar.DefaultRange(picker.value[0], picker.value[1])
@@ -191,15 +197,15 @@ func (picker *RootComponent) calendar() *calendar.RootComponent {
 func (picker *RootComponent) presetList() *element.HtmlElement {
 	list := element.Div().Element()
 	recipe.Part(list, partPresets)
-	list.Role("group")
-	list.AriaTranslation("label", messages.Messages.Presets())
+	list.RoleGroup()
+	list.AriaLabelTranslation(messages.Messages.Presets())
 	current := picker.serialized()
 	for _, preset := range picker.presets {
-		button := element.Button(element.Text(preset.Label)).Type(element.ButtonTypeButton).Element()
+		button := element.Button(element.Text(preset.Label)).TypeButton().Element()
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
-		button.Aria("pressed", map[bool]string{true: "true", false: "false"}[value == current])
+		button.AriaPressed(value == current)
 		presetBinding.Bind(button)
 		list.Children(button)
 	}

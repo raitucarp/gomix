@@ -35,7 +35,7 @@ var buttonRecipe = NewRecipe("tide-button",
 
 // ActionButton is a button in the app's style.
 func ActionButton(label string, variant ButtonVariant) *HtmlElement {
-	button := Button(Text(label)).Type(ButtonTypeButton).Element()
+	button := Button(Text(label)).TypeButton().Element()
 	buttonRecipe.Part(button, RootPart)
 	buttonRecipe.Set(button, KeyVariant, string(variant))
 	return button

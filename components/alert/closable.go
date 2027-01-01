@@ -21,7 +21,7 @@ const closeAttribute = "data-alert-close"
 // Closable adds a close button at the alert's end that hides it. label
 // names the button for assistive technology, e.g. "Dismiss".
 func (alert *RootComponent) Closable(label string) *RootComponent {
-	button := close_button.Root().Label(label).Size(close_button.SizeSmall).Element()
+	button := close_button.Root().Label(label).SizeSmall().Element()
 	button.AddAttributeBool(closeAttribute)
 	area := element.Div(button).Element()
 	recipe.Part(area, partCloseArea)

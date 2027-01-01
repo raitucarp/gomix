@@ -1,7 +1,6 @@
 package kbd
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
@@ -32,7 +31,7 @@ func TestGroupOptionsApplyToEveryKey(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("K")).Variant(Surface).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
+	long := Root(element.Text("K")).VariantSurface().SizeLg().PaletteBlue().Element().Render()
 	short := Root(element.Text("K")).VariantSurface().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

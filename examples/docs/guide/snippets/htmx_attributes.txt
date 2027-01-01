@@ -1,4 +1,4 @@
 search := Input().Name("query").Element()
-Htmx(search).Get("/fragments/search").Target("#results")
-search.AddAttribute("hx-trigger", "input changed delay:300ms")
-search.AddAttribute("hx-swap", "innerHTML")
+Htmx(search).Get("/fragments/search").Target("#results").
+	TriggerWith(HtmxOn(HtmxInput).Changed().Delay(300 * time.Millisecond)).
+	SwapInnerHTML()

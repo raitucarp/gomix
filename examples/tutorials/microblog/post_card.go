@@ -33,7 +33,7 @@ func LikeButton(post Post, reader string) IsComponent {
 	if post.Liked {
 		button = Button(LuHeart(), VisuallyHidden(Text("Take back your like")), count).VariantGhost().SizeSmall().PaletteRed()
 	}
-	return Htmx(button).Post(LikeRoute.Href(PostAddress{Number: post.Number})).Target(HtmxThis).Swap(HtmxSwapOuterHTML)
+	return Htmx(button).Post(LikeRoute.Href(PostAddress{Number: post.Number})).TargetThis().SwapOuterHTML()
 }
 
 // likeFragment toggles the reader's like and answers with the button.

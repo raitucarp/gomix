@@ -29,7 +29,7 @@ const (
 // and is still submitted with its form.
 func CheckableReadOnly(input *element.HtmlElement) {
 	input.AddAttributeBool(CheckableReadOnlyAttribute)
-	input.Aria("readonly", "true")
+	input.AriaReadOnly(true)
 }
 
 // CheckableIndeterminate shows a checkbox input as mixed, neither checked

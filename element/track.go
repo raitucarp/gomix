@@ -38,6 +38,9 @@ func (t *track) Src(url string) *track {
 	return t
 }
 
+// SrcLang says the language of the track's text.
+//
+//gomix:noshortcuts
 func (t *track) SrcLang(code LanguageCode) *track {
 	t.el.AddAttribute("srclang", string(code))
 	return t

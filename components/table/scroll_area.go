@@ -15,17 +15,17 @@ type ScrollAreaComponent struct {
 // height, with utility styles, to scroll the rows under a sticky header.
 // It is a focusable region, so keyboard users can scroll it too.
 func ScrollArea(table *RootComponent) *ScrollAreaComponent {
-	element := element.Div(table.element).Element()
-	recipe.Part(element, partScrollArea)
-	element.Role("region")
-	element.TabIndex(0)
-	return &ScrollAreaComponent{element: element}
+	tag := element.Div(table.element).Element()
+	recipe.Part(tag, partScrollArea)
+	tag.RoleRegion()
+	tag.TabIndex(0)
+	return &ScrollAreaComponent{element: tag}
 }
 
 // Label names the scrolling region for assistive technology, such as the
 // table's caption.
 func (area *ScrollAreaComponent) Label(text string) *ScrollAreaComponent {
-	area.element.Aria("label", text)
+	area.element.AriaLabel(text)
 	return area
 }
 

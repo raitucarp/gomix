@@ -24,7 +24,7 @@ func Item(value string, trigger *TriggerComponent, content *ContentComponent) *I
 func (item *ItemComponent) Disabled() *ItemComponent {
 	item.element.AddAttributeBool("data-disabled")
 	heading := item.trigger.element
-	heading.Aria("disabled", "true")
+	heading.AriaDisabled(true)
 	heading.AddAttribute("tabindex", "-1") // the focus group skips it too
 	return item
 }

@@ -20,11 +20,11 @@ type RootComponent struct {
 // five seconds. Rendered inside a Toaster, the toaster times it;
 // anywhere else it stays.
 func Root(title string) *RootComponent {
-	element := element.Div().Element()
-	recipe.Part(element, ui.RootPart)
-	element.Aria("atomic", "true")
+	tag := element.Div().Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaAtomic(true)
 	toast := &RootComponent{
-		element: element,
+		element: tag,
 		options: options{Title: title, Type: TypeInfo, Duration: defaultDuration.Milliseconds()},
 	}
 	toast.render()
@@ -97,7 +97,7 @@ func (toast *RootComponent) render() {
 func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions options) {
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	indicator.Aria("hidden", "true")
+	indicator.AriaHidden(true)
 	for _, glyphType := range glyphTypes {
 		indicator.Children(glyphType.indicator())
 	}
@@ -114,12 +114,12 @@ func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions optio
 	theElement.Children(indicator, content)
 
 	if toastOptions.Action != nil {
-		button := button.Root(element.Text(toastOptions.Action.Label)).Variant(button.Outline).Size(button.SizeXs).Element()
+		button := button.Root(element.Text(toastOptions.Action.Label)).VariantOutline().SizeXs().Element()
 		button.AddAttribute(actionAttribute, toastOptions.Action.Event)
 		theElement.Children(button)
 	}
 	if toastOptions.Closable {
-		button := close_button.Root().Size(close_button.SizeXs).Element()
+		button := close_button.Root().SizeXs().Element()
 		button.AddAttributeBool(closeAttribute)
 		theElement.Children(button)
 	}

@@ -1,7 +1,6 @@
 package native_radio
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"strings"
 	"testing"
 )
@@ -16,7 +15,7 @@ func TestRendersTheNativeControl(t *testing.T) {
 }
 
 func TestPaletteTintsTheControl(t *testing.T) {
-	if html := Root().Palette(ui.PaletteGreen).Element().Render(); !strings.Contains(html, `data-palette="green"`) {
+	if html := Root().PaletteGreen().Element().Render(); !strings.Contains(html, `data-palette="green"`) {
 		t.Errorf("no palette:\n%s", html)
 	}
 }

@@ -156,7 +156,7 @@ func TestComposerDisabledDisablesFieldAndButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Message(MessageContent(element.Text("Hi"))).Variant(Plain).Size(SizeLg).Element().Render()
+	long := Message(MessageContent(element.Text("Hi"))).VariantPlain().SizeLg().Element().Render()
 	short := Message(MessageContent(element.Text("Hi"))).VariantPlain().SizeLarge().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

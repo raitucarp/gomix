@@ -19,8 +19,8 @@ type RootComponent struct {
 // Root renders a menu. identifier is the id of its list and must be
 // unique on the page. parts are the trigger and the content; the list
 // opens below the trigger, aligned to its start.
-func Root(identifier string, parts ...components.IsComponent) *RootComponent {
-	menu := &RootComponent{element: element.Div().Element(), identifier: identifier}
+func Root(identifier element.ElementIdentifier, parts ...components.IsComponent) *RootComponent {
+	menu := &RootComponent{element: element.Div().Element(), identifier: string(identifier)}
 	recipe.Part(menu.element, ui.RootPart)
 	menu.element.AddAttribute("x-data", menuData)
 	for _, part := range parts {
@@ -34,9 +34,9 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 	}
 	if menu.trigger != nil && menu.content != nil {
 		menu.content.element.Id(identifier)
-		menu.content.element.Aria("labelledby", identifier+"-trigger")
-		menu.trigger.element.AddAttribute("popovertarget", identifier)
-		menu.trigger.element.Aria("controls", identifier)
+		menu.content.element.AriaLabelledBy(identifier + "-trigger")
+		menu.trigger.element.AddAttribute("popovertarget", string(identifier))
+		menu.trigger.element.AriaControls(identifier)
 	}
 	menu.labelGroups()
 	return menu.Placement(ui.PlacementBottomStart)

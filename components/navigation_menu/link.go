@@ -25,7 +25,7 @@ func Link(address string, children ...components.IsComponent) *LinkComponent {
 
 // Current marks the link as the page the reader is on.
 func (link *LinkComponent) Current() *LinkComponent {
-	link.element.Aria("current", "page")
+	link.element.AriaCurrentPage()
 	return link
 }
 

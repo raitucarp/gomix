@@ -13,7 +13,7 @@ import (
 func orders() *RootComponent {
 	return Root(
 		Caption(element.Text("Orders")),
-		Header(Row(ColumnHeader(element.Text("Order")), ColumnHeader(element.Text("Total")).Numeric().Sort(SortDescending))),
+		Header(Row(ColumnHeader(element.Text("Order")), ColumnHeader(element.Text("Total")).Numeric().SortDescending())),
 		Body(
 			Row(Cell(element.Text("#1042")), Cell(element.Text("$42.00")).Numeric()),
 			Row(Cell(element.Text("#1043")), Cell(element.Text("$7.50")).Numeric()).Selected(),
@@ -41,7 +41,7 @@ func TestTableUsesNativeTableElements(t *testing.T) {
 }
 
 func TestHeadersAndCellsTakeAlignmentAndSpan(t *testing.T) {
-	html := Row(ColumnHeader(element.Text("Name")).RowHeader().Align(AlignCenter), Cell(element.Text("x")).AlignEnd().Span(2)).Element().Render()
+	html := Row(ColumnHeader(element.Text("Name")).RowHeader().AlignCenter(), Cell(element.Text("x")).AlignEnd().Span(2)).Element().Render()
 	for _, want := range []string{`scope="row"`, `data-align="center"`, `data-align="end"`, `colspan="2"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("row lacks %s:\n%s", want, html)
@@ -65,7 +65,7 @@ func TestCaptionTop(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := orders().Variant(Outline).Size(SizeSm).Striped().Interactive().StickyHeader().ColumnBorder().Element().Render()
+	long := orders().VariantOutline().SizeSm().Striped().Interactive().StickyHeader().ColumnBorder().Element().Render()
 	short := orders().VariantOutline().SizeSmall().Striped().Interactive().StickyHeader().ColumnBorder().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -75,10 +75,10 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 			t.Errorf("missing %s", attribute)
 		}
 	}
-	if Cell(element.Text("1")).Align(AlignEnd).Element().Render() != Cell(element.Text("1")).AlignEnd().Element().Render() {
+	if Cell(element.Text("1")).AlignEnd().Element().Render() != Cell(element.Text("1")).AlignEnd().Element().Render() {
 		t.Error("cell alignment shortcut differs")
 	}
-	if ColumnHeader(element.Text("1")).Sort(SortAscending).Element().Render() != ColumnHeader(element.Text("1")).SortAscending().Element().Render() {
+	if ColumnHeader(element.Text("1")).SortAscending().Element().Render() != ColumnHeader(element.Text("1")).SortAscending().Element().Render() {
 		t.Error("sort shortcut differs")
 	}
 }

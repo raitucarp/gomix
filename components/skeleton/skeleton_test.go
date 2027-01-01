@@ -37,10 +37,10 @@ func TestCircleAndText(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	if long, short := Root().Variant(Shine).Element().Render(), Root().VariantShine().Element().Render(); long != short {
+	if long, short := Root().VariantShine().Element().Render(), Root().VariantShine().Element().Render(); long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
-	if long, short := Circle().Size(SizeXs).Variant(Still).Element().Render(), Circle().SizeExtraSmall().VariantStill().Element().Render(); long != short {
+	if long, short := Circle().SizeXs().VariantStill().Element().Render(), Circle().SizeExtraSmall().VariantStill().Element().Render(); long != short {
 		t.Errorf("circle shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }

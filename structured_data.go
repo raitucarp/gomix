@@ -31,5 +31,5 @@ func (page *Page) structuredDataScript() element.IsHeadElement {
 		log.Printf("Failed to write the structured data of %s: %v\n", page.path, err)
 		return nil
 	}
-	return element.Script().TypeOf(element.ScriptTypeStructuredData).Content(string(document))
+	return element.Script().TypeStructuredData().Content(string(document))
 }

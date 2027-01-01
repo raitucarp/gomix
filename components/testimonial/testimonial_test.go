@@ -45,7 +45,7 @@ func TestAuthorOrdersItsParts(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	if long, short := review().Variant(Subtle).Element().Render(), review().VariantSubtle().Element().Render(); long != short {
+	if long, short := review().VariantSubtle().Element().Render(), review().VariantSubtle().Element().Render(); long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }

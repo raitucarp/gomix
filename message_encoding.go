@@ -3,6 +3,7 @@ package gomix
 import (
 	"encoding/json"
 	"hash/fnv"
+	"net/http"
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
@@ -29,21 +30,45 @@ type encodedMessage struct {
 	stylesKey uint64
 }
 
-// messageRendering is what a socket or stream renders components with: the app's
-// theme and languages.
+// messageRendering is what a socket or stream renders components with: the
+// app's theme and languages, and the language it says their phrases in.
 type messageRendering struct {
 	theme            *theme.Theme
+	language         i18n.Language
 	languages        []i18n.Language
 	addressLanguages addressLanguages
 }
 
-// messageRendering is what the app's sockets and streams render components with.
+// everyLanguage is the language of an encoding that reads the same in
+// every language, as JSON does.
+const everyLanguage i18n.Language = ""
+
+// messageRendering is what the app's sockets and streams render components
+// with, in the site's default language.
 func (app *Application) messageRendering() messageRendering {
+	languages := app.siteLanguages()
 	return messageRendering{
 		theme:            app.web.theme,
-		languages:        app.siteLanguages(),
+		language:         languages[0],
+		languages:        languages,
 		addressLanguages: app.web.addressLanguages,
 	}
+}
+
+// connectionRendering is what a socket or stream opened by request renders
+// components with: in the language of the request's path, as a page is. A
+// page in another language opens its sockets and streams at the same
+// addresses under its language's tag, /id/ws/rooms/1, as it does its
+// links.
+func (app *Application) connectionRendering(request *http.Request) messageRendering {
+	rendering := app.messageRendering()
+	return rendering.in(languageOf(request.URL.Path, rendering.languages))
+}
+
+// in is the rendering that says phrases in language.
+func (rendering messageRendering) in(language i18n.Language) messageRendering {
+	rendering.language = language
+	return rendering
 }
 
 // encode encodes message: a component as its markup, anything else as
@@ -57,18 +82,20 @@ func (rendering messageRendering) encode(message any) (encodedMessage, error) {
 	return rendering.encodeComponent(component), nil
 }
 
-// encodeComponent renders component as a fragment is rendered, in the
-// site's first language, with the styles it needs kept apart: htmx swaps
-// each element of a message into the page by its id, and a style element
-// has none.
+// encodeComponent renders a copy of component as a fragment is rendered,
+// in the rendering's language, with the styles it needs kept apart: htmx
+// swaps each element of a message into the page by its id, and a style
+// element has none. The component itself is left as it was, so it can be
+// rendered again in another language.
 func (rendering messageRendering) encodeComponent(component components.IsComponent) encodedMessage {
-	root := component.Element().GetNode()
-	translate(root, languageOf("/", rendering.languages), rendering.languages, rendering.addressLanguages)
+	copied := component.Element().Clone()
+	root := copied.GetNode()
+	translate(root, rendering.language, rendering.languages, rendering.addressLanguages)
 	stylesheet := joinNonBlank([]string{
 		components.PageStyles(rendering.theme, root),
-		components.ExtractCSS(component),
+		components.ExtractCSS(copied),
 	})
-	encoded := encodedMessage{data: []byte(minifyPage(components.Render(component)))}
+	encoded := encodedMessage{data: []byte(minifyPage(components.Render(copied)))}
 	if stylesheet == "" {
 		return encoded
 	}

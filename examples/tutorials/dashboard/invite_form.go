@@ -6,7 +6,7 @@ func inviteForm() IsComponent {
 	return HtmlForm(
 		Label(Div(
 			Text("Email address"),
-			HtmlInput().Type(EmailInputType).Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),
+			HtmlInput().TypeEmail().Name("email").Placeholder("colleague@example.com").Required().Element().Style(inputStyle...),
 		).Element().Style(fieldStyle...)),
 		Label(Div(
 			Text("Role"),
@@ -16,6 +16,6 @@ func inviteForm() IsComponent {
 				Option(Text("Administrator")).Value("administrator"),
 			).Name("role").Element().Style(inputStyle...),
 		).Element().Style(fieldStyle...)),
-		Button(Text("Send invitation")).Type(ButtonTypeSubmit).Element().Style(buttonStyle...),
-	).Action("/").Method(GetFormMethod).Element().Style(formStyle...)
+		Button(Text("Send invitation")).TypeSubmit().Element().Style(buttonStyle...),
+	).Action("/").MethodGet().Element().Style(formStyle...)
 }

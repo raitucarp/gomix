@@ -85,7 +85,7 @@ func markState(part *element.HtmlElement, index int, current int) {
 	setFlag(part, "data-incomplete", index > current)
 	if part.GetAttribute("data-part") == partTrigger {
 		if index == current {
-			part.Aria("current", "step")
+			part.AriaCurrentStep()
 		} else {
 			part.RemoveAttribute("aria-current")
 		}

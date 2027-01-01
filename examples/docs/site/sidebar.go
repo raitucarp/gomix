@@ -12,7 +12,7 @@ func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 			).Element().Style(sidebarTitleStyle...),
 			sectionPages(pages, current.Section, current.Path()),
 		).Element().Style(sidebarScrollStyle...),
-	).Element().AriaTranslation("label", current.Section.Title).Style(sidebarStyle...)
+	).Element().AriaLabelTranslation(current.Section.Title).Style(sidebarStyle...)
 }
 
 // sectionPages lists a section's pages, those without a group first and
@@ -53,10 +53,10 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 		}
 		Router(link).CurrentPage()
 		if label != page.Title {
-			link.AddAttribute("title", page.Title)
+			link.Title(page.Title)
 		}
 		if page.Path() == currentPath {
-			link.Aria("current", "page")
+			link.AriaCurrentPage()
 		}
 		list.Children(Li(link))
 	}

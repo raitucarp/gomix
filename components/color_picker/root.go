@@ -66,7 +66,7 @@ func (picker *RootComponent) render() {
 		picker.element.Children(label)
 	}
 
-	native := element.Input().Type(element.ColorInputType).Element()
+	native := element.Input().TypeColor().Element()
 	recipe.Part(native, partNativeInput)
 	native.AddAttribute("id", id)
 	native.AddAttribute("value", nativeValue(picker.options.Value))
@@ -89,7 +89,7 @@ func (picker *RootComponent) render() {
 	trigger := picker.trigger(id)
 	content.AddAttribute("popover", "auto")
 	picker.element.Children(trigger, content)
-	behavior.Anchor(trigger, content, id+"-trigger", picker.placement)
+	behavior.Anchor(trigger, content, element.ElementIdentifier(id+"-trigger"), picker.placement)
 }
 
 // trigger renders the button that opens the popover: a swatch of the
@@ -104,19 +104,19 @@ func (picker *RootComponent) trigger(id string) *element.HtmlElement {
 	value.AddAttribute("id", id+"-value")
 	valueTextBinding.Bind(value)
 
-	element := element.Button(preview).Type(element.ButtonTypeButton).Element()
-	element.Children(value)
-	recipe.Part(element, partTrigger)
-	element.AddAttribute("popovertarget", id+"-content")
+	tag := element.Button(preview).TypeButton().Element()
+	tag.Children(value)
+	recipe.Part(tag, partTrigger)
+	tag.AddAttribute("popovertarget", id+"-content")
 	if picker.label != "" {
-		element.Aria("labelledby", id+"-label "+id+"-value")
+		tag.AriaLabelledBy(element.ElementIdentifier(id + "-label " + id + "-value"))
 	}
 	if picker.disabled {
-		element.AddAttributeBool("disabled")
+		tag.AddAttributeBool("disabled")
 	}
-	element.AddAttributeBool("hidden") // shown once the script runs
-	triggerBinding.Bind(element)
-	return element
+	tag.AddAttributeBool("hidden") // shown once the script runs
+	triggerBinding.Bind(tag)
+	return tag
 }
 
 // content renders the picker itself: the area, the sliders with the
@@ -136,16 +136,16 @@ func (picker *RootComponent) content() *element.HtmlElement {
 	controls.Children(sliders, preview)
 	recipe.Part(controls, partControls)
 
-	element := element.Div(area()).Element()
-	recipe.Part(element, partContent)
-	element.Role("group")
-	element.Aria("label", picker.groupLabel())
-	element.Children(controls, channels(picker.options.Format))
+	tag := element.Div(area()).Element()
+	recipe.Part(tag, partContent)
+	tag.RoleGroup()
+	tag.AriaLabel(picker.groupLabel())
+	tag.Children(controls, channels(picker.options.Format))
 	if len(picker.swatches) > 0 {
-		element.Children(swatchGroup(picker.swatches))
+		tag.Children(swatchGroup(picker.swatches))
 	}
-	contentBinding.Bind(element)
-	return element
+	contentBinding.Bind(tag)
+	return tag
 }
 
 // groupLabel names the picker for assistive technology.
@@ -164,8 +164,8 @@ func (picker *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the native input's id; the picker's other ids derive from it.
-func (picker *RootComponent) Id(id string) *RootComponent {
-	picker.id = id
+func (picker *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	picker.id = string(string(id))
 	picker.render()
 	return picker
 }

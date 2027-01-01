@@ -56,7 +56,7 @@ func parameters(list []openapi.Parameter) *element.HtmlElement {
 
 // requiredNote says a field is required.
 func requiredNote() *element.HtmlElement {
-	return badge.Root(element.Translation(messages.Messages.ApiReferenceRequired())).Palette(ui.PaletteOrange).Element()
+	return badge.Root(element.Translation(messages.Messages.ApiReferenceRequired())).PaletteOrange().Element()
 }
 
 // contentFields are a body in each of its media types.
@@ -98,7 +98,7 @@ func schemas(named map[string]*openapi.Schema) *element.HtmlElement {
 		card := recipe.Part(element.Article(
 			recipe.Part(element.H3(element.Code(element.Text(name))).Element(), partSummary),
 		).Element(), partOperation)
-		card.Id(schemaAnchor(name))
+		card.Id(element.ElementIdentifier(schemaAnchor(name)))
 		order := schema.PropertyOrder
 		if len(order) == 0 {
 			order = sortedKeys(schema.Properties)

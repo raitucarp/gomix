@@ -7,13 +7,15 @@ import (
 	"net/http"
 	"sync"
 	"time"
+
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // EventStream is an open stream of server-sent events: the address it was
 // opened at, and the messages of type Message it sends the browser, each
 // as an event. Messages are JSON, but for a Message that is a component:
-// those are sent as their markup, for htmx to swap into the page. An
-// EventStream may be sent to from any goroutine.
+// those are sent as their markup, for htmx to swap into the page, in the
+// stream's Language. An EventStream may be sent to from any goroutine.
 //
 // The browser opens a stream again whenever it ends, as EventSource does.
 type EventStream[Address, Message any] struct {
@@ -61,11 +63,41 @@ func (stream *EventStream[Address, Message]) Send(message Message) error {
 // of it, in an element htmx adds to the page's head, the first time the
 // stream sends them.
 func (stream *EventStream[Address, Message]) SendEvent(event ServerEvent, message Message) error {
+	return stream.SendEventWithID(event, noServerEventID, message)
+}
+
+// SendWithID sends message as a ServerMessage event with id, and waits
+// until it is written. A browser that loses the stream opens it again
+// with the id of the last event it read, for LastEventID.
+func (stream *EventStream[Address, Message]) SendWithID(id ServerEventID, message Message) error {
+	return stream.SendEventWithID(ServerMessage, id, message)
+}
+
+// SendEventWithID sends message as event with id, as SendEvent does. An
+// event sent without one leaves the id the browser last read as it is.
+func (stream *EventStream[Address, Message]) SendEventWithID(event ServerEvent, id ServerEventID, message Message) error {
 	encoded, err := stream.rendering.encode(message)
 	if err != nil {
 		return err
 	}
-	return stream.writeEvent(event, encoded)
+	return stream.writeEvent(event, id, encoded)
+}
+
+// LastEventID is the id of the last event the browser read, which it
+// sends when it opens the stream again after losing it, and whether it
+// sent one: the handler sends what came after it, so nothing is missed.
+//
+//	func chat(stream *EventStream[RoomAddress, ChatEvent]) error {
+//		if last, found := stream.LastEventID(); found {
+//			for _, missed := range history.After(last) {
+//				stream.SendWithID(missed.ID, missed.Event)
+//			}
+//		}
+//		...
+//	}
+func (stream *EventStream[Address, Message]) LastEventID() (ServerEventID, bool) {
+	id := ServerEventID(stream.request.Header.Get(string(HeaderLastEventID)))
+	return id, id != noServerEventID
 }
 
 // Join sends every message published to topic as a ServerMessage event,
@@ -108,18 +140,25 @@ func (stream *EventStream[Address, Message]) Cookie(name string) (string, bool) 
 	return cookie.Value, true
 }
 
+// Language is the language the stream renders the components it sends in:
+// the language of the page that opened it, read from the stream's path as
+// a page's is, /id/events/prices in Indonesian.
+func (stream *EventStream[Address, Message]) Language() i18n.Language {
+	return stream.rendering.language
+}
+
 // Request is the request that opened the stream, as net/http holds it.
 func (stream *EventStream[Address, Message]) Request() *http.Request {
 	return stream.request
 }
 
-// writeEvent writes encoded as event, led by its styles when the stream
-// has not sent them yet.
-func (stream *EventStream[Address, Message]) writeEvent(event ServerEvent, encoded encodedMessage) error {
+// writeEvent writes encoded as event with id, if it has one, led by its
+// styles when the stream has not sent them yet.
+func (stream *EventStream[Address, Message]) writeEvent(event ServerEvent, id ServerEventID, encoded encodedMessage) error {
 	stream.writing.Lock()
 	defer stream.writing.Unlock()
 	data, withStyles := stream.sent.ahead(encoded)
-	if err := stream.write(serverEventText(event, data)); err != nil {
+	if err := stream.write(serverEventText(event, id, data)); err != nil {
 		return err
 	}
 	if withStyles {
@@ -168,7 +207,7 @@ func (stream *EventStream[Address, Message]) sendPublished() {
 				log.Printf("gomix: a published message cannot be sent: %v", err)
 				continue
 			}
-			if err := stream.writeEvent(streamed.event, encoded); err != nil {
+			if err := stream.writeEvent(streamed.event, noServerEventID, encoded); err != nil {
 				return
 			}
 		}

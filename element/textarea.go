@@ -31,8 +31,8 @@ func (t *textarea) Disabled() *textarea {
 	return t
 }
 
-func (t *textarea) Form(form string) *textarea {
-	t.el.AddAttribute("form", form)
+func (t *textarea) Form(identifier ElementIdentifier) *textarea {
+	t.el.AddAttribute("form", string(identifier))
 	return t
 }
 

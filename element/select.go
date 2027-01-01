@@ -20,8 +20,8 @@ func (s *selectEl) Disabled() *selectEl {
 	return s
 }
 
-func (s *selectEl) Form(formId string) *selectEl {
-	s.el.AddAttribute("form", formId)
+func (s *selectEl) Form(identifier ElementIdentifier) *selectEl {
+	s.el.AddAttribute("form", string(identifier))
 	return s
 }
 

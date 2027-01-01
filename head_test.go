@@ -15,10 +15,10 @@ func TestHeadParametersReachEveryPage(t *testing.T) {
 		AppleTouchIcon("/apple-touch-icon.png"),
 		BrowserColor("#ffffff", "#111111"),
 		Description("A site about bread."),
-		Head(element.Link().Rel(element.RelAlternate).Href("/feed.xml").Type("application/atom+xml")),
+		Head(element.Link().RelAlternate().Href("/feed.xml").TypeAtom()),
 		PageAt("/", PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("home")) })),
 		PageAt("/rye", PageDescription("Rye bread, step by step."),
-			PageHead(element.Link().Rel(element.RelPrefetch).Href("/next")),
+			PageHead(element.Link().RelPrefetch().Href("/next")),
 			PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("rye")) })),
 	))
 	router := app.handler()
@@ -51,7 +51,7 @@ func TestHeadParametersReachEveryPage(t *testing.T) {
 }
 
 func TestIconMediaType(t *testing.T) {
-	for address, want := range map[string]string{
+	for address, want := range map[string]element.MediaType{
 		"/favicon.svg":      "image/svg+xml",
 		"/icons/logo.PNG":   "image/png",
 		"/favicon.ico?v=2":  "image/x-icon",

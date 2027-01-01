@@ -32,10 +32,3 @@ const (
 	// logAttribute marks a list analytics.js writes what it sends into.
 	logAttribute = "data-analytics-log"
 )
-
-// Script types of the tags the addon writes. The browser runs neither:
-// an inert tag waits for analytics.js, which loads the script it names.
-const (
-	inertScriptType    = "text/plain"
-	settingsScriptType = "application/json"
-)

@@ -7,7 +7,6 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	badge "github.com/raitucarp/gomix/components/badge"
 	code "github.com/raitucarp/gomix/components/code"
-	group "github.com/raitucarp/gomix/components/group"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
@@ -48,16 +47,11 @@ const (
 	TokenSurfaceSoft        = ui.TokenSurfaceSoft
 	TokenSurfaceStrong      = ui.TokenSurfaceStrong
 	TokenSurfaceTint        = ui.TokenSurfaceTint
-	CheckboxInputType       = element.CheckboxInputType
-	SearchInputType         = element.SearchInputType
-	TextInputType           = element.TextInputType
 )
 
 var (
-	Name                           = gomix.Name
 	Badge                          = badge.Root
 	Code                           = code.Root
-	Group                          = group.Root
 	SetPalette                     = ui.SetPalette
 	A                              = element.A
 	Details                        = element.Details
@@ -73,12 +67,10 @@ var (
 	P                              = element.P
 	Pre                            = element.Pre
 	Section                        = element.Section
-	Source                         = element.Source
 	Span                           = element.Span
 	Summary                        = element.Summary
 	Text                           = element.Text
 	TextArea                       = element.TextArea
-	Title                          = element.Title
 	Translation                    = element.Translation
 	Ul                             = element.Ul
 	AnyPropertyGroup               = site.AnyPropertyGroup
@@ -103,7 +95,6 @@ var (
 	SectionGalleryCard             = site.SectionGalleryCard
 	SizingGroup                    = site.SizingGroup
 	SourceExample                  = site.SourceExample
-	SourceFile                     = site.SourceFile
 	SpacingGroup                   = site.SpacingGroup
 	Styles                         = site.Styles
 	TablesGroup                    = site.TablesGroup
@@ -1598,7 +1589,6 @@ var (
 	ZBy                            = styles.ZBy
 	Literal                        = value.Literal
 	Percent                        = value.Percent
-	Property                       = value.Property
 	Url                            = value.Url
 )
 

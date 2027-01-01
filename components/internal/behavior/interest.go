@@ -37,12 +37,12 @@ type interestOptions struct {
 // after a delay, or focusing it. The popover stays while the pointer is
 // over it, and hides when interest ends or on Escape. trigger takes the
 // behaviour's x-data.
-func Interest(trigger *element.HtmlElement, target string, options InterestOptions) {
+func Interest(trigger *element.HtmlElement, target element.ElementIdentifier, options InterestOptions) {
 	if options.Native && !options.Disabled {
-		trigger.AddAttribute("interestfor", target)
+		trigger.AddAttribute("interestfor", string(target))
 	}
 	alpinejs.Alpine(trigger).Data(interestData.with(interestOptions{
-		Target:     target,
+		Target:     string(target),
 		OpenDelay:  options.OpenDelay.Milliseconds(),
 		CloseDelay: options.CloseDelay.Milliseconds(),
 		Native:     options.Native,

@@ -62,7 +62,7 @@ func TestDisabledItemsCannotBeChosen(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(views().Orientation(ui.OrientationVertical).Size(SizeSm))
+	long := render(views().Orientation(ui.OrientationVertical).SizeSm())
 	short := render(views().OrientationVertical().SizeSmall())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

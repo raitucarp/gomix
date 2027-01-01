@@ -47,7 +47,7 @@ func TestGroupStates(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := plans().Variant(Solid).Size(SizeLarge).Orientation(ui.OrientationVertical).Element().Render()
+	long := plans().Variant(Solid).SizeLarge().Orientation(ui.OrientationVertical).Element().Render()
 	short := plans().VariantSolid().SizeLg().OrientationVertical().Element().Render()
 	if long != short || !strings.Contains(short, `data-variant="solid"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

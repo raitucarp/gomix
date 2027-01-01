@@ -31,8 +31,8 @@ type RootComponent struct {
 func Root(text string) *RootComponent {
 	frame := element.Svg().Element()
 	recipe.Part(frame, partFrame)
-	frame.Role("img")
-	frame.Aria("label", defaultLabel)
+	frame.RoleImage()
+	frame.AriaLabel(defaultLabel)
 	frame.AddAttribute("shape-rendering", "crispEdges")
 
 	element := element.Div(frame).Element()
@@ -73,7 +73,7 @@ func (code *RootComponent) Palette(palette ui.Palette) *RootComponent {
 // Label describes the code for assistive technology, such as where its
 // link leads; it is "QR code" by default.
 func (code *RootComponent) Label(text string) *RootComponent {
-	code.frame.Aria("label", text)
+	code.frame.AriaLabel(text)
 	return code
 }
 
@@ -82,7 +82,7 @@ func (code *RootComponent) Label(text string) *RootComponent {
 func (code *RootComponent) Overlay(children ...components.IsComponent) *RootComponent {
 	overlay := element.Div().Element()
 	recipe.Part(overlay, partOverlay)
-	overlay.AddAttribute("aria-hidden", "true")
+	overlay.AriaHidden(true)
 	for _, child := range children {
 		overlay.Children(child.Element())
 	}

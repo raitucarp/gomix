@@ -13,13 +13,14 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // Socket is an open web socket: the address it was opened at, the messages
 // of type In the browser sends, and the messages of type Out it is sent.
 // Messages are JSON, but for an Out that is a component: those are sent
-// as their markup, for htmx to swap into the page. A Socket may be sent
-// to from any goroutine.
+// as their markup, for htmx to swap into the page, in the socket's
+// Language. A Socket may be sent to from any goroutine.
 type Socket[Address, In, Out any] struct {
 	// Address is the address the socket was opened at, read from its route.
 	Address Address
@@ -157,6 +158,13 @@ func (socket *Socket[Address, In, Out]) Cookie(name string) (string, bool) {
 		return "", false
 	}
 	return cookie.Value, true
+}
+
+// Language is the language the socket renders the components it sends in:
+// the language of the page that opened it, read from the socket's path as
+// a page's is, /id/ws/rooms/1 in Indonesian.
+func (socket *Socket[Address, In, Out]) Language() i18n.Language {
+	return socket.rendering.language
 }
 
 // Request is the request that opened the socket, as net/http holds it.

@@ -54,13 +54,13 @@ func (drawer *RootComponent) wire() {
 	behavior.EachPart(drawer.element, recipe.Name(), func(part behavior.WiredPart) {
 		switch part.Name {
 		case partTrigger:
-			part.Invoke(drawer.identifier, open)
+			part.Invoke(element.ElementIdentifier(drawer.identifier), open)
 			if drawer.dock == "" {
 				part.SetAttribute("aria-haspopup", "drawer")
 			}
 			part.SetAttribute("aria-controls", drawer.identifier)
 		case partCloseTrigger, partActionTrigger:
-			part.Invoke(drawer.identifier, close)
+			part.Invoke(element.ElementIdentifier(drawer.identifier), close)
 		case partTitle:
 			if part.Index == 0 {
 				part.SetAttribute("id", drawer.identifier+"-title")

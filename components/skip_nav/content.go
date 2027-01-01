@@ -25,8 +25,8 @@ func Content(children ...components.IsComponent) *ContentComponent {
 }
 
 // Id names the content, for a link whose Target is not the default.
-func (content *ContentComponent) Id(id string) *ContentComponent {
-	content.element.AddAttribute("id", id)
+func (content *ContentComponent) Id(id element.ElementIdentifier) *ContentComponent {
+	content.element.AddAttribute("id", string(id))
 	return content
 }
 

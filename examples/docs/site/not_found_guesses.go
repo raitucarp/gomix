@@ -17,7 +17,7 @@ func notFoundGuesses() IsComponent {
 			).Element().Style(notFoundGuessStyle...))),
 		).Element().Style(notFoundGuessesStyle...),
 	).Element().Style(MaxWFull())
-	guesses.AddAttributeBool("hidden")
+	guesses.Hidden()
 	guesses.AddAttribute(notFoundGuessesAttribute, searchListAddress)
 	return guesses
 }

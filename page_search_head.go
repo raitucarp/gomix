@@ -27,7 +27,7 @@ const (
 func (page *Page) searchHead(title string) []element.IsHeadElement {
 	var head []element.IsHeadElement
 	if !page.indexed() {
-		head = append(head, element.Meta().Name(element.MetaNameRobots).Content(robotsNoIndex))
+		head = append(head, element.Meta().NameRobots().Content(robotsNoIndex))
 	}
 	if page.siteAddress == "" {
 		return head
@@ -35,8 +35,8 @@ func (page *Page) searchHead(title string) []element.IsHeadElement {
 	address := absoluteAddress(page.siteAddress, publishedPath(page.requestPath()))
 	if page.indexed() {
 		head = append(head,
-			element.Link().Rel(element.RelCanonical).Href(address),
-			element.Meta().Name(element.MetaNameRobots).Content(robotsLargePreviews),
+			element.Link().RelCanonical().Href(address),
+			element.Meta().NameRobots().Content(robotsLargePreviews),
 		)
 		head = append(head, page.languageAlternates()...)
 	}
@@ -56,33 +56,33 @@ func (page *Page) previewHead(title string, address string) []element.IsHeadElem
 		kind = previewArticle
 	}
 	head := []element.IsHeadElement{
-		element.Meta().Property(element.MetaPropertyType).Content(kind),
-		element.Meta().Property(element.MetaPropertyTitle).Content(title),
-		element.Meta().Property(element.MetaPropertyAddress).Content(address),
+		element.Meta().PropertyType().Content(kind),
+		element.Meta().PropertyTitle().Content(title),
+		element.Meta().PropertyAddress().Content(address),
 	}
 	if page.siteName != "" {
-		head = append(head, element.Meta().Property(element.MetaPropertySiteName).Content(page.siteName))
+		head = append(head, element.Meta().PropertySiteName().Content(page.siteName))
 	}
 	if page.description != "" {
-		head = append(head, element.Meta().Property(element.MetaPropertyDescription).Content(page.description))
+		head = append(head, element.Meta().PropertyDescription().Content(page.description))
 	}
 	if article {
-		head = append(head, element.Meta().Property(element.MetaPropertyModified).Content(page.modified.UTC().Format(time.RFC3339)))
+		head = append(head, element.Meta().PropertyModified().Content(page.modified.UTC().Format(time.RFC3339)))
 	}
 	card := "summary"
 	if picture := page.socialImage; picture != nil {
 		card = "summary_large_image"
 		image := absoluteAddress(page.siteAddress, picture.address)
 		head = append(head,
-			element.Meta().Property(element.MetaPropertyImage).Content(image),
-			element.Meta().Property(element.MetaPropertyImageWidth).Content(strconv.Itoa(picture.width)),
-			element.Meta().Property(element.MetaPropertyImageHeight).Content(strconv.Itoa(picture.height)),
-			element.Meta().Property(element.MetaPropertyImageAlt).Content(picture.description),
-			element.Meta().Name(element.MetaNameTwitterImage).Content(image),
-			element.Meta().Name(element.MetaNameTwitterImageAlt).Content(picture.description),
+			element.Meta().PropertyImage().Content(image),
+			element.Meta().PropertyImageWidth().Content(strconv.Itoa(picture.width)),
+			element.Meta().PropertyImageHeight().Content(strconv.Itoa(picture.height)),
+			element.Meta().PropertyImageAlt().Content(picture.description),
+			element.Meta().NameTwitterImage().Content(image),
+			element.Meta().NameTwitterImageAlt().Content(picture.description),
 		)
 	}
-	return append(head, element.Meta().Name(element.MetaNameTwitterCard).Content(card))
+	return append(head, element.Meta().NameTwitterCard().Content(card))
 }
 
 // requestPath is the path the page is rendered for: the request's, which

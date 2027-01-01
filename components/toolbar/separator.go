@@ -9,10 +9,10 @@ type SeparatorComponent struct {
 
 // Separator renders a line across the toolbar. It is not focusable.
 func Separator() *SeparatorComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partSeparator)
-	element.Role("separator")
-	return &SeparatorComponent{element: element}
+	tag := element.Div().Element()
+	recipe.Part(tag, partSeparator)
+	tag.RoleSeparator()
+	return &SeparatorComponent{element: tag}
 }
 
 // Element returns the separator's element.

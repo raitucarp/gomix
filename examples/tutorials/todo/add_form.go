@@ -9,7 +9,7 @@ func AddForm(problem string) IsComponent {
 	field := Field(
 		FieldLabel(Text("New task")),
 		Stack(
-			Input().Name(titleField).MaxLength(longestTitle).Placeholder("What is there to do?").AutoComplete("off"),
+			Input().Name(titleField).MaxLength(longestTitle).Placeholder("What is there to do?").AutoCompleteOff(),
 			Button(LuPlus(), Text("Add")).TypeSubmit().VariantSolid().PaletteTeal(),
 		).DirectionRow().Gap(2),
 		If(problem != "", FieldErrorText(FieldErrorIcon(), Text(problem))),
@@ -18,7 +18,7 @@ func AddForm(problem string) IsComponent {
 		field = field.Invalid()
 	}
 	form := Form(field).Component().Id(addFormAnchor)
-	return Htmx(form).Post(string(addPath)).Target(selectorOf(taskListAnchor)).Swap(HtmxSwapBeforeEnd)
+	return Htmx(form).Post(string(addPath)).Target(selectorOf(taskListAnchor)).SwapBeforeEnd()
 }
 
 // selectorOf picks the element with the identifier anchor, for an htmx

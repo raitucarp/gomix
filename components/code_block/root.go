@@ -127,7 +127,7 @@ func (block *RootComponent) render() {
 	block.element.Children(block.content())
 	if block.copyButton {
 		status := element.Span().Element()
-		status.Role("status")
+		status.RoleStatus()
 		recipe.Part(status, partCopyStatus)
 		block.element.Children(status)
 	}
@@ -149,7 +149,7 @@ func (block *RootComponent) content() *element.HtmlElement {
 		}
 		if block.lineNumbers {
 			label := element.Span(element.Text(strconv.Itoa(number))).Element().Class(recipe.ClassOf(partLineNumber))
-			label.Aria("hidden", "true")
+			label.AriaHidden(true)
 			line.Children(label)
 		}
 		for _, piece := range segments {
@@ -164,7 +164,7 @@ func (block *RootComponent) content() *element.HtmlElement {
 
 	// Code reads left to right in every language, on a page written right
 	// to left as well.
-	content := element.Pre(code).Element().Dir(element.DirectionLtr)
+	content := element.Pre(code).Element().DirLtr()
 	recipe.Part(content, partContent)
 	content.TabIndex(0) // the code may scroll sideways
 	return content
@@ -179,7 +179,7 @@ func copyTrigger() *element.HtmlElement {
 
 	trigger := element.Button(copyIcon, copiedIcon).Element()
 	trigger.AddAttribute("type", "button")
-	trigger.AriaTranslation("label", messages.Messages.CopyCode())
+	trigger.AriaLabelTranslation(messages.Messages.CopyCode())
 	trigger.TitleTranslation(messages.Messages.CopyCode())
 	trigger.AttributeTranslation("data-copied-label", messages.Messages.Copied())
 	recipe.Part(trigger, partCopyTrigger)

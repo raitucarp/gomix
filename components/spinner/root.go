@@ -16,14 +16,14 @@ type RootComponent struct {
 func Root() *RootComponent {
 	spinner := &RootComponent{element: element.Span().Element()}
 	recipe.Part(spinner.element, ui.RootPart)
-	spinner.element.Role("status")
-	spinner.element.AriaTranslation("label", messages.Messages.Loading())
+	spinner.element.RoleStatus()
+	spinner.element.AriaLabelTranslation(messages.Messages.Loading())
 	return spinner
 }
 
 // Label names what is loading, for assistive technology.
 func (spinner *RootComponent) Label(text string) *RootComponent {
-	spinner.element.Aria("label", text)
+	spinner.element.AriaLabel(text)
 	return spinner
 }
 

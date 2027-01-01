@@ -24,7 +24,7 @@ func TestWrapHoldsItsChildren(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := tags().Align(AlignCenter).Justify(Evenly).Element().Render()
+	long := tags().AlignCenter().Justify(Evenly).Element().Render()
 	short := tags().AlignCenter().JustifyEvenly().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

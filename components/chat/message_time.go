@@ -15,7 +15,7 @@ type MessageTimeComponent struct {
 // MessageTime renders the time of day moment, such as 3:04 PM, in a time
 // element whose datetime attribute keeps the instant.
 func MessageTime(moment time.Time) *MessageTimeComponent {
-	return &MessageTimeComponent{date: formatdate.Root(moment).DateStyle(formatdate.DateStyleNone).TimeStyle(formatdate.TimeStyleShort)}
+	return &MessageTimeComponent{date: formatdate.Root(moment).DateStyleNone().TimeStyleShort()}
 }
 
 // Locale writes the time for locale, such as 15:04 in German. English is

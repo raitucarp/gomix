@@ -72,7 +72,7 @@ func TestItemKeepsTheControlsOwnParts(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := formatting().Variant(Subtle).Size(SizeLg).Orientation(ui.OrientationVertical).Palette(ui.PaletteBlue).Element().Render()
+	long := formatting().VariantSubtle().SizeLg().Orientation(ui.OrientationVertical).PaletteBlue().Element().Render()
 	short := formatting().VariantSubtle().SizeLarge().OrientationVertical().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

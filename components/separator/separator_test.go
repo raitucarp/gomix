@@ -31,7 +31,7 @@ func TestVerticalSeparatorSaysSo(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Dashed).Size(SizeLg).Orientation(ui.OrientationVertical).Element().Render()
+	long := Root().VariantDashed().SizeLg().Orientation(ui.OrientationVertical).Element().Render()
 	short := Root().VariantDashed().SizeLarge().OrientationVertical().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

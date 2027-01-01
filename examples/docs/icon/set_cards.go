@@ -29,7 +29,7 @@ func setCard(entry IconSetPage) IsComponent {
 		picture := sample.Icon().Element()
 		picture.AddAttribute("width", sampleIconSize)
 		picture.AddAttribute("height", sampleIconSize)
-		picture.AddAttribute("aria-hidden", "true")
+		picture.AriaHidden(true)
 		strip.Children(picture)
 	}
 	facts := Div(
@@ -42,7 +42,7 @@ func setCard(entry IconSetPage) IsComponent {
 		CardHeader(CardTitle(Text(entry.Title)), CardDescription(Text(entry.Summary)), facts),
 	).VariantOutline()
 	card.Element().Style(setCardStyle...)
-	return A(card).Href(entry.path()).Element().Aria("label", entry.Title).Element().Style(setLinkStyle...)
+	return A(card).Href(entry.path()).Element().AriaLabel(entry.Title).Element().Style(setLinkStyle...)
 }
 
 // sampleSubjects are what a card's sample icons show, in order, when its

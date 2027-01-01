@@ -17,7 +17,7 @@ type GroupComponent struct {
 func Group(children ...components.IsComponent) *GroupComponent {
 	group := &GroupComponent{element: element.Div().Element()}
 	recipe.Part(group.element, partGroup)
-	group.element.Role("group")
+	group.element.RoleGroup()
 	for _, child := range children {
 		group.element.Children(child.Element())
 		group.separators = append(group.separators, separatorsIn(child)...)
@@ -27,7 +27,7 @@ func Group(children ...components.IsComponent) *GroupComponent {
 
 // Label names the group for assistive technology, as in "Alignment".
 func (group *GroupComponent) Label(label string) *GroupComponent {
-	group.element.Aria("label", label)
+	group.element.AriaLabel(label)
 	return group
 }
 

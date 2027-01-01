@@ -152,7 +152,7 @@ func menuVariants() IsComponent {
 // OptionsMenu is the menu the variant example restyles: a trigger
 // labelled label opening three options.
 func OptionsMenu(identifier string, label string) *MenuRootComponent {
-	return Menu(identifier,
+	return Menu(ElementIdentifier(identifier),
 		MenuTrigger(Text(label)),
 		MenuContent(
 			MenuItem("first", Text("First option")),

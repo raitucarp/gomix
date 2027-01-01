@@ -15,7 +15,7 @@ type ItemComponent struct {
 // Item renders an option: a label holding a visually hidden radio button,
 // whose value is value, and the option's text or icon.
 func Item(value string, children ...components.IsComponent) *ItemComponent {
-	input := element.Input().Type(element.RadioInputType).Value(value).Element()
+	input := element.Input().TypeRadio().Value(value).Element()
 	recipe.Part(input, partInput)
 
 	text := element.Span().Element()

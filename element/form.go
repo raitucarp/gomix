@@ -12,8 +12,10 @@ type form struct {
 	el *HtmlElement
 }
 
-func (f *form) AcceptCharset(charset string) *form {
-	f.el.AddAttribute("accept-charset", charset)
+// AcceptCharset says how the form's fields are encoded when sent:
+// AcceptCharsetUTF8().
+func (f *form) AcceptCharset(encoding CharacterEncoding) *form {
+	f.el.AddAttribute("accept-charset", string(encoding))
 	return f
 }
 

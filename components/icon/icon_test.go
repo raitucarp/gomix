@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/glyph"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -26,21 +25,21 @@ func TestIconIsDecorativeUntilLabelled(t *testing.T) {
 }
 
 func TestRootWrapsAnySvg(t *testing.T) {
-	html := Root(element.Svg().ViewBox(0, 0, 24, 24)).Size(SizeLg).Element().Render()
+	html := Root(element.Svg().ViewBox(0, 0, 24, 24)).SizeLg().Element().Render()
 	if !strings.HasPrefix(html, "<svg") || !strings.Contains(html, `viewBox="0 0 24 24"`) || !strings.Contains(html, `data-size="lg"`) {
 		t.Errorf("icon:\n%s", html)
 	}
 }
 
 func TestPaletteColoursTheIcon(t *testing.T) {
-	html := Glyph(glyph.Check).Palette(ui.PaletteGreen).Element().Render()
+	html := Glyph(glyph.Check).PaletteGreen().Element().Render()
 	if !strings.Contains(html, `data-palette="green"`) || !strings.Contains(html, `data-color="palette"`) {
 		t.Errorf("icon:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Glyph(glyph.Check).Size(SizeXl).Color(ColorMuted).Rotate(Rotate90).Flip(FlipHorizontal).Spin().Element().Render()
+	long := Glyph(glyph.Check).SizeXl().ColorMuted().Rotate90().FlipHorizontal().Spin().Element().Render()
 	short := Glyph(glyph.Check).SizeExtraLarge().ColorMuted().Rotate90().FlipHorizontal().Spin().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

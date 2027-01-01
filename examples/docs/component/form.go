@@ -34,7 +34,7 @@ func basicForm() IsComponent {
 
 func formWithPost() IsComponent {
 	return Form(
-		Field(FieldLabel(Text("Email")), Input().TypeEmail().Name("email").AutoComplete("email")).Required(),
+		Field(FieldLabel(Text("Email")), Input().TypeEmail().Name("email").AutoCompleteEmail()).Required(),
 		Field(FieldLabel(Text("Frequency")), NativeSelect(
 			NativeSelectOption("weekly", Text("Weekly")),
 			NativeSelectOption("monthly", Text("Monthly")),

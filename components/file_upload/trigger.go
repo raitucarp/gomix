@@ -38,7 +38,7 @@ type ClearTriggerComponent struct {
 // ClearTrigger renders a button, shown once files are chosen, that removes
 // them all. Without children it reads "Remove all".
 func ClearTrigger(children ...components.IsComponent) *ClearTriggerComponent {
-	theElement := element.Button().Type(element.ButtonTypeButton).Element()
+	theElement := element.Button().TypeButton().Element()
 	recipe.Part(theElement, partClearTrigger)
 	if len(children) == 0 {
 		theElement.Children(element.Translation(messages.Messages.RemoveAll()))

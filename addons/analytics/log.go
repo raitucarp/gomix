@@ -11,8 +11,8 @@ import (
 // list for assistive technology, which reads each new line.
 func Log(label string) components.IsComponent {
 	list := element.Ol().Element()
-	list.Role("log")
-	list.Aria("label", label)
+	list.RoleLog()
+	list.AriaLabel(label)
 	list.AddAttributeBool(logAttribute)
 	logRecipe.Part(list, partRoot)
 	return components.Component(list)

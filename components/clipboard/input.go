@@ -20,13 +20,13 @@ func Input() *InputComponent {
 
 // Label names the field for assistive technology when no Label part does.
 func (input *InputComponent) Label(text string) *InputComponent {
-	input.element.Aria("label", text)
+	input.element.AriaLabel(text)
 	return input
 }
 
 // Id sets the field's id, for a Label part to name it.
-func (input *InputComponent) Id(id string) *InputComponent {
-	input.element.Id(id)
+func (input *InputComponent) Id(id element.ElementIdentifier) *InputComponent {
+	input.element.Id(element.ElementIdentifier(id))
 	return input
 }
 

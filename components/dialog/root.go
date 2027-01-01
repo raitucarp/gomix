@@ -50,11 +50,11 @@ func (dialog *RootComponent) wire() {
 	behavior.EachPart(dialog.element, recipe.Name(), func(part behavior.WiredPart) {
 		switch part.Name {
 		case partTrigger:
-			part.Invoke(dialog.identifier, behavior.CommandShowModal)
+			part.Invoke(element.ElementIdentifier(dialog.identifier), behavior.CommandShowModal)
 			part.SetAttribute("aria-haspopup", "dialog")
 			part.SetAttribute("aria-controls", dialog.identifier)
 		case partCloseTrigger, partActionTrigger:
-			part.Invoke(dialog.identifier, behavior.CommandClose)
+			part.Invoke(element.ElementIdentifier(dialog.identifier), behavior.CommandClose)
 		case partTitle:
 			if part.Index == 0 {
 				part.SetAttribute("id", dialog.identifier+"-title")
@@ -122,7 +122,7 @@ func (dialog *RootComponent) Palette(palette ui.Palette) *RootComponent {
 // dialog's own buttons still close it.
 func (dialog *RootComponent) Alert() *RootComponent {
 	if dialog.content != nil {
-		dialog.content.element.Role("alertdialog")
+		dialog.content.element.RoleAlertDialog()
 	}
 	dialog.modal.NoLightDismiss = true
 	dialog.applyModal()

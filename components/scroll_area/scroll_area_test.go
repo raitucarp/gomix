@@ -34,7 +34,7 @@ func TestLabelMakesARegion(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := notes().Variant(Always).Size(SizeMd).Axis(AxisHorizontal).Element().Render()
+	long := notes().VariantAlways().SizeMd().AxisHorizontal().Element().Render()
 	short := notes().VariantAlways().SizeMedium().AxisHorizontal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

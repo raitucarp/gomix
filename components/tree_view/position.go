@@ -1,15 +1,13 @@
 package treeview
 
-import "strconv"
-
 // position gives the items of one level their level, set size and
 // position, which assistive technology announces, and walks into their
 // children.
 func position(items []*ItemComponent, level int) {
 	for index, item := range items {
-		item.element.Aria("level", strconv.Itoa(level))
-		item.element.Aria("setsize", strconv.Itoa(len(items)))
-		item.element.Aria("posinset", strconv.Itoa(index+1))
+		item.element.AriaLevel(level)
+		item.element.AriaSetSize(len(items))
+		item.element.AriaPositionInSet(index + 1)
 		position(item.children, level+1)
 	}
 }

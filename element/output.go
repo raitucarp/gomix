@@ -8,13 +8,14 @@ type output struct {
 	el *HtmlElement
 }
 
-func (o *output) For(elementId string) *output {
-	o.el.AddAttribute("for", elementId)
+// For names the elements whose values the output is computed from.
+func (o *output) For(identifiers ...ElementIdentifier) *output {
+	o.el.AddAttribute("for", joinIdentifiers(identifiers))
 	return o
 }
 
-func (o *output) Form(formId string) *output {
-	o.el.AddAttribute("form", formId)
+func (o *output) Form(identifier ElementIdentifier) *output {
+	o.el.AddAttribute("form", string(identifier))
 	return o
 }
 

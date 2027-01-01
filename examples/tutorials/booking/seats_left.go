@@ -19,7 +19,7 @@ func SeatsLeft(event Event, left int) IsComponent {
 		Progress().Value(float64(event.Seats-left)).Max(float64(event.Seats)).AriaLabel("Seats booked").SizeSmall().PaletteTeal().Component().WFull(),
 	).Gap(2).AlignStart()
 	return Htmx(seats).Get(SeatsRoute.Href(EventAddress{Slug: event.Slug})).
-		TriggerWith(HtmxEvery(seatsInterval)).Swap(HtmxSwapOuterHTML)
+		TriggerWith(HtmxEvery(seatsInterval)).SwapOuterHTML()
 }
 
 // seatsFragment answers the poll with the event's seats left.

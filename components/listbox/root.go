@@ -42,8 +42,8 @@ func Root(name string, entries ...Entry) *RootComponent {
 	}
 	recipe.Part(listbox.element, ui.RootPart)
 	recipe.Part(listbox.content, partContent)
-	listbox.content.Id(listbox.identifier + "-content")
-	listbox.content.Role("listbox")
+	listbox.content.Id(element.ElementIdentifier(listbox.identifier + "-content"))
+	listbox.content.RoleListBox()
 	listbox.content.TabIndex(0)
 	listBinding.Bind(listbox.content)
 
@@ -56,7 +56,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		listbox.content.Children(entry.Element())
 	}
 	for index, item := range items {
-		item.element.Id(listbox.identifier + "-option-" + strconv.Itoa(index))
+		item.element.Id(element.ElementIdentifier(listbox.identifier + "-option-" + strconv.Itoa(index)))
 	}
 
 	recipe.Part(listbox.hiddenInputs, partHiddenInputs)
@@ -77,7 +77,7 @@ func (listbox *RootComponent) update() {
 		isSelected := slices.Contains(selected, item.value)
 		item.render(isSelected)
 		if isSelected {
-			listbox.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(listbox.name).Value(item.value))
+			listbox.hiddenInputs.Children(element.Input().TypeHidden().Name(listbox.name).Value(item.value))
 		}
 	}
 	listbox.options.Value = nil
@@ -101,8 +101,8 @@ func (listbox *RootComponent) selection() []string {
 func (listbox *RootComponent) Label(text string) *RootComponent {
 	label := element.Span(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
-	label.Id(listbox.identifier + "-label")
-	listbox.content.Aria("labelledby", listbox.identifier+"-label")
+	label.Id(element.ElementIdentifier(listbox.identifier + "-label"))
+	listbox.content.AriaLabelledBy(element.ElementIdentifier(listbox.identifier + "-label"))
 	listbox.element.GetNode().InsertBefore(label.GetNode(), listbox.content.GetNode())
 	return listbox
 }
@@ -118,7 +118,7 @@ func (listbox *RootComponent) DefaultValue(values ...string) *RootComponent {
 // Multiple lets the user select several options.
 func (listbox *RootComponent) Multiple() *RootComponent {
 	listbox.options.Multiple = true
-	listbox.content.Aria("multiselectable", "true")
+	listbox.content.AriaMultiselectable(true)
 	listbox.update()
 	return listbox
 }
@@ -135,7 +135,7 @@ func (listbox *RootComponent) Deselectable() *RootComponent {
 // and right arrow keys.
 func (listbox *RootComponent) Horizontal() *RootComponent {
 	listbox.options.Orientation = string(ui.OrientationHorizontal)
-	listbox.content.Aria("orientation", string(ui.OrientationHorizontal))
+	listbox.content.AriaOrientation(ui.OrientationHorizontal)
 	recipe.Set(listbox.element, ui.KeyOrientation, string(ui.OrientationHorizontal))
 	listbox.update()
 	return listbox
@@ -161,7 +161,7 @@ func (listbox *RootComponent) Loop() *RootComponent {
 // Disabled dims the listbox and keeps it out of the focus order.
 func (listbox *RootComponent) Disabled() *RootComponent {
 	listbox.element.AddAttributeBool("data-disabled")
-	listbox.content.Aria("disabled", "true")
+	listbox.content.AriaDisabled(true)
 	listbox.content.TabIndex(-1)
 	for _, item := range listbox.items {
 		item.Disabled()

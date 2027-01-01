@@ -9,7 +9,7 @@ func ulElement() IsComponent {
 func olElement() IsComponent {
 	return Ol(
 		Li(Text("Buy a ticket")), Li(Text("Show it at the barrier")), Li(Text("Board the ferry")),
-	).Start(1).Type(OrderedListUpperRoman)
+	).Start(1).TypeUpperRoman()
 }
 
 func liElement() IsComponent {

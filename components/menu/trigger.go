@@ -14,12 +14,12 @@ type TriggerComponent struct {
 // Trigger renders the menu button. Enter, Space and the down arrow open
 // the menu on its first item, the up arrow on its last.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partTrigger)
-	appendChildren(element, children)
-	element.Aria("haspopup", "menu")
-	element.Aria("expanded", "false")
-	return &TriggerComponent{element: element}
+	tag := element.Button().TypeButton().Element()
+	recipe.Part(tag, partTrigger)
+	appendChildren(tag, children)
+	tag.AriaHasPopupMenu()
+	tag.AriaExpanded(false)
+	return &TriggerComponent{element: tag}
 }
 
 // Element returns the trigger's element.

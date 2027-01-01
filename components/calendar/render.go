@@ -11,7 +11,7 @@ import (
 // for the first paint, and gives the root its behaviour with the current
 // options.
 func (calendar *RootComponent) update() {
-	locale := calendar.locale
+	locale := calendar.shownLocale()
 	removeChildren(calendar.heading)
 	calendar.heading.Children(element.Text(locale.heading(calendar.month)))
 	for column, weekday := range calendar.weekdays {
@@ -29,7 +29,7 @@ func (calendar *RootComponent) update() {
 		removeChildren(button)
 		button.Children(element.Text(decimal(date.Day())))
 		button.AddAttribute("data-date", iso(date))
-		button.AddAttribute("aria-label", locale.label(date))
+		button.AriaLabel(locale.label(date))
 		button.TabIndex(-1)
 		if date.Equal(focused) {
 			button.TabIndex(0)
@@ -38,11 +38,11 @@ func (calendar *RootComponent) update() {
 			button.RemoveAttribute(attribute)
 		}
 		if state.disabled {
-			button.Aria("disabled", "true")
+			button.AriaDisabled(true)
 			button.AddAttributeBool("data-disabled")
 		}
 		if date.Equal(calendar.today) {
-			button.Aria("current", "date")
+			button.AriaCurrentDate()
 			button.AddAttributeBool("data-today")
 		}
 		if date.Month() != calendar.month.Month() {
@@ -62,7 +62,7 @@ func (calendar *RootComponent) update() {
 				button.AddAttributeBool(flag.attribute)
 			}
 		}
-		calendar.cells[index].Aria("selected", map[bool]string{true: "true", false: "false"}[state.selected])
+		calendar.cells[index].AriaSelected(state.selected)
 	}
 	calendar.previous.RemoveAttribute("disabled")
 	if calendar.options.Min != "" && iso(firstOfMonth(calendar.month).AddDate(0, 0, -1)) < calendar.options.Min {
@@ -75,22 +75,26 @@ func (calendar *RootComponent) update() {
 
 	removeChildren(calendar.hiddenInputs)
 	if submitted := calendar.submitted(); submitted != "" {
-		calendar.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(calendar.name).Value(submitted))
+		calendar.hiddenInputs.Children(element.Input().TypeHidden().Name(calendar.name).Value(submitted))
 	}
 
-	calendar.options.Month = calendar.month.Format("2006-01")
+	calendar.options.Month = calendar.month.Format(monthLayout)
 	calendar.options.Focused = iso(focused)
 	calendar.options.Today = iso(calendar.today)
 	calendar.options.FirstDay = locale.FirstDayOfWeek
 	calendar.options.Months = locale.Months
+	calendar.options.MonthsInDates = locale.datesMonths()
 	calendar.options.Weekdays = locale.Weekdays
+	calendar.options.MonthPattern = locale.monthPattern()
+	calendar.options.DayPattern = locale.dayPattern()
 	calendar.options.Value = calendar.engineValue()
 	calendar.grid.RemoveAttribute("aria-multiselectable")
 	if calendar.options.Range {
-		calendar.grid.Aria("multiselectable", "true")
+		calendar.grid.AriaMultiselectable(true)
 	}
 	calendar.element.AddAttribute("data-mode", map[bool]string{true: "range", false: "single"}[calendar.options.Range])
 	calendarData.Attach(calendar.element, calendar.options)
+	calendar.followLanguage()
 }
 
 // dayStateOf is how a day renders.

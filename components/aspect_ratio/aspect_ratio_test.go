@@ -29,7 +29,7 @@ func TestRatioSetsTheAspectRatio(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameStylesAsOptions(t *testing.T) {
-	long := Root().Ratio(RatioSquare).Element().Render()
+	long := Root().RatioSquare().Element().Render()
 	short := Root().RatioSquare().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

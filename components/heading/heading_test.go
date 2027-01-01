@@ -25,7 +25,7 @@ func TestDefaultsToExtraLargeSemibold(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(element.Text("Pricing")).As(Level1).Size(Size7xl).Weight(WeightBold).Element().Render()
+	long := Root(element.Text("Pricing")).AsLevel1().Size7xl().WeightBold().Element().Render()
 	short := Root(element.Text("Pricing")).AsLevel1().SizeSevenExtraLarge().WeightBold().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

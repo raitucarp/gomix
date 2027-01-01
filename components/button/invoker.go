@@ -1,9 +1,11 @@
 package button
 
+import "github.com/raitucarp/gomix/element"
+
 // CommandFor makes the button an invoker of the element with the id
 // target, such as a dialog or a popover, which Command acts on.
-func (button *RootComponent) CommandFor(target string) *RootComponent {
-	button.element.AddAttribute("commandfor", target)
+func (button *RootComponent) CommandFor(target element.ElementIdentifier) *RootComponent {
+	button.element.AddAttribute("commandfor", string(target))
 	return button
 }
 

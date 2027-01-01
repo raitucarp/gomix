@@ -5,8 +5,6 @@ package tutorial
 import (
 	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
-	code "github.com/raitucarp/gomix/components/code"
-	icon "github.com/raitucarp/gomix/components/icon"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
@@ -30,12 +28,10 @@ import (
 	todo "github.com/raitucarp/gomix/examples/tutorials/todo"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
 	LocationPath        = gomix.LocationPath
-	Problem             = gomix.Problem
 	IsComponent         = components.IsComponent
 	HtmlElement         = element.HtmlElement
 	DocumentationPage   = site.DocumentationPage
@@ -47,7 +43,6 @@ type (
 	ShortenerShortLink  = shortener.ShortLink
 	ShortenerSubmission = shortener.Submission
 	TodoTask            = todo.Task
-	Value               = value.Value
 )
 
 const (
@@ -57,14 +52,7 @@ const (
 )
 
 var (
-	Name                        = gomix.Name
-	Code                        = code.Root
-	Icon                        = icon.Root
 	Div                         = element.Div
-	Label                       = element.Label
-	Section                     = element.Section
-	Summary                     = element.Summary
-	Title                       = element.Title
 	CodeFile                    = site.CodeFile
 	CodeListing                 = site.CodeListing
 	Content                     = site.Content
@@ -140,9 +128,7 @@ var (
 	BgColor                     = styles.BgColor
 	Border                      = styles.Border
 	BorderColor                 = styles.BorderColor
-	Order                       = styles.Order
 	RoundedLg                   = styles.RoundedLg
-	Target                      = styles.Target
 )
 
 func Headline[Said site.Words](p0 Said) *site.HtmlElement {
@@ -171,8 +157,4 @@ func Px[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Py[Step](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }

@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -68,7 +67,7 @@ func TestDisabledTagsSubmitNothing(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteTeal))
+	long := render(Root().VariantSubtle().SizeLg().PaletteTeal())
 	short := render(Root().VariantSubtle().SizeLarge().PaletteTeal())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

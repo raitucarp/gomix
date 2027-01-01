@@ -10,11 +10,11 @@ import (
 func area() *element.HtmlElement {
 	thumb := element.Div().Element()
 	recipe.Part(thumb, partAreaThumb)
-	thumb.Role("slider")
+	thumb.RoleSlider()
 	thumb.AddAttribute("tabindex", "0")
-	thumb.AriaTranslation("label", messages.Messages.SaturationAndBrightness())
-	thumb.Aria("valuemin", "0")
-	thumb.Aria("valuemax", "100")
+	thumb.AriaLabelTranslation(messages.Messages.SaturationAndBrightness())
+	thumb.AriaValueMinimum(0)
+	thumb.AriaValueMaximum(100)
 	areaThumbBinding.Bind(thumb)
 
 	element := element.Div(thumb).Element()

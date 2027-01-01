@@ -81,8 +81,8 @@ func setSelected(option *html.Node, selected bool) {
 }
 
 // Id sets the id of the select element.
-func (selection *RootComponent) Id(identifier string) *RootComponent {
-	selection.field.AddAttribute("id", identifier)
+func (selection *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	selection.field.AddAttribute("id", string(identifier))
 	return selection
 }
 
@@ -104,7 +104,7 @@ func (selection *RootComponent) Disabled() *RootComponent {
 // Invalid marks the choice as wrong: the border turns red and assistive
 // technology announces it.
 func (selection *RootComponent) Invalid() *RootComponent {
-	selection.field.Aria("invalid", "true")
+	selection.field.AriaInvalid(true)
 	selection.field.AddAttributeBool("data-invalid")
 	return selection
 }

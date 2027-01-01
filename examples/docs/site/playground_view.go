@@ -1,6 +1,8 @@
 package site
 
-import "strings"
+import (
+	"strings"
+)
 
 // The attributes the playground script reads.
 const (
@@ -70,10 +72,10 @@ func (play playground) control(axis playgroundAxis) IsComponent {
 		options = append(options, option)
 	}
 	identifier := "playground-" + strings.TrimPrefix(axis.attribute, "data-")
-	selection := NativeSelect(options...).DefaultValue(axis.chosen).Id(identifier).SizeSm()
+	selection := NativeSelect(options...).DefaultValue(axis.chosen).Id(ElementIdentifier(identifier)).SizeSm()
 	selection.Element().AddAttribute(playgroundAxisAttribute, axis.attribute)
 	return Div(
-		Label(Text(axis.label)).For(identifier).Element().Style(playgroundLabelStyle...),
+		Label(Text(axis.label)).For(ElementIdentifier(identifier)).Element().Style(playgroundLabelStyle...),
 		selection,
 	).Element().Style(playgroundControlStyle...)
 }
@@ -81,7 +83,7 @@ func (play playground) control(axis playgroundAxis) IsComponent {
 // paletteSamples shows a dot of every palette, which also gives the page
 // the colours of each, so a palette picked in the playground is styled.
 func paletteSamples() *HtmlElement {
-	row := Div().Element().Aria("hidden", "true").Element().Style(paletteSamplesStyle...)
+	row := Div().Element().AriaHidden(true).Element().Style(paletteSamplesStyle...)
 	for _, palette := range palettes {
 		dot := Span().Element().Style(paletteSampleStyle...)
 		SetPalette(dot, palette)

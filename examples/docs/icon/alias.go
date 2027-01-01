@@ -6,7 +6,6 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	button "github.com/raitucarp/gomix/components/button"
 	card "github.com/raitucarp/gomix/components/card"
-	icon "github.com/raitucarp/gomix/components/icon"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
@@ -84,24 +83,18 @@ var (
 	CardHeader                                          = card.Header
 	CardMedia                                           = card.Media
 	CardTitle                                           = card.Title
-	Icon                                                = icon.Root
 	NewRecipe                                           = ui.NewRecipe
 	PartStyle                                           = ui.PartStyle
 	RecipeBase                                          = ui.RecipeBase
 	RootStyle                                           = ui.RootStyle
 	SetPalette                                          = ui.SetPalette
 	A                                                   = element.A
-	Address                                             = element.Address
 	Div                                                 = element.Div
-	Label                                               = element.Label
 	Li                                                  = element.Li
 	P                                                   = element.P
-	Section                                             = element.Section
 	Small                                               = element.Small
 	Span                                                = element.Span
-	Summary                                             = element.Summary
 	Text                                                = element.Text
-	Title                                               = element.Title
 	Ul                                                  = element.Ul
 	Bullets                                             = site.Bullets
 	CodeListing                                         = site.CodeListing
@@ -54060,7 +54053,6 @@ var (
 	ItemsEnd                                            = styles.ItemsEnd
 	ListNone                                            = styles.ListNone
 	NoUnderline                                         = styles.NoUnderline
-	Order                                               = styles.Order
 	OverflowHidden                                      = styles.OverflowHidden
 	PlaceItemsCenter                                    = styles.PlaceItemsCenter
 	RoundedMd                                           = styles.RoundedMd

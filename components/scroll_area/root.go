@@ -61,8 +61,8 @@ func (area *RootComponent) MaxHeight(units int) *RootComponent {
 // Label names the area, which makes it a region landmark that screen
 // reader users can find and know what they are scrolling.
 func (area *RootComponent) Label(label string) *RootComponent {
-	area.element.Role("region")
-	area.element.Aria("label", label)
+	area.element.RoleRegion()
+	area.element.AriaLabel(label)
 	return area
 }
 

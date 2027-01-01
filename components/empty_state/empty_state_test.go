@@ -30,7 +30,7 @@ func TestEmptyStateStacksItsParts(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	if long, short := cart().Size(SizeSm).Element().Render(), cart().SizeSmall().Element().Render(); long != short {
+	if long, short := cart().SizeSm().Element().Render(), cart().SizeSmall().Element().Render(); long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }

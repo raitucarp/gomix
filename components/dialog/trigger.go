@@ -13,7 +13,7 @@ type TriggerComponent struct {
 // Trigger renders a button that opens the dialog it is placed in. A
 // dialog may have several.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
+	element := element.Button().TypeButton().Element()
 	recipe.Part(element, partTrigger)
 	appendChildren(element, children)
 	return &TriggerComponent{element: element}

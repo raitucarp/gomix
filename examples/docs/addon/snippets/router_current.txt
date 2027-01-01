@@ -2,7 +2,7 @@ for _, section := range sections {
 	link := A(Text(section.Title)).Href(section.Path).Element()
 	Router(link).CurrentSection()
 	if section == current {
-		link.Aria("current", "page")
+		link.AriaCurrentPage()
 	}
 	navigation.Children(link)
 }

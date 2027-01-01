@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
@@ -62,7 +61,7 @@ func TestModalPutsThePaletteInADialog(t *testing.T) {
 }
 
 func TestOptionsReachTheBehaviour(t *testing.T) {
-	html := actions().NoLoop().Filter(FilterStartsWith).Empty("Nothing found").Element().Render()
+	html := actions().NoLoop().FilterStartsWith().Empty("Nothing found").Element().Render()
 	for _, want := range []string{`gomixCommand({&#34;loop&#34;:false,&#34;filter&#34;:&#34;startsWith&#34;})`, "Nothing found"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("palette lacks %s:\n%s", want, html)
@@ -71,7 +70,7 @@ func TestOptionsReachTheBehaviour(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := actions().Variant(Elevated).Size(SizeLg).Palette(ui.PaletteBlue).Filter(FilterContains).Element().Render()
+	long := actions().VariantElevated().SizeLg().PaletteBlue().FilterContains().Element().Render()
 	short := actions().VariantElevated().SizeLarge().PaletteBlue().FilterContains().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

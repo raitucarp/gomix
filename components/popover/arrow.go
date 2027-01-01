@@ -10,10 +10,10 @@ type ArrowComponent struct {
 // Arrow renders a pointer from the panel to the trigger, on whichever
 // side the panel is placed. Put it first in the content.
 func Arrow() *ArrowComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partArrow)
-	element.Aria("hidden", "true")
-	return &ArrowComponent{element: element}
+	tag := element.Div().Element()
+	recipe.Part(tag, partArrow)
+	tag.AriaHidden(true)
+	return &ArrowComponent{element: tag}
 }
 
 // Element returns the arrow's element.

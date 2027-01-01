@@ -78,8 +78,8 @@ func (inlineEdit *RootComponent) Placeholder(text string) *RootComponent {
 
 // Label names the field for assistive technology, e.g. "Report title".
 func (inlineEdit *RootComponent) Label(label string) *RootComponent {
-	inlineEdit.field.field().Aria("label", label)
-	inlineEdit.preview.element.Aria("label", label)
+	inlineEdit.field.field().AriaLabel(label)
+	inlineEdit.preview.element.AriaLabel(label)
 	return inlineEdit
 }
 
@@ -143,7 +143,7 @@ func (inlineEdit *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the text as failing validation.
 func (inlineEdit *RootComponent) Invalid() *RootComponent {
-	inlineEdit.field.field().Aria("invalid", "true")
+	inlineEdit.field.field().AriaInvalid(true)
 	inlineEdit.element.AddAttributeBool("data-invalid")
 	return inlineEdit
 }

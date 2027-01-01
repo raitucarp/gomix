@@ -59,7 +59,7 @@ func stateCheckIn() IsComponent {
 		State(boarded).ShowsWhen(checkIn.Is(checkInBoarded)),
 		State(closed).ShowsWhen(checkIn.Is(checkInClosed)),
 	)
-	outcome.Element().Aria("live", "polite")
+	outcome.Element().AriaLivePolite()
 
 	panel := Card(CardBody(Stack(
 		Wrap(

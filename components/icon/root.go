@@ -27,18 +27,18 @@ func Glyph(name ui.GlyphName) *RootComponent {
 }
 
 // decorate makes element an icon.
-func decorate(element *element.HtmlElement) *RootComponent {
-	recipe.Part(element, ui.RootPart)
-	element.AddAttribute("aria-hidden", "true")
-	return &RootComponent{element: element}
+func decorate(tag *element.HtmlElement) *RootComponent {
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaHidden(true)
+	return &RootComponent{element: tag}
 }
 
 // Label makes the icon meaningful on its own, such as a warning sign with
 // no text next to it: it is announced as an image named text.
 func (icon *RootComponent) Label(text string) *RootComponent {
 	icon.element.RemoveAttribute("aria-hidden")
-	icon.element.Role("img")
-	icon.element.Aria("label", text)
+	icon.element.RoleImage()
+	icon.element.AriaLabel(text)
 	return icon
 }
 

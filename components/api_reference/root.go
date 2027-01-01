@@ -76,7 +76,7 @@ func listed(document *openapi.Document) []listedOperation {
 func header(document *openapi.Document) *element.HtmlElement {
 	title := recipe.Part(element.H1(element.Text(document.Info.Title)).Element(), partTitle)
 	if document.Info.Version != "" {
-		title.Children(badge.Root(element.Translation(messages.Messages.ApiReferenceVersion(document.Info.Version))).Palette(ui.PaletteGray))
+		title.Children(badge.Root(element.Translation(messages.Messages.ApiReferenceVersion(document.Info.Version))).PaletteGray())
 	}
 	part := recipe.Part(element.Header(title).Element(), partHeader)
 	if document.Info.Description != "" {
@@ -99,7 +99,7 @@ func contents(operations []listedOperation) *element.HtmlElement {
 		).Href("#" + operation.anchor())))
 	}
 	navigation := element.Nav(list).Element()
-	navigation.AriaTranslation("label", messages.Messages.ApiReferenceOperations())
+	navigation.AriaLabelTranslation(messages.Messages.ApiReferenceOperations())
 	return navigation
 }
 
@@ -153,7 +153,7 @@ func operationCard(operation listedOperation) *element.HtmlElement {
 		recipe.Part(element.Code(element.Text(operation.path)).Element(), partPath),
 	).Element(), partSignature)
 	if described.Deprecated {
-		signature.Children(badge.Root(element.Translation(messages.Messages.ApiReferenceDeprecated())).Palette(ui.PaletteGray))
+		signature.Children(badge.Root(element.Translation(messages.Messages.ApiReferenceDeprecated())).PaletteGray())
 	}
 	summary := described.Summary
 	if summary == "" {
@@ -163,7 +163,7 @@ func operationCard(operation listedOperation) *element.HtmlElement {
 		signature,
 		recipe.Part(element.H3(element.Text(summary)).Element(), partSummary),
 	).Element(), partOperation)
-	card.Id(operation.anchor())
+	card.Id(element.ElementIdentifier(operation.anchor()))
 	if described.Description != "" {
 		card.Children(recipe.Part(element.P(element.Text(described.Description)).Element(), partDescription))
 	}

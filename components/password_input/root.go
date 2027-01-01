@@ -24,7 +24,7 @@ func Root() *RootComponent {
 	password := &RootComponent{element: element.Div().Element()}
 	recipe.Part(password.element, ui.RootPart)
 
-	password.input = element.Input().Type(element.PasswordInputType).Element()
+	password.input = element.Input().TypePassword().Element()
 	recipe.Part(password.input, partInput)
 	password.input.AddAttribute("autocomplete", string(CurrentPassword))
 	password.input.AddAttribute("spellcheck", "false")
@@ -49,10 +49,10 @@ func toggle() *element.HtmlElement {
 	recipe.Part(showGlyph, partIndicator)
 	recipe.Part(hideGlyph, partIndicator)
 
-	button := element.Button(showGlyph, hideGlyph).Type(element.ButtonTypeButton).Element()
+	button := element.Button(showGlyph, hideGlyph).TypeButton().Element()
 	recipe.Part(button, partToggle)
-	button.AriaTranslation("label", messages.Messages.ShowPassword())
-	button.Aria("pressed", "false")
+	button.AriaLabelTranslation(messages.Messages.ShowPassword())
+	button.AriaPressed(false)
 	button.AddAttributeBool("hidden") // shown once the script runs
 	toggleBinding.Bind(button)
 	return button
@@ -70,8 +70,8 @@ func (password *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the field's id, so a label can point at it.
-func (password *RootComponent) Id(id string) *RootComponent {
-	password.input.AddAttribute("id", id)
+func (password *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	password.input.AddAttribute("id", string(id))
 	return password
 }
 
@@ -98,7 +98,7 @@ func (password *RootComponent) MinimumLength(length int) *RootComponent {
 // place of "Show password". The button is a toggle: its pressed state says
 // whether the password shows.
 func (password *RootComponent) ToggleLabel(label string) *RootComponent {
-	password.toggle.Aria("label", label)
+	password.toggle.AriaLabel(label)
 	return password
 }
 
@@ -106,7 +106,7 @@ func (password *RootComponent) ToggleLabel(label string) *RootComponent {
 func (password *RootComponent) DefaultVisible() *RootComponent {
 	password.options.Visible = true
 	password.input.AddAttribute("type", "text")
-	password.toggle.Aria("pressed", "true")
+	password.toggle.AriaPressed(true)
 	password.attach()
 	return password
 }
@@ -135,12 +135,12 @@ func (password *RootComponent) Strength(labels ...string) *RootComponent {
 func strength() *element.HtmlElement {
 	meter := element.Meter(element.Text("")).Min(0).Max(4).Low(2).High(3).Optimum(4).Value(0).Element()
 	recipe.Part(meter, partMeter)
-	meter.AriaTranslation("label", messages.Messages.PasswordStrength())
+	meter.AriaLabelTranslation(messages.Messages.PasswordStrength())
 	meterBinding.Bind(meter)
 
 	text := element.Span().Element()
 	recipe.Part(text, partStrengthText)
-	text.Aria("live", "polite")
+	text.AriaLivePolite()
 	strengthTextBinding.Bind(text)
 
 	group := element.Div(meter, text).Element()
@@ -172,7 +172,7 @@ func (password *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (password *RootComponent) Invalid() *RootComponent {
-	password.input.Aria("invalid", "true")
+	password.input.AriaInvalid(true)
 	password.element.AddAttributeBool("data-invalid")
 	return password
 }

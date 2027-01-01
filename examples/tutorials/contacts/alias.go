@@ -41,16 +41,14 @@ type (
 )
 
 const (
-	HtmxInput         = htmx.Input
-	HtmxSearch        = htmx.Search
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
+	HtmxInput  = htmx.Input
+	HtmxSearch = htmx.Search
 )
 
 var (
 	FragmentAt            = gomix.FragmentAt
 	FragmentComponent     = gomix.FragmentComponent
 	Layout                = gomix.Layout
-	Name                  = gomix.Name
 	PageAt                = gomix.PageAt
 	PageComponent         = gomix.PageComponent
 	PageTitle             = gomix.PageTitle
@@ -109,10 +107,6 @@ var (
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }
 
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {

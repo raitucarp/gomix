@@ -9,8 +9,6 @@ import (
 	button "github.com/raitucarp/gomix/components/button"
 	card "github.com/raitucarp/gomix/components/card"
 	form "github.com/raitucarp/gomix/components/form"
-	group "github.com/raitucarp/gomix/components/group"
-	tag "github.com/raitucarp/gomix/components/tag"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	reference "github.com/raitucarp/gomix/examples/docs/reference"
@@ -28,10 +26,10 @@ type (
 	PageGroup         = site.PageGroup
 	RelatedLink       = site.RelatedLink
 	ApplyProp         = styles.ApplyProp
-	Value             = value.Value
 )
 
 const (
+	MediaTypeJSON                  = gomix.MediaTypeJSON
 	TokenEdge                      = ui.TokenEdge
 	TokenEdgeFaint                 = ui.TokenEdgeFaint
 	TokenHalo                      = ui.TokenHalo
@@ -46,38 +44,38 @@ const (
 	TokenSurfaceCard               = ui.TokenSurfaceCard
 	TokenSurfaceSoft               = ui.TokenSurfaceSoft
 	Alternate                      = element.Alternate
-	AreaShapeCircle                = element.AreaShapeCircle
 	AreaShapeDefault               = element.AreaShapeDefault
-	AreaShapeRect                  = element.AreaShapeRect
-	AsFont                         = element.AsFont
+	AriaCompletionInline           = element.AriaCompletionInline
+	AriaCurrentPage                = element.AriaCurrentPage
+	AriaLivenessOff                = element.AriaLivenessOff
+	AriaOrientationHorizontal      = element.AriaOrientationHorizontal
+	AriaPopupMenu                  = element.AriaPopupMenu
+	AriaRelevanceAdditions         = element.AriaRelevanceAdditions
+	AriaRoleAlert                  = element.AriaRoleAlert
+	AriaSortingAscending           = element.AriaSortingAscending
+	AspectRatioAlignmentNone       = element.AspectRatioAlignmentNone
+	AspectRatioFitMeet             = element.AspectRatioFitMeet
 	AudioPreloadAuto               = element.AudioPreloadAuto
-	AudioPreloadNone               = element.AudioPreloadNone
 	AutoCapitalizeNone             = element.AutoCapitalizeNone
 	ButtonInputType                = element.ButtonInputType
+	CharacterEncodingUTF8          = element.CharacterEncodingUTF8
 	CheckboxInputType              = element.CheckboxInputType
 	ClosedByAny                    = element.ClosedByAny
-	CommandClose                   = element.CommandClose
 	CommandShowModal               = element.CommandShowModal
 	ContentSecurityPolicy          = element.ContentSecurityPolicy
 	CrossOriginAnonymous           = element.CrossOriginAnonymous
-	DecodingAsync                  = element.DecodingAsync
 	DecodingSync                   = element.DecodingSync
 	DirectionLtr                   = element.DirectionLtr
-	EmailInputType                 = element.EmailInputType
 	FetchPriorityHigh              = element.FetchPriorityHigh
 	FileInputType                  = element.FileInputType
 	FormRelExternal                = element.FormRelExternal
 	FormTargetBlank                = element.FormTargetBlank
 	GetFormMethod                  = element.GetFormMethod
 	HtmlButtonTypeButton           = element.ButtonTypeButton
-	HtmlButtonTypeReset            = element.ButtonTypeReset
-	HtmlButtonTypeSubmit           = element.ButtonTypeSubmit
 	IframeReferrerPolicyNoReferrer = element.IframeReferrerPolicyNoReferrer
 	IframeSandboxAllowForms        = element.IframeSandboxAllowForms
 	ImageInputType                 = element.ImageInputType
 	ImageNoReferrer                = element.ImageNoReferrer
-	InputAutoCompleteEmail         = element.InputAutoCompleteEmail
-	InputAutoCompleteName          = element.InputAutoCompleteName
 	InputAutoCompleteOn            = element.InputAutoCompleteOn
 	InputImage                     = element.InputImage
 	InputModeDecimal               = element.InputModeDecimal
@@ -85,41 +83,25 @@ const (
 	LangAbkhazian                  = element.LangAbkhazian
 	LangEnglish                    = element.LangEnglish
 	LoadingEager                   = element.LoadingEager
-	LoadingLazy                    = element.LoadingLazy
 	MetaNameApplicationName        = element.MetaNameApplicationName
-	MetaNameDescription            = element.MetaNameDescription
-	MetaNameThemeColor             = element.MetaNameThemeColor
-	MetaNameViewport               = element.MetaNameViewport
 	MetaPropertyTitle              = element.MetaPropertyTitle
 	Noopener                       = element.Noopener
 	NumberInputType                = element.NumberInputType
 	OrderedListNumbers             = element.OrderedListNumbers
-	OrderedListUpperRoman          = element.OrderedListUpperRoman
+	PermissionAccelerometer        = element.PermissionAccelerometer
 	PopoverTargetActionHide        = element.PopoverTargetActionHide
-	PostFormMethod                 = element.PostFormMethod
-	RadioInputType                 = element.RadioInputType
-	RangeInputType                 = element.RangeInputType
 	RefererPolicyNoReferer         = element.RefererPolicyNoReferer
 	RelAlternate                   = element.RelAlternate
-	RelIcon                        = element.RelIcon
-	RelPreload                     = element.RelPreload
-	RelStylesheet                  = element.RelStylesheet
 	ScopeCol                       = element.ScopeCol
-	ScopeRow                       = element.ScopeRow
 	ScriptTypeModule               = element.ScriptTypeModule
-	SearchInputType                = element.SearchInputType
 	ShadowRootOpen                 = element.ShadowRootOpen
 	SubmitInputType                = element.SubmitInputType
 	TargetActionHide               = element.TargetActionHide
 	TargetBlank                    = element.TargetBlank
-	TargetSelf                     = element.TargetSelf
 	TextAreaWrapSoft               = element.TextAreaWrapSoft
-	TextInputType                  = element.TextInputType
-	TrackKindCaptions              = element.TrackKindCaptions
 	TrackKindSubtitles             = element.TrackKindSubtitles
 	TranslateYes                   = element.TranslateYes
 	VideoPreloadAuto               = element.VideoPreloadAuto
-	VideoPreloadNone               = element.VideoPreloadNone
 	XWWWFormUrlEncoded             = element.XWWWFormUrlEncoded
 	DeclarationConstant            = reference.DeclarationConstant
 	DeclarationFunction            = reference.DeclarationFunction
@@ -127,8 +109,6 @@ const (
 )
 
 var (
-	Description              = gomix.Description
-	Name                     = gomix.Name
 	Badge                    = badge.Root
 	Button                   = button.Root
 	Card                     = card.Root
@@ -137,8 +117,6 @@ var (
 	CardHeader               = card.Header
 	CardTitle                = card.Title
 	Form                     = form.Root
-	Group                    = group.Root
-	Tag                      = tag.Root
 	A                        = element.A
 	Abbr                     = element.Abbr
 	Address                  = element.Address
@@ -275,7 +253,6 @@ var (
 	Register                 = site.Register
 	RelatedLinks             = site.RelatedLinks
 	SectionsAndHeadingsGroup = site.SectionsAndHeadingsGroup
-	SourceFile               = site.SourceFile
 	TablesGroup              = site.TablesGroup
 	TextGroup                = site.TextGroup
 	VectorGraphicsGroup      = site.VectorGraphicsGroup
@@ -304,7 +281,6 @@ var (
 	MaxWSm                   = styles.MaxWSm
 	Md                       = styles.Md
 	NoUnderline              = styles.NoUnderline
-	Order                    = styles.Order
 	Outline                  = styles.Outline
 	OutlineColor             = styles.OutlineColor
 	OutlineOffset            = styles.OutlineOffset

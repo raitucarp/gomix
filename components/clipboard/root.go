@@ -28,7 +28,7 @@ func Root(value string, children ...components.IsComponent) *RootComponent {
 
 	status := element.Span().Element()
 	recipe.Part(status, partStatus)
-	status.Role("status")
+	status.RoleStatus()
 	status.AttributeTranslation("data-message", messages.Messages.Copied())
 	theElement.Children(status)
 	return &RootComponent{element: theElement, status: status}

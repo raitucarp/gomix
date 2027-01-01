@@ -59,8 +59,8 @@ func Root(children ...components.IsComponent) *RootComponent {
 // Id names the field: the control gets the id and the label and texts ids
 // derived from it. Without it the control keeps its own id, or gets one
 // derived from the field's content.
-func (field *RootComponent) Id(identifier string) *RootComponent {
-	field.identifier = identifier
+func (field *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	field.identifier = string(string(string(identifier)))
 	field.wire()
 	return field
 }

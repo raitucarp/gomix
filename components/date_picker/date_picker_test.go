@@ -3,7 +3,6 @@ package datepicker
 import (
 	"github.com/raitucarp/gomix/components/calendar"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 
@@ -71,7 +70,7 @@ func TestPresetsAreButtons(t *testing.T) {
 
 func TestOptionsReachTheCalendarAndInputs(t *testing.T) {
 	html := Root("visit").Today(march(1)).Min(march(2)).Max(march(30)).DisabledWeekdays(time.Sunday).
-		Locale(calendar.German).Order(DayMonthYear).Disabled().Element().RenderIn(i18n.English)
+		Locale(calendar.German).OrderDayMonthYear().Disabled().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`&#34;min&#34;:&#34;2026-03-02&#34;`, `&#34;disabledWeekdays&#34;:[0]`, `>März 2026</div>`,
 		`data-segment="day"`, `aria-disabled="true"`, `data-disabled=""`,
@@ -90,7 +89,7 @@ func TestOptionsReachTheCalendarAndInputs(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("visit").Today(march(1)).Variant(Subtle).Size(SizeLg).Palette(ui.PalettePink).Placement(behavior.TopEnd).Order(YearMonthDay).Element().RenderIn(i18n.English)
+	long := Root("visit").Today(march(1)).VariantSubtle().SizeLg().PalettePink().PlacementTopEnd().OrderYearMonthDay().Element().RenderIn(i18n.English)
 	short := Root("visit").Today(march(1)).VariantSubtle().SizeLarge().PalettePink().PlacementTopEnd().OrderYearMonthDay().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

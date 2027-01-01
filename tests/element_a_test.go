@@ -34,9 +34,9 @@ func TestElementA_Attributes(t *testing.T) {
 		{"href attribute", element.A(element.Text("test")).Href("http://example.com").Render(), `<a href="http://example.com">test</a>`},
 		{"hreflang attribute", element.A(element.Text("test")).HrefLang(element.LangEnglish).Render(), `<a hreflang="en">test</a>`},
 		{"ping attribute", element.A(element.Text("test")).Ping("example.com", "test.com").Render(), `<a ping="example.com test.com">test</a>`},
-		{"referrer policy attribute", element.A(element.Text("test")).ReferrerPolicy(element.RefererPolicyNoReferer).Render(), `<a referrerpolicy="no-referrer">test</a>`},
-		{"rel attribute", element.A(element.Text("test")).Rel(element.Alternate).Render(), `<a rel="alternate">test</a>`},
-		{"target attribute", element.A(element.Text("test")).Target(element.TargetBlank).Render(), `<a target="_blank">test</a>`},
+		{"referrer policy attribute", element.A(element.Text("test")).ReferrerPolicyNoReferer().Render(), `<a referrerpolicy="no-referrer">test</a>`},
+		{"rel attribute", element.A(element.Text("test")).RelAlternate().Render(), `<a rel="alternate">test</a>`},
+		{"target attribute", element.A(element.Text("test")).TargetBlank().Render(), `<a target="_blank">test</a>`},
 		{"type attribute", element.A(element.Text("test")).Type("text/html").Render(), `<a type="text/html">test</a>`},
 	}
 
@@ -69,7 +69,7 @@ func TestElementA_GlobalAttributes(t *testing.T) {
 			element.Element(element.A(element.Text("test"))).Data("dummy", "test").Render(),
 			`<a data-dummy="test">test</a>`},
 		{"dir attribute",
-			element.Element(element.A(element.Text("test"))).Dir(element.DirectionLtr).Render(),
+			element.Element(element.A(element.Text("test"))).DirLtr().Render(),
 			`<a dir="ltr">test</a>`},
 	}
 

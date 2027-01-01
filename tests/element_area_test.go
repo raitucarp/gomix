@@ -36,7 +36,7 @@ func TestElementArea_GlobalAttributes(t *testing.T) {
 			element.Element(area).Data("dummy", "test").Render(),
 			`<area id="test" class="test test2" data-name="test" data-dummy="test"/>`},
 		{"dir attribute",
-			element.Element(area).Dir(element.DirectionLtr).Render(),
+			element.Element(area).DirLtr().Render(),
 			`<area id="test" class="test test2" data-name="test" data-dummy="test" dir="ltr"/>`},
 	}
 

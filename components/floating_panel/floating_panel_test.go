@@ -1,7 +1,6 @@
 package floating_panel
 
 import (
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
@@ -75,7 +74,7 @@ func TestOptionsReachTheBehaviour(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := notes().Size(SizeSm).Palette(ui.PaletteOrange).Element().RenderIn(i18n.English)
+	long := notes().SizeSm().PaletteOrange().Element().RenderIn(i18n.English)
 	short := notes().SizeSmall().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

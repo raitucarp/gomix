@@ -56,12 +56,12 @@ func cornerShop(item shopItem) IsComponent {
 
 // shopShelves are the links between the shop's pages.
 func shopShelves(current shopItem) *HtmlElement {
-	links := Nav().Element().Aria("label", "Shelves of the shop").Element().Style(harbourLinksStyle...)
+	links := Nav().Element().AriaLabel("Shelves of the shop").Element().Style(harbourLinksStyle...)
 	for _, item := range shopItems {
 		link := stateShopRoute.Link(stateShopAddress{Item: item.slug}, Icon(item.icon()).SizeSm(), Text(item.name)).Style(harbourLinkStyle...)
 		Router(link).CurrentPage()
 		if item.slug == current.slug {
-			link.Aria("current", "page")
+			link.AriaCurrentPage()
 		}
 		links.Children(link)
 	}

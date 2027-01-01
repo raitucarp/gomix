@@ -35,7 +35,7 @@ func TestElementAbbr_GlobalAttributes(t *testing.T) {
 			element.Element(element.Abbr(element.Text("test"))).Data("dummy", "test").Render(),
 			`<abbr data-dummy="test">test</abbr>`},
 		{"dir attribute",
-			element.Element(element.Abbr(element.Text("test"))).Dir(element.DirectionLtr).Render(),
+			element.Element(element.Abbr(element.Text("test"))).DirLtr().Render(),
 			`<abbr dir="ltr">test</abbr>`},
 	}
 

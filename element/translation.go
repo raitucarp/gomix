@@ -46,10 +46,10 @@ func (e *HtmlElement) AttributeTranslation(name string, phrase i18n.Phrase) *Htm
 	return e
 }
 
-// AriaTranslation sets an aria-* attribute, such as aria-label, to a
+// ariaTranslation sets an aria-* attribute, such as aria-label, to a
 // phrase, which the page says in its own language.
-func (e *HtmlElement) AriaTranslation(aria string, phrase i18n.Phrase) *HtmlElement {
-	return e.AttributeTranslation("aria-"+aria, phrase)
+func (e *HtmlElement) ariaTranslation(property ariaProperty, phrase i18n.Phrase) *HtmlElement {
+	return e.AttributeTranslation("aria-"+string(property), phrase)
 }
 
 // TitleTranslation sets the title, the tooltip, to a phrase, which the

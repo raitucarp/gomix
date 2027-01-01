@@ -36,7 +36,7 @@ func PageHead(elements ...element.IsHeadElement) AppParam {
 //
 //	Web(Assets(public), Favicon("/favicon.svg"), Favicon("/favicon.png"))
 func Favicon(address string) AppParam {
-	icon := element.Link().Rel(element.RelIcon).Href(address)
+	icon := element.Link().RelIcon().Href(address)
 	if mediaType := iconMediaType(address); mediaType != "" {
 		icon.Type(mediaType)
 	}
@@ -46,7 +46,7 @@ func Favicon(address string) AppParam {
 // AppleTouchIcon links the icon iPhones and iPads show when a reader adds
 // the site to their home screen: a PNG, ideally 180 pixels square.
 func AppleTouchIcon(address string) AppParam {
-	return Head(element.Link().Rel(element.RelAppleTouchIcon).Href(address))
+	return Head(element.Link().RelAppleTouchIcon().Href(address))
 }
 
 // BrowserColor sets the colour browsers tint their interface with around
@@ -54,8 +54,8 @@ func AppleTouchIcon(address string) AppParam {
 // dark.
 func BrowserColor(light string, dark string) AppParam {
 	return Head(
-		element.Meta().Name(element.MetaNameThemeColor).Content(light).Media("(prefers-color-scheme: light)"),
-		element.Meta().Name(element.MetaNameThemeColor).Content(dark).Media("(prefers-color-scheme: dark)"),
+		element.Meta().NameThemeColor().Content(light).Media("(prefers-color-scheme: light)"),
+		element.Meta().NameThemeColor().Content(dark).Media("(prefers-color-scheme: dark)"),
 	)
 }
 
@@ -98,14 +98,14 @@ func pageOf(params []any) (*Page, bool) {
 
 // iconMediaType is the media type of an icon file, by its extension, or ""
 // when the extension is not an icon format browsers agree on.
-func iconMediaType(address string) string {
+func iconMediaType(address string) element.MediaType {
 	switch strings.ToLower(path.Ext(strings.SplitN(address, "?", 2)[0])) {
 	case ".svg":
-		return "image/svg+xml"
+		return element.MediaTypeSVG
 	case ".png":
-		return "image/png"
+		return element.MediaTypePNG
 	case ".ico":
-		return "image/x-icon"
+		return element.MediaTypeIcon
 	}
 	return ""
 }

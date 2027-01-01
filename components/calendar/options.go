@@ -67,17 +67,20 @@ func (calendar *RootComponent) showChosen() {
 	calendar.update()
 }
 
-// Locale sets the month and weekday names and the first day of the week;
-// English when not set.
+// Locale sets the month and weekday names and the first day of the week.
+// When not set, they are those of the language of the page the calendar
+// is rendered in, as ForLanguage gives them.
 func (calendar *RootComponent) Locale(locale Locale) *RootComponent {
 	calendar.locale = locale
+	calendar.localeChosen = true
 	calendar.update()
 	return calendar
 }
 
 // FirstDayOfWeek starts the weeks on another day than the locale's.
 func (calendar *RootComponent) FirstDayOfWeek(weekday time.Weekday) *RootComponent {
-	calendar.locale.FirstDayOfWeek = weekday
+	calendar.firstDayOfWeek = weekday
+	calendar.firstDayChosen = true
 	calendar.update()
 	return calendar
 }

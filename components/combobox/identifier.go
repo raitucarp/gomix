@@ -1,11 +1,15 @@
 package combobox
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/raitucarp/gomix/element"
+)
 
 // identifier derives the combobox's id from its field name, keeping the
 // letters, digits, dashes and underscores, so that ids and anchor names
 // stay valid and stable across renders.
-func identifier(name string) string {
+func identifier(name string) element.ElementIdentifier {
 	var id strings.Builder
 	id.WriteString("gomix-combobox-")
 	for _, letter := range name {
@@ -16,5 +20,5 @@ func identifier(name string) string {
 			id.WriteByte('-')
 		}
 	}
-	return id.String()
+	return element.ElementIdentifier(id.String())
 }

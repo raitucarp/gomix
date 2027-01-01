@@ -18,7 +18,7 @@ type RootComponent struct {
 func Root(children ...components.IsComponent) *RootComponent {
 	toolbar := &RootComponent{element: element.Div().Element(), orientation: ui.OrientationHorizontal}
 	recipe.Part(toolbar.element, ui.RootPart)
-	toolbar.element.Role("toolbar")
+	toolbar.element.RoleToolbar()
 	for _, child := range children {
 		toolbar.element.Children(child.Element())
 		toolbar.separators = append(toolbar.separators, separatorsIn(child)...)
@@ -52,13 +52,13 @@ func (toolbar *RootComponent) orientSeparators() {
 		across = ui.OrientationHorizontal
 	}
 	for _, separator := range toolbar.separators {
-		separator.Aria("orientation", string(across))
+		separator.AriaOrientation(across)
 	}
 }
 
 // Label names the toolbar for assistive technology, as in "Formatting".
 func (toolbar *RootComponent) Label(label string) *RootComponent {
-	toolbar.element.Aria("label", label)
+	toolbar.element.AriaLabel(label)
 	return toolbar
 }
 
@@ -67,7 +67,7 @@ func (toolbar *RootComponent) Label(label string) *RootComponent {
 func (toolbar *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
 	toolbar.orientation = orientation
 	recipe.Set(toolbar.element, ui.KeyOrientation, string(orientation))
-	toolbar.element.Aria("orientation", string(orientation))
+	toolbar.element.AriaOrientation(orientation)
 	toolbar.focusGroup()
 	toolbar.orientSeparators()
 	return toolbar

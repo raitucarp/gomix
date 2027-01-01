@@ -52,8 +52,8 @@ func (radio *RootComponent) Checked() *RootComponent {
 }
 
 // Id sets the id of the radio input.
-func (radio *RootComponent) Id(identifier string) *RootComponent {
-	radio.input.AddAttribute("id", identifier)
+func (radio *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	radio.input.AddAttribute("id", string(identifier))
 	return radio
 }
 

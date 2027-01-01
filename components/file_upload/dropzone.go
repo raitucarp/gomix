@@ -32,7 +32,7 @@ func Dropzone(children ...components.IsComponent) *DropzoneComponent {
 func defaultDropzoneContent() []components.IsComponent {
 	icon := element.Span(glyph.Render(glyph.CloudUpload)).Element()
 	recipe.Part(icon, partDropzoneIcon)
-	icon.Aria("hidden", "true")
+	icon.AriaHidden(true)
 	return []components.IsComponent{icon, dropzoneLine(partDropzoneText, element.Translation(messages.Messages.DropFilesHere())), dropzoneLine(partDropzoneHint, element.Translation(messages.Messages.OrClickToBrowse()))}
 }
 

@@ -2,7 +2,6 @@ package site
 
 import (
 	"slices"
-	"strconv"
 )
 
 // illustration shows one picture of a sprite sheet: a 16:9 frame holding the
@@ -14,7 +13,7 @@ import (
 // it is hidden from assistive technology.
 func illustration(tile illustrationTile) *HtmlElement {
 	frame := Div().Element().Style(illustrationFrameStyle...)
-	frame.Aria("hidden", "true")
+	frame.AriaHidden(true)
 	if !slices.Contains(illustrations.Dark, tile.Sheet) {
 		return frame.Children(sheetImage(tile.Sheet, tile, In(darkPage(), Brightness(darkBrightness))))
 	}
@@ -30,11 +29,11 @@ func sheetImage(name string, tile illustrationTile, styles ...ApplyProp) *HtmlEl
 	sheet := Img().
 		Src("/" + illustrationsFolder + "/" + name + ".webp").
 		Alt("").
-		Loading(LoadingLazy).
+		LoadingLazy().
+		DecodingAsync().
+		Width(illustrationSheetWidth).
+		Height(illustrationSheetHeight).
 		Element()
-	sheet.AddAttribute("decoding", "async")
-	sheet.AddAttribute("width", strconv.Itoa(illustrationSheetWidth))
-	sheet.AddAttribute("height", strconv.Itoa(illustrationSheetHeight))
 	return sheet.Style(append(append([]ApplyProp{}, illustrationSheetStyle...), append(styles,
 		WBy(Percent(float64(100*illustrations.Columns))),
 		LeftBy(Percent(float64(-100*tile.Column))),

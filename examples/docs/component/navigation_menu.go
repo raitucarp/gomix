@@ -63,22 +63,22 @@ func basicNavigationMenu() IsComponent {
 }
 
 func viewportNavigationMenu() IsComponent {
-	return SiteNavigationMenu().ID("viewport-menu").Viewport()
+	return SiteNavigationMenu().Id("viewport-menu").Viewport()
 }
 
 func navigationMenuVariants() IsComponent {
 	return Stack(
-		SiteNavigationMenu().ID("subtle-menu").VariantSubtle(),
-		SiteNavigationMenu().ID("solid-menu").VariantSolid(),
-		SiteNavigationMenu().ID("plain-menu").VariantPlain(),
+		SiteNavigationMenu().Id("subtle-menu").VariantSubtle(),
+		SiteNavigationMenu().Id("solid-menu").VariantSolid(),
+		SiteNavigationMenu().Id("plain-menu").VariantPlain(),
 	).Gap(6)
 }
 
 func navigationMenuSizes() IsComponent {
 	return Stack(
-		SiteNavigationMenu().ID("small-menu").SizeSmall(),
-		SiteNavigationMenu().ID("medium-menu").SizeMedium(),
-		SiteNavigationMenu().ID("large-menu").SizeLarge(),
+		SiteNavigationMenu().Id("small-menu").SizeSmall(),
+		SiteNavigationMenu().Id("medium-menu").SizeMedium(),
+		SiteNavigationMenu().Id("large-menu").SizeLarge(),
 	).Gap(6)
 }
 
@@ -99,7 +99,7 @@ func verticalNavigationMenu() IsComponent {
 }
 
 func clickNavigationMenu() IsComponent {
-	return SiteNavigationMenu().ID("click-menu").OpenOnClick().Delays(0, 500*time.Millisecond)
+	return SiteNavigationMenu().Id("click-menu").OpenOnClick().Delays(0, 500*time.Millisecond)
 }
 
 // siteMenu is the navigation menu the examples above restyle; each copy on

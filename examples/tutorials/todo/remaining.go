@@ -9,7 +9,7 @@ func Remaining(left int) IsComponent {
 	clear := Button(LuCheckCheck(), Text("Clear done tasks")).VariantOutline().SizeSmall()
 	return Stack(
 		StyledText(Text(tasksLeft(left))).ToneMuted(),
-		Htmx(clear).Delete(string(clearPath)).Target(selectorOf(taskListAnchor)).Swap(HtmxSwapOuterHTML),
+		Htmx(clear).Delete(string(clearPath)).Target(selectorOf(taskListAnchor)).SwapOuterHTML(),
 	).DirectionRow().JustifyBetween().AlignCenter().Component().Id(remainingAnchor)
 }
 

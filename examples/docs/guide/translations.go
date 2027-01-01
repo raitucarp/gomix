@@ -52,6 +52,7 @@ func translations() IsComponent {
 		Bullets(
 			"Each page says its phrases in its language, and sets lang on <html>, with dir=rtl for a language written right to left, such as Arabic, Hebrew, Persian or Urdu.",
 			"Links to pages in the site point at the same language: /rye/ becomes /id/rye/ on an Indonesian page. Files such as /feed.xml are left alone, and so are fragments' and the router's addresses, which follow the language too.",
+			"Web sockets and event streams are served under each language's tag too, and htmx opens them there from a page in another language, so the components they send are in the page's language.",
 			"A page's Language says which it is in, for anything you choose yourself.",
 		),
 		Paragraph("A page that translating would barely change, such as a list of icons or an API reference, can keep to some languages: PageLanguages names them, and the default is always one. Links to it from a page in another language go to its default address, and search engines and the sitemap hear only of the languages it has. FragmentLanguages does the same for a fragment."),

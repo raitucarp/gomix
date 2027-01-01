@@ -89,7 +89,7 @@ func socketHandler[Address, In, Out any](app *Application, route *Route[Address]
 			readDone:   make(chan struct{}),
 			sent:       sentStyles{},
 			outbox:     make(chan *publishedMessage[Out], socketOutbox),
-			rendering:  app.messageRendering(),
+			rendering:  app.connectionRendering(request),
 		}
 		go socket.read()
 		go socket.write()

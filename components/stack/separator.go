@@ -22,7 +22,7 @@ func (stack *RootComponent) Separator() *RootComponent {
 // vertical line between children side by side.
 func orientSeparator(separator *element.HtmlElement, direction Direction) {
 	if direction.horizontal() {
-		separator.Aria("orientation", "vertical")
+		separator.AriaOrientationVertical()
 	} else {
 		separator.RemoveAttribute("aria-orientation")
 	}

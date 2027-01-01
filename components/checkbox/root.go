@@ -74,8 +74,8 @@ func (checkbox *RootComponent) Indeterminate() *RootComponent {
 }
 
 // Id sets the id of the checkbox input.
-func (checkbox *RootComponent) Id(identifier string) *RootComponent {
-	checkbox.input.AddAttribute("id", identifier)
+func (checkbox *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	checkbox.input.AddAttribute("id", string(identifier))
 	return checkbox
 }
 
@@ -103,7 +103,7 @@ func (checkbox *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the checkbox as wrong: its box turns red and assistive
 // technology announces it.
 func (checkbox *RootComponent) Invalid() *RootComponent {
-	checkbox.input.Aria("invalid", "true")
+	checkbox.input.AriaInvalid(true)
 	checkbox.element.AddAttributeBool("data-invalid")
 	return checkbox
 }

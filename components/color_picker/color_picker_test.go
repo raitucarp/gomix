@@ -7,7 +7,6 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
-	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -90,7 +89,7 @@ func TestDisabledLeavesTheColourOut(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Format(FormatHsl).Size(SizeLg).Palette(ui.PaletteCyan))
+	long := render(Root().FormatHsl().SizeLg().PaletteCyan())
 	short := render(Root().FormatHsl().SizeLarge().PaletteCyan())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -159,7 +158,7 @@ func assertValidCSS(t *testing.T, rules []string) {
 }
 
 func TestPlacementShortcutsMoveThePopover(t *testing.T) {
-	long := render(Root().Placement(ui.PlacementTopEnd))
+	long := render(Root().PlacementTopEnd())
 	short := render(Root().PlacementTopEnd())
 	if long != short || !strings.Contains(short, `data-placement="top-end"`) {
 		t.Errorf("placement shortcut differs or is missing:\n%s\n%s", long, short)

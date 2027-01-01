@@ -29,14 +29,14 @@ func Step(target string, children ...components.IsComponent) *StepComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partContent)
 	theElement.AddAttribute("popover", "manual")
-	theElement.Role("dialog")
+	theElement.RoleDialog()
 	theElement.AddAttribute("tabindex", "-1")
 	contentBinding.Bind(theElement)
 
 	closeButton := element.Button(glyph.Render(ui.GlyphClose)).Element()
 	recipe.Part(closeButton, partCloseTrigger)
 	closeButton.AddAttribute("type", "button")
-	closeButton.AriaTranslation("label", messages.Messages.SkipTour())
+	closeButton.AriaLabelTranslation(messages.Messages.SkipTour())
 	closeBinding.Bind(closeButton)
 	theElement.Children(closeButton)
 
@@ -91,11 +91,11 @@ func newAction(label i18n.Phrase, binding behavior.ScriptBinding, importance str
 func (step *StepComponent) identify(id string) {
 	if step.title != nil {
 		step.title.element.AddAttribute("id", id+"-title")
-		step.element.Aria("labelledby", id+"-title")
+		step.element.AriaLabelledBy(element.ElementIdentifier(id + "-title"))
 	}
 	if step.description != nil {
 		step.description.element.AddAttribute("id", id+"-description")
-		step.element.Aria("describedby", id+"-description")
+		step.element.AriaDescribedBy(element.ElementIdentifier(id + "-description"))
 	}
 }
 

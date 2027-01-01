@@ -9,7 +9,7 @@ func colorSchemeToggle() IsComponent {
 		Icon(LuSun()).Element().Style(sunStyle...),
 	)).LabelTranslation(SiteMessages.DarkMode()).VariantGhost()
 	toggle.Element().AddAttributeBool("data-color-scheme-toggle")
-	toggle.Element().Aria("pressed", "false")
+	toggle.Element().AriaPressed(false)
 	return toggle
 }
 

@@ -28,8 +28,8 @@ func (separator *RootComponent) Label(children ...components.IsComponent) *RootC
 
 // line is one of the two lines either side of a label.
 func line() *element.HtmlElement {
-	element := element.Span().Element()
-	recipe.Part(element, partLine)
-	element.Aria("hidden", "true")
-	return element
+	tag := element.Span().Element()
+	recipe.Part(tag, partLine)
+	tag.AriaHidden(true)
+	return tag
 }

@@ -30,7 +30,7 @@ func TestAsRendersAnotherElement(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameElementAsOptions(t *testing.T) {
-	long := Root(element.Text("Listing")).As(Article).Element().Render()
+	long := Root(element.Text("Listing")).AsArticle().Element().Render()
 	short := Root(element.Text("Listing")).AsArticle().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

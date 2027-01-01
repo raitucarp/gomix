@@ -2,7 +2,7 @@
 
 package portal
 
-// ContainerDefaultContainer is Container(DefaultContainer).
-func (component *RootComponent) ContainerDefaultContainer() *RootComponent {
+// ContainerDefault is Container(DefaultContainer).
+func (component *RootComponent) ContainerDefault() *RootComponent {
 	return component.Container(DefaultContainer)
 }

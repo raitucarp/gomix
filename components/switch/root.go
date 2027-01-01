@@ -22,7 +22,7 @@ func Root(children ...components.IsComponent) *RootComponent {
 
 	input := element.Input().Element()
 	input.AddAttribute("type", "checkbox")
-	input.Role("switch")
+	input.RoleSwitch()
 	recipe.Part(input, partInput)
 	thumb := element.Span().Element()
 	recipe.Part(thumb, partThumb)
@@ -61,8 +61,8 @@ func (control *RootComponent) Checked() *RootComponent {
 }
 
 // Id sets the id of the switch input.
-func (control *RootComponent) Id(identifier string) *RootComponent {
-	control.input.AddAttribute("id", identifier)
+func (control *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	control.input.AddAttribute("id", string(identifier))
 	return control
 }
 
@@ -90,7 +90,7 @@ func (control *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the switch as wrong: its track turns red and assistive
 // technology announces it.
 func (control *RootComponent) Invalid() *RootComponent {
-	control.input.Aria("invalid", "true")
+	control.input.AriaInvalid(true)
 	control.element.AddAttributeBool("data-invalid")
 	return control
 }

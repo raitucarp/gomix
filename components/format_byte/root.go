@@ -20,19 +20,21 @@ type RootComponent struct {
 }
 
 // Root renders value, a count of bytes, as text in a data element whose
-// value attribute keeps the count.
+// value attribute keeps the count, written for the language of the page
+// it is rendered in.
 func Root(value float64) *RootComponent {
 	element := element.Data(element.Text("")).Element()
 	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("value", strconv.FormatFloat(value, 'f', -1, 64))
 	return &RootComponent{
-		element: element, value: value, locale: English,
+		element: element, value: value,
 		unit: UnitByte, unitSystem: UnitSystemDecimal, unitDisplay: UnitDisplayShort,
 		maximumFractionDigits: 2,
 	}
 }
 
-// Locale formats the size for locale. English is the default.
+// Locale formats the size for locale. Without one, the size is written
+// for the language of the page it is rendered in.
 func (size *RootComponent) Locale(locale Locale) *RootComponent {
 	size.locale = locale
 	return size
@@ -79,7 +81,7 @@ func (size *RootComponent) String() string {
 func (size *RootComponent) Element() *element.HtmlElement {
 	written := size.written()
 	size.element.GetNode().FirstChild.Data = written.text()
-	size.refresh.attach(size.element, size.locale, written)
+	size.followLanguage(written)
 	return size.element
 }
 

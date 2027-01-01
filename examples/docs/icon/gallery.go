@@ -9,7 +9,7 @@ func gallery(icons []GalleryIcon) *HtmlElement {
 		picture := entry.Icon().Element()
 		picture.AddAttribute("width", galleryIconSize)
 		picture.AddAttribute("height", galleryIconSize)
-		picture.AddAttribute("aria-hidden", "true")
+		picture.AriaHidden(true)
 		grid.Children(galleryRecipe.Part(Li(picture, Small(Text(entry.Name))).Element(), galleryCell))
 	}
 	return grid

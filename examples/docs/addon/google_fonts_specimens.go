@@ -73,7 +73,7 @@ func specimenGallery() *HtmlElement {
 		sample := P(Text(specimenSentence)).Element().Style(each.style, TextXl())
 		specimenRecipe.Part(sample, specimenSample)
 		gallery.Children(specimenRecipe.Part(Div(
-			HtmlLink().Rel(RelStylesheet).Href(each.font.Link()),
+			HtmlLink().RelStylesheet().Href(each.font.Link()),
 			specimenRecipe.Part(Span(Text(each.font.FamilyName())).Element(), specimenFamily),
 			sample,
 		).Element(), specimenCard))

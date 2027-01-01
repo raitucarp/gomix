@@ -3,10 +3,10 @@
 package accordion
 
 // SizeMd is Size(SizeMd).
-func (component *RootComponent) SizeMd() *RootComponent { return component.Size(SizeMd) }
+func (component *RootComponent) SizeMd() *RootComponent { return component.SizeMd() }
 
 // SizeMedium is Size(SizeMedium).
-func (component *RootComponent) SizeMedium() *RootComponent { return component.Size(SizeMedium) }
+func (component *RootComponent) SizeMedium() *RootComponent { return component.SizeMedium() }
 
 // VariantSubtle is Variant(Subtle).
-func (component *RootComponent) VariantSubtle() *RootComponent { return component.Variant(Subtle) }
+func (component *RootComponent) VariantSubtle() *RootComponent { return component.VariantSubtle() }

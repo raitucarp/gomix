@@ -58,9 +58,9 @@ func (accordion *RootComponent) identify(base string) {
 		triggerID := base + "-trigger-" + item.value
 		contentID := base + "-content-" + item.value
 		item.trigger.element.AddAttribute("id", triggerID)
-		item.trigger.element.Aria("controls", contentID)
+		item.trigger.element.AriaControls(element.ElementIdentifier(contentID))
 		item.content.element.AddAttribute("id", contentID)
-		item.content.element.Aria("labelledby", triggerID)
+		item.content.element.AriaLabelledBy(element.ElementIdentifier(triggerID))
 	}
 }
 
@@ -68,9 +68,9 @@ func (accordion *RootComponent) identify(base string) {
 // and link each trigger to its content. Set it when two accordions on one
 // page have the same item values: the browser keeps one item open among
 // all details elements that share a name.
-func (accordion *RootComponent) ID(id string) *RootComponent {
-	accordion.element.AddAttribute("id", id)
-	accordion.identify(id)
+func (accordion *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	accordion.element.AddAttribute("id", string(id))
+	accordion.identify(string(id))
 	return accordion
 }
 

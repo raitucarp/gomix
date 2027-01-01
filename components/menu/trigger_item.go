@@ -16,14 +16,14 @@ type TriggerItemComponent struct {
 // TriggerItem renders the item that opens a submenu, followed by a
 // chevron. Use it in Submenu.
 func TriggerItem(children ...components.IsComponent) *TriggerItemComponent {
-	element := newItem(partTriggerItem, "menuitem", "", children)
-	element.RemoveAttribute("data-value")
-	element.Aria("haspopup", "menu")
-	element.Aria("expanded", "false")
+	tag := newItem(partTriggerItem, element.AriaRoleMenuItem, "", children)
+	tag.RemoveAttribute("data-value")
+	tag.AriaHasPopupMenu()
+	tag.AriaExpanded(false)
 	chevron := glyph.Render(ui.GlyphChevronRight)
 	chevron.Style(styles.MsAuto())
-	element.Children(chevron)
-	return &TriggerItemComponent{element: element}
+	tag.Children(chevron)
+	return &TriggerItemComponent{element: tag}
 }
 
 // Disabled keeps the submenu from opening.

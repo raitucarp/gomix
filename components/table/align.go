@@ -1,5 +1,7 @@
 package table
 
+import "github.com/raitucarp/gomix/element"
+
 // Align is how a column's content lines up within its cells.
 type Align string
 
@@ -11,11 +13,11 @@ const (
 
 // Sort is the order a column's rows are sorted in, announced through
 // aria-sort.
-type Sort string
+type Sort = element.AriaSorting
 
 const (
-	SortAscending  Sort = "ascending"
-	SortDescending Sort = "descending"
-	SortOther      Sort = "other"
-	SortNone       Sort = "none"
+	SortAscending  = element.AriaSortingAscending
+	SortDescending = element.AriaSortingDescending
+	SortOther      = element.AriaSortingOther
+	SortNone       = element.AriaSortingNone
 )

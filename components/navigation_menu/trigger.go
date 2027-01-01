@@ -16,27 +16,27 @@ type TriggerComponent struct {
 // Trigger renders an entry's button, followed by a chevron that turns
 // while its panel is open.
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Element()
-	recipe.Part(element, partTrigger)
-	element.AddAttribute("type", "button")
-	element.Aria("expanded", "false")
-	element.AddAttribute("data-state", "closed")
-	behavior.RovingItem(element)
-	triggerBinding.Bind(element)
+	tag := element.Button().Element()
+	recipe.Part(tag, partTrigger)
+	tag.AddAttribute("type", "button")
+	tag.AriaExpanded(false)
+	tag.AddAttribute("data-state", "closed")
+	behavior.RovingItem(tag)
+	triggerBinding.Bind(tag)
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
 	indicator := glyph.Render(ui.GlyphChevronDown)
 	recipe.Part(indicator, partTriggerIndicator)
-	element.Children(indicator)
-	return &TriggerComponent{element: element}
+	tag.Children(indicator)
+	return &TriggerComponent{element: tag}
 }
 
 // Current marks the entry as holding the page the reader is on, as when one
 // of its panel's links is current, so the bar shows where the reader is
 // while the panel is shut.
 func (trigger *TriggerComponent) Current() *TriggerComponent {
-	trigger.element.Aria("current", "true")
+	trigger.element.AriaCurrentItem()
 	return trigger
 }
 
