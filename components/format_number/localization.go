@@ -33,9 +33,9 @@ func (number *RootComponent) followLanguage() {
 		number.refresh.attach(number.element, number.locale, number.options)
 		return
 	}
-	if number.refresh == refreshInReaderLocale {
-		number.refresh.attach(number.element, number.locale, number.options)
-	}
+	// Until a page names its language, the number reads in English, and
+	// so does a refresh.
+	number.refresh.attach(number.element, English, number.options)
 	saved := localization{Texts: map[Locale]string{}, Refresh: number.refresh, Format: number.options}
 	for _, known := range knownLocales {
 		saved.Texts[known] = format(number.value, known, number.options)

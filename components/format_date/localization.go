@@ -47,9 +47,12 @@ func (date *RootComponent) followLanguage() {
 			saved.Titles[known] = written.absolute(DateStyleFull, TimeStyleShort)
 		}
 	}
-	if date.refresh == refreshInReaderLocale {
-		date.refresh.attach(date)
-	} else {
+	// Until a page names its language, the date reads in English, and so
+	// does a refresh.
+	inEnglish := *date
+	inEnglish.locale = English
+	date.refresh.attach(&inEnglish)
+	if date.refresh != refreshInReaderLocale {
 		options := date.refreshOptions(refreshInLocale)
 		saved.Options = &options
 	}
