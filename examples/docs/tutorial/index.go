@@ -45,6 +45,7 @@ func tutorials() IsComponent {
 		Paragraph("Apps that hold up under many users at once: shared state kept safe, redirects, and pages that update themselves."),
 		Gallery(
 			tutorialCard("Build an event booking site", "/tutorials/booking/", "Seats that count down live, a box office that never oversells, a redirect after booking, and a ticket."),
+			tutorialCard("Build and deploy a documentation site", "/tutorials/docs-site/", "Markdown files, a sidebar and a pager, a static build, and a GitHub Pages workflow."),
 		),
 	)
 }

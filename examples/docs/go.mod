@@ -9,7 +9,7 @@ require (
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
 	github.com/raitucarp/gomix/addons/highlight v0.0.0
-	github.com/raitucarp/gomix/addons/markdown v0.0.0-00010101000000-000000000000
+	github.com/raitucarp/gomix/addons/markdown v0.0.0
 	github.com/raitucarp/gomix/addons/math v0.0.0
 	github.com/raitucarp/gomix/addons/motion v0.0.0
 	github.com/raitucarp/gomix/addons/socialcard v0.0.0
@@ -23,6 +23,7 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/expenses v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/guestbook v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/handbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
@@ -98,6 +99,8 @@ replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/
 replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/gallery
 
 replace github.com/raitucarp/gomix/examples/tutorials/guestbook => ../tutorials/guestbook
+
+replace github.com/raitucarp/gomix/examples/tutorials/handbook => ../tutorials/handbook
 
 replace github.com/raitucarp/gomix/examples/tutorials/todo => ../tutorials/todo
 

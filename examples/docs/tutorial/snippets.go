@@ -42,4 +42,6 @@ var (
 	cafeRunCommands string
 	//go:embed snippets/booking_run.txt
 	bookingRunCommands string
+	//go:embed snippets/handbook_run.txt
+	handbookRunCommands string
 )
