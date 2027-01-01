@@ -24,8 +24,9 @@ func aliasCommand(dir string, args []string, stdout, stderr io.Writer) error {
 
 Generates a file that aliases the gomix API into the package in the current
 directory, so you can write App(...), PageAt(...), VStack(...) without
-package qualifiers. Keep the command next to your code so go generate
-refreshes the file after upgrading gomix:
+package qualifiers. The file holds only the names your package uses: write
+a new one, run go generate, and it is added. Keep the command next to your
+code so go generate refreshes the file as your code and gomix change:
 
 	//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias
 
@@ -47,6 +48,7 @@ Flags:
 	include := fs.String("include", "", "extra packages, comma-separated (e.g. addons/htmx,theme/presets/openprops)")
 	exclude := fs.String("exclude", "", "packages to leave out, comma-separated (\"/...\" matches sub-packages)")
 	dry := fs.Bool("n", false, "print the file instead of writing it")
+	all := fs.Bool("all", false, "alias every name of the scope, not only the names the package uses")
 	tidy := fs.Bool("tidy", true, "run go mod tidy after writing, so new imports are in go.sum")
 	if err := fs.Parse(args); err != nil {
 		return usageError{err}
@@ -59,6 +61,7 @@ Flags:
 		Scope:   expandScope(split(*scope)),
 		Include: split(*include),
 		Exclude: split(*exclude),
+		All:     *all,
 	}
 
 	if *dry {
