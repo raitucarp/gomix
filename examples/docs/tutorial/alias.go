@@ -5,13 +5,16 @@ package tutorial
 import (
 	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
+	icon "github.com/raitucarp/gomix/components/icon"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
 	blog "github.com/raitucarp/gomix/examples/tutorials/blog"
+	chat "github.com/raitucarp/gomix/examples/tutorials/chat"
 	dashboard "github.com/raitucarp/gomix/examples/tutorials/dashboard"
 	landing "github.com/raitucarp/gomix/examples/tutorials/landing"
 	theming "github.com/raitucarp/gomix/examples/tutorials/theming"
+	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
 )
@@ -34,6 +37,7 @@ const (
 
 var (
 	Name               = gomix.Name
+	Icon               = icon.Root
 	Div                = element.Div
 	Label              = element.Label
 	Section            = element.Section
@@ -53,11 +57,13 @@ var (
 	Tutorials          = site.Tutorials
 	BlogPostCard       = blog.PostCard
 	BlogSource         = blog.Source
+	ChatSource         = chat.Source
 	DashboardSource    = dashboard.Source
 	DashboardStatCard  = dashboard.StatCard
 	LandingPlanCard    = landing.PlanCard
 	LandingSource      = landing.Source
 	ThemingSource      = theming.Source
+	LuMessagesSquare   = lu.LuMessagesSquare
 	BgColor            = styles.BgColor
 	Border             = styles.Border
 	BorderColor        = styles.BorderColor

@@ -20,6 +20,7 @@ import (
 	card "github.com/raitucarp/gomix/components/card"
 	carousel "github.com/raitucarp/gomix/components/carousel"
 	center "github.com/raitucarp/gomix/components/center"
+	chat "github.com/raitucarp/gomix/components/chat"
 	checkbox "github.com/raitucarp/gomix/components/checkbox"
 	checkbox_card "github.com/raitucarp/gomix/components/checkbox_card"
 	checkbox_indicator "github.com/raitucarp/gomix/components/checkbox_indicator"
@@ -144,6 +145,7 @@ type (
 	CalendarRootComponent         = calendar.RootComponent
 	CardRootComponent             = card.RootComponent
 	CarouselItemComponent         = carousel.ItemComponent
+	ChatMessageVariant            = chat.MessageVariant
 	CheckboxGroupComponent        = checkbox.GroupComponent
 	CheckboxCardGroupComponent    = checkbox_card.GroupComponent
 	CollapsibleRootComponent      = collapsible.RootComponent
@@ -193,7 +195,15 @@ type (
 )
 
 const (
+	AvatarStatusOnline             = avatar.StatusOnline
 	ButtonTypeButton               = button.TypeButton
+	ChatBubble                     = chat.Bubble
+	ChatPlain                      = chat.Plain
+	ChatStatusDelivered            = chat.StatusDelivered
+	ChatStatusFailed               = chat.StatusFailed
+	ChatStatusRead                 = chat.StatusRead
+	ChatStatusSending              = chat.StatusSending
+	ChatStatusSent                 = chat.StatusSent
 	DrawerDockMd                   = drawer.DockMd
 	FloatingPanelStageDefault      = floating_panel.StageDefault
 	FloatingPanelStageMaximized    = floating_panel.StageMaximized
@@ -286,6 +296,20 @@ var (
 	Carousel                  = carousel.Root
 	CarouselItem              = carousel.Item
 	Center                    = center.Root
+	Chat                      = chat.Root
+	ChatComposer              = chat.Composer
+	ChatComposerActions       = chat.ComposerActions
+	ChatDayDivider            = chat.DayDivider
+	ChatHeader                = chat.Header
+	ChatLog                   = chat.Log
+	ChatMessage               = chat.Message
+	ChatMessageAuthor         = chat.MessageAuthor
+	ChatMessageAvatar         = chat.MessageAvatar
+	ChatMessageContent        = chat.MessageContent
+	ChatMessageGroup          = chat.MessageGroup
+	ChatMessageStatus         = chat.MessageStatus
+	ChatMessageTime           = chat.MessageTime
+	ChatTypingIndicator       = chat.TypingIndicator
 	Checkbox                  = checkbox.Root
 	CheckboxGroup             = checkbox.Group
 	CheckboxCard              = checkbox_card.Root
@@ -635,6 +659,7 @@ var (
 	LuLoaderCircle            = lu.LuLoaderCircle
 	LuMapPin                  = lu.LuMapPin
 	LuPackage                 = lu.LuPackage
+	LuPaperclip               = lu.LuPaperclip
 	LuQuote                   = lu.LuQuote
 	LuRocket                  = lu.LuRocket
 	LuSquare                  = lu.LuSquare
