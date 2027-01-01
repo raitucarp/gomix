@@ -94,8 +94,8 @@ func (upload *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the input's id, for a label elsewhere on the page.
-func (upload *RootComponent) Id(id string) *RootComponent {
-	upload.setId(id)
+func (upload *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	upload.setId(string(string(id)))
 	return upload
 }
 

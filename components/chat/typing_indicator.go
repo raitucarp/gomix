@@ -67,8 +67,8 @@ func (indicator *TypingIndicatorComponent) ShowLabel() *TypingIndicatorComponent
 }
 
 // Id sets the indicator's id, which htmx can target to replace it.
-func (indicator *TypingIndicatorComponent) Id(identifier string) *TypingIndicatorComponent {
-	indicator.element.AddAttribute("id", identifier)
+func (indicator *TypingIndicatorComponent) Id(identifier element.ElementIdentifier) *TypingIndicatorComponent {
+	indicator.element.AddAttribute("id", string(identifier))
 	return indicator
 }
 

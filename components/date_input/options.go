@@ -17,7 +17,7 @@ func (input *RootComponent) Label(text string) *RootComponent {
 	}
 	input.label = element.Label(element.Text(text)).Element()
 	recipe.Part(input.label, partLabel)
-	input.label.Id(input.identifier + "-label")
+	input.label.Id(element.ElementIdentifier(input.identifier + "-label"))
 	if !input.segmented {
 		input.label.AddAttribute("for", input.identifier)
 	}

@@ -1,6 +1,7 @@
 package chat
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
@@ -36,7 +37,7 @@ func messageView(message message, now time.Time) IsComponent {
 		ChatMessageAuthor(Text(assistantName)),
 		ChatMessageTime(message.sentAt),
 		ChatMessageContent(Text(text)),
-	).Id("message-" + strconv.Itoa(message.id))
+	).Id(element.ElementIdentifier("message-" + strconv.Itoa(message.id)))
 	if finished {
 		return answer
 	}

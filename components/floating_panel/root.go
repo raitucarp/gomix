@@ -48,7 +48,7 @@ func (panel *RootComponent) wire() {
 		return
 	}
 	positioner := panel.content.element
-	positioner.Id(panel.identifier)
+	positioner.Id(element.ElementIdentifier(panel.identifier))
 	for _, axis := range resizeAxes {
 		handle := element.Div().Element()
 		recipe.Part(handle, partResizeTrigger)

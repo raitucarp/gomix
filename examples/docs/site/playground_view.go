@@ -1,6 +1,9 @@
 package site
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/element"
+	"strings"
+)
 
 // The attributes the playground script reads.
 const (
@@ -70,10 +73,10 @@ func (play playground) control(axis playgroundAxis) IsComponent {
 		options = append(options, option)
 	}
 	identifier := "playground-" + strings.TrimPrefix(axis.attribute, "data-")
-	selection := NativeSelect(options...).DefaultValue(axis.chosen).Id(identifier).SizeSm()
+	selection := NativeSelect(options...).DefaultValue(axis.chosen).Id(element.ElementIdentifier(identifier)).SizeSm()
 	selection.Element().AddAttribute(playgroundAxisAttribute, axis.attribute)
 	return Div(
-		Label(Text(axis.label)).For(identifier).Element().Style(playgroundLabelStyle...),
+		Label(Text(axis.label)).For(element.ElementIdentifier(identifier)).Element().Style(playgroundLabelStyle...),
 		selection,
 	).Element().Style(playgroundControlStyle...)
 }

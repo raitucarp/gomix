@@ -20,13 +20,13 @@ type ModalComponent struct {
 func Modal(palette *RootComponent) *ModalComponent {
 	recipe.Set(palette.element, ui.KeyVariant, string(Plain))
 	palette.input.AddAttributeBool("autofocus")
-	element := element.Dialog(palette.element).Element()
-	recipe.Part(element, partModal)
-	element.Id(palette.identifier)
-	element.AddAttribute("closedby", "any")
-	element.AriaTranslation("label", messages.Messages.CommandPalette())
-	dialogBinding.Bind(element)
-	modal := &ModalComponent{element: element}
+	dialog := element.Dialog(palette.element).Element()
+	recipe.Part(dialog, partModal)
+	dialog.Id(element.ElementIdentifier(palette.identifier))
+	dialog.AddAttribute("closedby", "any")
+	dialog.AriaTranslation("label", messages.Messages.CommandPalette())
+	dialogBinding.Bind(dialog)
+	modal := &ModalComponent{element: dialog}
 	modal.update()
 	return modal
 }

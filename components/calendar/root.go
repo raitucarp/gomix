@@ -59,7 +59,7 @@ func Root(name string) *RootComponent {
 	calendar.previous.AriaTranslation("label", messages.Messages.PreviousMonth())
 	previousBinding.Bind(calendar.previous)
 	recipe.Part(calendar.heading, partHeading)
-	calendar.heading.Id(id + "-heading")
+	calendar.heading.Id(element.ElementIdentifier(id + "-heading"))
 	calendar.heading.Aria("live", "polite")
 	headingBinding.Bind(calendar.heading)
 	recipe.Part(calendar.next, partNext)
@@ -68,7 +68,7 @@ func Root(name string) *RootComponent {
 	header.Children(calendar.previous, calendar.heading, calendar.next)
 
 	recipe.Part(calendar.grid, partGrid)
-	calendar.grid.Id(id)
+	calendar.grid.Id(element.ElementIdentifier(id))
 	calendar.grid.Role("grid")
 	calendar.grid.Aria("labelledby", id+"-heading")
 	headRow := element.Tr().Element()

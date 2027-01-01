@@ -32,7 +32,7 @@ func Root(parts ...components.IsComponent) *RootComponent {
 		switch part := part.(type) {
 		case *LabelComponent:
 			id := labelID(part.element)
-			part.element.Id(id)
+			part.element.Id(element.ElementIdentifier(id))
 			track.Aria("labelledby", id)
 		case *ValueTextComponent:
 			progress.valueText = part

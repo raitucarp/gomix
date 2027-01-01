@@ -32,7 +32,7 @@ func SettingsTemplate() IsComponent {
 				TabsContent("profile", SettingsProfile()),
 				TabsContent("notifications", SettingsNotifications()),
 				TabsContent("danger", SettingsDangerZone()),
-			).ID("settings").VariantLine().Scrollable(),
+			).Id("settings").VariantLine().Scrollable(),
 		).Gap(8),
 	).SizeMedium().Component().Py(10)
 }

@@ -29,8 +29,8 @@ func Log(children ...components.IsComponent) *LogComponent {
 }
 
 // Id sets the log's id, which htmx can target to add messages at its end.
-func (log *LogComponent) Id(identifier string) *LogComponent {
-	log.element.AddAttribute("id", identifier)
+func (log *LogComponent) Id(identifier element.ElementIdentifier) *LogComponent {
+	log.element.AddAttribute("id", string(identifier))
 	return log
 }
 

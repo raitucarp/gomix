@@ -89,7 +89,7 @@ func (picker *RootComponent) render() {
 	trigger := picker.trigger(id)
 	content.AddAttribute("popover", "auto")
 	picker.element.Children(trigger, content)
-	behavior.Anchor(trigger, content, id+"-trigger", picker.placement)
+	behavior.Anchor(trigger, content, element.ElementIdentifier(id+"-trigger"), picker.placement)
 }
 
 // trigger renders the button that opens the popover: a swatch of the
@@ -164,8 +164,8 @@ func (picker *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the native input's id; the picker's other ids derive from it.
-func (picker *RootComponent) Id(id string) *RootComponent {
-	picker.id = id
+func (picker *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	picker.id = string(string(id))
 	picker.render()
 	return picker
 }

@@ -142,11 +142,11 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestIDRenamesThePanels(t *testing.T) {
-	html := site().ID("header").Element().Render()
+	html := site().Id("header").Element().Render()
 	if !strings.Contains(html, `popovertarget="header-products"`) || !strings.Contains(html, `id="header-products"`) {
 		t.Errorf("ID not applied:\n%s", html)
 	}
-	viewport := site().Viewport().ID("footer").Element().Render()
+	viewport := site().Viewport().Id("footer").Element().Render()
 	if !strings.Contains(viewport, `id="footer-viewport"`) || !strings.Contains(viewport, `aria-controls="footer-products"`) {
 		t.Errorf("ID not applied in a viewport:\n%s", viewport)
 	}

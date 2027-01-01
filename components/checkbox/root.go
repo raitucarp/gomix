@@ -74,8 +74,8 @@ func (checkbox *RootComponent) Indeterminate() *RootComponent {
 }
 
 // Id sets the id of the checkbox input.
-func (checkbox *RootComponent) Id(identifier string) *RootComponent {
-	checkbox.input.AddAttribute("id", identifier)
+func (checkbox *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	checkbox.input.AddAttribute("id", string(identifier))
 	return checkbox
 }
 

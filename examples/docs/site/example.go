@@ -1,6 +1,7 @@
 package site
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"reflect"
 	"runtime"
@@ -24,7 +25,7 @@ func Example(title string, render func() IsComponent) *HtmlElement {
 				Div(render().Element()).Element().Style(exampleScrollerStyle...),
 			).Element().Style(exampleCanvasStyle...)),
 			TabsContent("code", CodeListing(source)),
-		).ID(exampleId(render)).VariantLine().SizeSm(),
+		).Id(element.ElementIdentifier(exampleId(render))).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
 }
 

@@ -20,8 +20,8 @@ type RootComponent struct {
 // Root renders a toggle tip. identifier is the id of the tip and must be
 // unique on the page. parts are the trigger and the content; the tip
 // shows below the button.
-func Root(identifier string, parts ...components.IsComponent) *RootComponent {
-	toggleTip := &RootComponent{element: element.Span().Element(), identifier: identifier}
+func Root(identifier element.ElementIdentifier, parts ...components.IsComponent) *RootComponent {
+	toggleTip := &RootComponent{element: element.Span().Element(), identifier: string(identifier)}
 	recipe.Part(toggleTip.element, ui.RootPart)
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -34,8 +34,8 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 	}
 	if toggleTip.trigger != nil && toggleTip.content != nil {
 		toggleTip.content.element.Id(identifier)
-		toggleTip.trigger.element.AddAttribute("popovertarget", identifier)
-		toggleTip.trigger.element.Aria("controls", identifier)
+		toggleTip.trigger.element.AddAttribute("popovertarget", string(identifier))
+		toggleTip.trigger.element.Aria("controls", string(identifier))
 	}
 	return toggleTip.Placement(ui.PlacementBottom)
 }
@@ -47,7 +47,7 @@ func (toggleTip *RootComponent) Placement(placement behavior.Placement) *RootCom
 		positioner := toggleTip.content.element
 		positioner.RemoveAttribute("data-style-default")
 		positioner.RemoveAttribute("data-classname")
-		behavior.Anchor(toggleTip.trigger.element, positioner, toggleTip.identifier+"-trigger", placement)
+		behavior.Anchor(toggleTip.trigger.element, positioner, element.ElementIdentifier(toggleTip.identifier+"-trigger"), placement)
 	}
 	return toggleTip
 }

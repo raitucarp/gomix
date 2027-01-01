@@ -61,8 +61,8 @@ func (control *RootComponent) Checked() *RootComponent {
 }
 
 // Id sets the id of the switch input.
-func (control *RootComponent) Id(identifier string) *RootComponent {
-	control.input.AddAttribute("id", identifier)
+func (control *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	control.input.AddAttribute("id", string(identifier))
 	return control
 }
 

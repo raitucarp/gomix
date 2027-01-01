@@ -40,7 +40,7 @@ func Root(parts ...components.IsComponent) *RootComponent {
 		case *LabelComponent:
 			label = part
 			id := labelID(part.element)
-			part.element.Id(id)
+			part.element.Id(element.ElementIdentifier(id))
 			circle.Aria("labelledby", id)
 		case *ValueTextComponent:
 			progress.valueText = part

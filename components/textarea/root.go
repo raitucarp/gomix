@@ -55,8 +55,8 @@ func (textarea *RootComponent) MaxLength(characters int) *RootComponent {
 }
 
 // Id sets the textarea's id.
-func (textarea *RootComponent) Id(identifier string) *RootComponent {
-	textarea.element.AddAttribute("id", identifier)
+func (textarea *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	textarea.element.AddAttribute("id", string(identifier))
 	return textarea
 }
 

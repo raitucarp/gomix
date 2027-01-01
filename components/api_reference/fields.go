@@ -98,7 +98,7 @@ func schemas(named map[string]*openapi.Schema) *element.HtmlElement {
 		card := recipe.Part(element.Article(
 			recipe.Part(element.H3(element.Code(element.Text(name))).Element(), partSummary),
 		).Element(), partOperation)
-		card.Id(schemaAnchor(name))
+		card.Id(element.ElementIdentifier(schemaAnchor(name)))
 		order := schema.PropertyOrder
 		if len(order) == 0 {
 			order = sortedKeys(schema.Properties)

@@ -19,5 +19,5 @@ func appendChildren(element *element.HtmlElement, components []components.IsComp
 func anchor(trigger *element.HtmlElement, positioner *element.HtmlElement, identifier string, placement behavior.Placement) {
 	positioner.RemoveAttribute("data-style-default")
 	positioner.RemoveAttribute("data-classname")
-	behavior.Anchor(trigger, positioner, identifier+"-trigger", placement)
+	behavior.Anchor(trigger, positioner, element.ElementIdentifier(identifier+"-trigger"), placement)
 }

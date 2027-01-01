@@ -30,7 +30,7 @@ func ItemGroup(label string, items ...*ItemComponent) *ItemGroupComponent {
 // name gives the group's heading an id and labels the group with it.
 func (group *ItemGroupComponent) name(identifier string, index int) {
 	id := identifier + "-group-" + strconv.Itoa(index)
-	group.label.Id(id)
+	group.label.Id(element.ElementIdentifier(id))
 	group.element.Aria("labelledby", id)
 }
 

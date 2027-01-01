@@ -80,8 +80,8 @@ func (tags *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the text box's id, for a label's for attribute.
-func (tags *RootComponent) Id(id string) *RootComponent {
-	tags.input.AddAttribute("id", id)
+func (tags *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	tags.input.AddAttribute("id", string(id))
 	return tags
 }
 

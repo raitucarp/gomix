@@ -190,8 +190,8 @@ func (slider *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the first input's id; a range's second input adds "-end".
-func (slider *RootComponent) Id(id string) *RootComponent {
-	slider.id = id
+func (slider *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	slider.id = string(string(id))
 	slider.render()
 	return slider
 }

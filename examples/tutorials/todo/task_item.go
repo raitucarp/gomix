@@ -1,5 +1,7 @@
 package todo
 
+import "github.com/raitucarp/gomix/element"
+
 // TaskItem is one task: a checkbox with its title, and a button that
 // deletes it. Both send a request about the task to its address, and the
 // answer replaces the task's own element, which its Anchor names.
@@ -23,7 +25,7 @@ func TaskItem(task Task) IsComponent {
 					Target(selectorOf(task.Anchor())).Swap(HtmxSwapOuterHTML),
 			).DirectionRow().JustifyBetween().AlignCenter().Gap(3),
 		),
-	).SizeSmall().Component().Id(task.Anchor())
+	).SizeSmall().Component().Id(element.ElementIdentifier(task.Anchor()))
 }
 
 // taskTitle is the title, faded once the task is done. It sits inside the

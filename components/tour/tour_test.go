@@ -70,7 +70,7 @@ func TestBehaviourCarriesTheStepsAndProgress(t *testing.T) {
 }
 
 func TestTriggerSendsTheStartCommand(t *testing.T) {
-	tour := onboarding().ID("welcome")
+	tour := onboarding().Id("welcome")
 	html := Trigger(tour, element.Text("Take the tour")).Element().Render()
 	if !strings.Contains(html, `commandfor="welcome"`) || !strings.Contains(html, `command="--start"`) || !strings.Contains(html, `type="button"`) {
 		t.Errorf("trigger does not address the tour:\n%s", html)

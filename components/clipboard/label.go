@@ -23,8 +23,8 @@ func Label(children ...components.IsComponent) *LabelComponent {
 }
 
 // For ties the label to the input with the given id.
-func (label *LabelComponent) For(id string) *LabelComponent {
-	label.element.AddAttribute("for", id)
+func (label *LabelComponent) For(id element.ElementIdentifier) *LabelComponent {
+	label.element.AddAttribute("for", string(id))
 	return label
 }
 

@@ -135,8 +135,8 @@ func (tabs *RootComponent) Scrollable() *RootComponent {
 
 // ID names the tabs' elements, which link each tab to its panel. Set it
 // when two tabs on one page have the same tab values.
-func (tabs *RootComponent) ID(id string) *RootComponent {
-	tabs.identify(id)
+func (tabs *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	tabs.identify(string(string(id)))
 	return tabs
 }
 

@@ -11,8 +11,8 @@ func (f *fieldset) Disabled() *fieldset {
 	return f
 }
 
-func (f *fieldset) Form(id string) *fieldset {
-	f.el.AddAttribute("form", id)
+func (f *fieldset) Form(identifier ElementIdentifier) *fieldset {
+	f.el.AddAttribute("form", string(identifier))
 	return f
 }
 

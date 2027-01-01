@@ -103,7 +103,7 @@ func TestVerticalTurnsTheArrowKeys(t *testing.T) {
 }
 
 func TestIDRenamesTheLinks(t *testing.T) {
-	html := settings().ID("profile").Element().Render()
+	html := settings().Id("profile").Element().Render()
 	for _, want := range []string{`id="profile-trigger-account"`, `aria-controls="profile-content-account"`, `aria-labelledby="profile-trigger-account"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)

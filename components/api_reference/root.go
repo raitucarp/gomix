@@ -163,7 +163,7 @@ func operationCard(operation listedOperation) *element.HtmlElement {
 		signature,
 		recipe.Part(element.H3(element.Text(summary)).Element(), partSummary),
 	).Element(), partOperation)
-	card.Id(operation.anchor())
+	card.Id(element.ElementIdentifier(operation.anchor()))
 	if described.Description != "" {
 		card.Children(recipe.Part(element.P(element.Text(described.Description)).Element(), partDescription))
 	}

@@ -71,7 +71,7 @@ func (picker *RootComponent) update() {
 	if picker.label != "" {
 		label := element.Label(element.Text(picker.label)).Element()
 		recipe.Part(label, partLabel)
-		label.Id(id + "-label")
+		label.Id(element.ElementIdentifier(id + "-label"))
 		picker.element.Children(label)
 	}
 
@@ -103,7 +103,7 @@ func (picker *RootComponent) update() {
 
 	content := element.Div().Element()
 	recipe.Part(content, partContent)
-	content.Id(id + "-content")
+	content.Id(element.ElementIdentifier(id + "-content"))
 	content.AddAttribute("popover", "auto")
 	content.Role("dialog")
 	content.AriaTranslation("label", picker.chooseLabel())
@@ -121,7 +121,7 @@ func (picker *RootComponent) update() {
 	}
 
 	picker.element.Children(control, content, hidden)
-	behavior.Anchor(control, content, id+"-control", picker.placement)
+	behavior.Anchor(control, content, element.ElementIdentifier(id+"-control"), picker.placement)
 	picker.element.RemoveAttribute("data-disabled")
 	if picker.disabled {
 		picker.element.AddAttributeBool("data-disabled")

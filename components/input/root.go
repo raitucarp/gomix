@@ -65,8 +65,8 @@ func (input *RootComponent) MaxLength(characters int) *RootComponent {
 }
 
 // Id sets the input's id.
-func (input *RootComponent) Id(identifier string) *RootComponent {
-	input.element.AddAttribute("id", identifier)
+func (input *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	input.element.AddAttribute("id", string(identifier))
 	return input
 }
 

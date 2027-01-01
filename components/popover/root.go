@@ -63,7 +63,7 @@ func (popover *RootComponent) wire() {
 		return
 	}
 	content := popover.content.element
-	content.Id(popover.identifier)
+	content.Id(element.ElementIdentifier(popover.identifier))
 	if titled {
 		content.Aria("labelledby", popover.identifier+"-title")
 	}

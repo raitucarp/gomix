@@ -19,7 +19,7 @@ const (
 // through the commandfor and command attributes, so it works without
 // script where browsers support invoker commands. Elsewhere the shared
 // invoker fallback script runs the command.
-func Invoke(button *element.HtmlElement, target string, command InvokerCommand) {
-	button.AddAttribute("commandfor", target)
+func Invoke(button *element.HtmlElement, target element.ElementIdentifier, command InvokerCommand) {
+	button.AddAttribute("commandfor", string(target))
 	button.AddAttribute("command", string(command))
 }

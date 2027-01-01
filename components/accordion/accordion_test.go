@@ -99,7 +99,7 @@ func TestDisabledItemCannotBeToggled(t *testing.T) {
 }
 
 func TestIDNamesTheGroupAndLinksTriggersToContent(t *testing.T) {
-	html := faq().ID("faq").Element().Render()
+	html := faq().Id("faq").Element().Render()
 	for _, want := range []string{
 		`id="faq"`,
 		`name="faq"`,
@@ -118,7 +118,7 @@ func TestIDNamesTheGroupAndLinksTriggersToContent(t *testing.T) {
 }
 
 func TestAccordionsWithTheSameValuesStaySeparateWithIDs(t *testing.T) {
-	first, second := faq().ID("first").Element().Render(), faq().ID("second").Element().Render()
+	first, second := faq().Id("first").Element().Render(), faq().Id("second").Element().Render()
 	if strings.Contains(second, `name="first"`) || !strings.Contains(second, `name="second"`) || !strings.Contains(first, `name="first"`) {
 		t.Errorf("accordions share a group:\n%s\n%s", first, second)
 	}
@@ -139,7 +139,7 @@ func TestDefaultIDsLinkTriggersToContent(t *testing.T) {
 }
 
 func TestIDKeepsAMultipleAccordionUngrouped(t *testing.T) {
-	for _, accordion := range []*RootComponent{faq().Multiple().ID("faq"), faq().ID("faq").Multiple()} {
+	for _, accordion := range []*RootComponent{faq().Multiple().Id("faq"), faq().Id("faq").Multiple()} {
 		html := accordion.Element().Render()
 		if strings.Contains(html, `name="`) || !strings.Contains(html, `aria-controls="faq-content-shipping"`) {
 			t.Errorf("multiple accordion with an id is grouped or unlinked:\n%s", html)

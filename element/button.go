@@ -32,8 +32,8 @@ func (b *button) Disabled() *button {
 	return b
 }
 
-func (b *button) Form(formId string) *button {
-	b.el.AddAttribute("form", formId)
+func (b *button) Form(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("form", string(identifier))
 	return b
 }
 
@@ -57,8 +57,8 @@ func (b *button) FormTarget(target AnchorTarget) *button {
 	return b
 }
 
-func (b *button) PopoverTarget(target string) *button {
-	b.el.AddAttribute("popovertarget", target)
+func (b *button) PopoverTarget(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("popovertarget", string(identifier))
 	return b
 }
 
@@ -123,8 +123,8 @@ func (b *button) Command(command ButtonCommand) *button {
 }
 
 // CommandFor sets the id of the element the button's command acts on.
-func (b *button) CommandFor(id string) *button {
-	b.el.AddAttribute("commandfor", id)
+func (b *button) CommandFor(identifier ElementIdentifier) *button {
+	b.el.AddAttribute("commandfor", string(identifier))
 	return b
 }
 

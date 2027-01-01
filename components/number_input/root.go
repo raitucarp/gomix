@@ -75,8 +75,8 @@ func (number *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the field's id, so a label can point at it.
-func (number *RootComponent) Id(id string) *RootComponent {
-	number.input.AddAttribute("id", id)
+func (number *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	number.input.AddAttribute("id", string(id))
 	return number
 }
 

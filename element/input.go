@@ -174,8 +174,8 @@ func (i *input) Disabled() *input {
 	return i
 }
 
-func (i *input) Form(formName string) *input {
-	i.el.AddAttribute("form", formName)
+func (i *input) Form(identifier ElementIdentifier) *input {
+	i.el.AddAttribute("form", string(identifier))
 	return i
 }
 
@@ -228,8 +228,8 @@ func (i *input) Height(value int) *input {
 	return i
 }
 
-func (i *input) List(datalistId string) *input {
-	i.el.AddAttribute("list", datalistId)
+func (i *input) List(identifier ElementIdentifier) *input {
+	i.el.AddAttribute("list", string(identifier))
 	return i
 }
 
@@ -294,8 +294,8 @@ func (i *input) Placeholder(text string) *input {
 	return i
 }
 
-func (i *input) PopoverTarget(elementId string) *input {
-	i.el.AddAttribute("popovertarget", elementId)
+func (i *input) PopoverTarget(identifier ElementIdentifier) *input {
+	i.el.AddAttribute("popovertarget", string(identifier))
 	return i
 }
 

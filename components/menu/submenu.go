@@ -14,14 +14,14 @@ type SubmenuComponent struct {
 // identifier is the id of the list and must be unique on the page. The
 // right arrow key, a click or hovering opens it; the left arrow key or
 // Escape closes it.
-func Submenu(identifier string, trigger *TriggerItemComponent, content *ContentComponent) *SubmenuComponent {
+func Submenu(identifier element.ElementIdentifier, trigger *TriggerItemComponent, content *ContentComponent) *SubmenuComponent {
 	element := element.Div(trigger.element, content.element).Element()
 	recipe.Part(element, partSubmenu)
 	content.element.Id(identifier)
-	trigger.element.AddAttribute("popovertarget", identifier)
-	trigger.element.Aria("controls", identifier)
-	anchor(trigger.element, content.element, identifier, ui.PlacementRightStart)
-	content.element.Aria("labelledby", identifier+"-trigger")
+	trigger.element.AddAttribute("popovertarget", string(identifier))
+	trigger.element.Aria("controls", string(identifier))
+	anchor(trigger.element, content.element, string(identifier), ui.PlacementRightStart)
+	content.element.Aria("labelledby", string(identifier+"-trigger"))
 	return &SubmenuComponent{element: element}
 }
 

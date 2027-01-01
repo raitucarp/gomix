@@ -73,7 +73,7 @@ func (input *RootComponent) update() {
 func (input *RootComponent) native() *element.HtmlElement {
 	field := element.Input().Type(element.DateInputType).Name(input.name).Element()
 	recipe.Part(field, partInput)
-	field.Id(input.identifier)
+	field.Id(element.ElementIdentifier(input.identifier))
 	for attribute, value := range map[string]string{"value": input.value, "min": input.min, "max": input.max} {
 		if value != "" {
 			field.AddAttribute(attribute, value)
@@ -94,7 +94,7 @@ func (input *RootComponent) native() *element.HtmlElement {
 func (input *RootComponent) segments() *element.HtmlElement {
 	control := element.Div().Element()
 	recipe.Part(control, partControl)
-	control.Id(input.identifier)
+	control.Id(element.ElementIdentifier(input.identifier))
 	control.Role("group")
 	if input.label != nil {
 		control.Aria("labelledby", input.identifier+"-label")

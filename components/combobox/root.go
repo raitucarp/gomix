@@ -7,7 +7,6 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
-	"strconv"
 )
 
 // RootComponent is a combobox: an optional label, the input with its
@@ -23,7 +22,7 @@ type RootComponent struct {
 	empty        *element.HtmlElement
 	hiddenInputs *element.HtmlElement
 	name         string
-	identifier   string
+	identifier   element.ElementIdentifier
 	disabled     bool
 	items        []*ItemComponent
 	options      engineOptions
@@ -60,7 +59,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.input.AddAttribute("autocomplete", "off")
 	combobox.input.Aria("autocomplete", "list")
 	combobox.input.Aria("expanded", "false")
-	combobox.input.Aria("controls", id+"-list")
+	combobox.input.Aria("controls", string(id+"-list"))
 	inputBinding.Bind(combobox.input)
 
 	clear := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
@@ -74,16 +73,16 @@ func Root(name string, entries ...Entry) *RootComponent {
 	recipe.Part(trigger, partTrigger)
 	trigger.AriaTranslation("label", messages.Messages.ShowSuggestions())
 	trigger.Aria("expanded", "false")
-	trigger.Aria("controls", id+"-list")
+	trigger.Aria("controls", string(id+"-list"))
 	trigger.TabIndex(-1)
 	triggerBinding.Bind(trigger)
 	combobox.control.Children(combobox.input, clear, trigger)
 
 	combobox.content.AddAttribute("popover", "manual")
 	contentBinding.Bind(combobox.content)
-	combobox.list.Id(id + "-list")
+	combobox.list.Id(id.Part("list"))
 	combobox.list.Role("listbox")
-	combobox.itemsHolder.Id(id + "-items")
+	combobox.itemsHolder.Id(id.Part("items"))
 	combobox.empty.Role("status")
 	combobox.empty.AddAttributeBool("hidden")
 	emptyBinding.Bind(combobox.empty)
@@ -91,16 +90,16 @@ func Root(name string, entries ...Entry) *RootComponent {
 	groups := 0
 	for _, entry := range entries {
 		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
-			heading := id + "-group-" + strconv.Itoa(groups)
+			heading := id.Numbered("group", groups)
 			group.label.Id(heading)
-			group.element.Aria("labelledby", heading)
+			group.element.Aria("labelledby", string(heading))
 			groups++
 		}
 		combobox.itemsHolder.Children(entry.Element())
 		combobox.items = append(combobox.items, entry.items()...)
 	}
 	for index, item := range combobox.items {
-		item.element.Id(id + "-option-" + strconv.Itoa(index))
+		item.element.Id(id.Numbered("option", index))
 	}
 	combobox.list.Children(combobox.itemsHolder)
 	combobox.content.Children(combobox.list, combobox.empty)
@@ -110,7 +109,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	hiddenInputsBinding.Bind(combobox.hiddenInputs)
 
 	combobox.element.Children(combobox.control, combobox.content, combobox.hiddenInputs)
-	behavior.Anchor(combobox.control, combobox.content, id+"-control", behavior.BottomStart)
+	behavior.Anchor(combobox.control, combobox.content, id.Part("control"), behavior.BottomStart)
 	combobox.update()
 	return combobox
 }
@@ -138,8 +137,8 @@ func (combobox *RootComponent) update() {
 func (combobox *RootComponent) Label(text string) *RootComponent {
 	label := element.Label(element.Text(text)).For(combobox.identifier).Element()
 	recipe.Part(label, partLabel)
-	label.Id(combobox.identifier + "-label")
-	combobox.list.Aria("labelledby", combobox.identifier+"-label")
+	label.Id(combobox.identifier.Part("label"))
+	combobox.list.Aria("labelledby", string(combobox.identifier+"-label"))
 	combobox.element.GetNode().InsertBefore(label.GetNode(), combobox.control.GetNode())
 	return combobox
 }
@@ -185,7 +184,7 @@ func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
 		element.Span(element.Text(prompt+" “"), text, element.Text("”")),
 	).Element()
 	recipe.Part(create, partCreate)
-	create.Id(combobox.identifier + "-create")
+	create.Id(combobox.identifier.Part("create"))
 	create.Role("option")
 	create.AddAttribute("data-option", "")
 	create.AddAttribute("data-create", "")
@@ -208,7 +207,7 @@ func (combobox *RootComponent) Remote(source RemoteOptions) *RootComponent {
 	combobox.input.AddAttribute("name", source.parameter())
 	combobox.input.AddAttribute("hx-get", source.Address)
 	combobox.input.AddAttribute("hx-trigger", source.trigger())
-	combobox.input.AddAttribute("hx-target", "#"+combobox.identifier+"-items")
+	combobox.input.AddAttribute("hx-target", string("#"+combobox.identifier+"-items"))
 	combobox.input.AddAttribute("hx-swap", "innerHTML")
 	combobox.options.Remote = true
 	combobox.update()
@@ -232,7 +231,7 @@ func (combobox *RootComponent) Loop() *RootComponent {
 
 // Placement sets where the list opens, relative to the input.
 func (combobox *RootComponent) Placement(placement behavior.Placement) *RootComponent {
-	behavior.Anchor(combobox.control, combobox.content, combobox.identifier+"-control", placement)
+	behavior.Anchor(combobox.control, combobox.content, combobox.identifier.Part("control"), placement)
 	return combobox
 }
 

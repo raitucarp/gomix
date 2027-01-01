@@ -1,5 +1,7 @@
 package component
 
+import "github.com/raitucarp/gomix/element"
+
 func init() {
 	Register(ComponentPage{
 		Name:        "Tabs",
@@ -46,7 +48,7 @@ func basicTabs() IsComponent {
 		TabsContent("account", Text("Change your name, email address and photo.")),
 		TabsContent("password", Text("Choose a new password, at least twelve characters long.")),
 		TabsContent("billing", Text("See your plan, invoices and payment method.")),
-	).ID("basic-tabs")
+	).Id("basic-tabs")
 }
 
 func tabsVariants() IsComponent {
@@ -78,7 +80,7 @@ func indicatorTabs() IsComponent {
 			TabsContent("overview", Text("The indicator slides to the selected tab.")),
 			TabsContent("activity", Text("No activity this week.")),
 			TabsContent("settings", Text("Notifications are on.")),
-		).ID("indicator-tabs"),
+		).Id("indicator-tabs"),
 		Tabs(
 			TabsList(
 				TabsTrigger("overview", Text("Overview")),
@@ -88,7 +90,7 @@ func indicatorTabs() IsComponent {
 			TabsContent("overview", Text("In the enclosed variant the indicator is the raised tab.")),
 			TabsContent("activity", Text("No activity this week.")),
 			TabsContent("settings", Text("Notifications are on.")),
-		).ID("enclosed-indicator-tabs").VariantEnclosed(),
+		).Id("enclosed-indicator-tabs").VariantEnclosed(),
 	).Gap(8)
 }
 
@@ -108,7 +110,7 @@ func verticalTabs() IsComponent {
 		TabsContent("appearance", Text("Theme, font size and density.")),
 		TabsContent("notifications", Text("Email, push and digest settings.")),
 		TabsContent("privacy", Text("Who can see your profile and activity.")),
-	).ID("vertical-tabs").Vertical().DefaultValue("appearance")
+	).Id("vertical-tabs").Vertical().DefaultValue("appearance")
 }
 
 func disabledTab() IsComponent {
@@ -121,7 +123,7 @@ func disabledTab() IsComponent {
 		TabsContent("draft", Text("Arrow keys move focus; Enter or Space selects.")),
 		TabsContent("review", Text("Two reviewers have been asked.")),
 		TabsContent("published", Text("Not published yet.")),
-	).ID("manual-tabs").ManualActivation()
+	).Id("manual-tabs").ManualActivation()
 }
 
 func tabsPalettes() IsComponent {
@@ -144,5 +146,5 @@ func SettingsTabs(id string) *TabsRootComponent {
 		TabsContent("profile", Text("Your name and photo.")),
 		TabsContent("team", Text("Invite and remove members.")),
 		TabsContent("billing", Text("Plan and invoices.")),
-	).ID(id)
+	).Id(element.ElementIdentifier(element.ElementIdentifier(id)))
 }

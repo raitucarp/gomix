@@ -1,5 +1,7 @@
 package component
 
+import "github.com/raitucarp/gomix/element"
+
 func init() {
 	Register(ComponentPage{
 		Name:        "Tour",
@@ -52,7 +54,7 @@ func basicTour() IsComponent {
 			TourTitle(Text("You are all set")),
 			TourDescription(Text("Take the tour again at any time from the help menu.")),
 		),
-	).ID("basic-tour")
+	).Id("basic-tour")
 	return Stack(
 		HStack(
 			Button(Text("Search")).VariantSubtle().PaletteGray().SizeSmall().Component().Id("tour-search"),
@@ -70,7 +72,7 @@ func tourPlacement() IsComponent {
 		TourStep("#placement-target", TourTitle(Text("To the right")), TourDescription(Text("PlacementRight."))).PlacementRight(),
 		TourStep("#placement-target", TourTitle(Text("Below")), TourDescription(Text("PlacementBottom, the default."))),
 		TourStep("#placement-target", TourTitle(Text("To the left")), TourDescription(Text("PlacementLeft."))).PlacementLeft(),
-	).ID("placement-tour").SizeSmall()
+	).Id("placement-tour").SizeSmall()
 	return Stack(
 		LayoutTile("Target").Component().Id("placement-target"),
 		TourTrigger(placements, Text("Show the placements")),
@@ -97,7 +99,7 @@ func SizesTour(identifier string) *TourRootComponent {
 	return Tour(
 		TourStep("#sizes-target", TourTitle(Text("A step")), TourDescription(Text("Steps come in three widths, and take the palette's colour for their buttons."))),
 		TourStep("#sizes-target", TourTitle(Text("Another step")), TourDescription(Text("Back and Finish appear as the tour goes on."))),
-	).ID(identifier)
+	).Id(element.ElementIdentifier(identifier))
 }
 
 // playedTour is the tour of the playground.
@@ -111,7 +113,7 @@ func playedTour() *TourRootComponent {
 			TourTitle(Text("Help")),
 			TourDescription(Text("Guides and support are always one click away.")),
 		).PlacementBottomEnd(),
-	).ID("playground-tour")
+	).Id("playground-tour")
 }
 
 // tourFrame is the toolbar the tour walks through, and its trigger.

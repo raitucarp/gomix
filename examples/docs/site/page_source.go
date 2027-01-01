@@ -54,7 +54,7 @@ func pageCode(sourceFile string) IsComponent {
 		triggers = append(triggers, TabsTrigger(value, Text(fileName(file))))
 		panels = append(panels, TabsContent(value, CodeFile(file, sourceFiles[file])))
 	}
-	return Tabs(TabsList(triggers...), panels...).ID("page-source-files").VariantLine().SizeSm()
+	return Tabs(TabsList(triggers...), panels...).Id("page-source-files").VariantLine().SizeSm()
 }
 
 // pageFragments are the parts of pages that htmx loads later: the search's

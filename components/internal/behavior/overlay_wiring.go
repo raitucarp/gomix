@@ -62,8 +62,8 @@ func (part WiredPart) Attribute(key string) string {
 
 // Invoke makes the part, a button, run command on the element whose id is
 // target, as Invoke does.
-func (part WiredPart) Invoke(target string, command InvokerCommand) {
-	part.SetAttribute("commandfor", target)
+func (part WiredPart) Invoke(target element.ElementIdentifier, command InvokerCommand) {
+	part.SetAttribute("commandfor", string(target))
 	part.SetAttribute("command", string(command))
 }
 

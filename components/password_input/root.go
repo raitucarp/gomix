@@ -70,8 +70,8 @@ func (password *RootComponent) Name(name string) *RootComponent {
 }
 
 // Id sets the field's id, so a label can point at it.
-func (password *RootComponent) Id(id string) *RootComponent {
-	password.input.AddAttribute("id", id)
+func (password *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	password.input.AddAttribute("id", string(id))
 	return password
 }
 

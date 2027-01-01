@@ -1,6 +1,9 @@
 package hyperscript
 
-import "github.com/raitucarp/gomix/components"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
 
 // Element is component, wherever it is on the page. A component with no
 // id is given one of its own, so the page never depends on an id typed in
@@ -11,11 +14,11 @@ func Element(component components.IsComponent) Value {
 
 // idOf is the id of component, given one when it has none.
 func idOf(component components.IsComponent) string {
-	element := component.Element()
-	id := element.GetAttribute("id")
+	tag := component.Element()
+	id := tag.GetAttribute("id")
 	if id == "" {
 		id = GeneratedName("Element")
-		element.Id(id)
+		tag.Id(element.ElementIdentifier(id))
 	}
 	return id
 }

@@ -93,8 +93,8 @@ func (composer *ComposerComponent) Action(address string) *ComposerComponent {
 }
 
 // Id sets the form's id.
-func (composer *ComposerComponent) Id(identifier string) *ComposerComponent {
-	composer.element.AddAttribute("id", identifier)
+func (composer *ComposerComponent) Id(identifier element.ElementIdentifier) *ComposerComponent {
+	composer.element.AddAttribute("id", string(identifier))
 	return composer
 }
 

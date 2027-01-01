@@ -42,7 +42,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	}
 	recipe.Part(listbox.element, ui.RootPart)
 	recipe.Part(listbox.content, partContent)
-	listbox.content.Id(listbox.identifier + "-content")
+	listbox.content.Id(element.ElementIdentifier(listbox.identifier + "-content"))
 	listbox.content.Role("listbox")
 	listbox.content.TabIndex(0)
 	listBinding.Bind(listbox.content)
@@ -56,7 +56,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		listbox.content.Children(entry.Element())
 	}
 	for index, item := range items {
-		item.element.Id(listbox.identifier + "-option-" + strconv.Itoa(index))
+		item.element.Id(element.ElementIdentifier(listbox.identifier + "-option-" + strconv.Itoa(index)))
 	}
 
 	recipe.Part(listbox.hiddenInputs, partHiddenInputs)
@@ -101,7 +101,7 @@ func (listbox *RootComponent) selection() []string {
 func (listbox *RootComponent) Label(text string) *RootComponent {
 	label := element.Span(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
-	label.Id(listbox.identifier + "-label")
+	label.Id(element.ElementIdentifier(listbox.identifier + "-label"))
 	listbox.content.Aria("labelledby", listbox.identifier+"-label")
 	listbox.element.GetNode().InsertBefore(label.GetNode(), listbox.content.GetNode())
 	return listbox

@@ -1,6 +1,9 @@
 package reference
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/element"
+	"strings"
+)
 
 // declaration is one documented declaration: its name, linked to itself,
 // what kind it is and where its source is, then its signature and its doc
@@ -11,7 +14,7 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 	id := anchor(item)
 	head := Div().Element().Style(declarationHeadStyle...)
 	if !strings.Contains(item.Name, ",") {
-		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(id))
+		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(element.ElementIdentifier(id)))
 	}
 	head.Children(
 		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().Aria("hidden", "true").Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
@@ -23,7 +26,7 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 	entry := Div(blocks...).Element().Style(declarationStyle...)
 	if strings.Contains(item.Name, ",") {
 		// A block of several values is named by its code, not a heading.
-		entry.Id(id).Style(ScrollMt(24))
+		entry.Id(element.ElementIdentifier(id)).Style(ScrollMt(24))
 	}
 	return entry
 }

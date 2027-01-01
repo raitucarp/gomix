@@ -1,6 +1,7 @@
 package reference
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"sort"
 	"strconv"
 	"strings"
@@ -99,7 +100,7 @@ func compactLines(items []ReferenceItem) *HtmlElement {
 		} else {
 			code.Children(Text(line))
 		}
-		list.Children(Li(code).Element().Id(anchor(item)).Style(compactLineStyle...))
+		list.Children(Li(code).Element().Id(element.ElementIdentifier(anchor(item))).Style(compactLineStyle...))
 	}
 	return list
 }

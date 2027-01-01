@@ -42,7 +42,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	icon := glyph.Render(ui.GlyphSearch)
 	recipe.Part(icon, partInputIcon)
 	recipe.Part(palette.input, partInput)
-	palette.input.Id(id + "-input")
+	palette.input.Id(element.ElementIdentifier(id + "-input"))
 	palette.input.Role("combobox")
 	palette.input.AddAttribute("autocomplete", "off")
 	palette.input.AddAttribute("spellcheck", "false")
@@ -54,7 +54,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	control.Children(icon, palette.input)
 
 	recipe.Part(palette.list, partList)
-	palette.list.Id(id + "-list")
+	palette.list.Id(element.ElementIdentifier(id + "-list"))
 	palette.list.Role("listbox")
 	palette.list.AriaTranslation("label", messages.Messages.Commands())
 
@@ -62,12 +62,12 @@ func Root(name string, entries ...Entry) *RootComponent {
 	for _, entry := range entries {
 		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
 			heading := id + "-group-" + strconv.Itoa(groups)
-			group.label.Id(heading)
+			group.label.Id(element.ElementIdentifier(heading))
 			group.element.Aria("labelledby", heading)
 			groups++
 		}
 		for _, item := range entry.items() {
-			item.element.Id(id + "-option-" + strconv.Itoa(commands))
+			item.element.Id(element.ElementIdentifier(id + "-option-" + strconv.Itoa(commands)))
 			commands++
 		}
 		palette.list.Children(entry.Element())

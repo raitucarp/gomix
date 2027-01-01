@@ -34,7 +34,7 @@ func Root(name string, items ...*ItemComponent) *RootComponent {
 	recipe.Part(view.element, ui.RootPart)
 	recipe.Part(view.tree, partTree)
 	recipe.Part(view.hiddenInputs, partHiddenInputs)
-	view.tree.Id(view.identifier)
+	view.tree.Id(element.ElementIdentifier(view.identifier))
 	view.tree.Role("tree")
 	treeBinding.Bind(view.tree)
 	for _, item := range items {
@@ -122,7 +122,7 @@ func (view *RootComponent) visible(items []*ItemComponent) []*ItemComponent {
 func (view *RootComponent) Label(text string) *RootComponent {
 	label := element.Div(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
-	label.Id(view.identifier + "-label")
+	label.Id(element.ElementIdentifier(view.identifier + "-label"))
 	view.tree.Aria("labelledby", view.identifier+"-label")
 	view.element.GetNode().InsertBefore(label.GetNode(), view.tree.GetNode())
 	return view

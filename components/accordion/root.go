@@ -68,9 +68,9 @@ func (accordion *RootComponent) identify(base string) {
 // and link each trigger to its content. Set it when two accordions on one
 // page have the same item values: the browser keeps one item open among
 // all details elements that share a name.
-func (accordion *RootComponent) ID(id string) *RootComponent {
-	accordion.element.AddAttribute("id", id)
-	accordion.identify(id)
+func (accordion *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	accordion.element.AddAttribute("id", string(id))
+	accordion.identify(string(id))
 	return accordion
 }
 

@@ -83,8 +83,8 @@ func (tour *RootComponent) AutoStart() *RootComponent {
 
 // ID names the tour's root, which a Trigger addresses. Set it when two
 // tours on one page have the same targets.
-func (tour *RootComponent) ID(id string) *RootComponent {
-	tour.identify(id)
+func (tour *RootComponent) Id(id element.ElementIdentifier) *RootComponent {
+	tour.identify(string(string(id)))
 	return tour
 }
 

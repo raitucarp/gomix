@@ -81,8 +81,8 @@ func setSelected(option *html.Node, selected bool) {
 }
 
 // Id sets the id of the select element.
-func (selection *RootComponent) Id(identifier string) *RootComponent {
-	selection.field.AddAttribute("id", identifier)
+func (selection *RootComponent) Id(identifier element.ElementIdentifier) *RootComponent {
+	selection.field.AddAttribute("id", string(identifier))
 	return selection
 }
 

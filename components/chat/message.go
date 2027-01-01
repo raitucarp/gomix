@@ -87,8 +87,8 @@ func (message *MessageComponent) Streaming() *MessageComponent {
 }
 
 // Id sets the message's id, which htmx can target to replace it.
-func (message *MessageComponent) Id(identifier string) *MessageComponent {
-	message.element.AddAttribute("id", identifier)
+func (message *MessageComponent) Id(identifier element.ElementIdentifier) *MessageComponent {
+	message.element.AddAttribute("id", string(identifier))
 	return message
 }
 

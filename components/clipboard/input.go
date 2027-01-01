@@ -25,8 +25,8 @@ func (input *InputComponent) Label(text string) *InputComponent {
 }
 
 // Id sets the field's id, for a Label part to name it.
-func (input *InputComponent) Id(id string) *InputComponent {
-	input.element.Id(id)
+func (input *InputComponent) Id(id element.ElementIdentifier) *InputComponent {
+	input.element.Id(element.ElementIdentifier(id))
 	return input
 }
 

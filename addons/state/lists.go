@@ -3,6 +3,7 @@ package state
 import (
 	"github.com/raitucarp/gomix/addons/hyperscript"
 	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
 )
 
 // Listing is how a list's items are written, made with Each.
@@ -89,7 +90,7 @@ func (listing *Listing[Item]) write(item Listed[Item]) components.IsComponent {
 	written := listing.build(item)
 	requireElement(written, "an item of Each")
 	if listing.key != nil {
-		written.Element().Id(listing.prefix + item.Text(listing.key))
+		written.Element().Id(element.ElementIdentifier(listing.prefix + item.Text(listing.key)))
 	}
 	return written
 }

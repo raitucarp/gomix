@@ -15,8 +15,8 @@ func (o *object) Data(url string) *object {
 	return o
 }
 
-func (o *object) Form(formId string) *object {
-	o.el.AddAttribute("form", formId)
+func (o *object) Form(identifier ElementIdentifier) *object {
+	o.el.AddAttribute("form", string(identifier))
 	return o
 }
 

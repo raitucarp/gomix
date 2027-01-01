@@ -211,8 +211,8 @@ func (e *HtmlElement) Hidden() *HtmlElement {
 	e.AddAttributeBool("hidden")
 	return e
 }
-func (e *HtmlElement) Id(id string) *HtmlElement {
-	e.AddAttribute("id", id)
+func (e *HtmlElement) Id(identifier ElementIdentifier) *HtmlElement {
+	e.AddAttribute("id", string(identifier))
 	return e
 }
 func (e *HtmlElement) Inert() *HtmlElement {
