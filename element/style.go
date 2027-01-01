@@ -6,8 +6,10 @@ type styl struct {
 	el *HtmlElement
 }
 
-func (s *styl) Media(media_query string) *styl {
-	s.el.AddAttribute("media", media_query)
+// Media applies the stylesheet only on devices that match query:
+// Media().Print().
+func (s *styl) Media(query MediaQuery) *styl {
+	s.el.AddAttribute("media", query.String())
 	return s
 }
 

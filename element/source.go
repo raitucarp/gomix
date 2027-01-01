@@ -11,8 +11,10 @@ type source struct {
 	el *HtmlElement
 }
 
-func (s *source) Media(media string) *source {
-	s.el.AddAttribute("media", media)
+// Media makes the picture choose this source only for readers whose
+// device matches query: Media().PrefersDark().
+func (s *source) Media(query MediaQuery) *source {
+	s.el.AddAttribute("media", query.String())
 	return s
 }
 

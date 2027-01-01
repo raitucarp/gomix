@@ -48,8 +48,10 @@ func (l *link) HrefLang(code LanguageCode) *link {
 	return l
 }
 
-func (l *link) Media(media_query string) *link {
-	l.el.AddAttribute("media", media_query)
+// Media limits the link to readers whose device matches query, as a
+// stylesheet for printing does with Media().Print().
+func (l *link) Media(query MediaQuery) *link {
+	l.el.AddAttribute("media", query.String())
 	return l
 }
 
