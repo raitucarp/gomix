@@ -23,6 +23,7 @@ const (
 	HeaderIfMatch            HeaderName = "If-Match"
 	HeaderIfModifiedSince    HeaderName = "If-Modified-Since"
 	HeaderIfNoneMatch        HeaderName = "If-None-Match"
+	HeaderLastEventID        HeaderName = "Last-Event-Id"
 	HeaderLastModified       HeaderName = "Last-Modified"
 	HeaderLink               HeaderName = "Link"
 	HeaderLocation           HeaderName = "Location"

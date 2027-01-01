@@ -5,6 +5,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -30,6 +31,7 @@ const priceChanged ServerEvent = "price"
 type serverEvent struct {
 	name string
 	data string
+	id   string
 }
 
 // eventReader reads the events of a stream it opened.
@@ -43,9 +45,19 @@ type eventReader struct {
 // openStream opens the stream at path of server, ended when the test ends.
 func openStream(t *testing.T, server *httptest.Server, path string) *eventReader {
 	t.Helper()
+	return resumeStream(t, server, path, noServerEventID)
+}
+
+// resumeStream opens the stream at path of server as a browser opens it
+// again, with the id of the last event it read, if any.
+func resumeStream(t *testing.T, server *httptest.Server, path string, lastEventID ServerEventID) *eventReader {
+	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
 	t.Cleanup(cancel)
 	request, _ := http.NewRequestWithContext(ctx, http.MethodGet, server.URL+path, nil)
+	if lastEventID != noServerEventID {
+		request.Header.Set(string(HeaderLastEventID), string(lastEventID))
+	}
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
 		t.Fatal(err)
@@ -73,6 +85,8 @@ func (reader *eventReader) next(t *testing.T) serverEvent {
 				reader.comments++
 			case strings.HasPrefix(line, "retry: "):
 				reader.retry = strings.TrimPrefix(line, "retry: ")
+			case strings.HasPrefix(line, "id: "):
+				event.id = strings.TrimPrefix(line, "id: ")
 			case strings.HasPrefix(line, "event: "):
 				event.name = strings.TrimPrefix(line, "event: ")
 			case strings.HasPrefix(line, "data: "):
@@ -104,10 +118,10 @@ func TestAStreamSendsTypedEvents(t *testing.T) {
 	if kind := reader.response.Header.Get(string(HeaderContentType)); kind != string(MediaTypeEventStream) {
 		t.Errorf("content type %q", kind)
 	}
-	if event := reader.next(t); event != (serverEvent{"message", `{"symbol":"GO","cents":100}`}) {
+	if event := reader.next(t); event != (serverEvent{name: "message", data: `{"symbol":"GO","cents":100}`}) {
 		t.Errorf("first event %+v", event)
 	}
-	if event := reader.next(t); event != (serverEvent{"price", `{"symbol":"GO","cents":101}`}) {
+	if event := reader.next(t); event != (serverEvent{name: "price", data: `{"symbol":"GO","cents":101}`}) {
 		t.Errorf("named event %+v", event)
 	}
 }
@@ -247,16 +261,63 @@ func TestAStreamTellsTheBrowserWhenToReconnectAndBeats(t *testing.T) {
 func TestServerEventText(t *testing.T) {
 	cases := []struct {
 		event ServerEvent
+		id    ServerEventID
 		data  string
 		want  string
 	}{
-		{ServerMessage, `{"a":1}`, "data: {\"a\":1}\n\n"},
-		{priceChanged, "one\r\ntwo\nthree", "event: price\ndata: one\ndata: two\ndata: three\n\n"},
-		{"split\nname", "", "event: splitname\ndata: \n\n"},
+		{ServerMessage, noServerEventID, `{"a":1}`, "data: {\"a\":1}\n\n"},
+		{priceChanged, noServerEventID, "one\r\ntwo\nthree", "event: price\ndata: one\ndata: two\ndata: three\n\n"},
+		{"split\nname", noServerEventID, "", "event: splitname\ndata: \n\n"},
+		{ServerMessage, "42", "x", "id: 42\ndata: x\n\n"},
+		{priceChanged, "4\r\n2\x00", "x", "event: price\nid: 42\ndata: x\n\n"},
+		{ServerMessage, "\n", "x", "data: x\n\n"},
 	}
 	for _, test := range cases {
-		if got := string(serverEventText(test.event, []byte(test.data))); got != test.want {
-			t.Errorf("%q, %q: %q, want %q", test.event, test.data, got, test.want)
+		if got := string(serverEventText(test.event, test.id, []byte(test.data))); got != test.want {
+			t.Errorf("%q, %q, %q: %q, want %q", test.event, test.id, test.data, got, test.want)
 		}
+	}
+}
+
+func TestAStreamSendsEventIDsAndResumesAfterTheLast(t *testing.T) {
+	history := []price{{Symbol: "GO", Cents: 1}, {Symbol: "GO", Cents: 2}, {Symbol: "GO", Cents: 3}}
+	server := serve(t, ServerSentEvents(EventStreamAt(marketStreamRoute, func(stream *EventStream[marketAddress, price]) error {
+		next := 0
+		if last, found := stream.LastEventID(); found {
+			read, err := strconv.Atoi(string(last))
+			if err != nil {
+				return err
+			}
+			next = read + 1
+		}
+		for index := next; index < len(history); index++ {
+			id := ServerEventID(strconv.Itoa(index))
+			if index%2 == 0 {
+				stream.SendWithID(id, history[index])
+			} else {
+				stream.SendEventWithID(priceChanged, id, history[index])
+			}
+		}
+		stream.Send(price{Symbol: "done"})
+		<-stream.Context().Done()
+		return nil
+	})))
+
+	first := openStream(t, server, "/events/markets/GO")
+	wants := []serverEvent{
+		{name: "message", id: "0", data: `{"symbol":"GO","cents":1}`},
+		{name: "price", id: "1", data: `{"symbol":"GO","cents":2}`},
+		{name: "message", id: "2", data: `{"symbol":"GO","cents":3}`},
+		{name: "message", data: `{"symbol":"done","cents":0}`},
+	}
+	for _, want := range wants {
+		if event := first.next(t); event != want {
+			t.Errorf("event %+v, want %+v", event, want)
+		}
+	}
+
+	resumed := resumeStream(t, server, "/events/markets/GO", "1")
+	if event := resumed.next(t); event != wants[2] {
+		t.Errorf("resumed with %+v, want %+v", event, wants[2])
 	}
 }
