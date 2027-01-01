@@ -63,6 +63,9 @@ func imageFallback() IsComponent {
 
 func responsiveImage() IsComponent {
 	return Image("https://picsum.photos/id/1039/1200/600", "A waterfall in a forest").
-		Sources("https://picsum.photos/id/1039/600/300 600w, https://picsum.photos/id/1039/1200/600 1200w", "(max-width: 640px) 100vw, 640px").
+		Sources(
+			Sources().Width("https://picsum.photos/id/1039/600/300", 600).Width("https://picsum.photos/id/1039/1200/600", 1200),
+			Sizes().When(Media().MaximumWidth(Rem(40)), ViewportWidth(100)).Otherwise(Rem(40)),
+		).
 		AspectRatioWide().ShapeRounded()
 }

@@ -657,9 +657,12 @@ var (
 	HtmlCode                  = element.Code
 	HtmlKbd                   = element.Kbd
 	Li                        = element.Li
+	Media                     = element.Media
 	Ol                        = element.Ol
 	P                         = element.P
 	Pre                       = element.Pre
+	Sizes                     = element.Sizes
+	Sources                   = element.Sources
 	Strong                    = element.Strong
 	TBody                     = element.TBody
 	THead                     = element.THead
@@ -794,4 +797,8 @@ func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
 
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {
 	return value.Rem[T](p0)
+}
+
+func ViewportWidth[T value.Numeric](p0 T) *value.Unit[T] {
+	return value.ViewportWidth[T](p0)
 }

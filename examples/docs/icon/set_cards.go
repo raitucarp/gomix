@@ -27,8 +27,7 @@ func setCard(entry IconSetPage) IsComponent {
 	strip := Div().Element().Style(sampleStripStyle...)
 	for _, sample := range samplesOf(icons, entry.Prefix) {
 		picture := sample.Icon().Element()
-		picture.AddAttribute("width", sampleIconSize)
-		picture.AddAttribute("height", sampleIconSize)
+		SvgFrom(picture).Width(sampleIconSize).Height(sampleIconSize)
 		picture.AriaHidden(true)
 		strip.Children(picture)
 	}
@@ -106,7 +105,7 @@ func subjectRank(name string, subject string) int {
 }
 
 // sampleIconSize is the width and height of a sample icon, in pixels.
-const sampleIconSize = "28"
+const sampleIconSize = 28
 
 var (
 	setLinkStyle     = []ApplyProp{Block(), NoUnderline(), TextColor(TokenInk), RoundedXl(), HFull()}

@@ -8,7 +8,7 @@ func imagesAndFigures() IsComponent {
 		),
 		Figure(
 			Picture(
-				Source().Media("(prefers-color-scheme: dark)").SrcSet(harbourNightImage),
+				Source().Media(Media().PrefersDark()).SrcSet(Sources().Density(harbourNightImage, 1)),
 				Img().Src(harbourDayImage).Alt("The harbour, by night when the page is dark").Width(320).Height(180),
 			),
 			FigCaption(Text("Picture: the night drawing in dark mode")),

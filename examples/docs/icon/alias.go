@@ -94,6 +94,7 @@ var (
 	P                                                   = element.P
 	Small                                               = element.Small
 	Span                                                = element.Span
+	SvgFrom                                             = element.SvgFrom
 	Text                                                = element.Text
 	Ul                                                  = element.Ul
 	Bullets                                             = site.Bullets
