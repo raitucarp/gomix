@@ -26,10 +26,13 @@ type Socket[Address, In, Out any] struct {
 	context    context.Context
 	cancel     context.CancelFunc
 	received   chan receivedMessage[In]
+	outbox     chan Out
 	// failure is why the connection failed, if it did, set before the
 	// context ends.
 	failure error
 
+	mutex   sync.Mutex
+	leaving []func()
 	closing sync.Once
 	// closed is set when the server closes the socket, so its own close
 	// is not taken for the connection failing.
@@ -81,6 +84,18 @@ func (socket *Socket[Address, In, Out]) Send(message Out) error {
 	timeout, cancel := context.WithTimeout(socket.context, socketWriteTimeout)
 	defer cancel()
 	return socket.connection.Write(timeout, websocket.MessageText, data)
+}
+
+// Join sends the socket every message published to topic, until the socket
+// ends or leave is called. A socket that falls behind, with messages
+// waiting that it cannot send as fast as they come, is closed with
+// CloseTryAgainLater, so one slow browser never holds up the others.
+func (socket *Socket[Address, In, Out]) Join(topic *Topic[Out]) (leave func()) {
+	leave = topic.Subscribe(socket.deliver)
+	socket.mutex.Lock()
+	socket.leaving = append(socket.leaving, leave)
+	socket.mutex.Unlock()
+	return leave
 }
 
 // Close closes the socket with code and a reason the browser reads, such as
@@ -162,6 +177,31 @@ func closedCleanly(err error) bool {
 	return status == websocket.StatusNormalClosure || status == websocket.StatusGoingAway
 }
 
+// deliver queues a published message for write, or closes a socket whose
+// queue is full.
+func (socket *Socket[Address, In, Out]) deliver(message Out) {
+	select {
+	case socket.outbox <- message:
+	default:
+		go socket.Close(CloseTryAgainLater, "The connection is too slow to keep up.")
+	}
+}
+
+// write sends the published messages as they come.
+func (socket *Socket[Address, In, Out]) write() {
+	for {
+		select {
+		case <-socket.context.Done():
+			return
+		case message := <-socket.outbox:
+			if err := socket.Send(message); err != nil {
+				socket.cancel()
+				return
+			}
+		}
+	}
+}
+
 // ping pings the browser every interval, and ends the socket when an
 // answer does not come in that time.
 func (socket *Socket[Address, In, Out]) ping(interval time.Duration) {
@@ -180,5 +220,16 @@ func (socket *Socket[Address, In, Out]) ping(interval time.Duration) {
 				return
 			}
 		}
+	}
+}
+
+// leaveAll leaves every topic the socket joined.
+func (socket *Socket[Address, In, Out]) leaveAll() {
+	socket.mutex.Lock()
+	leaving := socket.leaving
+	socket.leaving = nil
+	socket.mutex.Unlock()
+	for _, leave := range leaving {
+		leave()
 	}
 }

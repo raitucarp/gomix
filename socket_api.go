@@ -92,12 +92,15 @@ func socketHandler[Address, In, Out any](route *Route[Address], handle func(*Soc
 			context:    opened,
 			cancel:     cancel,
 			received:   make(chan receivedMessage[In]),
+			outbox:     make(chan Out, socketOutbox),
 		}
 		go socket.read()
+		go socket.write()
 		if settings.pingEvery > 0 {
 			go socket.ping(settings.pingEvery)
 		}
 		err = handle(socket)
+		socket.leaveAll()
 		if err != nil {
 			log.Printf("gomix: socket %s: %v", route.Path(), err)
 			socket.Close(CloseInternalError, "")

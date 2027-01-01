@@ -20,6 +20,9 @@ const (
 	// socketPingEvery is how often a socket asks the browser whether it
 	// is still there, so a connection that died quietly is closed.
 	socketPingEvery = 30 * time.Second
+	// socketOutbox is how many published messages wait for a socket to
+	// send them before it is closed for reading too slowly.
+	socketOutbox = 64
 	// socketWriteTimeout is how long a message may take to send.
 	socketWriteTimeout = 10 * time.Second
 )

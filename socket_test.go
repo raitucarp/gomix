@@ -143,6 +143,45 @@ func TestMiddlewareGuardsASocket(t *testing.T) {
 	}
 }
 
+func TestMembersOfATopicHearEachOther(t *testing.T) {
+	rooms := NewTopics[int, chatEvent]()
+	chat := func(socket *Socket[roomAddress, chatMessage, chatEvent]) error {
+		room := rooms.Of(socket.Address.Room)
+		socket.Join(room)
+		socket.Send(chatEvent{Text: "joined"})
+		for message, err := range socket.Receive() {
+			if err != nil {
+				return err
+			}
+			room.Publish(chatEvent{Room: socket.Address.Room, Text: message.Text})
+		}
+		return nil
+	}
+	server := serve(t, WebSocket(SocketAt(roomSocketRoute, chat)))
+	var members []*websocket.Conn
+	for _, path := range []string{"/ws/rooms/1", "/ws/rooms/1", "/ws/rooms/2"} {
+		connection, _, err := dial(t, server, path, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		receiveEvent(t, connection) // joined
+		members = append(members, connection)
+	}
+	sendJSON(t, members[0], chatMessage{Text: "hi room one"})
+	for _, member := range members[:2] {
+		if event := receiveEvent(t, member); event.Text != "hi room one" {
+			t.Errorf("event %+v", event)
+		}
+	}
+	sendJSON(t, members[2], chatMessage{Text: "hi room two"})
+	if event := receiveEvent(t, members[2]); event.Text != "hi room two" {
+		t.Errorf("room two heard %+v", event)
+	}
+	members[0].Close(websocket.StatusNormalClosure, "")
+	members[1].Close(websocket.StatusNormalClosure, "")
+	waitFor(t, func() bool { return rooms.Keys() == 1 })
+}
+
 func TestASocketClosesWithWhatItsHandlerSays(t *testing.T) {
 	full := func(socket *Socket[roomAddress, chatMessage, chatEvent]) error {
 		return socket.Close(CloseCode(4001), "The room is full.")
@@ -272,5 +311,75 @@ func TestAHandlerEndsWhenTheConnectionDrops(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("a receiving handler never heard the connection drop")
+	}
+}
+
+func TestASlowSocketIsClosedRatherThanHoldingUpATopic(t *testing.T) {
+	topic := NewTopic[chatEvent]()
+	joined := make(chan struct{})
+	listening := func(socket *Socket[roomAddress, chatMessage, chatEvent]) error {
+		socket.Join(topic)
+		close(joined)
+		<-socket.Context().Done()
+		return nil
+	}
+	server := serve(t, WebSocket(SocketAt(roomSocketRoute, listening, SocketReadLimit(1<<20))))
+	connection, _, err := dial(t, server, "/ws/rooms/1", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	connection.SetReadLimit(-1)
+	<-joined
+	large := chatEvent{Text: strings.Repeat("x", 64<<10)}
+	for range 400 {
+		topic.Publish(large)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	for {
+		if _, _, err := connection.Read(ctx); err != nil {
+			if status := websocket.CloseStatus(err); status != websocket.StatusTryAgainLater {
+				t.Errorf("closed with %v", err)
+			}
+			return
+		}
+	}
+}
+
+func TestTopicsLetGoOfEmptyKeys(t *testing.T) {
+	rooms := NewTopics[string, string]()
+	var heard []string
+	first := rooms.Of("lobby")
+	leave := first.Subscribe(func(message string) { heard = append(heard, "first "+message) })
+	if rooms.Of("lobby") != first || rooms.Keys() != 1 {
+		t.Fatal("a key with a subscriber has one topic")
+	}
+	rooms.Publish("lobby", "a")
+	leave()
+	leave()
+	if rooms.Keys() != 0 {
+		t.Errorf("an empty key is held")
+	}
+	second := rooms.Of("lobby")
+	second.Subscribe(func(message string) { heard = append(heard, "second "+message) })
+	first.Publish("b") // a topic let go of passes on to the key's topic now
+	rooms.Publish("garden", "nobody hears this")
+	if got := strings.Join(heard, ", "); got != "first a, second b" {
+		t.Errorf("heard %s", got)
+	}
+	if first.Subscribers() != 1 || second.Subscribers() != 1 {
+		t.Errorf("subscribers %d and %d", first.Subscribers(), second.Subscribers())
+	}
+}
+
+// waitFor waits until condition holds, for up to five seconds.
+func waitFor(t *testing.T, condition func() bool) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for !condition() {
+		if time.Now().After(deadline) {
+			t.Fatal("the condition never held")
+		}
+		time.Sleep(10 * time.Millisecond)
 	}
 }
