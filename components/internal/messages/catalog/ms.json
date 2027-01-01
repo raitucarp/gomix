@@ -101,5 +101,14 @@
   "MessageSent": "Dihantar",
   "MessageDelivered": "Diterima",
   "MessageRead": "Dibaca",
-  "MessageFailed": "Tidak dihantar"
+  "MessageFailed": "Tidak dihantar",
+  "ApiReferenceParameters": "Parameter",
+  "ApiReferenceRequestBody": "Kandungan permintaan",
+  "ApiReferenceResponses": "Respons",
+  "ApiReferenceSchemas": "Skema",
+  "ApiReferenceRequired": "wajib",
+  "ApiReferenceDeprecated": "Tidak digunakan lagi",
+  "ApiReferenceOperations": "Operasi",
+  "ApiReferenceListOf": "senarai {item}",
+  "ApiReferenceVersion": "Versi {version}"
 }

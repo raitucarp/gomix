@@ -116,5 +116,14 @@
   "MessageSent": "تم الإرسال",
   "MessageDelivered": "تم التسليم",
   "MessageRead": "تمت القراءة",
-  "MessageFailed": "لم يتم الإرسال"
+  "MessageFailed": "لم يتم الإرسال",
+  "ApiReferenceParameters": "المعاملات",
+  "ApiReferenceRequestBody": "نص الطلب",
+  "ApiReferenceResponses": "الاستجابات",
+  "ApiReferenceSchemas": "المخططات",
+  "ApiReferenceRequired": "مطلوب",
+  "ApiReferenceDeprecated": "مهمل",
+  "ApiReferenceOperations": "العمليات",
+  "ApiReferenceListOf": "قائمة من {item}",
+  "ApiReferenceVersion": "الإصدار {version}"
 }

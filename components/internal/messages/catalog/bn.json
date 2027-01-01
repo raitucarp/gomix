@@ -104,5 +104,14 @@
   "MessageSent": "পাঠানো হয়েছে",
   "MessageDelivered": "পৌঁছেছে",
   "MessageRead": "পড়া হয়েছে",
-  "MessageFailed": "পাঠানো যায়নি"
+  "MessageFailed": "পাঠানো যায়নি",
+  "ApiReferenceParameters": "প্যারামিটার",
+  "ApiReferenceRequestBody": "অনুরোধের বডি",
+  "ApiReferenceResponses": "প্রতিক্রিয়া",
+  "ApiReferenceSchemas": "স্কিমা",
+  "ApiReferenceRequired": "আবশ্যক",
+  "ApiReferenceDeprecated": "অপ্রচলিত",
+  "ApiReferenceOperations": "অপারেশন",
+  "ApiReferenceListOf": "{item}-এর তালিকা",
+  "ApiReferenceVersion": "সংস্করণ {version}"
 }

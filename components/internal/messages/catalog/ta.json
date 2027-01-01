@@ -104,5 +104,14 @@
   "MessageSent": "அனுப்பப்பட்டது",
   "MessageDelivered": "சென்றடைந்தது",
   "MessageRead": "படிக்கப்பட்டது",
-  "MessageFailed": "அனுப்பப்படவில்லை"
+  "MessageFailed": "அனுப்பப்படவில்லை",
+  "ApiReferenceParameters": "அளவுருக்கள்",
+  "ApiReferenceRequestBody": "கோரிக்கையின் உள்ளடக்கம்",
+  "ApiReferenceResponses": "பதில்கள்",
+  "ApiReferenceSchemas": "திட்டவரைவுகள்",
+  "ApiReferenceRequired": "தேவை",
+  "ApiReferenceDeprecated": "வழக்கொழிந்தது",
+  "ApiReferenceOperations": "செயல்பாடுகள்",
+  "ApiReferenceListOf": "{item} பட்டியல்",
+  "ApiReferenceVersion": "பதிப்பு {version}"
 }

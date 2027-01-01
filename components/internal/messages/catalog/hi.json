@@ -104,5 +104,14 @@
   "MessageSent": "भेजा गया",
   "MessageDelivered": "पहुँच गया",
   "MessageRead": "पढ़ लिया गया",
-  "MessageFailed": "नहीं भेजा गया"
+  "MessageFailed": "नहीं भेजा गया",
+  "ApiReferenceParameters": "पैरामीटर",
+  "ApiReferenceRequestBody": "अनुरोध का मुख्य भाग",
+  "ApiReferenceResponses": "प्रतिक्रियाएँ",
+  "ApiReferenceSchemas": "स्कीमा",
+  "ApiReferenceRequired": "आवश्यक",
+  "ApiReferenceDeprecated": "अप्रचलित",
+  "ApiReferenceOperations": "ऑपरेशन",
+  "ApiReferenceListOf": "{item} की सूची",
+  "ApiReferenceVersion": "संस्करण {version}"
 }

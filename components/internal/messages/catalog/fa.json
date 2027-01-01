@@ -104,5 +104,14 @@
   "MessageSent": "ارسال شد",
   "MessageDelivered": "تحویل شد",
   "MessageRead": "خوانده شد",
-  "MessageFailed": "ارسال نشد"
+  "MessageFailed": "ارسال نشد",
+  "ApiReferenceParameters": "پارامترها",
+  "ApiReferenceRequestBody": "بدنهٔ درخواست",
+  "ApiReferenceResponses": "پاسخ‌ها",
+  "ApiReferenceSchemas": "طرح‌واره‌ها",
+  "ApiReferenceRequired": "الزامی",
+  "ApiReferenceDeprecated": "منسوخ",
+  "ApiReferenceOperations": "عملیات",
+  "ApiReferenceListOf": "فهرست {item}",
+  "ApiReferenceVersion": "نسخهٔ {version}"
 }

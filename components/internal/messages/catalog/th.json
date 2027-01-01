@@ -101,5 +101,14 @@
   "MessageSent": "ส่งแล้ว",
   "MessageDelivered": "ส่งถึงแล้ว",
   "MessageRead": "อ่านแล้ว",
-  "MessageFailed": "ส่งไม่สำเร็จ"
+  "MessageFailed": "ส่งไม่สำเร็จ",
+  "ApiReferenceParameters": "พารามิเตอร์",
+  "ApiReferenceRequestBody": "เนื้อหาคำขอ",
+  "ApiReferenceResponses": "การตอบกลับ",
+  "ApiReferenceSchemas": "สคีมา",
+  "ApiReferenceRequired": "จำเป็น",
+  "ApiReferenceDeprecated": "เลิกใช้แล้ว",
+  "ApiReferenceOperations": "การดำเนินการ",
+  "ApiReferenceListOf": "รายการของ {item}",
+  "ApiReferenceVersion": "เวอร์ชัน {version}"
 }

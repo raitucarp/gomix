@@ -104,5 +104,14 @@
   "MessageSent": "Skickat",
   "MessageDelivered": "Levererat",
   "MessageRead": "Läst",
-  "MessageFailed": "Inte skickat"
+  "MessageFailed": "Inte skickat",
+  "ApiReferenceParameters": "Parametrar",
+  "ApiReferenceRequestBody": "Begärans innehåll",
+  "ApiReferenceResponses": "Svar",
+  "ApiReferenceSchemas": "Scheman",
+  "ApiReferenceRequired": "obligatorisk",
+  "ApiReferenceDeprecated": "Föråldrad",
+  "ApiReferenceOperations": "Åtgärder",
+  "ApiReferenceListOf": "lista med {item}",
+  "ApiReferenceVersion": "Version {version}"
 }

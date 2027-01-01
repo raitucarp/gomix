@@ -110,5 +110,14 @@
   "MessageSent": "נשלחה",
   "MessageDelivered": "נמסרה",
   "MessageRead": "נקראה",
-  "MessageFailed": "לא נשלחה"
+  "MessageFailed": "לא נשלחה",
+  "ApiReferenceParameters": "פרמטרים",
+  "ApiReferenceRequestBody": "גוף הבקשה",
+  "ApiReferenceResponses": "תגובות",
+  "ApiReferenceSchemas": "סכמות",
+  "ApiReferenceRequired": "חובה",
+  "ApiReferenceDeprecated": "הוצא משימוש",
+  "ApiReferenceOperations": "פעולות",
+  "ApiReferenceListOf": "רשימה של {item}",
+  "ApiReferenceVersion": "גרסה {version}"
 }

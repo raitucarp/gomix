@@ -104,5 +104,14 @@
   "MessageSent": "Naipadala",
   "MessageDelivered": "Naihatid",
   "MessageRead": "Nabasa",
-  "MessageFailed": "Hindi naipadala"
+  "MessageFailed": "Hindi naipadala",
+  "ApiReferenceParameters": "Mga parameter",
+  "ApiReferenceRequestBody": "Katawan ng kahilingan",
+  "ApiReferenceResponses": "Mga tugon",
+  "ApiReferenceSchemas": "Mga schema",
+  "ApiReferenceRequired": "kailangan",
+  "ApiReferenceDeprecated": "Hindi na ginagamit",
+  "ApiReferenceOperations": "Mga operasyon",
+  "ApiReferenceListOf": "listahan ng {item}",
+  "ApiReferenceVersion": "Bersyon {version}"
 }

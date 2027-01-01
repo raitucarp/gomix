@@ -101,5 +101,14 @@
   "MessageSent": "送信済み",
   "MessageDelivered": "配信済み",
   "MessageRead": "既読",
-  "MessageFailed": "送信できませんでした"
+  "MessageFailed": "送信できませんでした",
+  "ApiReferenceParameters": "パラメーター",
+  "ApiReferenceRequestBody": "リクエスト本文",
+  "ApiReferenceResponses": "レスポンス",
+  "ApiReferenceSchemas": "スキーマ",
+  "ApiReferenceRequired": "必須",
+  "ApiReferenceDeprecated": "非推奨",
+  "ApiReferenceOperations": "操作",
+  "ApiReferenceListOf": "{item} のリスト",
+  "ApiReferenceVersion": "バージョン {version}"
 }

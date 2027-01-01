@@ -73,6 +73,96 @@ func (templateSet) AlreadyChosen() i18n.Template {
 	return messageCatalog.Template("AlreadyChosen")
 }
 
+// ApiReferenceDeprecated says “Deprecated”.
+func (messageSet) ApiReferenceDeprecated() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceDeprecated")
+}
+
+// ApiReferenceDeprecated is the template of “Deprecated”, for a browser to finish.
+func (templateSet) ApiReferenceDeprecated() i18n.Template {
+	return messageCatalog.Template("ApiReferenceDeprecated")
+}
+
+// ApiReferenceListOf says “list of {item}”.
+func (messageSet) ApiReferenceListOf(item string) i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceListOf", i18n.Text("item", item))
+}
+
+// ApiReferenceListOf is the template of “list of {item}”, for a browser to finish.
+func (templateSet) ApiReferenceListOf() i18n.Template {
+	return messageCatalog.Template("ApiReferenceListOf")
+}
+
+// ApiReferenceOperations says “Operations”.
+func (messageSet) ApiReferenceOperations() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceOperations")
+}
+
+// ApiReferenceOperations is the template of “Operations”, for a browser to finish.
+func (templateSet) ApiReferenceOperations() i18n.Template {
+	return messageCatalog.Template("ApiReferenceOperations")
+}
+
+// ApiReferenceParameters says “Parameters”.
+func (messageSet) ApiReferenceParameters() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceParameters")
+}
+
+// ApiReferenceParameters is the template of “Parameters”, for a browser to finish.
+func (templateSet) ApiReferenceParameters() i18n.Template {
+	return messageCatalog.Template("ApiReferenceParameters")
+}
+
+// ApiReferenceRequestBody says “Request body”.
+func (messageSet) ApiReferenceRequestBody() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceRequestBody")
+}
+
+// ApiReferenceRequestBody is the template of “Request body”, for a browser to finish.
+func (templateSet) ApiReferenceRequestBody() i18n.Template {
+	return messageCatalog.Template("ApiReferenceRequestBody")
+}
+
+// ApiReferenceRequired says “required”.
+func (messageSet) ApiReferenceRequired() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceRequired")
+}
+
+// ApiReferenceRequired is the template of “required”, for a browser to finish.
+func (templateSet) ApiReferenceRequired() i18n.Template {
+	return messageCatalog.Template("ApiReferenceRequired")
+}
+
+// ApiReferenceResponses says “Responses”.
+func (messageSet) ApiReferenceResponses() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceResponses")
+}
+
+// ApiReferenceResponses is the template of “Responses”, for a browser to finish.
+func (templateSet) ApiReferenceResponses() i18n.Template {
+	return messageCatalog.Template("ApiReferenceResponses")
+}
+
+// ApiReferenceSchemas says “Schemas”.
+func (messageSet) ApiReferenceSchemas() i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceSchemas")
+}
+
+// ApiReferenceSchemas is the template of “Schemas”, for a browser to finish.
+func (templateSet) ApiReferenceSchemas() i18n.Template {
+	return messageCatalog.Template("ApiReferenceSchemas")
+}
+
+// ApiReferenceVersion says “Version {version}”.
+func (messageSet) ApiReferenceVersion(version string) i18n.Phrase {
+	return messageCatalog.Phrase("ApiReferenceVersion", i18n.Text("version", version))
+}
+
+// ApiReferenceVersion is the template of “Version {version}”, for a browser to finish.
+func (templateSet) ApiReferenceVersion() i18n.Template {
+	return messageCatalog.Template("ApiReferenceVersion")
+}
+
 // AtMostFiles says “at most {count} files”.
 func (messageSet) AtMostFiles(count int) i18n.Phrase {
 	return messageCatalog.Phrase("AtMostFiles", i18n.Number("count", count))

@@ -104,5 +104,14 @@
   "MessageSent": "Envoyé",
   "MessageDelivered": "Distribué",
   "MessageRead": "Lu",
-  "MessageFailed": "Non envoyé"
+  "MessageFailed": "Non envoyé",
+  "ApiReferenceParameters": "Paramètres",
+  "ApiReferenceRequestBody": "Corps de la requête",
+  "ApiReferenceResponses": "Réponses",
+  "ApiReferenceSchemas": "Schémas",
+  "ApiReferenceRequired": "obligatoire",
+  "ApiReferenceDeprecated": "Obsolète",
+  "ApiReferenceOperations": "Opérations",
+  "ApiReferenceListOf": "liste de {item}",
+  "ApiReferenceVersion": "Version {version}"
 }

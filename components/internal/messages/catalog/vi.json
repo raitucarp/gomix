@@ -101,5 +101,14 @@
   "MessageSent": "Đã gửi",
   "MessageDelivered": "Đã nhận",
   "MessageRead": "Đã xem",
-  "MessageFailed": "Chưa gửi được"
+  "MessageFailed": "Chưa gửi được",
+  "ApiReferenceParameters": "Tham số",
+  "ApiReferenceRequestBody": "Nội dung yêu cầu",
+  "ApiReferenceResponses": "Phản hồi",
+  "ApiReferenceSchemas": "Lược đồ",
+  "ApiReferenceRequired": "bắt buộc",
+  "ApiReferenceDeprecated": "Không dùng nữa",
+  "ApiReferenceOperations": "Thao tác",
+  "ApiReferenceListOf": "danh sách {item}",
+  "ApiReferenceVersion": "Phiên bản {version}"
 }

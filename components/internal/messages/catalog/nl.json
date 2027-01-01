@@ -104,5 +104,14 @@
   "MessageSent": "Verzonden",
   "MessageDelivered": "Afgeleverd",
   "MessageRead": "Gelezen",
-  "MessageFailed": "Niet verzonden"
+  "MessageFailed": "Niet verzonden",
+  "ApiReferenceRequestBody": "Aanvraagtekst",
+  "ApiReferenceResponses": "Antwoorden",
+  "ApiReferenceSchemas": "Schema's",
+  "ApiReferenceRequired": "verplicht",
+  "ApiReferenceDeprecated": "Verouderd",
+  "ApiReferenceOperations": "Bewerkingen",
+  "ApiReferenceListOf": "lijst van {item}",
+  "ApiReferenceVersion": "Versie {version}",
+  "ApiReferenceParameters": "Parameters"
 }

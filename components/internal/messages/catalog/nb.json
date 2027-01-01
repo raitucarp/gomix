@@ -104,5 +104,14 @@
   "MessageSent": "Sendt",
   "MessageDelivered": "Levert",
   "MessageRead": "Lest",
-  "MessageFailed": "Ikke sendt"
+  "MessageFailed": "Ikke sendt",
+  "ApiReferenceParameters": "Parametere",
+  "ApiReferenceRequestBody": "Forespørselens innhold",
+  "ApiReferenceResponses": "Svar",
+  "ApiReferenceSchemas": "Skjemaer",
+  "ApiReferenceRequired": "påkrevd",
+  "ApiReferenceDeprecated": "Foreldet",
+  "ApiReferenceOperations": "Operasjoner",
+  "ApiReferenceListOf": "liste med {item}",
+  "ApiReferenceVersion": "Versjon {version}"
 }

@@ -110,5 +110,14 @@
   "MessageSent": "Odesláno",
   "MessageDelivered": "Doručeno",
   "MessageRead": "Přečteno",
-  "MessageFailed": "Neodesláno"
+  "MessageFailed": "Neodesláno",
+  "ApiReferenceParameters": "Parametry",
+  "ApiReferenceRequestBody": "Tělo požadavku",
+  "ApiReferenceResponses": "Odpovědi",
+  "ApiReferenceSchemas": "Schémata",
+  "ApiReferenceRequired": "povinné",
+  "ApiReferenceDeprecated": "Zastaralé",
+  "ApiReferenceOperations": "Operace",
+  "ApiReferenceListOf": "seznam {item}",
+  "ApiReferenceVersion": "Verze {version}"
 }

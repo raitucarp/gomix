@@ -104,5 +104,14 @@
   "MessageSent": "पाठवला",
   "MessageDelivered": "पोहोचला",
   "MessageRead": "वाचला",
-  "MessageFailed": "पाठवला नाही"
+  "MessageFailed": "पाठवला नाही",
+  "ApiReferenceParameters": "पॅरामीटर",
+  "ApiReferenceRequestBody": "विनंतीचा मुख्य भाग",
+  "ApiReferenceResponses": "प्रतिसाद",
+  "ApiReferenceSchemas": "स्कीमा",
+  "ApiReferenceRequired": "आवश्यक",
+  "ApiReferenceDeprecated": "कालबाह्य",
+  "ApiReferenceOperations": "ऑपरेशन",
+  "ApiReferenceListOf": "{item} ची यादी",
+  "ApiReferenceVersion": "आवृत्ती {version}"
 }
