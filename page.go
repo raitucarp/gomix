@@ -6,7 +6,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
@@ -124,10 +123,10 @@ func (page *Page) forRequest(w http.ResponseWriter, req *http.Request) *Page {
 	for key, value := range page.params {
 		p.params[key] = value
 	}
-	for key, value := range mux.Vars(req) {
-		p.params[key] = value
-		// Keep Request.PathValue working for route variables matched by mux.
-		req.SetPathValue(key, value)
+	if variables, err := pathVariables(string(page.path)); err == nil {
+		for _, variable := range variables {
+			p.params[variable.name] = req.PathValue(variable.name)
+		}
 	}
 	return &p
 }

@@ -6,7 +6,6 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
@@ -92,9 +91,6 @@ func newFragment(path FragmentPath) *Fragment {
 		f.request = req
 		f.response = w
 		f.language = languageOf(req.URL.Path, fragment.languages)
-		for key, value := range mux.Vars(req) {
-			req.SetPathValue(key, value)
-		}
 
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		f.Render()

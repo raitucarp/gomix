@@ -15,7 +15,7 @@ func TestPage_ThemeOverridesTheAppsTheme(t *testing.T) {
 		PageAt("/page-theme", PageTheme(openProps), PageAt("/page-theme/child")),
 		PageAt("/theme", Theme(openProps)),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 
 	// --gray-5 is an Open Props token the default theme does not define.
 	const token = "--gray-5:"

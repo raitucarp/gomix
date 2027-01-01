@@ -46,7 +46,7 @@ func multilingualBakery() *Application {
 // Each language's page says its phrases in that language, with lang and
 // dir set, and points its links at pages in the same language.
 func TestPagesAreSaidInTheLanguageOfTheirPath(t *testing.T) {
-	router := multilingualBakery().getMuxRouter()
+	router := multilingualBakery().handler()
 	english := get(t, router, "/").Body.String()
 	indonesian := get(t, router, "/id/").Body.String()
 	arabic := get(t, router, "/ar/").Body.String()
@@ -79,7 +79,7 @@ func TestPagesAreSaidInTheLanguageOfTheirPath(t *testing.T) {
 // sitemap lists each language with the others beside it.
 func TestLanguagesAreToldToSearchEngines(t *testing.T) {
 	app := multilingualBakery()
-	rye := get(t, app.getMuxRouter(), "/id/rye/").Body.String()
+	rye := get(t, app.handler(), "/id/rye/").Body.String()
 	for _, want := range []string{
 		`rel=canonical href=https://bakery.example/id/rye/`,
 		`rel=alternate hreflang=en href=https://bakery.example/rye/`,
@@ -112,7 +112,7 @@ func TestLanguagesAreToldToSearchEngines(t *testing.T) {
 
 // Fragments are said in the language of their path too.
 func TestFragmentsAreSaidInTheLanguageOfTheirPath(t *testing.T) {
-	router := multilingualBakery().getMuxRouter()
+	router := multilingualBakery().handler()
 	request := httptest.NewRequest("GET", "/id/rye/reviews/", nil)
 	request.Header.Set("HX-Request", "true")
 	response := httptest.NewRecorder()

@@ -29,7 +29,7 @@ func TestWeb_AssetsAreServed(t *testing.T) {
 		Assets(fstest.MapFS{"CNAME": {Data: []byte("later.test\n")}}),
 		PageAt("/", PageComponent(homePage)),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 
 	for path, want := range map[string]string{
 		"/favicon.ico":      "icon",

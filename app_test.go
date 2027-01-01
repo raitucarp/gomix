@@ -33,7 +33,7 @@ func TestPage_ConcurrentRequestsAreIsolated(t *testing.T) {
 			}),
 		),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 
 	const n = 64
 	var wg sync.WaitGroup
@@ -61,7 +61,7 @@ func TestPage_ConcurrentRequestsAreIsolated(t *testing.T) {
 }
 
 func TestPage_NotFoundReturns404(t *testing.T) {
-	router := newApplication().getMuxRouter()
+	router := newApplication().handler()
 
 	w := get(t, router, "/does-not-exist")
 
@@ -80,7 +80,7 @@ func TestApp_FlattenPagesIsIdempotent(t *testing.T) {
 	))
 
 	app.flattenPages()
-	router := app.getMuxRouter() // flattens again internally
+	router := app.handler() // flattens again internally
 
 	body := get(t, router, "/").Body.String()
 	if !strings.Contains(body, "<title>Home | Site</title>") {
@@ -96,7 +96,7 @@ func TestWeb_AssetsKeepDeclarationOrderWithoutDuplicates(t *testing.T) {
 		PageAt("/"),
 	))
 
-	body := get(t, app.getMuxRouter(), "/").Body.String()
+	body := get(t, app.handler(), "/").Body.String()
 
 	assertOrderedOnce(t, body, "https://cdn.test/plugin.js", "https://cdn.test/core.js")
 	assertOrderedOnce(t, body, "https://cdn.test/z.css", "https://cdn.test/a.css")
@@ -182,7 +182,7 @@ func TestWeb_OpenPropsThemeRenders(t *testing.T) {
 		PageAt("/"),
 	))
 
-	css := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
+	css := pageStyle(t, get(t, app.handler(), "/").Body.String())
 
 	for _, want := range []string{"--gray-5:", "@keyframes fade-in", "prefers-color-scheme:dark", "@supports"} {
 		if !strings.Contains(css, want) {

@@ -77,7 +77,7 @@ func TestWeb_PageStylesUseCascadeLayers(t *testing.T) {
 		})),
 	))
 
-	body := get(t, app.getMuxRouter(), "/").Body.String()
+	body := get(t, app.handler(), "/").Body.String()
 	style := pageStyle(t, body)
 
 	prelude := components.LayerOrder + `@import url("https://example.test/reset.css") layer(gomix.reset);`
@@ -96,7 +96,7 @@ func TestWeb_PageStylesUseCascadeLayers(t *testing.T) {
 
 func TestWeb_EveryPageHasTheUtilityBase(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
-	style := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
+	style := pageStyle(t, get(t, app.handler(), "/").Body.String())
 	if !strings.HasPrefix(style, components.LayerOrder) {
 		t.Errorf("stylesheet must start with the layer order:\n%.300s", style)
 	}

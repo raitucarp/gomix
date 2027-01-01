@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -257,15 +258,15 @@ func TestStandardPatterns(t *testing.T) {
 	standardPattern("/files/{path:.+}/raw")
 }
 
-// countingServer is a Server that counts what it routes, in place of the
+// countingServer is a Server that notes what it routes, in place of the
 // standard one.
 type countingServer struct {
 	Server
-	routed int
+	routed []string
 }
 
 func (server *countingServer) Handle(method Method, pattern LocationPath, handler http.Handler) {
-	server.routed++
+	server.routed = append(server.routed, string(method)+" "+string(pattern))
 	server.Server.Handle(method, pattern, handler)
 }
 
@@ -274,8 +275,8 @@ func TestServesWithTheServerItIsGiven(t *testing.T) {
 	handler := AppHandler(ServeWith(server), RestAPI(Delete(shelfBookRoute, func(request Request[shelfBookAddress, Nothing]) (*Response[Nothing], error) {
 		return NoContent(), nil
 	})))
-	if server.routed != 1 {
-		t.Errorf("the server routed %d operations", server.routed)
+	if !slices.Contains(server.routed, "DELETE /api/books/{id}") || !slices.Contains(server.routed, "GET /favicon.ico") {
+		t.Errorf("the server routed %v", server.routed)
 	}
 	if recorder := call(t, handler, MethodDelete, "/api/books/1", "", ""); recorder.Code != http.StatusNoContent {
 		t.Errorf("status %d", recorder.Code)

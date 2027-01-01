@@ -6,8 +6,7 @@ import (
 	"io/fs"
 	"net/http"
 	"path"
-
-	"github.com/gorilla/mux"
+	"strings"
 )
 
 // Assets serves every file in files at its path there: favicon.ico at
@@ -44,11 +43,14 @@ func (app *Application) eachAsset(visit func(files fs.FS, name string) error) er
 	return nil
 }
 
-// routeAssets routes the path of every asset to the file. Pages are routed
-// before it, so they win over a file at the same path.
-func (app *Application) routeAssets(router *mux.Router) {
+// routeAssets routes the path of every asset to the file with route. Pages
+// are routed before it, so they win over a file at the same path. A file
+// whose name has a brace, which a path takes for a variable, is left out.
+func (app *Application) routeAssets(route func(method Method, path string, handler http.Handler) bool) {
 	app.eachAsset(func(files fs.FS, name string) error {
-		router.Handle("/"+name, assetHandler(files, name)).Methods(http.MethodGet, http.MethodHead)
+		if !strings.ContainsAny(name, "{}") {
+			route(MethodGet, "/"+name, assetHandler(files, name))
+		}
 		return nil
 	})
 }

@@ -42,7 +42,7 @@ func iconShop() *Application {
 
 // A page is served only in the languages it names and the site's default.
 func TestPageIsServedOnlyInItsLanguages(t *testing.T) {
-	router := iconShop().getMuxRouter()
+	router := iconShop().handler()
 	for path, want := range map[string]int{
 		"/icons/": 200, "/id/icons/": 404, "/ja/icons/": 404,
 		"/menu/": 200, "/ja/menu/": 200, "/id/menu/": 404,
@@ -56,7 +56,7 @@ func TestPageIsServedOnlyInItsLanguages(t *testing.T) {
 
 // A fragment is served only in the languages it names and the default.
 func TestFragmentIsServedOnlyInItsLanguages(t *testing.T) {
-	router := iconShop().getMuxRouter()
+	router := iconShop().handler()
 	for path, want := range map[string]int{"/code/menu/": 200, "/id/code/menu/": 404, "/ja/code/menu/": 404} {
 		request := httptest.NewRequest(http.MethodGet, path, nil)
 		request.Header.Set("HX-Request", "true")
@@ -71,7 +71,7 @@ func TestFragmentIsServedOnlyInItsLanguages(t *testing.T) {
 // A page in another language links to a page it lacks at its default
 // address, and leaves a link that names its language as it is.
 func TestLinksPointAtLanguagesThePageHas(t *testing.T) {
-	router := iconShop().getMuxRouter()
+	router := iconShop().handler()
 	indonesian := get(t, router, "/id/").Body.String()
 	for _, want := range []string{`href=/icons/>`, `href=/menu/>`, `href=/id/guides/>`, `href=/code/menu/>`, `href=/ hreflang=en`, `href=/id/ hreflang=id`, `href=/ja/ hreflang=ja`} {
 		if !strings.Contains(indonesian, want) {
@@ -86,7 +86,7 @@ func TestLinksPointAtLanguagesThePageHas(t *testing.T) {
 // Search engines and the sitemap hear only of the languages a page has.
 func TestSearchEnginesHearOfThePagesLanguages(t *testing.T) {
 	app := iconShop()
-	router := app.getMuxRouter()
+	router := app.handler()
 	if icons := get(t, router, "/icons/").Body.String(); strings.Contains(icons, "hreflang") {
 		t.Errorf("a page in one language lists alternates: %s", icons)
 	}

@@ -21,7 +21,7 @@ func TestHeadParametersReachEveryPage(t *testing.T) {
 			PageHead(element.Link().Rel(element.RelPrefetch).Href("/next")),
 			PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("rye")) })),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 
 	home := get(t, router, "/").Body.String()
 	for _, want := range []string{

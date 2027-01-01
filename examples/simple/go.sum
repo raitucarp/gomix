@@ -1,5 +1,3 @@
-github.com/gorilla/mux v1.8.1 h1:TuBL49tXwgrFYWhqrNgrUNEY92u81SPhu7sTdzQEiWY=
-github.com/gorilla/mux v1.8.1/go.mod h1:AKf9I4AEqPTmMytcMc0KkNouC66V3BtZ4qD5fmWSiMQ=
 github.com/raitucarp/gomix/addons/alpinejs v0.2.2 h1:RjsTCbcuzHJH5vRyLbQZmKVPyJsu/MFGxWgofuB4NII=
 github.com/raitucarp/gomix/addons/alpinejs v0.2.2/go.mod h1:C/BCHfK0O87OHXpA1F4PIzsjUYI3B2sKWEqnf8WU5s8=
 github.com/raitucarp/gomix/addons/google-fonts v0.0.0-20251016084232-d0e88ae6cb53 h1:ujt+qKJBgVEwykp6R1yaAS5JXCPE+P5T+zpaugteGbo=
