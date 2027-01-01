@@ -151,7 +151,6 @@ const (
 	TokenSurfaceSoft              = ui.TokenSurfaceSoft
 	TokenSurfaceTint              = ui.TokenSurfaceTint
 	DirectionLtr                  = element.DirectionLtr
-	LoadingLazy                   = element.LoadingLazy
 	LanguageArabic                = i18n.Arabic
 	LanguageChineseSimplified     = i18n.ChineseSimplified
 	LanguageEnglish               = i18n.English

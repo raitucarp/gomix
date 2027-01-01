@@ -21,7 +21,6 @@ func moreGuides(fragment *Fragment) IsComponent {
 
 func loadMoreButton(nextPage int) IsComponent {
 	more := Button(Text("Load more")).Element()
-	Htmx(more).Get(string(guidesPath) + "?page=" + strconv.Itoa(nextPage)).Target("this")
-	more.AddAttribute("hx-swap", "outerHTML")
+	Htmx(more).Get(string(guidesPath) + "?page=" + strconv.Itoa(nextPage)).Target("this").SwapOuterHTML()
 	return more
 }

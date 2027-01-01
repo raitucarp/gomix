@@ -2,9 +2,7 @@ package guide
 
 func loadMore() IsComponent {
 	more := actionButton("Load more")
-	Htmx(more).Get(htmxMorePath).Target("this")
-	more.AddAttribute("hx-select", "#"+htmxMoreId)
-	more.AddAttribute("hx-swap", "outerHTML ignoreTitle:true")
+	Htmx(more).Get(htmxMorePath).Target("this").Select("#" + htmxMoreId).SwapOuterHTML().IgnoreTitle()
 	return exampleBox(
 		Ul(
 			listItem("Styling: utility styles on elements"),

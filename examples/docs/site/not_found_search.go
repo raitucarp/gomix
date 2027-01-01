@@ -10,7 +10,7 @@ func notFoundSearch(search *CommandModalComponent) IsComponent {
 		Span(Translation(SiteMessages.SearchTheDocumentation())).Element().Style(notFoundSearchLabelStyle...),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))).SizeSm().Element().Style(notFoundSearchKeysStyle...),
 	).Element()
-	trigger.AddAttributeBool("autofocus")
+	trigger.AutoFocus()
 	trigger.AddAttributeBool(notFoundSearchAttribute)
 	return trigger.Style(notFoundSearchStyle...)
 }

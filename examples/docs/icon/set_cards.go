@@ -29,7 +29,7 @@ func setCard(entry IconSetPage) IsComponent {
 		picture := sample.Icon().Element()
 		picture.AddAttribute("width", sampleIconSize)
 		picture.AddAttribute("height", sampleIconSize)
-		picture.AddAttribute("aria-hidden", "true")
+		picture.AriaHidden(true)
 		strip.Children(picture)
 	}
 	facts := Div(

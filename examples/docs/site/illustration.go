@@ -2,7 +2,6 @@ package site
 
 import (
 	"slices"
-	"strconv"
 )
 
 // illustration shows one picture of a sprite sheet: a 16:9 frame holding the
@@ -30,11 +29,11 @@ func sheetImage(name string, tile illustrationTile, styles ...ApplyProp) *HtmlEl
 	sheet := Img().
 		Src("/" + illustrationsFolder + "/" + name + ".webp").
 		Alt("").
-		Loading(LoadingLazy).
+		LoadingLazy().
+		DecodingAsync().
+		Width(illustrationSheetWidth).
+		Height(illustrationSheetHeight).
 		Element()
-	sheet.AddAttribute("decoding", "async")
-	sheet.AddAttribute("width", strconv.Itoa(illustrationSheetWidth))
-	sheet.AddAttribute("height", strconv.Itoa(illustrationSheetHeight))
 	return sheet.Style(append(append([]ApplyProp{}, illustrationSheetStyle...), append(styles,
 		WBy(Percent(float64(100*illustrations.Columns))),
 		LeftBy(Percent(float64(-100*tile.Column))),

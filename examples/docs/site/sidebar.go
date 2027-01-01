@@ -53,7 +53,7 @@ func pageLinks(pages []DocumentationPage, currentPath LocationPath) *HtmlElement
 		}
 		Router(link).CurrentPage()
 		if label != page.Title {
-			link.AddAttribute("title", page.Title)
+			link.Title(page.Title)
 		}
 		if page.Path() == currentPath {
 			link.AriaCurrentPage()
