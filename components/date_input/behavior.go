@@ -13,6 +13,10 @@ const (
 	hiddenInputBinding behavior.ScriptBinding = "hiddenInput"
 )
 
+// emptyMessage is what an empty segment announces, said by the script
+// once the user empties a segment.
+const emptyMessage behavior.ScriptMessage = "empty"
+
 // engineOptions is the options object gomixDateInput takes.
 type engineOptions struct {
 	Value        string            `json:"value,omitempty"`

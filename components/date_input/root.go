@@ -4,6 +4,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"strconv"
 	"time"
 )
@@ -11,16 +12,22 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element        *element.HtmlElement
-	label          *element.HtmlElement
-	field          *element.HtmlElement
-	name           string
-	identifier     string
-	value          string
-	min            string
-	max            string
-	order          Order
-	separator      string
+	element    *element.HtmlElement
+	label      *element.HtmlElement
+	labelText  string
+	field      *element.HtmlElement
+	name       string
+	identifier string
+	value      string
+	min        string
+	max        string
+	// order and separator are those the app chose, or empty to take the
+	// page's language's.
+	order     Order
+	separator string
+	// language is the language a page renders the input in, once its
+	// localizer runs; until then the input reads in English.
+	language       i18n.Language
 	segmented      bool
 	submitted      bool
 	accessibleName string
@@ -38,8 +45,6 @@ func Root(name string) *RootComponent {
 		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
-		order:      MonthDayYear,
-		separator:  "/",
 		submitted:  true,
 	}
 	recipe.Part(input.element, ui.RootPart)
@@ -67,6 +72,7 @@ func (input *RootComponent) update() {
 		input.element.AddAttributeBool("data-invalid")
 	}
 	input.element.AddAttribute("data-mode", map[bool]string{true: "segmented", false: "native"}[input.segmented])
+	input.followLanguage()
 }
 
 // native renders the browser's date input.
@@ -106,9 +112,14 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
 		values = map[string]string{"year": strconv.Itoa(parsed.Year()), "month": strconv.Itoa(int(parsed.Month())), "day": strconv.Itoa(parsed.Day())}
 	}
-	for index, name := range input.order.segments() {
+	written := input.writtenDate()
+	placeholders := map[string]string{}
+	for name, phrase := range segmentPlaceholders {
+		placeholders[name] = phrase.In(input.shownLanguage())
+	}
+	for index, name := range written.order.segments() {
 		if index > 0 {
-			separator := element.Span(element.Text(input.separator)).Element()
+			separator := element.Span(element.Text(written.separator)).Element()
 			recipe.Part(separator, partSeparator)
 			separator.Aria("hidden", "true")
 			control.Children(separator)
@@ -128,7 +139,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		} else {
 			segment.AriaTranslation("valuetext", messages.Messages.Empty())
 			segment.AddAttributeBool("data-placeholder-shown")
-			segment.Children(element.Text(segmentPlaceholders[name]))
+			segment.Children(element.Text(placeholders[name]))
 		}
 		if !input.disabled {
 			segment.TabIndex(0)
@@ -148,7 +159,8 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	hiddenInputBinding.Bind(hidden)
 	control.Children(hidden)
 	rootBinding.Bind(input.element)
-	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: segmentPlaceholders})
+	emptyMessage.Attach(input.element, messages.Messages.Templates().Empty())
+	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: placeholders})
 	return control
 }
 

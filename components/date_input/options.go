@@ -15,6 +15,7 @@ func (input *RootComponent) Label(text string) *RootComponent {
 	if input.label != nil {
 		input.element.GetNode().RemoveChild(input.label.GetNode())
 	}
+	input.labelText = text
 	input.label = element.Label(element.Text(text)).Element()
 	recipe.Part(input.label, partLabel)
 	input.label.Id(input.identifier + "-label")
@@ -27,7 +28,9 @@ func (input *RootComponent) Label(text string) *RootComponent {
 }
 
 // Segmented shows day, month and year segments instead of the browser's
-// date input, in Order MonthDayYear unless set.
+// date input, in the order the page's language writes a date unless Order
+// sets one: month first in American English, day first in British
+// English, Indonesian or Spanish, year first in Japanese or Chinese.
 func (input *RootComponent) Segmented() *RootComponent {
 	input.segmented = true
 	if input.label != nil {
@@ -43,7 +46,8 @@ func (input *RootComponent) Order(order Order) *RootComponent {
 	return input.Segmented()
 }
 
-// Separator sets the text between segments; "/" when not set.
+// Separator sets the text between segments; the one the page's language
+// writes between a date's numbers when not set, such as "/" or ".".
 func (input *RootComponent) Separator(text string) *RootComponent {
 	input.separator = text
 	input.update()
