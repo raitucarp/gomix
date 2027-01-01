@@ -1,7 +1,7 @@
 github.com/coder/websocket v1.8.17 h1:nA5x7JVYEZI8GU0EG97skw9fhLA7pmsODOSM8En1JdU=
 github.com/coder/websocket v1.8.17/go.mod h1:slZlZ2RCpBuY7SoXP2ua+STdhFHqyi8S9HbNrP06H18=
-github.com/raitucarp/gomix/addons/alpinejs v0.3.0 h1:+QMjXIT+vWwlnCQWZWZUDIiJw20SiOZjPWxX0V/aoZw=
-github.com/raitucarp/gomix/addons/alpinejs v0.3.0/go.mod h1:p/feY3QS3LPc4po2uWMfnMr+gXfYjos3vKJCx8AriZM=
+github.com/raitucarp/gomix/addons/alpinejs v0.3.1 h1:i3r8ami374+ZZmV3VMRhv+yWHkTCGfCtQk6fp0HrJfQ=
+github.com/raitucarp/gomix/addons/alpinejs v0.3.1/go.mod h1:WSrJvm+Y220kI0ih1EnIIJpg4l0i1eqlOBayst2BecA=
 github.com/raitucarp/gomix/addons/google-fonts v0.0.0-20251016084232-d0e88ae6cb53 h1:ujt+qKJBgVEwykp6R1yaAS5JXCPE+P5T+zpaugteGbo=
 github.com/raitucarp/gomix/addons/google-fonts v0.0.0-20251016084232-d0e88ae6cb53/go.mod h1:zRtohR3xWRjvF/uwvYfwA0gm8GaUOA4ieoskMCZC5Lo=
 github.com/raitucarp/gomix/icons v0.1.2 h1:4Yh5ZNgNyUQVqYf4eyrGYNTxeKAWdMaLJxVdstB8/4A=
