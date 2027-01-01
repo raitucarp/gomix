@@ -1,0 +1,12 @@
+// Server carries an app's requests to what answers them.
+type Server interface {
+	Handle(method Method, pattern LocationPath, handler http.Handler)
+	Otherwise(handler http.Handler) // the pages
+	http.Handler
+}
+
+App(
+	ServeWith(myRouterServer()), // StandardServer() unless you say
+	Web(...),
+	RestAPI(...),
+)

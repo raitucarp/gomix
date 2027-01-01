@@ -1,0 +1,6 @@
+{
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "A book needs a title.",
+  "errors": [{ "field": "title", "detail": "is empty" }]
+}

@@ -1,0 +1,20 @@
+type NewBook struct {
+	Title string   `json:"title" form:"title"`
+	Tags  []string `json:"tags" form:"tag"`
+}
+
+// Validate runs once the body is read, before the handler.
+func (book NewBook) Validate() error {
+	if strings.TrimSpace(book.Title) == "" {
+		return Unprocessable("A book needs a title.").Field("title", "is empty")
+	}
+	return nil
+}
+
+func addBook(request Request[ShelfAddress, NewBook]) (*Response[Book], error) {
+	book, err := shelf.Add(request.Body.Title, request.Body.Tags)
+	if err != nil {
+		return nil, err
+	}
+	return Created(book).Location(BookRoute.Href(BookAddress{ID: book.ID})), nil
+}

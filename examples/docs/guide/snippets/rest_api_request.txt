@@ -1,0 +1,8 @@
+func removeBook(request Request[BookAddress, Nothing]) (*Response[Nothing], error) {
+	token := request.Header(HeaderAuthorization)
+	if !staff.Allows(request.Context(), token) {
+		return nil, Forbidden("Only staff may remove books.")
+	}
+	shelf.Remove(request.Address.ID)
+	return NoContent(), nil
+}

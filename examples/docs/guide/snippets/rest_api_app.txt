@@ -1,0 +1,25 @@
+type BookAddress struct {
+	ID int `route:"id"`
+}
+
+type ShelfAddress struct {
+	Limit int `query:"limit"`
+}
+
+var (
+	ShelfRoute = NewRoute[ShelfAddress]("/api/books")
+	BookRoute  = NewRoute[BookAddress]("/api/books/{id}")
+)
+
+func main() {
+	App(
+		Name("Bookshop"),
+		Web(PageAt("/", PageComponent(home))),
+		RestAPI(
+			Get(ShelfRoute, listBooks),
+			Post(ShelfRoute, addBook),
+			Get(BookRoute, showBook),
+			Delete(BookRoute, removeBook),
+		),
+	)
+}
