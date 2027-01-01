@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "icons"
-	name        = "Simple Icons"
+	svgPath = "icons"
+	name    = "Simple Icons"
 )
 
 type simpleIcon struct {

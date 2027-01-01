@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "svg"
-	name        = "IconPark"
+	svgPath = "svg"
+	name    = "IconPark"
 )
 
 type iconPark struct {

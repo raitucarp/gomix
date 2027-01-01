@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "svgs"
-	name        = "Line Icons"
+	svgPath = "svgs"
+	name    = "Line Icons"
 )
 
 type lineIcon struct {

@@ -11,9 +11,9 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath = "icons"
-	name    = "FluentUI System Icons"
-	filledIcons = "filled"
+	svgPath      = "icons"
+	name         = "FluentUI System Icons"
+	filledIcons  = "filled"
 	regularIcons = "regular"
 )
 

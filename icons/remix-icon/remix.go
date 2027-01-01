@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "icons"
-	name        = "Remix Icon"
+	svgPath = "icons"
+	name    = "Remix Icon"
 )
 
 type remixIcon struct {
