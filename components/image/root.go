@@ -5,7 +5,6 @@ import (
 	"github.com/raitucarp/gomix/components/internal/glyph"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
-	"strconv"
 )
 
 // RootComponent is an image: a frame holding the picture and, optionally,
@@ -23,8 +22,7 @@ type RootComponent struct {
 func Root(source string, alternative string) *RootComponent {
 	frame := element.Span().Element()
 	recipe.Part(frame, ui.RootPart)
-	picture := element.Img().Src(source).Alt(alternative).LoadingLazy().Element()
-	picture.AddAttribute("decoding", "async")
+	picture := element.Img().Src(source).Alt(alternative).LoadingLazy().DecodingAsync().Element()
 	recipe.Part(picture, partPicture)
 	frame.Children(picture)
 	return &RootComponent{element: frame, picture: picture}
@@ -51,26 +49,31 @@ func (image *RootComponent) Shape(shape Shape) *RootComponent {
 // Eager loads the picture with the page and gives it a high fetch
 // priority: use it for a picture in view when the page opens.
 func (image *RootComponent) Eager() *RootComponent {
-	image.picture.AddAttribute("loading", string(element.LoadingEager))
-	image.picture.AddAttribute("fetchpriority", "high")
+	element.ImgFrom(image.picture).LoadingEager().FetchPriorityHigh()
 	return image
 }
 
 // Dimensions gives the picture's own width and height in pixels, so the
 // page keeps its space while it loads.
 func (image *RootComponent) Dimensions(width int, height int) *RootComponent {
-	image.picture.AddAttribute("width", strconv.Itoa(width))
-	image.picture.AddAttribute("height", strconv.Itoa(height))
+	element.ImgFrom(image.picture).Width(width).Height(height)
 	return image
 }
 
-// Sources offers the same picture at several resolutions, as an img
-// srcset ("harbour-640.jpg 640w, harbour-1280.jpg 1280w"); sizes tells
-// the browser how wide the image is shown ("(width >= 48rem) 50vw, 100vw").
-func (image *RootComponent) Sources(set string, sizes string) *RootComponent {
-	image.picture.AddAttribute("srcset", set)
-	if sizes != "" {
-		image.picture.AddAttribute("sizes", sizes)
+// Sources offers the same picture at several widths or pixel densities,
+// and sizes tells the browser how wide it shows, so it fetches the
+// smallest that fills it:
+//
+//	Sources(
+//		element.Sources().Width("/harbour-640.jpg", 640).Width("/harbour-1280.jpg", 1280),
+//		element.Sizes().When(element.Media().MinimumWidth(value.Rem(48)), value.ViewportWidth(50)).Otherwise(value.ViewportWidth(100)),
+//	)
+//
+// A set of densities needs no sizes: give element.Sizes().
+func (image *RootComponent) Sources(set element.SourceSet, sizes element.SourceSizes) *RootComponent {
+	picture := element.ImgFrom(image.picture).SrcSet(set)
+	if sizes.String() != "" {
+		picture.Sizes(sizes)
 	}
 	return image
 }

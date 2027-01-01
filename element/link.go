@@ -143,15 +143,15 @@ func (l *link) FetchPriority(priority FetchPriority) *link {
 
 // ImageSizes sets the sizes of the image a preload fetches, as for an
 // img's sizes.
-func (l *link) ImageSizes(sizes string) *link {
-	l.el.AddAttribute("imagesizes", sizes)
+func (l *link) ImageSizes(sizes SourceSizes) *link {
+	l.el.AddAttribute("imagesizes", sizes.String())
 	return l
 }
 
 // ImageSrcSet sets the candidates of the image a preload fetches, as for
 // an img's srcset.
-func (l *link) ImageSrcSet(candidates string) *link {
-	l.el.AddAttribute("imagesrcset", candidates)
+func (l *link) ImageSrcSet(set SourceSet) *link {
+	l.el.AddAttribute("imagesrcset", set.String())
 	return l
 }
 

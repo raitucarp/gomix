@@ -2,7 +2,6 @@ package element
 
 import (
 	"strconv"
-	"strings"
 
 	"golang.org/x/net/html"
 )
@@ -18,8 +17,10 @@ func (s *source) Media(query MediaQuery) *source {
 	return s
 }
 
-func (s *source) Sizes(size ...string) *source {
-	s.el.AddAttribute("sizes", strings.Join(size, ", "))
+// Sizes says how wide the source's image shows, so the browser can pick
+// from SrcSet.
+func (s *source) Sizes(sizes SourceSizes) *source {
+	s.el.AddAttribute("sizes", sizes.String())
 	return s
 }
 
@@ -28,8 +29,9 @@ func (s *source) Src(url string) *source {
 	return s
 }
 
-func (s *source) SrcSet(sources ...string) *source {
-	s.el.AddAttribute("srcset", strings.Join(sources, ","))
+// SrcSet offers the source's image at several widths or pixel densities.
+func (s *source) SrcSet(set SourceSet) *source {
+	s.el.AddAttribute("srcset", set.String())
 	return s
 }
 
