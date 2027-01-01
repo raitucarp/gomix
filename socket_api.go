@@ -92,6 +92,7 @@ func socketHandler[Address, In, Out any](app *Application, route *Route[Address]
 			context:    opened,
 			cancel:     cancel,
 			received:   make(chan receivedMessage[In]),
+			readDone:   make(chan struct{}),
 			outbox:     make(chan *publishedMessage[Out], socketOutbox),
 			rendering:  app.socketRendering(),
 		}

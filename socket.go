@@ -31,9 +31,10 @@ type Socket[Address, In, Out any] struct {
 	received   chan receivedMessage[In]
 	outbox     chan *publishedMessage[Out]
 	rendering  socketRendering
-	// failure is why the connection failed, if it did, set before the
-	// context ends.
-	failure error
+	// failure is why the connection failed, if it did, set before read
+	// ends and readDone is closed.
+	failure  error
+	readDone chan struct{}
 
 	mutex   sync.Mutex
 	leaving []func()
@@ -69,6 +70,7 @@ func (socket *Socket[Address, In, Out]) Receive() iter.Seq2[In, error] {
 		for {
 			select {
 			case <-socket.context.Done():
+				<-socket.readDone
 				if socket.failure != nil {
 					var nothing In
 					yield(nothing, socket.failure)
@@ -171,14 +173,17 @@ func (socket *Socket[Address, In, Out]) Request() *http.Request {
 
 // read reads the browser's messages for Receive until the connection
 // ends, and then ends the socket's context, keeping why it failed for
-// Receive, if it did. It reads whether or not the handler receives, since
-// pings are answered as messages are read.
+// Receive, if it did: anything but the browser closing it cleanly or the
+// server closing it, whichever ended the context first. It reads whether
+// or not the handler receives, since pings are answered as messages are
+// read.
 func (socket *Socket[Address, In, Out]) read() {
+	defer close(socket.readDone)
 	defer socket.cancel()
 	for {
 		_, data, err := socket.connection.Read(socket.context)
 		if err != nil {
-			if !closedCleanly(err) && socket.context.Err() == nil && !socket.closed.Load() {
+			if !closedCleanly(err) && !socket.closed.Load() {
 				socket.failure = err
 			}
 			return
