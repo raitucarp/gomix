@@ -1,8 +1,15 @@
 package field
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a field: a control with its label and texts.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	labels     []*LabelComponent
 	helpers    []*HelperTextComponent
 	errors     []*ErrorTextComponent
@@ -22,9 +29,9 @@ type state struct {
 // Root renders a field around its children: a Label, the control, and any
 // HelperText and ErrorText, in the order given. The control is the first
 // native control or widget-role element among the other children.
-func Root(children ...IsComponent) *RootComponent {
-	field := &RootComponent{element: Div().Element()}
-	recipe.Part(field.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	field := &RootComponent{element: element.Div().Element()}
+	recipe.Part(field.element, ui.RootPart)
 	for _, child := range children {
 		// Some components build a new element on every call, so ask once.
 		element := child.Element()
@@ -88,13 +95,13 @@ func (field *RootComponent) ReadOnly() *RootComponent {
 
 // Orientation puts the label above the control (vertical, the default) or
 // beside it (horizontal).
-func (field *RootComponent) Orientation(orientation Orientation) *RootComponent {
-	recipe.Set(field.element, KeyOrientation, string(orientation))
+func (field *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
+	recipe.Set(field.element, ui.KeyOrientation, string(orientation))
 	return field
 }
 
 // Element returns the field's element.
-func (field *RootComponent) Element() *HtmlElement { return field.element }
+func (field *RootComponent) Element() *element.HtmlElement { return field.element }
 
 // Component returns the field for utility styles.
-func (field *RootComponent) Component() *Comp { return &Comp{El: field.element} }
+func (field *RootComponent) Component() *components.Comp { return &components.Comp{El: field.element} }

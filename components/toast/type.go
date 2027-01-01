@@ -1,5 +1,11 @@
 package toast
 
+import (
+	"github.com/raitucarp/gomix/components/spinner"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // Type is what a toast reports. It sets the toast's glyph, its colour
 // and how urgently it is announced.
 type Type string
@@ -31,23 +37,23 @@ func (toastType Type) role() string {
 }
 
 // indicator draws the type's glyph, marked with the type.
-func (toastType Type) indicator() *HtmlElement {
-	var icon *HtmlElement
+func (toastType Type) indicator() *element.HtmlElement {
+	var icon *element.HtmlElement
 	switch toastType {
 	case TypeSuccess:
-		icon = RenderGlyph(GlyphSuccess)
+		icon = ui.RenderGlyph(ui.GlyphSuccess)
 	case TypeWarning:
-		icon = RenderGlyph(GlyphWarning)
+		icon = ui.RenderGlyph(ui.GlyphWarning)
 	case TypeError:
-		icon = RenderGlyph(GlyphError)
+		icon = ui.RenderGlyph(ui.GlyphError)
 	case TypeLoading:
-		icon = Spinner().Size(SpinnerSizeInherit).Element()
+		icon = spinner.Root().Size(spinner.SizeInherit).Element()
 		icon.RemoveAttribute("role")
 		icon.RemoveAttribute("aria-label")
 	default:
-		icon = RenderGlyph(GlyphInfo)
+		icon = ui.RenderGlyph(ui.GlyphInfo)
 	}
-	wrapper := Span(icon).Element()
+	wrapper := element.Span(icon).Element()
 	wrapper.AddAttribute(typeAttribute, string(toastType))
 	return wrapper
 }

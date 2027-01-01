@@ -6,6 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -14,7 +17,7 @@ var expectedCSS = []string{".gomix-action-bar__content", `[data-placement="botto
 
 func fileActions() *RootComponent {
 	return Root("file-actions",
-		Selection(SelectionCount(), Text(" selected")),
+		Selection(SelectionCount(), element.Text(" selected")),
 		Separator(),
 		CloseTrigger(),
 	).Selection("files")
@@ -42,7 +45,7 @@ func TestDefaultOpen(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := fileActions().Placement(PlacementBottomEnd).Palette(PaletteRed).Element().Render()
+	long := fileActions().Placement(PlacementBottomEnd).Palette(ui.PaletteRed).Element().Render()
 	short := fileActions().PlacementBottomEnd().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -66,7 +69,7 @@ func TestScriptDefinesAndRegistersTheBehaviour(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -81,7 +84,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range expectedCSS {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

@@ -1,14 +1,21 @@
 package form
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a form.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a form holding children.
-func Root(children ...IsComponent) *RootComponent {
-	element := Form().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.Form().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -42,12 +49,12 @@ func (form *RootComponent) NoValidate() *RootComponent {
 
 // Gap sets the room between the fields, in spacing units.
 func (form *RootComponent) Gap(units int) *RootComponent {
-	form.element.Style(Gap(units))
+	form.element.Style(styles.Gap(units))
 	return form
 }
 
 // Element returns the form element.
-func (form *RootComponent) Element() *HtmlElement { return form.element }
+func (form *RootComponent) Element() *element.HtmlElement { return form.element }
 
 // Component returns the form for utility styles.
-func (form *RootComponent) Component() *Comp { return &Comp{El: form.element} }
+func (form *RootComponent) Component() *components.Comp { return &components.Comp{El: form.element} }

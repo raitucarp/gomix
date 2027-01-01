@@ -1,26 +1,32 @@
 package link
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the link's default look: the palette's text colour, with an
 // underline set clear of the letters.
-var recipe = NewRecipe("link",
-	RecipeBase(
-		RootStyle(
-			TextColor(TokenPaletteInk), UnderlineOffset(3), CursorPointer(), RoundedXs(),
-			TransitionColors(),
-			FocusVisible(Outline(Literal("2px")), OutlineSolid(), OutlineColor(TokenPaletteHalo), OutlineOffset(Literal("2px"))),
-			StateCurrent(FontSemibold()),
+var recipe = ui.NewRecipe("link",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.TextColor(ui.TokenPaletteInk), styles.UnderlineOffset(3), styles.CursorPointer(), styles.RoundedXs(),
+			styles.TransitionColors(),
+			styles.FocusVisible(styles.Outline(value.Literal("2px")), styles.OutlineSolid(), styles.OutlineColor(ui.TokenPaletteHalo), styles.OutlineOffset(value.Literal("2px"))),
+			ui.StateCurrent(styles.FontSemibold()),
 		),
-		PartStyle(partExternalIndicator, InlineBlock(), Ms(1), AlignMiddle()),
+		ui.PartStyle(partExternalIndicator, styles.InlineBlock(), styles.Ms(1), styles.AlignMiddle()),
 		// OverflowHidden repairs SrOnly, which sets overflow to an invalid value.
-		PartStyle(partExternalHint, SrOnly(), OverflowHidden()),
+		ui.PartStyle(partExternalHint, styles.SrOnly(), styles.OverflowHidden()),
 	),
 
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(NoUnderline(), Hover(Underline())),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.NoUnderline(), styles.Hover(styles.Underline())),
 	),
-	RecipeVariant(KeyVariant, string(Underlined),
-		RootStyle(Underline(), DecorColorBy(TokenPaletteEdge), Hover(DecorColorBy(Literal("currentColor")))),
+	ui.RecipeVariant(ui.KeyVariant, string(Underlined),
+		ui.RootStyle(styles.Underline(), styles.DecorColorBy(ui.TokenPaletteEdge), styles.Hover(styles.DecorColorBy(value.Literal("currentColor")))),
 	),
 
-	RecipeDefault(KeyVariant, string(Plain)),
+	ui.RecipeDefault(ui.KeyVariant, string(Plain)),
 )

@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -12,15 +16,15 @@ import (
 func checkout() *RootComponent {
 	return Root(
 		List(
-			Item(Title(Text("Contact")), Description(Text("Email"))),
-			Item(Title(Text("Shipping"))),
-			Item(Title(Text("Payment"))),
+			Item(Title(element.Text("Contact")), Description(element.Text("Email"))),
+			Item(Title(element.Text("Shipping"))),
+			Item(Title(element.Text("Payment"))),
 		),
-		Content(0, Text("Your email.")),
-		Content(1, Text("Your address.")),
-		Content(2, Text("Your card.")),
-		CompletedContent(Text("Order placed.")),
-		Div(PrevTrigger(Text("Back")), NextTrigger(Text("Next"))),
+		Content(0, element.Text("Your email.")),
+		Content(1, element.Text("Your address.")),
+		Content(2, element.Text("Your card.")),
+		CompletedContent(element.Text("Order placed.")),
+		element.Div(PrevTrigger(element.Text("Back")), NextTrigger(element.Text("Next"))),
 	)
 }
 
@@ -81,7 +85,7 @@ func TestBehaviourAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := checkout().Variant(Subtle).Size(SizeLg).Palette(PaletteGreen).Element().Render()
+	long := checkout().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteGreen).Element().Render()
 	short := checkout().VariantSubtle().SizeLarge().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -97,17 +101,17 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, stepsData, stateBinding, triggerBinding, contentBinding, completedContentBinding, previousBinding, nextBinding); err != nil {
+	if err := behavior.CheckScript(scripts, stepsData, stateBinding, triggerBinding, contentBinding, completedContentBinding, previousBinding, nextBinding); err != nil {
 		t.Error(err)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixSteps") {
 		t.Errorf("bundle lacks gomixSteps: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -122,7 +126,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{"--gomix-steps-size:calc(var(--spacing) * 10)", "[data-complete]", "calc(var(--gomix-steps-size) / 2 - 1px)"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -130,7 +134,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	}
 }
 
-func hasAttribute(element *HtmlElement, key string) bool {
+func hasAttribute(element *element.HtmlElement, key string) bool {
 	for _, attribute := range element.GetNode().Attr {
 		if attribute.Key == key {
 			return true

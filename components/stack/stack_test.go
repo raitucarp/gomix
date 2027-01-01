@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func steps() *RootComponent {
-	return Root(Text("Placed"), Text("Shipped"), Text("Delivered"))
+	return Root(element.Text("Placed"), element.Text("Shipped"), element.Text("Delivered"))
 }
 
 func TestStackIsAColumnByDefault(t *testing.T) {
@@ -68,8 +70,8 @@ func TestGapIsAUtilityStyle(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"flex-direction:column", ".gomix-stack__separator", "border-inline-start-width"} {

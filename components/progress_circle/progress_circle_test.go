@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestCircleIsALabelledProgressbarWithARing(t *testing.T) {
-	html := Root(ValueText(), Label(Text("Uploading"))).Value(70).Element().Render()
+	html := Root(ValueText(), Label(element.Text("Uploading"))).Value(70).Element().Render()
 	for _, want := range []string{`role="progressbar"`, `aria-valuenow="70"`, `aria-valuemin="0"`, `aria-valuemax="100"`, `aria-labelledby="gomix-progress-circle-`,
 		"<svg", `viewBox="0 0 100 100"`, "<circle", `pathLength="100"`, `stroke-dasharray="70 100"`, ">70%<"} {
 		if !strings.Contains(html, want) {
@@ -35,7 +38,7 @@ func TestValueIsClampedAndRounded(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Value(5).Size(SizeXl).Palette(PalettePink).Element().Render()
+	long := Root().Value(5).Size(SizeXl).Palette(ui.PalettePink).Element().Render()
 	short := Root().Value(5).SizeExtraLarge().PalettePink().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -43,7 +46,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	if !strings.Contains(all, "stroke-width") || !strings.Contains(all, "animation:var(--animate-spin)") {
 		t.Errorf("recipe lacks ring widths or spin:\n%s", all)
 	}

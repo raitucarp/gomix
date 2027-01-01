@@ -5,6 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -12,7 +15,7 @@ import (
 var expectedCSS = []string{".gomix-toggle-tip__content", `[data-size="lg"]`}
 
 func storageTip() *RootComponent {
-	return Root("storage-tip", Trigger(), Content(Text("Storage is shared by all your devices.")))
+	return Root("storage-tip", Trigger(), Content(element.Text("Storage is shared by all your devices.")))
 }
 
 func TestButtonTogglesTheTipPopover(t *testing.T) {
@@ -29,7 +32,7 @@ func TestButtonTogglesTheTipPopover(t *testing.T) {
 }
 
 func TestTriggerWithChildrenKeepsThem(t *testing.T) {
-	html := Root("tip", Trigger(Text("Why?")).Label("Why is this needed?"), Content(Text("Because."))).Element().Render()
+	html := Root("tip", Trigger(element.Text("Why?")).Label("Why is this needed?"), Content(element.Text("Because."))).Element().Render()
 	if strings.Contains(html, "data-glyph") || !strings.Contains(html, `aria-label="Why is this needed?"`) {
 		t.Errorf("custom trigger not kept:\n%s", html)
 	}
@@ -43,7 +46,7 @@ func TestShowArrowAddsOnePopoverArrow(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := storageTip().Size(SizeLg).Placement(PlacementRight).Palette(PaletteBlue).Element().Render()
+	long := storageTip().Size(SizeLg).Placement(ui.PlacementRight).Palette(ui.PaletteBlue).Element().Render()
 	short := storageTip().SizeLarge().PlacementRight().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -57,7 +60,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -72,7 +75,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range expectedCSS {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

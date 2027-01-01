@@ -3,6 +3,12 @@ package tour
 import (
 	"strconv"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 )
 
@@ -10,31 +16,31 @@ import (
 type StepComponent struct {
 	target      string
 	placement   Placement
-	element     *HtmlElement
+	element     *element.HtmlElement
 	title       *TitleComponent
 	description *DescriptionComponent
-	control     *HtmlElement
+	control     *element.HtmlElement
 }
 
 // Step renders a step pointing at the element target selects, such as
 // "#search"; an empty target centres the step on the page. Its children
 // are usually a Title and a Description.
-func Step(target string, children ...IsComponent) *StepComponent {
-	element := Div().Element()
-	recipe.Part(element, partContent)
-	element.AddAttribute("popover", "manual")
-	element.Role("dialog")
-	element.AddAttribute("tabindex", "-1")
-	contentBinding.Bind(element)
+func Step(target string, children ...components.IsComponent) *StepComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, partContent)
+	theElement.AddAttribute("popover", "manual")
+	theElement.Role("dialog")
+	theElement.AddAttribute("tabindex", "-1")
+	contentBinding.Bind(theElement)
 
-	closeButton := Button(GlyphRender(GlyphClose)).Element()
+	closeButton := element.Button(glyph.Render(ui.GlyphClose)).Element()
 	recipe.Part(closeButton, partCloseTrigger)
 	closeButton.AddAttribute("type", "button")
-	closeButton.AriaTranslation("label", Messages.SkipTour())
+	closeButton.AriaTranslation("label", messages.Messages.SkipTour())
 	closeBinding.Bind(closeButton)
-	element.Children(closeButton)
+	theElement.Children(closeButton)
 
-	step := &StepComponent{target: target, placement: PlacementBottom, element: element}
+	step := &StepComponent{target: target, placement: PlacementBottom, element: theElement}
 	for _, child := range children {
 		switch part := child.(type) {
 		case *TitleComponent:
@@ -42,7 +48,7 @@ func Step(target string, children ...IsComponent) *StepComponent {
 		case *DescriptionComponent:
 			step.description = part
 		}
-		element.Children(child.Element())
+		theElement.Children(child.Element())
 	}
 	return step
 }
@@ -52,28 +58,28 @@ func Step(target string, children ...IsComponent) *StepComponent {
 // last.
 func (step *StepComponent) number(index int, count int) {
 	step.element.AddAttribute("data-index", strconv.Itoa(index))
-	progress := Span(Translation(Messages.StepOf(index+1, count))).Element()
+	progress := element.Span(element.Translation(messages.Messages.StepOf(index+1, count))).Element()
 	recipe.Part(progress, partProgressText)
 
-	actions := Div().Element()
+	actions := element.Div().Element()
 	recipe.Part(actions, partActions)
 	if index > 0 {
-		actions.Children(newAction(Messages.Back(), previousBinding, "secondary"))
+		actions.Children(newAction(messages.Messages.Back(), previousBinding, "secondary"))
 	}
 	if index < count-1 {
-		actions.Children(newAction(Messages.Next(), nextBinding, "primary"))
+		actions.Children(newAction(messages.Messages.Next(), nextBinding, "primary"))
 	} else {
-		actions.Children(newAction(Messages.Finish(), nextBinding, "primary"))
+		actions.Children(newAction(messages.Messages.Finish(), nextBinding, "primary"))
 	}
-	step.control = Div(progress, actions).Element()
+	step.control = element.Div(progress, actions).Element()
 	recipe.Part(step.control, partControl)
 	step.element.Children(step.control)
 }
 
 // newAction renders a step button; importance is "primary" or
 // "secondary".
-func newAction(label i18n.Phrase, binding ScriptBinding, importance string) *HtmlElement {
-	element := Button(Translation(label)).Element()
+func newAction(label i18n.Phrase, binding behavior.ScriptBinding, importance string) *element.HtmlElement {
+	element := element.Button(element.Translation(label)).Element()
 	recipe.Part(element, partActionTrigger)
 	element.AddAttribute("type", "button")
 	element.AddAttribute("data-importance", importance)
@@ -102,4 +108,4 @@ func (step *StepComponent) Placement(placement Placement) *StepComponent {
 }
 
 // Element returns the step's element.
-func (step *StepComponent) Element() *HtmlElement { return step.element }
+func (step *StepComponent) Element() *element.HtmlElement { return step.element }

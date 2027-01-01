@@ -1,7 +1,10 @@
 package floating_panel
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"io/fs"
 	"regexp"
@@ -16,13 +19,13 @@ var expectedCSS = []string{".gomix-floating-panel__resize-trigger", `[data-axis=
 
 func notes() *RootComponent {
 	return Root("notes",
-		Trigger(Text("Notes")),
+		Trigger(element.Text("Notes")),
 		Content(
 			Header(
-				Title(Text("Notes")),
+				Title(element.Text("Notes")),
 				Control(StageTrigger(StageMinimized), StageTrigger(StageMaximized), StageTrigger(StageDefault), CloseTrigger()),
 			),
-			Body(Text("Write here.")),
+			Body(element.Text("Write here.")),
 		),
 	)
 }
@@ -72,7 +75,7 @@ func TestOptionsReachTheBehaviour(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := notes().Size(SizeSm).Palette(PaletteOrange).Element().RenderIn(i18n.English)
+	long := notes().Size(SizeSm).Palette(ui.PaletteOrange).Element().RenderIn(i18n.English)
 	short := notes().SizeSmall().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -96,7 +99,7 @@ func TestScriptDefinesAndRegistersTheBehaviour(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -111,7 +114,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range expectedCSS {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

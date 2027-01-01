@@ -1,14 +1,19 @@
 package fieldset
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // LegendComponent is the caption of a fieldset.
 type LegendComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Legend renders the fieldset's caption, which names the group for
 // assistive technology.
-func Legend(children ...IsComponent) *LegendComponent {
-	element := Div().Element()
+func Legend(children ...components.IsComponent) *LegendComponent {
+	element := element.Div().Element()
 	element.ChangeTagName("legend")
 	recipe.Part(element, partLegend)
 	for _, child := range children {
@@ -18,4 +23,4 @@ func Legend(children ...IsComponent) *LegendComponent {
 }
 
 // Element returns the legend's element.
-func (legend *LegendComponent) Element() *HtmlElement { return legend.element }
+func (legend *LegendComponent) Element() *element.HtmlElement { return legend.element }

@@ -1,8 +1,10 @@
 package drawer
 
+import "github.com/raitucarp/gomix/element"
+
 // BackdropComponent dims the page behind the open drawer.
 type BackdropComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // DrawerBackdrop dims the page behind the drawer; it is the Backdrop
@@ -11,7 +13,7 @@ type BackdropComponent struct {
 // ::backdrop, so pass it to Root next to the content. Without it the page
 // stays visible behind the drawer.
 func DrawerBackdrop() *BackdropComponent {
-	element := Span().Element()
+	element := element.Span().Element()
 	recipe.Part(element, partBackdrop)
 	element.Hidden()
 	return &BackdropComponent{element: element}
@@ -19,4 +21,4 @@ func DrawerBackdrop() *BackdropComponent {
 
 // Element returns a hidden placeholder: Root draws the backdrop on the
 // dialog element instead.
-func (backdrop *BackdropComponent) Element() *HtmlElement { return backdrop.element }
+func (backdrop *BackdropComponent) Element() *element.HtmlElement { return backdrop.element }

@@ -1,26 +1,32 @@
 package native_select
 
-import "golang.org/x/net/html"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"golang.org/x/net/html"
+)
 
 // RootComponent is a native select with its indicator.
 type RootComponent struct {
-	element *HtmlElement
-	field   *HtmlElement
+	element *element.HtmlElement
+	field   *element.HtmlElement
 }
 
 // Root renders a select of the given options and option groups.
-func Root(options ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
-	field := Select().Element()
+func Root(options ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, ui.RootPart)
+	field := element.Select().Element()
 	recipe.Part(field, partField)
 	for _, option := range options {
 		field.Children(option.Element())
 	}
-	indicator := GlyphRender(GlyphChevronDown)
+	indicator := glyph.Render(ui.GlyphChevronDown)
 	recipe.Part(indicator, partIndicator)
-	element.Children(field, indicator)
-	return &RootComponent{element: element, field: field}
+	theElement.Children(field, indicator)
+	return &RootComponent{element: theElement, field: field}
 }
 
 // Name sets the name the chosen value is submitted under.
@@ -32,7 +38,7 @@ func (selection *RootComponent) Name(name string) *RootComponent {
 // Placeholder adds a first, empty choice showing text, selected until the
 // user picks another. With Required, the form refuses to submit it.
 func (selection *RootComponent) Placeholder(text string) *RootComponent {
-	placeholder := Div(Text(text)).Element()
+	placeholder := element.Div(element.Text(text)).Element()
 	placeholder.ChangeTagName("option")
 	placeholder.AddAttribute("value", "")
 	placeholder.AddAttributeBool("disabled")
@@ -105,24 +111,26 @@ func (selection *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the select's look.
 func (selection *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(selection.element, KeyVariant, string(variant))
+	recipe.Set(selection.element, ui.KeyVariant, string(variant))
 	return selection
 }
 
 // Size sets the select's height, padding and text size.
 func (selection *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(selection.element, KeySize, string(size))
+	recipe.Set(selection.element, ui.KeySize, string(size))
 	return selection
 }
 
 // Palette sets the colour of the focus ring.
-func (selection *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(selection.element, palette)
+func (selection *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(selection.element, palette)
 	return selection
 }
 
 // Element returns the select's wrapper element.
-func (selection *RootComponent) Element() *HtmlElement { return selection.element }
+func (selection *RootComponent) Element() *element.HtmlElement { return selection.element }
 
 // Component returns the select for utility styles.
-func (selection *RootComponent) Component() *Comp { return &Comp{El: selection.element} }
+func (selection *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: selection.element}
+}

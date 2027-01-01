@@ -1,10 +1,12 @@
 package table
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The table's boolean variant keys, and the value that turns each on.
 const (
-	keyStriped      VariantKey = "striped"
-	keyInteractive  VariantKey = "interactive"
-	keyStickyHeader VariantKey = "sticky-header"
-	keyColumnBorder VariantKey = "column-border"
-	on                         = "true"
+	keyStriped      ui.VariantKey = "striped"
+	keyInteractive  ui.VariantKey = "interactive"
+	keyStickyHeader ui.VariantKey = "sticky-header"
+	keyColumnBorder ui.VariantKey = "column-border"
+	on                            = "true"
 )

@@ -1,13 +1,18 @@
 package toast
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/button"
+	"github.com/raitucarp/gomix/components/close_button"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
 
 // RootComponent is a toast.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	options options
 }
 
@@ -15,8 +20,8 @@ type RootComponent struct {
 // five seconds. Rendered inside a Toaster, the toaster times it;
 // anywhere else it stays.
 func Root(title string) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
+	element := element.Div().Element()
+	recipe.Part(element, ui.RootPart)
 	element.Aria("atomic", "true")
 	toast := &RootComponent{
 		element: element,
@@ -89,39 +94,39 @@ func (toast *RootComponent) render() {
 // fill gives a toast its parts: an indicator holding the glyphs of
 // glyphTypes, the title and description, and the action and close
 // buttons the options ask for.
-func fill(element *HtmlElement, glyphTypes []Type, toastOptions options) {
-	indicator := Span().Element()
+func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions options) {
+	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
 	indicator.Aria("hidden", "true")
 	for _, glyphType := range glyphTypes {
 		indicator.Children(glyphType.indicator())
 	}
 
-	title := Div(Text(toastOptions.Title)).Element()
+	title := element.Div(element.Text(toastOptions.Title)).Element()
 	recipe.Part(title, partTitle)
-	content := Div(title).Element()
+	content := element.Div(title).Element()
 	recipe.Part(content, partContent)
 	if toastOptions.Description != "" {
-		description := Div(Text(toastOptions.Description)).Element()
+		description := element.Div(element.Text(toastOptions.Description)).Element()
 		recipe.Part(description, partDescription)
 		content.Children(description)
 	}
-	element.Children(indicator, content)
+	theElement.Children(indicator, content)
 
 	if toastOptions.Action != nil {
-		button := Button(Text(toastOptions.Action.Label)).Variant(ButtonOutline).Size(ButtonSizeXs).Element()
+		button := button.Root(element.Text(toastOptions.Action.Label)).Variant(button.Outline).Size(button.SizeXs).Element()
 		button.AddAttribute(actionAttribute, toastOptions.Action.Event)
-		element.Children(button)
+		theElement.Children(button)
 	}
 	if toastOptions.Closable {
-		button := CloseButton().Size(CloseButtonSizeXs).Element()
+		button := close_button.Root().Size(close_button.SizeXs).Element()
 		button.AddAttributeBool(closeAttribute)
-		element.Children(button)
+		theElement.Children(button)
 	}
 }
 
 // Element returns the toast's element.
-func (toast *RootComponent) Element() *HtmlElement { return toast.element }
+func (toast *RootComponent) Element() *element.HtmlElement { return toast.element }
 
 // Component returns the toast for utility styles.
-func (toast *RootComponent) Component() *Comp { return &Comp{El: toast.element} }
+func (toast *RootComponent) Component() *components.Comp { return &components.Comp{El: toast.element} }

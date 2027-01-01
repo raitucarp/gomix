@@ -5,6 +5,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -36,7 +41,7 @@ func TestTextareaHoldsTheValueAsText(t *testing.T) {
 }
 
 func TestTriggersAreLabelledButtonsHiddenUntilScripted(t *testing.T) {
-	markup := render(Root(Preview(), Input(), Control(EditTrigger(), SubmitTrigger(), CancelTrigger(Text("Discard")))))
+	markup := render(Root(Preview(), Input(), Control(EditTrigger(), SubmitTrigger(), CancelTrigger(element.Text("Discard")))))
 	for _, want := range []string{`aria-label="Edit"`, `data-glyph="pencil"`, `aria-label="Save"`, `data-glyph="check"`, ">Discard</button>", `x-bind="editTrigger"`, `x-bind="submitTrigger"`, `x-bind="cancelTrigger"`} {
 		if !strings.Contains(markup, want) {
 			t.Errorf("triggers lack %s:\n%s", want, markup)
@@ -55,7 +60,7 @@ func TestDisabledDisablesFieldAndTriggers(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Activation(ActivationDoubleClick).Submit(SubmitEnter).Size(SizeLg).Palette(PalettePurple))
+	long := render(Root().Activation(ActivationDoubleClick).Submit(SubmitEnter).Size(SizeLg).Palette(ui.PalettePurple))
 	short := render(Root().ActivationDoubleClick().SubmitEnter().SizeLarge().PalettePurple())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -68,13 +73,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, inlineEditData, previewBinding, fieldBinding, editTriggerBinding, submitTriggerBinding, cancelTriggerBinding); err != nil {
+	if err := behavior.CheckScript(scripts, inlineEditData, previewBinding, fieldBinding, editTriggerBinding, submitTriggerBinding, cancelTriggerBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{"field-sizing:content", ".gomix-inline-edit__input:is([hidden])", ".gomix-inline-edit__preview[data-placeholder-shown]"} {
@@ -86,7 +91,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

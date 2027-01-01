@@ -1,17 +1,24 @@
 package stack
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a stack.
 type RootComponent struct {
-	element    *HtmlElement
-	children   []*HtmlElement
-	separators []*HtmlElement
+	element    *element.HtmlElement
+	children   []*element.HtmlElement
+	separators []*element.HtmlElement
 	direction  Direction
 }
 
 // Root renders children in a column, with even space between them.
-func Root(children ...IsComponent) *RootComponent {
-	stack := &RootComponent{element: Div().Element(), direction: DirectionColumn}
-	recipe.Part(stack.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	stack := &RootComponent{element: element.Div().Element(), direction: DirectionColumn}
+	recipe.Part(stack.element, ui.RootPart)
 	for _, child := range children {
 		// Some components build a new element on every call, so ask once.
 		element := child.Element()
@@ -45,12 +52,12 @@ func (stack *RootComponent) Justify(justify Justify) *RootComponent {
 
 // Gap sets the space between children, in spacing units.
 func (stack *RootComponent) Gap(units int) *RootComponent {
-	stack.element.Style(Gap(units))
+	stack.element.Style(styles.Gap(units))
 	return stack
 }
 
 // Element returns the stack's element.
-func (stack *RootComponent) Element() *HtmlElement { return stack.element }
+func (stack *RootComponent) Element() *element.HtmlElement { return stack.element }
 
 // Component returns the stack for utility styles.
-func (stack *RootComponent) Component() *Comp { return &Comp{El: stack.element} }
+func (stack *RootComponent) Component() *components.Comp { return &components.Comp{El: stack.element} }

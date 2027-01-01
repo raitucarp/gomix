@@ -1,5 +1,7 @@
 package themescope
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // ColorScheme is the colour scheme a scope forces on its subtree.
 type ColorScheme string
 
@@ -11,7 +13,7 @@ const (
 )
 
 // keyColorScheme is the variant key ColorScheme sets.
-const keyColorScheme VariantKey = "color-scheme"
+const keyColorScheme ui.VariantKey = "color-scheme"
 
 // dark reports whether the scheme is dark.
 func (scheme ColorScheme) dark() bool { return scheme == ColorSchemeDark }

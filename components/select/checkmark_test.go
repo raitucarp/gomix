@@ -1,6 +1,7 @@
 package selectbox
 
 import (
+	"github.com/raitucarp/gomix/theme"
 	"strings"
 	"testing"
 )
@@ -9,7 +10,7 @@ import (
 // pseudo-element, such as "::checkmark".
 func pseudoElementRule(t *testing.T, pseudoElement string) string {
 	t.Helper()
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	start := strings.Index(all, pseudoElement+"{")
 	if start < 0 {
 		t.Fatalf("recipe CSS has no %s rule:\n%s", pseudoElement, all)

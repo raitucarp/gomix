@@ -1,8 +1,13 @@
 package toast
 
+import (
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ToasterComponent is the region of the page toasts appear in.
 type ToasterComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	options toasterOptions
 }
 
@@ -15,9 +20,9 @@ type toasterOptions struct {
 // page, holding toasts rendered by the server. A page needs one; toasts
 // from triggers and client code go to the first.
 func Toaster(toasts ...*RootComponent) *ToasterComponent {
-	element := Section().Element()
+	element := element.Section().Element()
 	recipe.Part(element, partGroup)
-	element.AriaTranslation("label", Messages.Notifications())
+	element.AriaTranslation("label", messages.Messages.Notifications())
 	element.Aria("live", "polite")
 	element.Aria("relevant", "additions text")
 	element.TabIndex(-1)
@@ -53,4 +58,4 @@ func (toaster *ToasterComponent) Label(text string) *ToasterComponent {
 }
 
 // Element returns the toaster's element.
-func (toaster *ToasterComponent) Element() *HtmlElement { return toaster.element }
+func (toaster *ToasterComponent) Element() *element.HtmlElement { return toaster.element }

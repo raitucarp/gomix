@@ -5,15 +5,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func sizes() *GroupComponent {
 	return Group(
-		Root(Text("Small")).Value("small"),
-		Root(Text("Medium")).Value("medium"),
-		Root(Text("Large")).Value("large").Disabled(),
+		Root(element.Text("Small")).Value("small"),
+		Root(element.Text("Medium")).Value("medium"),
+		Root(element.Text("Large")).Value("large").Disabled(),
 	)
 }
 
@@ -43,7 +47,7 @@ func TestNameAndDefaultValue(t *testing.T) {
 
 func TestGroupStates(t *testing.T) {
 	html := sizes().Required().ReadOnly().Invalid().Element().Render()
-	for _, want := range []string{"required", CheckableReadOnlyAttribute, `aria-readonly="true"`, `aria-invalid="true"`} {
+	for _, want := range []string{"required", behavior.CheckableReadOnlyAttribute, `aria-readonly="true"`, `aria-invalid="true"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
@@ -51,7 +55,7 @@ func TestGroupStates(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := sizes().Variant(Outline).Size(SizeLarge).Orientation(OrientationHorizontal).Element().Render()
+	long := sizes().Variant(Outline).Size(SizeLarge).Orientation(ui.OrientationHorizontal).Element().Render()
 	short := sizes().VariantOutline().SizeLg().OrientationHorizontal().Element().Render()
 	if long != short || !strings.Contains(short, `data-orientation="horizontal"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -71,7 +75,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

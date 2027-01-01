@@ -1,6 +1,8 @@
 package blockquote
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
 )
@@ -8,8 +10,8 @@ import (
 func quotation() *RootComponent {
 	return Root(
 		Icon(),
-		Content(Text("Simplicity is prerequisite for reliability.")).Cite("https://example.com/source"),
-		Caption(Text("Edsger W. Dijkstra")),
+		Content(element.Text("Simplicity is prerequisite for reliability.")).Cite("https://example.com/source"),
+		Caption(element.Text("Edsger W. Dijkstra")),
 	)
 }
 
@@ -23,7 +25,7 @@ func TestRendersAFigureWithABlockquoteAndACaption(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := quotation().Variant(Solid).Align(AlignCenter).Palette(PaletteTeal).Element().Render()
+	long := quotation().Variant(Solid).Align(AlignCenter).Palette(ui.PaletteTeal).Element().Render()
 	short := quotation().VariantSolid().AlignCenter().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -38,7 +40,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestCiteNamesTheSource(t *testing.T) {
-	html := Caption(Text("— "), Cite(Text("Go Proverbs"))).Element().Render()
+	html := Caption(element.Text("— "), Cite(element.Text("Go Proverbs"))).Element().Render()
 	for _, want := range []string{"<cite ", `data-part="cite"`, "Go Proverbs</cite>"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("caption lacks %s:\n%s", want, html)

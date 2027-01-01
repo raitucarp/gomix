@@ -1,9 +1,11 @@
 package meter
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The colours stylesheet.css paints the gauge's value in, by how good the
 // value is.
 const (
-	tokenOptimum    Token = "meter-optimum"
-	tokenSuboptimum Token = "meter-suboptimum"
-	tokenCritical   Token = "meter-critical"
+	tokenOptimum    ui.Token = "meter-optimum"
+	tokenSuboptimum ui.Token = "meter-suboptimum"
+	tokenCritical   ui.Token = "meter-critical"
 )

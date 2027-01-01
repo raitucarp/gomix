@@ -1,8 +1,10 @@
 package combobox
 
+import "github.com/raitucarp/gomix/components"
+
 // Entry is what a combobox lists: an Item or an ItemGroup.
 type Entry interface {
-	IsComponent
+	components.IsComponent
 	// items returns the options the entry holds.
 	items() []*ItemComponent
 }

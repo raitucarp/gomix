@@ -5,17 +5,20 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func share() *RootComponent {
 	return Root("share",
-		Trigger(Text("Share")),
+		Trigger(element.Text("Share")),
 		Content(
 			Arrow(),
-			Header(Title(Text("Share this page")), Description(Text("Anyone with the link can view it."))),
-			Body(Text("Link")),
+			Header(Title(element.Text("Share this page")), Description(element.Text("Anyone with the link can view it."))),
+			Body(element.Text("Link")),
 			CloseTrigger(),
 		),
 	)
@@ -45,7 +48,7 @@ func TestContentIsAnchoredToTheTrigger(t *testing.T) {
 }
 
 func TestPlacementReplacesThePreviousOne(t *testing.T) {
-	html := share().Placement(PlacementTopEnd).Element().Render()
+	html := share().Placement(ui.PlacementTopEnd).Element().Render()
 	if strings.Count(html, "position-area:") != 1 || !strings.Contains(html, "position-area:top span-left") {
 		t.Errorf("placement not replaced:\n%s", html)
 	}
@@ -55,7 +58,7 @@ func TestPlacementReplacesThePreviousOne(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := share().Size(SizeLg).Placement(PlacementRightStart).Palette(PaletteBlue).Element().Render()
+	long := share().Size(SizeLg).Placement(ui.PlacementRightStart).Palette(ui.PaletteBlue).Element().Render()
 	short := share().SizeLarge().PlacementRightStart().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -75,7 +78,7 @@ func TestManualPopoverIsNotLightDismissed(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -90,7 +93,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-popover__arrow", "rotate:45deg", "[data-placement^=top]", "@starting-style"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

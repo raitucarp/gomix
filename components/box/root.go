@@ -1,14 +1,21 @@
 package box
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a box.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a box around children.
-func Root(children ...IsComponent) *RootComponent {
-	box := &RootComponent{element: Div().Element()}
-	recipe.Part(box.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	box := &RootComponent{element: element.Div().Element()}
+	recipe.Part(box.element, ui.RootPart)
 	for _, child := range children {
 		box.element.Children(child.Element())
 	}
@@ -24,13 +31,13 @@ func (box *RootComponent) As(tag Tag) *RootComponent {
 
 // Style applies utility styles to the box, as in
 // Style(Px(4), Py(3), BgColor(TokenSurfaceTint)).
-func (box *RootComponent) Style(props ...ApplyProp) *RootComponent {
+func (box *RootComponent) Style(props ...styles.ApplyProp) *RootComponent {
 	box.element.Style(props...)
 	return box
 }
 
 // Element returns the box's element.
-func (box *RootComponent) Element() *HtmlElement { return box.element }
+func (box *RootComponent) Element() *element.HtmlElement { return box.element }
 
 // Component returns the box for utility styles.
-func (box *RootComponent) Component() *Comp { return &Comp{El: box.element} }
+func (box *RootComponent) Component() *components.Comp { return &components.Comp{El: box.element} }

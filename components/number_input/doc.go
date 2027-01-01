@@ -12,5 +12,4 @@
 //	NumberInput().Name("price").DefaultValue(19.5).Step(0.5).Currency("EUR")
 package number_input
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

@@ -1,6 +1,11 @@
 package qr_code
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // The defaults of a QR code.
 const (
@@ -10,8 +15,8 @@ const (
 
 // RootComponent is a QR code.
 type RootComponent struct {
-	element *HtmlElement
-	frame   *HtmlElement
+	element *element.HtmlElement
+	frame   *element.HtmlElement
 	text    string
 	level   ErrorCorrection
 	margin  int
@@ -24,14 +29,14 @@ type RootComponent struct {
 // any QR code, more than 2,331 bytes at medium error correction, leaves
 // the code empty and marks it data-invalid.
 func Root(text string) *RootComponent {
-	frame := Svg().Element()
+	frame := element.Svg().Element()
 	recipe.Part(frame, partFrame)
 	frame.Role("img")
 	frame.Aria("label", defaultLabel)
 	frame.AddAttribute("shape-rendering", "crispEdges")
 
-	element := Div(frame).Element()
-	recipe.Part(element, RootPart)
+	element := element.Div(frame).Element()
+	recipe.Part(element, ui.RootPart)
 	return &RootComponent{element: element, frame: frame, text: text, level: ErrorCorrectionMedium, margin: defaultMargin}
 }
 
@@ -53,14 +58,14 @@ func (code *RootComponent) Margin(modules int) *RootComponent {
 
 // Size sets how wide the code is drawn.
 func (code *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(code.element, KeySize, string(size))
+	recipe.Set(code.element, ui.KeySize, string(size))
 	return code
 }
 
 // Palette draws the dark modules in the palette's strongest colour. Keep
 // it dark, so scanners can still read the code.
-func (code *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(code.element, palette)
+func (code *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(code.element, palette)
 	recipe.Set(code.element, keyFill, fillPalette)
 	return code
 }
@@ -74,8 +79,8 @@ func (code *RootComponent) Label(text string) *RootComponent {
 
 // Overlay shows children, such as a logo, over the centre of the code.
 // It covers part of the code, so use ErrorCorrectionHigh with it.
-func (code *RootComponent) Overlay(children ...IsComponent) *RootComponent {
-	overlay := Div().Element()
+func (code *RootComponent) Overlay(children ...components.IsComponent) *RootComponent {
+	overlay := element.Div().Element()
 	recipe.Part(overlay, partOverlay)
 	overlay.AddAttribute("aria-hidden", "true")
 	for _, child := range children {
@@ -104,7 +109,7 @@ func (code *RootComponent) encode() *matrix {
 }
 
 // Element returns the code's element, drawn with the current options.
-func (code *RootComponent) Element() *HtmlElement {
+func (code *RootComponent) Element() *element.HtmlElement {
 	node := code.frame.GetNode()
 	for node.FirstChild != nil {
 		node.RemoveChild(node.FirstChild)
@@ -126,11 +131,11 @@ func (code *RootComponent) Element() *HtmlElement {
 }
 
 // Component returns the code for utility styles.
-func (code *RootComponent) Component() *Comp { return &Comp{El: code.Element()} }
+func (code *RootComponent) Component() *components.Comp { return &components.Comp{El: code.Element()} }
 
 // modulePath returns a path element that draws the dark modules of grid.
-func modulePath(grid *matrix, margin int) *HtmlElement {
-	path := Span().Element()
+func modulePath(grid *matrix, margin int) *element.HtmlElement {
+	path := element.Span().Element()
 	path.ChangeTagName("path")
 	path.AddAttribute("d", pathData(grid, margin))
 	return path

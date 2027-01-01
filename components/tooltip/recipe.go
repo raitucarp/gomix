@@ -1,25 +1,31 @@
 package tooltip
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the tooltip's default look. Apps can extend it.
-var recipe = NewRecipe("tooltip",
-	RecipeBase(
-		RootStyle(Contents()),
-		PartStyle(partTrigger,
-			InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(2), H(10), Px(4),
-			Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk),
-			TextSm(), FontMedium(), CursorPointer(), SelectNone(), WhitespaceNowrap(),
-			Hover(BgColor(TokenSurfaceSoft)),
-			FocusVisible(OutlineColor(TokenHalo)),
+var recipe = ui.NewRecipe("tooltip",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Contents()),
+		ui.PartStyle(partTrigger,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.Gap(2), styles.H(10), styles.Px(4),
+			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk),
+			styles.TextSm(), styles.FontMedium(), styles.CursorPointer(), styles.SelectNone(), styles.WhitespaceNowrap(),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceSoft)),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenHalo)),
 		),
-		PartStyle(partPositioner,
-			Border(Number(0)), CssP(2), BgTransparent(), OverflowVisible(), InsetAuto(),
-			TransitionOpacity(), Duration(100),
-			Starting(Open(Opacity(Number(0)))),
+		ui.PartStyle(partPositioner,
+			styles.Border(value.Number(0)), styles.P(2), styles.BgTransparent(), styles.OverflowVisible(), styles.InsetAuto(),
+			styles.TransitionOpacity(), styles.Duration(100),
+			styles.Starting(styles.Open(styles.Opacity(value.Number(0)))),
 		),
-		PartStyle(partContent,
-			Relative(), MaxWXs(), Px(2), Py(1), RoundedMd(), ShadowMd(),
-			BgColor(TokenSurfaceInverse), BorderColor(TokenSurfaceInverse), TextColor(TokenInkInverse),
-			TextXs(), FontMedium(),
+		ui.PartStyle(partContent,
+			styles.Relative(), styles.MaxWXs(), styles.Px(2), styles.Py(1), styles.RoundedMd(), styles.ShadowMd(),
+			styles.BgColor(ui.TokenSurfaceInverse), styles.BorderColor(ui.TokenSurfaceInverse), styles.TextColor(ui.TokenInkInverse),
+			styles.TextXs(), styles.FontMedium(),
 		),
 	),
 )

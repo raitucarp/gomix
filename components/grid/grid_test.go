@@ -4,15 +4,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
+	"github.com/raitucarp/gomix/value"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func layout() *RootComponent {
 	return Root(
-		Item(Text("Header")).ColumnSpanFull(),
-		Item(Text("Sidebar")),
-		Item(Text("Content")).ColumnSpan(2),
+		Item(element.Text("Header")).ColumnSpanFull(),
+		Item(element.Text("Sidebar")),
+		Item(element.Text("Content")).ColumnSpan(2),
 	)
 }
 
@@ -35,7 +38,7 @@ func TestTracksAndGapsAreUtilityStyles(t *testing.T) {
 			t.Errorf("style %q lacks %q", style, want)
 		}
 	}
-	if style := Root().TemplateColumns(Literal("200px 1fr")).Element().GetData("style-default"); style != "grid-template-columns:200px 1fr" {
+	if style := Root().TemplateColumns(value.Literal("200px 1fr")).Element().GetData("style-default"); style != "grid-template-columns:200px 1fr" {
 		t.Errorf("template columns: %q", style)
 	}
 }
@@ -66,8 +69,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{".gomix-grid{display:grid", "grid-auto-flow:column dense", "display:inline-grid"} {

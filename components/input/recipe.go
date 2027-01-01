@@ -1,67 +1,73 @@
 package input
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the input's default look. Apps can extend it.
-var recipe = NewRecipe("input", recipeOptions()...)
+var recipe = ui.NewRecipe("input", recipeOptions()...)
 
 // sizeStyles are the height, padding and text size of each size.
-var sizeStyles = map[Size][]ApplyProp{
-	SizeXs: {H(8), Px(2), TextXs()},
-	SizeSm: {H(9), Px(3), TextSm()},
-	SizeMd: {H(10), Px(3), TextSm()},
-	SizeLg: {H(11), Px(4), TextBase()},
-	SizeXl: {H(12), Px(4), TextLg()},
+var sizeStyles = map[Size][]styles.ApplyProp{
+	SizeXs: {styles.H(8), styles.Px(2), styles.TextXs()},
+	SizeSm: {styles.H(9), styles.Px(3), styles.TextSm()},
+	SizeMd: {styles.H(10), styles.Px(3), styles.TextSm()},
+	SizeLg: {styles.H(11), styles.Px(4), styles.TextBase()},
+	SizeXl: {styles.H(12), styles.Px(4), styles.TextLg()},
 }
 
 // addonTextSizes are the addon text sizes that match each input size.
-var addonTextSizes = map[Size]ApplyProp{
-	SizeXs: TextXs(), SizeSm: TextSm(), SizeMd: TextSm(), SizeLg: TextBase(), SizeXl: TextLg(),
+var addonTextSizes = map[Size]styles.ApplyProp{
+	SizeXs: styles.TextXs(), SizeSm: styles.TextSm(), SizeMd: styles.TextSm(), SizeLg: styles.TextBase(), SizeXl: styles.TextLg(),
 }
 
 // groupSelector selects an input group whose input has data-<key>=value.
-func groupSelector(key VariantKey, value string) ApplyProp {
-	return SelectorParam(".gomix-input__group:has(.gomix-input[data-" + string(key) + `="` + value + `"])`)
+func groupSelector(key ui.VariantKey, value string) styles.ApplyProp {
+	return styles.SelectorParam(".gomix-input__group:has(.gomix-input[data-" + string(key) + `="` + value + `"])`)
 }
 
 // addonWhen styles the addons of groups whose input has data-<key>=value,
 // so addons follow the look and size of their input.
-func addonWhen(key VariantKey, value string, props ...ApplyProp) PartProps {
-	return PartStyle(partAddon, In(append([]ApplyProp{groupSelector(key, value)}, props...)...))
+func addonWhen(key ui.VariantKey, value string, props ...styles.ApplyProp) ui.PartProps {
+	return ui.PartStyle(partAddon, styles.In(append([]styles.ApplyProp{groupSelector(key, value)}, props...)...))
 }
 
-func recipeOptions() []RecipeOption {
-	options := []RecipeOption{
-		RecipeBase(
-			RootStyle(
-				BoxBorder(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
-				TextColor(TokenInk), TransitionColors(),
-				Placeholder(TextColor(TokenInkFaint)),
-				CssData(SelectorParam("attached-start"), RoundedSNone()),
-				CssData(SelectorParam("attached-end"), RoundedENone()),
+func recipeOptions() []ui.RecipeOption {
+	options := []ui.RecipeOption{
+		ui.RecipeBase(
+			ui.RootStyle(
+				styles.BoxBorder(), styles.WFull(), styles.MinW(0), styles.Relative(), styles.AppearanceNone(), styles.RoundedMd(),
+				styles.TextColor(ui.TokenInk), styles.TransitionColors(),
+				styles.Placeholder(styles.TextColor(ui.TokenInkFaint)),
+				styles.Data(styles.SelectorParam("attached-start"), styles.RoundedSNone()),
+				styles.Data(styles.SelectorParam("attached-end"), styles.RoundedENone()),
 			),
-			PartStyle(partGroup, Flex(), ItemsStretch(), WFull(), Relative(), Z(0)),
-			PartStyle(partControl, Relative(), Flex(), ItemsCenter(), Grow(), MinW(0)),
-			PartStyle(partStartElement,
-				Absolute(), InsetY(0), Start(0), Z(2), Flex(), ItemsCenter(), JustifyCenter(),
+			ui.PartStyle(partGroup, styles.Flex(), styles.ItemsStretch(), styles.WFull(), styles.Relative(), styles.Z(0)),
+			ui.PartStyle(partControl, styles.Relative(), styles.Flex(), styles.ItemsCenter(), styles.Grow(), styles.MinW(0)),
+			ui.PartStyle(partStartElement,
+				styles.Absolute(), styles.InsetY(0), styles.Start(0), styles.Z(2), styles.Flex(), styles.ItemsCenter(), styles.JustifyCenter(),
 				// Clicks go through to the input, unless the element holds a
 				// button or a link.
-				W(10), TextColor(TokenInkSoft),
-				Is(SelectorParam(":not(:has(button, a))"), PointerEventsNone()),
+				styles.W(10), styles.TextColor(ui.TokenInkSoft),
+				styles.Is(styles.SelectorParam(":not(:has(button, a))"), styles.PointerEventsNone()),
 			),
-			PartStyle(partEndElement,
-				Absolute(), InsetY(0), End(0), Z(2), Flex(), ItemsCenter(), JustifyCenter(),
+			ui.PartStyle(partEndElement,
+				styles.Absolute(), styles.InsetY(0), styles.End(0), styles.Z(2), styles.Flex(), styles.ItemsCenter(), styles.JustifyCenter(),
 				// Clicks go through to the input, unless the element holds a
 				// button or a link.
-				W(10), TextColor(TokenInkSoft),
-				Is(SelectorParam(":not(:has(button, a))"), PointerEventsNone()),
+				styles.W(10), styles.TextColor(ui.TokenInkSoft),
+				styles.Is(styles.SelectorParam(":not(:has(button, a))"), styles.PointerEventsNone()),
 			),
-			PartStyle(partAddon,
-				Flex(), ItemsCenter(), FlexNone(), Px(3), RoundedMd(), WhitespaceNowrap(),
-				Border(), BorderColor(TokenEdge), BgColor(TokenSurfaceTint), TextColor(TokenInkSoft),
-				CssData(SelectorParam("side=start"), RoundedENone(), BorderE(Number(0))),
-				CssData(SelectorParam("side=end"), RoundedSNone(), BorderS(Number(0))),
+			ui.PartStyle(partAddon,
+				styles.Flex(), styles.ItemsCenter(), styles.FlexNone(), styles.Px(3), styles.RoundedMd(), styles.WhitespaceNowrap(),
+				styles.Border(), styles.BorderColor(ui.TokenEdge), styles.BgColor(ui.TokenSurfaceTint), styles.TextColor(ui.TokenInkSoft),
+				styles.Data(styles.SelectorParam("side=start"), styles.RoundedENone(), styles.BorderE(value.Number(0))),
+				styles.Data(styles.SelectorParam("side=end"), styles.RoundedSNone(), styles.BorderS(value.Number(0))),
 			),
-			addonWhen(KeyVariant, string(Subtle), BorderColor(TokenSurfaceStrong), BgColor(TokenSurfaceStrong)),
-			addonWhen(KeyVariant, string(Flushed), BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenEdge), RoundedNone(), BgTransparent()),
+			addonWhen(ui.KeyVariant, string(Subtle), styles.BorderColor(ui.TokenSurfaceStrong), styles.BgColor(ui.TokenSurfaceStrong)),
+			addonWhen(ui.KeyVariant, string(Flushed), styles.BorderT(value.Number(0)), styles.BorderX(value.Number(0)), styles.BorderB(), styles.BorderColor(ui.TokenEdge), styles.RoundedNone(), styles.BgTransparent()),
 		),
 	}
 
@@ -69,38 +75,38 @@ func recipeOptions() []RecipeOption {
 	// wins over a size's padding.
 	for _, size := range sizes {
 		options = append(options,
-			RecipeVariant(KeySize, string(size), RootStyle(sizeStyles[size]...)),
-			RecipeBase(addonWhen(KeySize, string(size), addonTextSizes[size])),
+			ui.RecipeVariant(ui.KeySize, string(size), ui.RootStyle(sizeStyles[size]...)),
+			ui.RecipeBase(addonWhen(ui.KeySize, string(size), addonTextSizes[size])),
 		)
 	}
 
 	return append(options,
-		RecipeVariant(KeyVariant, string(Outline),
-			RootStyle(Border(), BorderColor(TokenEdge), BgTransparent()),
+		ui.RecipeVariant(ui.KeyVariant, string(Outline),
+			ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenEdge), styles.BgTransparent()),
 		),
-		RecipeVariant(KeyVariant, string(Subtle),
-			RootStyle(Border(), BorderColor(TokenSurfaceTint), BgColor(TokenSurfaceTint)),
+		ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+			ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenSurfaceTint), styles.BgColor(ui.TokenSurfaceTint)),
 		),
-		RecipeVariant(KeyVariant, string(Flushed),
-			RootStyle(
-				BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenEdge), RoundedNone(), Px(0), BgTransparent(),
-				FocusVisible(OutlineNone(), BorderColor(TokenPaletteHalo)),
+		ui.RecipeVariant(ui.KeyVariant, string(Flushed),
+			ui.RootStyle(
+				styles.BorderT(value.Number(0)), styles.BorderX(value.Number(0)), styles.BorderB(), styles.BorderColor(ui.TokenEdge), styles.RoundedNone(), styles.Px(0), styles.BgTransparent(),
+				styles.FocusVisible(styles.OutlineNone(), styles.BorderColor(ui.TokenPaletteHalo)),
 			),
 		),
 
 		// States and room for start and end elements, applied after every
 		// variant so they win over the variants' borders and padding.
-		RecipeCompound(map[VariantKey]string{},
-			RootStyle(
-				FocusVisible(OutlineSolid(), OutlineWidth(1), OutlineColor(TokenPaletteHalo), BorderColor(TokenPaletteHalo), Z(1)),
-				StateInvalid(BorderColor(TokenEdgeError), FocusVisible(OutlineColor(TokenEdgeError))),
-				StateDisabled(Opacity(Number(0.5)), CursorNotAllowed()),
-				CssData(SelectorParam("start-element"), Ps(10)),
-				CssData(SelectorParam("end-element"), Pe(10)),
+		ui.RecipeCompound(map[ui.VariantKey]string{},
+			ui.RootStyle(
+				styles.FocusVisible(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(ui.TokenPaletteHalo), styles.BorderColor(ui.TokenPaletteHalo), styles.Z(1)),
+				ui.StateInvalid(styles.BorderColor(ui.TokenEdgeError), styles.FocusVisible(styles.OutlineColor(ui.TokenEdgeError))),
+				ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
+				styles.Data(styles.SelectorParam("start-element"), styles.Ps(10)),
+				styles.Data(styles.SelectorParam("end-element"), styles.Pe(10)),
 			),
 		),
 
-		RecipeDefault(KeyVariant, string(Outline)),
-		RecipeDefault(KeySize, string(SizeMd)),
+		ui.RecipeDefault(ui.KeyVariant, string(Outline)),
+		ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 	)
 }

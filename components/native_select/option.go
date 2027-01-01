@@ -1,13 +1,18 @@
 package native_select
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // OptionComponent is one choice of a select.
 type OptionComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Option renders a choice that submits value and shows its children.
-func Option(value string, children ...IsComponent) *OptionComponent {
-	element := Div().Element()
+func Option(value string, children ...components.IsComponent) *OptionComponent {
+	element := element.Div().Element()
 	element.ChangeTagName("option")
 	recipe.Part(element, partOption)
 	element.AddAttribute("value", value)
@@ -24,4 +29,4 @@ func (option *OptionComponent) Disabled() *OptionComponent {
 }
 
 // Element returns the option's element.
-func (option *OptionComponent) Element() *HtmlElement { return option.element }
+func (option *OptionComponent) Element() *element.HtmlElement { return option.element }

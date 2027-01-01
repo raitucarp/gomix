@@ -1,10 +1,16 @@
 package menu
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a menu: its button and its list of items.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	trigger    *TriggerComponent
 	content    *ContentComponent
@@ -13,9 +19,9 @@ type RootComponent struct {
 // Root renders a menu. identifier is the id of its list and must be
 // unique on the page. parts are the trigger and the content; the list
 // opens below the trigger, aligned to its start.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
-	menu := &RootComponent{element: Div().Element(), identifier: identifier}
-	recipe.Part(menu.element, RootPart)
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
+	menu := &RootComponent{element: element.Div().Element(), identifier: identifier}
+	recipe.Part(menu.element, ui.RootPart)
 	menu.element.AddAttribute("x-data", menuData)
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -33,12 +39,12 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 		menu.trigger.element.Aria("controls", identifier)
 	}
 	menu.labelGroups()
-	return menu.Placement(PlacementBottomStart)
+	return menu.Placement(ui.PlacementBottomStart)
 }
 
 // labelGroups names each item group by its label.
 func (menu *RootComponent) labelGroups() {
-	EachPart(menu.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(menu.element, recipe.Name(), func(part behavior.WiredPart) {
 		label := menu.identifier + "-group-" + strconv.Itoa(part.Index)
 		switch part.Name {
 		case partItemGroup:
@@ -51,7 +57,7 @@ func (menu *RootComponent) labelGroups() {
 
 // Placement sets where the list sits next to the trigger. It moves to the
 // opposite side when there is no room.
-func (menu *RootComponent) Placement(placement Placement) *RootComponent {
+func (menu *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	if menu.trigger != nil && menu.content != nil {
 		anchor(menu.trigger.element, menu.content.element, menu.identifier, placement)
 	}
@@ -60,24 +66,24 @@ func (menu *RootComponent) Placement(placement Placement) *RootComponent {
 
 // Variant sets how the focused item is marked.
 func (menu *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(menu.element, KeyVariant, string(variant))
+	recipe.Set(menu.element, ui.KeyVariant, string(variant))
 	return menu
 }
 
 // Size sets the menu's size.
 func (menu *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(menu.element, KeySize, string(size))
+	recipe.Set(menu.element, ui.KeySize, string(size))
 	return menu
 }
 
 // Palette sets the colours of the solid variant and the focus ring.
-func (menu *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(menu.element, palette)
+func (menu *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(menu.element, palette)
 	return menu
 }
 
 // Element returns the menu's element.
-func (menu *RootComponent) Element() *HtmlElement { return menu.element }
+func (menu *RootComponent) Element() *element.HtmlElement { return menu.element }
 
 // Component returns the menu for utility styles.
-func (menu *RootComponent) Component() *Comp { return &Comp{El: menu.element} }
+func (menu *RootComponent) Component() *components.Comp { return &components.Comp{El: menu.element} }

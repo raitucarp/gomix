@@ -1,10 +1,12 @@
 package flex
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The variant keys of a flex, each a data attribute on its root.
 const (
-	keyDirection VariantKey = "direction"
-	keyAlign     VariantKey = "align"
-	keyJustify   VariantKey = "justify"
-	keyWrap      VariantKey = "wrap"
-	keyInline    VariantKey = "inline"
+	keyDirection ui.VariantKey = "direction"
+	keyAlign     ui.VariantKey = "align"
+	keyJustify   ui.VariantKey = "justify"
+	keyWrap      ui.VariantKey = "wrap"
+	keyInline    ui.VariantKey = "inline"
 )

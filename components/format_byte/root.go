@@ -1,10 +1,15 @@
 package formatbyte
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a size written for a locale.
 type RootComponent struct {
-	element               *HtmlElement
+	element               *element.HtmlElement
 	value                 float64
 	locale                Locale
 	unit                  Unit
@@ -17,8 +22,8 @@ type RootComponent struct {
 // Root renders value, a count of bytes, as text in a data element whose
 // value attribute keeps the count.
 func Root(value float64) *RootComponent {
-	element := Data(Text("")).Element()
-	recipe.Part(element, RootPart)
+	element := element.Data(element.Text("")).Element()
+	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("value", strconv.FormatFloat(value, 'f', -1, 64))
 	return &RootComponent{
 		element: element, value: value, locale: English,
@@ -71,7 +76,7 @@ func (size *RootComponent) String() string {
 }
 
 // Element returns the size's element, its text formatted.
-func (size *RootComponent) Element() *HtmlElement {
+func (size *RootComponent) Element() *element.HtmlElement {
 	written := size.written()
 	size.element.GetNode().FirstChild.Data = written.text()
 	size.refresh.attach(size.element, size.locale, written)
@@ -79,4 +84,4 @@ func (size *RootComponent) Element() *HtmlElement {
 }
 
 // Component returns the size for utility styles.
-func (size *RootComponent) Component() *Comp { return &Comp{El: size.Element()} }
+func (size *RootComponent) Component() *components.Comp { return &components.Comp{El: size.Element()} }

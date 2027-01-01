@@ -1,75 +1,81 @@
 package menu
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the menu's default look. Apps can extend it.
 //
 // Each list's positioner is the popover element, with padding that keeps
 // the panel clear of its trigger; the content part inside it is the
 // panel.
-var recipe = NewRecipe("menu",
-	RecipeBase(
-		RootStyle(Contents()),
-		PartStyle(partTrigger,
-			InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(2), H(10), Px(4),
-			Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk),
-			TextSm(), FontMedium(), CursorPointer(), SelectNone(), WhitespaceNowrap(),
-			Hover(BgColor(TokenSurfaceSoft)),
-			FocusVisible(OutlineColor(TokenPaletteHalo)),
+var recipe = ui.NewRecipe("menu",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Contents()),
+		ui.PartStyle(partTrigger,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.Gap(2), styles.H(10), styles.Px(4),
+			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk),
+			styles.TextSm(), styles.FontMedium(), styles.CursorPointer(), styles.SelectNone(), styles.WhitespaceNowrap(),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceSoft)),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
-		PartStyle(partPositioner,
-			Border(Number(0)), CssP(1), BgTransparent(), TextColor(TokenInk), OverflowVisible(), InsetAuto(),
-			TransitionOpacity(), Duration(100),
-			Starting(Open(Opacity(Number(0)))),
+		ui.PartStyle(partPositioner,
+			styles.Border(value.Number(0)), styles.P(1), styles.BgTransparent(), styles.TextColor(ui.TokenInk), styles.OverflowVisible(), styles.InsetAuto(),
+			styles.TransitionOpacity(), styles.Duration(100),
+			styles.Starting(styles.Open(styles.Opacity(value.Number(0)))),
 		),
-		PartStyle(partContent,
-			Flex(), FlexCol(), MinW(40), CssP(1),
-			BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge), RoundedMd(), ShadowLg(),
+		ui.PartStyle(partContent,
+			styles.Flex(), styles.FlexCol(), styles.MinW(40), styles.P(1),
+			styles.BgColor(ui.TokenSurfaceCard), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.ShadowLg(),
 		),
-		PartStyle(partItem, itemLook()...),
-		PartStyle(partTriggerItem, itemLook()...),
-		PartStyle(partItem,
-			CssData(SelectorParam("danger"), TextColor(TokenInkError), Focus(BgColor(TokenSurfaceError), TextColor(TokenInkError))),
+		ui.PartStyle(partItem, itemLook()...),
+		ui.PartStyle(partTriggerItem, itemLook()...),
+		ui.PartStyle(partItem,
+			styles.Data(styles.SelectorParam("danger"), styles.TextColor(ui.TokenInkError), styles.Focus(styles.BgColor(ui.TokenSurfaceError), styles.TextColor(ui.TokenInkError))),
 		),
-		PartStyle(partItemCommand, MsAuto(), Ps(4), TextXs(), TextColor(TokenInkSoft), TrackingWide()),
-		PartStyle(partItemIndicator,
-			InlineFlex(), ItemsCenter(), JustifyCenter(), W(4), H(4), FlexNone(), Invisible(),
-			In(SelectorParam("[data-scope=menu][aria-checked=true]"), Visible()),
+		ui.PartStyle(partItemCommand, styles.MsAuto(), styles.Ps(4), styles.TextXs(), styles.TextColor(ui.TokenInkSoft), styles.TrackingWide()),
+		ui.PartStyle(partItemIndicator,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.W(4), styles.H(4), styles.FlexNone(), styles.Invisible(),
+			styles.In(styles.SelectorParam("[data-scope=menu][aria-checked=true]"), styles.Visible()),
 		),
-		PartStyle(partTriggerItem, Open(BgColor(TokenSurfaceTint))),
-		PartStyle(partItemGroup, Flex(), FlexCol()),
-		PartStyle(partRadioItemGroup, Flex(), FlexCol()),
-		PartStyle(partItemGroupLabel, Px(2), Py(2), TextXs(), FontSemibold(), TextColor(TokenInkSoft)),
-		PartStyle(partSeparator, H(0), My(1), Border(Number(0)), BorderT(), BorderColor(TokenEdgeFaint)),
-		PartStyle(partSubmenu, Contents()),
+		ui.PartStyle(partTriggerItem, styles.Open(styles.BgColor(ui.TokenSurfaceTint))),
+		ui.PartStyle(partItemGroup, styles.Flex(), styles.FlexCol()),
+		ui.PartStyle(partRadioItemGroup, styles.Flex(), styles.FlexCol()),
+		ui.PartStyle(partItemGroupLabel, styles.Px(2), styles.Py(2), styles.TextXs(), styles.FontSemibold(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partSeparator, styles.H(0), styles.My(1), styles.Border(value.Number(0)), styles.BorderT(), styles.BorderColor(ui.TokenEdgeFaint)),
+		ui.PartStyle(partSubmenu, styles.Contents()),
 	),
 
-	RecipeVariant(KeyVariant, string(Subtle),
-		PartStyle(partItem, Focus(BgColor(TokenSurfaceTint))),
-		PartStyle(partTriggerItem, Focus(BgColor(TokenSurfaceTint))),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.PartStyle(partItem, styles.Focus(styles.BgColor(ui.TokenSurfaceTint))),
+		ui.PartStyle(partTriggerItem, styles.Focus(styles.BgColor(ui.TokenSurfaceTint))),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		PartStyle(partItem, Focus(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill))),
-		PartStyle(partTriggerItem, Focus(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill))),
-	),
-
-	RecipeVariant(KeySize, string(SizeSm),
-		PartStyle(partItem, MinH(7), Py(1), TextXs()),
-		PartStyle(partTriggerItem, MinH(7), Py(1), TextXs()),
-	),
-	RecipeVariant(KeySize, string(SizeMd),
-		PartStyle(partItem, MinH(8), Py(2), TextSm()),
-		PartStyle(partTriggerItem, MinH(8), Py(2), TextSm()),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.PartStyle(partItem, styles.Focus(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill))),
+		ui.PartStyle(partTriggerItem, styles.Focus(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill))),
 	),
 
-	RecipeDefault(KeyVariant, string(Subtle)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm),
+		ui.PartStyle(partItem, styles.MinH(7), styles.Py(1), styles.TextXs()),
+		ui.PartStyle(partTriggerItem, styles.MinH(7), styles.Py(1), styles.TextXs()),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd),
+		ui.PartStyle(partItem, styles.MinH(8), styles.Py(2), styles.TextSm()),
+		ui.PartStyle(partTriggerItem, styles.MinH(8), styles.Py(2), styles.TextSm()),
+	),
+
+	ui.RecipeDefault(ui.KeyVariant, string(Subtle)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )
 
 // itemLook is how every kind of item looks.
-func itemLook() []ApplyProp {
-	return []ApplyProp{
-		Flex(), ItemsCenter(), Gap(2), WFull(), Px(2), RoundedSm(),
-		Border(Number(0)), BgTransparent(), TextColor(TokenInk), TextStart(), NoUnderline(),
-		CursorPointer(), SelectNone(), OutlineNone(),
-		StateDisabled(Opacity(Number(0.5)), CursorNotAllowed()),
+func itemLook() []styles.ApplyProp {
+	return []styles.ApplyProp{
+		styles.Flex(), styles.ItemsCenter(), styles.Gap(2), styles.WFull(), styles.Px(2), styles.RoundedSm(),
+		styles.Border(value.Number(0)), styles.BgTransparent(), styles.TextColor(ui.TokenInk), styles.TextStart(), styles.NoUnderline(),
+		styles.CursorPointer(), styles.SelectNone(), styles.OutlineNone(),
+		ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
 	}
 }

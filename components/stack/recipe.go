@@ -1,43 +1,49 @@
 package stack
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the stack's default look. Apps can extend it.
-var recipe = NewRecipe("stack",
-	RecipeBase(
-		RootStyle(Flex(), Gap(2)),
-		PartStyle(partSeparator,
-			M(0), Border(Number(0)), BorderSolid(), BorderColor(TokenEdge), SelfStretch(),
+var recipe = ui.NewRecipe("stack",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.Gap(2)),
+		ui.PartStyle(partSeparator,
+			styles.M(0), styles.Border(value.Number(0)), styles.BorderSolid(), styles.BorderColor(ui.TokenEdge), styles.SelfStretch(),
 		),
 	),
 
-	RecipeVariant(keyDirection, string(DirectionColumn),
-		RootStyle(FlexCol()),
-		PartStyle(partSeparator, BorderT()),
+	ui.RecipeVariant(keyDirection, string(DirectionColumn),
+		ui.RootStyle(styles.FlexCol()),
+		ui.PartStyle(partSeparator, styles.BorderT()),
 	),
-	RecipeVariant(keyDirection, string(DirectionRow),
-		RootStyle(FlexRow()),
-		PartStyle(partSeparator, BorderS()),
+	ui.RecipeVariant(keyDirection, string(DirectionRow),
+		ui.RootStyle(styles.FlexRow()),
+		ui.PartStyle(partSeparator, styles.BorderS()),
 	),
-	RecipeVariant(keyDirection, string(DirectionColumnReverse),
-		RootStyle(FlexColReverse()),
-		PartStyle(partSeparator, BorderT()),
+	ui.RecipeVariant(keyDirection, string(DirectionColumnReverse),
+		ui.RootStyle(styles.FlexColReverse()),
+		ui.PartStyle(partSeparator, styles.BorderT()),
 	),
-	RecipeVariant(keyDirection, string(DirectionRowReverse),
-		RootStyle(FlexRowReverse()),
-		PartStyle(partSeparator, BorderS()),
+	ui.RecipeVariant(keyDirection, string(DirectionRowReverse),
+		ui.RootStyle(styles.FlexRowReverse()),
+		ui.PartStyle(partSeparator, styles.BorderS()),
 	),
 
-	RecipeVariant(keyAlign, string(AlignStart), RootStyle(ItemsStart())),
-	RecipeVariant(keyAlign, string(AlignCenter), RootStyle(ItemsCenter())),
-	RecipeVariant(keyAlign, string(AlignEnd), RootStyle(ItemsEnd())),
-	RecipeVariant(keyAlign, string(AlignStretch), RootStyle(ItemsStretch())),
-	RecipeVariant(keyAlign, string(AlignBaseline), RootStyle(ItemsBaseline())),
+	ui.RecipeVariant(keyAlign, string(AlignStart), ui.RootStyle(styles.ItemsStart())),
+	ui.RecipeVariant(keyAlign, string(AlignCenter), ui.RootStyle(styles.ItemsCenter())),
+	ui.RecipeVariant(keyAlign, string(AlignEnd), ui.RootStyle(styles.ItemsEnd())),
+	ui.RecipeVariant(keyAlign, string(AlignStretch), ui.RootStyle(styles.ItemsStretch())),
+	ui.RecipeVariant(keyAlign, string(AlignBaseline), ui.RootStyle(styles.ItemsBaseline())),
 
-	RecipeVariant(keyJustify, string(Start), RootStyle(JustifyStart())),
-	RecipeVariant(keyJustify, string(Center), RootStyle(JustifyCenter())),
-	RecipeVariant(keyJustify, string(End), RootStyle(JustifyEnd())),
-	RecipeVariant(keyJustify, string(Between), RootStyle(JustifyBetween())),
-	RecipeVariant(keyJustify, string(Around), RootStyle(JustifyAround())),
-	RecipeVariant(keyJustify, string(Evenly), RootStyle(JustifyEvenly())),
+	ui.RecipeVariant(keyJustify, string(Start), ui.RootStyle(styles.JustifyStart())),
+	ui.RecipeVariant(keyJustify, string(Center), ui.RootStyle(styles.JustifyCenter())),
+	ui.RecipeVariant(keyJustify, string(End), ui.RootStyle(styles.JustifyEnd())),
+	ui.RecipeVariant(keyJustify, string(Between), ui.RootStyle(styles.JustifyBetween())),
+	ui.RecipeVariant(keyJustify, string(Around), ui.RootStyle(styles.JustifyAround())),
+	ui.RecipeVariant(keyJustify, string(Evenly), ui.RootStyle(styles.JustifyEvenly())),
 
-	RecipeDefault(keyDirection, string(DirectionColumn)),
+	ui.RecipeDefault(keyDirection, string(DirectionColumn)),
 )

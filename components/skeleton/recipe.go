@@ -1,38 +1,44 @@
 package skeleton
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the skeleton's default look. Apps can extend it.
-var recipe = NewRecipe("skeleton",
-	RecipeBase(
-		RootStyle(CssData(SelectorParam("loading"),
-			RoundedSm(), TextTransparent(), PointerEventsNone(), SelectNone(), BgColor(TokenSurfaceStrong),
-			DirectChildren(Invisible()),
+var recipe = ui.NewRecipe("skeleton",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Data(styles.SelectorParam("loading"),
+			styles.RoundedSm(), styles.TextTransparent(), styles.PointerEventsNone(), styles.SelectNone(), styles.BgColor(ui.TokenSurfaceStrong),
+			styles.DirectChildren(styles.Invisible()),
 		)),
-		PartStyle(partCircle, FlexNone(), Rounded(Literal("9999px")), BgColor(TokenSurfaceStrong)),
-		PartStyle(partText, Flex(), FlexCol(), Gap(2), WFull()),
-		PartStyle(partLine, H(4), WFull(), RoundedSm(), BgColor(TokenSurfaceStrong), Last(WBy(Percent(80)))),
+		ui.PartStyle(partCircle, styles.FlexNone(), styles.Rounded(value.Literal("9999px")), styles.BgColor(ui.TokenSurfaceStrong)),
+		ui.PartStyle(partText, styles.Flex(), styles.FlexCol(), styles.Gap(2), styles.WFull()),
+		ui.PartStyle(partLine, styles.H(4), styles.WFull(), styles.RoundedSm(), styles.BgColor(ui.TokenSurfaceStrong), styles.Last(styles.WBy(value.Percent(80)))),
 	),
 
-	RecipeVariant(KeyVariant, string(Pulse), placeholders(AnimatePulse())...),
-	RecipeVariant(KeyVariant, string(Shine)),
-	RecipeVariant(KeyVariant, string(Still), placeholders(AnimateNone())...),
+	ui.RecipeVariant(ui.KeyVariant, string(Pulse), placeholders(styles.AnimatePulse())...),
+	ui.RecipeVariant(ui.KeyVariant, string(Shine)),
+	ui.RecipeVariant(ui.KeyVariant, string(Still), placeholders(styles.AnimateNone())...),
 
-	RecipeVariant(KeySize, string(SizeXs), PartStyle(partCircle, W(6), H(6))),
-	RecipeVariant(KeySize, string(SizeSm), PartStyle(partCircle, W(8), H(8))),
-	RecipeVariant(KeySize, string(SizeMd), PartStyle(partCircle, W(10), H(10))),
-	RecipeVariant(KeySize, string(SizeLg), PartStyle(partCircle, W(12), H(12))),
-	RecipeVariant(KeySize, string(SizeXl), PartStyle(partCircle, W(16), H(16))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.PartStyle(partCircle, styles.W(6), styles.H(6))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.PartStyle(partCircle, styles.W(8), styles.H(8))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.PartStyle(partCircle, styles.W(10), styles.H(10))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.PartStyle(partCircle, styles.W(12), styles.H(12))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.PartStyle(partCircle, styles.W(16), styles.H(16))),
 
-	RecipeDefault(KeyVariant, string(Pulse)),
+	ui.RecipeDefault(ui.KeyVariant, string(Pulse)),
 
-	RecipeStylesheet(stylesheet),
+	ui.RecipeStylesheet(stylesheet),
 )
 
 // placeholders styles every loading placeholder: a box still loading, a
 // circle and each line of text.
-func placeholders(props ...ApplyProp) []PartProps {
-	return []PartProps{
-		RootStyle(CssData(append([]ApplyProp{SelectorParam("loading")}, props...)...)),
-		PartStyle(partCircle, props...),
-		PartStyle(partLine, props...),
+func placeholders(props ...styles.ApplyProp) []ui.PartProps {
+	return []ui.PartProps{
+		ui.RootStyle(styles.Data(append([]styles.ApplyProp{styles.SelectorParam("loading")}, props...)...)),
+		ui.PartStyle(partCircle, props...),
+		ui.PartStyle(partLine, props...),
 	}
 }

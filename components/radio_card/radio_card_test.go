@@ -5,14 +5,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func plans() *GroupComponent {
 	return Group(
-		Root(Label(Text("Monthly")), Description(Text("$12 a month"))).Value("monthly"),
-		Root(Label(Text("Yearly")), Addon(Text("Two months free"))).Value("yearly"),
+		Root(Label(element.Text("Monthly")), Description(element.Text("$12 a month"))).Value("monthly"),
+		Root(Label(element.Text("Yearly")), Addon(element.Text("Two months free"))).Value("yearly"),
 	)
 }
 
@@ -35,7 +39,7 @@ func TestNameDefaultValueAndHideIndicator(t *testing.T) {
 
 func TestGroupStates(t *testing.T) {
 	html := plans().Required().Disabled().ReadOnly().Invalid().Element().Render()
-	for _, want := range []string{"required", "disabled", CheckableReadOnlyAttribute, `aria-invalid="true"`, `aria-readonly="true"`} {
+	for _, want := range []string{"required", "disabled", behavior.CheckableReadOnlyAttribute, `aria-invalid="true"`, `aria-readonly="true"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
@@ -43,7 +47,7 @@ func TestGroupStates(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := plans().Variant(Solid).Size(SizeLarge).Orientation(OrientationVertical).Element().Render()
+	long := plans().Variant(Solid).Size(SizeLarge).Orientation(ui.OrientationVertical).Element().Render()
 	short := plans().VariantSolid().SizeLg().OrientationVertical().Element().Render()
 	if long != short || !strings.Contains(short, `data-variant="solid"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -63,7 +67,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

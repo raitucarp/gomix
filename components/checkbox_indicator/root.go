@@ -1,19 +1,26 @@
 package checkbox_indicator
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a checkbox indicator.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders an unchecked checkbox indicator.
 func Root() *RootComponent {
-	check := GlyphRender(GlyphCheck)
+	check := glyph.Render(ui.GlyphCheck)
 	recipe.Part(check, partCheck)
-	indeterminate := GlyphRender(GlyphMinus)
+	indeterminate := glyph.Render(ui.GlyphMinus)
 	recipe.Part(indeterminate, partIndeterminate)
 
-	element := Span(check, indeterminate).Element()
-	recipe.Part(element, RootPart)
+	element := element.Span(check, indeterminate).Element()
+	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("data-state", stateUnchecked)
 	element.Aria("hidden", "true")
 	return &RootComponent{element: element}
@@ -47,24 +54,26 @@ func (indicator *RootComponent) Filled() *RootComponent {
 
 // Variant sets the checkbox indicator's look.
 func (indicator *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(indicator.element, KeyVariant, string(variant))
+	recipe.Set(indicator.element, ui.KeyVariant, string(variant))
 	return indicator
 }
 
 // Size sets the checkbox indicator's size.
 func (indicator *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(indicator.element, KeySize, string(size))
+	recipe.Set(indicator.element, ui.KeySize, string(size))
 	return indicator
 }
 
 // Palette sets the colours of a checked checkbox indicator.
-func (indicator *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(indicator.element, palette)
+func (indicator *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(indicator.element, palette)
 	return indicator
 }
 
 // Element returns the checkbox indicator's element.
-func (indicator *RootComponent) Element() *HtmlElement { return indicator.element }
+func (indicator *RootComponent) Element() *element.HtmlElement { return indicator.element }
 
 // Component returns the checkbox indicator for utility styles.
-func (indicator *RootComponent) Component() *Comp { return &Comp{El: indicator.element} }
+func (indicator *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: indicator.element}
+}

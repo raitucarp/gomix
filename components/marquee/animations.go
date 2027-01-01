@@ -1,6 +1,9 @@
 package marquee
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // animations holds the marquee's keyframes and the rules that run them.
 //
@@ -8,5 +11,5 @@ import "embed"
 var animations embed.FS
 
 func init() {
-	RegisterAnimations("marquee", animations)
+	behavior.RegisterAnimations("marquee", animations)
 }

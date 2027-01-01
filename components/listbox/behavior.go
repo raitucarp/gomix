@@ -1,14 +1,16 @@
 package listbox
 
+import "github.com/raitucarp/gomix/components/internal/behavior"
+
 // listboxData is the option engine every list component builds on,
 // defined in scripts/gomixListbox.js.
-const listboxData ScriptData = "gomixListbox"
+const listboxData behavior.ScriptData = "gomixListbox"
 
 // The bind objects gomixListbox defines for the parts.
 const (
-	listBinding         ScriptBinding = "list"
-	optionBinding       ScriptBinding = "option"
-	hiddenInputsBinding ScriptBinding = "hiddenInputs"
+	listBinding         behavior.ScriptBinding = "list"
+	optionBinding       behavior.ScriptBinding = "option"
+	hiddenInputsBinding behavior.ScriptBinding = "hiddenInputs"
 )
 
 // engineOptions is the options object gomixListbox takes.

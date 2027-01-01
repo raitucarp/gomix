@@ -1,30 +1,36 @@
 package hover_card
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the hover card's default look. Apps can extend it.
-var recipe = NewRecipe("hover-card",
-	RecipeBase(
-		RootStyle(Contents()),
-		PartStyle(partTrigger,
-			TextColor(TokenPaletteInk), FontMedium(), Underline(), UnderlineOffset(4),
-			Hover(TextColor(TokenPaletteSurfaceStrong)),
-			FocusVisible(OutlineColor(TokenPaletteHalo)),
+var recipe = ui.NewRecipe("hover-card",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Contents()),
+		ui.PartStyle(partTrigger,
+			styles.TextColor(ui.TokenPaletteInk), styles.FontMedium(), styles.Underline(), styles.UnderlineOffset(4),
+			styles.Hover(styles.TextColor(ui.TokenPaletteSurfaceStrong)),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
-		PartStyle(partPositioner,
-			Border(Number(0)), CssP(2), BgTransparent(), TextColor(TokenInk), OverflowVisible(), InsetAuto(),
-			TransitionOpacity(), Duration(150),
-			Starting(Open(Opacity(Number(0)))),
+		ui.PartStyle(partPositioner,
+			styles.Border(value.Number(0)), styles.P(2), styles.BgTransparent(), styles.TextColor(ui.TokenInk), styles.OverflowVisible(), styles.InsetAuto(),
+			styles.TransitionOpacity(), styles.Duration(150),
+			styles.Starting(styles.Open(styles.Opacity(value.Number(0)))),
 		),
-		PartStyle(partContent,
-			Relative(), Flex(), FlexCol(), Gap(3), CssP(4),
-			BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge), RoundedLg(), ShadowLg(),
-			TextSm(), TextColor(TokenInk),
+		ui.PartStyle(partContent,
+			styles.Relative(), styles.Flex(), styles.FlexCol(), styles.Gap(3), styles.P(4),
+			styles.BgColor(ui.TokenSurfaceCard), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedLg(), styles.ShadowLg(),
+			styles.TextSm(), styles.TextColor(ui.TokenInk),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeXs), PartStyle(partContent, W(48))),
-	RecipeVariant(KeySize, string(SizeSm), PartStyle(partContent, W(64))),
-	RecipeVariant(KeySize, string(SizeMd), PartStyle(partContent, W(80))),
-	RecipeVariant(KeySize, string(SizeLg), PartStyle(partContent, W(96))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.PartStyle(partContent, styles.W(48))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.PartStyle(partContent, styles.W(64))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.PartStyle(partContent, styles.W(80))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.PartStyle(partContent, styles.W(96))),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

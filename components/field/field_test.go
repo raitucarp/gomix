@@ -5,20 +5,24 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 // email is a field around a plain input element.
 func email() *RootComponent {
-	control := Input().Element()
+	control := element.Input().Element()
 	control.AddAttribute("type", "email")
 	control.AddAttribute("name", "email")
 	return Root(
-		Label(Text("Email")),
+		Label(element.Text("Email")),
 		control,
-		HelperText(Text("We never share it.")),
-		ErrorText(ErrorIcon(), Text("Enter a valid email address.")),
+		HelperText(element.Text("We never share it.")),
+		ErrorText(ErrorIcon(), element.Text("Enter a valid email address.")),
 	)
 }
 
@@ -42,9 +46,9 @@ func TestGeneratedIdentifierIsStable(t *testing.T) {
 }
 
 func TestControlKeepsItsOwnIdentifier(t *testing.T) {
-	control := Input().Element()
+	control := element.Input().Element()
 	control.AddAttribute("id", "work-email")
-	html := Root(Label(Text("Work email")), control).Element().Render()
+	html := Root(Label(element.Text("Work email")), control).Element().Render()
 	if !strings.Contains(html, `for="work-email"`) {
 		t.Errorf("label does not point at the control's own id:\n%s", html)
 	}
@@ -83,9 +87,9 @@ func TestStatePassesToANativeControl(t *testing.T) {
 }
 
 func TestStatePassesToAWidgetRole(t *testing.T) {
-	slider := Div().Element()
+	slider := element.Div().Element()
 	slider.Role("slider")
-	html := Root(Label(Text("Volume")), slider, HelperText(Text("0 to 10"))).Id("volume").Required().Disabled().ReadOnly().Invalid().Element().Render()
+	html := Root(Label(element.Text("Volume")), slider, HelperText(element.Text("0 to 10"))).Id("volume").Required().Disabled().ReadOnly().Invalid().Element().Render()
 	for _, want := range []string{
 		`aria-labelledby="volume-label"`, `id="volume-label"`, `aria-required="true"`,
 		`aria-disabled="true"`, `aria-readonly="true"`, `aria-invalid="true"`, `aria-describedby="volume-helper"`,
@@ -100,41 +104,41 @@ func TestStatePassesToAWidgetRole(t *testing.T) {
 }
 
 func TestCheckableControlGetsTheReadOnlyGuard(t *testing.T) {
-	box := Input().Element()
+	box := element.Input().Element()
 	box.AddAttribute("type", "checkbox")
-	html := Root(Label(Text("Subscribed")), box).ReadOnly().Element().Render()
+	html := Root(Label(element.Text("Subscribed")), box).ReadOnly().Element().Render()
 	if !strings.Contains(html, `aria-readonly="true"`) || strings.Contains(html, "readonly=") && !strings.Contains(html, "data-readonly") {
 		t.Errorf("checkbox lacks the read-only guard:\n%s", html)
 	}
 }
 
 func TestFindControlSkipsHiddenInputs(t *testing.T) {
-	hidden := Input().Element()
+	hidden := element.Input().Element()
 	hidden.AddAttribute("type", "hidden")
-	visible := Input().Element()
-	html := Root(Label(Text("Name")), Div(hidden, visible).Element()).Id("name").Element().Render()
+	visible := element.Input().Element()
+	html := Root(Label(element.Text("Name")), element.Div(hidden, visible).Element()).Id("name").Element().Render()
 	if !strings.Contains(html, `<input type="hidden"/>`) {
 		t.Errorf("hidden input was taken as the control:\n%s", html)
 	}
 }
 
 func TestGroupControlPassesStateToItsRadios(t *testing.T) {
-	group := Div().Element()
+	group := element.Div().Element()
 	group.Role("radiogroup")
 	for _, value := range []string{"door", "hand"} {
-		radio := Input().Element()
+		radio := element.Input().Element()
 		radio.AddAttribute("type", "radio")
 		radio.AddAttribute("value", value)
 		group.Children(radio)
 	}
-	html := Root(Label(Text("Delivery")), group).Required().Disabled().ReadOnly().Element().Render()
+	html := Root(Label(element.Text("Delivery")), group).Required().Disabled().ReadOnly().Element().Render()
 	radios := strings.Split(html, "<input")[1:]
 	if len(radios) != 2 {
 		t.Fatalf("expected two radios:\n%s", html)
 	}
 	for _, radio := range radios {
 		radio = radio[:strings.Index(radio, ">")]
-		for _, want := range []string{" required", " disabled", " " + CheckableReadOnlyAttribute} {
+		for _, want := range []string{" required", " disabled", " " + behavior.CheckableReadOnlyAttribute} {
 			if !strings.Contains(radio, want) {
 				t.Errorf("radio lacks %s: %s", want, radio)
 			}
@@ -143,7 +147,7 @@ func TestGroupControlPassesStateToItsRadios(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := email().Orientation(OrientationHorizontal).Element().Render()
+	long := email().Orientation(ui.OrientationHorizontal).Element().Render()
 	short := email().OrientationHorizontal().Element().Render()
 	if long != short || !strings.Contains(short, `data-orientation="horizontal"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -163,7 +167,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

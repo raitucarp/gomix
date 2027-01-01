@@ -1,14 +1,19 @@
 package drawer
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ActionTriggerComponent is a button in the footer that closes the
 // drawer, such as Cancel or Confirm.
 type ActionTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // ActionTrigger renders a button that closes the drawer.
-func ActionTrigger(children ...IsComponent) *ActionTriggerComponent {
-	element := Button().Type(ButtonTypeButton).Element()
+func ActionTrigger(children ...components.IsComponent) *ActionTriggerComponent {
+	element := element.Button().Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, partActionTrigger)
 	appendChildren(element, children)
 	element.AddAttribute("data-variant", string(VariantOutline))
@@ -29,7 +34,9 @@ func (action *ActionTriggerComponent) Value(value string) *ActionTriggerComponen
 }
 
 // Element returns the action trigger's element.
-func (action *ActionTriggerComponent) Element() *HtmlElement { return action.element }
+func (action *ActionTriggerComponent) Element() *element.HtmlElement { return action.element }
 
 // Component returns the action trigger for utility styles.
-func (action *ActionTriggerComponent) Component() *Comp { return &Comp{El: action.element} }
+func (action *ActionTriggerComponent) Component() *components.Comp {
+	return &components.Comp{El: action.element}
+}

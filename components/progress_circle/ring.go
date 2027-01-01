@@ -1,5 +1,7 @@
 package progress_circle
 
+import "github.com/raitucarp/gomix/element"
+
 // The ring is drawn in a 100 by 100 box. The range circle's path length
 // is 100 too, so its dash is the percentage done.
 const (
@@ -8,8 +10,8 @@ const (
 )
 
 // ring draws the circle's track and the range over it.
-func ring() (svg *HtmlElement, rangeCircle *HtmlElement) {
-	svg = Svg().ViewBox(0, 0, 100, 100).Element()
+func ring() (svg *element.HtmlElement, rangeCircle *element.HtmlElement) {
+	svg = element.Svg().ViewBox(0, 0, 100, 100).Element()
 	recipe.Part(svg, partSvg)
 	svg.Aria("hidden", "true")
 
@@ -25,8 +27,8 @@ func ring() (svg *HtmlElement, rangeCircle *HtmlElement) {
 }
 
 // circle is an SVG circle element filling the ring's box.
-func circle() *HtmlElement {
-	element := Svg().Element()
+func circle() *element.HtmlElement {
+	element := element.Svg().Element()
 	element.ChangeTagName("circle")
 	element.AddAttribute("cx", ringCenter)
 	element.AddAttribute("cy", ringCenter)

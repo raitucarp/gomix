@@ -1,14 +1,21 @@
 package command
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a command palette: the search input over the list of
 // commands and the message shown when nothing matches.
 type RootComponent struct {
-	element    *HtmlElement
-	input      *HtmlElement
-	list       *HtmlElement
-	empty      *HtmlElement
+	element    *element.HtmlElement
+	input      *element.HtmlElement
+	list       *element.HtmlElement
+	empty      *element.HtmlElement
 	identifier string
 	options    engineOptions
 }
@@ -18,20 +25,20 @@ type RootComponent struct {
 // unique on the page.
 func Root(name string, entries ...Entry) *RootComponent {
 	palette := &RootComponent{
-		element:    Div().Element(),
-		input:      Input().Type(SearchInputType).Element(),
-		list:       Div().Element(),
-		empty:      Div(Translation(Messages.NoResults())).Element(),
+		element:    element.Div().Element(),
+		input:      element.Input().Type(element.SearchInputType).Element(),
+		list:       element.Div().Element(),
+		empty:      element.Div(element.Translation(messages.Messages.NoResults())).Element(),
 		identifier: identifier(name),
 		options:    engineOptions{Loop: true},
 	}
-	recipe.Part(palette.element, RootPart)
+	recipe.Part(palette.element, ui.RootPart)
 	rootBinding.Bind(palette.element)
 	id := palette.identifier
 
-	control := Div().Element()
+	control := element.Div().Element()
 	recipe.Part(control, partControl)
-	icon := GlyphRender(GlyphSearch)
+	icon := glyph.Render(ui.GlyphSearch)
 	recipe.Part(icon, partInputIcon)
 	recipe.Part(palette.input, partInput)
 	palette.input.Id(id + "-input")
@@ -41,14 +48,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 	palette.input.Aria("autocomplete", "list")
 	palette.input.Aria("expanded", "true")
 	palette.input.Aria("controls", id+"-list")
-	palette.input.AriaTranslation("label", Messages.SearchCommands())
+	palette.input.AriaTranslation("label", messages.Messages.SearchCommands())
 	inputBinding.Bind(palette.input)
 	control.Children(icon, palette.input)
 
 	recipe.Part(palette.list, partList)
 	palette.list.Id(id + "-list")
 	palette.list.Role("listbox")
-	palette.list.AriaTranslation("label", Messages.Commands())
+	palette.list.AriaTranslation("label", messages.Messages.Commands())
 
 	groups, commands := 0, 0
 	for _, entry := range entries {
@@ -96,7 +103,7 @@ func (palette *RootComponent) Label(text string) *RootComponent {
 // Empty sets the message shown when no command matches the typed text.
 func (palette *RootComponent) Empty(message string) *RootComponent {
 	removeChildren(palette.empty)
-	palette.empty.Children(Text(message))
+	palette.empty.Children(element.Text(message))
 	return palette
 }
 
@@ -118,24 +125,26 @@ func (palette *RootComponent) NoLoop() *RootComponent {
 
 // Variant sets the look of the palette.
 func (palette *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(palette.element, KeyVariant, string(variant))
+	recipe.Set(palette.element, ui.KeyVariant, string(variant))
 	return palette
 }
 
 // Size sets the palette's size.
 func (palette *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(palette.element, KeySize, string(size))
+	recipe.Set(palette.element, ui.KeySize, string(size))
 	return palette
 }
 
 // Palette sets the colours of the focus ring.
-func (palette *RootComponent) Palette(colours Palette) *RootComponent {
-	SetPalette(palette.element, colours)
+func (palette *RootComponent) Palette(colours ui.Palette) *RootComponent {
+	ui.SetPalette(palette.element, colours)
 	return palette
 }
 
 // Element returns the palette's element.
-func (palette *RootComponent) Element() *HtmlElement { return palette.element }
+func (palette *RootComponent) Element() *element.HtmlElement { return palette.element }
 
 // Component returns the palette for utility styles.
-func (palette *RootComponent) Component() *Comp { return &Comp{El: palette.element} }
+func (palette *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: palette.element}
+}

@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -27,11 +29,11 @@ func TestInvalidIsAnnounced(t *testing.T) {
 
 func TestGroupPlacesAddonsAndElements(t *testing.T) {
 	html := Group(
-		Addon(Text("https://")),
-		StartElement(Text("@")),
+		Addon(element.Text("https://")),
+		StartElement(element.Text("@")),
 		Root(),
-		EndElement(Text("kg")),
-		Addon(Text(".com")),
+		EndElement(element.Text("kg")),
+		Addon(element.Text(".com")),
 	).Element().Render()
 	for _, want := range []string{
 		"gomix-input__group", "gomix-input__control", `data-side="start"`, `data-side="end"`,
@@ -67,7 +69,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

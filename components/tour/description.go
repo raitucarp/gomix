@@ -1,13 +1,18 @@
 package tour
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // DescriptionComponent is a step's explanation.
 type DescriptionComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Description renders a step's explanation, which describes its dialog.
-func Description(children ...IsComponent) *DescriptionComponent {
-	element := Div().Element()
+func Description(children ...components.IsComponent) *DescriptionComponent {
+	element := element.Div().Element()
 	recipe.Part(element, partDescription)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -16,4 +21,4 @@ func Description(children ...IsComponent) *DescriptionComponent {
 }
 
 // Element returns the description's element.
-func (description *DescriptionComponent) Element() *HtmlElement { return description.element }
+func (description *DescriptionComponent) Element() *element.HtmlElement { return description.element }

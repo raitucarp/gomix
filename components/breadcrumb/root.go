@@ -1,25 +1,32 @@
 package breadcrumb
 
-import "golang.org/x/net/html"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"golang.org/x/net/html"
+)
 
 // RootComponent is a breadcrumb: a navigation landmark holding the list of
 // links.
 type RootComponent struct {
-	element   *HtmlElement
-	list      *HtmlElement
+	element   *element.HtmlElement
+	list      *element.HtmlElement
 	items     []*ItemComponent
-	separator []IsComponent
+	separator []components.IsComponent
 	maxItems  int
 }
 
 // Root renders a breadcrumb of items, in order from the home page to the
 // current page, with a separator between each two.
 func Root(items ...*ItemComponent) *RootComponent {
-	list := Ol().Element()
+	list := element.Ol().Element()
 	recipe.Part(list, partList)
-	element := Nav(list).Element()
-	recipe.Part(element, RootPart)
-	element.AriaTranslation("label", Messages.Breadcrumb())
+	element := element.Nav(list).Element()
+	recipe.Part(element, ui.RootPart)
+	element.AriaTranslation("label", messages.Messages.Breadcrumb())
 	breadcrumb := &RootComponent{element: element, list: list, items: items}
 	breadcrumb.arrange()
 	return breadcrumb
@@ -52,19 +59,19 @@ func (breadcrumb *RootComponent) shown() []*ItemComponent {
 }
 
 // newSeparator returns a separator item, hidden from assistive technology.
-func (breadcrumb *RootComponent) newSeparator() *HtmlElement {
-	element := Li().Element()
-	recipe.Part(element, partSeparator)
-	element.Role("presentation")
-	element.Aria("hidden", "true")
+func (breadcrumb *RootComponent) newSeparator() *element.HtmlElement {
+	theElement := element.Li().Element()
+	recipe.Part(theElement, partSeparator)
+	theElement.Role("presentation")
+	theElement.Aria("hidden", "true")
 	if len(breadcrumb.separator) == 0 {
-		element.Children(GlyphRender(GlyphChevronRight))
-		return element
+		theElement.Children(glyph.Render(ui.GlyphChevronRight))
+		return theElement
 	}
 	for _, child := range breadcrumb.separator {
-		element.Children(CreateElementByNode(cloneNode(child.Element().GetNode())))
+		theElement.Children(element.CreateElementByNode(cloneNode(child.Element().GetNode())))
 	}
-	return element
+	return theElement
 }
 
 // cloneNode copies a node and everything inside it, so one separator can
@@ -80,7 +87,7 @@ func cloneNode(node *html.Node) *html.Node {
 
 // Separator draws children between the items in place of the chevron, such
 // as Text("/").
-func (breadcrumb *RootComponent) Separator(children ...IsComponent) *RootComponent {
+func (breadcrumb *RootComponent) Separator(children ...components.IsComponent) *RootComponent {
 	breadcrumb.separator = children
 	breadcrumb.arrange()
 	return breadcrumb
@@ -103,24 +110,26 @@ func (breadcrumb *RootComponent) Label(label string) *RootComponent {
 
 // Variant sets the breadcrumb's look.
 func (breadcrumb *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(breadcrumb.element, KeyVariant, string(variant))
+	recipe.Set(breadcrumb.element, ui.KeyVariant, string(variant))
 	return breadcrumb
 }
 
 // Size sets the breadcrumb's size.
 func (breadcrumb *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(breadcrumb.element, KeySize, string(size))
+	recipe.Set(breadcrumb.element, ui.KeySize, string(size))
 	return breadcrumb
 }
 
 // Palette sets the colours of the links and the focus ring.
-func (breadcrumb *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(breadcrumb.element, palette)
+func (breadcrumb *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(breadcrumb.element, palette)
 	return breadcrumb
 }
 
 // Element returns the breadcrumb's element.
-func (breadcrumb *RootComponent) Element() *HtmlElement { return breadcrumb.element }
+func (breadcrumb *RootComponent) Element() *element.HtmlElement { return breadcrumb.element }
 
 // Component returns the breadcrumb for utility styles.
-func (breadcrumb *RootComponent) Component() *Comp { return &Comp{El: breadcrumb.element} }
+func (breadcrumb *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: breadcrumb.element}
+}

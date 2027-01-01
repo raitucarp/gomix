@@ -1,13 +1,18 @@
 package checkbox_card
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // LabelComponent is the title of a card.
 type LabelComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Label renders the card's title.
-func Label(children ...IsComponent) *LabelComponent {
-	element := Span().Element()
+func Label(children ...components.IsComponent) *LabelComponent {
+	element := element.Span().Element()
 	recipe.Part(element, partLabel)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -16,4 +21,4 @@ func Label(children ...IsComponent) *LabelComponent {
 }
 
 // Element returns the label's element.
-func (label *LabelComponent) Element() *HtmlElement { return label.element }
+func (label *LabelComponent) Element() *element.HtmlElement { return label.element }

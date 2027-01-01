@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -17,7 +18,7 @@ var invalidDeclaration = regexp.MustCompile(`:[;}]|pxpx|calc\(\s*\*`)
 // invalid declaration, and that the CSS mentions each of wants.
 func checkRecipeCSS(t *testing.T, wants ...string) {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

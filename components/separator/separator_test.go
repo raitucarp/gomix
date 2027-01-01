@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -28,7 +31,7 @@ func TestVerticalSeparatorSaysSo(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Dashed).Size(SizeLg).Orientation(OrientationVertical).Element().Render()
+	long := Root().Variant(Dashed).Size(SizeLg).Orientation(ui.OrientationVertical).Element().Render()
 	short := Root().VariantDashed().SizeLarge().OrientationVertical().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -41,7 +44,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestLabelSitsBetweenTwoDecorativeLines(t *testing.T) {
-	html := Root().OrientationVertical().Label(Text("or")).Element().Render()
+	html := Root().OrientationVertical().Label(element.Text("or")).Element().Render()
 	for _, want := range []string{"<div", `data-labelled="true"`, `data-part="label"`, ">or<"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("labelled separator lacks %s:\n%s", want, html)
@@ -56,8 +59,8 @@ func TestLabelSitsBetweenTwoDecorativeLines(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"--gomix-separator-thickness:1px", "--gomix-separator-thickness:0.5px", "border-top-width:var(--gomix-separator-thickness)", "border-style:dashed", "border-inline-start-width:var(--gomix-separator-thickness)"} {

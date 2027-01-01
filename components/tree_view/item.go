@@ -1,15 +1,22 @@
 package treeview
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ItemComponent is one item of a tree: a leaf, or a branch holding other
 // items.
 type ItemComponent struct {
 	value     string
-	element   *HtmlElement
-	row       *HtmlElement
-	indicator *HtmlElement
-	text      *HtmlElement
-	group     *HtmlElement
-	checkbox  *HtmlElement
+	element   *element.HtmlElement
+	row       *element.HtmlElement
+	indicator *element.HtmlElement
+	text      *element.HtmlElement
+	group     *element.HtmlElement
+	checkbox  *element.HtmlElement
 	children  []*ItemComponent
 	disabled  bool
 }
@@ -18,44 +25,44 @@ type ItemComponent struct {
 // label is what it shows and what typing finds. Items given as children
 // make it a branch, which opens to show them.
 func Item(value string, label string, children ...*ItemComponent) *ItemComponent {
-	element := Li().Element()
-	recipe.Part(element, partItem)
-	element.Role("treeitem")
-	element.AddAttribute("data-value", value)
-	element.AddAttribute("data-label", label)
-	itemBinding.Bind(element)
+	theElement := element.Li().Element()
+	recipe.Part(theElement, partItem)
+	theElement.Role("treeitem")
+	theElement.AddAttribute("data-value", value)
+	theElement.AddAttribute("data-label", label)
+	itemBinding.Bind(theElement)
 
-	row := Div().Element()
+	row := element.Div().Element()
 	recipe.Part(row, partItemRow)
 	rowBinding.Bind(row)
-	indicator := GlyphRender(GlyphChevronRight)
+	indicator := glyph.Render(ui.GlyphChevronRight)
 	recipe.Part(indicator, partBranchIndicator)
-	text := Span(Text(label)).Element()
+	text := element.Span(element.Text(label)).Element()
 	recipe.Part(text, partItemText)
 	row.Children(indicator, text)
-	element.Children(row)
+	theElement.Children(row)
 
-	item := &ItemComponent{value: value, element: element, row: row, indicator: indicator, text: text, children: children}
+	item := &ItemComponent{value: value, element: theElement, row: row, indicator: indicator, text: text, children: children}
 	if len(children) == 0 {
 		indicator.AddAttribute("data-leaf", "")
 		return item
 	}
-	element.AddAttribute("data-branch", "")
+	theElement.AddAttribute("data-branch", "")
 	branchIndicatorBinding.Bind(indicator)
-	item.group = Ul().Element()
+	item.group = element.Ul().Element()
 	recipe.Part(item.group, partBranchContent)
 	item.group.Role("group")
 	groupBinding.Bind(item.group)
 	for _, child := range children {
 		item.group.Children(child.element)
 	}
-	element.Children(item.group)
+	theElement.Children(item.group)
 	return item
 }
 
 // Icon shows an icon before the label, such as a folder or a file.
-func (item *ItemComponent) Icon(icon IsComponent) *ItemComponent {
-	holder := Span(icon.Element()).Element()
+func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
+	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
 	holder.Aria("hidden", "true")
 	item.row.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
@@ -74,11 +81,11 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 // addCheckbox puts a checkbox before the item's label and its children's.
 func (item *ItemComponent) addCheckbox() {
 	if item.checkbox == nil {
-		check := GlyphRender(GlyphCheck)
+		check := glyph.Render(ui.GlyphCheck)
 		recipe.Part(check, partItemCheckboxCheck)
-		minus := GlyphRender(GlyphMinus)
+		minus := glyph.Render(ui.GlyphMinus)
 		recipe.Part(minus, partItemCheckboxMinus)
-		item.checkbox = Span(check, minus).Element()
+		item.checkbox = element.Span(check, minus).Element()
 		recipe.Part(item.checkbox, partItemCheckbox)
 		item.checkbox.Aria("hidden", "true")
 		checkboxBinding.Bind(item.checkbox)
@@ -106,4 +113,4 @@ func (item *ItemComponent) leaves() []*ItemComponent {
 }
 
 // Element returns the item's element.
-func (item *ItemComponent) Element() *HtmlElement { return item.element }
+func (item *ItemComponent) Element() *element.HtmlElement { return item.element }

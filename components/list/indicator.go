@@ -1,5 +1,7 @@
 package list
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Indicator is an icon drawn before an item in place of its marker.
 type Indicator string
 
@@ -18,16 +20,16 @@ const (
 )
 
 // indicatorGlyphs maps each indicator to the glyph it draws.
-var indicatorGlyphs = map[Indicator]GlyphName{
-	IndicatorCheck:   GlyphCheck,
-	IndicatorChevron: GlyphChevronRight,
-	IndicatorDot:     GlyphDot,
-	IndicatorPlus:    GlyphPlus,
-	IndicatorMinus:   GlyphMinus,
-	IndicatorClose:   GlyphClose,
-	IndicatorStar:    GlyphStar,
-	IndicatorInfo:    GlyphInfo,
-	IndicatorWarning: GlyphWarning,
-	IndicatorSuccess: GlyphSuccess,
-	IndicatorError:   GlyphError,
+var indicatorGlyphs = map[Indicator]ui.GlyphName{
+	IndicatorCheck:   ui.GlyphCheck,
+	IndicatorChevron: ui.GlyphChevronRight,
+	IndicatorDot:     ui.GlyphDot,
+	IndicatorPlus:    ui.GlyphPlus,
+	IndicatorMinus:   ui.GlyphMinus,
+	IndicatorClose:   ui.GlyphClose,
+	IndicatorStar:    ui.GlyphStar,
+	IndicatorInfo:    ui.GlyphInfo,
+	IndicatorWarning: ui.GlyphWarning,
+	IndicatorSuccess: ui.GlyphSuccess,
+	IndicatorError:   ui.GlyphError,
 }

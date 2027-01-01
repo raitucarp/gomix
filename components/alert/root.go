@@ -1,9 +1,15 @@
 package alert
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is an alert.
 type RootComponent struct {
-	element       *HtmlElement
-	indicator     *HtmlElement
+	element       *element.HtmlElement
+	indicator     *element.HtmlElement
 	status        Status
 	paletteChosen bool
 	iconChosen    bool
@@ -11,20 +17,20 @@ type RootComponent struct {
 
 // Root renders an info alert: the status glyph, then children, usually a
 // Title and a Description.
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, ui.RootPart)
 
-	indicator := Span().Element()
+	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	content := Div().Element()
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
 	for _, child := range children {
 		content.Children(child.Element())
 	}
-	element.Children(indicator, content)
+	theElement.Children(indicator, content)
 
-	alert := &RootComponent{element: element, indicator: indicator}
+	alert := &RootComponent{element: theElement, indicator: indicator}
 	return alert.Status(StatusInfo)
 }
 
@@ -38,23 +44,23 @@ func (alert *RootComponent) Status(status Status) *RootComponent {
 	alert.element.AddAttribute("data-status", string(status))
 	alert.element.Role(look.role)
 	if !alert.paletteChosen {
-		SetPalette(alert.element, look.palette)
+		ui.SetPalette(alert.element, look.palette)
 	}
 	if !alert.iconChosen {
-		alert.setIcon(RenderGlyph(look.glyph))
+		alert.setIcon(ui.RenderGlyph(look.glyph))
 	}
 	return alert
 }
 
 // Icon replaces the status glyph with icon, such as another glyph, an
 // icon of an icon module, or a Spinner for work in progress.
-func (alert *RootComponent) Icon(icon IsComponent) *RootComponent {
+func (alert *RootComponent) Icon(icon components.IsComponent) *RootComponent {
 	alert.iconChosen = true
 	alert.setIcon(icon.Element())
 	return alert
 }
 
-func (alert *RootComponent) setIcon(icon *HtmlElement) {
+func (alert *RootComponent) setIcon(icon *element.HtmlElement) {
 	node := alert.indicator.GetNode()
 	for child := node.FirstChild; child != nil; child = node.FirstChild {
 		node.RemoveChild(child)
@@ -65,25 +71,25 @@ func (alert *RootComponent) setIcon(icon *HtmlElement) {
 
 // Variant sets the alert's look.
 func (alert *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(alert.element, KeyVariant, string(variant))
+	recipe.Set(alert.element, ui.KeyVariant, string(variant))
 	return alert
 }
 
 // Size sets the alert's size.
 func (alert *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(alert.element, KeySize, string(size))
+	recipe.Set(alert.element, ui.KeySize, string(size))
 	return alert
 }
 
 // Palette overrides the colours the status chose.
-func (alert *RootComponent) Palette(palette Palette) *RootComponent {
+func (alert *RootComponent) Palette(palette ui.Palette) *RootComponent {
 	alert.paletteChosen = true
-	SetPalette(alert.element, palette)
+	ui.SetPalette(alert.element, palette)
 	return alert
 }
 
 // Element returns the alert's element.
-func (alert *RootComponent) Element() *HtmlElement { return alert.element }
+func (alert *RootComponent) Element() *element.HtmlElement { return alert.element }
 
 // Component returns the alert for utility styles.
-func (alert *RootComponent) Component() *Comp { return &Comp{El: alert.element} }
+func (alert *RootComponent) Component() *components.Comp { return &components.Comp{El: alert.element} }

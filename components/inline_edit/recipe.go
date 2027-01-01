@@ -1,72 +1,78 @@
 package inline_edit
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // hiddenWhileHidden keeps a part with the hidden attribute out of view,
 // though the recipe gives it a display.
-var hiddenWhileHidden = Is(SelectorParam("[hidden]"), Hidden())
+var hiddenWhileHidden = styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden())
 
 // fieldLook is the look the input and the textarea share.
-var fieldLook = []ApplyProp{
-	WFull(), MinW(0), AppearanceNone(), RoundedSm(), BgTransparent(),
-	Border(), BorderTransparent(), TextColor(TokenInk), OutlineNone(),
-	Placeholder(TextColor(TokenInkFaint)),
-	Focus(BorderColor(TokenPaletteHalo), Shadow(focusRing)),
-	StateInvalid(BorderColor(TokenEdgeError)),
-	Disabled(Opacity(Number(0.5)), CursorNotAllowed()),
+var fieldLook = []styles.ApplyProp{
+	styles.WFull(), styles.MinW(0), styles.AppearanceNone(), styles.RoundedSm(), styles.BgTransparent(),
+	styles.Border(), styles.BorderTransparent(), styles.TextColor(ui.TokenInk), styles.OutlineNone(),
+	styles.Placeholder(styles.TextColor(ui.TokenInkFaint)),
+	styles.Focus(styles.BorderColor(ui.TokenPaletteHalo), styles.Shadow(focusRing)),
+	ui.StateInvalid(styles.BorderColor(ui.TokenEdgeError)),
+	styles.Disabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
 	// FieldSizingContent writes its value to the cursor property, so the
 	// declaration is spelled out until the utility is fixed.
-	In(SelectorParam("[data-autoresize]"), CSSProperty("field-sizing", "content"), WAuto(), MinW(8)),
+	styles.In(styles.SelectorParam("[data-autoresize]"), styles.CSSProperty("field-sizing", "content"), styles.WAuto(), styles.MinW(8)),
 	hiddenWhileHidden,
 }
 
 // triggerLook is the look of the edit, submit and cancel buttons.
-var triggerLook = []ApplyProp{
-	InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(1), FlexNone(), Px(2),
-	RoundedSm(), Border(), BorderColor(TokenEdge), BgColor(TokenSurface),
-	TextColor(TokenInk), FontMedium(), CursorPointer(), TransitionColors(),
-	Hover(BgColor(TokenSurfaceTint)),
-	FocusVisible(OutlineNone(), Shadow(focusRing)),
-	CssData(SelectorParam("icon"), Px(0)),
-	Disabled(Opacity(Number(0.5)), CursorNotAllowed()),
+var triggerLook = []styles.ApplyProp{
+	styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.Gap(1), styles.FlexNone(), styles.Px(2),
+	styles.RoundedSm(), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.BgColor(ui.TokenSurface),
+	styles.TextColor(ui.TokenInk), styles.FontMedium(), styles.CursorPointer(), styles.TransitionColors(),
+	styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
+	styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+	styles.Data(styles.SelectorParam("icon"), styles.Px(0)),
+	styles.Disabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
 	hiddenWhileHidden,
 }
 
 // recipe is the inline edit's default look.
-var recipe = NewRecipe("inline-edit",
-	RecipeBase(
-		RootStyle(Flex(), ItemsCenter(), Gap(2), WFull()),
-		PartStyle(partPreview,
-			InlineBlock(), Px(1), RoundedSm(), Border(), BorderTransparent(), CursorText(),
-			TextColor(TokenInk), TransitionColors(), WhitespacePreWrap(), WrapBreakWord(),
-			Hover(BgColor(TokenSurfaceTint)),
-			FocusVisible(OutlineNone(), Shadow(focusRing)),
-			CssData(SelectorParam("placeholder-shown"), TextColor(TokenInkFaint)),
-			In(SelectorParam("[data-disabled], [data-readonly]"), CursorDefault(), Hover(BgTransparent())),
-			In(SelectorParam("[data-disabled]"), Opacity(Number(0.5))),
+var recipe = ui.NewRecipe("inline-edit",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.ItemsCenter(), styles.Gap(2), styles.WFull()),
+		ui.PartStyle(partPreview,
+			styles.InlineBlock(), styles.Px(1), styles.RoundedSm(), styles.Border(), styles.BorderTransparent(), styles.CursorText(),
+			styles.TextColor(ui.TokenInk), styles.TransitionColors(), styles.WhitespacePreWrap(), styles.WrapBreakWord(),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
+			styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+			styles.Data(styles.SelectorParam("placeholder-shown"), styles.TextColor(ui.TokenInkFaint)),
+			styles.In(styles.SelectorParam("[data-disabled], [data-readonly]"), styles.CursorDefault(), styles.Hover(styles.BgTransparent())),
+			styles.In(styles.SelectorParam("[data-disabled]"), styles.Opacity(value.Number(0.5))),
 			hiddenWhileHidden,
 		),
-		PartStyle(partInput, append(fieldLook, Px(1))...),
-		PartStyle(partTextarea, append(fieldLook, Px(1), Py(1), ResizeY())...),
-		PartStyle(partControl, InlineFlex(), ItemsCenter(), Gap(1), FlexNone()),
-		PartStyle(partEditTrigger, triggerLook...),
-		PartStyle(partSubmitTrigger, triggerLook...),
-		PartStyle(partCancelTrigger, triggerLook...),
+		ui.PartStyle(partInput, append(fieldLook, styles.Px(1))...),
+		ui.PartStyle(partTextarea, append(fieldLook, styles.Px(1), styles.Py(1), styles.ResizeY())...),
+		ui.PartStyle(partControl, styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(1), styles.FlexNone()),
+		ui.PartStyle(partEditTrigger, triggerLook...),
+		ui.PartStyle(partSubmitTrigger, triggerLook...),
+		ui.PartStyle(partCancelTrigger, triggerLook...),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm),
-		RootStyle(TextSm()),
-		PartStyle(partPreview, Py(1)), PartStyle(partInput, H(8)),
-		PartStyle(partEditTrigger, H(8), MinW(8)), PartStyle(partSubmitTrigger, H(8), MinW(8)), PartStyle(partCancelTrigger, H(8), MinW(8)),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm),
+		ui.RootStyle(styles.TextSm()),
+		ui.PartStyle(partPreview, styles.Py(1)), ui.PartStyle(partInput, styles.H(8)),
+		ui.PartStyle(partEditTrigger, styles.H(8), styles.MinW(8)), ui.PartStyle(partSubmitTrigger, styles.H(8), styles.MinW(8)), ui.PartStyle(partCancelTrigger, styles.H(8), styles.MinW(8)),
 	),
-	RecipeVariant(KeySize, string(SizeMd),
-		RootStyle(TextBase()),
-		PartStyle(partPreview, Py(1)), PartStyle(partInput, H(9)),
-		PartStyle(partEditTrigger, H(9), MinW(9)), PartStyle(partSubmitTrigger, H(9), MinW(9)), PartStyle(partCancelTrigger, H(9), MinW(9)),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd),
+		ui.RootStyle(styles.TextBase()),
+		ui.PartStyle(partPreview, styles.Py(1)), ui.PartStyle(partInput, styles.H(9)),
+		ui.PartStyle(partEditTrigger, styles.H(9), styles.MinW(9)), ui.PartStyle(partSubmitTrigger, styles.H(9), styles.MinW(9)), ui.PartStyle(partCancelTrigger, styles.H(9), styles.MinW(9)),
 	),
-	RecipeVariant(KeySize, string(SizeLg),
-		RootStyle(TextLg()),
-		PartStyle(partPreview, Py(1)), PartStyle(partInput, H(10)),
-		PartStyle(partEditTrigger, H(10), MinW(10)), PartStyle(partSubmitTrigger, H(10), MinW(10)), PartStyle(partCancelTrigger, H(10), MinW(10)),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg),
+		ui.RootStyle(styles.TextLg()),
+		ui.PartStyle(partPreview, styles.Py(1)), ui.PartStyle(partInput, styles.H(10)),
+		ui.PartStyle(partEditTrigger, styles.H(10), styles.MinW(10)), ui.PartStyle(partSubmitTrigger, styles.H(10), styles.MinW(10)), ui.PartStyle(partCancelTrigger, styles.H(10), styles.MinW(10)),
 	),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

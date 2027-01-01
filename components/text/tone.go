@@ -1,5 +1,7 @@
 package text
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Tone is the colour of a text, named by what the text says.
 type Tone string
 
@@ -19,4 +21,4 @@ const (
 )
 
 // keyTone is the variant key of the tone, rendered as data-tone.
-const keyTone VariantKey = "tone"
+const keyTone ui.VariantKey = "tone"

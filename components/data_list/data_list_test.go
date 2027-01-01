@@ -4,14 +4,17 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func order() *RootComponent {
 	return Root(
-		Item(ItemLabel(Text("Status")), ItemValue(Text("Shipped"))),
-		Item(ItemLabel(Text("Total")), ItemValue(Text("$42.00"))),
+		Item(ItemLabel(element.Text("Status")), ItemValue(element.Text("Shipped"))),
+		Item(ItemLabel(element.Text("Total")), ItemValue(element.Text("$42.00"))),
 	)
 }
 
@@ -28,14 +31,14 @@ func TestDataListIsADescriptionList(t *testing.T) {
 }
 
 func TestItemTakesSeveralValues(t *testing.T) {
-	html := Item(ItemLabel(Text("Authors")), ItemValue(Text("Ada")), ItemValue(Text("Alan"))).Element().Render()
+	html := Item(ItemLabel(element.Text("Authors")), ItemValue(element.Text("Ada")), ItemValue(element.Text("Alan"))).Element().Render()
 	if strings.Count(html, "<dd") != 2 {
 		t.Errorf("want two values:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := order().Variant(Bold).Size(SizeLg).Orientation(OrientationHorizontal).Divided().Element().Render()
+	long := order().Variant(Bold).Size(SizeLg).Orientation(ui.OrientationHorizontal).Divided().Element().Render()
 	short := order().VariantBold().SizeLarge().OrientationHorizontal().Divided().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -48,8 +51,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-data-list__item-label", `[data-orientation="horizontal"]`, `[data-divided="true"][data-size="md"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

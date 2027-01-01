@@ -1,21 +1,22 @@
 package text
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
 )
 
 func TestRendersAParagraphUntilAsPicksAnotherElement(t *testing.T) {
-	if html := Root(Text("Hello")).Element().Render(); !strings.HasPrefix(html, "<p ") || !strings.Contains(html, `class="gomix-text"`) {
+	if html := Root(element.Text("Hello")).Element().Render(); !strings.HasPrefix(html, "<p ") || !strings.Contains(html, `class="gomix-text"`) {
 		t.Errorf("text is not a paragraph:\n%s", html)
 	}
-	if html := Root(Text("Hello")).AsSpan().Element().Render(); !strings.HasPrefix(html, "<span ") {
+	if html := Root(element.Text("Hello")).AsSpan().Element().Render(); !strings.HasPrefix(html, "<span ") {
 		t.Errorf("As(Span) did not render a span:\n%s", html)
 	}
 }
 
 func TestSetsNoLookUntilAnOptionChoosesOne(t *testing.T) {
-	html := Root(Text("Hello")).Element().Render()
+	html := Root(element.Text("Hello")).Element().Render()
 	for _, attribute := range []string{"data-size", "data-weight", "data-tone"} {
 		if strings.Contains(html, attribute) {
 			t.Errorf("plain text has %s:\n%s", attribute, html)
@@ -24,8 +25,8 @@ func TestSetsNoLookUntilAnOptionChoosesOne(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("Hello")).As(Label).Size(SizeLg).Weight(WeightBold).Tone(ToneMuted).Element().Render()
-	short := Root(Text("Hello")).AsLabel().SizeLarge().WeightBold().ToneMuted().Element().Render()
+	long := Root(element.Text("Hello")).As(Label).Size(SizeLg).Weight(WeightBold).Tone(ToneMuted).Element().Render()
+	short := Root(element.Text("Hello")).AsLabel().SizeLarge().WeightBold().ToneMuted().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -37,10 +38,10 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestTruncationAndLineClamp(t *testing.T) {
-	if html := Root(Text("Long")).Truncate().Element().Render(); !strings.Contains(html, "data-truncate") {
+	if html := Root(element.Text("Long")).Truncate().Element().Render(); !strings.Contains(html, "data-truncate") {
 		t.Errorf("truncated text lacks data-truncate:\n%s", html)
 	}
-	if html := Root(Text("Long")).LineClamp(3).Element().Render(); !strings.Contains(html, "-webkit-line-clamp:3") {
+	if html := Root(element.Text("Long")).LineClamp(3).Element().Render(); !strings.Contains(html, "-webkit-line-clamp:3") {
 		t.Errorf("clamped text lacks its line clamp:\n%s", html)
 	}
 }

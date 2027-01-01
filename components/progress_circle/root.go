@@ -1,6 +1,9 @@
 package progress_circle
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"math"
 	"strconv"
@@ -8,9 +11,9 @@ import (
 
 // RootComponent is a progress circle with its label and value text.
 type RootComponent struct {
-	element     *HtmlElement
-	circle      *HtmlElement
-	rangeCircle *HtmlElement
+	element     *element.HtmlElement
+	circle      *element.HtmlElement
+	rangeCircle *element.HtmlElement
 	valueText   *ValueTextComponent
 	value       float64
 	maximum     float64
@@ -20,17 +23,17 @@ type RootComponent struct {
 // Root renders an indeterminate progress circle with parts: a ValueText
 // inside the ring, a Label beside it, or both. Value makes it
 // determinate.
-func Root(parts ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
-	circle := Div().Element()
+func Root(parts ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, ui.RootPart)
+	circle := element.Div().Element()
 	recipe.Part(circle, partCircle)
 	circle.Role("progressbar")
 	circle.Aria("valuemin", "0")
 	svg, rangeCircle := ring()
 	circle.Children(svg)
 
-	progress := &RootComponent{element: element, circle: circle, rangeCircle: rangeCircle, maximum: 100}
+	progress := &RootComponent{element: theElement, circle: circle, rangeCircle: rangeCircle, maximum: 100}
 	var label *LabelComponent
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -46,9 +49,9 @@ func Root(parts ...IsComponent) *RootComponent {
 			circle.Children(part.Element())
 		}
 	}
-	element.Children(circle)
+	theElement.Children(circle)
 	if label != nil {
-		element.Children(label.element)
+		theElement.Children(label.element)
 	}
 	progress.render()
 	return progress
@@ -56,7 +59,7 @@ func Root(parts ...IsComponent) *RootComponent {
 
 // labelID names a label after its content, so the name is stable across
 // renders.
-func labelID(label *HtmlElement) string {
+func labelID(label *element.HtmlElement) string {
 	hash := fnv.New32a()
 	hash.Write([]byte(label.Render()))
 	return "gomix-progress-circle-" + strconv.FormatUint(uint64(hash.Sum32()), 36)
@@ -115,7 +118,7 @@ func (progress *RootComponent) render() {
 		node.RemoveChild(child)
 	}
 	if state != "indeterminate" {
-		text.Children(Text(number(math.Round(percent)) + "%"))
+		text.Children(element.Text(number(math.Round(percent)) + "%"))
 	}
 }
 
@@ -126,18 +129,20 @@ func number(value float64) string {
 
 // Size sets the circle's size and the thickness of its ring.
 func (progress *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(progress.element, KeySize, string(size))
+	recipe.Set(progress.element, ui.KeySize, string(size))
 	return progress
 }
 
 // Palette sets the colour of the range.
-func (progress *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(progress.element, palette)
+func (progress *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(progress.element, palette)
 	return progress
 }
 
 // Element returns the progress circle's element.
-func (progress *RootComponent) Element() *HtmlElement { return progress.element }
+func (progress *RootComponent) Element() *element.HtmlElement { return progress.element }
 
 // Component returns the progress circle for utility styles.
-func (progress *RootComponent) Component() *Comp { return &Comp{El: progress.element} }
+func (progress *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: progress.element}
+}

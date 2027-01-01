@@ -1,5 +1,7 @@
 package drawer
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Placement is the edge of the viewport a drawer slides in from.
 type Placement string
 
@@ -15,4 +17,4 @@ const (
 )
 
 // keyPlacement is the recipe key of the placement, data-placement.
-const keyPlacement VariantKey = "placement"
+const keyPlacement ui.VariantKey = "placement"

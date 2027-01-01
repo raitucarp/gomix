@@ -1,7 +1,10 @@
 package calendar
 
 import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"regexp"
 	"strings"
@@ -146,7 +149,7 @@ func TestChosenDateShowsItsMonth(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := march().Variant(Outline).Size(SizeLg).Palette(PaletteOrange).Element().RenderIn(i18n.English)
+	long := march().Variant(Outline).Size(SizeLg).Palette(ui.PaletteOrange).Element().RenderIn(i18n.English)
 	short := march().VariantOutline().SizeLarge().PaletteOrange().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -159,13 +162,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	if err := CheckScript(scripts, calendarData, rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding); err != nil {
+	if err := behavior.CheckScript(scripts, calendarData, rootBinding, previousBinding, nextBinding, headingBinding, cellBinding, dayBinding, hiddenInputsBinding); err != nil {
 		t.Error(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -180,7 +183,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-calendar__day", "[data-hide-outside-days]", `[data-variant="outline"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

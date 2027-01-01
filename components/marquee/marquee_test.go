@@ -5,12 +5,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestMarqueeRendersItsItemsTwice(t *testing.T) {
-	html := Root(Text("Acme"), Item(Text("Globex"))).Label("Customers").Element().Render()
+	html := Root(element.Text("Acme"), Item(element.Text("Globex"))).Label("Customers").Element().Render()
 	for _, want := range []string{`class="gomix-marquee"`, `role="region"`, `aria-roledescription="marquee"`, `aria-label="Customers"`, `data-part="viewport"`, `data-part="content"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("marquee lacks %s:\n%s", want, html)
@@ -26,15 +29,15 @@ func TestMarqueeRendersItsItemsTwice(t *testing.T) {
 }
 
 func TestDurationSetsTheLoopTime(t *testing.T) {
-	html := Root(Text("Acme")).Duration(1500 * time.Millisecond).Element().Render()
+	html := Root(element.Text("Acme")).Duration(1500 * time.Millisecond).Element().Render()
 	if !strings.Contains(html, "--gomix-marquee-duration:1.5s") {
 		t.Errorf("duration not set:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("Acme")).Orientation(OrientationVertical).Spacing(SpacingLg).Reverse().Paused().Edges().Element().Render()
-	short := Root(Text("Acme")).OrientationVertical().SpacingLarge().Reverse().Paused().Edges().Element().Render()
+	long := Root(element.Text("Acme")).Orientation(ui.OrientationVertical).Spacing(SpacingLg).Reverse().Paused().Edges().Element().Render()
+	short := Root(element.Text("Acme")).OrientationVertical().SpacingLarge().Reverse().Paused().Edges().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -59,7 +62,7 @@ func TestAnimationsAreValidCSS(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
+	assertValidRecipe(t, recipe.CSS(theme.Default))
 }
 
 // assertValidRecipe fails the test if a rule does not parse as CSS or has a

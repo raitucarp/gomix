@@ -1,14 +1,22 @@
 package grid
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // RootComponent is a grid.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a grid of children: GridItems, or any component.
-func Root(children ...IsComponent) *RootComponent {
-	grid := &RootComponent{element: Div().Element()}
-	recipe.Part(grid.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	grid := &RootComponent{element: element.Div().Element()}
+	recipe.Part(grid.element, ui.RootPart)
 	for _, child := range children {
 		grid.element.Children(child.Element())
 	}
@@ -17,26 +25,26 @@ func Root(children ...IsComponent) *RootComponent {
 
 // Columns makes count equal columns.
 func (grid *RootComponent) Columns(count int) *RootComponent {
-	grid.element.Style(GridCols(count))
+	grid.element.Style(styles.GridCols(count))
 	return grid
 }
 
 // Rows makes count equal rows.
 func (grid *RootComponent) Rows(count int) *RootComponent {
-	grid.element.Style(GridRows(count))
+	grid.element.Style(styles.GridRows(count))
 	return grid
 }
 
 // TemplateColumns sets the column tracks, as in
 // TemplateColumns(Literal("200px 1fr")).
-func (grid *RootComponent) TemplateColumns(tracks Value) *RootComponent {
-	grid.element.Style(GridColsBy(tracks))
+func (grid *RootComponent) TemplateColumns(tracks value.Value) *RootComponent {
+	grid.element.Style(styles.GridColsBy(tracks))
 	return grid
 }
 
 // TemplateRows sets the row tracks.
-func (grid *RootComponent) TemplateRows(tracks Value) *RootComponent {
-	grid.element.Style(GridRowsBy(tracks))
+func (grid *RootComponent) TemplateRows(tracks value.Value) *RootComponent {
+	grid.element.Style(styles.GridRowsBy(tracks))
 	return grid
 }
 
@@ -63,24 +71,24 @@ func (grid *RootComponent) Inline() *RootComponent {
 
 // Gap sets the space between cells, in spacing units.
 func (grid *RootComponent) Gap(units int) *RootComponent {
-	grid.element.Style(Gap(units))
+	grid.element.Style(styles.Gap(units))
 	return grid
 }
 
 // ColumnGap sets the space between columns, in spacing units.
 func (grid *RootComponent) ColumnGap(units int) *RootComponent {
-	grid.element.Style(GapX(units))
+	grid.element.Style(styles.GapX(units))
 	return grid
 }
 
 // RowGap sets the space between rows, in spacing units.
 func (grid *RootComponent) RowGap(units int) *RootComponent {
-	grid.element.Style(GapY(units))
+	grid.element.Style(styles.GapY(units))
 	return grid
 }
 
 // Element returns the grid's element.
-func (grid *RootComponent) Element() *HtmlElement { return grid.element }
+func (grid *RootComponent) Element() *element.HtmlElement { return grid.element }
 
 // Component returns the grid for utility styles.
-func (grid *RootComponent) Component() *Comp { return &Comp{El: grid.element} }
+func (grid *RootComponent) Component() *components.Comp { return &components.Comp{El: grid.element} }

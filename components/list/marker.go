@@ -1,5 +1,7 @@
 package list
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // MarkerStyle is the bullet or numbering drawn before each item: a CSS
 // list-style-type.
 type MarkerStyle string
@@ -26,4 +28,4 @@ var markerStyles = []MarkerStyle{
 
 // keyMarker is the variant key of the marker style, rendered as
 // data-marker.
-const keyMarker VariantKey = "marker"
+const keyMarker ui.VariantKey = "marker"

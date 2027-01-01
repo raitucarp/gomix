@@ -1,5 +1,7 @@
 package presence
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The stages of the transition: the classes Alpine puts on the content as
 // it enters and leaves, each styled by the recipe.
 const (
@@ -15,6 +17,6 @@ const (
 
 // The variant keys of a presence.
 const (
-	keyAnimation VariantKey = "animation"
-	keySpeed     VariantKey = "speed"
+	keyAnimation ui.VariantKey = "animation"
+	keySpeed     ui.VariantKey = "speed"
 )

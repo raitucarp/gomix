@@ -1,6 +1,10 @@
 package calendar
 
 import (
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
@@ -9,15 +13,15 @@ import (
 // change it, the grid of days and the hidden input that submits the
 // chosen date.
 type RootComponent struct {
-	element      *HtmlElement
-	heading      *HtmlElement
-	previous     *HtmlElement
-	next         *HtmlElement
-	grid         *HtmlElement
-	weekdays     []*HtmlElement
-	cells        []*HtmlElement
-	days         []*HtmlElement
-	hiddenInputs *HtmlElement
+	element      *element.HtmlElement
+	heading      *element.HtmlElement
+	previous     *element.HtmlElement
+	next         *element.HtmlElement
+	grid         *element.HtmlElement
+	weekdays     []*element.HtmlElement
+	cells        []*element.HtmlElement
+	days         []*element.HtmlElement
+	hiddenInputs *element.HtmlElement
 	name         string
 	identifier   string
 	locale       Locale
@@ -33,33 +37,33 @@ type RootComponent struct {
 // elements their ids, so it must be unique on the page.
 func Root(name string) *RootComponent {
 	calendar := &RootComponent{
-		element:      Div().Element(),
-		heading:      Div().Element(),
-		previous:     Button(GlyphRender(GlyphChevronLeft)).Type(ButtonTypeButton).Element(),
-		next:         Button(GlyphRender(GlyphChevronRight)).Type(ButtonTypeButton).Element(),
-		grid:         Table().Element(),
-		hiddenInputs: Div().Element(),
+		element:      element.Div().Element(),
+		heading:      element.Div().Element(),
+		previous:     element.Button(glyph.Render(ui.GlyphChevronLeft)).Type(element.ButtonTypeButton).Element(),
+		next:         element.Button(glyph.Render(ui.GlyphChevronRight)).Type(element.ButtonTypeButton).Element(),
+		grid:         element.Table().Element(),
+		hiddenInputs: element.Div().Element(),
 		name:         name,
 		identifier:   identifier(name),
 		locale:       English,
 		today:        day(time.Now()),
 	}
 	calendar.month = calendar.today
-	recipe.Part(calendar.element, RootPart)
+	recipe.Part(calendar.element, ui.RootPart)
 	rootBinding.Bind(calendar.element)
 	id := calendar.identifier
 
-	header := Div().Element()
+	header := element.Div().Element()
 	recipe.Part(header, partHeader)
 	recipe.Part(calendar.previous, partPrevious)
-	calendar.previous.AriaTranslation("label", Messages.PreviousMonth())
+	calendar.previous.AriaTranslation("label", messages.Messages.PreviousMonth())
 	previousBinding.Bind(calendar.previous)
 	recipe.Part(calendar.heading, partHeading)
 	calendar.heading.Id(id + "-heading")
 	calendar.heading.Aria("live", "polite")
 	headingBinding.Bind(calendar.heading)
 	recipe.Part(calendar.next, partNext)
-	calendar.next.AriaTranslation("label", Messages.NextMonth())
+	calendar.next.AriaTranslation("label", messages.Messages.NextMonth())
 	nextBinding.Bind(calendar.next)
 	header.Children(calendar.previous, calendar.heading, calendar.next)
 
@@ -67,25 +71,25 @@ func Root(name string) *RootComponent {
 	calendar.grid.Id(id)
 	calendar.grid.Role("grid")
 	calendar.grid.Aria("labelledby", id+"-heading")
-	headRow := Tr().Element()
+	headRow := element.Tr().Element()
 	for range 7 {
-		weekday := Th().Element()
+		weekday := element.Th().Element()
 		recipe.Part(weekday, partWeekday)
 		weekday.AddAttribute("scope", "col")
 		calendar.weekdays = append(calendar.weekdays, weekday)
 		headRow.Children(weekday)
 	}
-	body := TBody().Element()
+	body := element.TBody().Element()
 	for week := range 6 {
-		row := Tr().Element()
+		row := element.Tr().Element()
 		recipe.Part(row, partWeek)
 		for weekday := range 7 {
-			cell := Td().Element()
+			cell := element.Td().Element()
 			recipe.Part(cell, partCell)
 			cell.Role("gridcell")
 			cell.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
 			cellBinding.Bind(cell)
-			button := Button().Type(ButtonTypeButton).Element()
+			button := element.Button().Type(element.ButtonTypeButton).Element()
 			recipe.Part(button, partDay)
 			button.AddAttribute("data-index", strconv.Itoa(week*7+weekday))
 			dayBinding.Bind(button)
@@ -96,7 +100,7 @@ func Root(name string) *RootComponent {
 		}
 		body.Children(row)
 	}
-	calendar.grid.Children(THead(headRow), body)
+	calendar.grid.Children(element.THead(headRow), body)
 
 	recipe.Part(calendar.hiddenInputs, partHiddenInputs)
 	calendar.hiddenInputs.AddAttribute("data-name", name)

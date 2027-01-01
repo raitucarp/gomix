@@ -1,15 +1,22 @@
 package link
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a hyperlink.
 type RootComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	external bool
 }
 
 // Root renders a link holding children. Give it an address with Href.
-func Root(children ...IsComponent) *RootComponent {
-	element := A().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.A().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -30,12 +37,12 @@ func (link *RootComponent) External() *RootComponent {
 		return link
 	}
 	link.external = true
-	link.element.AddAttribute("target", string(TargetBlank))
-	link.element.AddAttribute("rel", string(Noopener)+" "+string(Noreferrer))
+	link.element.AddAttribute("target", string(element.TargetBlank))
+	link.element.AddAttribute("rel", string(element.Noopener)+" "+string(element.Noreferrer))
 
-	indicator := GlyphRender(ExternalLink)
+	indicator := glyph.Render(glyph.ExternalLink)
 	recipe.Part(indicator, partExternalIndicator)
-	hint := Span(Text(externalHint)).Element()
+	hint := element.Span(element.Text(externalHint)).Element()
 	recipe.Part(hint, partExternalHint)
 	link.element.Children(indicator, hint)
 	return link
@@ -50,18 +57,18 @@ func (link *RootComponent) Current() *RootComponent {
 
 // Variant sets the link's look.
 func (link *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(link.element, KeyVariant, string(variant))
+	recipe.Set(link.element, ui.KeyVariant, string(variant))
 	return link
 }
 
 // Palette sets the link's colour.
-func (link *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(link.element, palette)
+func (link *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(link.element, palette)
 	return link
 }
 
 // Element returns the link's element.
-func (link *RootComponent) Element() *HtmlElement { return link.element }
+func (link *RootComponent) Element() *element.HtmlElement { return link.element }
 
 // Component returns the link for utility styles.
-func (link *RootComponent) Component() *Comp { return &Comp{El: link.element} }
+func (link *RootComponent) Component() *components.Comp { return &components.Comp{El: link.element} }

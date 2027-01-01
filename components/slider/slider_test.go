@@ -1,7 +1,11 @@
 package slider
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"html"
 	"strings"
@@ -68,7 +72,7 @@ func TestDisabledInputsSubmitNothing(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Orientation(OrientationVertical).Variant(Solid).Size(SizeLg).Palette(PalettePink))
+	long := render(Root().Orientation(ui.OrientationVertical).Variant(Solid).Size(SizeLg).Palette(ui.PalettePink))
 	short := render(Root().OrientationVertical().VariantSolid().SizeLarge().PalettePink())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -81,13 +85,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, sliderData, controlBinding, inputBinding, trackBinding, rangeBinding, thumbBinding, valueTextBinding); err != nil {
+	if err := behavior.CheckScript(scripts, sliderData, controlBinding, inputBinding, trackBinding, rangeBinding, thumbBinding, valueTextBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{"accent-color:var(--gomix-palette-fill)", "writing-mode:vertical-lr", "margin-top:-10px", "border-width:2px", ".gomix-slider__track:is([hidden])"} {
@@ -104,7 +108,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().RenderIn(i18n.English))
 }
 
@@ -140,7 +144,7 @@ func TestEndMarksLineUpWithTheEnds(t *testing.T) {
 	if strings.Count(markup, "data-edge") != 2 {
 		t.Errorf("a mark inside the track is marked as an end:\n%s", markup)
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{`[data-edge="start"]`, `[data-edge="end"]`, "align-self"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s", want)

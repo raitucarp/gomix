@@ -1,45 +1,51 @@
 package rating
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // The selectors that fill the stars. Items are the radios' labels, in
 // order, so an item is filled when it or an item after it is checked, and,
 // while the pointer is over an editable rating, when it or an item after it
 // is under the pointer. The hover selectors are more specific than the
 // checked ones, so the preview wins.
 var (
-	checkedOrBeforeChecked = SelectorParam(":has(:checked), :has(~ * :checked)")
-	inHoveredRating        = SelectorParam(".gomix-rating:hover:not([data-readonly], [data-disabled]) *")
-	hoveredOrBeforeHovered = SelectorParam(".gomix-rating:hover:not([data-readonly], [data-disabled]) :hover, .gomix-rating:hover:not([data-readonly], [data-disabled]) :has(~ :hover)")
+	checkedOrBeforeChecked = styles.SelectorParam(":has(:checked), :has(~ * :checked)")
+	inHoveredRating        = styles.SelectorParam(".gomix-rating:hover:not([data-readonly], [data-disabled]) *")
+	hoveredOrBeforeHovered = styles.SelectorParam(".gomix-rating:hover:not([data-readonly], [data-disabled]) :hover, .gomix-rating:hover:not([data-readonly], [data-disabled]) :has(~ :hover)")
 )
 
 // recipe is the rating's default look.
-var recipe = NewRecipe("rating",
-	RecipeBase(
-		RootStyle(
-			InlineFlex(), ItemsCenter(), LeadingNone(),
-			CssData(SelectorParam("disabled"), Opacity(Number(0.5))),
+var recipe = ui.NewRecipe("rating",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineFlex(), styles.ItemsCenter(), styles.LeadingNone(),
+			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.5))),
 		),
-		PartStyle(partItem,
-			Relative(), InlineFlex(), FlexNone(), CursorPointer(),
-			TextColor(TokenSurfaceStrong), TransitionColors(),
-			Not(SelectorParam(":last-child, [data-half=start]"), MeBy(ValueEm(0.125))),
-			Is(checkedOrBeforeChecked, TextColor(TokenPaletteFill)),
-			Is(inHoveredRating, TextColor(TokenSurfaceStrong)),
-			Is(hoveredOrBeforeHovered, TextColor(TokenPaletteFill)),
-			Has(SelectorParam(":focus-visible"), OutlineSolid(), Outline(ValuePx(2.0)), OutlineColor(TokenPaletteHalo), RoundedSm()),
-			CssData(SelectorParam("half"), WBy(ValueEm(0.5)), OverflowHidden()),
-			In(SelectorParam("[data-readonly], [data-disabled]"), CursorDefault()),
+		ui.PartStyle(partItem,
+			styles.Relative(), styles.InlineFlex(), styles.FlexNone(), styles.CursorPointer(),
+			styles.TextColor(ui.TokenSurfaceStrong), styles.TransitionColors(),
+			styles.Not(styles.SelectorParam(":last-child, [data-half=start]"), styles.MeBy(value.Em(0.125))),
+			styles.Is(checkedOrBeforeChecked, styles.TextColor(ui.TokenPaletteFill)),
+			styles.Is(inHoveredRating, styles.TextColor(ui.TokenSurfaceStrong)),
+			styles.Is(hoveredOrBeforeHovered, styles.TextColor(ui.TokenPaletteFill)),
+			styles.Has(styles.SelectorParam(":focus-visible"), styles.OutlineSolid(), styles.Outline(value.Px(2.0)), styles.OutlineColor(ui.TokenPaletteHalo), styles.RoundedSm()),
+			styles.Data(styles.SelectorParam("half"), styles.WBy(value.Em(0.5)), styles.OverflowHidden()),
+			styles.In(styles.SelectorParam("[data-readonly], [data-disabled]"), styles.CursorDefault()),
 		),
-		PartStyle(partInput, SrOnly(), OverflowHidden()), // SrOnly alone emits overflow:overflow
-		PartStyle(partIndicator,
-			FlexNone(), FillCurrent(),
-			In(SelectorParam("[data-half=end]"), MsBy(ValueEm(-0.5))),
+		ui.PartStyle(partInput, styles.SrOnly(), styles.OverflowHidden()), // SrOnly alone emits overflow:overflow
+		ui.PartStyle(partIndicator,
+			styles.FlexNone(), styles.FillCurrent(),
+			styles.In(styles.SelectorParam("[data-half=end]"), styles.MsBy(value.Em(-0.5))),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(TextSm())),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(TextBase())),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(TextXl())),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(Text2xl())),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.TextSm())),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.TextBase())),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.TextXl())),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.Text2xl())),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func tags() *RootComponent {
-	return Root(Text("Go"), Text("HTML"), Item(Text("CSS")))
+	return Root(element.Text("Go"), element.Text("HTML"), Item(element.Text("CSS")))
 }
 
 func TestWrapHoldsItsChildren(t *testing.T) {
@@ -44,8 +46,8 @@ func TestGapsAreUtilityStyles(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"flex-wrap:wrap", "justify-content:space-evenly"} {

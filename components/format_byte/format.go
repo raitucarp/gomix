@@ -1,17 +1,20 @@
 package formatbyte
 
-import "math"
+import (
+	formatnumber "github.com/raitucarp/gomix/components/format_number"
+	"math"
+)
 
 // writtenSize is a size scaled to its unit, ready to be written by the
 // server or, with the same numbers, by the browser.
 type writtenSize struct {
-	locale                FormatNumberLocale
+	locale                formatnumber.Locale
 	value                 float64
 	maximumFractionDigits int
 	unitDisplay           UnitDisplay
 	// unit is the unit FormatNumber and Intl write, or empty for a
 	// binary unit, written as label after the number.
-	unit      FormatNumberUnit
+	unit      formatnumber.Unit
 	label     string
 	separator string
 }
@@ -24,7 +27,7 @@ func (size *RootComponent) written() writtenSize {
 	}
 	result := scale(math.Abs(size.value), base, units)
 	written := writtenSize{
-		locale:                FormatNumberLocale(size.locale),
+		locale:                formatnumber.Locale(size.locale),
 		value:                 math.Copysign(result.value, size.value),
 		maximumFractionDigits: size.maximumFractionDigits,
 		unitDisplay:           size.unitDisplay,
@@ -50,7 +53,7 @@ func (size *RootComponent) written() writtenSize {
 
 // number writes the scaled value alone.
 func (written writtenSize) number() string {
-	return FormatNumber(written.value).
+	return formatnumber.Root(written.value).
 		Locale(written.locale).
 		MaximumFractionDigits(written.maximumFractionDigits).
 		String()
@@ -61,10 +64,10 @@ func (written writtenSize) text() string {
 	if written.unit == "" {
 		return written.number() + written.separator + written.label
 	}
-	return FormatNumber(written.value).
+	return formatnumber.Root(written.value).
 		Locale(written.locale).
 		MaximumFractionDigits(written.maximumFractionDigits).
 		Unit(written.unit).
-		UnitDisplay(FormatNumberUnitDisplay(written.unitDisplay)).
+		UnitDisplay(formatnumber.UnitDisplay(written.unitDisplay)).
 		String()
 }

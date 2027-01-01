@@ -1,23 +1,28 @@
 package grid
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // recipe is the grid's default look. Apps can extend it.
-var recipe = NewRecipe("grid",
-	RecipeBase(
-		RootStyle(Grid()),
-		PartStyle(partItem, MinW(0)),
+var recipe = ui.NewRecipe("grid",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Grid()),
+		ui.PartStyle(partItem, styles.MinW(0)),
 	),
 
-	RecipeVariant(keyAutoFlow, string(AutoFlowRow), RootStyle(GridFlowRow())),
-	RecipeVariant(keyAutoFlow, string(AutoFlowColumn), RootStyle(GridFlowCol())),
-	RecipeVariant(keyAutoFlow, string(AutoFlowDense), RootStyle(GridFlowDense())),
-	RecipeVariant(keyAutoFlow, string(AutoFlowRowDense), RootStyle(GridFlowRowDense())),
-	RecipeVariant(keyAutoFlow, string(AutoFlowColumnDense), RootStyle(GridFlowColDense())),
+	ui.RecipeVariant(keyAutoFlow, string(AutoFlowRow), ui.RootStyle(styles.GridFlowRow())),
+	ui.RecipeVariant(keyAutoFlow, string(AutoFlowColumn), ui.RootStyle(styles.GridFlowCol())),
+	ui.RecipeVariant(keyAutoFlow, string(AutoFlowDense), ui.RootStyle(styles.GridFlowDense())),
+	ui.RecipeVariant(keyAutoFlow, string(AutoFlowRowDense), ui.RootStyle(styles.GridFlowRowDense())),
+	ui.RecipeVariant(keyAutoFlow, string(AutoFlowColumnDense), ui.RootStyle(styles.GridFlowColDense())),
 
-	RecipeVariant(keyAlign, string(AlignStart), RootStyle(ItemsStart())),
-	RecipeVariant(keyAlign, string(AlignCenter), RootStyle(ItemsCenter())),
-	RecipeVariant(keyAlign, string(AlignEnd), RootStyle(ItemsEnd())),
-	RecipeVariant(keyAlign, string(AlignStretch), RootStyle(ItemsStretch())),
-	RecipeVariant(keyAlign, string(AlignBaseline), RootStyle(ItemsBaseline())),
+	ui.RecipeVariant(keyAlign, string(AlignStart), ui.RootStyle(styles.ItemsStart())),
+	ui.RecipeVariant(keyAlign, string(AlignCenter), ui.RootStyle(styles.ItemsCenter())),
+	ui.RecipeVariant(keyAlign, string(AlignEnd), ui.RootStyle(styles.ItemsEnd())),
+	ui.RecipeVariant(keyAlign, string(AlignStretch), ui.RootStyle(styles.ItemsStretch())),
+	ui.RecipeVariant(keyAlign, string(AlignBaseline), ui.RootStyle(styles.ItemsBaseline())),
 
-	RecipeVariant(keyInline, "true", RootStyle(InlineGrid())),
+	ui.RecipeVariant(keyInline, "true", ui.RootStyle(styles.InlineGrid())),
 )

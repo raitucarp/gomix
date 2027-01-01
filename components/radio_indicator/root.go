@@ -1,17 +1,23 @@
 package radio_indicator
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a radio indicator.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders an unchecked radio indicator.
 func Root() *RootComponent {
-	dot := Span().Element()
+	dot := element.Span().Element()
 	recipe.Part(dot, partDot)
 
-	element := Span(dot).Element()
-	recipe.Part(element, RootPart)
+	element := element.Span(dot).Element()
+	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("data-state", stateUnchecked)
 	element.Aria("hidden", "true")
 	return &RootComponent{element: element}
@@ -38,24 +44,26 @@ func (indicator *RootComponent) Filled() *RootComponent {
 
 // Variant sets the radio indicator's look.
 func (indicator *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(indicator.element, KeyVariant, string(variant))
+	recipe.Set(indicator.element, ui.KeyVariant, string(variant))
 	return indicator
 }
 
 // Size sets the radio indicator's size.
 func (indicator *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(indicator.element, KeySize, string(size))
+	recipe.Set(indicator.element, ui.KeySize, string(size))
 	return indicator
 }
 
 // Palette sets the colours of a checked radio indicator.
-func (indicator *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(indicator.element, palette)
+func (indicator *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(indicator.element, palette)
 	return indicator
 }
 
 // Element returns the radio indicator's element.
-func (indicator *RootComponent) Element() *HtmlElement { return indicator.element }
+func (indicator *RootComponent) Element() *element.HtmlElement { return indicator.element }
 
 // Component returns the radio indicator for utility styles.
-func (indicator *RootComponent) Component() *Comp { return &Comp{El: indicator.element} }
+func (indicator *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: indicator.element}
+}

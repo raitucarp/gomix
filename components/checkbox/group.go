@@ -1,20 +1,26 @@
 package checkbox
 
-import "slices"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"slices"
+)
 
 // GroupComponent is a set of checkboxes that submit under one name.
 type GroupComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	items   []*RootComponent
 }
 
 // Group renders checkboxes as one group, in a column unless Orientation
 // says otherwise. Name the group with the legend of a Fieldset around it.
 func Group(items ...*RootComponent) *GroupComponent {
-	group := &GroupComponent{element: Div().Element(), items: items}
+	group := &GroupComponent{element: element.Div().Element(), items: items}
 	group.element.Role("group")
 	recipe.Part(group.element, partGroup)
-	group.element.AddAttribute("data-orientation", string(OrientationVertical))
+	group.element.AddAttribute("data-orientation", string(ui.OrientationVertical))
 	for _, item := range items {
 		group.element.Children(item.element)
 	}
@@ -42,7 +48,7 @@ func (group *GroupComponent) DefaultValue(values ...string) *GroupComponent {
 
 // Orientation lays the checkboxes out in a column (vertical, the default)
 // or a row (horizontal).
-func (group *GroupComponent) Orientation(orientation Orientation) *GroupComponent {
+func (group *GroupComponent) Orientation(orientation behavior.Orientation) *GroupComponent {
 	group.element.AddAttribute("data-orientation", string(orientation))
 	return group
 }
@@ -82,13 +88,13 @@ func (group *GroupComponent) Size(size Size) *GroupComponent {
 }
 
 // Palette sets the colour of every checkbox of the group.
-func (group *GroupComponent) Palette(palette Palette) *GroupComponent {
-	SetPalette(group.element, palette)
+func (group *GroupComponent) Palette(palette ui.Palette) *GroupComponent {
+	ui.SetPalette(group.element, palette)
 	return group
 }
 
 // Element returns the group's element.
-func (group *GroupComponent) Element() *HtmlElement { return group.element }
+func (group *GroupComponent) Element() *element.HtmlElement { return group.element }
 
 // Component returns the group for utility styles.
-func (group *GroupComponent) Component() *Comp { return &Comp{El: group.element} }
+func (group *GroupComponent) Component() *components.Comp { return &components.Comp{El: group.element} }

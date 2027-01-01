@@ -1,21 +1,28 @@
 package group
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a group.
 type RootComponent struct {
-	element *HtmlElement
-	items   []*HtmlElement
+	element *element.HtmlElement
+	items   []*element.HtmlElement
 }
 
 // Root renders children side by side as a group.
-func Root(children ...IsComponent) *RootComponent {
-	group := &RootComponent{element: Div().Element()}
-	recipe.Part(group.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	group := &RootComponent{element: element.Div().Element()}
+	recipe.Part(group.element, ui.RootPart)
 	group.element.Role("group")
 	for index, child := range children {
 		item := child.Element()
 		addClass(item, recipe.ClassOf(partItem))
 		item.AddAttribute("data-"+string(keyItemPosition), position(index, len(children)))
-		item.AddAttribute("data-"+string(keyItemOrientation), string(OrientationHorizontal))
+		item.AddAttribute("data-"+string(keyItemOrientation), string(ui.OrientationHorizontal))
 		group.element.Children(item)
 		group.items = append(group.items, item)
 	}
@@ -53,8 +60,8 @@ func (group *RootComponent) Grow() *RootComponent {
 
 // Orientation lays the children out side by side (the default) or
 // stacked.
-func (group *RootComponent) Orientation(orientation Orientation) *RootComponent {
-	recipe.Set(group.element, KeyOrientation, string(orientation))
+func (group *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
+	recipe.Set(group.element, ui.KeyOrientation, string(orientation))
 	group.element.Aria("orientation", string(orientation))
 	group.markItems(keyItemOrientation, string(orientation))
 	return group
@@ -67,14 +74,14 @@ func (group *RootComponent) Label(label string) *RootComponent {
 }
 
 // markItems sets a variant attribute on every child.
-func (group *RootComponent) markItems(key VariantKey, value string) {
+func (group *RootComponent) markItems(key ui.VariantKey, value string) {
 	for _, item := range group.items {
 		item.AddAttribute("data-"+string(key), value)
 	}
 }
 
 // Element returns the group's element.
-func (group *RootComponent) Element() *HtmlElement { return group.element }
+func (group *RootComponent) Element() *element.HtmlElement { return group.element }
 
 // Component returns the group for utility styles.
-func (group *RootComponent) Component() *Comp { return &Comp{El: group.element} }
+func (group *RootComponent) Component() *components.Comp { return &components.Comp{El: group.element} }

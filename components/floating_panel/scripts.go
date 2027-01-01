@@ -1,6 +1,9 @@
 package floating_panel
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the floating panel behaviour, gomixFloatingPanel.
 //
@@ -8,7 +11,7 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("floating-panel", scripts)
+	behavior.RegisterScripts("floating-panel", scripts)
 }
 
 // floatingPanelData names the floating panel behaviour, defined in

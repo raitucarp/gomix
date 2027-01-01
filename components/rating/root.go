@@ -1,13 +1,17 @@
 package rating
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 )
 
 // RootComponent is a rating: a radio group of stars.
 type RootComponent struct {
-	element   *HtmlElement
+	element   *element.HtmlElement
 	count     int
 	value     float64
 	name      string
@@ -20,10 +24,10 @@ type RootComponent struct {
 
 // Root renders a rating of five stars, none chosen.
 func Root() *RootComponent {
-	rating := &RootComponent{element: Div().Element(), count: 5}
-	recipe.Part(rating.element, RootPart)
+	rating := &RootComponent{element: element.Div().Element(), count: 5}
+	recipe.Part(rating.element, ui.RootPart)
 	rating.element.Role("radiogroup")
-	SetPalette(rating.element, PaletteOrange)
+	ui.SetPalette(rating.element, ui.PaletteOrange)
 	rating.render()
 	return rating
 }
@@ -44,11 +48,11 @@ func (rating *RootComponent) render() {
 	if rating.readOnly && rating.name != "" && rating.value > 0 {
 		// Disabled radios are not submitted, so a read-only rating sends
 		// its score from a hidden field.
-		hidden := Input().Type(HiddenInputType).Name(rating.name).Value(strconv.FormatFloat(rating.value, 'f', -1, 64)).Element()
+		hidden := element.Input().Type(element.HiddenInputType).Name(rating.name).Value(strconv.FormatFloat(rating.value, 'f', -1, 64)).Element()
 		rating.element.Children(hidden)
 	}
 	if rating.label == "" {
-		rating.element.AriaTranslation("label", Messages.Rating())
+		rating.element.AriaTranslation("label", messages.Messages.Rating())
 	} else {
 		rating.element.Aria("label", rating.label)
 	}
@@ -138,18 +142,20 @@ func (rating *RootComponent) Required() *RootComponent {
 
 // Size sets the size of the stars.
 func (rating *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(rating.element, KeySize, string(size))
+	recipe.Set(rating.element, ui.KeySize, string(size))
 	return rating
 }
 
 // Palette sets the colour of the filled stars; orange by default.
-func (rating *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(rating.element, palette)
+func (rating *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(rating.element, palette)
 	return rating
 }
 
 // Element returns the rating's element.
-func (rating *RootComponent) Element() *HtmlElement { return rating.element }
+func (rating *RootComponent) Element() *element.HtmlElement { return rating.element }
 
 // Component returns the rating for utility styles.
-func (rating *RootComponent) Component() *Comp { return &Comp{El: rating.element} }
+func (rating *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: rating.element}
+}

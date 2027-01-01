@@ -5,6 +5,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/button"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -56,13 +61,13 @@ func TestToasterIsALiveRegionWithATemplate(t *testing.T) {
 			t.Errorf("template lacks the %s glyph", toastType)
 		}
 	}
-	if script, err := Script(); err != nil || !strings.Contains(script, "gomixToaster") {
+	if script, err := behavior.Script(); err != nil || !strings.Contains(script, "gomixToaster") {
 		t.Errorf("toaster script missing from the bundle (%v)", err)
 	}
 }
 
 func TestTriggerCarriesTheToast(t *testing.T) {
-	html := Trigger(Button(Text("Save")), Root("Saved").TypeSuccess()).Element().Render()
+	html := Trigger(button.Root(element.Text("Save")), Root("Saved").TypeSuccess()).Element().Render()
 	want := `data-toast="{&#34;title&#34;:&#34;Saved&#34;,&#34;type&#34;:&#34;success&#34;,&#34;duration&#34;:5000}"`
 	if !strings.Contains(html, want) {
 		t.Errorf("trigger lacks %s:\n%s", want, html)
@@ -79,7 +84,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	for _, want := range []string{"@starting-style", `[data-placement="top-start"]`, `[data-type=error]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -89,7 +94,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 func TestPageCSSSlidesToasts(t *testing.T) {
 	page := Toaster(Root("Saved")).Element()
-	all := checkCSS(t, []string{PageStyles(ThemeDefault, page.GetNode())})
+	all := checkCSS(t, []string{components.PageStyles(theme.Default, page.GetNode())})
 	if !strings.Contains(all, `.gomix-toast[data-state="closed"]`) {
 		t.Errorf("page CSS lacks the toast stylesheet:\n%s", all)
 	}
@@ -121,7 +126,7 @@ func checkCSS(t *testing.T, rules []string) string {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, toasterData, toasterBinding); err != nil {
+	if err := behavior.CheckScript(scripts, toasterData, toasterBinding); err != nil {
 		t.Error(err)
 	}
 }

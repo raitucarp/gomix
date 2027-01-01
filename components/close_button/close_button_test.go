@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -18,7 +21,7 @@ func TestCloseButtonIsAGhostButtonLabelledClose(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Outline).Size(SizeSm).Palette(PaletteGray).CommandFor("settings").Command(CommandClose).Element().Render()
+	long := Root().Variant(Outline).Size(SizeSm).Palette(ui.PaletteGray).CommandFor("settings").Command(CommandClose).Element().Render()
 	short := Root().VariantOutline().SizeSmall().PaletteGray().CommandFor("settings").CommandClose().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -39,7 +42,7 @@ func TestLabelAndDisabled(t *testing.T) {
 
 func TestPageCSSIsValid(t *testing.T) {
 	page := Root().Element()
-	all := checkCSS(t, []string{PageStyles(ThemeDefault, page.GetNode())})
+	all := checkCSS(t, []string{components.PageStyles(theme.Default, page.GetNode())})
 	if !strings.Contains(all, "gomix-button") {
 		t.Errorf("page CSS lacks the button recipe:\n%s", all)
 	}

@@ -1,13 +1,14 @@
 package selectbox
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
 	"net/url"
 	"strings"
 	"testing"
 )
 
 func TestGlyphImageIsAStandaloneSvg(t *testing.T) {
-	address := glyphImage(GlyphCheck)
+	address := glyphImage(ui.GlyphCheck)
 	svg, err := url.QueryUnescape(strings.TrimPrefix(address, "data:image/svg+xml,"))
 	if err != nil {
 		t.Fatal(err)

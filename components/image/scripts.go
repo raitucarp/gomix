@@ -1,6 +1,9 @@
 package image
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the behaviour that shows the fallback.
 //
@@ -8,5 +11,5 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("image", scripts)
+	behavior.RegisterScripts("image", scripts)
 }

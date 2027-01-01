@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -86,7 +90,7 @@ func TestDisabledLeavesTheColourOut(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Format(FormatHsl).Size(SizeLg).Palette(PaletteCyan))
+	long := render(Root().Format(FormatHsl).Size(SizeLg).Palette(ui.PaletteCyan))
 	short := render(Root().FormatHsl().SizeLarge().PaletteCyan())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -99,7 +103,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	err := CheckScript(scripts, colorPickerData,
+	err := behavior.CheckScript(scripts, colorPickerData,
 		nativeInputBinding, triggerBinding, triggerSwatchBinding, valueTextBinding, contentBinding,
 		areaBinding, areaThumbBinding, channelSliderBinding, channelTrackBinding, channelThumbBinding,
 		channelGroupBinding, channelFieldBinding, channelInputBinding, formatSelectBinding,
@@ -108,13 +112,13 @@ func TestScriptDefinesEveryBinding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := CheckMessages(scripts, colorPickerData, areaValueMessage); err != nil {
+	if err := behavior.CheckMessages(scripts, colorPickerData, areaValueMessage); err != nil {
 		t.Error(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{"[popover]:not(:popover-open)", "conic-gradient(", "touch-action:none", "border-radius:50%", ".gomix-color-picker__channel-slider:is([data-channel=alpha])"} {
@@ -131,7 +135,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 
@@ -155,7 +159,7 @@ func assertValidCSS(t *testing.T, rules []string) {
 }
 
 func TestPlacementShortcutsMoveThePopover(t *testing.T) {
-	long := render(Root().Placement(PlacementTopEnd))
+	long := render(Root().Placement(ui.PlacementTopEnd))
 	short := render(Root().PlacementTopEnd())
 	if long != short || !strings.Contains(short, `data-placement="top-end"`) {
 		t.Errorf("placement shortcut differs or is missing:\n%s\n%s", long, short)

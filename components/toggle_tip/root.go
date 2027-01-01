@@ -1,8 +1,16 @@
 package toggle_tip
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/popover"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a toggle tip: its button and its tip.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	trigger    *TriggerComponent
 	content    *ContentComponent
@@ -12,9 +20,9 @@ type RootComponent struct {
 // Root renders a toggle tip. identifier is the id of the tip and must be
 // unique on the page. parts are the trigger and the content; the tip
 // shows below the button.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
-	toggleTip := &RootComponent{element: Span().Element(), identifier: identifier}
-	recipe.Part(toggleTip.element, RootPart)
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
+	toggleTip := &RootComponent{element: element.Span().Element(), identifier: identifier}
+	recipe.Part(toggleTip.element, ui.RootPart)
 	for _, part := range parts {
 		switch part := part.(type) {
 		case *TriggerComponent:
@@ -29,30 +37,30 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 		toggleTip.trigger.element.AddAttribute("popovertarget", identifier)
 		toggleTip.trigger.element.Aria("controls", identifier)
 	}
-	return toggleTip.Placement(PlacementBottom)
+	return toggleTip.Placement(ui.PlacementBottom)
 }
 
 // Placement sets where the tip sits next to the button. It moves to the
 // opposite side when there is no room.
-func (toggleTip *RootComponent) Placement(placement Placement) *RootComponent {
+func (toggleTip *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	if toggleTip.trigger != nil && toggleTip.content != nil {
 		positioner := toggleTip.content.element
 		positioner.RemoveAttribute("data-style-default")
 		positioner.RemoveAttribute("data-classname")
-		Anchor(toggleTip.trigger.element, positioner, toggleTip.identifier+"-trigger", placement)
+		behavior.Anchor(toggleTip.trigger.element, positioner, toggleTip.identifier+"-trigger", placement)
 	}
 	return toggleTip
 }
 
 // Size sets how large the button and the tip's text are.
 func (toggleTip *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(toggleTip.element, KeySize, string(size))
+	recipe.Set(toggleTip.element, ui.KeySize, string(size))
 	return toggleTip
 }
 
 // Palette sets the colour of the button's focus ring.
-func (toggleTip *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(toggleTip.element, palette)
+func (toggleTip *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(toggleTip.element, palette)
 	return toggleTip
 }
 
@@ -61,13 +69,15 @@ func (toggleTip *RootComponent) ShowArrow() *RootComponent {
 	if !toggleTip.arrow && toggleTip.content != nil {
 		toggleTip.arrow = true
 		panel := toggleTip.content.panel.GetNode()
-		panel.InsertBefore(PopoverArrow().Element().GetNode(), panel.FirstChild)
+		panel.InsertBefore(popover.Arrow().Element().GetNode(), panel.FirstChild)
 	}
 	return toggleTip
 }
 
 // Element returns the toggle tip's element.
-func (toggleTip *RootComponent) Element() *HtmlElement { return toggleTip.element }
+func (toggleTip *RootComponent) Element() *element.HtmlElement { return toggleTip.element }
 
 // Component returns the toggle tip for utility styles.
-func (toggleTip *RootComponent) Component() *Comp { return &Comp{El: toggleTip.element} }
+func (toggleTip *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: toggleTip.element}
+}

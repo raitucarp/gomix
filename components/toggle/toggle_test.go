@@ -4,12 +4,16 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestToggleIsAPressButton(t *testing.T) {
-	html := Root(RenderGlyph(GlyphStar)).Label("Favourite").Element().Render()
+	html := Root(ui.RenderGlyph(ui.GlyphStar)).Label("Favourite").Element().Render()
 	for _, want := range []string{"<button", `type="button"`, `aria-pressed="false"`, `aria-label="Favourite"`, "gomix-toggle__icon"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("toggle lacks %s:\n%s", want, html)
@@ -18,7 +22,7 @@ func TestToggleIsAPressButton(t *testing.T) {
 }
 
 func TestBehaviourAttributes(t *testing.T) {
-	html := Root(Text("Bold")).DefaultPressed().Element().Render()
+	html := Root(element.Text("Bold")).DefaultPressed().Element().Render()
 	for _, want := range []string{`aria-pressed="true"`, `x-data="gomixToggle({&#34;pressed&#34;:true})"`, `x-bind="root"`, `x-modelable="pressed"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("toggle lacks %s:\n%s", want, html)
@@ -27,31 +31,31 @@ func TestBehaviourAttributes(t *testing.T) {
 }
 
 func TestScriptIsRegistered(t *testing.T) {
-	if err := CheckScript(scripts, toggleData, toggleBinding); err != nil {
+	if err := behavior.CheckScript(scripts, toggleData, toggleBinding); err != nil {
 		t.Error(err)
 	}
-	script, err := Script()
+	script, err := behavior.Script()
 	if err != nil || !strings.Contains(script, "gomixToggle") {
 		t.Errorf("toggle script missing from the bundle (%v)", err)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("B")).Variant(Outline).Size(SizeLg).Palette(PalettePurple).Element().Render()
-	short := Root(Text("B")).VariantOutline().SizeLarge().PalettePurple().Element().Render()
+	long := Root(element.Text("B")).Variant(Outline).Size(SizeLg).Palette(ui.PalettePurple).Element().Render()
+	short := Root(element.Text("B")).VariantOutline().SizeLarge().PalettePurple().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }
 
 func TestDisabledToggleIsDisabled(t *testing.T) {
-	if html := Root(Text("B")).Disabled().Element().Render(); !strings.Contains(html, " disabled") {
+	if html := Root(element.Text("B")).Disabled().Element().Render(); !strings.Contains(html, " disabled") {
 		t.Errorf("disabled toggle is not disabled:\n%s", html)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	if !strings.Contains(all, "aria-pressed=true") {
 		t.Errorf("recipe has no pressed state:\n%s", all)
 	}

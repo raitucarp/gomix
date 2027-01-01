@@ -1,15 +1,19 @@
 package table
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // ColumnHeaderComponent is the heading of a column, or of a row.
 type ColumnHeaderComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // ColumnHeader renders the heading of a column, a th with scope col.
-func ColumnHeader(children ...IsComponent) *ColumnHeaderComponent {
-	element := Th().Element()
+func ColumnHeader(children ...components.IsComponent) *ColumnHeaderComponent {
+	element := element.Th().Element()
 	recipe.Part(element, partColumnHeader)
 	element.AddAttribute("scope", "col")
 	for _, child := range children {
@@ -50,4 +54,4 @@ func (header *ColumnHeaderComponent) Span(count int) *ColumnHeaderComponent {
 }
 
 // Element returns the header's element.
-func (header *ColumnHeaderComponent) Element() *HtmlElement { return header.element }
+func (header *ColumnHeaderComponent) Element() *element.HtmlElement { return header.element }

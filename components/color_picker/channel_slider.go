@@ -1,6 +1,9 @@
 package color_picker
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // The channels a slider sets.
 const (
@@ -11,8 +14,8 @@ const (
 // channelSlider renders the slider for the hue or the alpha: a track
 // painted by the behaviour script, over a checkerboard for alpha, and a
 // thumb that takes the keyboard.
-func channelSlider(channel string, label string, maximum int) *HtmlElement {
-	thumb := Div().Element()
+func channelSlider(channel string, label string, maximum int) *element.HtmlElement {
+	thumb := element.Div().Element()
 	recipe.Part(thumb, partChannelThumb)
 	thumb.AddAttribute("data-channel", channel)
 	thumb.Role("slider")
@@ -22,12 +25,12 @@ func channelSlider(channel string, label string, maximum int) *HtmlElement {
 	thumb.Aria("valuemax", strconv.Itoa(maximum))
 	channelThumbBinding.Bind(thumb)
 
-	track := Div(thumb).Element()
+	track := element.Div(thumb).Element()
 	recipe.Part(track, partChannelTrack)
 	track.AddAttribute("data-channel", channel)
 	channelTrackBinding.Bind(track)
 
-	element := Div(track).Element()
+	element := element.Div(track).Element()
 	recipe.Part(element, partChannelSlider)
 	element.AddAttribute("data-channel", channel)
 	channelSliderBinding.Bind(element)

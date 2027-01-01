@@ -1,6 +1,11 @@
 package datepicker
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/calendar"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"slices"
 	"time"
 )
@@ -78,7 +83,7 @@ func (picker *RootComponent) DisabledDates(dates ...time.Time) *RootComponent {
 
 // Locale sets the calendar's month and weekday names and first day of the
 // week; CalendarEnglish when not set.
-func (picker *RootComponent) Locale(locale CalendarLocale) *RootComponent {
+func (picker *RootComponent) Locale(locale calendar.Locale) *RootComponent {
 	picker.locale = locale
 	picker.update()
 	return picker
@@ -100,7 +105,7 @@ func (picker *RootComponent) Presets(presets ...Preset) *RootComponent {
 }
 
 // Placement sets where the calendar opens, relative to the inputs.
-func (picker *RootComponent) Placement(placement Placement) *RootComponent {
+func (picker *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	picker.placement = placement
 	picker.update()
 	return picker
@@ -132,7 +137,7 @@ func (picker *RootComponent) Invalid() *RootComponent {
 // Variant sets the look of the inputs.
 func (picker *RootComponent) Variant(variant Variant) *RootComponent {
 	picker.variant = variant
-	recipe.Set(picker.element, KeyVariant, string(variant))
+	recipe.Set(picker.element, ui.KeyVariant, string(variant))
 	picker.update()
 	return picker
 }
@@ -140,19 +145,21 @@ func (picker *RootComponent) Variant(variant Variant) *RootComponent {
 // Size sets the size of the inputs and the calendar.
 func (picker *RootComponent) Size(size Size) *RootComponent {
 	picker.size = size
-	recipe.Set(picker.element, KeySize, string(size))
+	recipe.Set(picker.element, ui.KeySize, string(size))
 	picker.update()
 	return picker
 }
 
 // Palette sets the colours of the chosen days and the focus rings.
-func (picker *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(picker.element, palette)
+func (picker *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(picker.element, palette)
 	return picker
 }
 
 // Element returns the date picker's element.
-func (picker *RootComponent) Element() *HtmlElement { return picker.element }
+func (picker *RootComponent) Element() *element.HtmlElement { return picker.element }
 
 // Component returns the date picker for utility styles.
-func (picker *RootComponent) Component() *Comp { return &Comp{El: picker.element} }
+func (picker *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: picker.element}
+}

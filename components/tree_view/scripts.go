@@ -1,10 +1,13 @@
 package treeview
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("tree-view", scripts)
+	behavior.RegisterScripts("tree-view", scripts)
 }

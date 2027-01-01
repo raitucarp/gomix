@@ -1,19 +1,23 @@
 package splitter
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // PanelComponent is one of the areas a splitter divides.
 type PanelComponent struct {
 	id      string
-	element *HtmlElement
+	element *element.HtmlElement
 	size    int // the default size, in percent; 0 shares what is left
 	minimum int
 	maximum int
 }
 
 // Panel renders a panel. Its id names it among the splitter's panels.
-func Panel(id string, children ...IsComponent) *PanelComponent {
-	panel := &PanelComponent{id: id, element: Div().Element(), maximum: 100}
+func Panel(id string, children ...components.IsComponent) *PanelComponent {
+	panel := &PanelComponent{id: id, element: element.Div().Element(), maximum: 100}
 	recipe.Part(panel.element, partPanel)
 	panel.element.AddAttribute("data-id", id)
 	for _, child := range children {
@@ -44,4 +48,4 @@ func (panel *PanelComponent) MaxSize(percent int) *PanelComponent {
 }
 
 // Element returns the panel's element.
-func (panel *PanelComponent) Element() *HtmlElement { return panel.element }
+func (panel *PanelComponent) Element() *element.HtmlElement { return panel.element }

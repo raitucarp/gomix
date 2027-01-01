@@ -1,6 +1,10 @@
 package listbox
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
 	"slices"
 	"strconv"
 )
@@ -8,9 +12,9 @@ import (
 // RootComponent is a listbox: an optional label, the list of options and
 // the hidden inputs that submit the selection.
 type RootComponent struct {
-	element      *HtmlElement
-	content      *HtmlElement
-	hiddenInputs *HtmlElement
+	element      *element.HtmlElement
+	content      *element.HtmlElement
+	hiddenInputs *element.HtmlElement
 	name         string
 	identifier   string
 	items        []*ItemComponent
@@ -29,14 +33,14 @@ func Root(name string, entries ...Entry) *RootComponent {
 		items = append(items, entry.items()...)
 	}
 	listbox := &RootComponent{
-		element:      Div().Element(),
-		content:      Div().Element(),
-		hiddenInputs: Div().Element(),
+		element:      element.Div().Element(),
+		content:      element.Div().Element(),
+		hiddenInputs: element.Div().Element(),
 		name:         name,
 		identifier:   identifier(name),
 		items:        items,
 	}
-	recipe.Part(listbox.element, RootPart)
+	recipe.Part(listbox.element, ui.RootPart)
 	recipe.Part(listbox.content, partContent)
 	listbox.content.Id(listbox.identifier + "-content")
 	listbox.content.Role("listbox")
@@ -73,7 +77,7 @@ func (listbox *RootComponent) update() {
 		isSelected := slices.Contains(selected, item.value)
 		item.render(isSelected)
 		if isSelected {
-			listbox.hiddenInputs.Children(Input().Type(HiddenInputType).Name(listbox.name).Value(item.value))
+			listbox.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(listbox.name).Value(item.value))
 		}
 	}
 	listbox.options.Value = nil
@@ -95,7 +99,7 @@ func (listbox *RootComponent) selection() []string {
 
 // Label shows a label above the list and names the list with it.
 func (listbox *RootComponent) Label(text string) *RootComponent {
-	label := Span(Text(text)).Element()
+	label := element.Span(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
 	label.Id(listbox.identifier + "-label")
 	listbox.content.Aria("labelledby", listbox.identifier+"-label")
@@ -130,9 +134,9 @@ func (listbox *RootComponent) Deselectable() *RootComponent {
 // Horizontal lays the options out in a row, moved through with the left
 // and right arrow keys.
 func (listbox *RootComponent) Horizontal() *RootComponent {
-	listbox.options.Orientation = string(OrientationHorizontal)
-	listbox.content.Aria("orientation", string(OrientationHorizontal))
-	recipe.Set(listbox.element, KeyOrientation, string(OrientationHorizontal))
+	listbox.options.Orientation = string(ui.OrientationHorizontal)
+	listbox.content.Aria("orientation", string(ui.OrientationHorizontal))
+	recipe.Set(listbox.element, ui.KeyOrientation, string(ui.OrientationHorizontal))
 	listbox.update()
 	return listbox
 }
@@ -142,7 +146,7 @@ func (listbox *RootComponent) Horizontal() *RootComponent {
 func (listbox *RootComponent) Columns(columns int) *RootComponent {
 	listbox.options.Columns = columns
 	listbox.content.AddAttribute("data-layout", "grid")
-	listbox.content.Style(GridCols(columns))
+	listbox.content.Style(styles.GridCols(columns))
 	listbox.update()
 	return listbox
 }
@@ -167,24 +171,26 @@ func (listbox *RootComponent) Disabled() *RootComponent {
 
 // Variant sets the listbox's look.
 func (listbox *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(listbox.element, KeyVariant, string(variant))
+	recipe.Set(listbox.element, ui.KeyVariant, string(variant))
 	return listbox
 }
 
 // Size sets the listbox's size.
 func (listbox *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(listbox.element, KeySize, string(size))
+	recipe.Set(listbox.element, ui.KeySize, string(size))
 	return listbox
 }
 
 // Palette sets the colours of the selected options and the focus ring.
-func (listbox *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(listbox.element, palette)
+func (listbox *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(listbox.element, palette)
 	return listbox
 }
 
 // Element returns the listbox's element.
-func (listbox *RootComponent) Element() *HtmlElement { return listbox.element }
+func (listbox *RootComponent) Element() *element.HtmlElement { return listbox.element }
 
 // Component returns the listbox for utility styles.
-func (listbox *RootComponent) Component() *Comp { return &Comp{El: listbox.element} }
+func (listbox *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: listbox.element}
+}

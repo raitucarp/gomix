@@ -4,19 +4,21 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func orders() *RootComponent {
 	return Root(
-		Caption(Text("Orders")),
-		Header(Row(ColumnHeader(Text("Order")), ColumnHeader(Text("Total")).Numeric().Sort(SortDescending))),
+		Caption(element.Text("Orders")),
+		Header(Row(ColumnHeader(element.Text("Order")), ColumnHeader(element.Text("Total")).Numeric().Sort(SortDescending))),
 		Body(
-			Row(Cell(Text("#1042")), Cell(Text("$42.00")).Numeric()),
-			Row(Cell(Text("#1043")), Cell(Text("$7.50")).Numeric()).Selected(),
+			Row(Cell(element.Text("#1042")), Cell(element.Text("$42.00")).Numeric()),
+			Row(Cell(element.Text("#1043")), Cell(element.Text("$7.50")).Numeric()).Selected(),
 		),
-		Footer(Row(Cell(Text("Total")), Cell(Text("$49.50")).Numeric())),
+		Footer(Row(Cell(element.Text("Total")), Cell(element.Text("$49.50")).Numeric())),
 	)
 }
 
@@ -39,7 +41,7 @@ func TestTableUsesNativeTableElements(t *testing.T) {
 }
 
 func TestHeadersAndCellsTakeAlignmentAndSpan(t *testing.T) {
-	html := Row(ColumnHeader(Text("Name")).RowHeader().Align(AlignCenter), Cell(Text("x")).AlignEnd().Span(2)).Element().Render()
+	html := Row(ColumnHeader(element.Text("Name")).RowHeader().Align(AlignCenter), Cell(element.Text("x")).AlignEnd().Span(2)).Element().Render()
 	for _, want := range []string{`scope="row"`, `data-align="center"`, `data-align="end"`, `colspan="2"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("row lacks %s:\n%s", want, html)
@@ -57,7 +59,7 @@ func TestScrollAreaIsAFocusableNamedRegion(t *testing.T) {
 }
 
 func TestCaptionTop(t *testing.T) {
-	if html := Caption(Text("Orders")).Top().Element().Render(); !strings.Contains(html, `data-placement="top"`) {
+	if html := Caption(element.Text("Orders")).Top().Element().Render(); !strings.Contains(html, `data-placement="top"`) {
 		t.Errorf("caption not placed on top:\n%s", html)
 	}
 }
@@ -73,17 +75,17 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 			t.Errorf("missing %s", attribute)
 		}
 	}
-	if Cell(Text("1")).Align(AlignEnd).Element().Render() != Cell(Text("1")).AlignEnd().Element().Render() {
+	if Cell(element.Text("1")).Align(AlignEnd).Element().Render() != Cell(element.Text("1")).AlignEnd().Element().Render() {
 		t.Error("cell alignment shortcut differs")
 	}
-	if ColumnHeader(Text("1")).Sort(SortAscending).Element().Render() != ColumnHeader(Text("1")).SortAscending().Element().Render() {
+	if ColumnHeader(element.Text("1")).Sort(SortAscending).Element().Render() != ColumnHeader(element.Text("1")).SortAscending().Element().Render() {
 		t.Error("sort shortcut differs")
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-table__cell", `[data-striped="true"]`, "nth-child(odd)", "position:sticky", "box-shadow"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

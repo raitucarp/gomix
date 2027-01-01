@@ -5,15 +5,20 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func views() *RootComponent {
 	return Root(
-		Item("list", Text("List")),
-		Item("board", Text("Board")),
-		Item("calendar", Text("Calendar")),
+		Item("list", element.Text("List")),
+		Item("board", element.Text("Board")),
+		Item("calendar", element.Text("Calendar")),
 	)
 }
 
@@ -47,7 +52,7 @@ func TestIndicatorIsHiddenUntilPlaced(t *testing.T) {
 }
 
 func TestDisabledItemsCannotBeChosen(t *testing.T) {
-	markup := render(Root(Item("a", Text("A")), Item("b", Text("B")).Disabled()))
+	markup := render(Root(Item("a", element.Text("A")), Item("b", element.Text("B")).Disabled()))
 	if strings.Count(markup, " disabled") != 1 || strings.Count(markup, "data-disabled") != 1 {
 		t.Errorf("want one disabled item:\n%s", markup)
 	}
@@ -57,7 +62,7 @@ func TestDisabledItemsCannotBeChosen(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(views().Orientation(OrientationVertical).Size(SizeSm))
+	long := render(views().Orientation(ui.OrientationVertical).Size(SizeSm))
 	short := render(views().OrientationVertical().SizeSmall())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -70,13 +75,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, segmentedControlData, indicatorBinding); err != nil {
+	if err := behavior.CheckScript(scripts, segmentedControlData, indicatorBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{":not([data-animated]) > :has(:checked)", ".gomix-segmented-control__indicator:is([hidden])", "flex-direction:column"} {
@@ -91,7 +96,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

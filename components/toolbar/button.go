@@ -1,21 +1,27 @@
 package toolbar
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+)
+
 // buttonTag is the element a toolbar button renders as. The package
 // declares its own Button, so it builds the element by tag name.
 const buttonTag = "button"
 
 // ButtonComponent is a button in a toolbar.
 type ButtonComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Button renders a toolbar button around children.
-func Button(children ...IsComponent) *ButtonComponent {
-	element := Span().Element()
+func Button(children ...components.IsComponent) *ButtonComponent {
+	element := element.Span().Element()
 	element.ChangeTagName(buttonTag)
 	element.AddAttribute("type", buttonTag)
 	recipe.Part(element, partButton)
-	RovingItem(element)
+	behavior.RovingItem(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -43,4 +49,4 @@ func (button *ButtonComponent) Disabled() *ButtonComponent {
 }
 
 // Element returns the button's element.
-func (button *ButtonComponent) Element() *HtmlElement { return button.element }
+func (button *ButtonComponent) Element() *element.HtmlElement { return button.element }

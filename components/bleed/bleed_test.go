@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestBleedHoldsItsChildren(t *testing.T) {
-	html := Root(Text("cover")).Element().Render()
+	html := Root(element.Text("cover")).Element().Render()
 	for _, want := range []string{`class="gomix-bleed"`, `data-scope="bleed"`, "cover"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("bleed lacks %s:\n%s", want, html)
@@ -34,7 +36,7 @@ func TestEdgesAreNegativeMargins(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		lexer := css.NewParser(parse.NewInputString(rule), false)
 		for {
 			grammar, _, _ := lexer.Next()

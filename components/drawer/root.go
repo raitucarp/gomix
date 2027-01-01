@@ -1,11 +1,18 @@
 package drawer
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a drawer: its triggers and its content.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	content    *ContentComponent
-	modal      ModalOptions
+	modal      behavior.ModalOptions
 	dock       Dock
 	backdrop   bool
 }
@@ -14,9 +21,9 @@ type RootComponent struct {
 // names its title and description; it must be unique on the page. parts
 // are the triggers, the backdrop and the content, which must be among
 // them.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
-	drawer := &RootComponent{element: Div().Element(), identifier: identifier}
-	recipe.Part(drawer.element, RootPart)
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
+	drawer := &RootComponent{element: element.Div().Element(), identifier: identifier}
+	recipe.Part(drawer.element, ui.RootPart)
 	backdrop := false
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -44,7 +51,7 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 func (drawer *RootComponent) wire() {
 	titled, described := false, false
 	open, close := drawer.commands()
-	EachPart(drawer.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(drawer.element, recipe.Name(), func(part behavior.WiredPart) {
 		switch part.Name {
 		case partTrigger:
 			part.Invoke(drawer.identifier, open)
@@ -66,7 +73,7 @@ func (drawer *RootComponent) wire() {
 			}
 		}
 	})
-	EachPart(drawer.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(drawer.element, recipe.Name(), func(part behavior.WiredPart) {
 		if part.Name != partPositioner || part.Index > 0 {
 			return
 		}
@@ -88,13 +95,13 @@ func (drawer *RootComponent) wire() {
 // current options.
 func (drawer *RootComponent) applyModal() {
 	if drawer.content != nil && drawer.dock == "" {
-		Modal(drawer.content.element, drawer.modal)
+		behavior.Modal(drawer.content.element, drawer.modal)
 	}
 }
 
 // Size sets how wide the drawer is.
 func (drawer *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(drawer.element, KeySize, string(size))
+	recipe.Set(drawer.element, ui.KeySize, string(size))
 	return drawer
 }
 
@@ -105,8 +112,8 @@ func (drawer *RootComponent) Placement(placement Placement) *RootComponent {
 }
 
 // Palette sets the colours of the solid action and the focus rings.
-func (drawer *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(drawer.element, palette)
+func (drawer *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(drawer.element, palette)
 	return drawer
 }
 
@@ -126,7 +133,9 @@ func (drawer *RootComponent) DefaultOpen() *RootComponent {
 }
 
 // Element returns the drawer's element.
-func (drawer *RootComponent) Element() *HtmlElement { return drawer.element }
+func (drawer *RootComponent) Element() *element.HtmlElement { return drawer.element }
 
 // Component returns the drawer for utility styles.
-func (drawer *RootComponent) Component() *Comp { return &Comp{El: drawer.element} }
+func (drawer *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: drawer.element}
+}

@@ -1,23 +1,29 @@
 package mark
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the mark's default look.
-var recipe = NewRecipe("mark",
-	RecipeBase(
-		RootStyle(RoundedXs(), PxBy(Literal("0.125em")), BoxDecorationClone()),
+var recipe = ui.NewRecipe("mark",
+	ui.RecipeBase(
+		ui.RootStyle(styles.RoundedXs(), styles.PxBy(value.Literal("0.125em")), styles.BoxDecorationClone()),
 	),
 
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenPaletteSurfaceTint), TextInherit()),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceTint), styles.TextInherit()),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 	),
-	RecipeVariant(KeyVariant, string(TextOnly),
-		RootStyle(BgTransparent(), TextColor(TokenPaletteInk), FontSemibold(), Px(0)),
+	ui.RecipeVariant(ui.KeyVariant, string(TextOnly),
+		ui.RootStyle(styles.BgTransparent(), styles.TextColor(ui.TokenPaletteInk), styles.FontSemibold(), styles.Px(0)),
 	),
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(BgTransparent(), TextInherit(), Px(0)),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.BgTransparent(), styles.TextInherit(), styles.Px(0)),
 	),
 
-	RecipeDefault(KeyVariant, string(Subtle)),
+	ui.RecipeDefault(ui.KeyVariant, string(Subtle)),
 )

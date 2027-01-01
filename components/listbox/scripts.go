@@ -1,10 +1,13 @@
 package listbox
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("listbox", scripts)
+	behavior.RegisterScripts("listbox", scripts)
 }

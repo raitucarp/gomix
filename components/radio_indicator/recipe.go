@@ -1,52 +1,58 @@
 package radio_indicator
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the radio indicator's default look. Apps can extend it. Circles
 // use a 50% radius: RoundedFull writes calc(infinity+1px), which is not
 // valid CSS.
-var recipe = NewRecipe("radio-indicator",
-	RecipeBase(
-		RootStyle(
-			InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
-			Border(), BorderColor(TokenEdge), Rounded(Percent(50)),
-			TextColor(TokenPaletteOnFill), TransitionColors(),
-			whenIn(disabledSelectors, Opacity(Number(0.5)), CursorNotAllowed()),
-			whenIn(focusSelectors, OutlineSolid(), OutlineColor(TokenPaletteHalo)),
+var recipe = ui.NewRecipe("radio-indicator",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone(),
+			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.Rounded(value.Percent(50)),
+			styles.TextColor(ui.TokenPaletteOnFill), styles.TransitionColors(),
+			whenIn(disabledSelectors, styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
+			whenIn(focusSelectors, styles.OutlineSolid(), styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
-		PartStyle(partDot,
-			Hidden(), WFraction(0.4), HFraction(0.4), Rounded(Percent(50)), BgCurrent(),
-			whenParentChecked(Block()),
+		ui.PartStyle(partDot,
+			styles.Hidden(), styles.WFraction(0.4), styles.HFraction(0.4), styles.Rounded(value.Percent(50)), styles.BgCurrent(),
+			whenParentChecked(styles.Block()),
 		),
 	),
 
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(
-			BorderColor(TokenEdgeStrong),
-			whenChecked(BgColor(TokenPaletteFill), BorderColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(
+			styles.BorderColor(ui.TokenEdgeStrong),
+			whenChecked(styles.BgColor(ui.TokenPaletteFill), styles.BorderColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 		),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(
-			BgColor(TokenPaletteSurfaceTint), BorderColor(TokenPaletteSurfaceTint),
-			whenChecked(TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(
+			styles.BgColor(ui.TokenPaletteSurfaceTint), styles.BorderColor(ui.TokenPaletteSurfaceTint),
+			whenChecked(styles.TextColor(ui.TokenPaletteInk)),
 		),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(whenChecked(BorderColor(TokenPaletteFill), TextColor(TokenPaletteInk))),
-		PartStyle(partDot, WFraction(0.6), HFraction(0.6)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(whenChecked(styles.BorderColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteInk))),
+		ui.PartStyle(partDot, styles.WFraction(0.6), styles.HFraction(0.6)),
 	),
-	RecipeVariant(KeyVariant, string(Inverted),
-		RootStyle(BgColor(TokenSurface), whenChecked(BorderColor(TokenPaletteFill), TextColor(TokenPaletteFill))),
+	ui.RecipeVariant(ui.KeyVariant, string(Inverted),
+		ui.RootStyle(styles.BgColor(ui.TokenSurface), whenChecked(styles.BorderColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteFill))),
 	),
-	RecipeVariant(keyFilled, "true", RootStyle(BgColor(TokenSurface))),
+	ui.RecipeVariant(keyFilled, "true", ui.RootStyle(styles.BgColor(ui.TokenSurface))),
 
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(W(3), H(3))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(W(3.5), H(3.5))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(W(4), H(4))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(W(5), H(5))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.W(3), styles.H(3))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.W(3.5), styles.H(3.5))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.W(4), styles.H(4))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.W(5), styles.H(5))),
 
-	RecipeDefault(KeyVariant, string(Solid)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Solid)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )
 
 // keyFilled is the variant key Filled sets.
-const keyFilled VariantKey = "filled"
+const keyFilled ui.VariantKey = "filled"

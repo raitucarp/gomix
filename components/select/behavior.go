@@ -1,17 +1,19 @@
 package selectbox
 
+import "github.com/raitucarp/gomix/components/internal/behavior"
+
 // selectData is the select's behaviour, defined in scripts/gomixSelect.js
 // on top of the gomixListbox engine that the listbox package registers.
-const selectData ScriptData = "gomixSelect"
+const selectData behavior.ScriptData = "gomixSelect"
 
 // The bind objects gomixSelect defines or inherits for the parts.
 const (
-	nativeBinding       ScriptBinding = "native"
-	triggerBinding      ScriptBinding = "trigger"
-	valueTextBinding    ScriptBinding = "valueText"
-	clearTriggerBinding ScriptBinding = "clearTrigger"
-	contentBinding      ScriptBinding = "content"
-	optionBinding       ScriptBinding = "option"
+	nativeBinding       behavior.ScriptBinding = "native"
+	triggerBinding      behavior.ScriptBinding = "trigger"
+	valueTextBinding    behavior.ScriptBinding = "valueText"
+	clearTriggerBinding behavior.ScriptBinding = "clearTrigger"
+	contentBinding      behavior.ScriptBinding = "content"
+	optionBinding       behavior.ScriptBinding = "option"
 )
 
 // engineOptions is the options object gomixSelect takes.

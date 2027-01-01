@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -62,7 +66,7 @@ func TestDisabledDisablesFieldAndButtonsInEveryLayout(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Flushed).Size(SizeSm).Layout(Stepper).Palette(PaletteGreen))
+	long := render(Root().Variant(Flushed).Size(SizeSm).Layout(Stepper).Palette(ui.PaletteGreen))
 	short := render(Root().VariantFlushed().SizeSmall().LayoutStepper().PaletteGreen())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -75,13 +79,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, numberInputData, inputBinding, incrementBinding, decrementBinding); err != nil {
+	if err := behavior.CheckScript(scripts, numberInputData, inputBinding, incrementBinding, decrementBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{".gomix-number-input__increment-trigger", `[data-layout="stepper"][data-size="md"]`, "font-variant-numeric:tabular-nums"} {
@@ -93,7 +97,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

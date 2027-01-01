@@ -1,6 +1,11 @@
 package navigationmenu
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -10,10 +15,10 @@ import (
 // RootComponent is a navigation menu: a navigation landmark holding the
 // list of entries and their panels.
 type RootComponent struct {
-	element  *HtmlElement
-	list     *HtmlElement
+	element  *element.HtmlElement
+	list     *element.HtmlElement
 	items    []*ItemComponent
-	viewport *HtmlElement
+	viewport *element.HtmlElement
 	options  menuOptions
 	vertical bool
 	base     string
@@ -22,12 +27,12 @@ type RootComponent struct {
 // Root renders a navigation menu of items. Each panel follows the list in
 // the page, so Tab moves from an open panel's trigger into the panel.
 func Root(items ...*ItemComponent) *RootComponent {
-	list := Ul().Element()
+	list := element.Ul().Element()
 	recipe.Part(list, partList)
-	RovingFocus(list, RovingOptions{Orientation: OrientationHorizontal, NoTypeahead: true})
-	element := Nav(list).Element()
-	recipe.Part(element, RootPart)
-	element.AriaTranslation("label", Messages.Main())
+	behavior.RovingFocus(list, behavior.RovingOptions{Orientation: ui.OrientationHorizontal, NoTypeahead: true})
+	element := element.Nav(list).Element()
+	recipe.Part(element, ui.RootPart)
+	element.AriaTranslation("label", messages.Messages.Main())
 
 	menu := &RootComponent{
 		element: element, list: list, items: items,
@@ -73,17 +78,17 @@ func baseID(items []*ItemComponent) string {
 
 // place anchors each panel, or the viewport, to what opens it.
 func (menu *RootComponent) place() {
-	placement := PlacementBottomStart
+	placement := ui.PlacementBottomStart
 	if menu.vertical {
-		placement = PlacementRightStart
+		placement = ui.PlacementRightStart
 	}
 	if menu.viewport != nil {
-		Anchor(menu.list, menu.viewport, menu.viewport.GetAttribute("id")+"-anchor", placement)
+		behavior.Anchor(menu.list, menu.viewport, menu.viewport.GetAttribute("id")+"-anchor", placement)
 		return
 	}
 	for _, item := range menu.items {
 		if item.content != nil {
-			Anchor(item.trigger.element, item.content.element, item.content.element.GetAttribute("id")+"-trigger", placement)
+			behavior.Anchor(item.trigger.element, item.content.element, item.content.element.GetAttribute("id")+"-trigger", placement)
 		}
 	}
 }
@@ -100,7 +105,7 @@ func (menu *RootComponent) Viewport() *RootComponent {
 	if menu.viewport != nil {
 		return menu
 	}
-	viewport := Div().Element()
+	viewport := element.Div().Element()
 	recipe.Part(viewport, partViewport)
 	viewport.AddAttribute("popover", "auto")
 	viewportBinding.Bind(viewport)
@@ -112,7 +117,7 @@ func (menu *RootComponent) Viewport() *RootComponent {
 		// takes over its links, leaving the popover and its anchoring behind.
 		old := item.content.element.GetNode()
 		old.Parent.RemoveChild(old)
-		content := Div().Element()
+		content := element.Div().Element()
 		recipe.Part(content, partContent)
 		content.AddAttributeBool("hidden")
 		content.AddAttribute("data-state", "closed")
@@ -136,8 +141,8 @@ func (menu *RootComponent) Viewport() *RootComponent {
 // the side and the Up and Down arrow keys move between the entries.
 func (menu *RootComponent) Vertical() *RootComponent {
 	menu.vertical = true
-	recipe.Set(menu.element, KeyOrientation, string(OrientationVertical))
-	RovingFocus(menu.list, RovingOptions{Orientation: OrientationVertical, NoTypeahead: true})
+	recipe.Set(menu.element, ui.KeyOrientation, string(ui.OrientationVertical))
+	behavior.RovingFocus(menu.list, behavior.RovingOptions{Orientation: ui.OrientationVertical, NoTypeahead: true})
 	menu.place()
 	return menu
 }
@@ -175,25 +180,25 @@ func (menu *RootComponent) Label(label string) *RootComponent {
 
 // Variant sets the menu's look.
 func (menu *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(menu.element, KeyVariant, string(variant))
+	recipe.Set(menu.element, ui.KeyVariant, string(variant))
 	return menu
 }
 
 // Size sets the menu's size.
 func (menu *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(menu.element, KeySize, string(size))
+	recipe.Set(menu.element, ui.KeySize, string(size))
 	return menu
 }
 
 // Palette sets the colours of the current link, the open trigger and the
 // focus ring.
-func (menu *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(menu.element, palette)
+func (menu *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(menu.element, palette)
 	return menu
 }
 
 // Element returns the menu's element.
-func (menu *RootComponent) Element() *HtmlElement { return menu.element }
+func (menu *RootComponent) Element() *element.HtmlElement { return menu.element }
 
 // Component returns the menu for utility styles.
-func (menu *RootComponent) Component() *Comp { return &Comp{El: menu.element} }
+func (menu *RootComponent) Component() *components.Comp { return &components.Comp{El: menu.element} }

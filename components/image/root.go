@@ -1,13 +1,19 @@
 package image
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is an image: a frame holding the picture and, optionally,
 // a fallback.
 type RootComponent struct {
-	element  *HtmlElement
-	picture  *HtmlElement
-	fallback *HtmlElement
+	element  *element.HtmlElement
+	picture  *element.HtmlElement
+	fallback *element.HtmlElement
 }
 
 // Root renders the picture at source, described by alternative for
@@ -15,9 +21,9 @@ type RootComponent struct {
 // decorative picture. The picture loads lazily, when it nears the
 // viewport.
 func Root(source string, alternative string) *RootComponent {
-	frame := Span().Element()
-	recipe.Part(frame, RootPart)
-	picture := Img().Src(source).Alt(alternative).Loading(LoadingLazy).Element()
+	frame := element.Span().Element()
+	recipe.Part(frame, ui.RootPart)
+	picture := element.Img().Src(source).Alt(alternative).Loading(element.LoadingLazy).Element()
 	picture.AddAttribute("decoding", "async")
 	recipe.Part(picture, partPicture)
 	frame.Children(picture)
@@ -45,7 +51,7 @@ func (image *RootComponent) Shape(shape Shape) *RootComponent {
 // Eager loads the picture with the page and gives it a high fetch
 // priority: use it for a picture in view when the page opens.
 func (image *RootComponent) Eager() *RootComponent {
-	image.picture.AddAttribute("loading", string(LoadingEager))
+	image.picture.AddAttribute("loading", string(element.LoadingEager))
 	image.picture.AddAttribute("fetchpriority", "high")
 	return image
 }
@@ -71,15 +77,15 @@ func (image *RootComponent) Sources(set string, sizes string) *RootComponent {
 
 // Fallback shows children, or a picture-missing icon when there are none,
 // in place of the picture if it fails to load.
-func (image *RootComponent) Fallback(children ...IsComponent) *RootComponent {
+func (image *RootComponent) Fallback(children ...components.IsComponent) *RootComponent {
 	if image.fallback == nil {
-		image.fallback = Span().Element()
+		image.fallback = element.Span().Element()
 		recipe.Part(image.fallback, partFallback)
 		image.fallback.AddAttribute("aria-hidden", "true")
 		image.element.Children(image.fallback)
 	}
 	if len(children) == 0 {
-		image.fallback.Children(GlyphRender(ImageOff))
+		image.fallback.Children(glyph.Render(glyph.ImageOff))
 	}
 	for _, child := range children {
 		image.fallback.Children(child.Element())
@@ -88,7 +94,7 @@ func (image *RootComponent) Fallback(children ...IsComponent) *RootComponent {
 }
 
 // Element returns the image's frame.
-func (image *RootComponent) Element() *HtmlElement { return image.element }
+func (image *RootComponent) Element() *element.HtmlElement { return image.element }
 
 // Component returns the image's frame for utility styles, such as a width.
-func (image *RootComponent) Component() *Comp { return &Comp{El: image.element} }
+func (image *RootComponent) Component() *components.Comp { return &components.Comp{El: image.element} }

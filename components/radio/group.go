@@ -1,6 +1,10 @@
 package radio
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -8,7 +12,7 @@ import (
 
 // GroupComponent is a set of radios of which one is selected.
 type GroupComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	items   []*RootComponent
 }
 
@@ -17,10 +21,10 @@ type GroupComponent struct {
 // Name sets one. Name the group with the legend of a Fieldset around it,
 // or with a Field.
 func Group(items ...*RootComponent) *GroupComponent {
-	group := &GroupComponent{element: Div().Element(), items: items}
+	group := &GroupComponent{element: element.Div().Element(), items: items}
 	group.element.Role("radiogroup")
-	recipe.Part(group.element, RootPart)
-	group.element.AddAttribute("data-orientation", string(OrientationVertical))
+	recipe.Part(group.element, ui.RootPart)
+	group.element.AddAttribute("data-orientation", string(ui.OrientationVertical))
 	for _, item := range items {
 		group.element.Children(item.element)
 	}
@@ -60,7 +64,7 @@ func (group *GroupComponent) DefaultValue(value string) *GroupComponent {
 
 // Orientation lays the radios out in a column (vertical, the default) or a
 // row (horizontal).
-func (group *GroupComponent) Orientation(orientation Orientation) *GroupComponent {
+func (group *GroupComponent) Orientation(orientation behavior.Orientation) *GroupComponent {
 	group.element.AddAttribute("data-orientation", string(orientation))
 	return group
 }
@@ -89,7 +93,7 @@ func (group *GroupComponent) ReadOnly() *GroupComponent {
 	group.element.AddAttributeBool("data-readonly")
 	group.element.Aria("readonly", "true")
 	for _, item := range group.items {
-		CheckableReadOnly(item.input)
+		behavior.CheckableReadOnly(item.input)
 		item.input.RemoveAttribute("aria-readonly")
 	}
 	return group
@@ -105,24 +109,24 @@ func (group *GroupComponent) Invalid() *GroupComponent {
 
 // Variant sets the radios' look.
 func (group *GroupComponent) Variant(variant Variant) *GroupComponent {
-	recipe.Set(group.element, KeyVariant, string(variant))
+	recipe.Set(group.element, ui.KeyVariant, string(variant))
 	return group
 }
 
 // Size sets the size of the circles and labels.
 func (group *GroupComponent) Size(size Size) *GroupComponent {
-	recipe.Set(group.element, KeySize, string(size))
+	recipe.Set(group.element, ui.KeySize, string(size))
 	return group
 }
 
 // Palette sets the colour of the selected circle and the focus ring.
-func (group *GroupComponent) Palette(palette Palette) *GroupComponent {
-	SetPalette(group.element, palette)
+func (group *GroupComponent) Palette(palette ui.Palette) *GroupComponent {
+	ui.SetPalette(group.element, palette)
 	return group
 }
 
 // Element returns the group's element.
-func (group *GroupComponent) Element() *HtmlElement { return group.element }
+func (group *GroupComponent) Element() *element.HtmlElement { return group.element }
 
 // Component returns the group for utility styles.
-func (group *GroupComponent) Component() *Comp { return &Comp{El: group.element} }
+func (group *GroupComponent) Component() *components.Comp { return &components.Comp{El: group.element} }

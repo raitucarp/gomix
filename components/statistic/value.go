@@ -1,8 +1,10 @@
 package statistic
 
+import "github.com/raitucarp/gomix/element"
+
 // ValueComponent is a statistic's value written from a number.
 type ValueComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	number  float64
 	format  numberFormat
 	unit    string
@@ -11,7 +13,7 @@ type ValueComponent struct {
 // Value renders number as a statistic's value, written as a plain number with
 // thousands separated (93,540.5) unless an option sets another format.
 func Value(number float64) *ValueComponent {
-	element := Div().Element()
+	element := element.Div().Element()
 	element.ChangeTagName("dd")
 	recipe.Part(element, partValueText)
 	return &ValueComponent{element: element, number: number, format: numberFormat{decimals: -1}}
@@ -55,14 +57,14 @@ func (value *ValueComponent) Text() string {
 }
 
 // Element returns the value's element, written with the current options.
-func (value *ValueComponent) Element() *HtmlElement {
+func (value *ValueComponent) Element() *element.HtmlElement {
 	node := value.element.GetNode()
 	for node.FirstChild != nil {
 		node.RemoveChild(node.FirstChild)
 	}
-	value.element.Children(Text(value.Text()))
+	value.element.Children(element.Text(value.Text()))
 	if value.unit != "" {
-		value.element.Children(ValueUnit(Text(value.unit)).element)
+		value.element.Children(ValueUnit(element.Text(value.unit)).element)
 	}
 	return value.element
 }

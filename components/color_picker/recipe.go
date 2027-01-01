@@ -1,95 +1,101 @@
 package color_picker
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // hiddenWhileHidden keeps a part with the hidden attribute out of view,
 // though the recipe gives it a display.
-var hiddenWhileHidden = Is(SelectorParam("[hidden]"), Hidden())
+var hiddenWhileHidden = styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden())
 
 // closedPopover keeps the popover content out of view while closed, though
 // the recipe gives it a display.
-var closedPopover = Is(SelectorParam("[popover]:not(:popover-open)"), Hidden())
+var closedPopover = styles.Is(styles.SelectorParam("[popover]:not(:popover-open)"), styles.Hidden())
 
 // thumbLook is the look the area thumb and the slider thumbs share: a
 // circle of the colour with a light edge.
-var thumbLook = []ApplyProp{
-	Absolute(), W(4), H(4), MtBy(ValuePx(-8.0)), MsBy(ValuePx(-8.0)), circle,
-	BgCurrent(), Shadow(thumbEdge), OutlineNone(), CursorPointer(),
-	FocusVisible(Shadow(focusRing)),
+var thumbLook = []styles.ApplyProp{
+	styles.Absolute(), styles.W(4), styles.H(4), styles.MtBy(value.Px(-8.0)), styles.MsBy(value.Px(-8.0)), circle,
+	styles.BgCurrent(), styles.Shadow(thumbEdge), styles.OutlineNone(), styles.CursorPointer(),
+	styles.FocusVisible(styles.Shadow(focusRing)),
 }
 
 // swatchLook is a colour chip: the element's text colour, painted by a
 // pseudo-element over a checkerboard, as on a colour swatch.
-var swatchLook = []ApplyProp{
-	Relative(), InlineBlock(), FlexNone(), OverflowHidden(), RoundedSm(), W(5), H(5),
-	Bg(checkerboard), BgSize(checkerboardTile),
-	After(Content(Literal(`""`)), Absolute(), Inset(0), BgCurrent(), Shadow(hairline), RoundedSm()),
+var swatchLook = []styles.ApplyProp{
+	styles.Relative(), styles.InlineBlock(), styles.FlexNone(), styles.OverflowHidden(), styles.RoundedSm(), styles.W(5), styles.H(5),
+	styles.Bg(checkerboard), styles.BgSize(checkerboardTile),
+	styles.After(styles.Content(value.Literal(`""`)), styles.Absolute(), styles.Inset(0), styles.BgCurrent(), styles.Shadow(hairline), styles.RoundedSm()),
 }
 
 // buttonLook is the look of the small square buttons.
-var buttonLook = []ApplyProp{
-	InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
-	Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk),
-	CursorPointer(), TransitionColors(),
-	Hover(BgColor(TokenSurfaceTint)),
-	FocusVisible(OutlineNone(), Shadow(focusRing)),
-	Disabled(CursorNotAllowed(), Opacity(Number(0.5))),
+var buttonLook = []styles.ApplyProp{
+	styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone(),
+	styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk),
+	styles.CursorPointer(), styles.TransitionColors(),
+	styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
+	styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+	styles.Disabled(styles.CursorNotAllowed(), styles.Opacity(value.Number(0.5))),
 }
 
 // fieldLook is the look of the format select and the channel inputs.
-var fieldLook = []ApplyProp{
-	H(8), MinW(0), Border(), BorderColor(TokenEdge), RoundedSm(), BgColor(TokenSurface),
-	TextColor(TokenInk), TextXs(), OutlineNone(),
-	Focus(BorderColor(TokenPaletteHalo), Shadow(focusRing)),
+var fieldLook = []styles.ApplyProp{
+	styles.H(8), styles.MinW(0), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedSm(), styles.BgColor(ui.TokenSurface),
+	styles.TextColor(ui.TokenInk), styles.TextXs(), styles.OutlineNone(),
+	styles.Focus(styles.BorderColor(ui.TokenPaletteHalo), styles.Shadow(focusRing)),
 }
 
 // recipe is the colour picker's default look.
-var recipe = NewRecipe("color-picker",
-	RecipeBase(
-		RootStyle(
-			InlineGrid(), Gap(2), JustifyItemsStart(), TextSm(),
-			CssData(SelectorParam("disabled"), Opacity(Number(0.6))),
+var recipe = ui.NewRecipe("color-picker",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineGrid(), styles.Gap(2), styles.JustifyItemsStart(), styles.TextSm(),
+			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.6))),
 		),
-		PartStyle(partLabel, FontMedium(), TextColor(TokenInk)),
-		PartStyle(partNativeInput, H(10), W(14), CssP(1), Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), CursorPointer(), hiddenWhileHidden),
-		PartStyle(partTrigger,
-			append(buttonLook, Gap(2), H(10), Px(2), Disabled(CursorNotAllowed()), hiddenWhileHidden)...,
+		ui.PartStyle(partLabel, styles.FontMedium(), styles.TextColor(ui.TokenInk)),
+		ui.PartStyle(partNativeInput, styles.H(10), styles.W(14), styles.P(1), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.CursorPointer(), hiddenWhileHidden),
+		ui.PartStyle(partTrigger,
+			append(buttonLook, styles.Gap(2), styles.H(10), styles.Px(2), styles.Disabled(styles.CursorNotAllowed()), hiddenWhileHidden)...,
 		),
-		PartStyle(partTriggerSwatch, append(swatchLook, In(SelectorParam(".gomix-color-picker__controls"), W(8), H(8)))...),
-		PartStyle(partValueText, FontMono(), TabularNums()),
-		PartStyle(partContent,
-			Grid(), Gap(3), CssP(3), W(64), MaxWFull(),
-			Border(), BorderColor(TokenEdge), RoundedLg(), BgColor(TokenSurface), TextColor(TokenInk), ShadowLg(),
+		ui.PartStyle(partTriggerSwatch, append(swatchLook, styles.In(styles.SelectorParam(".gomix-color-picker__controls"), styles.W(8), styles.H(8)))...),
+		ui.PartStyle(partValueText, styles.FontMono(), styles.TabularNums()),
+		ui.PartStyle(partContent,
+			styles.Grid(), styles.Gap(3), styles.P(3), styles.W(64), styles.MaxWFull(),
+			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedLg(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk), styles.ShadowLg(),
 			hiddenWhileHidden, closedPopover,
 		),
-		PartStyle(partArea, Relative(), H(40), RoundedMd(), CursorCrosshair(), TouchNone(), Shadow(hairline)),
-		PartStyle(partAreaThumb, thumbLook...),
-		PartStyle(partControls, Flex(), ItemsCenter(), Gap(2)),
-		PartStyle(partEyeDropper, append(buttonLook, W(8), H(8), hiddenWhileHidden)...),
-		PartStyle(partSliders, Grid(), Gap(2), Grow(), MinW(0)),
-		PartStyle(partChannelSlider,
-			Relative(), H(3), roundedPill, CursorPointer(), TouchNone(),
-			Is(SelectorParam("[data-channel=alpha]"), Bg(checkerboard), BgSize(checkerboardTile)),
+		ui.PartStyle(partArea, styles.Relative(), styles.H(40), styles.RoundedMd(), styles.CursorCrosshair(), styles.TouchNone(), styles.Shadow(hairline)),
+		ui.PartStyle(partAreaThumb, thumbLook...),
+		ui.PartStyle(partControls, styles.Flex(), styles.ItemsCenter(), styles.Gap(2)),
+		ui.PartStyle(partEyeDropper, append(buttonLook, styles.W(8), styles.H(8), hiddenWhileHidden)...),
+		ui.PartStyle(partSliders, styles.Grid(), styles.Gap(2), styles.Grow(), styles.MinW(0)),
+		ui.PartStyle(partChannelSlider,
+			styles.Relative(), styles.H(3), roundedPill, styles.CursorPointer(), styles.TouchNone(),
+			styles.Is(styles.SelectorParam("[data-channel=alpha]"), styles.Bg(checkerboard), styles.BgSize(checkerboardTile)),
 			hiddenWhileHidden,
 		),
-		PartStyle(partChannelTrack, Absolute(), Inset(0), roundedPill, Shadow(hairline)),
-		PartStyle(partChannelThumb, append(thumbLook, TopBy(Percent(50)))...),
-		PartStyle(partChannels, Flex(), ItemsStart(), Gap(2)),
-		PartStyle(partFormatSelect, append(fieldLook, FlexNone(), Px(1), CursorPointer())...),
-		PartStyle(partChannelGroup, Flex(), Gap(1), Grow(), MinW(0), hiddenWhileHidden),
-		PartStyle(partChannelField, Flex(), FlexColReverse(), ItemsCenter(), Gap(1), Grow(), MinW(0), hiddenWhileHidden),
-		PartStyle(partChannelInput, append(fieldLook, WFull(), Px(1), TextCenter(), TabularNums())...),
-		PartStyle(partChannelLabel, TextXs(), TextColor(TokenInkSoft)),
-		PartStyle(partSwatchGroup, Flex(), FlexWrap(), Gap(2)),
-		PartStyle(partSwatchTrigger,
-			Flex(), CssP(0), Border(Number(0)), BgTransparent(), RoundedSm(), CursorPointer(),
-			FocusVisible(OutlineNone(), Shadow(focusRing)),
-			Is(SelectorParam("[aria-pressed=true]"), Shadow(focusRing)),
+		ui.PartStyle(partChannelTrack, styles.Absolute(), styles.Inset(0), roundedPill, styles.Shadow(hairline)),
+		ui.PartStyle(partChannelThumb, append(thumbLook, styles.TopBy(value.Percent(50)))...),
+		ui.PartStyle(partChannels, styles.Flex(), styles.ItemsStart(), styles.Gap(2)),
+		ui.PartStyle(partFormatSelect, append(fieldLook, styles.FlexNone(), styles.Px(1), styles.CursorPointer())...),
+		ui.PartStyle(partChannelGroup, styles.Flex(), styles.Gap(1), styles.Grow(), styles.MinW(0), hiddenWhileHidden),
+		ui.PartStyle(partChannelField, styles.Flex(), styles.FlexColReverse(), styles.ItemsCenter(), styles.Gap(1), styles.Grow(), styles.MinW(0), hiddenWhileHidden),
+		ui.PartStyle(partChannelInput, append(fieldLook, styles.WFull(), styles.Px(1), styles.TextCenter(), styles.TabularNums())...),
+		ui.PartStyle(partChannelLabel, styles.TextXs(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partSwatchGroup, styles.Flex(), styles.FlexWrap(), styles.Gap(2)),
+		ui.PartStyle(partSwatchTrigger,
+			styles.Flex(), styles.P(0), styles.Border(value.Number(0)), styles.BgTransparent(), styles.RoundedSm(), styles.CursorPointer(),
+			styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+			styles.Is(styles.SelectorParam("[aria-pressed=true]"), styles.Shadow(focusRing)),
 		),
-		PartStyle(partSwatch, append(swatchLook, W(6), H(6))...),
+		ui.PartStyle(partSwatch, append(swatchLook, styles.W(6), styles.H(6))...),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm), PartStyle(partContent, W(56)), PartStyle(partArea, H(32))),
-	RecipeVariant(KeySize, string(SizeMd), PartStyle(partContent, W(64)), PartStyle(partArea, H(40))),
-	RecipeVariant(KeySize, string(SizeLg), PartStyle(partContent, W(72)), PartStyle(partArea, H(48))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.PartStyle(partContent, styles.W(56)), ui.PartStyle(partArea, styles.H(32))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.PartStyle(partContent, styles.W(64)), ui.PartStyle(partArea, styles.H(40))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.PartStyle(partContent, styles.W(72)), ui.PartStyle(partArea, styles.H(48))),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

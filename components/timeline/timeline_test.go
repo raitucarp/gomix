@@ -4,14 +4,17 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func shipping() *RootComponent {
 	return Root(
-		Item(Indicator(Text("1")), Content(Title(Text("Ordered")), Description(Text("Monday")))),
-		Item(Indicator(), Content(Title(Text("Shipped")))).Before(Content(Description(Text("Tuesday")))),
+		Item(Indicator(element.Text("1")), Content(Title(element.Text("Ordered")), Description(element.Text("Monday")))),
+		Item(Indicator(), Content(Title(element.Text("Shipped")))).Before(Content(Description(element.Text("Tuesday")))),
 	)
 }
 
@@ -39,7 +42,7 @@ func TestBeforeMarksTheItemAndItsContent(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := shipping().Variant(Outline).Size(SizeXl).Palette(PaletteGreen).Alternating().ShowLastSeparator().Element().Render()
+	long := shipping().Variant(Outline).Size(SizeXl).Palette(ui.PaletteGreen).Alternating().ShowLastSeparator().Element().Render()
 	short := shipping().VariantOutline().SizeExtraLarge().PaletteGreen().Alternating().ShowLastSeparator().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -52,8 +55,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-timeline__separator", "last-child", `[data-alternating="true"]`, "nth-child(even)"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

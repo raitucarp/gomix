@@ -1,18 +1,24 @@
 package navigationmenu
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ItemComponent is one entry of the menu: a link, or a trigger and the
 // panel it opens.
 type ItemComponent struct {
 	value   string
-	element *HtmlElement
+	element *element.HtmlElement
 	trigger *TriggerComponent
 	content *ContentComponent
 }
 
 // Item renders an entry named value. Give it a Link, or a Trigger and the
 // Content it opens.
-func Item(value string, children ...IsComponent) *ItemComponent {
-	element := Li().Element()
+func Item(value string, children ...components.IsComponent) *ItemComponent {
+	element := element.Li().Element()
 	recipe.Part(element, partItem)
 	element.AddAttribute("data-value", value)
 	item := &ItemComponent{value: value, element: element}
@@ -24,7 +30,7 @@ func Item(value string, children ...IsComponent) *ItemComponent {
 		case *ContentComponent:
 			item.content = part // the root places it after the list
 		case *LinkComponent:
-			RovingItem(part.element)
+			behavior.RovingItem(part.element)
 			element.Children(part.element)
 		default:
 			element.Children(child.Element())
@@ -54,4 +60,4 @@ func (item *ItemComponent) connect(base string, inViewport bool) {
 }
 
 // Element returns the entry's element.
-func (item *ItemComponent) Element() *HtmlElement { return item.element }
+func (item *ItemComponent) Element() *element.HtmlElement { return item.element }

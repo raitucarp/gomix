@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestCenterHoldsItsChildren(t *testing.T) {
-	html := Root(Text("3")).Element().Render()
+	html := Root(element.Text("3")).Element().Render()
 	for _, want := range []string{`class="gomix-center"`, `data-scope="center"`, ">3<"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("center lacks %s:\n%s", want, html)
@@ -37,8 +39,8 @@ func TestInlineSetsItsAttribute(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"align-items:center", "justify-content:center", "display:inline-flex"} {

@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -18,7 +20,7 @@ func TestSpinnerIsALabelledStatus(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := Root().Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := Root().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -29,7 +31,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	for _, want := range []string{"animation:var(--animate-spin)", "border-bottom-color:transparent", "width:1em"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

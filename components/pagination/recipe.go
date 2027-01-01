@@ -1,63 +1,69 @@
 package pagination
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the pagination's default look. Apps can extend it.
-var recipe = NewRecipe("pagination",
-	RecipeBase(
-		PartStyle(partList, Flex(), FlexWrap(), ItemsCenter(), Gap(1), ListNone(), Ps(0), My(0)),
-		PartStyle(partItem, controlStyle...),
-		PartStyle(partPrevTrigger, controlStyle...),
-		PartStyle(partNextTrigger, controlStyle...),
-		PartStyle(partEllipsis, InlineFlex(), ItemsCenter(), JustifyCenter(), TextColor(TokenInkSoft)),
+var recipe = ui.NewRecipe("pagination",
+	ui.RecipeBase(
+		ui.PartStyle(partList, styles.Flex(), styles.FlexWrap(), styles.ItemsCenter(), styles.Gap(1), styles.ListNone(), styles.Ps(0), styles.My(0)),
+		ui.PartStyle(partItem, controlStyle...),
+		ui.PartStyle(partPrevTrigger, controlStyle...),
+		ui.PartStyle(partNextTrigger, controlStyle...),
+		ui.PartStyle(partEllipsis, styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.TextColor(ui.TokenInkSoft)),
 		// The behaviour shows either the page or the ellipsis of each slot.
-		PartStyle(partItem, Is(SelectorParam("[hidden]"), Hidden())),
-		PartStyle(partEllipsis, Is(SelectorParam("[hidden]"), Hidden())),
-		PartStyle(partPageText, Px(2), TextColor(TokenInkSoft), WhitespaceNowrap()),
+		ui.PartStyle(partItem, styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden())),
+		ui.PartStyle(partEllipsis, styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden())),
+		ui.PartStyle(partPageText, styles.Px(2), styles.TextColor(ui.TokenInkSoft), styles.WhitespaceNowrap()),
 	),
 
-	RecipeVariant(KeyVariant, string(Solid),
-		PartStyle(partItem, StateCurrent(
-			BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
-			Hover(BgColor(TokenPaletteFillHover)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.PartStyle(partItem, ui.StateCurrent(
+			styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill),
+			styles.Hover(styles.BgColor(ui.TokenPaletteFillHover)),
 		)),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		PartStyle(partItem, StateCurrent(BorderColor(TokenEdgeStrong), BgColor(TokenSurface))),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.PartStyle(partItem, ui.StateCurrent(styles.BorderColor(ui.TokenEdgeStrong), styles.BgColor(ui.TokenSurface))),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		PartStyle(partItem, StateCurrent(
-			BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk),
-			Hover(BgColor(TokenPaletteSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.PartStyle(partItem, ui.StateCurrent(
+			styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.TextColor(ui.TokenPaletteInk),
+			styles.Hover(styles.BgColor(ui.TokenPaletteSurfaceTint)),
 		)),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm), sizeStyle(8, 2, TextXs())...),
-	RecipeVariant(KeySize, string(SizeMd), sizeStyle(10, 3, TextSm())...),
-	RecipeVariant(KeySize, string(SizeLg), sizeStyle(11, 4, TextBase())...),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), sizeStyle(8, 2, styles.TextXs())...),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), sizeStyle(10, 3, styles.TextSm())...),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), sizeStyle(11, 4, styles.TextBase())...),
 
-	RecipeDefault(KeyVariant, string(Outline)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Outline)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )
 
 // controlStyle is the look of the page and previous and next controls.
-var controlStyle = []ApplyProp{
-	InlineFlex(), ItemsCenter(), JustifyCenter(), RoundedMd(),
-	FontMedium(), TextColor(TokenInk), NoUnderline(), CursorPointer(), SelectNone(),
-	BgTransparent(), Border(), BorderTransparent(),
-	TransitionColors(), Duration(150),
-	Hover(BgColor(TokenSurfaceTint)),
-	FocusVisible(OutlineColor(TokenPaletteHalo)),
-	StateDisabled(Opacity(Number(0.5)), PointerEventsNone()),
+var controlStyle = []styles.ApplyProp{
+	styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.RoundedMd(),
+	styles.FontMedium(), styles.TextColor(ui.TokenInk), styles.NoUnderline(), styles.CursorPointer(), styles.SelectNone(),
+	styles.BgTransparent(), styles.Border(), styles.BorderTransparent(),
+	styles.TransitionColors(), styles.Duration(150),
+	styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
+	styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
+	ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.PointerEventsNone()),
 }
 
 // sizeStyle sizes the controls: height and minimum width in spacing units,
 // horizontal padding and text size.
-func sizeStyle(height int, padding int, text ApplyProp) []PartProps {
-	control := []ApplyProp{H(height), MinW(height), Px(padding), text}
-	return []PartProps{
-		PartStyle(partItem, control...),
-		PartStyle(partPrevTrigger, control...),
-		PartStyle(partNextTrigger, control...),
-		PartStyle(partEllipsis, H(height), MinW(height), text),
-		PartStyle(partPageText, text),
+func sizeStyle(height int, padding int, text styles.ApplyProp) []ui.PartProps {
+	control := []styles.ApplyProp{styles.H(height), styles.MinW(height), styles.Px(padding), text}
+	return []ui.PartProps{
+		ui.PartStyle(partItem, control...),
+		ui.PartStyle(partPrevTrigger, control...),
+		ui.PartStyle(partNextTrigger, control...),
+		ui.PartStyle(partEllipsis, styles.H(height), styles.MinW(height), text),
+		ui.PartStyle(partPageText, text),
 	}
 }

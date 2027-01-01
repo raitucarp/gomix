@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
+	"github.com/raitucarp/gomix/value"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func phases() *RootComponent {
-	return Root(Text("Plan"), Text("Build"), Text("Ship"))
+	return Root(element.Text("Plan"), element.Text("Build"), element.Text("Ship"))
 }
 
 func TestSimpleGridHoldsItsChildren(t *testing.T) {
@@ -28,7 +31,7 @@ func TestColumnsAreEqual(t *testing.T) {
 }
 
 func TestMinChildWidthFitsAsManyColumnsAsThereIsRoomFor(t *testing.T) {
-	style := phases().MinChildWidth(Rem(12)).Element().GetData("style-default")
+	style := phases().MinChildWidth(value.Rem(12)).Element().GetData("style-default")
 	if style != "grid-template-columns:repeat(auto-fit, minmax(min(12rem, 100%), 1fr))" {
 		t.Errorf("min child width: %q", style)
 	}
@@ -44,8 +47,8 @@ func TestGapsAreUtilityStyles(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	if !strings.Contains(all, "display:grid") || !strings.Contains(all, "min-width") {

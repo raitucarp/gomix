@@ -4,14 +4,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
+	"github.com/raitucarp/gomix/value"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func changelog() *RootComponent {
 	return Root(
-		Trigger(Text("Changelog"), Indicator()),
-		Content(Text("Version 2.1 adds dark mode.")),
+		Trigger(element.Text("Changelog"), Indicator()),
+		Content(element.Text("Version 2.1 adds dark mode.")),
 	)
 }
 
@@ -49,7 +54,7 @@ func TestDisabledTriggerLeavesTheFocusOrder(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := changelog().Palette(PaletteBlue).Element().Render()
+	long := changelog().Palette(ui.PaletteBlue).Element().Render()
 	short := changelog().PaletteBlue().Element().Render()
 	if long != short || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -57,11 +62,11 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestCollapsedHeightKeepsThePreviewVisible(t *testing.T) {
-	element := changelog().CollapsedHeight(Rem(4)).Element()
+	element := changelog().CollapsedHeight(value.Rem(4)).Element()
 	if !strings.Contains(element.Render(), "data-has-collapsed-size") {
 		t.Errorf("collapsed height not marked:\n%s", element.Render())
 	}
-	style := ExtractCSS(Component(element))
+	style := components.ExtractCSS(components.Component(element))
 	for _, want := range []string{"::details-content", "content-visibility:visible", "height:4rem", ":not([open])"} {
 		if !strings.Contains(style, want) {
 			t.Errorf("collapsed height style lacks %s: %s", want, style)
@@ -70,7 +75,7 @@ func TestCollapsedHeightKeepsThePreviewVisible(t *testing.T) {
 }
 
 func TestRecipeAnimatesTheDetailsContent(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{"interpolate-size:allow-keywords", "::details-content", "transition-behavior:allow-discrete", "height:auto", "prefers-reduced-motion"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -79,7 +84,7 @@ func TestRecipeAnimatesTheDetailsContent(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ": ;") {
 			t.Errorf("empty declaration in %q", rule)
 		}

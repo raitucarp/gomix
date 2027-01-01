@@ -1,6 +1,13 @@
 package datepicker
 
 import (
+	"github.com/raitucarp/gomix/components/calendar"
+	dateinput "github.com/raitucarp/gomix/components/date_input"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 
 	"strings"
@@ -14,7 +21,7 @@ const isoLayout = "2006-01-02"
 // opening the calendar, the popover holding the calendar and presets, and
 // the hidden input that submits the value.
 type RootComponent struct {
-	element          *HtmlElement
+	element          *element.HtmlElement
 	name             string
 	identifier       string
 	label            string
@@ -25,10 +32,10 @@ type RootComponent struct {
 	max              time.Time
 	disabledWeekdays []time.Weekday
 	disabledDates    []time.Time
-	locale           CalendarLocale
+	locale           calendar.Locale
 	order            Order
 	presets          []Preset
-	placement        Placement
+	placement        behavior.Placement
 	variant          Variant
 	size             Size
 	disabled         bool
@@ -41,17 +48,17 @@ type RootComponent struct {
 // so it must be unique on the page.
 func Root(name string) *RootComponent {
 	picker := &RootComponent{
-		element:    Div().Element(),
+		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
-		locale:     CalendarEnglish,
+		locale:     calendar.English,
 		order:      MonthDayYear,
-		placement:  BottomStart,
+		placement:  behavior.BottomStart,
 		variant:    Outline,
 		size:       SizeMd,
 		today:      time.Now(),
 	}
-	recipe.Part(picker.element, RootPart)
+	recipe.Part(picker.element, ui.RootPart)
 	rootBinding.Bind(picker.element)
 	picker.update()
 	return picker
@@ -62,13 +69,13 @@ func (picker *RootComponent) update() {
 	removeChildren(picker.element)
 	id := picker.identifier
 	if picker.label != "" {
-		label := Label(Text(picker.label)).Element()
+		label := element.Label(element.Text(picker.label)).Element()
 		recipe.Part(label, partLabel)
 		label.Id(id + "-label")
 		picker.element.Children(label)
 	}
 
-	control := Div().Element()
+	control := element.Div().Element()
 	recipe.Part(control, partControl)
 	control.Role("group")
 	if picker.label != "" {
@@ -76,7 +83,7 @@ func (picker *RootComponent) update() {
 	}
 	if picker.isRange {
 		control.Children(picker.input("start", "Start date", 0))
-		separator := Span(Text("–")).Element()
+		separator := element.Span(element.Text("–")).Element()
 		recipe.Part(separator, partRangeSeparator)
 		separator.Aria("hidden", "true")
 		control.Children(separator, picker.input("end", "End date", 1))
@@ -84,7 +91,7 @@ func (picker *RootComponent) update() {
 		control.Children(picker.input("date", "Date", 0))
 	}
 
-	trigger := Button(GlyphRender(GlyphCalendar)).Type(ButtonTypeButton).Element()
+	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AddAttribute("popovertarget", id+"-content")
 	trigger.Aria("haspopup", "dialog")
@@ -94,7 +101,7 @@ func (picker *RootComponent) update() {
 	}
 	control.Children(trigger)
 
-	content := Div().Element()
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
 	content.Id(id + "-content")
 	content.AddAttribute("popover", "auto")
@@ -106,7 +113,7 @@ func (picker *RootComponent) update() {
 	}
 	content.Children(picker.calendar())
 
-	hidden := Input().Type(HiddenInputType).Name(picker.name).Value(picker.serialized()).Element()
+	hidden := element.Input().Type(element.HiddenInputType).Name(picker.name).Value(picker.serialized()).Element()
 	recipe.Part(hidden, partHiddenInput)
 	hiddenInputBinding.Bind(hidden)
 	if picker.disabled {
@@ -114,7 +121,7 @@ func (picker *RootComponent) update() {
 	}
 
 	picker.element.Children(control, content, hidden)
-	Anchor(control, content, id+"-control", picker.placement)
+	behavior.Anchor(control, content, id+"-control", picker.placement)
 	picker.element.RemoveAttribute("data-disabled")
 	if picker.disabled {
 		picker.element.AddAttributeBool("data-disabled")
@@ -124,9 +131,9 @@ func (picker *RootComponent) update() {
 
 // input renders one segmented date input: the date, or a range's start
 // or end.
-func (picker *RootComponent) input(part string, name string, index int) *DateInputRootComponent {
-	input := DateInput(picker.name + "-" + part).Order(DateInputOrder(picker.order)).Unsubmitted().
-		Variant(DateInputVariant(picker.variant)).Size(DateInputSize(picker.size))
+func (picker *RootComponent) input(part string, name string, index int) *dateinput.RootComponent {
+	input := dateinput.Root(picker.name + "-" + part).Order(dateinput.Order(picker.order)).Unsubmitted().
+		Variant(dateinput.Variant(picker.variant)).Size(dateinput.Size(picker.size))
 	if picker.label != "" {
 		name = picker.label + ", " + strings.ToLower(name[:1]) + name[1:]
 	}
@@ -154,8 +161,8 @@ func (picker *RootComponent) input(part string, name string, index int) *DateInp
 }
 
 // calendar renders the popover's calendar with the picker's options.
-func (picker *RootComponent) calendar() *CalendarRootComponent {
-	calendar := Calendar(picker.name + "-calendar").Unsubmitted().Today(picker.today).Locale(picker.locale).
+func (picker *RootComponent) calendar() *calendar.RootComponent {
+	calendar := calendar.Root(picker.name + "-calendar").Unsubmitted().Today(picker.today).Locale(picker.locale).
 		Size(picker.calendarSize())
 	switch {
 	case picker.isRange && len(picker.value) == 2:
@@ -181,14 +188,14 @@ func (picker *RootComponent) calendar() *CalendarRootComponent {
 }
 
 // presetList renders the preset buttons.
-func (picker *RootComponent) presetList() *HtmlElement {
-	list := Div().Element()
+func (picker *RootComponent) presetList() *element.HtmlElement {
+	list := element.Div().Element()
 	recipe.Part(list, partPresets)
 	list.Role("group")
-	list.AriaTranslation("label", Messages.Presets())
+	list.AriaTranslation("label", messages.Messages.Presets())
 	current := picker.serialized()
 	for _, preset := range picker.presets {
-		button := Button(Text(preset.Label)).Type(ButtonTypeButton).Element()
+		button := element.Button(element.Text(preset.Label)).Type(element.ButtonTypeButton).Element()
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
@@ -226,14 +233,14 @@ func (picker *RootComponent) engineValue() any {
 
 // calendarSize is the calendar size matching the picker's; calendars have
 // no extra small size.
-func (picker *RootComponent) calendarSize() CalendarSize {
+func (picker *RootComponent) calendarSize() calendar.Size {
 	switch picker.size {
 	case SizeXs, SizeSm:
-		return CalendarSizeSm
+		return calendar.SizeSm
 	case SizeLg:
-		return CalendarSizeLg
+		return calendar.SizeLg
 	default:
-		return CalendarSizeMd
+		return calendar.SizeMd
 	}
 }
 
@@ -241,7 +248,7 @@ func (picker *RootComponent) calendarSize() CalendarSize {
 // the dates of a range.
 func (picker *RootComponent) chooseLabel() i18n.Phrase {
 	if picker.isRange {
-		return Messages.ChooseDates()
+		return messages.Messages.ChooseDates()
 	}
-	return Messages.ChooseDate()
+	return messages.Messages.ChooseDate()
 }

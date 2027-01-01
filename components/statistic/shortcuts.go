@@ -2,54 +2,58 @@
 
 package statistic
 
-// PaletteBlue is Palette(PaletteBlue).
+import (
+	"github.com/raitucarp/gomix/components/ui"
+)
+
+// PaletteBlue is Palette(ui.PaletteBlue).
 func (component *IndicatorComponent) PaletteBlue() *IndicatorComponent {
-	return component.Palette(PaletteBlue)
+	return component.Palette(ui.PaletteBlue)
 }
 
-// PaletteCyan is Palette(PaletteCyan).
+// PaletteCyan is Palette(ui.PaletteCyan).
 func (component *IndicatorComponent) PaletteCyan() *IndicatorComponent {
-	return component.Palette(PaletteCyan)
+	return component.Palette(ui.PaletteCyan)
 }
 
-// PaletteGray is Palette(PaletteGray).
+// PaletteGray is Palette(ui.PaletteGray).
 func (component *IndicatorComponent) PaletteGray() *IndicatorComponent {
-	return component.Palette(PaletteGray)
+	return component.Palette(ui.PaletteGray)
 }
 
-// PaletteGreen is Palette(PaletteGreen).
+// PaletteGreen is Palette(ui.PaletteGreen).
 func (component *IndicatorComponent) PaletteGreen() *IndicatorComponent {
-	return component.Palette(PaletteGreen)
+	return component.Palette(ui.PaletteGreen)
 }
 
-// PaletteOrange is Palette(PaletteOrange).
+// PaletteOrange is Palette(ui.PaletteOrange).
 func (component *IndicatorComponent) PaletteOrange() *IndicatorComponent {
-	return component.Palette(PaletteOrange)
+	return component.Palette(ui.PaletteOrange)
 }
 
-// PalettePink is Palette(PalettePink).
+// PalettePink is Palette(ui.PalettePink).
 func (component *IndicatorComponent) PalettePink() *IndicatorComponent {
-	return component.Palette(PalettePink)
+	return component.Palette(ui.PalettePink)
 }
 
-// PalettePurple is Palette(PalettePurple).
+// PalettePurple is Palette(ui.PalettePurple).
 func (component *IndicatorComponent) PalettePurple() *IndicatorComponent {
-	return component.Palette(PalettePurple)
+	return component.Palette(ui.PalettePurple)
 }
 
-// PaletteRed is Palette(PaletteRed).
+// PaletteRed is Palette(ui.PaletteRed).
 func (component *IndicatorComponent) PaletteRed() *IndicatorComponent {
-	return component.Palette(PaletteRed)
+	return component.Palette(ui.PaletteRed)
 }
 
-// PaletteTeal is Palette(PaletteTeal).
+// PaletteTeal is Palette(ui.PaletteTeal).
 func (component *IndicatorComponent) PaletteTeal() *IndicatorComponent {
-	return component.Palette(PaletteTeal)
+	return component.Palette(ui.PaletteTeal)
 }
 
-// PaletteYellow is Palette(PaletteYellow).
+// PaletteYellow is Palette(ui.PaletteYellow).
 func (component *IndicatorComponent) PaletteYellow() *IndicatorComponent {
-	return component.Palette(PaletteYellow)
+	return component.Palette(ui.PaletteYellow)
 }
 
 // SizeSm is Size(SizeSm).

@@ -1,6 +1,9 @@
 package fieldset
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -8,7 +11,7 @@ import (
 
 // RootComponent is a fieldset: a captioned group of controls.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	helpers    []*HelperTextComponent
 	errors     []*ErrorTextComponent
 	identifier string
@@ -17,9 +20,9 @@ type RootComponent struct {
 
 // Root renders a fieldset around its children: a Legend, then helper and
 // error texts and the Content, in the order given.
-func Root(children ...IsComponent) *RootComponent {
-	fieldset := &RootComponent{element: FieldSet().Element()}
-	recipe.Part(fieldset.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	fieldset := &RootComponent{element: element.FieldSet().Element()}
+	recipe.Part(fieldset.element, ui.RootPart)
 	for _, child := range children {
 		fieldset.element.Children(child.Element())
 		switch part := child.(type) {
@@ -99,12 +102,14 @@ func (fieldset *RootComponent) Invalid() *RootComponent {
 
 // Size sets the size of the legend, texts and spacing.
 func (fieldset *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(fieldset.element, KeySize, string(size))
+	recipe.Set(fieldset.element, ui.KeySize, string(size))
 	return fieldset
 }
 
 // Element returns the fieldset's element.
-func (fieldset *RootComponent) Element() *HtmlElement { return fieldset.element }
+func (fieldset *RootComponent) Element() *element.HtmlElement { return fieldset.element }
 
 // Component returns the fieldset for utility styles.
-func (fieldset *RootComponent) Component() *Comp { return &Comp{El: fieldset.element} }
+func (fieldset *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: fieldset.element}
+}

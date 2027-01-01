@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestBadgeIsASpanWithItsContent(t *testing.T) {
-	html := Root(Text("New")).Element().Render()
+	html := Root(element.Text("New")).Element().Render()
 	for _, want := range []string{"<span", `class="gomix-badge"`, `data-scope="badge"`, `data-part="root"`, ">New</span>"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("badge lacks %s:\n%s", want, html)
@@ -18,7 +21,7 @@ func TestBadgeIsASpanWithItsContent(t *testing.T) {
 }
 
 func TestDefaultsAreSubtleAndSmall(t *testing.T) {
-	html := Root(Text("New")).Element().Render()
+	html := Root(element.Text("New")).Element().Render()
 	for _, want := range []string{`data-variant="subtle"`, `data-size="sm"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("badge lacks default %s:\n%s", want, html)
@@ -27,8 +30,8 @@ func TestDefaultsAreSubtleAndSmall(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("New")).Variant(Solid).Size(SizeLg).Palette(PaletteGreen).Element().Render()
-	short := Root(Text("New")).VariantSolid().SizeLarge().PaletteGreen().Element().Render()
+	long := Root(element.Text("New")).Variant(Solid).Size(SizeLg).Palette(ui.PaletteGreen).Element().Render()
+	short := Root(element.Text("New")).VariantSolid().SizeLarge().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -40,8 +43,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-badge", `[data-variant="surface"]`, `[data-size="xs"]`, "var(--gomix-palette-fill)"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

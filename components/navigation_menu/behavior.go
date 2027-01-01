@@ -2,23 +2,24 @@ package navigationmenu
 
 import (
 	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
 	"time"
 )
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("navigation-menu", scripts) }
+func init() { behavior.RegisterScripts("navigation-menu", scripts) }
 
 // menuData is the data object of scripts/gomixNavigationMenu.js, on the
 // root.
-const menuData ScriptData = "gomixNavigationMenu"
+const menuData behavior.ScriptData = "gomixNavigationMenu"
 
 // The bind objects of gomixNavigationMenu.
 const (
-	triggerBinding  ScriptBinding = "trigger"
-	contentBinding  ScriptBinding = "content"
-	viewportBinding ScriptBinding = "viewport"
+	triggerBinding  behavior.ScriptBinding = "trigger"
+	contentBinding  behavior.ScriptBinding = "content"
+	viewportBinding behavior.ScriptBinding = "viewport"
 )
 
 // menuOptions is the options object gomixNavigationMenu takes.

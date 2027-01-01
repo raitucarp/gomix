@@ -2,6 +2,7 @@ package formatdate
 
 import (
 	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
 	"time"
 )
 
@@ -9,11 +10,11 @@ import (
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("format-date", scripts)
+	behavior.RegisterScripts("format-date", scripts)
 }
 
 // formatDateData is the browser behaviour that formats the date again.
-const formatDateData ScriptData = "gomixFormatDate"
+const formatDateData behavior.ScriptData = "gomixFormatDate"
 
 // refresh is whether, and in which locale, the browser formats the date
 // again.

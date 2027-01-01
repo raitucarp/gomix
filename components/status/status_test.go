@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestStatusIsADecorativeDotAndALabel(t *testing.T) {
-	html := Root(Text("Online")).Element().Render()
+	html := Root(element.Text("Online")).Element().Render()
 	for _, want := range []string{`class="gomix-status"`, "gomix-status__indicator", `aria-hidden="true"`, "Online", `data-size="md"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("status lacks %s:\n%s", want, html)
@@ -18,15 +21,15 @@ func TestStatusIsADecorativeDotAndALabel(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("Down")).Size(SizeLg).Palette(PaletteRed).Element().Render()
-	short := Root(Text("Down")).SizeLarge().PaletteRed().Element().Render()
+	long := Root(element.Text("Down")).Size(SizeLg).Palette(ui.PaletteRed).Element().Render()
+	short := Root(element.Text("Down")).SizeLarge().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	checkCSS(t, recipe.CSS(ThemeDefault))
+	checkCSS(t, recipe.CSS(theme.Default))
 }
 
 // checkCSS fails on any rule that does not parse or holds an empty

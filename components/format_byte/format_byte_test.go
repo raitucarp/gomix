@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -67,7 +69,7 @@ func TestShortcutsSetTheSameOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -85,7 +87,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, formatByteData); err != nil {
+	if err := behavior.CheckScript(scripts, formatByteData); err != nil {
 		t.Error(err)
 	}
 }

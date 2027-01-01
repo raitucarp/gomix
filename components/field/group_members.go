@@ -1,6 +1,9 @@
 package field
 
-import "golang.org/x/net/html"
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"golang.org/x/net/html"
+)
 
 // wireGroupMembers passes the field's state on to the native inputs inside
 // a group control, such as the radios of a radio group, so the browser
@@ -26,7 +29,7 @@ func (field *RootComponent) wireGroupMembers() {
 			case takesReadOnly(member):
 				setAttribute(member, "readonly", "")
 			case isCheckable(member):
-				setAttribute(member, CheckableReadOnlyAttribute, "")
+				setAttribute(member, behavior.CheckableReadOnlyAttribute, "")
 			}
 		}
 	}

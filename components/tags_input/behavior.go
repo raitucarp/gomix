@@ -3,22 +3,24 @@ package tags_input
 import (
 	"embed"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/i18n"
 )
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("tags-input", scripts) }
+func init() { behavior.RegisterScripts("tags-input", scripts) }
 
 // tagsInputData is the data object of scripts/gomixTagsInput.js.
-const tagsInputData ScriptData = "gomixTagsInput"
+const tagsInputData behavior.ScriptData = "gomixTagsInput"
 
 // Its bind objects, one per part.
 const (
-	controlBinding       ScriptBinding = "control"
-	inputBinding         ScriptBinding = "input"
-	deleteTriggerBinding ScriptBinding = "deleteTrigger"
+	controlBinding       behavior.ScriptBinding = "control"
+	inputBinding         behavior.ScriptBinding = "input"
+	deleteTriggerBinding behavior.ScriptBinding = "deleteTrigger"
 )
 
 // options is the options object gomixTagsInput takes.
@@ -31,13 +33,13 @@ type options struct {
 
 // The messages gomixTagsInput says, with the templates they come from.
 var tagsInputMessages = []struct {
-	message  ScriptMessage
+	message  behavior.ScriptMessage
 	template i18n.Template
 }{
-	{"at-most-tags", Messages.Templates().AtMostTags()},
-	{"not-valid", Messages.Templates().NotValid()},
-	{"already-added", Messages.Templates().AlreadyAdded()},
-	{"remove-item", Messages.Templates().RemoveItem()},
-	{"item-added", Messages.Templates().ItemAdded()},
-	{"item-removed", Messages.Templates().ItemRemoved()},
+	{"at-most-tags", messages.Messages.Templates().AtMostTags()},
+	{"not-valid", messages.Messages.Templates().NotValid()},
+	{"already-added", messages.Messages.Templates().AlreadyAdded()},
+	{"remove-item", messages.Messages.Templates().RemoveItem()},
+	{"item-added", messages.Messages.Templates().ItemAdded()},
+	{"item-removed", messages.Messages.Templates().ItemRemoved()},
 }

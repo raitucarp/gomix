@@ -5,6 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -81,7 +84,7 @@ func TestDisabledComboboxSubmitsNothing(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := countries().Variant(Flushed).Size(SizeSm).Palette(PalettePurple).Filter(FilterStartsWith).Element().Render()
+	long := countries().Variant(Flushed).Size(SizeSm).Palette(ui.PalettePurple).Filter(FilterStartsWith).Element().Render()
 	short := countries().VariantFlushed().SizeSmall().PalettePurple().FilterStartsWith().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -94,13 +97,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	if err := CheckScript(scripts, comboboxData, inputBinding, triggerBinding, clearTriggerBinding, contentBinding, emptyBinding, createBinding, createTextBinding); err != nil {
+	if err := behavior.CheckScript(scripts, comboboxData, inputBinding, triggerBinding, clearTriggerBinding, contentBinding, emptyBinding, createBinding, createTextBinding); err != nil {
 		t.Error(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -115,7 +118,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-combobox__input", "[hidden]", `[data-variant="flushed"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

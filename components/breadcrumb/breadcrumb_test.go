@@ -5,16 +5,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func trail() *RootComponent {
 	return Root(
-		Link("/", Text("Home")),
-		Link("/docs", Text("Docs")),
-		Link("/docs/components", Text("Components")),
-		CurrentLink(Text("Breadcrumb")),
+		Link("/", element.Text("Home")),
+		Link("/docs", element.Text("Docs")),
+		Link("/docs/components", element.Text("Components")),
+		CurrentLink(element.Text("Breadcrumb")),
 	)
 }
 
@@ -44,7 +47,7 @@ func TestSeparatorsSitBetweenItemsAndAreHidden(t *testing.T) {
 }
 
 func TestCustomSeparatorIsDrawnEachTime(t *testing.T) {
-	html := trail().Separator(Text("/")).Element().Render()
+	html := trail().Separator(element.Text("/")).Element().Render()
 	if strings.Count(html, ">/</li>") != 3 || strings.Contains(html, `data-glyph="chevron-right"`) {
 		t.Errorf("custom separator not drawn three times:\n%s", html)
 	}
@@ -75,7 +78,7 @@ func TestLabelNamesTheLandmark(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := trail().Variant(Underlined).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := trail().Variant(Underlined).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := trail().VariantUnderlined().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -88,7 +91,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -103,7 +106,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-breadcrumb__link", `[data-variant="underline"]`, "text-decoration-line:underline"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

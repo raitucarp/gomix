@@ -1,14 +1,15 @@
 package stretched_link
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
 )
 
 func card() *BoxComponent {
 	return Box(
-		Root(Text("Release notes")).Href("/blog/release"),
-		Root(Text("Author")).Href("/authors/ada"),
+		Root(element.Text("Release notes")).Href("/blog/release"),
+		Root(element.Text("Author")).Href("/authors/ada"),
 	)
 }
 
@@ -25,7 +26,7 @@ func TestTheStretchedLinkIsARealLinkInsideItsBox(t *testing.T) {
 }
 
 func TestExternalOpensSafelyInANewTab(t *testing.T) {
-	html := Root(Text("Docs")).External().Element().Render()
+	html := Root(element.Text("Docs")).External().Element().Render()
 	if !strings.Contains(html, `target="_blank"`) || !strings.Contains(html, `rel="noopener noreferrer"`) {
 		t.Errorf("external stretched link is unsafe:\n%s", html)
 	}

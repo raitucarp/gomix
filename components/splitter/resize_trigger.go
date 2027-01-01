@@ -1,25 +1,30 @@
 package splitter
 
+import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ResizeTriggerComponent is the handle between two panels that resizes
 // them: a focusable separator whose value is the size of the panel before
 // it.
 type ResizeTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // ResizeTrigger renders a resize trigger. Put one between each pair of
 // panels.
 func ResizeTrigger() *ResizeTriggerComponent {
-	element := Div().Element()
-	recipe.Part(element, partResizeTrigger)
-	element.Role("separator")
-	element.TabIndex(0)
-	Alpine(element).BindObject(string(resizeTriggerBinding))
+	theElement := element.Div().Element()
+	recipe.Part(theElement, partResizeTrigger)
+	theElement.Role("separator")
+	theElement.TabIndex(0)
+	alpinejs.Alpine(theElement).BindObject(string(resizeTriggerBinding))
 
-	indicator := Span().Element()
+	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	element.Children(indicator)
-	return &ResizeTriggerComponent{element: element}
+	theElement.Children(indicator)
+	return &ResizeTriggerComponent{element: theElement}
 }
 
 // Label names what the trigger resizes, as in "Resize sidebar".
@@ -38,4 +43,4 @@ func (trigger *ResizeTriggerComponent) Disabled() *ResizeTriggerComponent {
 }
 
 // Element returns the trigger's element.
-func (trigger *ResizeTriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *ResizeTriggerComponent) Element() *element.HtmlElement { return trigger.element }

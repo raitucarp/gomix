@@ -1,19 +1,27 @@
 package color_swatch
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // RootComponent is a colour swatch.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a swatch of color, any CSS colour: "#3b82f6",
 // "rgb(59 130 246 / 50%)", "hsl(217 91% 60%)" or a name.
 func Root(color string) *RootComponent {
-	element := Span().Element()
-	recipe.Part(element, RootPart)
+	element := element.Span().Element()
+	recipe.Part(element, ui.RootPart)
 	element.Role("img")
 	element.Aria("label", color)
 	element.AddAttribute("data-value", color)
-	element.Style(TextColor(Literal(color)))
+	element.Style(styles.TextColor(value.Literal(color)))
 	return &RootComponent{element: element}
 }
 
@@ -26,7 +34,7 @@ func (swatch *RootComponent) Label(label string) *RootComponent {
 
 // Size sets the swatch's size.
 func (swatch *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(swatch.element, KeySize, string(size))
+	recipe.Set(swatch.element, ui.KeySize, string(size))
 	return swatch
 }
 
@@ -37,7 +45,9 @@ func (swatch *RootComponent) Shape(shape Shape) *RootComponent {
 }
 
 // Element returns the swatch's element.
-func (swatch *RootComponent) Element() *HtmlElement { return swatch.element }
+func (swatch *RootComponent) Element() *element.HtmlElement { return swatch.element }
 
 // Component returns the swatch for utility styles.
-func (swatch *RootComponent) Component() *Comp { return &Comp{El: swatch.element} }
+func (swatch *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: swatch.element}
+}

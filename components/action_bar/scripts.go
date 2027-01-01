@@ -1,6 +1,9 @@
 package action_bar
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the action bar behaviour, gomixActionBar.
 //
@@ -8,7 +11,7 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("action-bar", scripts)
+	behavior.RegisterScripts("action-bar", scripts)
 }
 
 // actionBarData names the action bar behaviour, defined in

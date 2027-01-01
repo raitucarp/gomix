@@ -1,16 +1,22 @@
 package table
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a table.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a table of its parts: a Caption, a Header, Bodies and a
 // Footer. Any component that renders a table part, such as a colgroup,
 // works too.
-func Root(children ...IsComponent) *RootComponent {
-	table := &RootComponent{element: Table().Element()}
-	recipe.Part(table.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	table := &RootComponent{element: element.Table().Element()}
+	recipe.Part(table.element, ui.RootPart)
 	for _, child := range children {
 		table.element.Children(child.Element())
 	}
@@ -19,13 +25,13 @@ func Root(children ...IsComponent) *RootComponent {
 
 // Variant sets the table's look.
 func (table *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(table.element, KeyVariant, string(variant))
+	recipe.Set(table.element, ui.KeyVariant, string(variant))
 	return table
 }
 
 // Size sets the space around each cell's content.
 func (table *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(table.element, KeySize, string(size))
+	recipe.Set(table.element, ui.KeySize, string(size))
 	return table
 }
 
@@ -55,13 +61,13 @@ func (table *RootComponent) ColumnBorder() *RootComponent {
 }
 
 // Palette sets the colour of selected rows.
-func (table *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(table.element, palette)
+func (table *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(table.element, palette)
 	return table
 }
 
 // Element returns the table's element.
-func (table *RootComponent) Element() *HtmlElement { return table.element }
+func (table *RootComponent) Element() *element.HtmlElement { return table.element }
 
 // Component returns the table for utility styles.
-func (table *RootComponent) Component() *Comp { return &Comp{El: table.element} }
+func (table *RootComponent) Component() *components.Comp { return &components.Comp{El: table.element} }

@@ -1,7 +1,12 @@
 package carousel
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"regexp"
 	"strings"
@@ -14,9 +19,9 @@ import (
 
 func photos() *RootComponent {
 	return Root(
-		Item(Text("Harbour")),
-		Item(Text("Market")),
-		Item(Text("Old town")),
+		Item(element.Text("Harbour")),
+		Item(element.Text("Market")),
+		Item(element.Text("Old town")),
 	).Label("Holiday photos")
 }
 
@@ -76,7 +81,7 @@ func TestSlidesPerPageAndSpacingSetTheCustomProperties(t *testing.T) {
 	if !strings.Contains(element.GetAttribute("x-data"), `"slidesPerPage":2`) {
 		t.Errorf("slides per page not passed on: %s", element.GetAttribute("x-data"))
 	}
-	style := ExtractCSS(Component(element))
+	style := components.ExtractCSS(components.Component(element))
 	for _, want := range []string{"--gomix-carousel-slides:2", "--gomix-carousel-spacing:calc(var(--spacing) * 6)"} {
 		if !strings.Contains(style, want) {
 			t.Errorf("style lacks %s: %s", want, style)
@@ -94,7 +99,7 @@ func TestOptionsSetTheirAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := photos().Palette(PaletteBlue).Element().RenderIn(i18n.English)
+	long := photos().Palette(ui.PaletteBlue).Element().RenderIn(i18n.English)
 	short := photos().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -102,20 +107,20 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, carouselData, itemGroupBinding, previousBinding, nextBinding, indicatorBinding, autoplayBinding, autoplayGlyphBinding); err != nil {
+	if err := behavior.CheckScript(scripts, carouselData, itemGroupBinding, previousBinding, nextBinding, indicatorBinding, autoplayBinding, autoplayGlyphBinding); err != nil {
 		t.Error(err)
 	}
-	if err := CheckMessages(scripts, carouselData, startRotationMessage, stopRotationMessage); err != nil {
+	if err := behavior.CheckMessages(scripts, carouselData, startRotationMessage, stopRotationMessage); err != nil {
 		t.Error(err)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixCarousel") {
 		t.Errorf("bundle lacks gomixCarousel: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -130,7 +135,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{"scroll-snap-type:x var(--scroll-snap-strictness, proximity)", `:is(.gomix-carousel[data-orientation="vertical"] .gomix-carousel__item-group,.gomix-carousel__item-group[data-orientation="vertical"]){flex:1;min-height:calc(var(--spacing) * 0)`, "flex-direction:column;overflow-x:hidden", "scroll-snap-align:start", "calc(calc(100% - calc(var(--gomix-carousel-slides) - 1) * var(--gomix-carousel-spacing)) / var(--gomix-carousel-slides))"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -153,7 +158,7 @@ func TestAutoplayGlyphsHideWithTheirAttribute(t *testing.T) {
 	if strings.Count(html, `data-part="autoplay-glyph"`) != 2 {
 		t.Errorf("autoplay glyphs not marked:\n%s", html)
 	}
-	if css := strings.Join(recipe.CSS(ThemeDefault), "\n"); !strings.Contains(css, ".gomix-carousel__autoplay-glyph:is([hidden]){display:none}") {
+	if css := strings.Join(recipe.CSS(theme.Default), "\n"); !strings.Contains(css, ".gomix-carousel__autoplay-glyph:is([hidden]){display:none}") {
 		t.Errorf("hidden autoplay glyph still shows:\n%s", css)
 	}
 }

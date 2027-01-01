@@ -1,27 +1,29 @@
 package command
 
+import "github.com/raitucarp/gomix/element"
+
 // ItemGroupComponent is a labelled group of commands.
 type ItemGroupComponent struct {
-	element *HtmlElement
-	label   *HtmlElement
+	element *element.HtmlElement
+	label   *element.HtmlElement
 	entries []*ItemComponent
 }
 
 // ItemGroup renders commands under a heading. The heading hides with the
 // group when typing filters out all of its commands.
 func ItemGroup(label string, items ...*ItemComponent) *ItemGroupComponent {
-	element := Div().Element()
-	recipe.Part(element, partItemGroup)
-	element.Role("group")
-	element.AddAttribute("data-option-group", "")
-	heading := Div(Text(label)).Element()
+	theElement := element.Div().Element()
+	recipe.Part(theElement, partItemGroup)
+	theElement.Role("group")
+	theElement.AddAttribute("data-option-group", "")
+	heading := element.Div(element.Text(label)).Element()
 	recipe.Part(heading, partItemGroupLabel)
-	element.Children(heading)
+	theElement.Children(heading)
 	for _, item := range items {
-		element.Children(item.element)
+		theElement.Children(item.element)
 	}
-	return &ItemGroupComponent{element: element, label: heading, entries: items}
+	return &ItemGroupComponent{element: theElement, label: heading, entries: items}
 }
 
 // Element returns the group's element.
-func (group *ItemGroupComponent) Element() *HtmlElement { return group.element }
+func (group *ItemGroupComponent) Element() *element.HtmlElement { return group.element }

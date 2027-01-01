@@ -4,14 +4,17 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func faq() *RootComponent {
 	return Root(
-		Item("shipping", Trigger(Text("Shipping")), Content(Text("Two working days."))),
-		Item("returns", Trigger(Text("Returns")), Content(Text("Within 30 days."))),
+		Item("shipping", Trigger(element.Text("Shipping")), Content(element.Text("Two working days."))),
+		Item("returns", Trigger(element.Text("Returns")), Content(element.Text("Within 30 days."))),
 	)
 }
 
@@ -40,7 +43,7 @@ func TestDefaultValueOpensOnlyThatItem(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := faq().Variant(Enclosed).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := faq().Variant(Enclosed).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := faq().VariantEnclosed().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -60,7 +63,7 @@ func TestTriggersJoinTheRovingFocusGroup(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		lexer := css.NewParser(parse.NewInputString(rule), false)
 		for {
 			grammar, _, _ := lexer.Next()
@@ -72,7 +75,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-accordion__trigger", `[data-variant="enclosed"]`, "scale:"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -82,14 +85,14 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 func TestDisabledItemCannotBeToggled(t *testing.T) {
 	html := Root(
-		Item("gift", Trigger(Text("Gift")), Content(Text("Unavailable."))).Disabled(),
+		Item("gift", Trigger(element.Text("Gift")), Content(element.Text("Unavailable."))).Disabled(),
 	).Element().Render()
 	for _, want := range []string{"data-disabled", `aria-disabled="true"`, `tabindex="-1"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("disabled item lacks %s:\n%s", want, html)
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	if !strings.Contains(all, "pointer-events:none") {
 		t.Errorf("disabled trigger still takes the pointer:\n%s", all)
 	}

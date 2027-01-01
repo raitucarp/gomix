@@ -1,6 +1,10 @@
 package clipboard
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
@@ -8,36 +12,36 @@ import (
 // RootComponent is a clipboard: a value and the parts that show and copy
 // it.
 type RootComponent struct {
-	element *HtmlElement
-	status  *HtmlElement
+	element *element.HtmlElement
+	status  *element.HtmlElement
 }
 
 // Root renders a clipboard holding value, with its parts as children,
 // such as a Label, an Input or ValueText, and a Trigger.
-func Root(value string, children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
-	element.AddAttribute("data-value", value)
+func Root(value string, children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, ui.RootPart)
+	theElement.AddAttribute("data-value", value)
 	for _, child := range children {
-		element.Children(withValue(child, value))
+		theElement.Children(withValue(child, value))
 	}
 
-	status := Span().Element()
+	status := element.Span().Element()
 	recipe.Part(status, partStatus)
 	status.Role("status")
-	status.AttributeTranslation("data-message", Messages.Copied())
-	element.Children(status)
-	return &RootComponent{element: element, status: status}
+	status.AttributeTranslation("data-message", messages.Messages.Copied())
+	theElement.Children(status)
+	return &RootComponent{element: theElement, status: status}
 }
 
 // withValue returns child's element, with the clipboard's value filled in
 // if child shows it.
-func withValue(child IsComponent, value string) *HtmlElement {
+func withValue(child components.IsComponent, value string) *element.HtmlElement {
 	switch part := child.(type) {
 	case *InputComponent:
 		part.element.AddAttribute("value", value)
 	case *ValueTextComponent:
-		part.element.Children(Text(value))
+		part.element.Children(element.Text(value))
 	case *ControlComponent:
 		for _, grandchild := range part.children {
 			part.element.Children(withValue(grandchild, value))
@@ -63,18 +67,20 @@ func (clipboard *RootComponent) CopiedMessage(text string) *RootComponent {
 
 // Size sets the size of the trigger and input.
 func (clipboard *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(clipboard.element, KeySize, string(size))
+	recipe.Set(clipboard.element, ui.KeySize, string(size))
 	return clipboard
 }
 
 // Palette sets the colours of the focus ring and the copied state.
-func (clipboard *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(clipboard.element, palette)
+func (clipboard *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(clipboard.element, palette)
 	return clipboard
 }
 
 // Element returns the clipboard's element.
-func (clipboard *RootComponent) Element() *HtmlElement { return clipboard.element }
+func (clipboard *RootComponent) Element() *element.HtmlElement { return clipboard.element }
 
 // Component returns the clipboard for utility styles.
-func (clipboard *RootComponent) Component() *Comp { return &Comp{El: clipboard.element} }
+func (clipboard *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: clipboard.element}
+}

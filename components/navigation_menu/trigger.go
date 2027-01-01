@@ -1,24 +1,32 @@
 package navigationmenu
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // TriggerComponent is the button that opens an entry's panel.
 type TriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Trigger renders an entry's button, followed by a chevron that turns
 // while its panel is open.
-func Trigger(children ...IsComponent) *TriggerComponent {
-	element := Button().Element()
+func Trigger(children ...components.IsComponent) *TriggerComponent {
+	element := element.Button().Element()
 	recipe.Part(element, partTrigger)
 	element.AddAttribute("type", "button")
 	element.Aria("expanded", "false")
 	element.AddAttribute("data-state", "closed")
-	RovingItem(element)
+	behavior.RovingItem(element)
 	triggerBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
-	indicator := GlyphRender(GlyphChevronDown)
+	indicator := glyph.Render(ui.GlyphChevronDown)
 	recipe.Part(indicator, partTriggerIndicator)
 	element.Children(indicator)
 	return &TriggerComponent{element: element}
@@ -33,4 +41,4 @@ func (trigger *TriggerComponent) Current() *TriggerComponent {
 }
 
 // Element returns the trigger's element.
-func (trigger *TriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *TriggerComponent) Element() *element.HtmlElement { return trigger.element }

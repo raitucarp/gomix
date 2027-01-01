@@ -1,6 +1,11 @@
 package dateinput
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"time"
+)
 
 // isoLayout formats dates as ISO 8601 calendar dates, as forms submit them.
 const isoLayout = "2006-01-02"
@@ -10,7 +15,7 @@ func (input *RootComponent) Label(text string) *RootComponent {
 	if input.label != nil {
 		input.element.GetNode().RemoveChild(input.label.GetNode())
 	}
-	input.label = Label(Text(text)).Element()
+	input.label = element.Label(element.Text(text)).Element()
 	recipe.Part(input.label, partLabel)
 	input.label.Id(input.identifier + "-label")
 	if !input.segmented {
@@ -98,24 +103,24 @@ func (input *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the look of the field.
 func (input *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(input.element, KeyVariant, string(variant))
+	recipe.Set(input.element, ui.KeyVariant, string(variant))
 	return input
 }
 
 // Size sets the field's size.
 func (input *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(input.element, KeySize, string(size))
+	recipe.Set(input.element, ui.KeySize, string(size))
 	return input
 }
 
 // Palette sets the colours of the focus ring.
-func (input *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(input.element, palette)
+func (input *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(input.element, palette)
 	return input
 }
 
 // Element returns the date input's element.
-func (input *RootComponent) Element() *HtmlElement { return input.element }
+func (input *RootComponent) Element() *element.HtmlElement { return input.element }
 
 // Component returns the date input for utility styles.
-func (input *RootComponent) Component() *Comp { return &Comp{El: input.element} }
+func (input *RootComponent) Component() *components.Comp { return &components.Comp{El: input.element} }

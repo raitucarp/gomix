@@ -1,8 +1,14 @@
 package tag
 
+import (
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/element"
+)
+
 // CloseTriggerComponent is the button that removes a tag.
 type CloseTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // CloseTrigger renders the button that removes its tag. Pressing it
@@ -10,10 +16,10 @@ type CloseTriggerComponent struct {
 // cancels it, the tag hides itself and focus moves to the next tag's close
 // trigger, or the previous one's for the last tag.
 func CloseTrigger() *CloseTriggerComponent {
-	element := Button().Type(ButtonTypeButton).Element()
+	element := element.Button().Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, partCloseTrigger)
-	element.AriaTranslation("label", Messages.Remove())
-	element.Children(GlyphRender(Close))
+	element.AriaTranslation("label", messages.Messages.Remove())
+	element.Children(glyph.Render(glyph.Close))
 	return &CloseTriggerComponent{element: element}
 }
 
@@ -31,4 +37,4 @@ func (trigger *CloseTriggerComponent) Disabled() *CloseTriggerComponent {
 }
 
 // Element returns the close trigger's element.
-func (trigger *CloseTriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *CloseTriggerComponent) Element() *element.HtmlElement { return trigger.element }

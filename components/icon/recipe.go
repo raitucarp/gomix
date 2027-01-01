@@ -1,39 +1,45 @@
 package icon
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the icon's default look. Apps can extend it.
-var recipe = NewRecipe("icon",
-	RecipeBase(
-		RootStyle(
-			InlineBlock(), FlexNone(), AlignMiddle(),
-			CssData(SelectorParam("spin"), MotionSafe(AnimateSpin())),
+var recipe = ui.NewRecipe("icon",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineBlock(), styles.FlexNone(), styles.AlignMiddle(),
+			styles.Data(styles.SelectorParam("spin"), styles.MotionSafe(styles.AnimateSpin())),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeInherit), RootStyle(SizeBy(ValueEm(1)))),
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(SizeBy(Rem(0.75)))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(SizeBy(Rem(1)))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(SizeBy(Rem(1.25)))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(SizeBy(Rem(1.5)))),
-	RecipeVariant(KeySize, string(SizeXl), RootStyle(SizeBy(Rem(1.75)))),
-	RecipeVariant(KeySize, string(Size2xl), RootStyle(SizeBy(Rem(2)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeInherit), ui.RootStyle(styles.SizeBy(value.Em(1)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.SizeBy(value.Rem(0.75)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.SizeBy(value.Rem(1)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.SizeBy(value.Rem(1.25)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.SizeBy(value.Rem(1.5)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.RootStyle(styles.SizeBy(value.Rem(1.75)))),
+	ui.RecipeVariant(ui.KeySize, string(Size2xl), ui.RootStyle(styles.SizeBy(value.Rem(2)))),
 
-	RecipeVariant(keyColor, string(ColorInherit), RootStyle(TextColor(Literal("inherit")))),
-	RecipeVariant(keyColor, string(ColorMuted), RootStyle(TextColor(TokenInkSoft))),
-	RecipeVariant(keyColor, string(ColorSubtle), RootStyle(TextColor(TokenInkFaint))),
-	RecipeVariant(keyColor, string(ColorPalette), RootStyle(TextColor(TokenPaletteInk))),
-	RecipeVariant(keyColor, string(ColorError), RootStyle(TextColor(TokenInkError))),
-	RecipeVariant(keyColor, string(ColorWarning), RootStyle(TextColor(TokenInkWarning))),
-	RecipeVariant(keyColor, string(ColorSuccess), RootStyle(TextColor(TokenInkSuccess))),
-	RecipeVariant(keyColor, string(ColorInfo), RootStyle(TextColor(TokenInkInfo))),
+	ui.RecipeVariant(keyColor, string(ColorInherit), ui.RootStyle(styles.TextColor(value.Literal("inherit")))),
+	ui.RecipeVariant(keyColor, string(ColorMuted), ui.RootStyle(styles.TextColor(ui.TokenInkSoft))),
+	ui.RecipeVariant(keyColor, string(ColorSubtle), ui.RootStyle(styles.TextColor(ui.TokenInkFaint))),
+	ui.RecipeVariant(keyColor, string(ColorPalette), ui.RootStyle(styles.TextColor(ui.TokenPaletteInk))),
+	ui.RecipeVariant(keyColor, string(ColorError), ui.RootStyle(styles.TextColor(ui.TokenInkError))),
+	ui.RecipeVariant(keyColor, string(ColorWarning), ui.RootStyle(styles.TextColor(ui.TokenInkWarning))),
+	ui.RecipeVariant(keyColor, string(ColorSuccess), ui.RootStyle(styles.TextColor(ui.TokenInkSuccess))),
+	ui.RecipeVariant(keyColor, string(ColorInfo), ui.RootStyle(styles.TextColor(ui.TokenInkInfo))),
 
-	RecipeVariant(keyRotate, string(Rotate90), RootStyle(Rotate(90))),
-	RecipeVariant(keyRotate, string(Rotate180), RootStyle(Rotate(180))),
-	RecipeVariant(keyRotate, string(Rotate270), RootStyle(Rotate(270))),
+	ui.RecipeVariant(keyRotate, string(Rotate90), ui.RootStyle(styles.Rotate(90))),
+	ui.RecipeVariant(keyRotate, string(Rotate180), ui.RootStyle(styles.Rotate(180))),
+	ui.RecipeVariant(keyRotate, string(Rotate270), ui.RootStyle(styles.Rotate(270))),
 
-	RecipeVariant(keyFlip, string(FlipHorizontal), RootStyle(Scale(Literal("-1 1")))),
-	RecipeVariant(keyFlip, string(FlipVertical), RootStyle(Scale(Literal("1 -1")))),
-	RecipeVariant(keyFlip, string(FlipBoth), RootStyle(Scale(Literal("-1 -1")))),
+	ui.RecipeVariant(keyFlip, string(FlipHorizontal), ui.RootStyle(styles.Scale(value.Literal("-1 1")))),
+	ui.RecipeVariant(keyFlip, string(FlipVertical), ui.RootStyle(styles.Scale(value.Literal("1 -1")))),
+	ui.RecipeVariant(keyFlip, string(FlipBoth), ui.RootStyle(styles.Scale(value.Literal("-1 -1")))),
 
-	RecipeDefault(KeySize, string(SizeInherit)),
-	RecipeDefault(keyColor, string(ColorInherit)),
+	ui.RecipeDefault(ui.KeySize, string(SizeInherit)),
+	ui.RecipeDefault(keyColor, string(ColorInherit)),
 )

@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestBoxHoldsItsChildren(t *testing.T) {
-	html := Root(Text("Two bedrooms"), Text("One bathroom")).Element().Render()
+	html := Root(element.Text("Two bedrooms"), element.Text("One bathroom")).Element().Render()
 	for _, want := range []string{`<div class="gomix-box"`, `data-scope="box"`, `data-part="root"`, "Two bedrooms", "One bathroom"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("box lacks %s:\n%s", want, html)
@@ -27,22 +30,22 @@ func TestAsRendersAnotherElement(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameElementAsOptions(t *testing.T) {
-	long := Root(Text("Listing")).As(Article).Element().Render()
-	short := Root(Text("Listing")).AsArticle().Element().Render()
+	long := Root(element.Text("Listing")).As(Article).Element().Render()
+	short := Root(element.Text("Listing")).AsArticle().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }
 
 func TestStyleAppliesUtilities(t *testing.T) {
-	html := Root().Style(Px(4), RoundedLg()).Element().Render()
+	html := Root().Style(styles.Px(4), styles.RoundedLg()).Element().Render()
 	if !strings.Contains(html, "data-style-default=") || !strings.Contains(html, "padding") {
 		t.Errorf("box lacks its utility styles:\n%s", html)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 }

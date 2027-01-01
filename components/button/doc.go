@@ -11,5 +11,4 @@
 //	Button(Text("Open settings")).CommandFor("settings").CommandShowModal()
 package button
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/spinner -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

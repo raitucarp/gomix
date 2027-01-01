@@ -1,6 +1,11 @@
 package slider
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 
 	"hash/fnv"
@@ -11,7 +16,7 @@ import (
 // RootComponent is a slider: its native inputs, the track drawn over them,
 // and optionally a label, the value text and marks.
 type RootComponent struct {
-	element     *HtmlElement
+	element     *element.HtmlElement
 	values      []float64
 	name        string
 	id          string
@@ -19,19 +24,19 @@ type RootComponent struct {
 	showValue   bool
 	marks       []mark
 	disabled    bool
-	orientation Orientation
+	orientation behavior.Orientation
 	options     options
 }
 
 // Root renders a slider from 0 to 100 in steps of 1, starting at 50.
 func Root() *RootComponent {
 	slider := &RootComponent{
-		element:     Div().Element(),
+		element:     element.Div().Element(),
 		values:      []float64{50},
-		orientation: OrientationHorizontal,
-		options:     options{Minimum: 0, Maximum: 100, Step: 1, Orientation: OrientationHorizontal},
+		orientation: ui.OrientationHorizontal,
+		options:     options{Minimum: 0, Maximum: 100, Step: 1, Orientation: ui.OrientationHorizontal},
 	}
-	recipe.Part(slider.element, RootPart)
+	recipe.Part(slider.element, ui.RootPart)
 	slider.render()
 	return slider
 }
@@ -48,7 +53,7 @@ func (slider *RootComponent) render() {
 		mode = modeRange
 	}
 	recipe.Set(slider.element, keyMode, mode)
-	recipe.Set(slider.element, KeyOrientation, string(slider.orientation))
+	recipe.Set(slider.element, ui.KeyOrientation, string(slider.orientation))
 	slider.options.Orientation = slider.orientation
 	sliderData.Attach(slider.element, slider.options)
 
@@ -56,7 +61,7 @@ func (slider *RootComponent) render() {
 		slider.element.Children(slider.header())
 	}
 
-	control := Div().Element()
+	control := element.Div().Element()
 	recipe.Part(control, partControl)
 	controlBinding.Bind(control)
 	for index := range slider.values {
@@ -64,7 +69,7 @@ func (slider *RootComponent) render() {
 	}
 	control.Children(slider.track())
 	if len(slider.marks) > 0 {
-		group := Div().Element()
+		group := element.Div().Element()
 		recipe.Part(group, partMarkerGroup)
 		group.Aria("hidden", "true")
 		for _, point := range slider.marks {
@@ -94,17 +99,17 @@ func (slider *RootComponent) inputId(index int) string {
 // endLabels name the ends of a range for assistive technology.
 func (slider *RootComponent) endLabels() [2]i18n.Phrase {
 	if slider.label == "" {
-		return [2]i18n.Phrase{Messages.Minimum(), Messages.Maximum()}
+		return [2]i18n.Phrase{messages.Messages.Minimum(), messages.Messages.Maximum()}
 	}
-	return [2]i18n.Phrase{Messages.NamedMinimum(slider.label), Messages.NamedMaximum(slider.label)}
+	return [2]i18n.Phrase{messages.Messages.NamedMinimum(slider.label), messages.Messages.NamedMaximum(slider.label)}
 }
 
 // header renders the label and the value text above the track.
-func (slider *RootComponent) header() *HtmlElement {
-	header := Div().Element()
+func (slider *RootComponent) header() *element.HtmlElement {
+	header := element.Div().Element()
 	recipe.Part(header, partHeader)
 	if slider.label != "" {
-		label := Span(Text(slider.label)).Element()
+		label := element.Span(element.Text(slider.label)).Element()
 		label.ChangeTagName("label")
 		label.AddAttribute("for", slider.inputId(0))
 		recipe.Part(label, partLabel)
@@ -117,7 +122,7 @@ func (slider *RootComponent) header() *HtmlElement {
 			values[index] = formatNumber(value)
 			ids[index] = slider.inputId(index)
 		}
-		output := Span(Text(strings.Join(values, " – "))).Element()
+		output := element.Span(element.Text(strings.Join(values, " – "))).Element()
 		output.ChangeTagName("output")
 		output.AddAttribute("for", strings.Join(ids, " "))
 		recipe.Part(output, partValueText)
@@ -128,8 +133,8 @@ func (slider *RootComponent) header() *HtmlElement {
 }
 
 // input renders the native range input for the value at index.
-func (slider *RootComponent) input(index int) *HtmlElement {
-	input := Input().Type(RangeInputType).Element()
+func (slider *RootComponent) input(index int) *element.HtmlElement {
+	input := element.Input().Type(element.RangeInputType).Element()
 	recipe.Part(input, partInput)
 	input.AddAttribute("data-index", strconv.Itoa(index))
 	input.AddAttribute("id", slider.inputId(index))
@@ -143,8 +148,8 @@ func (slider *RootComponent) input(index int) *HtmlElement {
 	if slider.isRange() {
 		input.AriaTranslation("label", slider.endLabels()[index])
 	}
-	if slider.orientation == OrientationVertical {
-		input.Aria("orientation", string(OrientationVertical))
+	if slider.orientation == ui.OrientationVertical {
+		input.Aria("orientation", string(ui.OrientationVertical))
 	}
 	if slider.disabled {
 		input.AddAttributeBool("disabled")
@@ -155,19 +160,19 @@ func (slider *RootComponent) input(index int) *HtmlElement {
 
 // track renders the drawn track, its filled range and a thumb per value,
 // hidden until the behaviour script places them.
-func (slider *RootComponent) track() *HtmlElement {
-	track := Div().Element()
+func (slider *RootComponent) track() *element.HtmlElement {
+	track := element.Div().Element()
 	recipe.Part(track, partTrack)
 	track.AddAttributeBool("hidden")
 	trackBinding.Bind(track)
 
-	filled := Div().Element()
+	filled := element.Div().Element()
 	recipe.Part(filled, partRange)
 	rangeBinding.Bind(filled)
 	track.Children(filled)
 
 	for index := range slider.values {
-		thumb := Div().Element()
+		thumb := element.Div().Element()
 		recipe.Part(thumb, partThumb)
 		thumb.AddAttribute("data-index", strconv.Itoa(index))
 		thumbBinding.Bind(thumb)
@@ -280,9 +285,9 @@ func (slider *RootComponent) Mark(value float64, label string) *RootComponent {
 
 // Orientation lays the track out across (OrientationHorizontal, the
 // default) or upright (OrientationVertical).
-func (slider *RootComponent) Orientation(orientation Orientation) *RootComponent {
-	if orientation != OrientationVertical {
-		orientation = OrientationHorizontal
+func (slider *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
+	if orientation != ui.OrientationVertical {
+		orientation = ui.OrientationHorizontal
 	}
 	slider.orientation = orientation
 	slider.render()
@@ -299,24 +304,26 @@ func (slider *RootComponent) Disabled() *RootComponent {
 
 // Variant sets the look of the thumbs.
 func (slider *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(slider.element, KeyVariant, string(variant))
+	recipe.Set(slider.element, ui.KeyVariant, string(variant))
 	return slider
 }
 
 // Size sets the slider's size.
 func (slider *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(slider.element, KeySize, string(size))
+	recipe.Set(slider.element, ui.KeySize, string(size))
 	return slider
 }
 
 // Palette sets the colour of the filled range and the thumbs.
-func (slider *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(slider.element, palette)
+func (slider *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(slider.element, palette)
 	return slider
 }
 
 // Element returns the slider's element.
-func (slider *RootComponent) Element() *HtmlElement { return slider.element }
+func (slider *RootComponent) Element() *element.HtmlElement { return slider.element }
 
 // Component returns the slider for utility styles.
-func (slider *RootComponent) Component() *Comp { return &Comp{El: slider.element} }
+func (slider *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: slider.element}
+}

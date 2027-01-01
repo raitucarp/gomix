@@ -1,6 +1,9 @@
 package tour
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -9,7 +12,7 @@ import (
 // RootComponent is a tour: its steps and the spotlight, which stay hidden
 // until the tour starts.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	steps   []*StepComponent
 	options tourOptions
 }
@@ -17,13 +20,13 @@ type RootComponent struct {
 // Root renders a tour of steps, in order. Start it with a Trigger, or with
 // AutoStart.
 func Root(steps ...*StepComponent) *RootComponent {
-	spotlight := Div().Element()
+	spotlight := element.Div().Element()
 	recipe.Part(spotlight, partSpotlight)
 	spotlight.AddAttribute("popover", "manual")
 	spotlight.Aria("hidden", "true")
 
-	element := Div(spotlight).Element()
-	recipe.Part(element, RootPart)
+	element := element.Div(spotlight).Element()
+	recipe.Part(element, ui.RootPart)
 	tour := &RootComponent{element: element, steps: steps}
 	for index, step := range steps {
 		step.number(index, len(steps))
@@ -87,18 +90,18 @@ func (tour *RootComponent) ID(id string) *RootComponent {
 
 // Size sets how wide the steps are.
 func (tour *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(tour.element, KeySize, string(size))
+	recipe.Set(tour.element, ui.KeySize, string(size))
 	return tour
 }
 
 // Palette sets the colours of the step buttons and the focus ring.
-func (tour *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(tour.element, palette)
+func (tour *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(tour.element, palette)
 	return tour
 }
 
 // Element returns the tour's element.
-func (tour *RootComponent) Element() *HtmlElement { return tour.element }
+func (tour *RootComponent) Element() *element.HtmlElement { return tour.element }
 
 // Component returns the tour for utility styles.
-func (tour *RootComponent) Component() *Comp { return &Comp{El: tour.element} }
+func (tour *RootComponent) Component() *components.Comp { return &components.Comp{El: tour.element} }

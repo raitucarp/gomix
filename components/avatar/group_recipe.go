@@ -1,19 +1,25 @@
 package avatar
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // groupRecipe is the avatar group's default look. Apps can extend it.
-var groupRecipe = NewRecipe("avatar-group",
-	RecipeBase(
-		RootStyle(
-			InlineFlex(), ItemsCenter(), Isolate(),
-			DirectChildren(Border(Rem(0.125)), BorderColor(TokenSurface)),
+var groupRecipe = ui.NewRecipe("avatar-group",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineFlex(), styles.ItemsCenter(), styles.Isolate(),
+			styles.DirectChildren(styles.Border(value.Rem(0.125)), styles.BorderColor(ui.TokenSurface)),
 		),
 	),
-	RecipeVariant(KeySize, string(Size2xs), RootStyle(Ps(1), DirectChildren(NegMs(1)))),
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(PsBy(Rem(0.375)), DirectChildren(MsBy(Rem(-0.375))))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(Ps(2), DirectChildren(NegMs(2)))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(PsBy(Rem(0.625)), DirectChildren(MsBy(Rem(-0.625))))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(Ps(3), DirectChildren(NegMs(3)))),
-	RecipeVariant(KeySize, string(SizeXl), RootStyle(PsBy(Rem(0.875)), DirectChildren(MsBy(Rem(-0.875))))),
-	RecipeVariant(KeySize, string(Size2xl), RootStyle(Ps(4), DirectChildren(NegMs(4)))),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeVariant(ui.KeySize, string(Size2xs), ui.RootStyle(styles.Ps(1), styles.DirectChildren(styles.NegMs(1)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.PsBy(value.Rem(0.375)), styles.DirectChildren(styles.MsBy(value.Rem(-0.375))))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.Ps(2), styles.DirectChildren(styles.NegMs(2)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.PsBy(value.Rem(0.625)), styles.DirectChildren(styles.MsBy(value.Rem(-0.625))))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.Ps(3), styles.DirectChildren(styles.NegMs(3)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.RootStyle(styles.PsBy(value.Rem(0.875)), styles.DirectChildren(styles.MsBy(value.Rem(-0.875))))),
+	ui.RecipeVariant(ui.KeySize, string(Size2xl), ui.RootStyle(styles.Ps(4), styles.DirectChildren(styles.NegMs(4)))),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

@@ -3,26 +3,28 @@ package password_input
 import (
 	"embed"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/i18n"
 )
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("password-input", scripts) }
+func init() { behavior.RegisterScripts("password-input", scripts) }
 
 // passwordInputData is the data object of scripts/gomixPasswordInput.js.
-const passwordInputData ScriptData = "gomixPasswordInput"
+const passwordInputData behavior.ScriptData = "gomixPasswordInput"
 
 // Its bind objects, one per part.
 const (
-	inputBinding        ScriptBinding = "input"
-	toggleBinding       ScriptBinding = "toggle"
-	showGlyphBinding    ScriptBinding = "showGlyph"
-	hideGlyphBinding    ScriptBinding = "hideGlyph"
-	strengthBinding     ScriptBinding = "strength"
-	meterBinding        ScriptBinding = "meter"
-	strengthTextBinding ScriptBinding = "strengthText"
+	inputBinding        behavior.ScriptBinding = "input"
+	toggleBinding       behavior.ScriptBinding = "toggle"
+	showGlyphBinding    behavior.ScriptBinding = "showGlyph"
+	hideGlyphBinding    behavior.ScriptBinding = "hideGlyph"
+	strengthBinding     behavior.ScriptBinding = "strength"
+	meterBinding        behavior.ScriptBinding = "meter"
+	strengthTextBinding behavior.ScriptBinding = "strengthText"
 )
 
 // options is the options object gomixPasswordInput takes.
@@ -34,12 +36,12 @@ type options struct {
 // strengthMessages word the five ratings, weakest first, unless Strength
 // is given labels of its own.
 var strengthMessages = []struct {
-	message  ScriptMessage
+	message  behavior.ScriptMessage
 	template i18n.Template
 }{
-	{"too-weak", Messages.Templates().TooWeak()},
-	{"weak", Messages.Templates().Weak()},
-	{"fair", Messages.Templates().Fair()},
-	{"good", Messages.Templates().Good()},
-	{"strong", Messages.Templates().Strong()},
+	{"too-weak", messages.Messages.Templates().TooWeak()},
+	{"weak", messages.Messages.Templates().Weak()},
+	{"fair", messages.Messages.Templates().Fair()},
+	{"good", messages.Messages.Templates().Good()},
+	{"strong", messages.Messages.Templates().Strong()},
 }

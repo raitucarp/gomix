@@ -1,7 +1,10 @@
 package pagination
 
 import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"reflect"
 	"regexp"
@@ -103,7 +106,7 @@ func TestPageIsKeptWithinThePages(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := articles().Variant(Solid).Size(SizeLg).Palette(PaletteBlue).Element().RenderIn(i18n.English)
+	long := articles().Variant(Solid).Size(SizeLg).Palette(ui.PaletteBlue).Element().RenderIn(i18n.English)
 	short := articles().VariantSolid().SizeLarge().PaletteBlue().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -116,20 +119,20 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckMessages(scripts, paginationData, pageNumberMessage, pageOfMessage); err != nil {
+	if err := behavior.CheckMessages(scripts, paginationData, pageNumberMessage, pageOfMessage); err != nil {
 		t.Error(err)
 	}
-	if err := CheckScript(scripts, paginationData, pageBinding, ellipsisBinding, previousBinding, nextBinding, pageTextBinding); err != nil {
+	if err := behavior.CheckScript(scripts, paginationData, pageBinding, ellipsisBinding, previousBinding, nextBinding, pageTextBinding); err != nil {
 		t.Error(err)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixPagination") {
 		t.Errorf("bundle lacks gomixPagination: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -144,7 +147,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-pagination__item", `[data-variant="solid"]`, "aria-current"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -153,7 +156,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestHiddenSlotsStayHidden(t *testing.T) {
-	css := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	css := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-pagination__item:is([hidden]){display:none}", ".gomix-pagination__ellipsis:is([hidden]){display:none}"} {
 		if !strings.Contains(css, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, css)

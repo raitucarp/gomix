@@ -1,6 +1,10 @@
 package accordion
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"slices"
 	"strconv"
@@ -9,7 +13,7 @@ import (
 
 // RootComponent is an accordion: the element that holds its items.
 type RootComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	items    []*ItemComponent
 	base     string
 	multiple bool
@@ -18,9 +22,9 @@ type RootComponent struct {
 // Root renders an accordion of items. Only one item is open at a time
 // unless Multiple is set.
 func Root(items ...*ItemComponent) *RootComponent {
-	accordion := &RootComponent{element: Div().Element(), items: items}
-	recipe.Part(accordion.element, RootPart)
-	RovingFocus(accordion.element, RovingOptions{Orientation: OrientationVertical, NoTypeahead: true})
+	accordion := &RootComponent{element: element.Div().Element(), items: items}
+	recipe.Part(accordion.element, ui.RootPart)
+	behavior.RovingFocus(accordion.element, behavior.RovingOptions{Orientation: ui.OrientationVertical, NoTypeahead: true})
 	for _, item := range items {
 		accordion.element.Children(item.element)
 	}
@@ -89,24 +93,26 @@ func (accordion *RootComponent) DefaultValue(values ...string) *RootComponent {
 
 // Variant sets the accordion's look.
 func (accordion *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(accordion.element, KeyVariant, string(variant))
+	recipe.Set(accordion.element, ui.KeyVariant, string(variant))
 	return accordion
 }
 
 // Size sets the accordion's size.
 func (accordion *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(accordion.element, KeySize, string(size))
+	recipe.Set(accordion.element, ui.KeySize, string(size))
 	return accordion
 }
 
 // Palette sets the colours of the accordion's focus ring.
-func (accordion *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(accordion.element, palette)
+func (accordion *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(accordion.element, palette)
 	return accordion
 }
 
 // Element returns the accordion's element.
-func (accordion *RootComponent) Element() *HtmlElement { return accordion.element }
+func (accordion *RootComponent) Element() *element.HtmlElement { return accordion.element }
 
 // Component returns the accordion for utility styles.
-func (accordion *RootComponent) Component() *Comp { return &Comp{El: accordion.element} }
+func (accordion *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: accordion.element}
+}

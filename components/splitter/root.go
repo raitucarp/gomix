@@ -1,6 +1,12 @@
 package splitter
 
 import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -8,18 +14,18 @@ import (
 
 // RootComponent is a splitter.
 type RootComponent struct {
-	element     *HtmlElement
+	element     *element.HtmlElement
 	panels      []*PanelComponent
 	triggers    []*ResizeTriggerComponent
-	orientation Orientation
+	orientation behavior.Orientation
 	step        int
 }
 
 // Root renders panels side by side, with the resize triggers between
 // them. Children other than panels and triggers are rendered as given.
-func Root(children ...IsComponent) *RootComponent {
-	splitter := &RootComponent{element: Div().Element(), orientation: OrientationHorizontal, step: 5}
-	recipe.Part(splitter.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	splitter := &RootComponent{element: element.Div().Element(), orientation: ui.OrientationHorizontal, step: 5}
+	recipe.Part(splitter.element, ui.RootPart)
 	for _, child := range children {
 		switch part := child.(type) {
 		case *PanelComponent:
@@ -51,7 +57,7 @@ func (splitter *RootComponent) sizePanels() {
 			panel.size = max(0, 100-taken) / unsized
 		}
 		panel.element.AddAttribute("data-size", strconv.Itoa(panel.size))
-		panel.element.Style(GrowNumber(panel.size))
+		panel.element.Style(styles.GrowNumber(panel.size))
 	}
 }
 
@@ -105,9 +111,9 @@ func groupName(panels []*PanelComponent) string {
 // orientTriggers makes each trigger run across the panels: a vertical
 // separator between panels side by side.
 func (splitter *RootComponent) orientTriggers() {
-	across := OrientationVertical
-	if splitter.orientation == OrientationVertical {
-		across = OrientationHorizontal
+	across := ui.OrientationVertical
+	if splitter.orientation == ui.OrientationVertical {
+		across = ui.OrientationHorizontal
 	}
 	for _, trigger := range splitter.triggers {
 		trigger.element.Aria("orientation", string(across))
@@ -117,13 +123,13 @@ func (splitter *RootComponent) orientTriggers() {
 // attachBehaviour gives the root the resizing behaviour, with the current
 // options.
 func (splitter *RootComponent) attachBehaviour() {
-	Alpine(splitter.element).Data(splitterData.with(behaviourOptions{Orientation: splitter.orientation, Step: splitter.step}))
+	alpinejs.Alpine(splitter.element).Data(splitterData.with(behaviourOptions{Orientation: splitter.orientation, Step: splitter.step}))
 }
 
 // Orientation lays the panels out side by side (the default) or stacked.
-func (splitter *RootComponent) Orientation(orientation Orientation) *RootComponent {
+func (splitter *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
 	splitter.orientation = orientation
-	recipe.Set(splitter.element, KeyOrientation, string(orientation))
+	recipe.Set(splitter.element, ui.KeyOrientation, string(orientation))
 	splitter.orientTriggers()
 	splitter.attachBehaviour()
 	return splitter
@@ -138,7 +144,9 @@ func (splitter *RootComponent) KeyboardStep(percent int) *RootComponent {
 }
 
 // Element returns the splitter's element.
-func (splitter *RootComponent) Element() *HtmlElement { return splitter.element }
+func (splitter *RootComponent) Element() *element.HtmlElement { return splitter.element }
 
 // Component returns the splitter for utility styles.
-func (splitter *RootComponent) Component() *Comp { return &Comp{El: splitter.element} }
+func (splitter *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: splitter.element}
+}

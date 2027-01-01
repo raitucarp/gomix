@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestTeleportsTheContentToTheBody(t *testing.T) {
-	html := Root(Text("Toast")).Element().Render()
+	html := Root(element.Text("Toast")).Element().Render()
 	for _, want := range []string{
 		`<div class="gomix-portal"`,
 		`x-data="{}"`,
@@ -23,14 +25,14 @@ func TestTeleportsTheContentToTheBody(t *testing.T) {
 }
 
 func TestContainerChoosesWhereTheContentGoes(t *testing.T) {
-	html := Root(Text("Toast")).Container("#toasts").Element().Render()
+	html := Root(element.Text("Toast")).Container("#toasts").Element().Render()
 	if !strings.Contains(html, `x-teleport="#toasts"`) {
 		t.Errorf("expected the container selector:\n%s", html)
 	}
 }
 
 func TestDisabledLeavesTheContentInPlace(t *testing.T) {
-	html := Root(Text("Toast")).Disabled().Element().Render()
+	html := Root(element.Text("Toast")).Disabled().Element().Render()
 	if strings.Contains(html, "template") || strings.Contains(html, "x-teleport") || strings.Contains(html, "x-data") {
 		t.Errorf("a disabled portal renders its content in place:\n%s", html)
 	}
@@ -40,7 +42,7 @@ func TestDisabledLeavesTheContentInPlace(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}

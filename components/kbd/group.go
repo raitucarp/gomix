@@ -1,27 +1,32 @@
 package kbd
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // GroupComponent is a key combination: keys pressed together.
 type GroupComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	keys       []*RootComponent
-	separators []*HtmlElement
+	separators []*element.HtmlElement
 }
 
 // Group renders keys as one combination, with a plus sign between them.
 // Its options apply to every key.
 func Group(keys ...*RootComponent) *GroupComponent {
-	element := Span().Element()
-	element.ChangeTagName("kbd")
-	recipe.Part(element, partGroup)
-	group := &GroupComponent{element: element, keys: keys}
+	theElement := element.Span().Element()
+	theElement.ChangeTagName("kbd")
+	recipe.Part(theElement, partGroup)
+	group := &GroupComponent{element: theElement, keys: keys}
 	for index, key := range keys {
 		if index > 0 {
-			separator := Span(Text(defaultSeparator)).Element()
+			separator := element.Span(element.Text(defaultSeparator)).Element()
 			recipe.Part(separator, partSeparator)
 			group.separators = append(group.separators, separator)
-			element.Children(separator)
+			theElement.Children(separator)
 		}
-		element.Children(key.element)
+		theElement.Children(key.element)
 	}
 	return group
 }
@@ -29,12 +34,12 @@ func Group(keys ...*RootComponent) *GroupComponent {
 // Separator replaces the plus sign written between the keys, for example
 // with "then" for keys pressed one after another.
 func (group *GroupComponent) Separator(separator string) *GroupComponent {
-	for _, element := range group.separators {
-		node := element.GetNode()
+	for _, theElement := range group.separators {
+		node := theElement.GetNode()
 		for node.FirstChild != nil {
 			node.RemoveChild(node.FirstChild)
 		}
-		element.Children(Text(separator))
+		theElement.Children(element.Text(separator))
 	}
 	return group
 }
@@ -56,8 +61,8 @@ func (group *GroupComponent) Size(size Size) *GroupComponent {
 }
 
 // Palette sets the colours of every key and of the separators.
-func (group *GroupComponent) Palette(palette Palette) *GroupComponent {
-	SetPalette(group.element, palette)
+func (group *GroupComponent) Palette(palette ui.Palette) *GroupComponent {
+	ui.SetPalette(group.element, palette)
 	for _, key := range group.keys {
 		key.Palette(palette)
 	}
@@ -65,4 +70,4 @@ func (group *GroupComponent) Palette(palette Palette) *GroupComponent {
 }
 
 // Element returns the group's element.
-func (group *GroupComponent) Element() *HtmlElement { return group.element }
+func (group *GroupComponent) Element() *element.HtmlElement { return group.element }

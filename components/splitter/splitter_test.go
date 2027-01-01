@@ -6,17 +6,21 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func editor() *RootComponent {
 	return Root(
-		Panel("files", Text("Files")).DefaultSize(30).MinSize(20).MaxSize(50),
+		Panel("files", element.Text("Files")).DefaultSize(30).MinSize(20).MaxSize(50),
 		ResizeTrigger().Label("Resize files"),
-		Panel("code", Text("Code")),
+		Panel("code", element.Text("Code")),
 		ResizeTrigger(),
-		Panel("preview", Text("Preview")).MinSize(10),
+		Panel("preview", element.Text("Preview")).MinSize(10),
 	)
 }
 
@@ -74,7 +78,7 @@ func TestOrientationReachesTheBehaviourAndTheTriggers(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := editor().Orientation(OrientationVertical).Element().Render()
+	long := editor().Orientation(ui.OrientationVertical).Element().Render()
 	short := editor().OrientationVertical().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -110,15 +114,15 @@ func TestScriptDefinesTheBehaviourAndItsBinding(t *testing.T) {
 	if !regexp.MustCompile(`(?m)^\s+` + string(resizeTriggerBinding) + `: \{`).MatchString(script) {
 		t.Errorf("script does not define the %s binding", resizeTriggerBinding)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, string(splitterData)) {
 		t.Errorf("the behaviour bundle lacks the splitter: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"cursor:col-resize", "cursor:row-resize", "flex-basis:0", "[data-dragging]"} {

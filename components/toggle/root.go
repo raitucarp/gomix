@@ -1,16 +1,23 @@
 package toggle
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a toggle.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a released toggle holding children: text, icons, or both.
 // Icons (LuBold(), RenderGlyph(GlyphStar)) are decoration; a toggle showing
 // only an icon needs a Label.
-func Root(children ...IsComponent) *RootComponent {
-	element := Button().Type(ButtonTypeButton).Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.Button().Type(element.ButtonTypeButton).Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		childElement := child.Element()
 		if childElement.GetNode().Data == "svg" {
@@ -22,7 +29,7 @@ func Root(children ...IsComponent) *RootComponent {
 	toggle := &RootComponent{element: element}
 	toggle.press(false)
 	toggleBinding.Bind(element)
-	Controllable(element, "pressed")
+	behavior.Controllable(element, "pressed")
 	return toggle
 }
 
@@ -57,24 +64,26 @@ func (toggle *RootComponent) Disabled() *RootComponent {
 
 // Variant sets the toggle's look.
 func (toggle *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(toggle.element, KeyVariant, string(variant))
+	recipe.Set(toggle.element, ui.KeyVariant, string(variant))
 	return toggle
 }
 
 // Size sets the toggle's size.
 func (toggle *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(toggle.element, KeySize, string(size))
+	recipe.Set(toggle.element, ui.KeySize, string(size))
 	return toggle
 }
 
 // Palette sets the colours the toggle takes when pressed.
-func (toggle *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(toggle.element, palette)
+func (toggle *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(toggle.element, palette)
 	return toggle
 }
 
 // Element returns the toggle's element.
-func (toggle *RootComponent) Element() *HtmlElement { return toggle.element }
+func (toggle *RootComponent) Element() *element.HtmlElement { return toggle.element }
 
 // Component returns the toggle for utility styles.
-func (toggle *RootComponent) Component() *Comp { return &Comp{El: toggle.element} }
+func (toggle *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: toggle.element}
+}

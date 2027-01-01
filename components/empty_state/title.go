@@ -1,13 +1,18 @@
 package empty_state
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // TitleComponent is an empty state's heading.
 type TitleComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Title renders the empty state's heading, a level-three heading.
-func Title(children ...IsComponent) *TitleComponent {
-	element := H3().Element()
+func Title(children ...components.IsComponent) *TitleComponent {
+	element := element.H3().Element()
 	recipe.Part(element, partTitle)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -16,4 +21,4 @@ func Title(children ...IsComponent) *TitleComponent {
 }
 
 // Element returns the title's element.
-func (title *TitleComponent) Element() *HtmlElement { return title.element }
+func (title *TitleComponent) Element() *element.HtmlElement { return title.element }

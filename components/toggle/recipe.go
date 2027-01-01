@@ -1,41 +1,47 @@
 package toggle
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the toggle's default look. Apps can extend it.
-var recipe = NewRecipe("toggle",
-	RecipeBase(
-		RootStyle(
-			InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
-			FontFamilyBy(Literal("inherit")), FontMedium(), WhitespaceNowrap(), SelectNone(), CursorPointer(),
-			Border(), BorderSolid(), BorderTransparent(), RoundedMd(),
-			BgTransparent(), TextColor(TokenInk), TransitionColors(), Duration(150),
-			Hover(BgColor(TokenSurfaceTint)),
-			FocusVisible(OutlineSolid(), OutlineColor(TokenPaletteHalo), OutlineOffset(Literal("2px"))),
-			StateDisabled(Opacity(Number(0.5)), CursorNotAllowed()),
+var recipe = ui.NewRecipe("toggle",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone(),
+			styles.FontFamilyBy(value.Literal("inherit")), styles.FontMedium(), styles.WhitespaceNowrap(), styles.SelectNone(), styles.CursorPointer(),
+			styles.Border(), styles.BorderSolid(), styles.BorderTransparent(), styles.RoundedMd(),
+			styles.BgTransparent(), styles.TextColor(ui.TokenInk), styles.TransitionColors(), styles.Duration(150),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
+			styles.FocusVisible(styles.OutlineSolid(), styles.OutlineColor(ui.TokenPaletteHalo), styles.OutlineOffset(value.Literal("2px"))),
+			ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
 		),
-		PartStyle(partIcon, FlexNone(), WBy(ValueEm(1.25)), HValueBy(ValueEm(1.25))),
+		ui.PartStyle(partIcon, styles.FlexNone(), styles.WBy(value.Em(1.25)), styles.HValueBy(value.Em(1.25))),
 	),
 
-	RecipeVariant(KeyVariant, string(Ghost),
-		RootStyle(StatePressed(BgColor(TokenPaletteSurfaceTint), TextColor(TokenPaletteInk))),
+	ui.RecipeVariant(ui.KeyVariant, string(Ghost),
+		ui.RootStyle(ui.StatePressed(styles.BgColor(ui.TokenPaletteSurfaceTint), styles.TextColor(ui.TokenPaletteInk))),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(
-			BorderColor(TokenEdge),
-			StatePressed(BgColor(TokenPaletteSurfaceSoft), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(
+			styles.BorderColor(ui.TokenEdge),
+			ui.StatePressed(styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.BorderColor(ui.TokenPaletteEdge), styles.TextColor(ui.TokenPaletteInk)),
 		),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(
-			BgColor(TokenSurfaceTint), Hover(BgColor(TokenSurfaceStrong)),
-			StatePressed(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(
+			styles.BgColor(ui.TokenSurfaceTint), styles.Hover(styles.BgColor(ui.TokenSurfaceStrong)),
+			ui.StatePressed(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(H(8), MinW(8), Px(2), Gap(1), TextXs())),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(H(9), MinW(9), Px(2), Gap(2), TextSm())),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(H(10), MinW(10), Px(3), Gap(2), TextSm())),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(H(11), MinW(11), Px(4), Gap(2), TextBase())),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.H(8), styles.MinW(8), styles.Px(2), styles.Gap(1), styles.TextXs())),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.H(9), styles.MinW(9), styles.Px(2), styles.Gap(2), styles.TextSm())),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.H(10), styles.MinW(10), styles.Px(3), styles.Gap(2), styles.TextSm())),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.H(11), styles.MinW(11), styles.Px(4), styles.Gap(2), styles.TextBase())),
 
-	RecipeDefault(KeyVariant, string(Ghost)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Ghost)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

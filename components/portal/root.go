@@ -1,14 +1,21 @@
 package portal
 
+import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is content moved elsewhere in the page.
 type RootComponent struct {
-	children  []IsComponent
+	children  []components.IsComponent
 	container Container
 	disabled  bool
 }
 
 // Root moves children to the end of the page body.
-func Root(children ...IsComponent) *RootComponent {
+func Root(children ...components.IsComponent) *RootComponent {
 	return &RootComponent{children: children, container: DefaultContainer}
 }
 
@@ -26,23 +33,25 @@ func (portal *RootComponent) Disabled() *RootComponent {
 
 // Element returns the portal: a root that gives the content an Alpine
 // scope, and a template that x-teleport moves.
-func (portal *RootComponent) Element() *HtmlElement {
-	content := Div().Element()
+func (portal *RootComponent) Element() *element.HtmlElement {
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
 	for _, child := range portal.children {
 		content.Children(child.Element())
 	}
 
-	root := Div().Element()
-	recipe.Part(root, RootPart)
+	root := element.Div().Element()
+	recipe.Part(root, ui.RootPart)
 	if portal.disabled {
 		return root.Children(content)
 	}
-	Alpine(root).Data(map[string]any{})
-	template := Template(content).Element()
-	Alpine(template).Teleport(string(portal.container))
+	alpinejs.Alpine(root).Data(map[string]any{})
+	template := element.Template(content).Element()
+	alpinejs.Alpine(template).Teleport(string(portal.container))
 	return root.Children(template)
 }
 
 // Component returns the portal for utility styles.
-func (portal *RootComponent) Component() *Comp { return &Comp{El: portal.Element()} }
+func (portal *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: portal.Element()}
+}

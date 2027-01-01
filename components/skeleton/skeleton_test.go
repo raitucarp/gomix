@@ -4,18 +4,21 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestSkeletonHidesItsContentWhileLoading(t *testing.T) {
-	html := Root(Span().Element().Id("ada")).Element().Render()
+	html := Root(element.Span().Element().Id("ada")).Element().Render()
 	for _, want := range []string{`class="gomix-skeleton"`, "data-loading", `aria-busy="true"`, `data-variant="pulse"`, `id="ada"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("skeleton lacks %s:\n%s", want, html)
 		}
 	}
-	if loaded := Root(Span().Element().Id("ada")).Loading(false).Element().Render(); strings.Contains(loaded, "data-loading") || strings.Contains(loaded, "aria-busy") {
+	if loaded := Root(element.Span().Element().Id("ada")).Loading(false).Element().Render(); strings.Contains(loaded, "data-loading") || strings.Contains(loaded, "aria-busy") {
 		t.Errorf("loaded skeleton still loading:\n%s", loaded)
 	}
 }
@@ -43,7 +46,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	checkCSS(t, recipe.CSS(ThemeDefault))
+	checkCSS(t, recipe.CSS(theme.Default))
 	all := pageCSS(t, Root().VariantShine())
 	for _, want := range []string{"@keyframes gomix-skeleton-shine", "visibility:hidden"} {
 		if !strings.Contains(all, want) {
@@ -53,9 +56,9 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 // pageCSS is every rule a page holding component gets.
-func pageCSS(t *testing.T, component IsComponent) string {
+func pageCSS(t *testing.T, component components.IsComponent) string {
 	t.Helper()
-	return checkCSS(t, []string{PageStyles(ThemeDefault, component.Element().GetNode())})
+	return checkCSS(t, []string{components.PageStyles(theme.Default, component.Element().GetNode())})
 }
 
 // checkCSS fails on any rule that does not parse or holds an empty

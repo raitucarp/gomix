@@ -1,8 +1,10 @@
 package image
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The image's variant keys.
 const (
-	keyFit         VariantKey = "fit"
-	keyAspectRatio VariantKey = "aspect-ratio"
-	keyShape       VariantKey = "shape"
+	keyFit         ui.VariantKey = "fit"
+	keyAspectRatio ui.VariantKey = "aspect-ratio"
+	keyShape       ui.VariantKey = "shape"
 )

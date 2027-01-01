@@ -1,10 +1,16 @@
 package avatar
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"strconv"
+)
 
 // GroupComponent is a row of overlapping avatars.
 type GroupComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	avatars  []*RootComponent
 	size     Size
 	stacking Stacking
@@ -15,8 +21,8 @@ type GroupComponent struct {
 // Group renders avatars in an overlapping row. The group's options apply
 // when it is first rendered.
 func Group(avatars ...*RootComponent) *GroupComponent {
-	group := &GroupComponent{element: Div().Element(), avatars: avatars, size: SizeMd, stacking: StackingLastOnTop}
-	groupRecipe.Part(group.element, RootPart)
+	group := &GroupComponent{element: element.Div().Element(), avatars: avatars, size: SizeMd, stacking: StackingLastOnTop}
+	groupRecipe.Part(group.element, ui.RootPart)
 	group.element.Role("group")
 	return group
 }
@@ -31,7 +37,7 @@ func (group *GroupComponent) Max(count int) *GroupComponent {
 // Size sets the size of every avatar in the group.
 func (group *GroupComponent) Size(size Size) *GroupComponent {
 	group.size = size
-	groupRecipe.Set(group.element, KeySize, string(size))
+	groupRecipe.Set(group.element, ui.KeySize, string(size))
 	return group
 }
 
@@ -42,7 +48,7 @@ func (group *GroupComponent) Stacking(stacking Stacking) *GroupComponent {
 }
 
 // Element returns the group's element, holding its avatars.
-func (group *GroupComponent) Element() *HtmlElement {
+func (group *GroupComponent) Element() *element.HtmlElement {
 	if !group.built {
 		group.built = true
 		group.build()
@@ -51,7 +57,9 @@ func (group *GroupComponent) Element() *HtmlElement {
 }
 
 // Component returns the group for utility styles.
-func (group *GroupComponent) Component() *Comp { return &Comp{El: group.Element()} }
+func (group *GroupComponent) Component() *components.Comp {
+	return &components.Comp{El: group.Element()}
+}
 
 // build adds the avatars to the group, sized and stacked, followed by the
 // "+n" avatar when Max hides some.
@@ -67,7 +75,7 @@ func (group *GroupComponent) build() {
 	for index, avatar := range members {
 		avatar.Size(group.size)
 		if group.stacking == StackingFirstOnTop {
-			avatar.element.Style(Z(len(members) - index))
+			avatar.element.Style(styles.Z(len(members) - index))
 		}
 		group.element.Children(avatar.element)
 	}
@@ -75,7 +83,7 @@ func (group *GroupComponent) build() {
 
 // moreAvatar is the avatar that stands for count hidden ones.
 func moreAvatar(count int) *RootComponent {
-	more := Root("").Variant(Subtle).Palette(PaletteGray)
+	more := Root("").Variant(Subtle).Palette(ui.PaletteGray)
 	more.element.RemoveAttribute("aria-hidden")
 	more.element.Role("img")
 	more.element.Aria("label", strconv.Itoa(count)+" more")
@@ -83,6 +91,6 @@ func moreAvatar(count int) *RootComponent {
 	for fallback.FirstChild != nil {
 		fallback.RemoveChild(fallback.FirstChild)
 	}
-	more.fallback.Children(Text("+" + strconv.Itoa(count)))
+	more.fallback.Children(element.Text("+" + strconv.Itoa(count)))
 	return more
 }

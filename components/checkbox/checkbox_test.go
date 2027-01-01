@@ -5,20 +5,24 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func toppings() *GroupComponent {
 	return Group(
-		Root(Text("Cheese")).Value("cheese"),
-		Root(Text("Olives")).Value("olives"),
-		Root(Text("Basil")).Value("basil"),
+		Root(element.Text("Cheese")).Value("cheese"),
+		Root(element.Text("Olives")).Value("olives"),
+		Root(element.Text("Basil")).Value("basil"),
 	)
 }
 
 func TestCheckboxIsALabelledNativeInput(t *testing.T) {
-	html := Root(Text("Accept the terms")).Name("terms").Value("yes").Checked().Required().Element().Render()
+	html := Root(element.Text("Accept the terms")).Name("terms").Value("yes").Checked().Required().Element().Render()
 	for _, want := range []string{"<label", `type="checkbox"`, `name="terms"`, `value="yes"`, "checked", "required", "Accept the terms", `data-glyph="check"`, `data-glyph="minus"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -28,7 +32,7 @@ func TestCheckboxIsALabelledNativeInput(t *testing.T) {
 
 func TestIndeterminateAndReadOnlyUseTheCheckableScript(t *testing.T) {
 	html := Root().Indeterminate().ReadOnly().Element().Render()
-	for _, want := range []string{CheckableIndeterminateAttribute, CheckableReadOnlyAttribute, `aria-readonly="true"`} {
+	for _, want := range []string{behavior.CheckableIndeterminateAttribute, behavior.CheckableReadOnlyAttribute, `aria-readonly="true"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
@@ -56,12 +60,12 @@ func TestGroupDisablesItsItems(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Subtle).Size(SizeLarge).Palette(PaletteGreen).Element().Render()
+	long := Root().Variant(Subtle).Size(SizeLarge).Palette(ui.PaletteGreen).Element().Render()
 	short := Root().VariantSubtle().SizeLg().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
-	long = toppings().Orientation(OrientationHorizontal).Element().Render()
+	long = toppings().Orientation(ui.OrientationHorizontal).Element().Render()
 	short = toppings().OrientationHorizontal().Element().Render()
 	if long != short || !strings.Contains(short, `data-orientation="horizontal"`) {
 		t.Errorf("group shortcuts differ from options:\n%s\n%s", long, short)
@@ -81,7 +85,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

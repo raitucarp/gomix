@@ -1,16 +1,21 @@
 package textarea
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a multi-line text field.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a textarea.
 func Root() *RootComponent {
-	textarea := &RootComponent{element: TextArea().Element()}
-	recipe.Part(textarea.element, RootPart)
+	textarea := &RootComponent{element: element.TextArea().Element()}
+	recipe.Part(textarea.element, ui.RootPart)
 	return textarea
 }
 
@@ -26,7 +31,7 @@ func (textarea *RootComponent) Value(text string) *RootComponent {
 	for node.FirstChild != nil {
 		node.RemoveChild(node.FirstChild)
 	}
-	textarea.element.Children(Text(text))
+	textarea.element.Children(element.Text(text))
 	return textarea
 }
 
@@ -97,24 +102,26 @@ func (textarea *RootComponent) Autoresize() *RootComponent {
 
 // Variant sets the textarea's look.
 func (textarea *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(textarea.element, KeyVariant, string(variant))
+	recipe.Set(textarea.element, ui.KeyVariant, string(variant))
 	return textarea
 }
 
 // Size sets the textarea's padding and text size.
 func (textarea *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(textarea.element, KeySize, string(size))
+	recipe.Set(textarea.element, ui.KeySize, string(size))
 	return textarea
 }
 
 // Palette sets the colour of the focus ring.
-func (textarea *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(textarea.element, palette)
+func (textarea *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(textarea.element, palette)
 	return textarea
 }
 
 // Element returns the textarea's element.
-func (textarea *RootComponent) Element() *HtmlElement { return textarea.element }
+func (textarea *RootComponent) Element() *element.HtmlElement { return textarea.element }
 
 // Component returns the textarea for utility styles.
-func (textarea *RootComponent) Component() *Comp { return &Comp{El: textarea.element} }
+func (textarea *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: textarea.element}
+}

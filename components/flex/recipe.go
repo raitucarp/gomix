@@ -1,29 +1,34 @@
 package flex
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // recipe is the flex's default look. Apps can extend it.
-var recipe = NewRecipe("flex",
-	RecipeBase(RootStyle(Flex())),
+var recipe = ui.NewRecipe("flex",
+	ui.RecipeBase(ui.RootStyle(styles.Flex())),
 
-	RecipeVariant(keyDirection, string(DirectionRow), RootStyle(FlexRow())),
-	RecipeVariant(keyDirection, string(DirectionColumn), RootStyle(FlexCol())),
-	RecipeVariant(keyDirection, string(DirectionRowReverse), RootStyle(FlexRowReverse())),
-	RecipeVariant(keyDirection, string(DirectionColumnReverse), RootStyle(FlexColReverse())),
+	ui.RecipeVariant(keyDirection, string(DirectionRow), ui.RootStyle(styles.FlexRow())),
+	ui.RecipeVariant(keyDirection, string(DirectionColumn), ui.RootStyle(styles.FlexCol())),
+	ui.RecipeVariant(keyDirection, string(DirectionRowReverse), ui.RootStyle(styles.FlexRowReverse())),
+	ui.RecipeVariant(keyDirection, string(DirectionColumnReverse), ui.RootStyle(styles.FlexColReverse())),
 
-	RecipeVariant(keyAlign, string(AlignStart), RootStyle(ItemsStart())),
-	RecipeVariant(keyAlign, string(AlignCenter), RootStyle(ItemsCenter())),
-	RecipeVariant(keyAlign, string(AlignEnd), RootStyle(ItemsEnd())),
-	RecipeVariant(keyAlign, string(AlignStretch), RootStyle(ItemsStretch())),
-	RecipeVariant(keyAlign, string(AlignBaseline), RootStyle(ItemsBaseline())),
+	ui.RecipeVariant(keyAlign, string(AlignStart), ui.RootStyle(styles.ItemsStart())),
+	ui.RecipeVariant(keyAlign, string(AlignCenter), ui.RootStyle(styles.ItemsCenter())),
+	ui.RecipeVariant(keyAlign, string(AlignEnd), ui.RootStyle(styles.ItemsEnd())),
+	ui.RecipeVariant(keyAlign, string(AlignStretch), ui.RootStyle(styles.ItemsStretch())),
+	ui.RecipeVariant(keyAlign, string(AlignBaseline), ui.RootStyle(styles.ItemsBaseline())),
 
-	RecipeVariant(keyJustify, string(Start), RootStyle(JustifyStart())),
-	RecipeVariant(keyJustify, string(Center), RootStyle(JustifyCenter())),
-	RecipeVariant(keyJustify, string(End), RootStyle(JustifyEnd())),
-	RecipeVariant(keyJustify, string(Between), RootStyle(JustifyBetween())),
-	RecipeVariant(keyJustify, string(Around), RootStyle(JustifyAround())),
-	RecipeVariant(keyJustify, string(Evenly), RootStyle(JustifyEvenly())),
+	ui.RecipeVariant(keyJustify, string(Start), ui.RootStyle(styles.JustifyStart())),
+	ui.RecipeVariant(keyJustify, string(Center), ui.RootStyle(styles.JustifyCenter())),
+	ui.RecipeVariant(keyJustify, string(End), ui.RootStyle(styles.JustifyEnd())),
+	ui.RecipeVariant(keyJustify, string(Between), ui.RootStyle(styles.JustifyBetween())),
+	ui.RecipeVariant(keyJustify, string(Around), ui.RootStyle(styles.JustifyAround())),
+	ui.RecipeVariant(keyJustify, string(Evenly), ui.RootStyle(styles.JustifyEvenly())),
 
-	RecipeVariant(keyWrap, "wrap", RootStyle(FlexWrap())),
-	RecipeVariant(keyWrap, "wrap-reverse", RootStyle(FlexWrapReverse())),
+	ui.RecipeVariant(keyWrap, "wrap", ui.RootStyle(styles.FlexWrap())),
+	ui.RecipeVariant(keyWrap, "wrap-reverse", ui.RootStyle(styles.FlexWrapReverse())),
 
-	RecipeVariant(keyInline, "true", RootStyle(InlineFlex())),
+	ui.RecipeVariant(keyInline, "true", ui.RootStyle(styles.InlineFlex())),
 )

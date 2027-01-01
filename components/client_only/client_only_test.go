@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestCloaksTheContentAndShowsTheFallbackUntilAlpineStarts(t *testing.T) {
-	html := Root(Text("Live chart")).Fallback(Text("Loading")).Element().Render()
+	html := Root(element.Text("Live chart")).Fallback(element.Text("Loading")).Element().Render()
 	for _, want := range []string{
 		`<div class="gomix-client-only"`,
 		`x-data="{}"`,
@@ -26,7 +28,7 @@ func TestCloaksTheContentAndShowsTheFallbackUntilAlpineStarts(t *testing.T) {
 }
 
 func TestFallbackShowsOnlyAfterCloakedContent(t *testing.T) {
-	css := strings.Join(recipe.CSS(ThemeDefault), "")
+	css := strings.Join(recipe.CSS(theme.Default), "")
 	for _, want := range []string{"[x-cloak] + *", "display:none", "display:contents"} {
 		if !strings.Contains(css, want) {
 			t.Errorf("missing %s in %s", want, css)
@@ -35,7 +37,7 @@ func TestFallbackShowsOnlyAfterCloakedContent(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}

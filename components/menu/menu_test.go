@@ -6,6 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -14,15 +18,15 @@ var expectedCSS = []string{".gomix-menu__item", `[data-variant="solid"]`, "[aria
 
 func file() *RootComponent {
 	return Root("file",
-		Trigger(Text("File")),
+		Trigger(element.Text("File")),
 		Content(
-			Item("new", Text("New file"), ItemCommand("Ctrl N")),
-			Item("help", Text("Help")).Href("/help"),
-			Item("delete", Text("Delete")).Danger().Disabled(),
+			Item("new", element.Text("New file"), ItemCommand("Ctrl N")),
+			Item("help", element.Text("Help")).Href("/help"),
+			Item("delete", element.Text("Delete")).Danger().Disabled(),
 			Separator(),
-			ItemGroup(ItemGroupLabel(Text("View")), CheckboxItem("wrap", Text("Wrap lines")).Checked()),
-			RadioItemGroup(RadioItem("light", Text("Light")), RadioItem("dark", Text("Dark"))).Value("dark").Label("Theme"),
-			Submenu("file-share", TriggerItem(Text("Share")), Content(Item("email", Text("Email")))),
+			ItemGroup(ItemGroupLabel(element.Text("View")), CheckboxItem("wrap", element.Text("Wrap lines")).Checked()),
+			RadioItemGroup(RadioItem("light", element.Text("Light")), RadioItem("dark", element.Text("Dark"))).Value("dark").Label("Theme"),
+			Submenu("file-share", TriggerItem(element.Text("Share")), Content(Item("email", element.Text("Email")))),
 		),
 	)
 }
@@ -73,7 +77,7 @@ func TestSubmenuOpensBesideItsItem(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := file().Variant(Solid).Size(SizeSm).Placement(PlacementTop).Palette(PaletteTeal).Element().Render()
+	long := file().Variant(Solid).Size(SizeSm).Placement(ui.PlacementTop).Palette(ui.PaletteTeal).Element().Render()
 	short := file().VariantSolid().SizeSmall().PlacementTop().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -93,7 +97,7 @@ func TestScriptDefinesAndRegistersTheBehaviour(t *testing.T) {
 	if !strings.Contains(string(content), "function "+menuData+"(") || !strings.Contains(string(content), `Alpine.data("`+menuData+`", `+menuData+`)`) {
 		t.Errorf("%s.js does not define and register %s", menuData, menuData)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, menuData) {
 		t.Errorf("bundle lacks the menu behaviour: %v", err)
 	}
@@ -101,7 +105,7 @@ func TestScriptDefinesAndRegistersTheBehaviour(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -116,7 +120,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range expectedCSS {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
