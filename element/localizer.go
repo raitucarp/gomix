@@ -1,6 +1,7 @@
 package element
 
 import (
+	"slices"
 	"strings"
 	"sync"
 
@@ -52,38 +53,69 @@ func (localizer Localizer) Detach(target *HtmlElement) {
 	target.RemoveAttribute(localizerAttributePrefix + string(localizer))
 }
 
-// localize runs every localizer waiting in the tree under root, each in
-// the language of its element, and removes their marks. It goes through
-// the tree again after each run, since a localizer may replace what is
-// under its element.
+// localize runs every localizer waiting in the tree under root, in
+// document order, each in the language of its element, and removes their
+// marks. An element a localizer before it took out of the tree is left
+// alone, and marks a localizer leaves under its own element run after it.
 func localize(root *html.Node, language i18n.Language) {
-	for {
-		node, localizer, state, found := nextLocalization(root)
-		if !found {
-			return
+	waiting := marked(root)
+	for len(waiting) > 0 {
+		node := waiting[0]
+		waiting = waiting[1:]
+		if !within(node, root) {
+			continue
 		}
-		node.Attr = withoutAttribute(node.Attr, localizerAttributePrefix+string(localizer))
-		localizers.RLock()
-		run, registered := localizers.byName[localizer]
-		localizers.RUnlock()
-		if registered {
-			run(&HtmlElement{node: node}, languageAt(node, language), state)
+		for _, attribute := range slices.Clone(node.Attr) {
+			name, found := strings.CutPrefix(attribute.Key, localizerAttributePrefix)
+			if !found {
+				continue
+			}
+			node.Attr = withoutAttribute(node.Attr, attribute.Key)
+			localizers.RLock()
+			run, registered := localizers.byName[Localizer(name)]
+			localizers.RUnlock()
+			if registered {
+				run(&HtmlElement{node: node}, languageAt(node, language), attribute.Val)
+			}
 		}
+		var inside []*html.Node
+		for descendant := range node.Descendants() {
+			if isMarked(descendant) {
+				inside = append(inside, descendant)
+			}
+		}
+		waiting = append(inside, waiting...)
 	}
 }
 
-// nextLocalization is the first element under root, in document order,
-// with a localizer waiting, the localizer and its state.
-func nextLocalization(root *html.Node) (*html.Node, Localizer, string, bool) {
+// marked lists the elements under root, root included, with a localizer
+// waiting, in document order.
+func marked(root *html.Node) []*html.Node {
+	var found []*html.Node
 	for node := range selfAndDescendants(root) {
-		if node.Type != html.ElementNode {
-			continue
-		}
-		for _, attribute := range node.Attr {
-			if name, found := strings.CutPrefix(attribute.Key, localizerAttributePrefix); found {
-				return node, Localizer(name), attribute.Val, true
-			}
+		if isMarked(node) {
+			found = append(found, node)
 		}
 	}
-	return nil, "", "", false
+	return found
+}
+
+// isMarked reports whether a localizer waits on node.
+func isMarked(node *html.Node) bool {
+	if node.Type != html.ElementNode {
+		return false
+	}
+	return slices.ContainsFunc(node.Attr, func(attribute html.Attribute) bool {
+		return strings.HasPrefix(attribute.Key, localizerAttributePrefix)
+	})
+}
+
+// within reports whether node is root or under it.
+func within(node *html.Node, root *html.Node) bool {
+	for ; node != nil; node = node.Parent {
+		if node == root {
+			return true
+		}
+	}
+	return false
 }
