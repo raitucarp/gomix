@@ -1,0 +1,31 @@
+{
+  "Home": "Beranda",
+  "Menu": "Menu",
+  "Languages": "Bahasa",
+  "Tagline": "Sarapan ala Yogyakarta, mulai pukul enam pagi",
+  "Welcome": "Selamat pagi!",
+  "Introduction": "Nasi hangat, teh manis, dan jajanan segar, tak jauh dari Malioboro.",
+  "DishesToday": {
+    "other": "{count:number} hidangan di menu hari ini"
+  },
+  "SeeTheMenu": "Lihat menu",
+  "OpeningHours": "Jam buka",
+  "EveryDay": "Setiap hari, {opens} sampai {closes}",
+  "FindUs": "Lokasi kami",
+  "Price": "Rp {amount}",
+  "Plates": "Makanan",
+  "Drinks": "Minuman",
+  "Sweets": "Jajanan",
+  "Gudeg": "Gudeg",
+  "GudegAbout": "Nangka muda dimasak dengan gula jawa dan santan, dengan nasi dan telur",
+  "FriedRice": "Nasi goreng",
+  "FriedRiceAbout": "Nasi goreng kecap dengan telur ceplok",
+  "ChickenPorridge": "Bubur ayam",
+  "ChickenPorridgeAbout": "Bubur nasi dengan ayam suwir dan bawang goreng",
+  "CharcoalCoffee": "Kopi joss",
+  "CharcoalCoffeeAbout": "Kopi dengan arang membara, khas Yogyakarta",
+  "SweetTea": "Teh manis",
+  "SweetTeaAbout": "Teh melati manis, panas atau dingin",
+  "Klepon": "Klepon",
+  "KleponAbout": "Bola ketan isi gula jawa, berbalut kelapa parut"
+}

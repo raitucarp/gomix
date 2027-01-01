@@ -1,0 +1,32 @@
+{
+  "Home": "Home",
+  "Menu": "Menu",
+  "Languages": "Languages",
+  "Tagline": "Breakfast the Yogyakarta way, from six in the morning",
+  "Welcome": "Good morning!",
+  "Introduction": "Warm rice, sweet tea and fresh cakes, a short walk from Malioboro.",
+  "DishesToday": {
+    "one": "{count:number} dish on the menu today",
+    "other": "{count:number} dishes on the menu today"
+  },
+  "SeeTheMenu": "See the menu",
+  "OpeningHours": "Opening hours",
+  "EveryDay": "Every day, {opens} to {closes}",
+  "FindUs": "Find us",
+  "Price": "Rp {amount}",
+  "Plates": "Plates",
+  "Drinks": "Drinks",
+  "Sweets": "Sweets",
+  "Gudeg": "Gudeg",
+  "GudegAbout": "Young jackfruit stewed in palm sugar and coconut milk, with rice and an egg",
+  "FriedRice": "Fried rice",
+  "FriedRiceAbout": "Rice fried with sweet soy sauce, topped with a fried egg",
+  "ChickenPorridge": "Chicken porridge",
+  "ChickenPorridgeAbout": "Rice porridge with shredded chicken and crispy shallots",
+  "CharcoalCoffee": "Charcoal coffee",
+  "CharcoalCoffeeAbout": "Coffee with a glowing coal dropped in, a Yogyakarta habit",
+  "SweetTea": "Sweet tea",
+  "SweetTeaAbout": "Jasmine tea with sugar, hot or iced",
+  "Klepon": "Klepon",
+  "KleponAbout": "Rice cakes filled with palm sugar, rolled in grated coconut"
+}
