@@ -46,6 +46,12 @@ func (localizer Localizer) Attach(target *HtmlElement, state string) {
 	target.AddAttribute(localizerAttributePrefix+string(localizer), state)
 }
 
+// Detach leaves target as it is rendered, in whatever language the page
+// has: for a component told which locale to use after all.
+func (localizer Localizer) Detach(target *HtmlElement) {
+	target.RemoveAttribute(localizerAttributePrefix + string(localizer))
+}
+
 // localize runs every localizer waiting in the tree under root, each in
 // the language of its element, and removes their marks. It goes through
 // the tree again after each run, since a localizer may replace what is
