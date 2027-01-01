@@ -37,7 +37,6 @@ const (
 )
 
 var (
-	Name             = gomix.Name
 	PageAt           = gomix.PageAt
 	PageComponent    = gomix.PageComponent
 	PageTitle        = gomix.PageTitle

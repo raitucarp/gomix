@@ -33,7 +33,6 @@ import (
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
 	lu "github.com/raitucarp/gomix/icons/lucide"
-	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
 )
 
@@ -57,7 +56,6 @@ var (
 	ChartArea              = chart.Area
 	ChartLabels            = chart.Labels
 	ChartSeries            = chart.Series
-	Render                 = components.Render
 	Avatar                 = avatar.Root
 	Badge                  = badge.Root
 	Button                 = button.Root
@@ -105,9 +103,7 @@ var (
 	TabsTrigger            = tabs.Trigger
 	StyledText             = text.Root
 	Textarea               = textarea.Root
-	Summary                = element.Summary
 	Text                   = element.Text
-	Title                  = element.Title
 	RegisterTemplate       = site.RegisterTemplate
 	LuBell                 = lu.LuBell
 	LuDownload             = lu.LuDownload
@@ -115,7 +111,6 @@ var (
 	LuTrash2               = lu.LuTrash2
 	LuTriangleAlert        = lu.LuTriangleAlert
 	LuUser                 = lu.LuUser
-	Order                  = styles.Order
 )
 
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {

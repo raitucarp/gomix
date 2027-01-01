@@ -8,13 +8,11 @@ import (
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	button "github.com/raitucarp/gomix/components/button"
-	status "github.com/raitucarp/gomix/components/status"
 	table "github.com/raitucarp/gomix/components/table"
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
 	styles "github.com/raitucarp/gomix/styles"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
@@ -26,7 +24,6 @@ type (
 	Palette      = ui.Palette
 	HtmlElement  = element.HtmlElement
 	ApplyProp    = styles.ApplyProp
-	Value        = value.Value
 )
 
 const (
@@ -72,7 +69,6 @@ var (
 	AccordionItem     = accordion.Item
 	AccordionTrigger  = accordion.Trigger
 	Button            = button.Root
-	Status            = status.Root
 	Table             = table.Root
 	NewRecipe         = ui.NewRecipe
 	PartStyle         = ui.PartStyle
@@ -166,8 +162,4 @@ func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func W[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.W[Step](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }

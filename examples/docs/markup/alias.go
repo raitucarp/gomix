@@ -3,14 +3,11 @@
 package markup
 
 import (
-	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
 	badge "github.com/raitucarp/gomix/components/badge"
 	button "github.com/raitucarp/gomix/components/button"
 	card "github.com/raitucarp/gomix/components/card"
 	form "github.com/raitucarp/gomix/components/form"
-	group "github.com/raitucarp/gomix/components/group"
-	tag "github.com/raitucarp/gomix/components/tag"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	reference "github.com/raitucarp/gomix/examples/docs/reference"
@@ -28,7 +25,6 @@ type (
 	PageGroup         = site.PageGroup
 	RelatedLink       = site.RelatedLink
 	ApplyProp         = styles.ApplyProp
-	Value             = value.Value
 )
 
 const (
@@ -127,8 +123,6 @@ const (
 )
 
 var (
-	Description              = gomix.Description
-	Name                     = gomix.Name
 	Badge                    = badge.Root
 	Button                   = button.Root
 	Card                     = card.Root
@@ -137,8 +131,6 @@ var (
 	CardHeader               = card.Header
 	CardTitle                = card.Title
 	Form                     = form.Root
-	Group                    = group.Root
-	Tag                      = tag.Root
 	A                        = element.A
 	Abbr                     = element.Abbr
 	Address                  = element.Address
@@ -275,7 +267,6 @@ var (
 	Register                 = site.Register
 	RelatedLinks             = site.RelatedLinks
 	SectionsAndHeadingsGroup = site.SectionsAndHeadingsGroup
-	SourceFile               = site.SourceFile
 	TablesGroup              = site.TablesGroup
 	TextGroup                = site.TextGroup
 	VectorGraphicsGroup      = site.VectorGraphicsGroup
@@ -304,7 +295,6 @@ var (
 	MaxWSm                   = styles.MaxWSm
 	Md                       = styles.Md
 	NoUnderline              = styles.NoUnderline
-	Order                    = styles.Order
 	Outline                  = styles.Outline
 	OutlineColor             = styles.OutlineColor
 	OutlineOffset            = styles.OutlineOffset

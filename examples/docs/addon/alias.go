@@ -126,7 +126,6 @@ const (
 var (
 	FragmentAt                                 = gomix.FragmentAt
 	FragmentComponent                          = gomix.FragmentComponent
-	Name                                       = gomix.Name
 	Alpine                                     = alpinejs.Alpine
 	AlpineClick                                = alpinejs.Click
 	AlpineGlobalsEmbed                         = alpinejs.GlobalsEmbed
@@ -4102,15 +4101,11 @@ var (
 	Nav                                        = element.Nav
 	P                                          = element.P
 	Script                                     = element.Script
-	Section                                    = element.Section
-	Source                                     = element.Source
 	Span                                       = element.Span
 	Strong                                     = element.Strong
-	Summary                                    = element.Summary
 	Td                                         = element.Td
 	Template                                   = element.Template
 	Text                                       = element.Text
-	Title                                      = element.Title
 	Tr                                         = element.Tr
 	Ul                                         = element.Ul
 	AddonIcon                                  = site.AddonIcon
@@ -4191,7 +4186,6 @@ var (
 	Md                                         = styles.Md
 	NoUnderline                                = styles.NoUnderline
 	Opacity                                    = styles.Opacity
-	Order                                      = styles.Order
 	OverflowHidden                             = styles.OverflowHidden
 	RoundedFull                                = styles.RoundedFull
 	RoundedLg                                  = styles.RoundedLg
@@ -4210,7 +4204,6 @@ var (
 	WFit                                       = styles.WFit
 	WFull                                      = styles.WFull
 	WrapBreakWord                              = styles.WrapBreakWord
-	Medium                                     = value.Medium
 )
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
