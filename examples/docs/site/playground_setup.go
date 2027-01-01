@@ -46,7 +46,7 @@ type PlaygroundNumbers[Component IsComponent] struct{ axis playgroundAxis }
 // label. The playground starts with the method not called.
 func Choose[Component IsComponent](label string, method func(Component, int) Component, numbers ...int) PlaygroundNumbers[Component] {
 	name := methodNameOf(method)
-	axis := playgroundAxis{attribute: "option-" + strings.ToLower(name), label: label, unset: "not called"}
+	axis := playgroundAxis{attribute: "option-" + strings.ToLower(name), label: label, unset: SiteMessages.NotCalled()}
 	for _, number := range numbers {
 		written := strconv.Itoa(number)
 		axis.choices = append(axis.choices, playgroundChoice{

@@ -2,12 +2,14 @@ package site
 
 // DataTable shows rows of text under column headings. A table wider
 // than the page scrolls on its own, so the page does not.
-func DataTable(columns []string, rows ...[]string) *HtmlElement {
+func DataTable[Said Words](columns []Said, rows ...[]string) *HtmlElement {
 	head := Tr().Element()
 	for _, column := range columns {
-		head.Children(Th(Text(column)).Element().Style(headCellStyle...))
+		head.Children(Th(said(column)).Element().Style(headCellStyle...))
 	}
-	body := TBody().Element()
+	// The rows are written in English, whatever language the headings are
+	// said in.
+	body := TBody().Element().InLanguage(LanguageEnglish)
 	for _, row := range rows {
 		line := Tr().Element().Style(rowStyle...)
 		for _, cell := range row {

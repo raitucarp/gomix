@@ -25,9 +25,9 @@ const commandListSelector = "[data-scope=command][data-part=list]"
 // none on a page, every page by section in searchList.
 func searchPalette(groups ...CommandEntry) *CommandRootComponent {
 	return Command("site-search", groups...).
-		Label("Search the documentation").
-		Placeholder("Search pages, components and packages").
-		Empty("Nothing matches.")
+		LabelTranslation(SiteMessages.SearchTheDocumentation()).
+		PlaceholderTranslation(SiteMessages.SearchPlaceholder()).
+		EmptyTranslation(SiteMessages.NothingMatches())
 }
 
 // searchList is the fragment htmx loads into the search: its palette with
@@ -41,13 +41,13 @@ func searchList(pages []DocumentationPage) IsComponent {
 			if page.Summary != "" {
 				item.Keywords(page.Summary)
 			}
-			if page.Group != "" {
-				item.Keywords(page.Group)
+			if page.Group != nil {
+				item.Keywords(page.Group.Title.String())
 			}
 			items = append(items, item)
 		}
 		if len(items) > 0 {
-			groups = append(groups, CommandItemGroup(section.Title, items...))
+			groups = append(groups, CommandItemGroup(section.Title.String(), items...))
 		}
 	}
 	return searchPalette(groups...)
@@ -57,7 +57,7 @@ func searchList(pages []DocumentationPage) IsComponent {
 func searchTrigger(modal *CommandModalComponent) IsComponent {
 	return CommandModalTrigger(modal,
 		Icon(LuSearch()),
-		Span(Text("Search")).Element().Style(searchLabelStyle...),
+		Span(Translation(SiteMessages.Search())).Element().Style(searchLabelStyle...),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))).SizeSm().Element().Style(searchKeysStyle...),
 	).Element().Style(searchTriggerStyle...)
 }

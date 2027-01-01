@@ -14,7 +14,7 @@ func SourceExample(title string, source string, made *HtmlElement, css string, p
 	triggers := []*TabsTriggerComponent{}
 	contents := []*TabsContentComponent{}
 	if preview {
-		triggers = append(triggers, TabsTrigger("preview", Icon(LuEye()).SizeSm(), Text("Preview")))
+		triggers = append(triggers, TabsTrigger("preview", Icon(LuEye()).SizeSm(), Translation(SiteMessages.Preview())))
 		contents = append(contents, TabsContent("preview", Div(made).Element().Style(exampleCanvasStyle...)))
 	}
 	triggers = append(triggers,

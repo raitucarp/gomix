@@ -5,13 +5,13 @@ package site
 // and the footer. Between two pages of a section the router swaps the
 // page and its headings alone, leaving the section's navigation as it is;
 // from another section it swaps the navigation too.
-func framed(pages []DocumentationPage, current DocumentationPage) IsComponent {
+func framed(page *Page, pages []DocumentationPage, current DocumentationPage) IsComponent {
 	article := Article(pageIllustration(current.Path()), current.Content()).Element().Style(articleStyle...)
 	headings := headingsOf(article)
 	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		header(current, menu),
+		header(page, current, menu),
 		Router(Div(
 			menu,
 			Router(Div(

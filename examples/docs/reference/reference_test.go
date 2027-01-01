@@ -77,9 +77,9 @@ func TestSidebarLabelsAreUnambiguous(t *testing.T) {
 		if label == "" {
 			label = slug
 		}
-		key := packageGroup(slug) + "/" + label
+		key := packageGroup(slug).Title.String() + "/" + label
 		if other, found := seen[key]; found {
-			t.Errorf("%s and %s are both labelled %q in %s", other, slug, label, packageGroup(slug))
+			t.Errorf("%s and %s are both labelled %q in %s", other, slug, label, packageGroup(slug).Title)
 		}
 		seen[key] = slug
 	}

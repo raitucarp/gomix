@@ -15,7 +15,7 @@ func init() {
 				Slug:    strings.ToLower(element.Function),
 				Title:   element.Function,
 				Summary: element.Description,
-				Group:   group.Title,
+				Group:   group.Group,
 				// The Code button shows the file of the element's example,
 				// not the file that makes every element page.
 				SourceFile: exampleFiles[group.Path],
@@ -51,7 +51,7 @@ func elementPage(group catalogueGroup, element catalogueEntry) IsComponent {
 	if tag != "" {
 		facts = append(facts, []string{"Tag", "<" + tag + ">"})
 	}
-	facts = append(facts, []string{"Kind", group.Title}, []string{"Constructor", constructorOf(reference, element.Function)})
+	facts = append(facts, []string{"Kind", group.Group.Title.String()}, []string{"Constructor", constructorOf(reference, element.Function)})
 	blocks := []IsElement{
 		Headline(element.Function),
 		Lead(element.Description),
@@ -72,7 +72,7 @@ func elementPage(group catalogueGroup, element catalogueEntry) IsComponent {
 		Paragraph("Every element also takes the global attributes: id, class, lang, title, hidden, tabindex, role, aria-* and data-* and the rest. Their methods are on the HtmlElement that Element returns, so call Element after the element's own methods."),
 		RelatedLinks(
 			RelatedLink{Title: "The global attributes and their methods", Path: "/elements/global-attributes"},
-			RelatedLink{Title: "Examples of " + strings.ToLower(group.Title), Path: group.Path},
+			RelatedLink{Title: "Examples of " + strings.ToLower(group.Group.Title.String()), Path: group.Path},
 			RelatedLink{Title: "Every element", Path: "/elements/every-element"},
 		),
 	)

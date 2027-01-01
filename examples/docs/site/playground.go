@@ -32,7 +32,7 @@ type playgroundAxis struct {
 	chosen string
 	// unset names the choice of leaving the value unset, offered when
 	// chosen is "".
-	unset string
+	unset LanguagePhrase
 }
 
 // playgroundChoice is one value of an axis and the method that picks it,
@@ -88,7 +88,7 @@ func playgroundFor(component ComponentPage) (playground, bool) {
 			}
 		}
 		if subject.MethodByName("PaletteBlue").IsValid() {
-			axis := playgroundAxis{attribute: "data-palette", label: "Palette", unset: "from the page"}
+			axis := playgroundAxis{attribute: "data-palette", label: "Palette", unset: SiteMessages.FromThePage()}
 			for _, palette := range palettes {
 				axis.choices = append(axis.choices, playgroundChoice{value: string(palette), method: methodName("palette", string(palette))})
 			}
@@ -105,11 +105,11 @@ func playgroundFor(component ComponentPage) (playground, bool) {
 }
 
 // introduction tells the reader what the playground's choices are.
-func (play playground) introduction(name string) string {
+func (play playground) introduction(name string) LanguagePhrase {
 	if len(play.combinations) > 0 {
-		return "Pick its options: the " + name + " changes, and so does its code."
+		return SiteMessages.PickItsOptions(name)
 	}
-	return "Pick a variant, a size or a palette: the " + name + " changes, and so does its code."
+	return SiteMessages.PickAVariant(name)
 }
 
 // variantAxis is the choice of one variant key: every value the
@@ -126,7 +126,7 @@ func variantAxis(render func() IsComponent, subject reflect.Value, recipe *Recip
 	if chosen == "" {
 		chosen = recipe.Default(key)
 	}
-	axis := playgroundAxis{attribute: attribute, label: capitalised(string(key)), chosen: chosen, unset: "as written"}
+	axis := playgroundAxis{attribute: attribute, label: capitalised(string(key)), chosen: chosen, unset: SiteMessages.AsWritten()}
 	var tried map[string]string
 	for _, value := range values {
 		method := methodName(string(key), value)

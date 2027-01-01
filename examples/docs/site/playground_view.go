@@ -59,7 +59,7 @@ func (play playground) view() *HtmlElement {
 func (play playground) control(axis playgroundAxis) IsComponent {
 	var options []IsComponent
 	if axis.chosen == "" {
-		options = append(options, NativeSelectOption("", Text(axis.unset)))
+		options = append(options, NativeSelectOption("", Translation(axis.unset)))
 	}
 	for _, choice := range axis.choices {
 		option := NativeSelectOption(choice.value, Text(choice.value))

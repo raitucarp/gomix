@@ -7,8 +7,8 @@ func sectionLink(section SiteSection) IsComponent {
 	return A(
 		Span(Icon(sectionIcon(section))).Element().Style(sectionLinkIconStyle...),
 		Span(
-			Span(Text(section.Title)).Element().Style(sectionLinkTitleStyle...),
-			Span(Text(section.Summary)).Element().Style(sectionLinkSummaryStyle...),
+			Span(Translation(section.Title)).Element().Style(sectionLinkTitleStyle...),
+			Span(Translation(section.Summary)).Element().Style(sectionLinkSummaryStyle...),
 		).Element().Style(sectionLinkTextStyle...),
 	).Href(string(section.Path)).Element().Style(sectionLinkStyle...)
 }

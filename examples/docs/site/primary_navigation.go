@@ -10,10 +10,10 @@ func primaryNavigation(current SiteSection) IsComponent {
 	var items []*NavigationMenuItemComponent
 	for _, group := range navigationGroups {
 		if len(group.Sections) == 1 {
-			items = append(items, NavigationMenuItem(group.Name, sectionMenuLink(group.Sections[0], current, Text(group.Title))))
+			items = append(items, NavigationMenuItem(group.Name, sectionMenuLink(group.Sections[0], current, Translation(group.Title))))
 			continue
 		}
-		trigger := NavigationMenuTrigger(Text(group.Title))
+		trigger := NavigationMenuTrigger(Translation(group.Title))
 		Router(trigger).CurrentUnder(group.addresses()...)
 		if group.holds(current) {
 			trigger.Current()
@@ -27,7 +27,7 @@ func primaryNavigation(current SiteSection) IsComponent {
 		}
 		items = append(items, NavigationMenuItem(group.Name, trigger, NavigationMenuContent(links)))
 	}
-	menu := NavigationMenu(items...).Label("Sections")
+	menu := NavigationMenu(items...).LabelTranslation(SiteMessages.Sections())
 	menu.Element().Style(primaryNavigationStyle...)
 	return menu
 }
@@ -48,8 +48,8 @@ func sectionMenuEntry(section SiteSection) IsComponent {
 	return Div(
 		Span(Icon(sectionIcon(section)).SizeSm()).Element().Aria("hidden", "true").Element().Style(panelIconStyle...),
 		Div(
-			Span(Text(section.Title)).Element().Style(panelTitleStyle...),
-			Span(Text(section.Tagline)).Element().Style(panelTaglineStyle...),
+			Span(Translation(section.Title)).Element().Style(panelTitleStyle...),
+			Span(Translation(section.Tagline)).Element().Style(panelTaglineStyle...),
 		).Element().Style(panelTextStyle...),
 	).Element().Style(panelEntryStyle...)
 }

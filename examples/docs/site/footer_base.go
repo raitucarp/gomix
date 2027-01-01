@@ -12,13 +12,13 @@ func footerBase() IsComponent {
 	return Div(
 		Span(
 			Span(Icon(LuScale()).SizeInherit()).Element().Style(footerBaseIconStyle...),
-			Text("MIT licensed. Colours from Radix Colors."),
+			Translation(SiteMessages.Licence()),
 		).Element().Style(footerBaseItemStyle...),
 		Div(
 			colorSchemeToggle(),
 			A(
 				Span(Icon(LuArrowUp()).SizeInherit()).Element().Style(footerBaseIconStyle...),
-				Text("Back to top"),
+				Translation(SiteMessages.BackToTop()),
 			).Href("#"+pageTop).Element().Style(append(append([]ApplyProp{}, footerBaseItemStyle...), footerBaseLinkStyle...)...),
 		).Element().Style(footerBaseEndStyle...),
 	).Element().Style(footerBaseStyle...)

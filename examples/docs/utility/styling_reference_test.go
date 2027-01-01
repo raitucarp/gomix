@@ -18,7 +18,7 @@ func TestUtilityReferenceNamesExist(t *testing.T) {
 		for _, family := range category.Families {
 			for _, name := range family.Utilities {
 				if !declared[name] {
-					t.Errorf("%s, %s: %s is not declared", category.Title, family.Property, name)
+					t.Errorf("%s, %s: %s is not declared", category.Group.Title, family.Property, name)
 				}
 			}
 		}

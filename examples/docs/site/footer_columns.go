@@ -2,7 +2,7 @@ package site
 
 // footerColumn is a titled list of links in the footer.
 type footerColumn struct {
-	title string
+	title LanguagePhrase
 	links []footerLink
 }
 
@@ -10,7 +10,7 @@ type footerColumn struct {
 // own icon for a section, so the footer, the bar at the top and the
 // sidebar agree.
 type footerLink struct {
-	text    string
+	text    LanguagePhrase
 	address string
 	icon    func() IsComponent
 }
@@ -21,24 +21,24 @@ func sectionFooterLink(section SiteSection) footerLink {
 }
 
 var footerColumns = []footerColumn{
-	{"Learn", []footerLink{
-		{"Introduction", string(GettingStarted.Path), func() IsComponent { return LuRocket() }},
-		{"Quick start", string(GettingStarted.Path) + "quick-start", func() IsComponent { return LuZap() }},
+	{SiteMessages.Learn(), []footerLink{
+		{SiteMessages.Introduction(), string(GettingStarted.Path), func() IsComponent { return LuRocket() }},
+		{SiteMessages.QuickStart(), string(GettingStarted.Path) + "quick-start", func() IsComponent { return LuZap() }},
 		sectionFooterLink(Guides),
 		sectionFooterLink(Tutorials),
 	}},
-	{"Build", []footerLink{
+	{SiteMessages.Build(), []footerLink{
 		sectionFooterLink(Components),
 		sectionFooterLink(Templates),
 		sectionFooterLink(Styles),
 		sectionFooterLink(Icons),
 		sectionFooterLink(Addons),
 	}},
-	{"Project", []footerLink{
+	{SiteMessages.Project(), []footerLink{
 		sectionFooterLink(Reference),
-		{"Source", sourceAddress, func() IsComponent { return LuGithub() }},
-		{"Report an issue", sourceAddress + "/issues", func() IsComponent { return LuBug() }},
-		{"Credits", string(GettingStarted.Path) + "credits", func() IsComponent { return LuHeart() }},
+		{SiteMessages.Source(), sourceAddress, func() IsComponent { return LuGithub() }},
+		{SiteMessages.ReportAnIssue(), sourceAddress + "/issues", func() IsComponent { return LuBug() }},
+		{SiteMessages.Credits(), string(GettingStarted.Path) + "credits", func() IsComponent { return LuHeart() }},
 	}},
 }
 
@@ -50,10 +50,10 @@ func footerLinkColumns() IsComponent {
 		for _, entry := range column.links {
 			list.Children(Li(A(
 				Span(Icon(entry.icon()).SizeInherit()).Element().Style(footerLinkIconStyle...),
-				Text(entry.text),
+				Translation(entry.text),
 			).Href(entry.address).Element().Style(footerLinkStyle...)))
 		}
-		columns.Children(Div(P(Text(column.title)).Element().Style(footerHeadingStyle...), list))
+		columns.Children(Div(P(Translation(column.title)).Element().Style(footerHeadingStyle...), list))
 	}
 	return columns
 }

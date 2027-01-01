@@ -3,7 +3,7 @@ package site
 // tableOfContents lists the page's headings beside it on very wide
 // screens; tableOfContentsScript marks the one being read.
 func tableOfContents(headings []pageHeading) IsComponent {
-	aside := Aside().Element().Aria("label", "On this page").Element().Style(tableOfContentsStyle...)
+	aside := Aside().Element().AriaTranslation("label", SiteMessages.OnThisPage()).Style(tableOfContentsStyle...)
 	if len(headings) < 2 {
 		return aside
 	}
@@ -14,11 +14,11 @@ func tableOfContents(headings []pageHeading) IsComponent {
 		if entry.level == 3 {
 			style = contentsSubLinkStyle
 		}
-		list.Children(Li(A(Text(entry.text)).Href("#" + entry.id).Element().Style(style...)))
+		list.Children(Li(A(entry.words()).Href("#" + entry.id).Element().Style(style...)))
 	}
 	return aside.Children(
 		Div(
-			P(Text("On this page")).Element().Style(contentsTitleStyle...),
+			P(Translation(SiteMessages.OnThisPage())).Element().Style(contentsTitleStyle...),
 			list,
 		).Element().Style(contentsScrollStyle...),
 	)

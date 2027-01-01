@@ -10,7 +10,7 @@ type catalogueEntry struct {
 
 // catalogueGroup is a kind of element and the elements of that kind.
 type catalogueGroup struct {
-	Title   string
+	Group   *PageGroup
 	Path    string
 	Entries []catalogueEntry
 }
@@ -24,7 +24,7 @@ func entry(function string, tag string, description string) catalogueEntry {
 // test checks each function against the package's reference, so a renamed
 // or missing element fails the build.
 var elementCatalogue = []catalogueGroup{
-	{Title: "Sections and headings", Path: "/elements/sections", Entries: []catalogueEntry{
+	{Group: SectionsAndHeadingsGroup, Path: "/elements/sections", Entries: []catalogueEntry{
 		entry("Header", "header", "Introductory content of a page or a section: a logo, a title, navigation."),
 		entry("Nav", "nav", "A block of navigation links."),
 		entry("Main", "main", "The main content of the page; one per page."),
@@ -43,7 +43,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("HGroup", "hgroup", "A heading together with its subtitle or tagline."),
 		entry("Div", "div", "A container with no meaning of its own, for layout and styling."),
 	}},
-	{Title: "Text", Path: "/elements/phrasing", Entries: []catalogueEntry{
+	{Group: TextGroup, Path: "/elements/phrasing", Entries: []catalogueEntry{
 		entry("P", "p", "A paragraph."),
 		entry("Span", "span", "A run of text with no meaning of its own, for styling."),
 		entry("A", "a", "A link to another page, a place on this one, or a file."),
@@ -78,7 +78,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("Wbr", "wbr", "A place where a long word may break."),
 		entry("Text", "", "A text node; the page escapes it, so it is never read as markup."),
 	}},
-	{Title: "Lists and grouping", Path: "/elements/lists", Entries: []catalogueEntry{
+	{Group: ListsAndGroupingGroup, Path: "/elements/lists", Entries: []catalogueEntry{
 		entry("Ul", "ul", "A list whose order does not matter."),
 		entry("Ol", "ol", "A numbered list whose order matters."),
 		entry("Li", "li", "An item of a list or a menu."),
@@ -92,7 +92,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("Pre", "pre", "Preformatted text whose whitespace is kept."),
 		entry("Hr", "hr", "A break between topics."),
 	}},
-	{Title: "Forms", Path: "/elements/forms", Entries: []catalogueEntry{
+	{Group: FormsGroup, Path: "/elements/forms", Entries: []catalogueEntry{
 		entry("Form", "form", "A form that sends what the reader enters."),
 		entry("Input", "input", "A control for typing or choosing a value; its type says which."),
 		entry("TextArea", "textarea", "A control for several lines of text."),
@@ -108,13 +108,13 @@ var elementCatalogue = []catalogueGroup{
 		entry("Meter", "meter", "A value within a known range, such as disk usage."),
 		entry("Progress", "progress", "How far a task has got."),
 	}},
-	{Title: "Interactive elements", Path: "/elements/interactive", Entries: []catalogueEntry{
+	{Group: InteractiveElementsGroup, Path: "/elements/interactive", Entries: []catalogueEntry{
 		entry("Details", "details", "A disclosure that opens and closes with no script."),
 		entry("Summary", "summary", "The always-visible label of a disclosure."),
 		entry("Dialog", "dialog", "A dialog box or a modal window."),
 		entry("Template", "template", "Markup the browser parses but does not show, for scripts to copy."),
 	}},
-	{Title: "Media", Path: "/elements/media", Entries: []catalogueEntry{
+	{Group: MediaGroup, Path: "/elements/media", Entries: []catalogueEntry{
 		entry("Img", "img", "An image."),
 		entry("Picture", "picture", "An image with alternative sources by media query or format."),
 		entry("Source", "source", "One alternative source of a picture, a video or an audio."),
@@ -128,7 +128,7 @@ var elementCatalogue = []catalogueGroup{
 		entry("Map", "map", "An image map: clickable regions of an image."),
 		entry("Area", "area", "One clickable region of an image map."),
 	}},
-	{Title: "Tables", Path: "/elements/tables", Entries: []catalogueEntry{
+	{Group: TablesGroup, Path: "/elements/tables", Entries: []catalogueEntry{
 		entry("Table", "table", "Data in rows and columns."),
 		entry("Caption", "caption", "The title of a table."),
 		entry("THead", "thead", "The header rows of a table."),
@@ -140,11 +140,11 @@ var elementCatalogue = []catalogueGroup{
 		entry("ColGroup", "colgroup", "A group of columns."),
 		entry("Col", "col", "One column, for styling every cell in it."),
 	}},
-	{Title: "SVG", Path: "/elements/vector-graphics", Entries: []catalogueEntry{
+	{Group: VectorGraphicsGroup, Path: "/elements/vector-graphics", Entries: []catalogueEntry{
 		entry("Svg", "svg", "An SVG drawing."),
 		entry("SvgString", "svg", "An SVG drawing parsed from markup, such as an embedded .svg file."),
 	}},
-	{Title: "The document and its head", Path: "/elements/document", Entries: []catalogueEntry{
+	{Group: DocumentGroup, Path: "/elements/document", Entries: []catalogueEntry{
 		entry("Html", "html", "The root of the document."),
 		entry("Head", "head", "The document's metadata."),
 		entry("Body", "body", "The document's content."),

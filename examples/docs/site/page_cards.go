@@ -42,7 +42,7 @@ func pageCards() AppParam {
 func sectionTitleOf(path LocationPath) string {
 	for _, section := range sections {
 		if strings.HasPrefix(string(path)+"/", string(section.Path)) {
-			return section.Title
+			return section.Title.String()
 		}
 	}
 	return ""

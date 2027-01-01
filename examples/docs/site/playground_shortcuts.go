@@ -90,7 +90,7 @@ func shortcutAxes(render func() IsComponent) []playgroundAxis {
 // none does, it starts as written, with no shortcut.
 func optionAxis(render func() IsComponent, baseline string, option string, shortcuts []string) (playgroundAxis, bool) {
 	sort.Slice(shortcuts, func(i, j int) bool { return len(shortcuts[i]) > len(shortcuts[j]) })
-	axis := playgroundAxis{attribute: "option-" + strings.ToLower(option), label: strings.Join(words(option), " "), unset: "as written"}
+	axis := playgroundAxis{attribute: "option-" + strings.ToLower(option), label: strings.Join(words(option), " "), unset: SiteMessages.AsWritten()}
 	seen := map[string]bool{}
 	for _, name := range shortcuts {
 		rendered, works := renderedWith(render, name)

@@ -11,7 +11,7 @@ func propertyIndex() IsElement {
 			cards = append(cards, SectionGalleryCard(Styles, propertyTitle(family.Property), propertyDescriptions[family.Property], address))
 		}
 		groups = append(groups, Section(
-			H3(Text(category.Title)).Element().Style(indexGroupTitleStyle...),
+			H3(Translation(category.Group.Title)).Element().Style(indexGroupTitleStyle...),
 			Gallery(cards...),
 		).Element().Style(indexGroupStyle...))
 	}

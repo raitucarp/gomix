@@ -60,7 +60,7 @@ func (component ComponentPage) documentationPage() DocumentationPage {
 		Slug:    slug(component.Name),
 		Title:   component.Name,
 		Summary: component.Summary,
-		Group:   catalogueCategory(component.Name),
+		Group:   catalogueGroup(component.Name),
 		Icon:    componentIcons[component.Name],
 		Content: component.render,
 	}
@@ -69,17 +69,17 @@ func (component ComponentPage) documentationPage() DocumentationPage {
 func (component ComponentPage) render() IsComponent {
 	blocks := []IsElement{Headline(component.Name), Lead(component.Summary)}
 	if len(component.AlsoKnownAs) > 0 {
-		blocks = append(blocks, Paragraph("Also known as "+strings.Join(component.AlsoKnownAs, ", ")+"."))
+		blocks = append(blocks, Paragraph(SiteMessages.AlsoKnownAs(strings.Join(component.AlsoKnownAs, ", "))))
 	}
 	if play, found := playgroundFor(component); found {
 		blocks = append(blocks,
-			Subheading("Playground"),
+			Subheading(SiteMessages.Playground()),
 			Paragraph(play.introduction(component.Name)),
 			play.view(),
 		)
 	}
 	if len(component.Examples) > 0 {
-		blocks = append(blocks, Subheading("Examples"))
+		blocks = append(blocks, Subheading(SiteMessages.Examples()))
 		for _, demo := range component.Examples {
 			blocks = append(blocks, Example(demo.Title, demo.Render))
 		}
@@ -89,17 +89,17 @@ func (component ComponentPage) render() IsComponent {
 		for _, part := range component.Parts {
 			rows = append(rows, []string{part.Name, part.Element, part.Purpose})
 		}
-		blocks = append(blocks, Subheading("Anatomy"), DataTable([]string{"Part", "Element", "Purpose"}, rows...))
+		blocks = append(blocks, Subheading(SiteMessages.Anatomy()), DataTable([]LanguagePhrase{SiteMessages.Part(), SiteMessages.Element(), SiteMessages.Purpose()}, rows...))
 	}
 	if len(component.Keyboard) > 0 {
 		var rows [][]string
 		for _, binding := range component.Keyboard {
 			rows = append(rows, []string{binding.Keys, binding.Action})
 		}
-		blocks = append(blocks, Subheading("Keyboard"), DataTable([]string{"Keys", "Action"}, rows...))
+		blocks = append(blocks, Subheading(SiteMessages.Keyboard()), DataTable([]LanguagePhrase{SiteMessages.Keys(), SiteMessages.Action()}, rows...))
 	}
 	if len(component.Accessibility) > 0 {
-		blocks = append(blocks, Subheading("Accessibility"), Bullets(component.Accessibility...))
+		blocks = append(blocks, Subheading(SiteMessages.Accessibility()), Bullets(component.Accessibility...))
 	}
 	return Content(blocks...)
 }

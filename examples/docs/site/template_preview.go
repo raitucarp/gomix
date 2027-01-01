@@ -58,12 +58,12 @@ func (template TemplatePage) render() IsComponent {
 		Headline(template.Title),
 		Lead(template.Summary),
 		templatePreview(template),
-		Subheading("Code"),
+		Subheading(SiteMessages.Code()),
 		Paragraph("The whole page is one function made of components, with no element or utility class of its own. Copy it, rename it and change the words."),
 		CodeListing(sourceOf(template.Render)),
 	}
 	if len(template.Notes) > 0 {
-		blocks = append(blocks, Subheading("Notes"), Bullets(template.Notes...))
+		blocks = append(blocks, Subheading(SiteMessages.Notes()), Bullets(template.Notes...))
 	}
 	return Content(blocks...)
 }
@@ -73,15 +73,15 @@ func (template TemplatePage) render() IsComponent {
 func templatePreview(template TemplatePage) *HtmlElement {
 	var buttons []IsComponent
 	for _, size := range []struct {
-		label string
+		label LanguagePhrase
 		icon  IsComponent
 		width string
 	}{
-		{"Phone", LuSmartphone(), "390px"},
-		{"Tablet", LuTablet(), "820px"},
-		{"Desktop", LuMonitor(), ""},
+		{SiteMessages.Phone(), LuSmartphone(), "390px"},
+		{SiteMessages.Tablet(), LuTablet(), "820px"},
+		{SiteMessages.Desktop(), LuMonitor(), ""},
 	} {
-		button := Button(Icon(size.icon), Text(size.label)).VariantOutline().SizeSm()
+		button := Button(Icon(size.icon), Translation(size.label)).VariantOutline().SizeSm()
 		button.Element().AddAttribute(templateWidthAttribute, size.width)
 		if size.width == "" {
 			button.Element().Aria("pressed", "true")
@@ -90,7 +90,7 @@ func templatePreview(template TemplatePage) *HtmlElement {
 		}
 		buttons = append(buttons, button)
 	}
-	sizes := Group(buttons...).Attached().Label("Frame width")
+	sizes := Group(buttons...).Attached().LabelTranslation(SiteMessages.FrameWidth())
 	frame := Iframe().Element()
 	frame.AddAttribute("src", string(template.previewPath()))
 	frame.AddAttribute("title", template.Title+" template")
@@ -99,7 +99,7 @@ func templatePreview(template TemplatePage) *HtmlElement {
 	preview := Div(
 		Div(
 			sizes,
-			Button(Icon(LuExternalLink()), Text("Open alone")).AsLink(string(template.previewPath())).VariantGhost().SizeSm(),
+			Button(Icon(LuExternalLink()), Translation(SiteMessages.OpenAlone())).AsLink(string(template.previewPath())).VariantGhost().SizeSm(),
 		).Element().Style(templateToolbarStyle...),
 		Div(frame).Element().Style(templateStageStyle...),
 	).Element().Style(templatePreviewStyle...)

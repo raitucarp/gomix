@@ -19,7 +19,7 @@ var relatedLinksRecipe = NewRecipe("site-related-links",
 // RelatedLinks lists links to other pages of the site, at the end of a
 // page or a section.
 func RelatedLinks(links ...RelatedLink) *HtmlElement {
-	list := relatedLinksRecipe.Part(Ul().Element(), RootPart)
+	list := relatedLinksRecipe.Part(Ul().Element(), RootPart).InLanguage(LanguageEnglish)
 	for _, link := range links {
 		list.Children(Li(relatedLinksRecipe.Part(A(Text(link.Title)).Href(link.Path).Element(), relatedLinkItem)))
 	}

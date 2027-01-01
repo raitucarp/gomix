@@ -1,27 +1,35 @@
 package site
 
 // SiteSection is a part of the site, with its own place in the navigation.
+// A section is compared by its words' address, so sections stay
+// comparable, and map keys, although phrases are not.
 type SiteSection struct {
-	Title string
-	Path  LocationPath
+	*sectionWords
+	Path LocationPath
+}
+
+// sectionWords are what the site says of a section, in the page's
+// language.
+type sectionWords struct {
+	Title LanguagePhrase
 	// Summary says what the section holds, on its gallery card.
-	Summary string
+	Summary LanguagePhrase
 	// Tagline says it in a few words, under its title in the navigation.
-	Tagline string
+	Tagline LanguagePhrase
 }
 
 // The site's sections, in navigation order.
 var (
-	GettingStarted = SiteSection{Title: "Start", Path: "/start/", Summary: "Install gomix, build a first page and learn how an app is put together.", Tagline: "Install gomix and build a first page"}
-	Guides         = SiteSection{Title: "Guides", Path: "/guides/", Summary: "One topic each, in depth: themes, palettes, recipes, fonts, htmx, interactivity and more.", Tagline: "One topic each, in depth"}
-	Tutorials      = SiteSection{Title: "Tutorials", Path: "/tutorials/", Summary: "Build complete apps step by step, from the first line to a site you can ship.", Tagline: "Whole apps, step by step"}
-	Elements       = SiteSection{Title: "Elements", Path: "/elements/", Summary: "Every HTML element as a typed Go function: text, forms, media, tables and more, with live examples.", Tagline: "Every HTML element, typed"}
-	Styles         = SiteSection{Title: "Styles", Path: "/styles/", Summary: "Utilities, variants and theme tokens, and the CSS every utility writes, group by group.", Tagline: "Utilities, variants and theme tokens"}
-	Components     = SiteSection{Title: "Components", Path: "/components/", Summary: "Every component, live: buttons, forms, overlays, data display and more.", Tagline: "Accessible components, live"}
-	Templates      = SiteSection{Title: "Templates", Path: "/templates/", Summary: "Whole pages made of components: sign-in, pricing, a dashboard and settings, live in a frame you can resize.", Tagline: "Whole pages made of components"}
-	Icons          = SiteSection{Title: "Icons", Path: "/icons/", Summary: "Thirty-nine icon sets as typed Go functions, searchable by name.", Tagline: "Thirty-nine icon sets, typed"}
-	Addons         = SiteSection{Title: "Addons", Path: "/addons/", Summary: "Syntax highlighting, motion, htmx, Alpine.js, hyperscript, Google Fonts and more.", Tagline: "Highlighting, motion, htmx and more"}
-	Reference      = SiteSection{Title: "Reference", Path: "/reference/", Summary: "Every package, type and function, straight from the Go source.", Tagline: "Every package, from the Go source"}
+	GettingStarted = SiteSection{&sectionWords{Title: SiteMessages.StartTitle(), Summary: SiteMessages.StartSummary(), Tagline: SiteMessages.StartTagline()}, "/start/"}
+	Guides         = SiteSection{&sectionWords{Title: SiteMessages.GuidesTitle(), Summary: SiteMessages.GuidesSummary(), Tagline: SiteMessages.GuidesTagline()}, "/guides/"}
+	Tutorials      = SiteSection{&sectionWords{Title: SiteMessages.TutorialsTitle(), Summary: SiteMessages.TutorialsSummary(), Tagline: SiteMessages.TutorialsTagline()}, "/tutorials/"}
+	Elements       = SiteSection{&sectionWords{Title: SiteMessages.ElementsTitle(), Summary: SiteMessages.ElementsSummary(), Tagline: SiteMessages.ElementsTagline()}, "/elements/"}
+	Styles         = SiteSection{&sectionWords{Title: SiteMessages.StylesTitle(), Summary: SiteMessages.StylesSummary(), Tagline: SiteMessages.StylesTagline()}, "/styles/"}
+	Components     = SiteSection{&sectionWords{Title: SiteMessages.ComponentsTitle(), Summary: SiteMessages.ComponentsSummary(), Tagline: SiteMessages.ComponentsTagline()}, "/components/"}
+	Templates      = SiteSection{&sectionWords{Title: SiteMessages.TemplatesTitle(), Summary: SiteMessages.TemplatesSummary(), Tagline: SiteMessages.TemplatesTagline()}, "/templates/"}
+	Icons          = SiteSection{&sectionWords{Title: SiteMessages.IconsTitle(), Summary: SiteMessages.IconsSummary(), Tagline: SiteMessages.IconsTagline()}, "/icons/"}
+	Addons         = SiteSection{&sectionWords{Title: SiteMessages.AddonsTitle(), Summary: SiteMessages.AddonsSummary(), Tagline: SiteMessages.AddonsTagline()}, "/addons/"}
+	Reference      = SiteSection{&sectionWords{Title: SiteMessages.ReferenceTitle(), Summary: SiteMessages.ReferenceSummary(), Tagline: SiteMessages.ReferenceTagline()}, "/reference/"}
 )
 
 var sections = []SiteSection{GettingStarted, Guides, Tutorials, Elements, Styles, Components, Templates, Icons, Addons, Reference}

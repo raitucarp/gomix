@@ -6,10 +6,10 @@ func footerCall() IsComponent {
 	return Div(
 		Div(
 			Div(
-				P(Text("Build your first page in five minutes.")).Element().Style(footerCallTitleStyle...),
+				P(Translation(SiteMessages.FirstPageInFiveMinutes())).Element().Style(footerCallTitleStyle...),
 				installCommand(),
 			).Element().Style(footerCallWordsStyle...),
-			Button(Text("Quick start"), Icon(LuArrowRight())).
+			Button(Translation(SiteMessages.QuickStart()), forward(LuArrowRight())).
 				AsLink(string(GettingStarted.Path)+"quick-start").VariantSolid(),
 		).Element().Style(footerCallInnerStyle...),
 	).Element().Style(footerCallStyle...)

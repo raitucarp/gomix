@@ -21,7 +21,7 @@ func TestNavigationGroupsHoldEverySectionInOrder(t *testing.T) {
 		t.Errorf("the groups hold %v, not the sections %v", grouped, sections)
 	}
 	for _, section := range sections {
-		if section.Tagline == "" {
+		if section.Tagline.String() == "" {
 			t.Errorf("%s has no tagline for the navigation", section.Title)
 		}
 	}

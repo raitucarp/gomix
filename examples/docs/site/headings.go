@@ -5,13 +5,34 @@ import (
 	"strings"
 
 	"golang.org/x/net/html"
+	"golang.org/x/net/html/atom"
 )
 
 // pageHeading is a heading of a page, for its table of contents.
 type pageHeading struct {
-	id    string
-	text  string
-	level int
+	id string
+	// content is a copy of what the heading holds, so a phrase in it is
+	// said in the page's language in the contents too.
+	content []*html.Node
+	level   int
+}
+
+// words is what the heading says, for a link to it.
+func (heading pageHeading) words() *HtmlElement {
+	holder := &html.Node{Type: html.ElementNode, Data: "span", DataAtom: atom.Span}
+	for _, node := range heading.content {
+		holder.AppendChild(copyNode(node))
+	}
+	return CreateElementByNode(holder)
+}
+
+// copyNode is a copy of a node and everything under it.
+func copyNode(node *html.Node) *html.Node {
+	copied := &html.Node{Type: node.Type, Data: node.Data, DataAtom: node.DataAtom, Namespace: node.Namespace, Attr: append([]html.Attribute(nil), node.Attr...)}
+	for child := node.FirstChild; child != nil; child = child.NextSibling {
+		copied.AppendChild(copyNode(child))
+	}
+	return copied
 }
 
 // headingsOf gives every second- and third-level heading under article
@@ -42,7 +63,11 @@ func headingsOf(article *HtmlElement) []pageHeading {
 		if node.Data == "h3" {
 			level = 3
 		}
-		found = append(found, pageHeading{id: id, text: text, level: level})
+		var content []*html.Node
+		for child := node.FirstChild; child != nil; child = child.NextSibling {
+			content = append(content, copyNode(child))
+		}
+		found = append(found, pageHeading{id: id, content: content, level: level})
 	}
 	return found
 }

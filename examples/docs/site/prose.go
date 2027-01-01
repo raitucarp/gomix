@@ -1,34 +1,34 @@
 package site
 
 // Headline is a page's title.
-func Headline(text string) *HtmlElement {
-	return H1(Text(text)).Element().Style(headlineStyle...)
+func Headline[Said Words](text Said) *HtmlElement {
+	return written(H1(said(text)).Element().Style(headlineStyle...), text)
 }
 
 // Lead is the sentence under a page's title that says what the page is
 // about.
-func Lead(text string) *HtmlElement {
-	return P(Text(text)).Element().Style(leadStyle...)
+func Lead[Said Words](text Said) *HtmlElement {
+	return written(P(said(text)).Element().Style(leadStyle...), text)
 }
 
 // Subheading starts a part of a page.
-func Subheading(text string) *HtmlElement {
-	return H2(Text(text)).Element().Style(subheadingStyle...)
+func Subheading[Said Words](text Said) *HtmlElement {
+	return written(H2(said(text)).Element().Style(subheadingStyle...), text)
 }
 
 // Minor starts a smaller part of a page.
 func Minor(text string) *HtmlElement {
-	return H3(Text(text)).Element().Style(minorStyle...)
+	return written(H3(Text(text)).Element().Style(minorStyle...), text)
 }
 
 // Paragraph is a paragraph of text.
-func Paragraph(text string) *HtmlElement {
-	return P(Text(text)).Element().Style(paragraphStyle...)
+func Paragraph[Said Words](text Said) *HtmlElement {
+	return written(P(said(text)).Element().Style(paragraphStyle...), text)
 }
 
 // Bullets is a bulleted list.
 func Bullets(items ...string) *HtmlElement {
-	list := Ul().Element().Style(bulletsStyle...)
+	list := Ul().Element().Style(bulletsStyle...).InLanguage(LanguageEnglish)
 	for _, item := range items {
 		list.Children(Li(Text(item)))
 	}
@@ -37,7 +37,7 @@ func Bullets(items ...string) *HtmlElement {
 
 // Note is a short aside, such as a component's status.
 func Note(text string) *HtmlElement {
-	return P(Text(text)).Element().Style(noteStyle...)
+	return written(P(Text(text)).Element().Style(noteStyle...), text)
 }
 
 // ExternalLink links to another site.

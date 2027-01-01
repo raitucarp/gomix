@@ -28,22 +28,22 @@ const siteMenuId = "site-menu"
 
 // menuButton opens the site's navigation on small screens.
 func menuButton(menu *DrawerRootComponent) IsComponent {
-	return DrawerTrigger(Icon(LuMenu())).Opens(menu).Element().Aria("label", "Menu").Element().Style(menuButtonStyle...)
+	return DrawerTrigger(Icon(LuMenu())).Opens(menu).Element().AriaTranslation("label", SiteMessages.Menu()).Style(menuButtonStyle...)
 }
 
 // sectionLinks are the sections, each with its icon, under the headings of
 // the bar's groups, for small screens, where the bar has no room for them.
 func sectionLinks(current DocumentationPage) IsComponent {
-	links := Nav().Element().Aria("label", "Sections").Element().Style(drawerSectionsStyle...)
+	links := Nav().Element().AriaTranslation("label", SiteMessages.Sections()).Style(drawerSectionsStyle...)
 	for _, group := range navigationGroups {
 		lone := len(group.Sections) == 1
 		if !lone {
-			links.Children(P(Text(group.Title)).Element().Style(drawerGroupTitleStyle...))
+			links.Children(P(Translation(group.Title)).Element().Style(drawerGroupTitleStyle...))
 		}
 		for _, section := range group.Sections {
 			link := A(
 				Span(Icon(sectionIcon(section)).SizeSm()).Element().Style(drawerSectionIconStyle...),
-				Text(section.Title),
+				Translation(section.Title),
 			).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
 			if lone {
 				// A group of one has no heading, so space sets it apart.

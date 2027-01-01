@@ -8,10 +8,10 @@ const packageDocumentationAddress = "https://pkg.go.dev/github.com/raitucarp/gom
 // documentation and the issue tracker, then the site's feed.
 func footerProjectLinks() IsComponent {
 	return Div(
-		IconButton("gomix on GitHub", Icon(LuGithub())).VariantOutline().SizeSm().AsLink(sourceAddress),
-		IconButton("gomix on the Go package site", Icon(LuPackage())).VariantOutline().SizeSm().AsLink(packageDocumentationAddress),
-		IconButton("Report an issue", Icon(LuBug())).VariantOutline().SizeSm().AsLink(sourceAddress+"/issues"),
-		IconButton("Feed of guides and tutorials", Icon(LuRss())).VariantOutline().SizeSm().AsLink(string(feedAddress)),
+		IconButton("", Icon(LuGithub())).LabelTranslation(SiteMessages.GomixOnGitHub()).VariantOutline().SizeSm().AsLink(sourceAddress),
+		IconButton("", Icon(LuPackage())).LabelTranslation(SiteMessages.GomixOnThePackageSite()).VariantOutline().SizeSm().AsLink(packageDocumentationAddress),
+		IconButton("", Icon(LuBug())).LabelTranslation(SiteMessages.ReportAnIssue()).VariantOutline().SizeSm().AsLink(sourceAddress+"/issues"),
+		IconButton("", Icon(LuRss())).LabelTranslation(SiteMessages.FeedOfGuides()).VariantOutline().SizeSm().AsLink(string(feedAddress)),
 	).Element().Style(footerProjectLinksStyle...)
 }
 

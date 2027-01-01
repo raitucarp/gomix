@@ -8,11 +8,11 @@ import "strconv"
 // where they are and can open the others as they need them. It is a
 // details element, so it folds without a script and the browser opens it
 // when a search of the page finds a link inside.
-func pageGroup(title string, pages []DocumentationPage, currentPath LocationPath) IsComponent {
+func pageGroup(heading *PageGroup, pages []DocumentationPage, currentPath LocationPath) IsComponent {
 	group := Details(
 		Summary(
-			Span(Icon(groupIcon(title)).SizeSm()).Element().Style(pageGroupIconStyle...),
-			Span(Text(title)).Element().Style(pageGroupTitleStyle...),
+			Span(Icon(heading.Icon()).SizeSm()).Element().Style(pageGroupIconStyle...),
+			Span(Translation(heading.Title)).Element().Style(pageGroupTitleStyle...),
 			Span(Text(strconv.Itoa(len(pages)))).Element().Style(pageGroupCountStyle...),
 			Span(Icon(LuChevronDown()).SizeSm()).Element().Style(pageGroupChevronStyle...),
 		).Element().Style(pageGroupSummaryStyle...),

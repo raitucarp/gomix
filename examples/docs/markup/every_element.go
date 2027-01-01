@@ -22,9 +22,9 @@ func everyElementPage() IsComponent {
 	}
 	for _, group := range elementCatalogue {
 		blocks = append(blocks,
-			Subheading(group.Title),
+			Subheading(group.Group.Title),
 			elementCards(group.Entries),
-			RelatedLinks(RelatedLink{Title: "Examples of " + strings.ToLower(group.Title), Path: group.Path}),
+			RelatedLinks(RelatedLink{Title: "Examples of " + strings.ToLower(group.Group.Title.String()), Path: group.Path}),
 		)
 	}
 	return Content(blocks...)

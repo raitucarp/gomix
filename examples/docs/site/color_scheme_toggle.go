@@ -4,10 +4,10 @@ package site
 // does the switching and remembers the choice. The moon shows in light
 // mode and the sun in dark mode.
 func colorSchemeToggle() IsComponent {
-	toggle := IconButton("Dark mode", Span(
+	toggle := IconButton("", Span(
 		Icon(LuMoon()).Element().Style(moonStyle...),
 		Icon(LuSun()).Element().Style(sunStyle...),
-	)).VariantGhost()
+	)).LabelTranslation(SiteMessages.DarkMode()).VariantGhost()
 	toggle.Element().AddAttributeBool("data-color-scheme-toggle")
 	toggle.Element().Aria("pressed", "false")
 	return toggle

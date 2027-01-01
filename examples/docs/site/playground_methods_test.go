@@ -48,7 +48,7 @@ func TestShortcutAxesGroupAnOptionsShortcuts(t *testing.T) {
 	if ratio == nil {
 		t.Fatalf("no ratio axis in %+v", axes)
 	}
-	if ratio.chosen != "" || ratio.unset != "as written" {
+	if ratio.chosen != "" || ratio.unset.String() != SiteMessages.AsWritten().String() {
 		t.Errorf("ratio starts at %q (%q), want as written", ratio.chosen, ratio.unset)
 	}
 	values := map[string]string{}

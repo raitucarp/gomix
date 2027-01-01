@@ -11,7 +11,7 @@ type utilityFamily struct {
 
 // utilityCategory is a group of families, as Tailwind CSS groups them.
 type utilityCategory struct {
-	Title    string
+	Group    *PageGroup
 	Families []utilityFamily
 }
 
@@ -33,7 +33,7 @@ const colourForms = "one per colour scale (Blue, BlueAlpha, BlueDark, BlueDarkAl
 // Its test checks that each name exists, so a renamed utility fails the
 // build instead of misleading a reader.
 var utilityCategories = []utilityCategory{
-	{Title: "Layout", Families: []utilityFamily{
+	{Group: LayoutGroup, Families: []utilityFamily{
 		family("aspect-ratio", "Aspect", "AspectSquare", "AspectVideo", "AspectAuto"),
 		family("columns", "Columns", "Columns3xs", "Columns2xs", "ColumnsXs", "ColumnsSm", "ColumnsMd", "ColumnsLg", "ColumnsXl", "Columns2xl", "Columns3xl", "Columns4xl", "Columns5xl", "Columns6xl", "Columns7xl", "ColumnsAuto"),
 		family("break-after", "BreakAfterAuto", "BreakAfterAvoid", "BreakAfterAll", "BreakAfterAvoidPage", "BreakAfterPage", "BreakAfterLeft", "BreakAfterRight", "BreakAfterColumn"),
@@ -55,7 +55,7 @@ var utilityCategories = []utilityCategory{
 		family("visibility", "Visible", "Invisible", "Collapse"),
 		family("z-index", "Z", "ZAuto", "ZBy"),
 	}},
-	{Title: "Flexbox and grid", Families: []utilityFamily{
+	{Group: FlexboxAndGridGroup, Families: []utilityFamily{
 		family("flex-basis", "Basis", "BasisFraction", "BasisFull", "BasisAuto", "Basis3xs", "Basis2xs", "BasisXs", "BasisSm", "BasisMd", "BasisLg", "BasisXl", "Basis2xl", "Basis3xl", "Basis4xl", "Basis5xl", "Basis6xl", "Basis7xl"),
 		family("flex-direction", "FlexRow", "FlexRowReverse", "FlexCol", "FlexColReverse"),
 		family("flex-wrap", "FlexWrap", "FlexWrapReverse", "FlexNoWrap"),
@@ -81,11 +81,11 @@ var utilityCategories = []utilityCategory{
 		family("place-items", "PlaceItemsStart", "PlaceItemsEnd", "PlaceItemsEndSafe", "PlaceItemsCenter", "PlaceItemsCenterSafe", "PlaceItemsBaseline", "PlaceItemsStretch"),
 		family("place-self", "PlaceSelfAuto", "PlaceSelfStart", "PlaceSelfEnd", "PlaceSelfEndSafe", "PlaceSelfCenter", "PlaceSelfCenterSafe", "PlaceSelfStretch"),
 	}},
-	{Title: "Spacing", Families: []utilityFamily{
+	{Group: SpacingGroup, Families: []utilityFamily{
 		familyWithForms("padding", "Px and By, as PxPx and PxBy (and PPx, PBy for CssP)", "CssP", "Px", "Py", "Ps", "Pe", "Pt", "Pr", "Pb", "Pl"),
 		familyWithForms("margin", "Neg, Auto, Px and By, as NegMt, MtAuto, MtPx, MtBy", "M", "Mx", "My", "Ms", "Me", "Mt", "Mr", "Mb", "Ml"),
 	}},
-	{Title: "Sizing", Families: []utilityFamily{
+	{Group: SizingGroup, Families: []utilityFamily{
 		family("width", "W", "WFraction", "W3xs", "W2xs", "WXs", "WSm", "WMd", "WLg", "WXl", "W2xl", "W3xl", "W4xl", "W5xl", "W6xl", "W7xl", "WAuto", "WPx", "WFull", "WScreen", "WDvw", "WDvh", "WLvw", "WLvh", "WSvw", "WSvh", "WMin", "WMax", "WFit", "WBy"),
 		family("min-width", "MinW", "MinWFraction", "MinW3xs", "MinW2xs", "MinWXs", "MinWSm", "MinWMd", "MinWLg", "MinWXl", "MinW2xl", "MinW3xl", "MinW4xl", "MinW5xl", "MinW6xl", "MinW7xl", "MinWAuto", "MinWPx", "MinWFull", "MinWScreen", "MinWDvw", "MinWDvh", "MinWLvw", "MinWLvh", "MinWSvw", "MinWSvh", "MinWMin", "MinWMax", "MinWFit", "MinWBy"),
 		family("max-width", "MaxW", "MaxWFraction", "MaxW3xs", "MaxW2xs", "MaxWXs", "MaxWSm", "MaxWMd", "MaxWLg", "MaxWXl", "MaxW2xl", "MaxW3xl", "MaxW4xl", "MaxW5xl", "MaxW6xl", "MaxW7xl", "MaxWNone", "MaxWPx", "MaxWFull", "MaxWScreen", "MaxWDvw", "MaxWDvh", "MaxWLvw", "MaxWLvh", "MaxWSvw", "MaxWSvh", "MaxWMin", "MaxWMax", "MaxWFit", "CssContainer", "MaxWBy"),
@@ -94,7 +94,7 @@ var utilityCategories = []utilityCategory{
 		family("max-height", "MaxH", "MaxHFraction", "MaxHNone", "MaxHPx", "MaxHFull", "MaxHScreen", "MaxHDvw", "MaxHDvh", "MaxHLvw", "MaxHLvh", "MaxHSvw", "MaxHSvh", "MaxHMin", "MaxHMax", "MaxHFit", "MaxHLh", "MaxHBy"),
 		family("width and height", "Size", "SizeFraction", "SizeAuto", "SizePx", "SizeDvw", "SizeDvh", "SizeLvw", "SizeLvh", "SizeSvw", "SizeSvh", "SizeMin", "SizeMax", "SizeFit", "SizeBy"),
 	}},
-	{Title: "Typography", Families: []utilityFamily{
+	{Group: TypographyGroup, Families: []utilityFamily{
 		family("font-family", "FontSans", "FontSerif", "FontMono", "FontFamilyBy"),
 		family("font-size", "TextXs", "TextSm", "TextBase", "TextLg", "TextXl", "Text2xl", "Text3xl", "Text4xl", "Text5xl", "Text6xl", "Text7xl", "Text8xl", "Text9xl", "TextSizeBy"),
 		family("font-smoothing", "Antialiazed", "SubPixelAntialiazed"),
@@ -127,7 +127,7 @@ var utilityCategories = []utilityCategory{
 		family("hyphens", "HyphensNone", "HyphensManual", "HyphensAuto"),
 		family("content", "CssContent", "ContentNone"),
 	}},
-	{Title: "Backgrounds", Families: []utilityFamily{
+	{Group: BackgroundsGroup, Families: []utilityFamily{
 		family("background-attachment", "BgFixed", "BgLocal", "BgScroll"),
 		family("background-clip", "BgClipBorder", "BgClipPadding", "BgClipContent", "BgClipText"),
 		familyWithForms("background-color", colourForms, "BgColor", "BgInherit", "BgCurrent", "BgTransparent", "BgBlack", "BgWhite", "BgBlackAlpha", "BgWhiteAlpha"),
@@ -138,7 +138,7 @@ var utilityCategories = []utilityCategory{
 		family("background-repeat", "BgRepeat", "BgRepeatX", "BgRepeatY", "BgRepeatSpace", "BgRepeatRound", "BgNoRepeat"),
 		family("background-size", "BgAuto", "BgCover", "BgContain", "BgSize"),
 	}},
-	{Title: "Borders", Families: []utilityFamily{
+	{Group: BordersGroup, Families: []utilityFamily{
 		familyWithForms("border-radius", "one per side and corner, with the same steps: RoundedT, RoundedR, RoundedB, RoundedL, RoundedS, RoundedE, RoundedTl, RoundedTr, RoundedBr, RoundedBl, RoundedSs, RoundedSe, RoundedEe, RoundedEs (as RoundedTLg)", "RoundedXs", "RoundedSm", "RoundedMd", "RoundedLg", "RoundedXl", "Rounded2xl", "Rounded3xl", "Rounded4Xl", "RoundedNone", "RoundedFull", "Rounded"),
 		family("border-width", "Border", "BorderX", "BorderY", "BorderS", "BorderE", "BorderT", "BorderR", "BorderB", "BorderL"),
 		familyWithForms("border-color", colourForms+"; and one per side: BorderXColor, BorderYColor, BorderStartColor, BorderEndColor, BorderTopColor, BorderRightColor, BorderBottomColor, BorderLeftColor", "BorderColor", "BorderInherit", "BorderCurrent", "BorderTransparent", "BorderBlack", "BorderWhite", "BorderBlackAlpha", "BorderWhiteAlpha"),
@@ -151,7 +151,7 @@ var utilityCategories = []utilityCategory{
 		family("outline-style", "OutlineSolid", "OutlineDashed", "OutlineDotted", "OutlineDouble", "OutlineHidden", "OutlineNone"),
 		family("outline-offset", "OutlineOffset"),
 	}},
-	{Title: "Effects", Families: []utilityFamily{
+	{Group: EffectsGroup, Families: []utilityFamily{
 		familyWithForms("box-shadow", colourForms, "Shadow2xs", "ShadowXs", "ShadowSm", "ShadowMd", "ShadowLg", "ShadowXl", "Shadow2xl", "ShadowNone", "Shadow", "ShadowColor"),
 		familyWithForms("inset box-shadow", colourForms, "InsetShadow2xs", "InsetShadowXs", "InsetShadowSm", "InsetShadowMd", "InsetShadowLg", "InsetShadowXl", "InsetShadow2xl", "InsetShadowNone", "InsetShadow", "InsetShadowColor"),
 		familyWithForms("ring (a box-shadow outline)", colourForms, "Ring", "RingColor", "InsetRing", "InsetRingColor"),
@@ -168,18 +168,18 @@ var utilityCategories = []utilityCategory{
 		family("mask-size", "MaskAuto", "MaskCover", "MaskContain", "MaskSize"),
 		family("mask-type", "MaskTypeAlpha", "MaskTypeLuminance"),
 	}},
-	{Title: "Filters", Families: []utilityFamily{
+	{Group: FiltersGroup, Families: []utilityFamily{
 		family("filter", "Filter", "FilterNone", "Blur", "BlurXs", "BlurSm", "BlurMd", "BlurLg", "BlurXl", "Blur2xl", "Blur3xl", "BlurNone", "Brightness", "Contrast", "HueRotate", "Invert", "Saturate", "Sepia"),
 		familyWithForms("filter: drop-shadow", colourForms, "DropShadow2xs", "DropShadowXs", "DropShadowSm", "DropShadowMd", "DropShadowLg", "DropShadowXl", "DropShadow2xl", "DropShadowNone", "DropShadow", "DropShadowColor"),
 		family("backdrop-filter", "BackdropFilter", "BackdropFilterNone", "BackdropBlur", "BackdropBlurXs", "BackdropBlurSm", "BackdropBlurMd", "BackdropBlurLg", "BackdropBlurXl", "BackdropBlur2xl", "BackdropBlur3xl", "BackdropBlurNone", "BackdropBrightness", "BackdropContrast", "BackdropHueRotate", "BackdropInvert", "BackdropSaturate", "BackdropSepia"),
 	}},
-	{Title: "Tables", Families: []utilityFamily{
+	{Group: TablesGroup, Families: []utilityFamily{
 		family("border-collapse", "BorderCollapse", "BorderSeparate"),
 		family("border-spacing", "BorderSpacing", "BorderSpacingX", "BorderSpacingY"),
 		family("table-layout", "TableAuto", "TableFixed"),
 		family("caption-side", "CaptionTop", "CaptionBottom"),
 	}},
-	{Title: "Transitions and animation", Families: []utilityFamily{
+	{Group: TransitionsAndAnimationGroup, Families: []utilityFamily{
 		family("transition-property", "Transition", "TransitionAll", "TransitionColors", "TransitionOpacity", "TransitionShadow", "TransitionTransform", "TransitionNone"),
 		family("transition-behavior", "TransitionNormal", "TransitionDiscrete"),
 		family("transition-duration", "Duration", "DurationInitial"),
@@ -187,7 +187,7 @@ var utilityCategories = []utilityCategory{
 		family("transition-delay", "Delay"),
 		family("animation", "AnimateSpin", "AnimatePing", "AnimatePulse", "AnimateBounce", "AnimateNone", "Animate"),
 	}},
-	{Title: "Transforms", Families: []utilityFamily{
+	{Group: TransformsGroup, Families: []utilityFamily{
 		family("backface-visibility", "BackfaceHidden", "BackfaceVisible"),
 		family("perspective", "PerspectiveDramatic", "PerspectiveNear", "PerspectiveNormal", "PerspectiveMidrange", "PerspectiveDistant", "PerspectiveNone", "Perspective"),
 		family("perspective-origin", "PerspectiveOriginCenter", "PerspectiveOriginTop", "PerspectiveOriginTopRight", "PerspectiveOriginRight", "PerspectiveOriginBottomRight", "PerspectiveOriginBottom", "PerspectiveOriginBottomLeft", "PerspectiveOriginLeft", "PerspectiveOriginTopLeft", "PerspectiveOrigin"),
@@ -199,7 +199,7 @@ var utilityCategories = []utilityCategory{
 		family("transform-style", "Transform3d", "TransformFkat"),
 		familyWithForms("translate", "Neg, Full and Px, as NegTranslateX, TranslateXFull, TranslateXPx", "Translate", "TranslateX", "TranslateY", "TranslateZ", "TranslateXY", "TranslateNone"),
 	}},
-	{Title: "Interactivity", Families: []utilityFamily{
+	{Group: InteractivityGroup, Families: []utilityFamily{
 		familyWithForms("accent-color", colourForms, "Accent", "AccentInherit", "AccentCurrent", "AccentTransparent", "AccentBlack", "AccentWhite", "AccentBlackAlpha", "AccentWhiteAlpha"),
 		family("appearance", "AppearanceNone", "AppearanceAuto"),
 		family("customizable select", "AppearanceBaseSelect", "SelectPicker", "SelectPickerIcon", "OptionCheckmark"),
@@ -221,12 +221,12 @@ var utilityCategories = []utilityCategory{
 		family("will-change", "WillChangeAuto", "WillChangeScroll", "WillChangeContents", "WillChangeTransform", "WillChange"),
 		family("anchor positioning", "AnchorName", "PositionAnchor", "PositionArea", "PositionTryFallbacks"),
 	}},
-	{Title: "SVG", Families: []utilityFamily{
+	{Group: VectorGraphicsGroup, Families: []utilityFamily{
 		familyWithForms("fill", colourForms, "Fill", "FillInherit", "FillCurrent", "FillTransparent", "FillBlack", "FillWhite", "FillBlackAlpha", "FillWhiteAlpha"),
 		familyWithForms("stroke", colourForms, "StrokeColor", "StrokeInherit", "StrokeCurrent", "StrokeTransparent", "StrokeBlack", "StrokeWhite", "StrokeBlackAlpha", "StrokeWhiteAlpha"),
 		family("stroke-width", "Stroke"),
 	}},
-	{Title: "Any property", Families: []utilityFamily{
+	{Group: AnyPropertyGroup, Families: []utilityFamily{
 		family("any declaration, written as it is", "CSSProperty"),
 	}},
 }
