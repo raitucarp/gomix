@@ -203,7 +203,7 @@ func (app *Application) resolvePages() (pages []*Page) {
 	for _, p := range app.web.pages {
 		p.flattened = true
 
-		p.applyTitle(app.web.title, app.web.titleTemplate)
+		p.applyTitle(app.web.title, nil, app.web.titleTemplate)
 
 		layouts := []pageComponent{}
 		layouts = append(layouts, app.defaultLayout())

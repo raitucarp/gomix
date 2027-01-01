@@ -33,8 +33,11 @@ const (
 )
 
 type Page struct {
-	path          LocationPath
-	title         string
+	path  LocationPath
+	title string
+	// titlePhrase names the page in each language in place of title; see
+	// PageTitleTranslation.
+	titlePhrase   *i18n.Phrase
 	titleTemplate string
 	component     pageComponent
 	fragment      pageComponent
@@ -171,21 +174,6 @@ func (page *Page) Inherit(path LocationPath, params ...PageParam) *Page {
 
 type Pages []*Page
 
-func (page *Page) applyTitle(defaultTitle string, titleTemplate string) {
-	if page.title == "" {
-		page.title = defaultTitle
-	}
-	page.plainTitle = page.title
-
-	if titleTemplate != "" {
-		t := fasttemplate.New(titleTemplate, "{", "}")
-		page.title = t.ExecuteString(map[string]any{
-			"title": page.title,
-		})
-	}
-	page.titleTemplate = titleTemplate
-}
-
 func (page *Page) Request() *http.Request {
 	return page.request
 }
@@ -210,7 +198,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 	for _, p := range page.children {
 		p.flattened = true
 
-		p.applyTitle(page.title, page.titleTemplate)
+		p.applyTitle(page.title, page.titlePhrase, page.titleTemplate)
 
 		layouts := []pageComponent{}
 		if page.layout != nil && page.component != nil {
@@ -262,18 +250,19 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	}
 	language := i18n.Language(lang)
 	translate(theLayout.Element().GetNode(), language, page.languages, page.addressLanguages)
+	title, plainTitle := page.titlesIn(language)
 
 	head := []element.IsHeadElement{
 		element.Meta().CharSetUTF8(),
 		element.Meta().NameViewport().Content("width=device-width, initial-scale=1.0"),
 		element.Title(
-			fasttemplate.New(page.title, "{", "}").ExecuteString(page.params),
+			fasttemplate.New(title, "{", "}").ExecuteString(page.params),
 		),
 	}
 	if page.description != "" {
 		head = append(head, element.Meta().NameDescription().Content(page.description))
 	}
-	head = append(head, page.searchHead(fasttemplate.New(page.plainTitle, "{", "}").ExecuteString(page.params))...)
+	head = append(head, page.searchHead(fasttemplate.New(plainTitle, "{", "}").ExecuteString(page.params))...)
 	for _, entry := range page.headElements {
 		// Pages share the app's head elements: each renders its own copy.
 		head = append(head, headCopy{entry.Element().Clone()})
@@ -322,19 +311,6 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	layout := components.Component(document)
 
 	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))
-}
-
-func PageTitle(title string) AppParam {
-	return func(app *Application) (scope Scope, fn func(params ...any)) {
-		return PageScope, func(params ...any) {
-			if len(params) > 0 {
-				if page, ok := params[0].(*Page); ok {
-					page.title = title
-				}
-			}
-
-		}
-	}
 }
 
 func StaticGenerationPath(paths ...string) AppParam {

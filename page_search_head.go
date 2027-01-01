@@ -73,13 +73,17 @@ func (page *Page) previewHead(title string, address string) []element.IsHeadElem
 	if picture := page.socialImage; picture != nil {
 		card = "summary_large_image"
 		image := absoluteAddress(page.siteAddress, picture.address)
+		description := picture.description
+		if picture.showsTitle {
+			description = title
+		}
 		head = append(head,
 			element.Meta().PropertyImage().Content(image),
 			element.Meta().PropertyImageWidth().Content(strconv.Itoa(picture.width)),
 			element.Meta().PropertyImageHeight().Content(strconv.Itoa(picture.height)),
-			element.Meta().PropertyImageAlt().Content(picture.description),
+			element.Meta().PropertyImageAlt().Content(description),
 			element.Meta().NameTwitterImage().Content(image),
-			element.Meta().NameTwitterImageAlt().Content(picture.description),
+			element.Meta().NameTwitterImageAlt().Content(description),
 		)
 	}
 	return append(head, element.Meta().NameTwitterCard().Content(card))
