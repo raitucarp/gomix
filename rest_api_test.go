@@ -242,18 +242,19 @@ func TestStandardPatterns(t *testing.T) {
 		"/books/":             "/books/{$}",
 		"/files/{path:.+}":    "/files/{path...}",
 		"/shelves/{shelf}/x/": "/shelves/{shelf}/x/{$}",
+		"/books/{id:[0-9]+}":  "/books/{id}",
 	}
 	for pattern, want := range cases {
-		if got := standardPattern(pattern); got != want {
+		if got, _ := standardPattern(pattern); got != want {
 			t.Errorf("%s: %s, want %s", pattern, got, want)
 		}
 	}
 	defer func() {
 		if recover() == nil {
-			t.Error("a variable with a pattern of its own was taken")
+			t.Error("a variable that takes the rest of the path was taken before the end")
 		}
 	}()
-	standardPattern("/books/{id:[0-9]+}")
+	standardPattern("/files/{path:.+}/raw")
 }
 
 // countingServer is a Server that counts what it routes, in place of the

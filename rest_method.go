@@ -16,3 +16,7 @@ const (
 	MethodConnect Method = "CONNECT"
 	MethodTrace   Method = "TRACE"
 )
+
+// MethodAny routes every method to one handler, as pages and fragments
+// are routed: a page answers the form posted to it.
+const MethodAny Method = ""
