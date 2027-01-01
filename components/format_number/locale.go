@@ -23,6 +23,10 @@ const (
 // for the whole language.
 var knownLocales = []Locale{English, BritishEnglish, German, French, Spanish, BrazilianPortuguese, Japanese, Indonesian}
 
+// Served is the locale the server formats locale in: the same tag, else
+// the first locale declared here of its language, else English.
+func (locale Locale) Served() Locale { return resolve(locale) }
+
 // resolve returns the known locale that formats locale: the same tag,
 // else the first known locale of its language, else English.
 func resolve(locale Locale) Locale {
