@@ -32,6 +32,10 @@ type Application struct {
 	rest restAPI
 	// server carries the app's requests; see ServeWith.
 	server Server
+	// group is what the group being declared gives its routes, and
+	// declaring the scopes of the routes it takes; see OperationGroup.
+	group     routeGroup
+	declaring []Scope
 
 	enableLogger bool
 }

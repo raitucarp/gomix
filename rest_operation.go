@@ -113,11 +113,7 @@ func operationHandler[Address, Body, Answer any](api *restAPI, route *Route[Addr
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		address, err := route.Address(heldRequest{request})
 		if err != nil {
-			if failure, found := errors.AsType[*addressValueError](err); found && failure.inPath {
-				NotFound("Nothing is at this address.").Because(err).write(writer)
-				return
-			}
-			BadRequest(err.Error()).Because(err).write(writer)
+			addressProblem(err).write(writer)
 			return
 		}
 		body, problem := readBody[Body](writer, request, api.bodyFormats())
@@ -136,4 +132,14 @@ func operationHandler[Address, Body, Answer any](api *restAPI, route *Route[Addr
 		}
 		response.write(writer, request, api.bodyFormats())
 	})
+}
+
+// addressProblem is the problem with an address that does not fit its
+// route: not found when a path variable does not fit, a bad request when a
+// query parameter does not.
+func addressProblem(err error) *Problem {
+	if failure, found := errors.AsType[*addressValueError](err); found && failure.inPath {
+		return NotFound("Nothing is at this address.").Because(err)
+	}
+	return BadRequest(err.Error()).Because(err)
 }
