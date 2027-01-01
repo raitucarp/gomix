@@ -4104,24 +4104,18 @@ var (
 	CodeFile                                   = site.CodeFile
 	CodeListing                                = site.CodeListing
 	Content                                    = site.Content
-	DataTable                                  = site.DataTable
 	Example                                    = site.Example
 	ExternalLink                               = site.ExternalLink
 	Gallery                                    = site.Gallery
-	GalleryCard                                = site.GalleryCard
-	Headline                                   = site.Headline
 	InlineCode                                 = site.InlineCode
 	LazyStylesheet                             = site.LazyStylesheet
-	Lead                                       = site.Lead
 	Note                                       = site.Note
 	Pages                                      = site.Pages
-	Paragraph                                  = site.Paragraph
 	Register                                   = site.Register
 	RegisterSubpage                            = site.RegisterSubpage
 	RegisterWebParameters                      = site.RegisterWebParameters
 	SourceExcerpt                              = site.SourceExcerpt
 	SourceFile                                 = site.SourceFile
-	Subheading                                 = site.Subheading
 	LuAnchor                                   = lu.LuAnchor
 	LuBell                                     = lu.LuBell
 	LuChevronDown                              = lu.LuChevronDown
@@ -4241,6 +4235,30 @@ func StateTransitionAlways[Status comparable](p0 Status) state.MachineTransition
 
 func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsComponent) *components.EachComponent[Item] {
 	return components.Each[Item](p0, p1)
+}
+
+func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
+	return site.DataTable[Said](p0, p1...)
+}
+
+func GalleryCard[Said site.Words](p0 Said, p1 Said, p2 site.LocationPath, p3 site.IsComponent, p4 site.MotionBlend) site.IsComponent {
+	return site.GalleryCard[Said](p0, p1, p2, p3, p4)
+}
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
 }
 
 func CssP[Step styles.SpacingStep](p0 Step) styles.ApplyProp {

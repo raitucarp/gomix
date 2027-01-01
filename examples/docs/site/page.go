@@ -17,7 +17,7 @@ type DocumentationPage struct {
 	Summary    string
 	// Group gathers pages under a heading in the section's navigation,
 	// such as a component's category; pages without one come first.
-	Group string
+	Group *PageGroup
 	// Icon draws the page beside its title in the sidebar; a page without
 	// one shows its title alone.
 	Icon    func() IsComponent

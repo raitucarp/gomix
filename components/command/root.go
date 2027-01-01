@@ -6,6 +6,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"strconv"
 )
 
@@ -97,6 +98,28 @@ func (palette *RootComponent) Placeholder(text string) *RootComponent {
 // not set.
 func (palette *RootComponent) Label(text string) *RootComponent {
 	palette.input.Aria("label", text)
+	return palette
+}
+
+// PlaceholderTranslation is shown in the empty input, said in the page's
+// language.
+func (palette *RootComponent) PlaceholderTranslation(phrase i18n.Phrase) *RootComponent {
+	palette.input.AttributeTranslation("placeholder", phrase)
+	return palette
+}
+
+// LabelTranslation names the input for assistive technology, said in the
+// page's language.
+func (palette *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	palette.input.AriaTranslation("label", phrase)
+	return palette
+}
+
+// EmptyTranslation sets the message shown when no command matches the
+// typed text, said in the page's language.
+func (palette *RootComponent) EmptyTranslation(phrase i18n.Phrase) *RootComponent {
+	removeChildren(palette.empty)
+	palette.empty.Children(element.Translation(phrase))
 	return palette
 }
 

@@ -119,3 +119,10 @@ func TestWrapLinesReachesTheLines(t *testing.T) {
 func TestCopyStatusIsVisuallyHiddenWithValidCSS(t *testing.T) {
 	checkRecipeCSS(t, ".gomix-code-block__copy-status{", "overflow:hidden")
 }
+
+// Code reads left to right on a page written right to left too.
+func TestCodeReadsLeftToRight(t *testing.T) {
+	if html := Root(program).LanguageGo().Element().Render(); !strings.Contains(html, `<pre dir="ltr"`) {
+		t.Errorf("the code does not read left to right:\n%s", html)
+	}
+}

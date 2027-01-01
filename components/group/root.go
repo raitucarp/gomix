@@ -5,6 +5,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // RootComponent is a group.
@@ -70,6 +71,13 @@ func (group *RootComponent) Orientation(orientation behavior.Orientation) *RootC
 // Label names the group for assistive technology, as in "Text alignment".
 func (group *RootComponent) Label(label string) *RootComponent {
 	group.element.Aria("label", label)
+	return group
+}
+
+// LabelTranslation names the group for assistive technology, said in the
+// page's language.
+func (group *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	group.element.AriaTranslation("label", phrase)
 	return group
 }
 

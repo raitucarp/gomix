@@ -22,8 +22,9 @@
 //
 // Going from one component to another swaps the inner outlet alone; going
 // to another section, whose inner outlet has another name, swaps the outer
-// one. A page with no outlet in common, a failed request or a page that
-// runs other scripts loads the ordinary way.
+// one. A page with no outlet in common, a failed request, a page in
+// another language or a page that runs other scripts loads the ordinary
+// way.
 //
 // Links are fetched as the reader shows the intent to follow them, so the
 // page is often there before the click; Preload changes when, for a link

@@ -1,8 +1,5 @@
 package designsystem
 
-// pageGroup is the sidebar group of these pages, in the Styles section.
-const pageGroup = "Design system"
-
 func init() {
 	for index, page := range []DocumentationPage{
 		{Slug: "design-system", Title: "Design system", Summary: "Describe a whole design system in Go: colour scales, type, roles, modes and component looks, applied to an app or one element.", Content: overviewPage},
@@ -13,7 +10,7 @@ func init() {
 		{Slug: "design-tokens", Title: "Design tokens", Summary: "Write a design system as W3C design tokens for Penpot or Figma, and read their token files back into Go.", Content: designTokensPage},
 	} {
 		page.Section = Styles
-		page.Group = pageGroup
+		page.Group = DesignSystemGroup
 		page.Order = 6 + index
 		Register(page)
 	}

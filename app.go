@@ -225,6 +225,10 @@ func (app *Application) resolvePages() (pages []*Page) {
 	for _, p := range pages {
 		app.describeForSearch(p)
 	}
+	app.web.addressLanguages = siteAddressLanguages(pages, app.web.fragments, app.siteLanguages())
+	for _, p := range pages {
+		p.addressLanguages = app.web.addressLanguages
+	}
 	return
 }
 
@@ -251,7 +255,7 @@ func (app *Application) getMuxRouter() *mux.Router {
 		case pageNotFound:
 			r.NotFoundHandler = http.HandlerFunc(page.handler)
 		case pageNormal:
-			for _, language := range languages {
+			for _, language := range page.SpokenLanguages() {
 				r.HandleFunc(languagePath(language, languages, string(page.path)), page.handler)
 			}
 		}
@@ -266,7 +270,8 @@ func (app *Application) getMuxRouter() *mux.Router {
 			fragment.theme = app.web.theme
 		}
 		fragment.languages = languages
-		for _, language := range languages {
+		fragment.addressLanguages = app.web.addressLanguages
+		for _, language := range spokenLanguages(fragment.spoken, languages) {
 			r.HandleFunc(languagePath(language, languages, string(fragment.path)), fragment.handler)
 		}
 	}
@@ -303,7 +308,7 @@ func (app *Application) generateSSG() {
 				pathsToGenerate = page.staticGenerationPaths
 			}
 
-			for _, pathStr := range app.everyLanguage(pathsToGenerate) {
+			for _, pathStr := range app.pageAddresses(page, pathsToGenerate) {
 				req := httptest.NewRequest("GET", pathStr, nil)
 				w := httptest.NewRecorder()
 

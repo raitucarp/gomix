@@ -6,6 +6,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -175,6 +176,13 @@ func (menu *RootComponent) ID(id string) *RootComponent {
 // "Main" by default.
 func (menu *RootComponent) Label(label string) *RootComponent {
 	menu.element.Aria("label", label)
+	return menu
+}
+
+// LabelTranslation names the menu for assistive technology, said in the
+// page's language.
+func (menu *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	menu.element.AriaTranslation("label", phrase)
 	return menu
 }
 

@@ -162,3 +162,10 @@ func TestCodeEmphasizesTheFirstTokenOfAWord(t *testing.T) {
 		t.Errorf("part of a longer token was emphasized in %s", rendered)
 	}
 }
+
+// A block of code reads left to right on a page written right to left too.
+func TestCodeReadsLeftToRight(t *testing.T) {
+	if html := Code("a := 1").Element().Render(); !strings.Contains(html, `dir="ltr"`) {
+		t.Errorf("the code does not read left to right:\n%s", html)
+	}
+}

@@ -62,7 +62,7 @@ func languageModelSections(listed []DocumentationPage) []LanguageModelSection {
 			links = append(links, link)
 		}
 		if len(links) > 0 {
-			found = append(found, LanguageModelSection{Title: section.Title, Links: links})
+			found = append(found, LanguageModelSection{Title: section.Title.String(), Links: links})
 		}
 	}
 	return found
@@ -142,7 +142,7 @@ func siteDescription() AppParam {
 func pageBreadcrumbs(page DocumentationPage) SchemaBreadcrumbList {
 	steps := []SchemaListItem{
 		SchemaStep("Home", siteAddress+"/"),
-		SchemaStep(page.Section.Title, siteAddress+string(page.Section.Path)),
+		SchemaStep(page.Section.Title.String(), siteAddress+string(page.Section.Path)),
 	}
 	if page.Path() != page.Section.Path {
 		steps = append(steps, SchemaStep(page.Title, ""))

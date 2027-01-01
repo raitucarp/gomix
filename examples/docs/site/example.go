@@ -14,11 +14,11 @@ import (
 func Example(title string, render func() IsComponent) *HtmlElement {
 	source := sourceOf(render)
 	return Section(
-		H3(Text(title)).Element().Style(exampleTitleStyle...),
+		written(H3(Text(title)).Element().Style(exampleTitleStyle...), title),
 		Tabs(
 			TabsList(
-				TabsTrigger("preview", Icon(LuEye()).SizeSm(), Text("Preview")),
-				TabsTrigger("code", Icon(LuCode()).SizeSm(), Text("Code")),
+				TabsTrigger("preview", Icon(LuEye()).SizeSm(), Translation(SiteMessages.Preview())),
+				TabsTrigger("code", Icon(LuCode()).SizeSm(), Translation(SiteMessages.Code())),
 			),
 			TabsContent("preview", Div(
 				Div(render().Element()).Element().Style(exampleScrollerStyle...),

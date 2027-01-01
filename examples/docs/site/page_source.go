@@ -15,18 +15,18 @@ func pageSource(sourceFile string) IsComponent {
 	if _, found := pageSourceFiles[sourceFile]; !found {
 		return Span()
 	}
-	loading := P(Text("Loading the code…")).Element().Style(pageSourceLoadingStyle...)
+	loading := P(Translation(SiteMessages.LoadingTheCode())).Element().Style(pageSourceLoadingStyle...)
 	Htmx(loading).Get(codeAddress(sourceFile)).TriggerWith(HtmxOn(HtmxIntersect).Once()).SwapOuterHTML()
-	trigger := DrawerTrigger(Icon(LuCodeXml()), Span(Text("Code")).Element().Style(pageSourceLabelStyle...))
-	trigger.Element().Aria("label", "Show the Go code of this page")
+	trigger := DrawerTrigger(Icon(LuCodeXml()), Span(Translation(SiteMessages.Code())).Element().Style(pageSourceLabelStyle...))
+	trigger.Element().AriaTranslation("label", SiteMessages.ShowThePageCode())
 	trigger.Element().Style(pageSourceTriggerStyle...)
 	return Drawer("page-source",
 		trigger,
 		DrawerBackdrop(),
 		DrawerContent(
 			DrawerHeader(
-				DrawerTitle(Text("The Go code of this page")),
-				DrawerDescription(Text("Every page of this site is written with gomix. These are the files that make this one: "+sourceFile+" and what it uses.")),
+				DrawerTitle(Translation(SiteMessages.ThePageCode())),
+				DrawerDescription(Translation(SiteMessages.ThePageFiles(sourceFile))),
 			),
 			DrawerBody(loading),
 			DrawerCloseTrigger(),
@@ -61,7 +61,7 @@ func pageCode(sourceFile string) IsComponent {
 // list and each page's code.
 func pageFragments(pages []DocumentationPage) []AppParam {
 	fragments := []AppParam{
-		FragmentAt(searchListAddress, FragmentComponent(func(*Fragment) IsComponent { return searchList(pages) })),
+		FragmentAt(searchListAddress, FragmentLanguages(LanguageEnglish), FragmentComponent(func(*Fragment) IsComponent { return searchList(pages) })),
 	}
 	sourceFiles := make([]string, 0, len(pageSourceFiles))
 	for sourceFile := range pageSourceFiles {
@@ -69,7 +69,7 @@ func pageFragments(pages []DocumentationPage) []AppParam {
 	}
 	slices.Sort(sourceFiles)
 	for _, sourceFile := range sourceFiles {
-		fragments = append(fragments, FragmentAt(FragmentPath(codeAddress(sourceFile)), FragmentComponent(func(*Fragment) IsComponent { return pageCode(sourceFile) })))
+		fragments = append(fragments, FragmentAt(FragmentPath(codeAddress(sourceFile)), FragmentLanguages(LanguageEnglish), FragmentComponent(func(*Fragment) IsComponent { return pageCode(sourceFile) })))
 	}
 	return fragments
 }

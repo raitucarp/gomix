@@ -5,7 +5,7 @@ package site
 type sectionGroup struct {
 	// Name tells the group apart in the page, whatever its title reads.
 	Name     string
-	Title    string
+	Title    LanguagePhrase
 	Sections []SiteSection
 }
 
@@ -13,9 +13,9 @@ type sectionGroup struct {
 // and what to look up. Together they hold every section once, in
 // navigation order.
 var (
-	learnGroup       = sectionGroup{Name: "learn", Title: "Learn", Sections: []SiteSection{GettingStarted, Guides, Tutorials}}
-	buildGroup       = sectionGroup{Name: "build", Title: "Build", Sections: []SiteSection{Elements, Styles, Components, Templates, Icons, Addons}}
-	lookUpGroup      = sectionGroup{Name: "reference", Title: "Reference", Sections: []SiteSection{Reference}}
+	learnGroup       = sectionGroup{Name: "learn", Title: SiteMessages.Learn(), Sections: []SiteSection{GettingStarted, Guides, Tutorials}}
+	buildGroup       = sectionGroup{Name: "build", Title: SiteMessages.Build(), Sections: []SiteSection{Elements, Styles, Components, Templates, Icons, Addons}}
+	lookUpGroup      = sectionGroup{Name: "reference", Title: SiteMessages.ReferenceTitle(), Sections: []SiteSection{Reference}}
 	navigationGroups = []sectionGroup{learnGroup, buildGroup, lookUpGroup}
 )
 

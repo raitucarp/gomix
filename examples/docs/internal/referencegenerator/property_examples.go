@@ -15,7 +15,7 @@ import (
 // utilityFamilyEntry is one CSS property of the Styles section, as
 // utility/styling_reference.go lists it.
 type utilityFamilyEntry struct {
-	category  string
+	category  string // the name of its category's page group, such as LayoutGroup
 	property  string
 	utilities []string
 	colours   bool // the family also comes in one utility per colour scale
@@ -57,8 +57,10 @@ func loadPropertyFamilies(site string) ([]utilityFamilyEntry, error) {
 			}
 			key, _ := pair.Key.(*ast.Ident)
 			switch {
-			case key != nil && key.Name == "Title":
-				title = stringLiteral(pair.Value)
+			case key != nil && key.Name == "Group":
+				if group, isGroup := pair.Value.(*ast.Ident); isGroup {
+					title = group.Name
+				}
 			case key != nil && key.Name == "Families":
 				if list, isList := pair.Value.(*ast.CompositeLit); isList {
 					for _, item := range list.Elts {
@@ -356,10 +358,11 @@ var propertyKinds = map[string]string{
 	"any declaration, written as it is": "box",
 }
 
-// categoryKinds are the kinds of the families propertyKinds leaves out.
+// categoryKinds are the kinds of the families propertyKinds leaves out,
+// by the page group of their category.
 var categoryKinds = map[string]string{
-	"Layout": "none", "Flexbox and grid": "flex", "Typography": "text", "Backgrounds": "box", "Borders": "box", "Effects": "box",
-	"Filters": "box", "Tables": "none", "Transitions and animation": "box", "Transforms": "box", "Interactivity": "none", "SVG": "svg",
+	"LayoutGroup": "none", "FlexboxAndGridGroup": "flex", "TypographyGroup": "text", "BackgroundsGroup": "box", "BordersGroup": "box", "EffectsGroup": "box",
+	"FiltersGroup": "box", "TablesGroup": "none", "TransitionsAndAnimationGroup": "box", "TransformsGroup": "box", "InteractivityGroup": "none", "VectorGraphicsGroup": "svg",
 }
 
 // kindTemplates write an example of each kind around %s, the utilities it

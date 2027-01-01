@@ -5,7 +5,192 @@ package menu
 import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
 	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/i18n"
 )
+
+// HrefLangArabic is HrefLang(i18n.Arabic).
+func (component *ItemComponent) HrefLangArabic() *ItemComponent {
+	return component.HrefLang(i18n.Arabic)
+}
+
+// HrefLangBengali is HrefLang(i18n.Bengali).
+func (component *ItemComponent) HrefLangBengali() *ItemComponent {
+	return component.HrefLang(i18n.Bengali)
+}
+
+// HrefLangChineseSimplified is HrefLang(i18n.ChineseSimplified).
+func (component *ItemComponent) HrefLangChineseSimplified() *ItemComponent {
+	return component.HrefLang(i18n.ChineseSimplified)
+}
+
+// HrefLangChineseTraditional is HrefLang(i18n.ChineseTraditional).
+func (component *ItemComponent) HrefLangChineseTraditional() *ItemComponent {
+	return component.HrefLang(i18n.ChineseTraditional)
+}
+
+// HrefLangCzech is HrefLang(i18n.Czech).
+func (component *ItemComponent) HrefLangCzech() *ItemComponent { return component.HrefLang(i18n.Czech) }
+
+// HrefLangDanish is HrefLang(i18n.Danish).
+func (component *ItemComponent) HrefLangDanish() *ItemComponent {
+	return component.HrefLang(i18n.Danish)
+}
+
+// HrefLangDutch is HrefLang(i18n.Dutch).
+func (component *ItemComponent) HrefLangDutch() *ItemComponent { return component.HrefLang(i18n.Dutch) }
+
+// HrefLangEnglish is HrefLang(i18n.English).
+func (component *ItemComponent) HrefLangEnglish() *ItemComponent {
+	return component.HrefLang(i18n.English)
+}
+
+// HrefLangFilipino is HrefLang(i18n.Filipino).
+func (component *ItemComponent) HrefLangFilipino() *ItemComponent {
+	return component.HrefLang(i18n.Filipino)
+}
+
+// HrefLangFinnish is HrefLang(i18n.Finnish).
+func (component *ItemComponent) HrefLangFinnish() *ItemComponent {
+	return component.HrefLang(i18n.Finnish)
+}
+
+// HrefLangFrench is HrefLang(i18n.French).
+func (component *ItemComponent) HrefLangFrench() *ItemComponent {
+	return component.HrefLang(i18n.French)
+}
+
+// HrefLangGerman is HrefLang(i18n.German).
+func (component *ItemComponent) HrefLangGerman() *ItemComponent {
+	return component.HrefLang(i18n.German)
+}
+
+// HrefLangGreek is HrefLang(i18n.Greek).
+func (component *ItemComponent) HrefLangGreek() *ItemComponent { return component.HrefLang(i18n.Greek) }
+
+// HrefLangHebrew is HrefLang(i18n.Hebrew).
+func (component *ItemComponent) HrefLangHebrew() *ItemComponent {
+	return component.HrefLang(i18n.Hebrew)
+}
+
+// HrefLangHindi is HrefLang(i18n.Hindi).
+func (component *ItemComponent) HrefLangHindi() *ItemComponent { return component.HrefLang(i18n.Hindi) }
+
+// HrefLangHungarian is HrefLang(i18n.Hungarian).
+func (component *ItemComponent) HrefLangHungarian() *ItemComponent {
+	return component.HrefLang(i18n.Hungarian)
+}
+
+// HrefLangIndonesian is HrefLang(i18n.Indonesian).
+func (component *ItemComponent) HrefLangIndonesian() *ItemComponent {
+	return component.HrefLang(i18n.Indonesian)
+}
+
+// HrefLangItalian is HrefLang(i18n.Italian).
+func (component *ItemComponent) HrefLangItalian() *ItemComponent {
+	return component.HrefLang(i18n.Italian)
+}
+
+// HrefLangJapanese is HrefLang(i18n.Japanese).
+func (component *ItemComponent) HrefLangJapanese() *ItemComponent {
+	return component.HrefLang(i18n.Japanese)
+}
+
+// HrefLangJavanese is HrefLang(i18n.Javanese).
+func (component *ItemComponent) HrefLangJavanese() *ItemComponent {
+	return component.HrefLang(i18n.Javanese)
+}
+
+// HrefLangKorean is HrefLang(i18n.Korean).
+func (component *ItemComponent) HrefLangKorean() *ItemComponent {
+	return component.HrefLang(i18n.Korean)
+}
+
+// HrefLangMalay is HrefLang(i18n.Malay).
+func (component *ItemComponent) HrefLangMalay() *ItemComponent { return component.HrefLang(i18n.Malay) }
+
+// HrefLangMarathi is HrefLang(i18n.Marathi).
+func (component *ItemComponent) HrefLangMarathi() *ItemComponent {
+	return component.HrefLang(i18n.Marathi)
+}
+
+// HrefLangNorwegian is HrefLang(i18n.Norwegian).
+func (component *ItemComponent) HrefLangNorwegian() *ItemComponent {
+	return component.HrefLang(i18n.Norwegian)
+}
+
+// HrefLangPersian is HrefLang(i18n.Persian).
+func (component *ItemComponent) HrefLangPersian() *ItemComponent {
+	return component.HrefLang(i18n.Persian)
+}
+
+// HrefLangPolish is HrefLang(i18n.Polish).
+func (component *ItemComponent) HrefLangPolish() *ItemComponent {
+	return component.HrefLang(i18n.Polish)
+}
+
+// HrefLangPortugueseBrazil is HrefLang(i18n.PortugueseBrazil).
+func (component *ItemComponent) HrefLangPortugueseBrazil() *ItemComponent {
+	return component.HrefLang(i18n.PortugueseBrazil)
+}
+
+// HrefLangPortuguesePortugal is HrefLang(i18n.PortuguesePortugal).
+func (component *ItemComponent) HrefLangPortuguesePortugal() *ItemComponent {
+	return component.HrefLang(i18n.PortuguesePortugal)
+}
+
+// HrefLangRomanian is HrefLang(i18n.Romanian).
+func (component *ItemComponent) HrefLangRomanian() *ItemComponent {
+	return component.HrefLang(i18n.Romanian)
+}
+
+// HrefLangRussian is HrefLang(i18n.Russian).
+func (component *ItemComponent) HrefLangRussian() *ItemComponent {
+	return component.HrefLang(i18n.Russian)
+}
+
+// HrefLangSpanish is HrefLang(i18n.Spanish).
+func (component *ItemComponent) HrefLangSpanish() *ItemComponent {
+	return component.HrefLang(i18n.Spanish)
+}
+
+// HrefLangSwahili is HrefLang(i18n.Swahili).
+func (component *ItemComponent) HrefLangSwahili() *ItemComponent {
+	return component.HrefLang(i18n.Swahili)
+}
+
+// HrefLangSwedish is HrefLang(i18n.Swedish).
+func (component *ItemComponent) HrefLangSwedish() *ItemComponent {
+	return component.HrefLang(i18n.Swedish)
+}
+
+// HrefLangTamil is HrefLang(i18n.Tamil).
+func (component *ItemComponent) HrefLangTamil() *ItemComponent { return component.HrefLang(i18n.Tamil) }
+
+// HrefLangTelugu is HrefLang(i18n.Telugu).
+func (component *ItemComponent) HrefLangTelugu() *ItemComponent {
+	return component.HrefLang(i18n.Telugu)
+}
+
+// HrefLangThai is HrefLang(i18n.Thai).
+func (component *ItemComponent) HrefLangThai() *ItemComponent { return component.HrefLang(i18n.Thai) }
+
+// HrefLangTurkish is HrefLang(i18n.Turkish).
+func (component *ItemComponent) HrefLangTurkish() *ItemComponent {
+	return component.HrefLang(i18n.Turkish)
+}
+
+// HrefLangUkrainian is HrefLang(i18n.Ukrainian).
+func (component *ItemComponent) HrefLangUkrainian() *ItemComponent {
+	return component.HrefLang(i18n.Ukrainian)
+}
+
+// HrefLangUrdu is HrefLang(i18n.Urdu).
+func (component *ItemComponent) HrefLangUrdu() *ItemComponent { return component.HrefLang(i18n.Urdu) }
+
+// HrefLangVietnamese is HrefLang(i18n.Vietnamese).
+func (component *ItemComponent) HrefLangVietnamese() *ItemComponent {
+	return component.HrefLang(i18n.Vietnamese)
+}
 
 // PaletteBlue is Palette(ui.PaletteBlue).
 func (component *RootComponent) PaletteBlue() *RootComponent {

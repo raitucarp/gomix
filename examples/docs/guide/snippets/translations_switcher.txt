@@ -1,0 +1,9 @@
+func languages(page *Page) IsComponent {
+	var items []IsComponent
+	for _, language := range page.SpokenLanguages() {
+		code := LanguageCode(language)
+		items = append(items, MenuItem(string(language), Span(Text(language.Name())).Element().Lang(code)).
+			Href(page.AddressIn(language)).HrefLang(language))
+	}
+	return Menu("languages", MenuTrigger(Icon(LuLanguages())), MenuContent(items...))
+}

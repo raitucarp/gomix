@@ -7,7 +7,7 @@ package site
 func notFoundSearch(search *CommandModalComponent) IsComponent {
 	trigger := CommandModalTrigger(search,
 		Icon(LuSearch()),
-		Span(Text("Search the documentation")).Element().Style(notFoundSearchLabelStyle...),
+		Span(Translation(SiteMessages.SearchTheDocumentation())).Element().Style(notFoundSearchLabelStyle...),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))).SizeSm().Element().Style(notFoundSearchKeysStyle...),
 	).Element()
 	trigger.AddAttributeBool("autofocus")

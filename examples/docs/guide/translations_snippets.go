@@ -15,6 +15,10 @@ var (
 	translationsUseSnippet string
 	//go:embed snippets/translations_site.txt
 	translationsSiteSnippet string
+	//go:embed snippets/translations_some_languages.txt
+	translationsSomeLanguagesSnippet string
+	//go:embed snippets/translations_switcher.txt
+	translationsSwitcherSnippet string
 	//go:embed snippets/translations_head.txt
 	translationsHeadSnippet string
 	//go:embed snippets/translations_test.txt

@@ -5,6 +5,7 @@ import (
 	"github.com/raitucarp/gomix/components/button"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // RootComponent is an icon button.
@@ -25,6 +26,13 @@ func Root(label string, icon components.IsComponent) *RootComponent {
 // Label renames the button for assistive technology.
 func (icon *RootComponent) Label(label string) *RootComponent {
 	icon.button.Element().Aria("label", label)
+	return icon
+}
+
+// LabelTranslation names the button for assistive technology, said in the
+// page's language.
+func (icon *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	icon.button.Element().AriaTranslation("label", phrase)
 	return icon
 }
 

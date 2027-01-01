@@ -23,6 +23,7 @@ type (
 	HtmlElement       = element.HtmlElement
 	IsElement         = element.IsElement
 	DocumentationPage = site.DocumentationPage
+	PageGroup         = site.PageGroup
 	SiteSection       = site.SiteSection
 	ApplyProp         = styles.ApplyProp
 )
@@ -65,15 +66,15 @@ var (
 	Title             = element.Title
 	Ul                = element.Ul
 	Addons            = site.Addons
+	AddonsGroup       = site.AddonsGroup
 	Components        = site.Components
+	ComponentsGroup   = site.ComponentsGroup
 	Content           = site.Content
-	Headline          = site.Headline
-	Lead              = site.Lead
+	CorePackagesGroup = site.CorePackagesGroup
 	PackageIcon       = site.PackageIcon
 	Pages             = site.Pages
 	Reference         = site.Reference
 	Register          = site.Register
-	Subheading        = site.Subheading
 	LuBookOpen        = lu.LuBookOpen
 	LuCornerDownRight = lu.LuCornerDownRight
 	LuGithub          = lu.LuGithub
@@ -141,6 +142,18 @@ var (
 	WhitespacePreWrap = styles.WhitespacePreWrap
 	WrapBreakWord     = styles.WrapBreakWord
 )
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}
 
 func CssP[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.P[Step](p0)

@@ -8,11 +8,11 @@ func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 		Div(
 			P(
 				Span(Icon(sectionIcon(current.Section)).SizeSm()).Element().Style(sidebarTitleIconStyle...),
-				Text(current.Section.Title),
+				Translation(current.Section.Title),
 			).Element().Style(sidebarTitleStyle...),
 			sectionPages(pages, current.Section, current.Path()),
 		).Element().Style(sidebarScrollStyle...),
-	).Element().Aria("label", current.Section.Title).Element().Style(sidebarStyle...)
+	).Element().AriaTranslation("label", current.Section.Title).Style(sidebarStyle...)
 }
 
 // sectionPages lists a section's pages, those without a group first and
@@ -20,15 +20,15 @@ func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 // currentPath.
 func sectionPages(pages []DocumentationPage, section SiteSection, currentPath LocationPath) IsComponent {
 	list := Div().Element().Style(sectionPagesStyle...)
-	var groups []string
-	byGroup := map[string][]DocumentationPage{}
+	var groups []*PageGroup
+	byGroup := map[*PageGroup][]DocumentationPage{}
 	for _, page := range pagesIn(pages, section) {
-		if _, seen := byGroup[page.Group]; !seen && page.Group != "" {
+		if _, seen := byGroup[page.Group]; !seen && page.Group != nil {
 			groups = append(groups, page.Group)
 		}
 		byGroup[page.Group] = append(byGroup[page.Group], page)
 	}
-	if ungrouped := byGroup[""]; len(ungrouped) > 0 {
+	if ungrouped := byGroup[nil]; len(ungrouped) > 0 {
 		list.Children(pageLinks(ungrouped, currentPath))
 	}
 	for _, group := range groups {

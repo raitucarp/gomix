@@ -9,7 +9,7 @@ package site
 func notFoundGuesses() IsComponent {
 	guesses := Div(
 		Div(
-			P(Text("Did you mean")).Element().Style(notFoundGuessesTitleStyle...),
+			P(Translation(SiteMessages.DidYouMean())).Element().Style(notFoundGuessesTitleStyle...),
 			Ul().Element().Style(notFoundGuessListStyle...),
 			Template(Li(A(
 				Span().Element().Style(notFoundGuessTitleStyle...),

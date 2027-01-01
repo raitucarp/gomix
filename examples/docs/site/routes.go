@@ -1,5 +1,7 @@
 package site
 
+import "slices"
+
 // siteSummary describes the site to pages that do not describe
 // themselves, and to search engines.
 const siteSummary = "gomix is a Go framework for the web: typed HTML, utility styles, themes and components, rendered on the server or as a static site."
@@ -10,6 +12,7 @@ const siteSummary = "gomix is a Go framework for the web: typed HTML, utility st
 func Routes() []AppParam {
 	pages := Pages()
 	routes := []AppParam{
+		SiteLanguages(siteLanguages...),
 		Theme(siteTheme),
 		typefaces(),
 		publicFiles(),
@@ -37,7 +40,10 @@ func Routes() []AppParam {
 	for _, documentationPage := range append(listed, subpages...) {
 		parameters := []AppParam{
 			PageTitle(documentationPage.Title),
-			PageComponent(func(*Page) IsComponent { return framed(pages, documentationPage) }),
+			PageComponent(func(page *Page) IsComponent { return framed(page, pages, documentationPage) }),
+		}
+		if slices.Contains(untranslatedSections, documentationPage.Section) {
+			parameters = append(parameters, PageLanguages(LanguageEnglish))
 		}
 		if documentationPage.Summary != "" {
 			parameters = append(parameters, PageDescription(documentationPage.Summary))

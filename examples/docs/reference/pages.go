@@ -44,12 +44,12 @@ func shortTitle(slug string) string {
 // packageGroup files a package under its part of the module in the
 // sidebar: the addons, the components, or the core packages everything
 // else is built on.
-func packageGroup(slug string) string {
+func packageGroup(slug string) *PageGroup {
 	switch {
 	case strings.HasPrefix(slug, "addons/"):
-		return "Addons"
+		return AddonsGroup
 	case slug == "components" || strings.HasPrefix(slug, "components/"):
-		return "Components"
+		return ComponentsGroup
 	}
-	return "Core packages"
+	return CorePackagesGroup
 }

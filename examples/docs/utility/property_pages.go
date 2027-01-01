@@ -8,9 +8,9 @@ func init() {
 		for _, family := range category.Families {
 			// Any property stands with the pages about styling as a whole,
 			// rather than alone in a group.
-			group, at := category.Title, order
-			if category.Title == "Any property" {
-				group, at = "", 5
+			group, at := category.Group, order
+			if category.Group == AnyPropertyGroup {
+				group, at = nil, 5
 			}
 			Register(DocumentationPage{
 				Section:    Styles,

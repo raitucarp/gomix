@@ -54,7 +54,7 @@ func codeWindow(name string, source string, language HighlightLanguage) *HtmlEle
 			Clipboard(source, ClipboardTrigger()).SizeXs(),
 		).Element().Style(windowBarStyle...),
 		block,
-	).Element().Style(codeListingStyle...)
+	).Element().Dir(DirectionLtr).Style(codeListingStyle...)
 }
 
 // fileNames title the windows of listings whose file is not named.

@@ -32,8 +32,10 @@ func RegisterAddressAttribute(name string) {
 }
 
 // translate says every phrase in the tree in the language and, in any
-// language but the default, points the site's paths at that language.
-func translate(root *html.Node, language i18n.Language, languages []i18n.Language) {
+// language but the default, points the site's paths at that language,
+// except a link that names its own language with hreflang and a link to a
+// page the language is not served in.
+func translate(root *html.Node, language i18n.Language, languages []i18n.Language, pages addressLanguages) {
 	element.TranslateNode(root, language)
 	if len(languages) == 0 || language == languages[0] {
 		return
@@ -42,7 +44,7 @@ func translate(root *html.Node, language i18n.Language, languages []i18n.Languag
 	names := addressAttributes.names
 	addressAttributes.RUnlock()
 	for node := range root.Descendants() {
-		if node.Type != html.ElementNode {
+		if node.Type != html.ElementNode || hasAttribute(node, hrefLangAttribute) {
 			continue
 		}
 		for index, attribute := range node.Attr {
@@ -51,7 +53,7 @@ func translate(root *html.Node, language i18n.Language, languages []i18n.Languag
 			}
 			addresses := strings.Fields(attribute.Val)
 			for position, address := range addresses {
-				addresses[position] = localAddress(address, language, languages)
+				addresses[position] = localAddress(address, language, languages, pages)
 			}
 			node.Attr[index].Val = strings.Join(addresses, " ")
 		}
@@ -59,10 +61,10 @@ func translate(root *html.Node, language i18n.Language, languages []i18n.Languag
 }
 
 // localAddress points a path in the site at the language: a path that
-// starts with one slash and names no file, such as /guides/, and is not
-// in a language already. Anything else, such as /feed.xml, #top or
-// https://example.com, is left as it is.
-func localAddress(address string, language i18n.Language, languages []i18n.Language) string {
+// starts with one slash and names no file, such as /guides/, is not in a
+// language already, and leads to a page served in the language. Anything
+// else, such as /feed.xml, #top or https://example.com, is left as it is.
+func localAddress(address string, language i18n.Language, languages []i18n.Language, pages addressLanguages) string {
 	if !strings.HasPrefix(address, "/") || strings.HasPrefix(address, "//") {
 		return address
 	}
@@ -73,8 +75,17 @@ func localAddress(address string, language i18n.Language, languages []i18n.Langu
 	if path.Ext(route) != "" && path.Ext(route) != ".html" {
 		return address
 	}
-	if languageOf(route, languages) != languages[0] {
+	if languageOf(route, languages) != languages[0] || !pages.speaks(route, language) {
 		return address
 	}
 	return languagePath(language, languages, address)
+}
+
+// hrefLangAttribute names the language of a link's target; a link that
+// carries it already points where it means to.
+const hrefLangAttribute = "hreflang"
+
+// hasAttribute reports whether a node carries the attribute.
+func hasAttribute(node *html.Node, name string) bool {
+	return slices.ContainsFunc(node.Attr, func(attribute html.Attribute) bool { return attribute.Key == name })
 }

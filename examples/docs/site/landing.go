@@ -5,13 +5,13 @@ import "strconv"
 // landing is the home page: what gomix is, the code that proves it beside
 // what that code renders, and where to go next. Nothing on it waits for a
 // scroll to appear, and nothing moves on its own.
-func landing(*Page) IsComponent {
+func landing(page *Page) IsComponent {
 	pages := Pages()
 	current := DocumentationPage{SourceFile: "site/landing.go"}
 	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		header(current, menu),
+		header(page, current, menu),
 		Router(Div(
 			menu,
 			Main(
@@ -30,24 +30,24 @@ func landingHero() IsComponent {
 	return Section(
 		Div(
 			Div(
-				Badge(Icon(LuSparkles()).SizeSm(), Text("Early development: APIs still change")).VariantSurface(),
+				Badge(Icon(LuSparkles()).SizeSm(), Translation(SiteMessages.EarlyDevelopment())).VariantSurface(),
 				H1(
-					Text("Build the web in "),
-					Motion(Span(Text("pure Go"))).TextGradient(),
-					Text("."),
+					Translation(SiteMessages.HeroBefore()),
+					Motion(Span(Translation(SiteMessages.HeroHighlight()))).TextGradient(),
+					Translation(SiteMessages.HeroAfter()),
 				).Element().Style(heroTitleStyle...),
-				P(Text("Typed HTML, utility styles, themes with dark mode and "+strconv.Itoa(catalogueSize())+" components, rendered on the server or generated as a static site. No templates, no JavaScript build step.")).
+				P(Translation(SiteMessages.HeroLead(catalogueSize()))).
 					Element().Style(heroLeadStyle...),
 				Div(
-					Button(Text("Get started"), Icon(LuArrowRight())).AsLink(string(GettingStarted.Path)).VariantSolid().SizeLg(),
-					Button(Icon(LuBlocks()), Text("Browse components")).AsLink(string(Components.Path)).VariantOutline().SizeLg(),
+					Button(Translation(SiteMessages.GetStarted()), forward(LuArrowRight())).AsLink(string(GettingStarted.Path)).VariantSolid().SizeLg(),
+					Button(Icon(LuBlocks()), Translation(SiteMessages.BrowseComponents())).AsLink(string(Components.Path)).VariantOutline().SizeLg(),
 				).Element().Style(heroActionsStyle...),
 				installCommand(),
 			).Element().Style(heroWordsStyle...),
 			Div(
 				codeWindow("bread.go", landingCard, HighlightLanguageGo).Style(Mb(0)),
 				Div(showcaseCard()).Element().Style(heroResultStyle...),
-			).Element().Style(heroProofStyle...),
+			).Element().InLanguage(LanguageEnglish).Style(heroProofStyle...),
 		).Element().Style(heroInnerStyle...),
 	).Element().Style(heroStyle...)
 }
@@ -59,7 +59,7 @@ func installCommand() IsComponent {
 		Span(Text("$")).Element().Style(installPromptStyle...),
 		Code(Text(landingInstall)).Element().Style(installCodeStyle...),
 		Clipboard(landingInstall, ClipboardTrigger()).SizeSm(),
-	).Element().Style(installStyle...)
+	).Element().Dir(DirectionLtr).Style(installStyle...)
 }
 
 // showcaseCard is what landingCard renders.
@@ -102,7 +102,7 @@ func landingProofs() IsComponent {
 			codeWindow("order.go", landingOrder, HighlightLanguageGo).Style(Mb(0)),
 			landingResult(landingOrderForm()),
 		),
-	).Element().Style(proofsStyle...)
+	).Element().InLanguage(LanguageEnglish).Style(proofsStyle...)
 }
 
 // landingOrderForm is what landingOrder renders.
@@ -142,8 +142,8 @@ func landingResult(content IsComponent) IsComponent {
 // landingStarts are the three ways in: learn, browse or look something up.
 func landingStarts() IsComponent {
 	return Section(
-		H2(Text("Where to start")).Element().Style(proofTitleStyle...),
-		P(Text("Build a first page, browse what is ready to use, or look up any function. The menu at the top has the rest.")).Element().Style(proofLeadStyle...),
+		H2(Translation(SiteMessages.WhereToStart())).Element().Style(proofTitleStyle...),
+		P(Text("Build a first page, browse what is ready to use, or look up any function. The menu at the top has the rest.")).Element().InLanguage(LanguageEnglish).Style(proofLeadStyle...),
 		Div(sectionCard(GettingStarted), sectionCard(Components), sectionCard(Reference)).Element().Style(startsStyle...),
 	).Element().Style(startsSectionStyle...)
 }

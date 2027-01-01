@@ -22,6 +22,7 @@ type (
 	HtmlElement       = element.HtmlElement
 	IsElement         = element.IsElement
 	DocumentationPage = site.DocumentationPage
+	PageGroup         = site.PageGroup
 	RelatedLink       = site.RelatedLink
 	ApplyProp         = styles.ApplyProp
 )
@@ -78,27 +79,38 @@ var (
 	Text                           = element.Text
 	TextArea                       = element.TextArea
 	Title                          = element.Title
+	Translation                    = element.Translation
 	Ul                             = element.Ul
+	AnyPropertyGroup               = site.AnyPropertyGroup
+	BackgroundsGroup               = site.BackgroundsGroup
+	BordersGroup                   = site.BordersGroup
 	CodeListing                    = site.CodeListing
 	Content                        = site.Content
-	DataTable                      = site.DataTable
 	Declarations                   = site.Declarations
+	EffectsGroup                   = site.EffectsGroup
 	ElementTable                   = site.ElementTable
 	Example                        = site.Example
+	FiltersGroup                   = site.FiltersGroup
+	FlexboxAndGridGroup            = site.FlexboxAndGridGroup
 	Gallery                        = site.Gallery
 	HarbourDayImage                = site.HarbourDayImage
-	Headline                       = site.Headline
-	Lead                           = site.Lead
-	Paragraph                      = site.Paragraph
+	InteractivityGroup             = site.InteractivityGroup
+	LayoutGroup                    = site.LayoutGroup
 	Register                       = site.Register
 	RelatedLinks                   = site.RelatedLinks
 	RuleSet                        = site.RuleSet
 	Sailboat                       = site.Sailboat
 	SectionGalleryCard             = site.SectionGalleryCard
+	SizingGroup                    = site.SizingGroup
 	SourceExample                  = site.SourceExample
 	SourceFile                     = site.SourceFile
+	SpacingGroup                   = site.SpacingGroup
 	Styles                         = site.Styles
-	Subheading                     = site.Subheading
+	TablesGroup                    = site.TablesGroup
+	TransformsGroup                = site.TransformsGroup
+	TransitionsAndAnimationGroup   = site.TransitionsAndAnimationGroup
+	TypographyGroup                = site.TypographyGroup
+	VectorGraphicsGroup            = site.VectorGraphicsGroup
 	Absolute                       = styles.Absolute
 	Accent                         = styles.Accent
 	AccentAmber                    = styles.AccentAmber
@@ -1589,6 +1601,26 @@ var (
 	Property                       = value.Property
 	Url                            = value.Url
 )
+
+func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
+	return site.DataTable[Said](p0, p1...)
+}
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}
 
 func Bottom[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Bottom[Step](p0)

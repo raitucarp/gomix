@@ -2,7 +2,7 @@ package site
 
 // CatalogueCategory groups components on the catalogue page.
 type CatalogueCategory struct {
-	Title      string
+	Group      *PageGroup
 	Components []string
 }
 
@@ -11,18 +11,18 @@ type CatalogueCategory struct {
 // category.
 // Component pages are ordered by it, and the catalogue page lists it.
 var Catalogue = []CatalogueCategory{
-	{"Layout", []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "Separator", "AspectRatio", "Bleed", "Indicator", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
-	{"Typography", []string{"Text", "Heading", "Link", "StretchedLink", "Code", "CodeBlock", "Kbd", "List", "Blockquote", "Em", "Highlight", "Mark", "Prose"}},
-	{"Buttons", []string{"Button", "IconButton", "CloseButton", "Toggle", "DownloadButton"}},
-	{"Forms", []string{"Form", "Field", "Fieldset", "Input", "Textarea", "Checkbox", "CheckboxCard", "Radio", "RadioCard", "Switch", "NativeSelect", "NativeCheckbox", "NativeRadio", "NumberInput", "PinInput", "PasswordInput", "Slider", "Rating", "SegmentedControl", "InlineEdit", "TagsInput", "FileUpload", "ColorPicker", "ColorSwatch"}},
-	{"Collections", []string{"Select", "Combobox", "Listbox", "Command", "TreeView"}},
-	{"Overlays", []string{"Dialog", "Drawer", "Popover", "Tooltip", "ToggleTip", "HoverCard", "Menu", "ActionBar", "FloatingPanel"}},
-	{"Disclosure", []string{"Accordion", "Collapsible", "Tabs", "Breadcrumb", "Pagination", "Steps", "Carousel", "NavigationMenu", "Tour"}},
-	{"Feedback", []string{"Alert", "Spinner", "Progress", "ProgressCircle", "Meter", "Skeleton", "Status", "EmptyState", "Toast"}},
-	{"Data display", []string{"Badge", "Tag", "Avatar", "Card", "Chat", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Statistic", "Table", "Timeline"}},
-	{"Date and time", []string{"DateInput", "DatePicker", "Calendar"}},
-	{"Formatting", []string{"FormatNumber", "FormatByte", "FormatDate"}},
-	{"Utilities", []string{"CheckboxIndicator", "RadioIndicator", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
+	{LayoutGroup, []string{"Box", "Flex", "Stack", "Grid", "SimpleGrid", "Container", "Center", "Separator", "AspectRatio", "Bleed", "Indicator", "Group", "Wrap", "ScrollArea", "Splitter", "Toolbar"}},
+	{TypographyGroup, []string{"Text", "Heading", "Link", "StretchedLink", "Code", "CodeBlock", "Kbd", "List", "Blockquote", "Em", "Highlight", "Mark", "Prose"}},
+	{ButtonsGroup, []string{"Button", "IconButton", "CloseButton", "Toggle", "DownloadButton"}},
+	{FormsGroup, []string{"Form", "Field", "Fieldset", "Input", "Textarea", "Checkbox", "CheckboxCard", "Radio", "RadioCard", "Switch", "NativeSelect", "NativeCheckbox", "NativeRadio", "NumberInput", "PinInput", "PasswordInput", "Slider", "Rating", "SegmentedControl", "InlineEdit", "TagsInput", "FileUpload", "ColorPicker", "ColorSwatch"}},
+	{CollectionsGroup, []string{"Select", "Combobox", "Listbox", "Command", "TreeView"}},
+	{OverlaysGroup, []string{"Dialog", "Drawer", "Popover", "Tooltip", "ToggleTip", "HoverCard", "Menu", "ActionBar", "FloatingPanel"}},
+	{DisclosureGroup, []string{"Accordion", "Collapsible", "Tabs", "Breadcrumb", "Pagination", "Steps", "Carousel", "NavigationMenu", "Tour"}},
+	{FeedbackGroup, []string{"Alert", "Spinner", "Progress", "ProgressCircle", "Meter", "Skeleton", "Status", "EmptyState", "Toast"}},
+	{DataDisplayGroup, []string{"Badge", "Tag", "Avatar", "Card", "Chat", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Statistic", "Table", "Timeline"}},
+	{DateAndTimeGroup, []string{"DateInput", "DatePicker", "Calendar"}},
+	{FormattingGroup, []string{"FormatNumber", "FormatByte", "FormatDate"}},
+	{UtilitiesGroup, []string{"CheckboxIndicator", "RadioIndicator", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
 }
 
 // catalogueSize is how many components Catalogue lists.
@@ -48,15 +48,15 @@ func cataloguePosition(name string) int {
 	return position + 1
 }
 
-// catalogueCategory returns the title of the category a component is in,
-// or "" when the catalogue does not list it.
-func catalogueCategory(name string) string {
+// catalogueGroup returns the group of the category a component is in,
+// or nil when the catalogue does not list it.
+func catalogueGroup(name string) *PageGroup {
 	for _, category := range Catalogue {
 		for _, component := range category.Components {
 			if component == name {
-				return category.Title
+				return category.Group
 			}
 		}
 	}
-	return ""
+	return nil
 }

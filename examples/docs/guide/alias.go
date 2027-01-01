@@ -185,21 +185,16 @@ var (
 	Bullets                      = site.Bullets
 	CodeListing                  = site.CodeListing
 	Content                      = site.Content
-	DataTable                    = site.DataTable
 	Example                      = site.Example
 	ExternalLink                 = site.ExternalLink
 	Guides                       = site.Guides
-	Headline                     = site.Headline
 	Icons                        = site.Icons
-	Lead                         = site.Lead
-	Paragraph                    = site.Paragraph
 	Register                     = site.Register
 	RegisterSubpage              = site.RegisterSubpage
 	RegisterWebParameters        = site.RegisterWebParameters
 	RelatedLinks                 = site.RelatedLinks
 	SourceExcerpt                = site.SourceExcerpt
 	SourceFile                   = site.SourceFile
-	Subheading                   = site.Subheading
 	LuCircleCheck                = lu.LuCircleCheck
 	LuDownload                   = lu.LuDownload
 	LuExternalLink               = lu.LuExternalLink
@@ -265,6 +260,26 @@ func Each[Item any](p0 []Item, p1 func(item Item, index int) components.IsCompon
 
 func Match[Value comparable](p0 Value, p1 ...components.MatchCase[Value]) *components.MatchComponent[Value] {
 	return components.Match[Value](p0, p1...)
+}
+
+func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
+	return site.DataTable[Said](p0, p1...)
+}
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
 }
 
 func Gap[Step styles.SpacingStep](p0 Step) styles.ApplyProp {

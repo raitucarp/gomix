@@ -3,13 +3,13 @@ package site
 // GalleryCard is a card of a gallery: the page's picture, the title and a
 // summary, linking to the page. A page with no picture yet shows its icon
 // on a blend of hues instead.
-func GalleryCard(title string, summary string, address LocationPath, icon IsComponent, blend MotionBlend) IsComponent {
+func GalleryCard[Said Words](title Said, summary Said, address LocationPath, icon IsComponent, blend MotionBlend) IsComponent {
 	card := Card(
 		CardMedia(galleryArt(address, icon, blend)),
-		cardText(CardTitle(Text(title)), CardDescription(Text(summary))),
+		cardText(CardTitle(written(Span(said(title)).Element(), title)), CardDescription(written(Span(said(summary)).Element(), summary))),
 	).VariantOutline()
 	card.Element().Style(galleryCardStyle...)
-	return Motion(A(card).Href(string(address)).Element().Aria("label", title).Element().Style(galleryLinkStyle...)).HoverLift()
+	return Motion(labelled(A(card).Href(string(address)).Element(), title).Style(galleryLinkStyle...)).HoverLift()
 }
 
 // SectionGalleryCard is a gallery card of a page of section: a page with no

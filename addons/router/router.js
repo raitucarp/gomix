@@ -80,6 +80,12 @@
       .join("\n");
   const sameScripts = (next) => scriptsOf(document) === scriptsOf(next);
 
+  // sameLanguage tells whether the next page is in the language and
+  // direction of the page on show. Another language changes the whole
+  // page, the parts every page shares as well, so it is loaded whole.
+  const sameLanguage = (next) =>
+    next.documentElement.lang === document.documentElement.lang && next.documentElement.dir === document.documentElement.dir;
+
   // loadStylesheets adds the stylesheets the next page links and this one
   // lacks, such as a component's that only the next page renders, and
   // waits until they load, so the next page never shows unstyled.
@@ -406,7 +412,8 @@
 
   // navigate shows the page at address. It loads the page whole whenever
   // a swap would not do: a failed request, a reply that is not a page, a
-  // page with other scripts or a page with no frame in common.
+  // page in another language or direction, a page with other scripts or
+  // a page with no frame in common.
   const navigate = async (address, { push, scroll } = { push: true }) => {
     const target = new URL(address, location.href);
     inFlight?.abort();
@@ -433,7 +440,7 @@
     }
     inFlight = null;
     fetched.delete(pageKey(target.href));
-    const swaps = sameScripts(next) ? plan(next) : null;
+    const swaps = sameLanguage(next) && sameScripts(next) ? plan(next) : null;
     if (!swaps) {
       stopBar();
       location.assign(finalAddress.href);

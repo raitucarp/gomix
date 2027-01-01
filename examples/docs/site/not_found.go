@@ -4,28 +4,28 @@ package site
 // kindly, opens the site's search from a box that has the focus already,
 // guesses from the address which pages the reader meant, and offers three
 // ways back in. It fits on one screen, and nothing on it moves.
-func notFound(*Page) IsComponent {
+func notFound(page *Page) IsComponent {
 	pages := Pages()
 	search := searchModal()
 	current := DocumentationPage{SourceFile: "site/not_found.go"}
 	menu := siteMenu(pages, current)
 	return Div(
 		skipLink(),
-		searchingHeader(current, menu, search),
+		searchingHeader(page, current, menu, search),
 		Router(Div(menu, Main(
 			Div(
 				notFoundPicture(),
 				Div(
-					P(Text("404: page not found")).Element().Style(notFoundCodeStyle...),
-					H1(Text("This page is off the map.")).Element().Style(notFoundTitleStyle...),
-					P(Text("Nothing lives at this address. The link may be old, or the page moved when the site was rebuilt. Search for it, or take one of the paths below.")).
+					P(Translation(SiteMessages.PageNotFound())).Element().Style(notFoundCodeStyle...),
+					H1(Translation(SiteMessages.OffTheMap())).Element().Style(notFoundTitleStyle...),
+					P(Translation(SiteMessages.NothingLivesHere())).
 						Element().Style(notFoundLeadStyle...),
 					notFoundSearch(search),
 					notFoundGuesses(),
 				).Element().Style(notFoundWordsStyle...),
 			).Element().Style(notFoundTopStyle...),
 			Nav(sectionLink(GettingStarted), sectionLink(Components), sectionLink(Reference)).
-				Element().Aria("label", "Sections").Element().Style(notFoundSectionsStyle...),
+				Element().AriaTranslation("label", SiteMessages.Sections()).Style(notFoundSectionsStyle...),
 		).Element().Style(notFoundStyle...).Id(mainContentId))).Outlet(pageOutlet),
 		footer(pages),
 	)

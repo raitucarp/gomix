@@ -12,7 +12,7 @@ func index() IsComponent {
 		Headline("Reference"),
 		Lead("Every public gomix package, generated from the Go source when the site is built, so it always matches the code."),
 	}
-	for _, group := range []string{"Core packages", "Components", "Addons"} {
+	for _, group := range []*PageGroup{CorePackagesGroup, ComponentsGroup, AddonsGroup} {
 		grid := Div().Element().Style(cardGridStyle...)
 		count := 0
 		for _, documented := range packages {
@@ -22,7 +22,7 @@ func index() IsComponent {
 			grid.Children(packageCard(documented))
 			count++
 		}
-		blocks = append(blocks, Subheading(group+" ("+strconv.Itoa(count)+")"), grid)
+		blocks = append(blocks, Subheading(group.Title.String()+" ("+strconv.Itoa(count)+")"), grid)
 	}
 	return Content(blocks...)
 }

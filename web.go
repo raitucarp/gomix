@@ -60,6 +60,8 @@ type webPage struct {
 	pageCards *PageCardSettings
 	// languages are the languages the site speaks; see SiteLanguages.
 	languages []i18n.Language
+	// addressLanguages are the languages of the pages that name theirs.
+	addressLanguages addressLanguages
 }
 
 func WebAddons(addons ...AppParam) AppParam {

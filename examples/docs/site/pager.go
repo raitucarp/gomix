@@ -3,31 +3,31 @@ package site
 // pager links to the pages before and after this one, in navigation
 // order, as cards.
 func pager(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	bar := Nav().Element().Aria("label", "Previous and next pages").Element().Style(pagerStyle...)
+	bar := Nav().Element().AriaTranslation("label", SiteMessages.PreviousAndNextPages()).Style(pagerStyle...)
 	for index, page := range pages {
 		if page.Path() != current.Path() {
 			continue
 		}
 		if index > 0 {
-			bar.Children(pagerCard("Previous", pages[index-1], LuArrowLeft(), false))
+			bar.Children(pagerCard(SiteMessages.Previous(), pages[index-1], LuArrowLeft(), false))
 		} else {
 			bar.Children(Span())
 		}
 		if index < len(pages)-1 {
-			bar.Children(pagerCard("Next", pages[index+1], LuArrowRight(), true))
+			bar.Children(pagerCard(SiteMessages.Next(), pages[index+1], LuArrowRight(), true))
 		}
 	}
 	return bar
 }
 
 // pagerCard links to a page, with its direction and section.
-func pagerCard(direction string, page DocumentationPage, arrow IsComponent, next bool) IsComponent {
+func pagerCard(direction LanguagePhrase, page DocumentationPage, arrow IsComponent, next bool) IsComponent {
 	style := pagerCardStyle
 	if next {
 		style = pagerNextCardStyle
 	}
 	return Motion(A(
-		Span(Icon(arrow).SizeSm(), Text(direction+" · "+page.Section.Title)).Element().Style(pagerLabelStyle(next)...),
+		Span(forward(arrow).SizeSm(), Span(Translation(direction), Text(" · "), Translation(page.Section.Title))).Element().Style(pagerLabelStyle(next)...),
 		Span(Text(page.Title)).Element().Style(pagerTitleStyle...),
 	).Href(string(page.Path())).Element().Style(style...)).HoverLift()
 }

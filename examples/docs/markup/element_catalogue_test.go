@@ -130,7 +130,7 @@ func TestEveryAttributeMethodHasAnExample(t *testing.T) {
 func TestEveryKindHasAnExampleFile(t *testing.T) {
 	for _, group := range elementCatalogue {
 		if exampleFiles[group.Path] == "" {
-			t.Errorf("%s has no example file", group.Title)
+			t.Errorf("%s has no example file", group.Group.Title)
 		}
 	}
 }

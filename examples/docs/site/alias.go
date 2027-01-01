@@ -31,6 +31,7 @@ import (
 	icon_button "github.com/raitucarp/gomix/components/icon_button"
 	image "github.com/raitucarp/gomix/components/image"
 	kbd "github.com/raitucarp/gomix/components/kbd"
+	menu "github.com/raitucarp/gomix/components/menu"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
 	rating "github.com/raitucarp/gomix/components/rating"
@@ -47,6 +48,7 @@ import (
 	utility "github.com/raitucarp/gomix/components/utility"
 	design "github.com/raitucarp/gomix/design"
 	element "github.com/raitucarp/gomix/element"
+	i18n "github.com/raitucarp/gomix/i18n"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	schema "github.com/raitucarp/gomix/schema"
 	styles "github.com/raitucarp/gomix/styles"
@@ -78,6 +80,7 @@ type (
 	CommandModalComponent       = command.ModalComponent
 	CommandRootComponent        = command.RootComponent
 	DrawerRootComponent         = drawer.RootComponent
+	IconRootComponent           = icon.RootComponent
 	NavigationMenuItemComponent = navigationmenu.ItemComponent
 	NavigationMenuLinkComponent = navigationmenu.LinkComponent
 	SimpleGridRootComponent     = simple_grid.RootComponent
@@ -88,6 +91,9 @@ type (
 	VariantKey                  = ui.VariantKey
 	HtmlElement                 = element.HtmlElement
 	IsElement                   = element.IsElement
+	LanguageCode                = element.LanguageCode
+	Language                    = i18n.Language
+	LanguagePhrase              = i18n.Phrase
 	SchemaBreadcrumbList        = schema.BreadcrumbList
 	SchemaListItem              = schema.ListItem
 	SchemaOrganization          = schema.Organization
@@ -144,8 +150,15 @@ const (
 	TokenSurfaceSoft              = ui.TokenSurfaceSoft
 	TokenSurfaceTint              = ui.TokenSurfaceTint
 	Author                        = element.Author
+	DirectionLtr                  = element.DirectionLtr
 	License                       = element.License
 	LoadingLazy                   = element.LoadingLazy
+	LanguageArabic                = i18n.Arabic
+	LanguageChineseSimplified     = i18n.ChineseSimplified
+	LanguageEnglish               = i18n.English
+	LanguageIndonesian            = i18n.Indonesian
+	LanguageJapanese              = i18n.Japanese
+	LanguageSpanish               = i18n.Spanish
 	ThemeColorSchemeAttribute     = theme.ColorSchemeAttribute
 	ThemeColorSchemeDark          = theme.ColorSchemeDark
 )
@@ -158,6 +171,7 @@ var (
 	Feed                              = gomix.Feed
 	FragmentAt                        = gomix.FragmentAt
 	FragmentComponent                 = gomix.FragmentComponent
+	FragmentLanguages                 = gomix.FragmentLanguages
 	JavaScripts                       = gomix.JavaScripts
 	LanguageModelIndex                = gomix.LanguageModelIndex
 	Layout                            = gomix.Layout
@@ -167,6 +181,7 @@ var (
 	PageCards                         = gomix.PageCards
 	PageComponent                     = gomix.PageComponent
 	PageDescription                   = gomix.PageDescription
+	PageLanguages                     = gomix.PageLanguages
 	PageModified                      = gomix.PageModified
 	PageNoIndex                       = gomix.PageNoIndex
 	PageStructuredData                = gomix.PageStructuredData
@@ -175,6 +190,7 @@ var (
 	Robots                            = gomix.Robots
 	RobotsDisallowFragments           = gomix.RobotsDisallowFragments
 	SiteAddress                       = gomix.SiteAddress
+	SiteLanguages                     = gomix.SiteLanguages
 	Sitemap                           = gomix.Sitemap
 	Stylesheets                       = gomix.Stylesheets
 	Theme                             = gomix.Theme
@@ -240,6 +256,10 @@ var (
 	Image                             = image.Root
 	Kbd                               = kbd.Root
 	KbdGroup                          = kbd.Group
+	Menu                              = menu.Root
+	MenuContent                       = menu.Content
+	MenuItem                          = menu.Item
+	MenuTrigger                       = menu.Trigger
 	NativeSelect                      = native_select.Root
 	NativeSelectOption                = native_select.Option
 	NavigationMenu                    = navigationmenu.Root
@@ -273,6 +293,8 @@ var (
 	Address                           = element.Address
 	Article                           = element.Article
 	Aside                             = element.Aside
+	CreateElementByNode               = element.CreateElementByNode
+	Data                              = element.Data
 	Details                           = element.Details
 	Div                               = element.Div
 	Element                           = element.Element
@@ -303,6 +325,7 @@ var (
 	Th                                = element.Th
 	Title                             = element.Title
 	Tr                                = element.Tr
+	Translation                       = element.Translation
 	Ul                                = element.Ul
 	LuALargeSmall                     = lu.LuALargeSmall
 	LuActivity                        = lu.LuActivity
@@ -719,7 +742,9 @@ var (
 	RoundedLg                         = styles.RoundedLg
 	RoundedMd                         = styles.RoundedMd
 	RoundedXl                         = styles.RoundedXl
+	Rtl                               = styles.Rtl
 	Scale                             = styles.Scale
+	ScaleX                            = styles.ScaleX
 	ScaleY                            = styles.ScaleY
 	ScrollMt                          = styles.ScrollMt
 	SelectNone                        = styles.SelectNone
@@ -767,6 +792,7 @@ var (
 	ThemeExtend                       = theme.Extend
 	ThemeFontMono                     = theme.FontMono
 	ThemeFontSans                     = theme.FontSans
+	Attr                              = value.Attr
 	ColorStop                         = value.ColorStop
 	Layers                            = value.Layers
 	LightDarkColor                    = value.LightDarkColor

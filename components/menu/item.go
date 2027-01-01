@@ -4,6 +4,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/internal/behavior"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // ItemComponent is an action in the menu.
@@ -35,6 +36,13 @@ func (item *ItemComponent) Href(address string) *ItemComponent {
 	item.element.As(element.A())
 	item.element.RemoveAttribute("type")
 	item.element.AddAttribute("href", address)
+	return item
+}
+
+// HrefLang names the language of the page the item links to, as a link
+// to the same page in another language does.
+func (item *ItemComponent) HrefLang(language i18n.Language) *ItemComponent {
+	item.element.AddAttribute("hreflang", string(language))
 	return item
 }
 

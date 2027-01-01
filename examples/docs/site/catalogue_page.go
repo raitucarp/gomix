@@ -31,7 +31,7 @@ func cataloguePage() IsComponent {
 			}
 		}
 		if len(cards) > 0 {
-			blocks = append(blocks, Subheading(category.Title), Motion(Gallery(cards...)).EntranceRise().Stagger(30))
+			blocks = append(blocks, Subheading(category.Group.Title), Motion(Gallery(cards...)).EntranceRise().Stagger(30))
 		}
 	}
 	return Content(blocks...)

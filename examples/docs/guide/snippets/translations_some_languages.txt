@@ -1,0 +1,2 @@
+PageAt("/icons/", PageLanguages(LanguageEnglish), PageComponent(icons)),
+FragmentAt("/code/rye/", FragmentLanguages(LanguageEnglish), FragmentComponent(code)),

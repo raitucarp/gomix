@@ -8,8 +8,8 @@ const sectionIndexSource = "site/section_index.go"
 func sectionIndex(pages []DocumentationPage, section SiteSection) DocumentationPage {
 	return DocumentationPage{
 		Section:    section,
-		Title:      section.Title,
-		Summary:    section.Summary,
+		Title:      section.Title.String(),
+		Summary:    section.Summary.String(),
 		SourceFile: sectionIndexSource,
 		Content: func() IsComponent {
 			var cards []IsComponent

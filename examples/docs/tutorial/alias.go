@@ -46,14 +46,10 @@ var (
 	CodeListing        = site.CodeListing
 	Content            = site.Content
 	Gallery            = site.Gallery
-	Headline           = site.Headline
-	Lead               = site.Lead
-	Paragraph          = site.Paragraph
 	Register           = site.Register
 	SectionGalleryCard = site.SectionGalleryCard
 	SourceExcerpt      = site.SourceExcerpt
 	SourceFile         = site.SourceFile
-	Subheading         = site.Subheading
 	Tutorials          = site.Tutorials
 	BlogPostCard       = blog.PostCard
 	BlogSource         = blog.Source
@@ -70,6 +66,22 @@ var (
 	Order              = styles.Order
 	RoundedLg          = styles.RoundedLg
 )
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}
 
 func Mb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Mb[Step](p0)
