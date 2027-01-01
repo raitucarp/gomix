@@ -82,15 +82,16 @@ func (picker *RootComponent) DisabledDates(dates ...time.Time) *RootComponent {
 }
 
 // Locale sets the calendar's month and weekday names and first day of the
-// week; CalendarEnglish when not set.
+// week; those of the page's language when not set.
 func (picker *RootComponent) Locale(locale calendar.Locale) *RootComponent {
 	picker.locale = locale
+	picker.localeChosen = true
 	picker.update()
 	return picker
 }
 
-// Order sets the order of the day, month and year in the inputs;
-// MonthDayYear when not set.
+// Order sets the order of the day, month and year in the inputs; the
+// order the page's language writes a date in when not set.
 func (picker *RootComponent) Order(order Order) *RootComponent {
 	picker.order = order
 	picker.update()
