@@ -4,6 +4,7 @@ package component
 
 import (
 	gomix "github.com/raitucarp/gomix"
+	analytics "github.com/raitucarp/gomix/addons/analytics"
 	components "github.com/raitucarp/gomix/components"
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
@@ -17,6 +18,7 @@ import (
 	breadcrumb "github.com/raitucarp/gomix/components/breadcrumb"
 	button "github.com/raitucarp/gomix/components/button"
 	calendar "github.com/raitucarp/gomix/components/calendar"
+	call_to_action "github.com/raitucarp/gomix/components/call_to_action"
 	card "github.com/raitucarp/gomix/components/card"
 	carousel "github.com/raitucarp/gomix/components/carousel"
 	center "github.com/raitucarp/gomix/components/center"
@@ -55,6 +57,7 @@ import (
 	grid "github.com/raitucarp/gomix/components/grid"
 	group "github.com/raitucarp/gomix/components/group"
 	heading "github.com/raitucarp/gomix/components/heading"
+	hero "github.com/raitucarp/gomix/components/hero"
 	highlight "github.com/raitucarp/gomix/components/highlight"
 	hover_card "github.com/raitucarp/gomix/components/hover_card"
 	hstack "github.com/raitucarp/gomix/components/hstack"
@@ -83,6 +86,7 @@ import (
 	popover "github.com/raitucarp/gomix/components/popover"
 	portal "github.com/raitucarp/gomix/components/portal"
 	presence "github.com/raitucarp/gomix/components/presence"
+	pricing "github.com/raitucarp/gomix/components/pricing"
 	progress "github.com/raitucarp/gomix/components/progress"
 	progress_circle "github.com/raitucarp/gomix/components/progress_circle"
 	prose "github.com/raitucarp/gomix/components/prose"
@@ -112,6 +116,7 @@ import (
 	tabs "github.com/raitucarp/gomix/components/tabs"
 	tag "github.com/raitucarp/gomix/components/tag"
 	tags_input "github.com/raitucarp/gomix/components/tags_input"
+	testimonial "github.com/raitucarp/gomix/components/testimonial"
 	text "github.com/raitucarp/gomix/components/text"
 	textarea "github.com/raitucarp/gomix/components/textarea"
 	themescope "github.com/raitucarp/gomix/components/theme_scope"
@@ -135,6 +140,7 @@ import (
 )
 
 type (
+	AnalyticsEventName            = analytics.EventName
 	Comp                          = components.Comp
 	IsComponent                   = components.IsComponent
 	AccordionRootComponent        = accordion.RootComponent
@@ -143,6 +149,7 @@ type (
 	BoxRootComponent              = box.RootComponent
 	BreadcrumbRootComponent       = breadcrumb.RootComponent
 	CalendarRootComponent         = calendar.RootComponent
+	CallToActionRootComponent     = call_to_action.RootComponent
 	CardRootComponent             = card.RootComponent
 	CarouselItemComponent         = carousel.ItemComponent
 	ChatMessageVariant            = chat.MessageVariant
@@ -158,6 +165,7 @@ type (
 	DrawerRootComponent           = drawer.RootComponent
 	EmptyStateRootComponent       = empty_state.RootComponent
 	FieldsetRootComponent         = fieldset.RootComponent
+	HeroRootComponent             = hero.RootComponent
 	HoverCardRootComponent        = hover_card.RootComponent
 	IndicatorPlacement            = indicator.Placement
 	IndicatorRootComponent        = indicator.RootComponent
@@ -182,6 +190,7 @@ type (
 	TableRootComponent            = table.RootComponent
 	TableRowComponent             = table.RowComponent
 	TabsRootComponent             = tabs.RootComponent
+	TestimonialRootComponent      = testimonial.RootComponent
 	TimelineContentComponent      = timeline.ContentComponent
 	TimelineRootComponent         = timeline.RootComponent
 	TourRootComponent             = tour.RootComponent
@@ -217,6 +226,8 @@ const (
 	IndicatorPlacementTopCenter    = indicator.PlacementTopCenter
 	IndicatorPlacementTopEnd       = indicator.PlacementTopEnd
 	IndicatorPlacementTopStart     = indicator.PlacementTopStart
+	PricingPeriodMonthly           = pricing.PeriodMonthly
+	PricingPeriodYearly            = pricing.PeriodYearly
 	GlyphCheck                     = ui.GlyphCheck
 	GlyphChevronDown               = ui.GlyphChevronDown
 	GlyphChevronRight              = ui.GlyphChevronRight
@@ -255,6 +266,7 @@ const (
 
 var (
 	Name                      = gomix.Name
+	Analytics                 = analytics.Analytics
 	Accordion                 = accordion.Root
 	AccordionContent          = accordion.Content
 	AccordionItem             = accordion.Item
@@ -286,6 +298,10 @@ var (
 	Calendar                  = calendar.Root
 	CalendarGerman            = calendar.German
 	CalendarJapanese          = calendar.Japanese
+	CallToAction              = call_to_action.Root
+	CallToActionActions       = call_to_action.Actions
+	CallToActionDescription   = call_to_action.Description
+	CallToActionTitle         = call_to_action.Title
 	Card                      = card.Root
 	CardBody                  = card.Body
 	CardDescription           = card.Description
@@ -416,6 +432,12 @@ var (
 	GridItem                  = grid.Item
 	Group                     = group.Root
 	Heading                   = heading.Root
+	Hero                      = hero.Root
+	HeroActions               = hero.Actions
+	HeroDescription           = hero.Description
+	HeroEyebrow               = hero.Eyebrow
+	HeroMedia                 = hero.Media
+	HeroTitle                 = hero.Title
 	Highlight                 = highlight.Root
 	HoverCard                 = hover_card.Root
 	HoverCardArrow            = hover_card.Arrow
@@ -491,6 +513,9 @@ var (
 	PopoverTrigger            = popover.Trigger
 	Portal                    = portal.Root
 	Presence                  = presence.Root
+	Pricing                   = pricing.Root
+	PricingPeriodOption       = pricing.PeriodOption
+	PricingPlan               = pricing.Plan
 	Progress                  = progress.Root
 	ProgressLabel             = progress.Label
 	ProgressValueText         = progress.ValueText
@@ -570,6 +595,11 @@ var (
 	TagLabel                  = tag.Label
 	TagStartElement           = tag.StartElement
 	TagsInput                 = tags_input.Root
+	Testimonial               = testimonial.Root
+	TestimonialAuthor         = testimonial.Author
+	TestimonialName           = testimonial.Name
+	TestimonialQuote          = testimonial.Quote
+	TestimonialRole           = testimonial.Role
 	StyledText                = text.Root
 	Textarea                  = textarea.Root
 	ThemeScope                = themescope.Root

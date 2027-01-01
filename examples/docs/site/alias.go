@@ -502,6 +502,7 @@ var (
 	LuMap                             = lu.LuMap
 	LuMapPin                          = lu.LuMapPin
 	LuMaximize                        = lu.LuMaximize
+	LuMegaphone                       = lu.LuMegaphone
 	LuMenu                            = lu.LuMenu
 	LuMessageSquare                   = lu.LuMessageSquare
 	LuMessageSquareQuote              = lu.LuMessageSquareQuote

@@ -1,0 +1,21 @@
+/* What the pricing recipe's utilities cannot express: which prices show
+   for the period chosen in the switch, and the look of the chosen option,
+   both read from the radio buttons with :has(). A price without a period
+   always shows. Browsers without :has() show every price. */
+
+[data-scope="pricing"][data-part="root"]:has([data-part="option-input"][value="monthly"]:checked)
+  [data-part="price"][data-period]:not([data-period="monthly"]),
+[data-scope="pricing"][data-part="root"]:has([data-part="option-input"][value="yearly"]:checked)
+  [data-part="price"][data-period]:not([data-period="yearly"]) {
+  display: none;
+}
+
+[data-scope="pricing"][data-part="option"]:has(:checked) {
+  background: var(--gomix-palette-fill);
+  color: var(--gomix-palette-on-fill);
+}
+
+[data-scope="pricing"][data-part="option"]:has(:focus-visible) {
+  outline: 2px solid var(--gomix-palette-halo);
+  outline-offset: 2px;
+}

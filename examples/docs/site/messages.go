@@ -563,6 +563,16 @@ func (templateSet) GroupListsAndGrouping() i18n.Template {
 	return messageCatalog.Template("GroupListsAndGrouping")
 }
 
+// GroupMarketing says “Marketing”.
+func (messageSet) GroupMarketing() i18n.Phrase {
+	return messageCatalog.Phrase("GroupMarketing")
+}
+
+// GroupMarketing is the template of “Marketing”, for a browser to finish.
+func (templateSet) GroupMarketing() i18n.Template {
+	return messageCatalog.Template("GroupMarketing")
+}
+
 // GroupMedia says “Media”.
 func (messageSet) GroupMedia() i18n.Phrase {
 	return messageCatalog.Phrase("GroupMedia")

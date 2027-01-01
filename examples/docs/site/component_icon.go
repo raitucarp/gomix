@@ -146,6 +146,12 @@ var componentIcons = map[string]func() IsComponent{
 	"SkipNav":           func() IsComponent { return LuSkipForward() },
 	"VisuallyHidden":    func() IsComponent { return LuEyeOff() },
 	"ThemeScope":        func() IsComponent { return LuSwatchBook() },
+
+	// Marketing.
+	"Hero":         func() IsComponent { return LuPanelTop() },
+	"Pricing":      func() IsComponent { return LuTags() },
+	"Testimonial":  func() IsComponent { return LuQuote() },
+	"CallToAction": func() IsComponent { return LuMegaphone() },
 }
 
 // ComponentIcon is the icon of the component named name, such as

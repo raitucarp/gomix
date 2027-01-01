@@ -34,6 +34,7 @@ var (
 	DateAndTimeGroup = newPageGroup(SiteMessages.GroupDateAndTime(), func() IsComponent { return LuCalendarDays() })
 	FormattingGroup  = newPageGroup(SiteMessages.GroupFormatting(), func() IsComponent { return LuHash() })
 	UtilitiesGroup   = newPageGroup(SiteMessages.GroupUtilities(), func() IsComponent { return LuWrench() })
+	MarketingGroup   = newPageGroup(SiteMessages.GroupMarketing(), func() IsComponent { return LuMegaphone() })
 
 	// Elements.
 	SectionsAndHeadingsGroup = newPageGroup(SiteMessages.GroupSectionsAndHeadings(), func() IsComponent { return LuHeading() })

@@ -22,6 +22,7 @@ var Catalogue = []CatalogueCategory{
 	{DataDisplayGroup, []string{"Badge", "Tag", "Avatar", "Card", "Chat", "Icon", "Image", "Clipboard", "DataList", "Marquee", "QRCode", "Statistic", "Table", "Timeline"}},
 	{DateAndTimeGroup, []string{"DateInput", "DatePicker", "Calendar"}},
 	{FormattingGroup, []string{"FormatNumber", "FormatByte", "FormatDate"}},
+	{MarketingGroup, []string{"Hero", "Pricing", "Testimonial", "CallToAction"}},
 	{UtilitiesGroup, []string{"CheckboxIndicator", "RadioIndicator", "Show", "Portal", "Presence", "ClientOnly", "SkipNav", "VisuallyHidden", "ThemeScope"}},
 }
 
