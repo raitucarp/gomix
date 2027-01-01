@@ -39,6 +39,15 @@ jobs:
       - name: Vet
         run: go vet github.com/raitucarp/gomix/...
 
+      # Someone who runs go get has no workspace: they get the versions the
+      # root go.mod requires. The root module must build with those too, so a
+      # change that needs a newer nested module fails here until that module
+      # is tagged and required.
+      - name: Vet without the workspace
+        run: go vet ./...
+        env:
+          GOWORK: "off"
+
       - name: Test
         run: go test -race github.com/raitucarp/gomix/...
 
