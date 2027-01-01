@@ -5,6 +5,7 @@ package addon
 import (
 	gomix "github.com/raitucarp/gomix"
 	alpinejs "github.com/raitucarp/gomix/addons/alpinejs"
+	analytics "github.com/raitucarp/gomix/addons/analytics"
 	chart "github.com/raitucarp/gomix/addons/chart"
 	diagram "github.com/raitucarp/gomix/addons/diagram"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
@@ -30,6 +31,7 @@ import (
 	icon "github.com/raitucarp/gomix/components/icon"
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
+	link "github.com/raitucarp/gomix/components/link"
 	simple_grid "github.com/raitucarp/gomix/components/simple_grid"
 	skeleton "github.com/raitucarp/gomix/components/skeleton"
 	stack "github.com/raitucarp/gomix/components/stack"
@@ -49,6 +51,10 @@ import (
 type (
 	Fragment                             = gomix.Fragment
 	AlpineEvent                          = alpinejs.Event
+	AnalyticsCampaign                    = analytics.Campaign
+	AnalyticsEventName                   = analytics.EventName
+	AnalyticsPropertyName                = analytics.PropertyName
+	AnalyticsSource                      = analytics.Source
 	HighlightLanguage                    = highlight.Language
 	HyperScriptCommand                   = hyperscript.Command
 	HyperScriptCustomEvent               = hyperscript.CustomEvent
@@ -71,6 +77,7 @@ type (
 const (
 	AlpineKeyEscape                  = alpinejs.KeyEscape
 	AlpineVersion                    = alpinejs.Version
+	AnalyticsMediumEmail             = analytics.MediumEmail
 	HtmxInput                        = htmx.Input
 	HtmxKeyUp                        = htmx.KeyUp
 	HtmxMouseEnter                   = htmx.MouseEnter
@@ -127,6 +134,12 @@ var (
 	AlpineKeydown                              = alpinejs.Keydown
 	AlpineScroll                               = alpinejs.Scroll
 	AlpineSubmit                               = alpinejs.Submit
+	Analytics                                  = analytics.Analytics
+	AnalyticsBeacon                            = analytics.Beacon
+	AnalyticsConsentBanner                     = analytics.ConsentBanner
+	AnalyticsDryRun                            = analytics.DryRun
+	AnalyticsLog                               = analytics.Log
+	AnalyticsOnThisPage                        = analytics.OnThisPage
 	ChartArea                                  = chart.Area
 	ChartAt                                    = chart.At
 	ChartBar                                   = chart.Bar
@@ -4062,6 +4075,7 @@ var (
 	Icon                                       = icon.Root
 	Input                                      = input.Root
 	Kbd                                        = kbd.Root
+	Link                                       = link.Root
 	SimpleGrid                                 = simple_grid.Root
 	Skeleton                                   = skeleton.Root
 	Stack                                      = stack.Root
@@ -4089,6 +4103,7 @@ var (
 	P                                          = element.P
 	Script                                     = element.Script
 	Section                                    = element.Section
+	Source                                     = element.Source
 	Span                                       = element.Span
 	Strong                                     = element.Strong
 	Summary                                    = element.Summary
@@ -4195,6 +4210,7 @@ var (
 	WFit                                       = styles.WFit
 	WFull                                      = styles.WFull
 	WrapBreakWord                              = styles.WrapBreakWord
+	Medium                                     = value.Medium
 )
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
