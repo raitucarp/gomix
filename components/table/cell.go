@@ -1,15 +1,19 @@
 package table
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // CellComponent is a cell of data.
 type CellComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Cell renders a cell of data, a td.
-func Cell(children ...IsComponent) *CellComponent {
-	element := Td().Element()
+func Cell(children ...components.IsComponent) *CellComponent {
+	element := element.Td().Element()
 	recipe.Part(element, partCell)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -37,4 +41,4 @@ func (cell *CellComponent) Span(count int) *CellComponent {
 }
 
 // Element returns the cell's element.
-func (cell *CellComponent) Element() *HtmlElement { return cell.element }
+func (cell *CellComponent) Element() *element.HtmlElement { return cell.element }

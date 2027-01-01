@@ -4,14 +4,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func design() *RootComponent {
 	return Root(
-		StartElement(Text("#")),
-		Label(Text("design")),
+		StartElement(element.Text("#")),
+		Label(element.Text("design")),
 		EndElement(CloseTrigger().Label("Remove design")),
 	)
 }
@@ -42,7 +46,7 @@ func TestCloseTriggerIsALabelledButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := design().Variant(Solid).Size(SizeXl).Palette(PaletteBlue).Element().Render()
+	long := design().Variant(Solid).Size(SizeXl).Palette(ui.PaletteBlue).Element().Render()
 	short := design().VariantSolid().SizeExtraLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -58,7 +62,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestCloseScriptIsBundled(t *testing.T) {
-	script, err := Script()
+	script, err := behavior.Script()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -68,8 +72,8 @@ func TestCloseScriptIsBundled(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-tag__close-trigger", ".gomix-tag:is([hidden])", "display:none", `[data-variant="surface"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

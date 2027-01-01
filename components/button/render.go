@@ -1,5 +1,11 @@
 package button
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/spinner"
+	"github.com/raitucarp/gomix/element"
+)
+
 // render writes the button's state to its element: the tag, the
 // attributes that depend on more than one option, and the children.
 func (button *RootComponent) render() {
@@ -48,16 +54,16 @@ func (button *RootComponent) renderChildren() {
 	label := button.label()
 	switch {
 	case button.loading && button.loadingText != "":
-		text := Text(button.loadingText)
+		text := element.Text(button.loadingText)
 		if button.spinnerPlacement == SpinnerPlacementEnd {
 			button.element.Children(text, button.spinner())
 		} else {
 			button.element.Children(button.spinner(), text)
 		}
 	case button.loading:
-		content := Span(label...).Element()
+		content := element.Span(label...).Element()
 		recipe.Part(content, partContent)
-		overlay := Span(button.spinner()).Element()
+		overlay := element.Span(button.spinner()).Element()
 		recipe.Part(overlay, partOverlay)
 		button.element.Children(content, overlay)
 	default:
@@ -67,8 +73,8 @@ func (button *RootComponent) renderChildren() {
 
 // label is the button's children between its icons, detached from
 // wherever an earlier render put them.
-func (button *RootComponent) label() []IsElement {
-	var components []IsComponent
+func (button *RootComponent) label() []element.IsElement {
+	var components []components.IsComponent
 	if button.startIcon != nil {
 		components = append(components, button.startIcon)
 	}
@@ -76,7 +82,7 @@ func (button *RootComponent) label() []IsElement {
 	if button.endIcon != nil {
 		components = append(components, button.endIcon)
 	}
-	label := make([]IsElement, len(components))
+	label := make([]element.IsElement, len(components))
 	for index, component := range components {
 		element := component.Element()
 		if node := element.GetNode(); node.Parent != nil {
@@ -89,8 +95,8 @@ func (button *RootComponent) label() []IsElement {
 
 // spinner is the spinner shown while loading, sized to the text and
 // hidden from assistive technology, since the button says it is busy.
-func (button *RootComponent) spinner() *HtmlElement {
-	spinner := Spinner().Size(SpinnerSizeInherit).Element()
+func (button *RootComponent) spinner() *element.HtmlElement {
+	spinner := spinner.Root().Size(spinner.SizeInherit).Element()
 	spinner.RemoveAttribute("role")
 	spinner.RemoveAttribute("aria-label")
 	spinner.Aria("hidden", "true")

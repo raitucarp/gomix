@@ -1,8 +1,15 @@
 package popover
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a popover: its trigger and its floating content.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	trigger    *TriggerComponent
 	content    *ContentComponent
@@ -11,9 +18,9 @@ type RootComponent struct {
 // Root renders a popover. identifier is the id of its popover element,
 // and must be unique on the page. parts are the trigger and the content,
 // which the popover places below the trigger.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
-	popover := &RootComponent{element: Div().Element(), identifier: identifier}
-	recipe.Part(popover.element, RootPart)
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
+	popover := &RootComponent{element: element.Div().Element(), identifier: identifier}
+	recipe.Part(popover.element, ui.RootPart)
 	for _, part := range parts {
 		switch part := part.(type) {
 		case *TriggerComponent:
@@ -24,14 +31,14 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 		popover.element.Children(part.Element())
 	}
 	popover.wire()
-	return popover.Placement(PlacementBottom)
+	return popover.Placement(ui.PlacementBottom)
 }
 
 // wire connects the parts: the trigger toggles the popover element, close
 // triggers hide it, and the title and description label it.
 func (popover *RootComponent) wire() {
 	titled, described := false, false
-	EachPart(popover.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(popover.element, recipe.Name(), func(part behavior.WiredPart) {
 		switch part.Name {
 		case partTrigger:
 			part.SetAttribute("popovertarget", popover.identifier)
@@ -67,7 +74,7 @@ func (popover *RootComponent) wire() {
 
 // Placement sets where the popover sits next to its trigger. It moves to
 // the opposite side when there is no room.
-func (popover *RootComponent) Placement(placement Placement) *RootComponent {
+func (popover *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	if popover.trigger != nil && popover.content != nil {
 		anchor(popover.trigger.element, popover.content.element, popover.identifier, placement)
 	}
@@ -76,13 +83,13 @@ func (popover *RootComponent) Placement(placement Placement) *RootComponent {
 
 // Size sets how wide the popover is.
 func (popover *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(popover.element, KeySize, string(size))
+	recipe.Set(popover.element, ui.KeySize, string(size))
 	return popover
 }
 
 // Palette sets the colours of the focus rings inside the popover.
-func (popover *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(popover.element, palette)
+func (popover *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(popover.element, palette)
 	return popover
 }
 
@@ -96,7 +103,9 @@ func (popover *RootComponent) Manual() *RootComponent {
 }
 
 // Element returns the popover's element.
-func (popover *RootComponent) Element() *HtmlElement { return popover.element }
+func (popover *RootComponent) Element() *element.HtmlElement { return popover.element }
 
 // Component returns the popover for utility styles.
-func (popover *RootComponent) Component() *Comp { return &Comp{El: popover.element} }
+func (popover *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: popover.element}
+}

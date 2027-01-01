@@ -1,10 +1,15 @@
 package formatdate
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"time"
+)
 
 // RootComponent is a date and time written for a locale.
 type RootComponent struct {
-	element   *HtmlElement
+	element   *element.HtmlElement
 	moment    time.Time
 	locale    Locale
 	dateStyle DateStyle
@@ -20,8 +25,8 @@ type RootComponent struct {
 // keeps the instant. It writes the date in medium style, in moment's own
 // time zone.
 func Root(moment time.Time) *RootComponent {
-	element := Time(Text("")).Element()
-	recipe.Part(element, RootPart)
+	element := element.Time(element.Text("")).Element()
+	recipe.Part(element, ui.RootPart)
 	return &RootComponent{
 		element: element, moment: moment, locale: English,
 		dateStyle: DateStyleMedium, timeStyle: TimeStyleNone, numeric: NumericAuto,
@@ -90,7 +95,7 @@ func (date *RootComponent) String() string {
 }
 
 // Element returns the date's element, its text formatted.
-func (date *RootComponent) Element() *HtmlElement {
+func (date *RootComponent) Element() *element.HtmlElement {
 	date.element.GetNode().FirstChild.Data = date.String()
 	date.element.AddAttribute("datetime", date.machineValue())
 	if date.relative {
@@ -101,4 +106,4 @@ func (date *RootComponent) Element() *HtmlElement {
 }
 
 // Component returns the date for utility styles.
-func (date *RootComponent) Component() *Comp { return &Comp{El: date.Element()} }
+func (date *RootComponent) Component() *components.Comp { return &components.Comp{El: date.Element()} }

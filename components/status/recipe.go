@@ -1,15 +1,21 @@
 package status
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the status's default look. Apps can extend it.
-var recipe = NewRecipe("status",
-	RecipeBase(
-		RootStyle(InlineFlex(), ItemsCenter(), TextColor(TokenInk)),
-		PartStyle(partIndicator, FlexNone(), Rounded(Literal("9999px")), BgColor(TokenPaletteFill)),
+var recipe = ui.NewRecipe("status",
+	ui.RecipeBase(
+		ui.RootStyle(styles.InlineFlex(), styles.ItemsCenter(), styles.TextColor(ui.TokenInk)),
+		ui.PartStyle(partIndicator, styles.FlexNone(), styles.Rounded(value.Literal("9999px")), styles.BgColor(ui.TokenPaletteFill)),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(GapBy(Rem(0.375)), TextXs()), PartStyle(partIndicator, W(2), H(2))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(Gap(2), TextSm()), PartStyle(partIndicator, WBy(Rem(0.625)), HValueBy(Rem(0.625)))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(Gap(2), TextBase()), PartStyle(partIndicator, W(3), H(3))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.GapBy(value.Rem(0.375)), styles.TextXs()), ui.PartStyle(partIndicator, styles.W(2), styles.H(2))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.Gap(2), styles.TextSm()), ui.PartStyle(partIndicator, styles.WBy(value.Rem(0.625)), styles.HValueBy(value.Rem(0.625)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.Gap(2), styles.TextBase()), ui.PartStyle(partIndicator, styles.W(3), styles.H(3))),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

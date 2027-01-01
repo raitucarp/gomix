@@ -1,31 +1,37 @@
 package blockquote
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the quotation's default look.
-var recipe = NewRecipe("blockquote",
-	RecipeBase(
-		RootStyle(M(0), Flex(), FlexCol(), Gap(2), Relative()),
-		PartStyle(partContent, M(0), TextColor(TokenInk), Leading(7)),
-		PartStyle(partCaption, TextSm(), TextColor(TokenInkSoft)),
-		PartStyle(partIcon, Size(6), TextColor(TokenPaletteInk)),
-		PartStyle(partCite, Italic(), TextColor(TokenInk)),
+var recipe = ui.NewRecipe("blockquote",
+	ui.RecipeBase(
+		ui.RootStyle(styles.M(0), styles.Flex(), styles.FlexCol(), styles.Gap(2), styles.Relative()),
+		ui.PartStyle(partContent, styles.M(0), styles.TextColor(ui.TokenInk), styles.Leading(7)),
+		ui.PartStyle(partCaption, styles.TextSm(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partIcon, styles.Size(6), styles.TextColor(ui.TokenPaletteInk)),
+		ui.PartStyle(partCite, styles.Italic(), styles.TextColor(ui.TokenInk)),
 	),
 
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(Px(5), BorderS(Literal("4px")), BorderColor(TokenPaletteSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.Px(5), styles.BorderS(value.Literal("4px")), styles.BorderColor(ui.TokenPaletteSurfaceTint)),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(Px(5), BorderS(Literal("4px")), BorderColor(TokenPaletteFill)),
-		PartStyle(partIcon, TextColor(TokenPaletteFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(styles.Px(5), styles.BorderS(value.Literal("4px")), styles.BorderColor(ui.TokenPaletteFill)),
+		ui.PartStyle(partIcon, styles.TextColor(ui.TokenPaletteFill)),
 	),
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(Px(5)),
-		PartStyle(partIcon, TextColor(TokenPaletteFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.Px(5)),
+		ui.PartStyle(partIcon, styles.TextColor(ui.TokenPaletteFill)),
 	),
 
-	RecipeVariant(keyAlign, string(AlignStart), RootStyle(ItemsStart(), TextStart())),
-	RecipeVariant(keyAlign, string(AlignCenter), RootStyle(ItemsCenter(), TextCenter())),
-	RecipeVariant(keyAlign, string(AlignEnd), RootStyle(ItemsEnd(), TextEnd())),
+	ui.RecipeVariant(keyAlign, string(AlignStart), ui.RootStyle(styles.ItemsStart(), styles.TextStart())),
+	ui.RecipeVariant(keyAlign, string(AlignCenter), ui.RootStyle(styles.ItemsCenter(), styles.TextCenter())),
+	ui.RecipeVariant(keyAlign, string(AlignEnd), ui.RootStyle(styles.ItemsEnd(), styles.TextEnd())),
 
-	RecipeDefault(KeyVariant, string(Subtle)),
-	RecipeDefault(keyAlign, string(AlignStart)),
+	ui.RecipeDefault(ui.KeyVariant, string(Subtle)),
+	ui.RecipeDefault(keyAlign, string(AlignStart)),
 )

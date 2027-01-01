@@ -1,14 +1,20 @@
 package native_radio
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a native radio button.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a native radio button.
 func Root() *RootComponent {
-	element := Input().Type(RadioInputType).Element()
-	recipe.Part(element, RootPart)
+	element := element.Input().Type(element.RadioInputType).Element()
+	recipe.Part(element, ui.RootPart)
 	return &RootComponent{element: element}
 }
 
@@ -43,13 +49,13 @@ func (radio *RootComponent) Required() *RootComponent {
 }
 
 // Palette tints the radio button with a palette's fill.
-func (radio *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(radio.element, palette)
+func (radio *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(radio.element, palette)
 	return radio
 }
 
 // Element returns the input element.
-func (radio *RootComponent) Element() *HtmlElement { return radio.element }
+func (radio *RootComponent) Element() *element.HtmlElement { return radio.element }
 
 // Component returns the radio button for utility styles.
-func (radio *RootComponent) Component() *Comp { return &Comp{El: radio.element} }
+func (radio *RootComponent) Component() *components.Comp { return &components.Comp{El: radio.element} }

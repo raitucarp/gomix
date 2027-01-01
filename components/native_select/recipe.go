@@ -1,51 +1,57 @@
 package native_select
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the native select's default look. Apps can extend it.
-var recipe = NewRecipe("native-select",
-	RecipeBase(
-		RootStyle(
-			Relative(), WFull(), Z(0),
-			Has(SelectorParam(":disabled"), Opacity(Number(0.5))),
+var recipe = ui.NewRecipe("native-select",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.Relative(), styles.WFull(), styles.Z(0),
+			styles.Has(styles.SelectorParam(":disabled"), styles.Opacity(value.Number(0.5))),
 		),
-		PartStyle(partField,
-			BoxBorder(), WFull(), MinW(0), AppearanceNone(), RoundedMd(), CursorPointer(),
-			TextColor(TokenInk), TransitionColors(), Border(), BorderTransparent(), BgTransparent(),
-			Disabled(CursorNotAllowed()),
+		ui.PartStyle(partField,
+			styles.BoxBorder(), styles.WFull(), styles.MinW(0), styles.AppearanceNone(), styles.RoundedMd(), styles.CursorPointer(),
+			styles.TextColor(ui.TokenInk), styles.TransitionColors(), styles.Border(), styles.BorderTransparent(), styles.BgTransparent(),
+			styles.Disabled(styles.CursorNotAllowed()),
 		),
-		PartStyle(partIndicator,
-			Absolute(), InsetY(0), MyAuto(), Z(1), PointerEventsNone(), TextColor(TokenInkSoft),
+		ui.PartStyle(partIndicator,
+			styles.Absolute(), styles.InsetY(0), styles.MyAuto(), styles.Z(1), styles.PointerEventsNone(), styles.TextColor(ui.TokenInkSoft),
 		),
-		PartStyle(partOption, BgColor(TokenSurfaceCard), TextColor(TokenInk), Disabled(TextColor(TokenInkFaint))),
-		PartStyle(partOptionGroup, BgColor(TokenSurfaceCard), TextColor(TokenInkSoft)),
+		ui.PartStyle(partOption, styles.BgColor(ui.TokenSurfaceCard), styles.TextColor(ui.TokenInk), styles.Disabled(styles.TextColor(ui.TokenInkFaint))),
+		ui.PartStyle(partOptionGroup, styles.BgColor(ui.TokenSurfaceCard), styles.TextColor(ui.TokenInkSoft)),
 	),
 
 	// Sizes come before variants, so a variant's padding wins.
-	RecipeVariant(KeySize, string(SizeXs), PartStyle(partField, H(8), Ps(2), Pe(7), TextXs()), PartStyle(partIndicator, End(2))),
-	RecipeVariant(KeySize, string(SizeSm), PartStyle(partField, H(9), Ps(3), Pe(8), TextSm()), PartStyle(partIndicator, End(2))),
-	RecipeVariant(KeySize, string(SizeMd), PartStyle(partField, H(10), Ps(3), Pe(8), TextSm()), PartStyle(partIndicator, End(3))),
-	RecipeVariant(KeySize, string(SizeLg), PartStyle(partField, H(11), Ps(4), Pe(9), TextBase()), PartStyle(partIndicator, End(3))),
-	RecipeVariant(KeySize, string(SizeXl), PartStyle(partField, H(12), Ps(4), Pe(10), TextLg()), PartStyle(partIndicator, End(4))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.PartStyle(partField, styles.H(8), styles.Ps(2), styles.Pe(7), styles.TextXs()), ui.PartStyle(partIndicator, styles.End(2))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.PartStyle(partField, styles.H(9), styles.Ps(3), styles.Pe(8), styles.TextSm()), ui.PartStyle(partIndicator, styles.End(2))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.PartStyle(partField, styles.H(10), styles.Ps(3), styles.Pe(8), styles.TextSm()), ui.PartStyle(partIndicator, styles.End(3))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.PartStyle(partField, styles.H(11), styles.Ps(4), styles.Pe(9), styles.TextBase()), ui.PartStyle(partIndicator, styles.End(3))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.PartStyle(partField, styles.H(12), styles.Ps(4), styles.Pe(10), styles.TextLg()), ui.PartStyle(partIndicator, styles.End(4))),
 
-	RecipeVariant(KeyVariant, string(Outline),
-		PartStyle(partField, BorderColor(TokenEdge)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.PartStyle(partField, styles.BorderColor(ui.TokenEdge)),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		PartStyle(partField, BorderColor(TokenSurfaceTint), BgColor(TokenSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.PartStyle(partField, styles.BorderColor(ui.TokenSurfaceTint), styles.BgColor(ui.TokenSurfaceTint)),
 	),
-	RecipeVariant(KeyVariant, string(Plain)),
-	RecipeVariant(KeyVariant, string(Ghost),
-		PartStyle(partField, Hover(BgColor(TokenSurfaceTint))),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain)),
+	ui.RecipeVariant(ui.KeyVariant, string(Ghost),
+		ui.PartStyle(partField, styles.Hover(styles.BgColor(ui.TokenSurfaceTint))),
 	),
 
 	// States, after the variants so they win over their border.
-	RecipeCompound(map[VariantKey]string{},
-		PartStyle(partField,
-			FocusVisible(OutlineSolid(), OutlineWidth(1), OutlineColor(TokenPaletteHalo), BorderColor(TokenPaletteHalo)),
-			StateInvalid(BorderColor(TokenEdgeError), FocusVisible(OutlineColor(TokenEdgeError))),
-			CssData(SelectorParam("placeholder"), Has(SelectorParam("option[value='']:checked"), TextColor(TokenInkFaint))),
+	ui.RecipeCompound(map[ui.VariantKey]string{},
+		ui.PartStyle(partField,
+			styles.FocusVisible(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(ui.TokenPaletteHalo), styles.BorderColor(ui.TokenPaletteHalo)),
+			ui.StateInvalid(styles.BorderColor(ui.TokenEdgeError), styles.FocusVisible(styles.OutlineColor(ui.TokenEdgeError))),
+			styles.Data(styles.SelectorParam("placeholder"), styles.Has(styles.SelectorParam("option[value='']:checked"), styles.TextColor(ui.TokenInkFaint))),
 		),
 	),
 
-	RecipeDefault(KeyVariant, string(Outline)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Outline)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

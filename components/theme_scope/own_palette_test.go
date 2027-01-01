@@ -1,6 +1,8 @@
 package themescope
 
 import (
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"strings"
 	"testing"
 )
@@ -9,8 +11,8 @@ import (
 // a scope that sets a scheme and a palette needs its palette written for
 // itself too, or the scheme's default palette wins on it.
 func TestScopeWithSchemeAndPaletteKeepsItsPalette(t *testing.T) {
-	scope := Root(Text("Sourdough")).ColorSchemeDark().PaletteCyan()
-	styles := schemeStyles(ThemeDefault, scope.Element().GetNode())
+	scope := Root(element.Text("Sourdough")).ColorSchemeDark().PaletteCyan()
+	styles := schemeStyles(theme.Default, scope.Element().GetNode())
 	own := `:scope[data-palette="cyan"]{`
 	at := strings.Index(styles, own)
 	if at < 0 {

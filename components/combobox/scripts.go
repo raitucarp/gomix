@@ -1,10 +1,13 @@
 package combobox
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("combobox", scripts)
+	behavior.RegisterScripts("combobox", scripts)
 }

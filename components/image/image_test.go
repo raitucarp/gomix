@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -34,7 +36,7 @@ func TestFallback(t *testing.T) {
 	if !strings.Contains(html, `data-part="fallback"`) || !strings.Contains(html, `data-glyph="image-off"`) || !strings.Contains(html, `aria-hidden="true"`) {
 		t.Errorf("default fallback:\n%s", html)
 	}
-	custom := Root("/missing.jpg", "Missing").Fallback(Text("No picture")).Element().Render()
+	custom := Root("/missing.jpg", "Missing").Fallback(element.Text("No picture")).Element().Render()
 	if !strings.Contains(custom, "No picture") || strings.Contains(custom, "image-off") {
 		t.Errorf("custom fallback:\n%s", custom)
 	}
@@ -60,8 +62,8 @@ func TestScriptIsEmbedded(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{"object-fit:contain", `[data-state="error"]`, "aspect-ratio"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

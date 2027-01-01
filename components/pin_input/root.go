@@ -1,10 +1,16 @@
 package pin_input
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a pin input: a row of one-character cells.
 type RootComponent struct {
-	element     *HtmlElement
+	element     *element.HtmlElement
 	length      int
 	name        string
 	label       string
@@ -22,8 +28,8 @@ type RootComponent struct {
 
 // Root renders a pin input of four numeric cells.
 func Root() *RootComponent {
-	pin := &RootComponent{element: Div().Element(), length: 4, kind: Numeric, options: options{Type: Numeric}}
-	recipe.Part(pin.element, RootPart)
+	pin := &RootComponent{element: element.Div().Element(), length: 4, kind: Numeric, options: options{Type: Numeric}}
+	recipe.Part(pin.element, ui.RootPart)
 	pin.element.Role("group")
 	pin.render()
 	return pin
@@ -47,8 +53,8 @@ func (pin *RootComponent) render() {
 
 // cell renders the cell at index, holding its character of the default
 // value. Without JavaScript each cell is a one-character field of its own.
-func (pin *RootComponent) cell(index int, characters []rune) *HtmlElement {
-	cell := Input().Type(TextInputType).Element()
+func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElement {
+	cell := element.Input().Type(element.TextInputType).Element()
 	recipe.Part(cell, partInput)
 	if pin.masked {
 		cell.AddAttribute("type", "password")
@@ -73,9 +79,9 @@ func (pin *RootComponent) cell(index int, characters []rune) *HtmlElement {
 		cell.AddAttribute("placeholder", pin.placeholder)
 	}
 	if pin.kind == Numeric {
-		cell.AriaTranslation("label", Messages.DigitOf(index+1, pin.length))
+		cell.AriaTranslation("label", messages.Messages.DigitOf(index+1, pin.length))
 	} else {
-		cell.AriaTranslation("label", Messages.CharacterOf(index+1, pin.length))
+		cell.AriaTranslation("label", messages.Messages.CharacterOf(index+1, pin.length))
 	}
 	if pin.disabled {
 		cell.AddAttributeBool("disabled")
@@ -201,24 +207,24 @@ func (pin *RootComponent) Attached() *RootComponent {
 
 // Variant sets the cells' look.
 func (pin *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(pin.element, KeyVariant, string(variant))
+	recipe.Set(pin.element, ui.KeyVariant, string(variant))
 	return pin
 }
 
 // Size sets the cells' size.
 func (pin *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(pin.element, KeySize, string(size))
+	recipe.Set(pin.element, ui.KeySize, string(size))
 	return pin
 }
 
 // Palette sets the colour of the cells' focus ring.
-func (pin *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(pin.element, palette)
+func (pin *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(pin.element, palette)
 	return pin
 }
 
 // Element returns the pin input's element.
-func (pin *RootComponent) Element() *HtmlElement { return pin.element }
+func (pin *RootComponent) Element() *element.HtmlElement { return pin.element }
 
 // Component returns the pin input for utility styles.
-func (pin *RootComponent) Component() *Comp { return &Comp{El: pin.element} }
+func (pin *RootComponent) Component() *components.Comp { return &components.Comp{El: pin.element} }

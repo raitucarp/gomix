@@ -1,14 +1,21 @@
 package heading
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a heading.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a level 2 heading holding children.
-func Root(children ...IsComponent) *RootComponent {
-	element := H2().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.H2().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -24,7 +31,7 @@ func (heading *RootComponent) As(level Level) *RootComponent {
 
 // Size sets the heading's size.
 func (heading *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(heading.element, KeySize, string(size))
+	recipe.Set(heading.element, ui.KeySize, string(size))
 	return heading
 }
 
@@ -44,12 +51,14 @@ func (heading *RootComponent) Truncate() *RootComponent {
 // LineClamp shows at most lines lines of the heading, ending the last with
 // an ellipsis.
 func (heading *RootComponent) LineClamp(lines int) *RootComponent {
-	heading.element.Style(LineClamp(lines))
+	heading.element.Style(styles.LineClamp(lines))
 	return heading
 }
 
 // Element returns the heading's element.
-func (heading *RootComponent) Element() *HtmlElement { return heading.element }
+func (heading *RootComponent) Element() *element.HtmlElement { return heading.element }
 
 // Component returns the heading for utility styles.
-func (heading *RootComponent) Component() *Comp { return &Comp{El: heading.element} }
+func (heading *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: heading.element}
+}

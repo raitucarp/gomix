@@ -1,36 +1,42 @@
 package field
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the field's default look. Apps can extend it.
-var recipe = NewRecipe("field",
-	RecipeBase(
-		RootStyle(Flex(), FlexCol(), Gap(2), WFull(), Relative()),
-		PartStyle(partLabel,
-			InlineFlex(), ItemsCenter(), Gap(1), SelectNone(),
-			TextSm(), FontMedium(), TextColor(TokenInk),
-			StateDisabled(Opacity(Number(0.5))),
+var recipe = ui.NewRecipe("field",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.FlexCol(), styles.Gap(2), styles.WFull(), styles.Relative()),
+		ui.PartStyle(partLabel,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(1), styles.SelectNone(),
+			styles.TextSm(), styles.FontMedium(), styles.TextColor(ui.TokenInk),
+			ui.StateDisabled(styles.Opacity(value.Number(0.5))),
 		),
-		PartStyle(partRequiredIndicator,
-			TextColor(TokenInkError),
-			Is(SelectorParam("[hidden]"), Hidden()),
+		ui.PartStyle(partRequiredIndicator,
+			styles.TextColor(ui.TokenInkError),
+			styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden()),
 		),
-		PartStyle(partHelperText, TextXs(), TextColor(TokenInkSoft)),
-		PartStyle(partErrorText,
-			InlineFlex(), ItemsCenter(), Gap(1),
-			TextXs(), FontMedium(), TextColor(TokenInkError),
-			Is(SelectorParam("[hidden]"), Hidden()),
+		ui.PartStyle(partHelperText, styles.TextXs(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partErrorText,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(1),
+			styles.TextXs(), styles.FontMedium(), styles.TextColor(ui.TokenInkError),
+			styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden()),
 		),
-		PartStyle(partErrorIcon, FlexNone()),
+		ui.PartStyle(partErrorIcon, styles.FlexNone()),
 	),
 
-	RecipeVariant(KeyOrientation, string(OrientationVertical)),
-	RecipeVariant(KeyOrientation, string(OrientationHorizontal),
-		RootStyle(FlexRow(), FlexWrap(), ItemsCenter(), GapX(4), GapY(2),
-			DirectChildren(Grow(), Basis(Number(0)), MinW(0)),
+	ui.RecipeVariant(ui.KeyOrientation, string(ui.OrientationVertical)),
+	ui.RecipeVariant(ui.KeyOrientation, string(ui.OrientationHorizontal),
+		ui.RootStyle(styles.FlexRow(), styles.FlexWrap(), styles.ItemsCenter(), styles.GapX(4), styles.GapY(2),
+			styles.DirectChildren(styles.Grow(), styles.Basis(value.Number(0)), styles.MinW(0)),
 		),
-		PartStyle(partLabel, FlexNone(), W(32)),
-		PartStyle(partHelperText, BasisFull(), Ps(36)),
-		PartStyle(partErrorText, BasisFull(), Ps(36)),
+		ui.PartStyle(partLabel, styles.FlexNone(), styles.W(32)),
+		ui.PartStyle(partHelperText, styles.BasisFull(), styles.Ps(36)),
+		ui.PartStyle(partErrorText, styles.BasisFull(), styles.Ps(36)),
 	),
 
-	RecipeDefault(KeyOrientation, string(OrientationVertical)),
+	ui.RecipeDefault(ui.KeyOrientation, string(ui.OrientationVertical)),
 )

@@ -5,16 +5,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func countries() *RootComponent {
 	return Root(
-		Option("nl", Text("Netherlands")),
+		Option("nl", element.Text("Netherlands")),
 		OptionGroup("Asia",
-			Option("id", Text("Indonesia")),
-			Option("jp", Text("Japan")).Disabled(),
+			Option("id", element.Text("Indonesia")),
+			Option("jp", element.Text("Japan")).Disabled(),
 		),
 	)
 }
@@ -73,7 +75,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {
@@ -102,13 +104,13 @@ func recipeCSS(t *testing.T) string {
 // Options carry the theme's surface and ink, so the open list follows a
 // dark theme in browsers that draw it on white otherwise.
 func TestOptionsCarryTheThemeColours(t *testing.T) {
-	html := Root(OptionGroup("Fruit", Option("apple", Text("Apple")))).Element().Render()
+	html := Root(OptionGroup("Fruit", Option("apple", element.Text("Apple")))).Element().Render()
 	for _, want := range []string{`<option class="gomix-native-select__option"`, `<optgroup class="gomix-native-select__option-group"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("select lacks %s:\n%s", want, html)
 		}
 	}
-	css := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	css := strings.Join(recipe.CSS(theme.Default), "\n")
 	if !strings.Contains(css, ".gomix-native-select__option") || !strings.Contains(css, "background-color") {
 		t.Errorf("no option rule in:\n%s", css)
 	}

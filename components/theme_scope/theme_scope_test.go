@@ -4,6 +4,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/minify/v2"
 	minifycss "github.com/tdewolff/minify/v2/css"
 	"github.com/tdewolff/parse/v2"
@@ -11,9 +15,9 @@ import (
 )
 
 func darkPreview() *RootComponent {
-	badge := Span(Text("New")).Element()
-	SetPalette(badge, PaletteGreen)
-	return Root(Text("Preview"), Comp{El: badge}).ColorScheme(ColorSchemeDark).Palette(PaletteTeal)
+	badge := element.Span(element.Text("New")).Element()
+	ui.SetPalette(badge, ui.PaletteGreen)
+	return Root(element.Text("Preview"), components.Comp{El: badge}).ColorScheme(ColorSchemeDark).Palette(ui.PaletteTeal)
 }
 
 func TestScopeSetsSchemeAndPaletteAttributes(t *testing.T) {
@@ -26,7 +30,7 @@ func TestScopeSetsSchemeAndPaletteAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().ColorScheme(ColorSchemeLight).Palette(PalettePurple).Transparent().Element().Render()
+	long := Root().ColorScheme(ColorSchemeLight).Palette(ui.PalettePurple).Transparent().Element().Render()
 	short := Root().ColorSchemeLight().PalettePurple().Transparent().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -34,7 +38,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestForcedSchemeWritesItsTokensInAScopeBlock(t *testing.T) {
-	styles := schemeStyles(ThemeDefault, darkPreview().Element().GetNode())
+	styles := schemeStyles(theme.Default, darkPreview().Element().GetNode())
 	for _, want := range []string{
 		"@layer gomix.tokens{",
 		`@scope (.gomix-theme-scope[data-color-scheme="dark"]) to (.gomix-theme-scope[data-color-scheme="light"])`,
@@ -51,13 +55,13 @@ func TestForcedSchemeWritesItsTokensInAScopeBlock(t *testing.T) {
 }
 
 func TestPageWithoutForcedSchemeNeedsNoStyles(t *testing.T) {
-	if styles := schemeStyles(ThemeDefault, Root(Text("Plain")).PaletteBlue().Element().GetNode()); styles != "" {
+	if styles := schemeStyles(theme.Default, Root(element.Text("Plain")).PaletteBlue().Element().GetNode()); styles != "" {
 		t.Errorf("expected no styles, got:\n%s", styles)
 	}
 }
 
 func TestSchemeStylesSurviveMinifying(t *testing.T) {
-	styles := schemeStyles(ThemeDefault, darkPreview().Element().GetNode())
+	styles := schemeStyles(theme.Default, darkPreview().Element().GetNode())
 	minifier := minify.New()
 	minifier.AddFunc("text/css", minifycss.Minify)
 	minified, err := minifier.String("text/css", styles)
@@ -71,7 +75,7 @@ func TestSchemeStylesSurviveMinifying(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		checkCSS(t, rule)
 	}
 }

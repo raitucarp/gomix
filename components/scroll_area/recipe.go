@@ -1,38 +1,43 @@
 package scroll_area
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // recipe is the scroll area's default look. Apps can extend it.
-var recipe = NewRecipe("scroll-area",
-	RecipeBase(
-		RootStyle(
-			Relative(), ScrollbarGutterStable(), RoundedMd(),
-			ScrollbarThumbColor(TokenEdgeStrong),
-			FocusVisible(OutlineColor(TokenPaletteHalo)),
+var recipe = ui.NewRecipe("scroll-area",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.Relative(), styles.ScrollbarGutterStable(), styles.RoundedMd(),
+			styles.ScrollbarThumbColor(ui.TokenEdgeStrong),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
 	),
 
-	RecipeVariant(KeyVariant, string(OnHover),
-		RootStyle(
-			ScrollbarColorTransparent(),
-			Hover(ScrollbarThumbColor(TokenEdgeStrong)),
-			FocusVisible(ScrollbarThumbColor(TokenEdgeStrong)),
+	ui.RecipeVariant(ui.KeyVariant, string(OnHover),
+		ui.RootStyle(
+			styles.ScrollbarColorTransparent(),
+			styles.Hover(styles.ScrollbarThumbColor(ui.TokenEdgeStrong)),
+			styles.FocusVisible(styles.ScrollbarThumbColor(ui.TokenEdgeStrong)),
 		),
 	),
-	RecipeVariant(KeyVariant, string(Always)),
+	ui.RecipeVariant(ui.KeyVariant, string(Always)),
 
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(ScrollbarThin())),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(ScrollbarAuto())),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.ScrollbarThin())),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.ScrollbarAuto())),
 
-	RecipeVariant(keyAxis, string(AxisVertical), RootStyle(OverflowYAuto(), OverflowXHidden())),
-	RecipeVariant(keyAxis, string(AxisHorizontal),
-		RootStyle(OverflowXAuto(), OverflowYHidden()),
-		PartStyle(partContent, WMax(), MinWFull()),
+	ui.RecipeVariant(keyAxis, string(AxisVertical), ui.RootStyle(styles.OverflowYAuto(), styles.OverflowXHidden())),
+	ui.RecipeVariant(keyAxis, string(AxisHorizontal),
+		ui.RootStyle(styles.OverflowXAuto(), styles.OverflowYHidden()),
+		ui.PartStyle(partContent, styles.WMax(), styles.MinWFull()),
 	),
-	RecipeVariant(keyAxis, string(AxisBoth),
-		RootStyle(OverflowAuto()),
-		PartStyle(partContent, WMax(), MinWFull()),
+	ui.RecipeVariant(keyAxis, string(AxisBoth),
+		ui.RootStyle(styles.OverflowAuto()),
+		ui.PartStyle(partContent, styles.WMax(), styles.MinWFull()),
 	),
 
-	RecipeDefault(KeyVariant, string(OnHover)),
-	RecipeDefault(KeySize, string(SizeSm)),
-	RecipeDefault(keyAxis, string(AxisVertical)),
+	ui.RecipeDefault(ui.KeyVariant, string(OnHover)),
+	ui.RecipeDefault(ui.KeySize, string(SizeSm)),
+	ui.RecipeDefault(keyAxis, string(AxisVertical)),
 )

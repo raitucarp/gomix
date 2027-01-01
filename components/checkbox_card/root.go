@@ -1,41 +1,49 @@
 package checkbox_card
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a checkbox card.
 type RootComponent struct {
-	element   *HtmlElement
-	input     *HtmlElement
-	indicator *HtmlElement
+	element   *element.HtmlElement
+	input     *element.HtmlElement
+	indicator *element.HtmlElement
 }
 
 // Root renders a card around its children: a Label, a Description, any
 // other content such as an icon, and an Addon footer. The card toggles a
 // checkbox submitted with its form.
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	element.ChangeTagName("label")
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	theElement.ChangeTagName("label")
+	recipe.Part(theElement, ui.RootPart)
 
-	input := Input().Element()
+	input := element.Input().Element()
 	input.AddAttribute("type", "checkbox")
 	recipe.Part(input, partInput)
-	content := Div().Element()
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
-	check := GlyphRender(GlyphCheck)
+	check := glyph.Render(ui.GlyphCheck)
 	recipe.Part(check, partCheck)
-	indicator := Span(check).Element()
+	indicator := element.Span(check).Element()
 	recipe.Part(indicator, partIndicator)
-	control := Div(content, indicator).Element()
+	control := element.Div(content, indicator).Element()
 	recipe.Part(control, partControl)
-	element.Children(input, control)
+	theElement.Children(input, control)
 
 	for _, child := range children {
 		if addon, isAddon := child.(*AddonComponent); isAddon {
-			element.Children(addon.element)
+			theElement.Children(addon.element)
 		} else {
 			content.Children(child.Element())
 		}
 	}
-	return &RootComponent{element: element, input: input, indicator: indicator}
+	return &RootComponent{element: theElement, input: input, indicator: indicator}
 }
 
 // Name sets the name the value is submitted under.
@@ -86,7 +94,7 @@ func (card *RootComponent) Disabled() *RootComponent {
 
 // ReadOnly keeps the card in its state while still submitting it.
 func (card *RootComponent) ReadOnly() *RootComponent {
-	CheckableReadOnly(card.input)
+	behavior.CheckableReadOnly(card.input)
 	card.element.AddAttributeBool("data-readonly")
 	return card
 }
@@ -101,24 +109,24 @@ func (card *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the card's look.
 func (card *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(card.element, KeyVariant, string(variant))
+	recipe.Set(card.element, ui.KeyVariant, string(variant))
 	return card
 }
 
 // Size sets the card's padding and text size.
 func (card *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(card.element, KeySize, string(size))
+	recipe.Set(card.element, ui.KeySize, string(size))
 	return card
 }
 
 // Palette sets the colour of the selected card and the focus ring.
-func (card *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(card.element, palette)
+func (card *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(card.element, palette)
 	return card
 }
 
 // Element returns the card's element.
-func (card *RootComponent) Element() *HtmlElement { return card.element }
+func (card *RootComponent) Element() *element.HtmlElement { return card.element }
 
 // Component returns the card for utility styles.
-func (card *RootComponent) Component() *Comp { return &Comp{El: card.element} }
+func (card *RootComponent) Component() *components.Comp { return &components.Comp{El: card.element} }

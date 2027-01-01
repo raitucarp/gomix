@@ -1,9 +1,11 @@
 package command
 
+import "github.com/raitucarp/gomix/components"
+
 // Entry is what a command palette lists: an Item, an ItemGroup or a
 // Separator.
 type Entry interface {
-	IsComponent
+	components.IsComponent
 	// items returns the commands the entry holds.
 	items() []*ItemComponent
 }

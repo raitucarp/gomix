@@ -1,46 +1,52 @@
 package alert
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the alert's default look. Apps can extend it.
-var recipe = NewRecipe("alert",
-	RecipeBase(
-		RootStyle(
-			Flex(), ItemsStart(), RoundedLg(), TextColor(TokenPaletteInk),
-			Border(), BorderSolid(), BorderTransparent(),
+var recipe = ui.NewRecipe("alert",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.Flex(), styles.ItemsStart(), styles.RoundedLg(), styles.TextColor(ui.TokenPaletteInk),
+			styles.Border(), styles.BorderSolid(), styles.BorderTransparent(),
 			// The close button hides the alert with the hidden attribute.
-			Is(SelectorParam("[hidden]"), Hidden()),
+			styles.Is(styles.SelectorParam("[hidden]"), styles.Hidden()),
 		),
-		PartStyle(partIndicator, InlineFlex(), FlexNone(), ItemsCenter(), JustifyCenter(), DirectChildren(WFull(), HFull())),
-		PartStyle(partContent, Flex(), FlexCol(), Gap(1), FlexBy(Number(1)), MinW(0)),
-		PartStyle(partTitle, FontSemibold()),
-		PartStyle(partCloseArea, FlexNone(), NegMy(1), NegMe(1)),
+		ui.PartStyle(partIndicator, styles.InlineFlex(), styles.FlexNone(), styles.ItemsCenter(), styles.JustifyCenter(), styles.DirectChildren(styles.WFull(), styles.HFull())),
+		ui.PartStyle(partContent, styles.Flex(), styles.FlexCol(), styles.Gap(1), styles.FlexBy(value.Number(1)), styles.MinW(0)),
+		ui.PartStyle(partTitle, styles.FontSemibold()),
+		ui.PartStyle(partCloseArea, styles.FlexNone(), styles.NegMy(1), styles.NegMe(1)),
 	),
 
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenPaletteSurfaceSoft)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceSoft)),
 	),
-	RecipeVariant(KeyVariant, string(Surface),
-		RootStyle(BgColor(TokenPaletteSurfaceSoft), BorderColor(TokenPaletteSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Surface),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.BorderColor(ui.TokenPaletteSurfaceTint)),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(BorderColor(TokenPaletteEdge)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(styles.BorderColor(ui.TokenPaletteEdge)),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
-	),
-
-	RecipeVariant(KeySize, string(SizeSm),
-		RootStyle(Gap(2), Px(3), Py(2), TextXs()),
-		PartStyle(partIndicator, W(4), H(4)),
-	),
-	RecipeVariant(KeySize, string(SizeMd),
-		RootStyle(Gap(3), Px(4), Py(3), TextSm()),
-		PartStyle(partIndicator, W(5), H(5)),
-	),
-	RecipeVariant(KeySize, string(SizeLg),
-		RootStyle(Gap(3), Px(4), Py(4), TextBase()),
-		PartStyle(partIndicator, W(5), H(5)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 	),
 
-	RecipeDefault(KeyVariant, string(Subtle)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm),
+		ui.RootStyle(styles.Gap(2), styles.Px(3), styles.Py(2), styles.TextXs()),
+		ui.PartStyle(partIndicator, styles.W(4), styles.H(4)),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd),
+		ui.RootStyle(styles.Gap(3), styles.Px(4), styles.Py(3), styles.TextSm()),
+		ui.PartStyle(partIndicator, styles.W(5), styles.H(5)),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg),
+		ui.RootStyle(styles.Gap(3), styles.Px(4), styles.Py(4), styles.TextBase()),
+		ui.PartStyle(partIndicator, styles.W(5), styles.H(5)),
+	),
+
+	ui.RecipeDefault(ui.KeyVariant, string(Subtle)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

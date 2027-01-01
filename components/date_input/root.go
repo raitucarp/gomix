@@ -1,6 +1,9 @@
 package dateinput
 
 import (
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
@@ -8,9 +11,9 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element        *HtmlElement
-	label          *HtmlElement
-	field          *HtmlElement
+	element        *element.HtmlElement
+	label          *element.HtmlElement
+	field          *element.HtmlElement
 	name           string
 	identifier     string
 	value          string
@@ -32,14 +35,14 @@ type RootComponent struct {
 // their ids, so it must be unique on the page.
 func Root(name string) *RootComponent {
 	input := &RootComponent{
-		element:    Div().Element(),
+		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
 		order:      MonthDayYear,
 		separator:  "/",
 		submitted:  true,
 	}
-	recipe.Part(input.element, RootPart)
+	recipe.Part(input.element, ui.RootPart)
 	input.update()
 	return input
 }
@@ -67,8 +70,8 @@ func (input *RootComponent) update() {
 }
 
 // native renders the browser's date input.
-func (input *RootComponent) native() *HtmlElement {
-	field := Input().Type(DateInputType).Name(input.name).Element()
+func (input *RootComponent) native() *element.HtmlElement {
+	field := element.Input().Type(element.DateInputType).Name(input.name).Element()
 	recipe.Part(field, partInput)
 	field.Id(input.identifier)
 	for attribute, value := range map[string]string{"value": input.value, "min": input.min, "max": input.max} {
@@ -88,8 +91,8 @@ func (input *RootComponent) native() *HtmlElement {
 
 // segments renders the day, month and year spin buttons and the hidden
 // input holding the date.
-func (input *RootComponent) segments() *HtmlElement {
-	control := Div().Element()
+func (input *RootComponent) segments() *element.HtmlElement {
+	control := element.Div().Element()
 	recipe.Part(control, partControl)
 	control.Id(input.identifier)
 	control.Role("group")
@@ -105,12 +108,12 @@ func (input *RootComponent) segments() *HtmlElement {
 	}
 	for index, name := range input.order.segments() {
 		if index > 0 {
-			separator := Span(Text(input.separator)).Element()
+			separator := element.Span(element.Text(input.separator)).Element()
 			recipe.Part(separator, partSeparator)
 			separator.Aria("hidden", "true")
 			control.Children(separator)
 		}
-		segment := Span().Element()
+		segment := element.Span().Element()
 		recipe.Part(segment, partSegment)
 		segment.Role("spinbutton")
 		segment.AddAttribute("data-segment", name)
@@ -121,11 +124,11 @@ func (input *RootComponent) segments() *HtmlElement {
 		if values[name] != "" {
 			segment.Aria("valuenow", values[name])
 			segment.Aria("valuetext", values[name])
-			segment.Children(Text(padded(values[name], name)))
+			segment.Children(element.Text(padded(values[name], name)))
 		} else {
-			segment.AriaTranslation("valuetext", Messages.Empty())
+			segment.AriaTranslation("valuetext", messages.Messages.Empty())
 			segment.AddAttributeBool("data-placeholder-shown")
-			segment.Children(Text(segmentPlaceholders[name]))
+			segment.Children(element.Text(segmentPlaceholders[name]))
 		}
 		if !input.disabled {
 			segment.TabIndex(0)
@@ -134,7 +137,7 @@ func (input *RootComponent) segments() *HtmlElement {
 		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
-	hidden := Input().Type(HiddenInputType).Name(input.name).Value(input.value).Element()
+	hidden := element.Input().Type(element.HiddenInputType).Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
 	if !input.submitted {
 		hidden.RemoveAttribute("name")
@@ -151,7 +154,7 @@ func (input *RootComponent) segments() *HtmlElement {
 
 // states marks an input element, or a segment, disabled, read-only,
 // required or invalid.
-func (input *RootComponent) states(target *HtmlElement) {
+func (input *RootComponent) states(target *element.HtmlElement) {
 	native := !input.segmented
 	if input.disabled {
 		if native {

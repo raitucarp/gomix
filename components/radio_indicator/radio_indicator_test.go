@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -31,7 +33,7 @@ func TestStatesAreDataAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Variant(Outline).Size(SizeSm).Palette(PaletteTeal).Element().Render()
+	long := Root().Variant(Outline).Size(SizeSm).Palette(ui.PaletteTeal).Element().Render()
 	short := Root().VariantOutline().SizeSmall().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -44,7 +46,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestFollowsANativeRadioButtonBeforeIt(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{":checked + *", ":disabled + *", "border-radius", `[data-variant="inverted"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -53,7 +55,7 @@ func TestFollowsANativeRadioButtonBeforeIt(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -71,7 +73,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 }
 
 func TestCirclesUseAValidRadius(t *testing.T) {
-	css := strings.Join(recipe.CSS(ThemeDefault), "")
+	css := strings.Join(recipe.CSS(theme.Default), "")
 	if !strings.Contains(css, "border-radius:50%") || strings.Contains(css, "infinity") {
 		t.Errorf("expected a 50%% radius:\n%s", css)
 	}
@@ -81,7 +83,7 @@ func TestCirclesUseAValidRadius(t *testing.T) {
 // indicator is a small fixed box, so a width in percent stretches it
 // across, or far past, whatever holds it.
 func TestSizesAreFixed(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, "data-size") && strings.Contains(rule, "100%") {
 			t.Errorf("a size is a share of the parent: %s", rule)
 		}

@@ -1,14 +1,20 @@
 package native_checkbox
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a native checkbox.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a native checkbox.
 func Root() *RootComponent {
-	element := Input().Type(CheckboxInputType).Element()
-	recipe.Part(element, RootPart)
+	element := element.Input().Type(element.CheckboxInputType).Element()
+	recipe.Part(element, ui.RootPart)
 	return &RootComponent{element: element}
 }
 
@@ -43,13 +49,15 @@ func (checkbox *RootComponent) Required() *RootComponent {
 }
 
 // Palette tints the checkbox with a palette's fill.
-func (checkbox *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(checkbox.element, palette)
+func (checkbox *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(checkbox.element, palette)
 	return checkbox
 }
 
 // Element returns the input element.
-func (checkbox *RootComponent) Element() *HtmlElement { return checkbox.element }
+func (checkbox *RootComponent) Element() *element.HtmlElement { return checkbox.element }
 
 // Component returns the checkbox for utility styles.
-func (checkbox *RootComponent) Component() *Comp { return &Comp{El: checkbox.element} }
+func (checkbox *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: checkbox.element}
+}

@@ -1,10 +1,15 @@
 package formatnumber
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a number written for a locale.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	value   float64
 	locale  Locale
 	options options
@@ -14,8 +19,8 @@ type RootComponent struct {
 // Root renders value as text in a data element whose value attribute
 // keeps the number itself.
 func Root(value float64) *RootComponent {
-	element := Data(Text("")).Element()
-	recipe.Part(element, RootPart)
+	element := element.Data(element.Text("")).Element()
+	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("value", strconv.FormatFloat(value, 'f', -1, 64))
 	return &RootComponent{element: element, value: value, locale: English}
 }
@@ -111,11 +116,13 @@ func (number *RootComponent) String() string {
 }
 
 // Element returns the number's element, its text formatted.
-func (number *RootComponent) Element() *HtmlElement {
+func (number *RootComponent) Element() *element.HtmlElement {
 	number.element.GetNode().FirstChild.Data = number.String()
 	number.refresh.attach(number.element, number.locale, number.options)
 	return number.element
 }
 
 // Component returns the number for utility styles.
-func (number *RootComponent) Component() *Comp { return &Comp{El: number.Element()} }
+func (number *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: number.Element()}
+}

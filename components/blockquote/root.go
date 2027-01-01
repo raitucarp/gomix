@@ -1,15 +1,21 @@
 package blockquote
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a quotation with its attribution.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a quotation holding its parts: an optional Icon, the
 // Content and an optional Caption.
-func Root(children ...IsComponent) *RootComponent {
-	element := Figure().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.Figure().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -18,7 +24,7 @@ func Root(children ...IsComponent) *RootComponent {
 
 // Variant sets the quotation's look.
 func (quotation *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(quotation.element, KeyVariant, string(variant))
+	recipe.Set(quotation.element, ui.KeyVariant, string(variant))
 	return quotation
 }
 
@@ -29,13 +35,15 @@ func (quotation *RootComponent) Align(alignment Alignment) *RootComponent {
 }
 
 // Palette sets the colours of the quotation's bar and icon.
-func (quotation *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(quotation.element, palette)
+func (quotation *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(quotation.element, palette)
 	return quotation
 }
 
 // Element returns the quotation's element.
-func (quotation *RootComponent) Element() *HtmlElement { return quotation.element }
+func (quotation *RootComponent) Element() *element.HtmlElement { return quotation.element }
 
 // Component returns the quotation for utility styles.
-func (quotation *RootComponent) Component() *Comp { return &Comp{El: quotation.element} }
+func (quotation *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: quotation.element}
+}

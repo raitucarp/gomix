@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -91,7 +94,7 @@ func TestMultipleMarksTheTree(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := files().Variant(Solid).Size(SizeXs).Palette(PaletteGreen).Element().Render()
+	long := files().Variant(Solid).Size(SizeXs).Palette(ui.PaletteGreen).Element().Render()
 	short := files().VariantSolid().SizeExtraSmall().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -104,13 +107,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
-	if err := CheckScript(scripts, treeViewData, treeBinding, itemBinding, rowBinding, branchIndicatorBinding, checkboxBinding, groupBinding, hiddenInputsBinding); err != nil {
+	if err := behavior.CheckScript(scripts, treeViewData, treeBinding, itemBinding, rowBinding, branchIndicatorBinding, checkboxBinding, groupBinding, hiddenInputsBinding); err != nil {
 		t.Error(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -125,7 +128,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-tree-view__item-row", "[hidden]", `[data-state=checked]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

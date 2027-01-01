@@ -1,10 +1,13 @@
 package calendar
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("calendar", scripts)
+	behavior.RegisterScripts("calendar", scripts)
 }

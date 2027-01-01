@@ -1,19 +1,21 @@
 package link
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strings"
 	"testing"
 )
 
 func TestRendersAnAnchorWithItsAddress(t *testing.T) {
-	html := Root(Text("Guides")).Href("/guides").Element().Render()
+	html := Root(element.Text("Guides")).Href("/guides").Element().Render()
 	if !strings.HasPrefix(html, "<a ") || !strings.Contains(html, `href="/guides"`) || !strings.Contains(html, `data-variant="plain"`) {
 		t.Errorf("unexpected link:\n%s", html)
 	}
 }
 
 func TestExternalOpensSafelyInANewTabAndSaysSo(t *testing.T) {
-	html := Root(Text("Open UI")).Href("https://open-ui.org").External().External().Element().Render()
+	html := Root(element.Text("Open UI")).Href("https://open-ui.org").External().External().Element().Render()
 	for _, want := range []string{`target="_blank"`, `rel="noopener noreferrer"`, `data-glyph="external-link"`, "opens in a new tab"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("external link lacks %s:\n%s", want, html)
@@ -25,14 +27,14 @@ func TestExternalOpensSafelyInANewTabAndSaysSo(t *testing.T) {
 }
 
 func TestCurrentMarksThePage(t *testing.T) {
-	if html := Root(Text("Home")).Current().Element().Render(); !strings.Contains(html, `aria-current="page"`) {
+	if html := Root(element.Text("Home")).Current().Element().Render(); !strings.Contains(html, `aria-current="page"`) {
 		t.Errorf("current link lacks aria-current:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("Guides")).Variant(Underlined).Palette(PaletteTeal).Element().Render()
-	short := Root(Text("Guides")).VariantUnderlined().PaletteTeal().Element().Render()
+	long := Root(element.Text("Guides")).Variant(Underlined).Palette(ui.PaletteTeal).Element().Render()
+	short := Root(element.Text("Guides")).VariantUnderlined().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}

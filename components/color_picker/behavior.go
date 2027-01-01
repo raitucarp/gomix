@@ -1,33 +1,36 @@
 package color_picker
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("color-picker", scripts) }
+func init() { behavior.RegisterScripts("color-picker", scripts) }
 
 // colorPickerData is the data object of scripts/gomixColorPicker.js.
-const colorPickerData ScriptData = "gomixColorPicker"
+const colorPickerData behavior.ScriptData = "gomixColorPicker"
 
 // Its bind objects, one per part.
 const (
-	nativeInputBinding       ScriptBinding = "nativeInput"
-	triggerBinding           ScriptBinding = "trigger"
-	triggerSwatchBinding     ScriptBinding = "triggerSwatch"
-	valueTextBinding         ScriptBinding = "valueText"
-	contentBinding           ScriptBinding = "content"
-	areaBinding              ScriptBinding = "area"
-	areaThumbBinding         ScriptBinding = "areaThumb"
-	channelSliderBinding     ScriptBinding = "channelSlider"
-	channelTrackBinding      ScriptBinding = "channelTrack"
-	channelThumbBinding      ScriptBinding = "channelThumb"
-	channelGroupBinding      ScriptBinding = "channelGroup"
-	channelFieldBinding      ScriptBinding = "channelField"
-	channelInputBinding      ScriptBinding = "channelInput"
-	formatSelectBinding      ScriptBinding = "formatSelect"
-	eyeDropperTriggerBinding ScriptBinding = "eyeDropperTrigger"
-	swatchTriggerBinding     ScriptBinding = "swatchTrigger"
+	nativeInputBinding       behavior.ScriptBinding = "nativeInput"
+	triggerBinding           behavior.ScriptBinding = "trigger"
+	triggerSwatchBinding     behavior.ScriptBinding = "triggerSwatch"
+	valueTextBinding         behavior.ScriptBinding = "valueText"
+	contentBinding           behavior.ScriptBinding = "content"
+	areaBinding              behavior.ScriptBinding = "area"
+	areaThumbBinding         behavior.ScriptBinding = "areaThumb"
+	channelSliderBinding     behavior.ScriptBinding = "channelSlider"
+	channelTrackBinding      behavior.ScriptBinding = "channelTrack"
+	channelThumbBinding      behavior.ScriptBinding = "channelThumb"
+	channelGroupBinding      behavior.ScriptBinding = "channelGroup"
+	channelFieldBinding      behavior.ScriptBinding = "channelField"
+	channelInputBinding      behavior.ScriptBinding = "channelInput"
+	formatSelectBinding      behavior.ScriptBinding = "formatSelect"
+	eyeDropperTriggerBinding behavior.ScriptBinding = "eyeDropperTrigger"
+	swatchTriggerBinding     behavior.ScriptBinding = "swatchTrigger"
 )
 
 // options is the options object gomixColorPicker takes.
@@ -38,4 +41,4 @@ type options struct {
 }
 
 // areaValueMessage is what gomixColorPicker says the area's thumb holds.
-const areaValueMessage ScriptMessage = "saturation-and-brightness-value"
+const areaValueMessage behavior.ScriptMessage = "saturation-and-brightness-value"

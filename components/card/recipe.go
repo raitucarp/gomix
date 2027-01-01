@@ -1,61 +1,67 @@
 package card
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the card's default look. Apps can extend it.
-var recipe = NewRecipe("card",
-	RecipeBase(
-		RootStyle(
-			Flex(), FlexCol(), Relative(), MinW(0), OverflowHidden(),
-			RoundedXl(), TextColor(TokenInk), TextStart(), WrapBreakWord(),
+var recipe = ui.NewRecipe("card",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.Flex(), styles.FlexCol(), styles.Relative(), styles.MinW(0), styles.OverflowHidden(),
+			styles.RoundedXl(), styles.TextColor(ui.TokenInk), styles.TextStart(), styles.WrapBreakWord(),
 		),
-		PartStyle(partMedia, FlexNone(), OverflowHidden(),
-			DirectChildren(Block(), WFull(), HFull(), ObjectCover()),
+		ui.PartStyle(partMedia, styles.FlexNone(), styles.OverflowHidden(),
+			styles.DirectChildren(styles.Block(), styles.WFull(), styles.HFull(), styles.ObjectCover()),
 		),
-		PartStyle(partContent, Flex(), FlexCol(), Grow(), MinW(0)),
-		PartStyle(partHeader, Flex(), FlexCol(), GapBy(Rem(0.375))),
-		PartStyle(partBody, Flex(), FlexCol(), Grow()),
-		PartStyle(partFooter, Flex(), ItemsCenter(), Gap(2)),
-		PartStyle(partTitle, M(0), FontSemibold()),
-		PartStyle(partDescription, M(0), TextColor(TokenInkSoft), TextSm()),
+		ui.PartStyle(partContent, styles.Flex(), styles.FlexCol(), styles.Grow(), styles.MinW(0)),
+		ui.PartStyle(partHeader, styles.Flex(), styles.FlexCol(), styles.GapBy(value.Rem(0.375))),
+		ui.PartStyle(partBody, styles.Flex(), styles.FlexCol(), styles.Grow()),
+		ui.PartStyle(partFooter, styles.Flex(), styles.ItemsCenter(), styles.Gap(2)),
+		ui.PartStyle(partTitle, styles.M(0), styles.FontSemibold()),
+		ui.PartStyle(partDescription, styles.M(0), styles.TextColor(ui.TokenInkSoft), styles.TextSm()),
 	),
 
-	RecipeVariant(KeyVariant, string(Elevated),
-		RootStyle(BgColor(TokenSurfaceCard), ShadowMd()),
+	ui.RecipeVariant(ui.KeyVariant, string(Elevated),
+		ui.RootStyle(styles.BgColor(ui.TokenSurfaceCard), styles.ShadowMd()),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(styles.BgColor(ui.TokenSurfaceCard), styles.Border(), styles.BorderColor(ui.TokenEdge)),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenSurfaceTint)),
-	),
-
-	RecipeVariant(KeySize, string(SizeSm),
-		PartStyle(partHeader, Px(4), Pt(4)),
-		PartStyle(partBody, CssP(4)),
-		PartStyle(partFooter, Px(4), Pb(4), Is(SelectorParam(afterHeader), Pt(4))),
-		PartStyle(partTitle, TextBase()),
-	),
-	RecipeVariant(KeySize, string(SizeMd),
-		PartStyle(partHeader, Px(6), Pt(6)),
-		PartStyle(partBody, CssP(6)),
-		PartStyle(partFooter, Px(6), Pb(6), Is(SelectorParam(afterHeader), Pt(6))),
-		PartStyle(partTitle, TextLg()),
-	),
-	RecipeVariant(KeySize, string(SizeLg),
-		PartStyle(partHeader, Px(7), Pt(7)),
-		PartStyle(partBody, CssP(7)),
-		PartStyle(partFooter, Px(7), Pb(7), Is(SelectorParam(afterHeader), Pt(7))),
-		PartStyle(partTitle, TextXl()),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.BgColor(ui.TokenSurfaceTint)),
 	),
 
-	RecipeVariant(KeyOrientation, string(OrientationVertical)),
-	RecipeVariant(KeyOrientation, string(OrientationHorizontal),
-		RootStyle(FlexRow()),
-		PartStyle(partMedia, WFraction(0.4), MaxW(64)),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm),
+		ui.PartStyle(partHeader, styles.Px(4), styles.Pt(4)),
+		ui.PartStyle(partBody, styles.P(4)),
+		ui.PartStyle(partFooter, styles.Px(4), styles.Pb(4), styles.Is(styles.SelectorParam(afterHeader), styles.Pt(4))),
+		ui.PartStyle(partTitle, styles.TextBase()),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd),
+		ui.PartStyle(partHeader, styles.Px(6), styles.Pt(6)),
+		ui.PartStyle(partBody, styles.P(6)),
+		ui.PartStyle(partFooter, styles.Px(6), styles.Pb(6), styles.Is(styles.SelectorParam(afterHeader), styles.Pt(6))),
+		ui.PartStyle(partTitle, styles.TextLg()),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg),
+		ui.PartStyle(partHeader, styles.Px(7), styles.Pt(7)),
+		ui.PartStyle(partBody, styles.P(7)),
+		ui.PartStyle(partFooter, styles.Px(7), styles.Pb(7), styles.Is(styles.SelectorParam(afterHeader), styles.Pt(7))),
+		ui.PartStyle(partTitle, styles.TextXl()),
 	),
 
-	RecipeDefault(KeyVariant, string(Outline)),
-	RecipeDefault(KeySize, string(SizeMd)),
-	RecipeDefault(KeyOrientation, string(OrientationVertical)),
+	ui.RecipeVariant(ui.KeyOrientation, string(ui.OrientationVertical)),
+	ui.RecipeVariant(ui.KeyOrientation, string(ui.OrientationHorizontal),
+		ui.RootStyle(styles.FlexRow()),
+		ui.PartStyle(partMedia, styles.WFraction(0.4), styles.MaxW(64)),
+	),
+
+	ui.RecipeDefault(ui.KeyVariant, string(Outline)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyOrientation, string(ui.OrientationVertical)),
 )
 
 // afterHeader matches a part that comes straight after the card's header.

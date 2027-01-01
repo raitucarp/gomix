@@ -1,13 +1,18 @@
 package steps
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // DescriptionComponent is a line saying what a step is about.
 type DescriptionComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Description renders a step's description, under its title.
-func Description(children ...IsComponent) *DescriptionComponent {
-	element := Span().Element()
+func Description(children ...components.IsComponent) *DescriptionComponent {
+	element := element.Span().Element()
 	recipe.Part(element, partDescription)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -16,4 +21,4 @@ func Description(children ...IsComponent) *DescriptionComponent {
 }
 
 // Element returns the description's element.
-func (description *DescriptionComponent) Element() *HtmlElement { return description.element }
+func (description *DescriptionComponent) Element() *element.HtmlElement { return description.element }

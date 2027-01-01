@@ -1,11 +1,15 @@
 package color_picker
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/value"
+	"strings"
+)
 
 // gradientStop is a colour at zero or more positions of a gradient.
 type gradientStop struct {
-	color     Value
-	positions []Value
+	color     value.Value
+	positions []value.Value
 }
 
 // Value renders the stop, e.g. "var(--gomix-surface) 0 50%".
@@ -32,11 +36,11 @@ func (gradient conicGradient) Value() string {
 // checkerboard, as on a colour swatch, is the light and dark squares a translucent colour is
 // painted over, one quarter of a tile each.
 var checkerboard = conicGradient{
-	{TokenSurfaceStrong, []Value{Percent(25)}},
-	{TokenSurface, []Value{Number(0), Percent(50)}},
-	{TokenSurfaceStrong, []Value{Number(0), Percent(75)}},
-	{TokenSurface, []Value{Number(0)}},
+	{ui.TokenSurfaceStrong, []value.Value{value.Percent(25)}},
+	{ui.TokenSurface, []value.Value{value.Number(0), value.Percent(50)}},
+	{ui.TokenSurfaceStrong, []value.Value{value.Number(0), value.Percent(75)}},
+	{ui.TokenSurface, []value.Value{value.Number(0)}},
 }
 
 // checkerboardTile is the size of one tile of four squares.
-var checkerboardTile = ValuePx(8)
+var checkerboardTile = value.Px(8)

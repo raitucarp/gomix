@@ -5,18 +5,21 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func rename() *RootComponent {
 	return Root("rename",
-		Trigger(Text("Rename")),
+		Trigger(element.Text("Rename")),
 		DialogBackdrop(),
 		Content(
-			Header(Title(Text("Rename file")), Description(Text("Choose a new name."))),
-			Body(Text("Name")),
-			Footer(ActionTrigger(Text("Cancel")), ActionTrigger(Text("Save")).VariantSolid().Value("save")),
+			Header(Title(element.Text("Rename file")), Description(element.Text("Choose a new name."))),
+			Body(element.Text("Name")),
+			Footer(ActionTrigger(element.Text("Cancel")), ActionTrigger(element.Text("Save")).VariantSolid().Value("save")),
 			CloseTrigger(),
 		),
 	)
@@ -53,7 +56,7 @@ func TestBackdropDimsTheDialogElementInsteadOfRendering(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := rename().Size(SizeLg).Placement(PlacementCenter).ScrollBehavior(ScrollBehaviorOutside).Palette(PaletteRed).Element().Render()
+	long := rename().Size(SizeLg).Placement(PlacementCenter).ScrollBehavior(ScrollBehaviorOutside).Palette(ui.PaletteRed).Element().Render()
 	short := rename().SizeLarge().PlacementCenter().ScrollBehaviorOutside().PaletteRed().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -82,8 +85,8 @@ func TestDefaultOpenOpensOnLoad(t *testing.T) {
 
 func TestNestedDialogKeepsItsOwnTriggers(t *testing.T) {
 	html := Root("outer",
-		Trigger(Text("Open")),
-		Content(Body(Root("inner", Trigger(Text("More")), Content(Body(Text("Inner")))))),
+		Trigger(element.Text("Open")),
+		Content(Body(Root("inner", Trigger(element.Text("More")), Content(Body(element.Text("Inner")))))),
 	).Element().Render()
 	if strings.Count(html, `commandfor="outer"`) != 1 || strings.Count(html, `commandfor="inner"`) != 1 {
 		t.Errorf("nested dialog triggers are mixed up:\n%s", html)
@@ -92,7 +95,7 @@ func TestNestedDialogKeepsItsOwnTriggers(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -107,7 +110,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-dialog__positioner", "::backdrop", "@starting-style", `[data-scroll-behavior="outside"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

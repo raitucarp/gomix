@@ -4,12 +4,17 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func views() *RootComponent {
-	return Root(Button(Text("Day")), Button(Text("Week")), Button(Text("Month")))
+	return Root(element.Button(element.Text("Day")), element.Button(element.Text("Week")), element.Button(element.Text("Month")))
 }
 
 func TestGroupIsARoleGroupAndMarksItsChildren(t *testing.T) {
@@ -24,13 +29,13 @@ func TestGroupIsARoleGroupAndMarksItsChildren(t *testing.T) {
 			t.Errorf("no child at %s:\n%s", position, html)
 		}
 	}
-	if html := Root(Button(Text("Only"))).Element().Render(); !strings.Contains(html, `data-group-position="only"`) {
+	if html := Root(element.Button(element.Text("Only"))).Element().Render(); !strings.Contains(html, `data-group-position="only"`) {
 		t.Errorf("single child: %s", html)
 	}
 }
 
 func TestChildrenKeepTheirOwnParts(t *testing.T) {
-	child := Div().Element()
+	child := element.Div().Element()
 	child.AddAttribute("data-part", "root")
 	html := Root(child).Element().Render()
 	if !strings.Contains(html, `data-part="root"`) {
@@ -53,7 +58,7 @@ func TestAttachedGrowAndOrientationReachTheChildren(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := views().Orientation(OrientationVertical).Element().Render()
+	long := views().Orientation(ui.OrientationVertical).Element().Render()
 	short := views().OrientationVertical().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -61,8 +66,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{
@@ -93,10 +98,10 @@ func assertValidCSS(t *testing.T, rule string) {
 }
 
 func TestStyledChildKeepsItsUtilityClass(t *testing.T) {
-	child := Button(Text("Day")).Element().Style(Px(3))
+	child := element.Button(element.Text("Day")).Element().Style(styles.Px(3))
 	utility := child.GetData("classname")
 	group := Root(child)
-	ExtractCSS(group.Component())
+	components.ExtractCSS(group.Component())
 	html := group.Element().Render()
 	if !strings.Contains(html, "gomix-group__item "+utility) {
 		t.Errorf("child lost its utility class %s:\n%s", utility, html)

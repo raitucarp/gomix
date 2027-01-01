@@ -1,6 +1,9 @@
 package progress
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"math"
 	"strconv"
@@ -8,8 +11,8 @@ import (
 
 // RootComponent is a progress bar with its label and value text.
 type RootComponent struct {
-	element   *HtmlElement
-	track     *HtmlElement
+	element   *element.HtmlElement
+	track     *element.HtmlElement
 	valueText *ValueTextComponent
 	value     float64
 	maximum   float64
@@ -18,13 +21,13 @@ type RootComponent struct {
 
 // Root renders an indeterminate progress bar with parts: a Label, a
 // ValueText, or both. Value makes it determinate.
-func Root(parts ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
-	track := Progress(Text("")).Element()
+func Root(parts ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	recipe.Part(theElement, ui.RootPart)
+	track := element.Progress(element.Text("")).Element()
 	recipe.Part(track, partTrack)
 
-	progress := &RootComponent{element: element, track: track, maximum: 100}
+	progress := &RootComponent{element: theElement, track: track, maximum: 100}
 	for _, part := range parts {
 		switch part := part.(type) {
 		case *LabelComponent:
@@ -34,16 +37,16 @@ func Root(parts ...IsComponent) *RootComponent {
 		case *ValueTextComponent:
 			progress.valueText = part
 		}
-		element.Children(part.Element())
+		theElement.Children(part.Element())
 	}
-	element.Children(track)
+	theElement.Children(track)
 	progress.render()
 	return progress
 }
 
 // labelID names a label after its content, so the name is stable across
 // renders.
-func labelID(label *HtmlElement) string {
+func labelID(label *element.HtmlElement) string {
 	hash := fnv.New32a()
 	hash.Write([]byte(label.Render()))
 	return "gomix-progress-" + strconv.FormatUint(uint64(hash.Sum32()), 36)
@@ -92,7 +95,7 @@ func (progress *RootComponent) render() {
 		node.RemoveChild(child)
 	}
 	if progress.known && progress.maximum > 0 {
-		text.Children(Text(number(math.Round(progress.value/progress.maximum*100)) + "%"))
+		text.Children(element.Text(number(math.Round(progress.value/progress.maximum*100)) + "%"))
 	}
 }
 
@@ -103,13 +106,13 @@ func number(value float64) string {
 
 // Variant sets the bar's look.
 func (progress *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(progress.element, KeyVariant, string(variant))
+	recipe.Set(progress.element, ui.KeyVariant, string(variant))
 	return progress
 }
 
 // Size sets the bar's thickness and the size of its text.
 func (progress *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(progress.element, KeySize, string(size))
+	recipe.Set(progress.element, ui.KeySize, string(size))
 	return progress
 }
 
@@ -120,8 +123,8 @@ func (progress *RootComponent) Shape(shape Shape) *RootComponent {
 }
 
 // Palette sets the colour of the filled part of the bar.
-func (progress *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(progress.element, palette)
+func (progress *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(progress.element, palette)
 	return progress
 }
 
@@ -139,7 +142,9 @@ func (progress *RootComponent) Animated() *RootComponent {
 }
 
 // Element returns the progress bar's element.
-func (progress *RootComponent) Element() *HtmlElement { return progress.element }
+func (progress *RootComponent) Element() *element.HtmlElement { return progress.element }
 
 // Component returns the progress bar for utility styles.
-func (progress *RootComponent) Component() *Comp { return &Comp{El: progress.element} }
+func (progress *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: progress.element}
+}

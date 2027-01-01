@@ -1,7 +1,11 @@
 package datepicker
 
 import (
+	"github.com/raitucarp/gomix/components/calendar"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"io/fs"
 	"regexp"
@@ -67,7 +71,7 @@ func TestPresetsAreButtons(t *testing.T) {
 
 func TestOptionsReachTheCalendarAndInputs(t *testing.T) {
 	html := Root("visit").Today(march(1)).Min(march(2)).Max(march(30)).DisabledWeekdays(time.Sunday).
-		Locale(CalendarGerman).Order(DayMonthYear).Disabled().Element().RenderIn(i18n.English)
+		Locale(calendar.German).Order(DayMonthYear).Disabled().Element().RenderIn(i18n.English)
 	for _, want := range []string{
 		`&#34;min&#34;:&#34;2026-03-02&#34;`, `&#34;disabledWeekdays&#34;:[0]`, `>März 2026</div>`,
 		`data-segment="day"`, `aria-disabled="true"`, `data-disabled=""`,
@@ -86,7 +90,7 @@ func TestOptionsReachTheCalendarAndInputs(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("visit").Today(march(1)).Variant(Subtle).Size(SizeLg).Palette(PalettePink).Placement(TopEnd).Order(YearMonthDay).Element().RenderIn(i18n.English)
+	long := Root("visit").Today(march(1)).Variant(Subtle).Size(SizeLg).Palette(ui.PalettePink).Placement(behavior.TopEnd).Order(YearMonthDay).Element().RenderIn(i18n.English)
 	short := Root("visit").Today(march(1)).VariantSubtle().SizeLarge().PalettePink().PlacementTopEnd().OrderYearMonthDay().Element().RenderIn(i18n.English)
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -104,7 +108,7 @@ func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
 		t.Fatal(err)
 	}
 	source := string(content)
-	if err := CheckScript(scripts, datePickerData, rootBinding, contentBinding, presetBinding, hiddenInputBinding); err != nil {
+	if err := behavior.CheckScript(scripts, datePickerData, rootBinding, contentBinding, presetBinding, hiddenInputBinding); err != nil {
 		t.Error(err)
 	}
 	for _, event := range []string{"gomix-calendar-set", "gomix-calendar-focus", "gomix-date-input-set"} {
@@ -115,7 +119,7 @@ func TestScriptDefinesTheBehaviourAndItsBindings(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -130,7 +134,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-date-picker__content", ":popover-open", `[aria-pressed=true]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

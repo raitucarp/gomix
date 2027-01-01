@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -12,13 +16,13 @@ import (
 func settings() *RootComponent {
 	return Root(
 		List(
-			Trigger("account", Text("Account")),
-			Trigger("password", Text("Password")),
-			Trigger("billing", Text("Billing")).Disabled(),
+			Trigger("account", element.Text("Account")),
+			Trigger("password", element.Text("Password")),
+			Trigger("billing", element.Text("Billing")).Disabled(),
 		),
-		Content("account", Text("Your name and email.")),
-		Content("password", Text("A new password.")),
-		Content("billing", Text("Your plan.")),
+		Content("account", element.Text("Your name and email.")),
+		Content("password", element.Text("A new password.")),
+		Content("billing", element.Text("Your plan.")),
 	)
 }
 
@@ -66,8 +70,8 @@ func TestDefaultValueSelectsThatTab(t *testing.T) {
 
 func TestDisabledTabIsSkipped(t *testing.T) {
 	tabs := Root(
-		List(Trigger("a", Text("A")).Disabled(), Trigger("b", Text("B"))),
-		Content("a", Text("A")), Content("b", Text("B")),
+		List(Trigger("a", element.Text("A")).Disabled(), Trigger("b", element.Text("B"))),
+		Content("a", element.Text("A")), Content("b", element.Text("B")),
 	)
 	if tabs.options.Value != "b" {
 		t.Errorf("selected %q, want the first enabled tab", tabs.options.Value)
@@ -108,7 +112,7 @@ func TestIDRenamesTheLinks(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := settings().Variant(Enclosed).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := settings().Variant(Enclosed).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := settings().VariantEnclosed().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -121,24 +125,24 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestIndicatorIsHiddenFromAssistiveTechnology(t *testing.T) {
-	html := Root(List(Trigger("a", Text("A"))).Indicator(), Content("a")).Element().Render()
+	html := Root(List(Trigger("a", element.Text("A"))).Indicator(), Content("a")).Element().Render()
 	if !strings.Contains(html, `gomix-tabs__indicator`) || !strings.Contains(html, `aria-hidden="true"`) {
 		t.Errorf("indicator missing or exposed:\n%s", html)
 	}
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, tabsData, triggerBinding, contentBinding); err != nil {
+	if err := behavior.CheckScript(scripts, tabsData, triggerBinding, contentBinding); err != nil {
 		t.Error(err)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixTabs") {
 		t.Errorf("bundle lacks gomixTabs: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -153,7 +157,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-tabs__trigger", `[data-variant="line"]`, `[data-orientation="vertical"]`, `[data-fitted="true"]`, "aria-selected=true"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -161,7 +165,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	}
 }
 
-func hasAttribute(element *HtmlElement, key string) bool {
+func hasAttribute(element *element.HtmlElement, key string) bool {
 	for _, attribute := range element.GetNode().Attr {
 		if attribute.Key == key {
 			return true
@@ -177,7 +181,7 @@ func TestScrollableListScrollsAfterTheLooks(t *testing.T) {
 	if !strings.Contains(html, `data-scrollable="true"`) {
 		t.Errorf("Scrollable sets no attribute:\n%s", html)
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	scrollable := strings.Index(all, `[data-scrollable="true"]`)
 	line := strings.Index(all, `[data-variant="line"]`)
 	if scrollable < 0 || line < 0 || scrollable < line {

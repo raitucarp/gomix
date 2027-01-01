@@ -1,43 +1,51 @@
 package statistic
 
-import "github.com/raitucarp/gomix/i18n"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/styles"
+)
 
 // IndicatorComponent marks which way a value moved.
 type IndicatorComponent struct {
-	element *HtmlElement
-	text    *HtmlElement
+	element *element.HtmlElement
+	text    *element.HtmlElement
 }
 
 // UpIndicator marks a rise, with a green upward arrow and the words
 // "Increased by" for assistive technology. Follow it with the amount.
-func UpIndicator(children ...IsComponent) *IndicatorComponent {
-	return indicator(TrendUp, PaletteGreen, Messages.IncreasedBy(), children)
+func UpIndicator(children ...components.IsComponent) *IndicatorComponent {
+	return indicator(glyph.TrendUp, ui.PaletteGreen, messages.Messages.IncreasedBy(), children)
 }
 
 // DownIndicator marks a fall, with a red downward arrow and the words
 // "Decreased by" for assistive technology. Follow it with the amount.
-func DownIndicator(children ...IsComponent) *IndicatorComponent {
-	return indicator(TrendDown, PaletteRed, Messages.DecreasedBy(), children)
+func DownIndicator(children ...components.IsComponent) *IndicatorComponent {
+	return indicator(glyph.TrendDown, ui.PaletteRed, messages.Messages.DecreasedBy(), children)
 }
 
 // indicator renders an arrow glyph in palette, with text read in its
 // place, followed by children.
-func indicator(arrow GlyphName, palette Palette, text i18n.Phrase, children []IsComponent) *IndicatorComponent {
-	element := Span().Element()
-	recipe.Part(element, partIndicator)
-	element.AddAttribute("data-trend", string(arrow))
-	SetPalette(element, palette)
-	hidden := Span(Translation(text), Text(" ")).Element().Style(SrOnly())
-	element.Children(GlyphRender(arrow), hidden)
+func indicator(arrow ui.GlyphName, palette ui.Palette, text i18n.Phrase, children []components.IsComponent) *IndicatorComponent {
+	theElement := element.Span().Element()
+	recipe.Part(theElement, partIndicator)
+	theElement.AddAttribute("data-trend", string(arrow))
+	ui.SetPalette(theElement, palette)
+	hidden := element.Span(element.Translation(text), element.Text(" ")).Element().Style(styles.SrOnly())
+	theElement.Children(glyph.Render(arrow), hidden)
 	for _, child := range children {
-		element.Children(child.Element())
+		theElement.Children(child.Element())
 	}
-	return &IndicatorComponent{element: element, text: hidden}
+	return &IndicatorComponent{element: theElement, text: hidden}
 }
 
 // Palette sets the indicator's colour, such as red for a rise in costs.
-func (indicator *IndicatorComponent) Palette(palette Palette) *IndicatorComponent {
-	SetPalette(indicator.element, palette)
+func (indicator *IndicatorComponent) Palette(palette ui.Palette) *IndicatorComponent {
+	ui.SetPalette(indicator.element, palette)
 	return indicator
 }
 
@@ -48,9 +56,9 @@ func (indicator *IndicatorComponent) Label(text string) *IndicatorComponent {
 	for node.FirstChild != nil {
 		node.RemoveChild(node.FirstChild)
 	}
-	indicator.text.Children(Text(text + " "))
+	indicator.text.Children(element.Text(text + " "))
 	return indicator
 }
 
 // Element returns the indicator's element.
-func (indicator *IndicatorComponent) Element() *HtmlElement { return indicator.element }
+func (indicator *IndicatorComponent) Element() *element.HtmlElement { return indicator.element }

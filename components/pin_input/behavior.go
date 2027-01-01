@@ -1,17 +1,20 @@
 package pin_input
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("pin-input", scripts) }
+func init() { behavior.RegisterScripts("pin-input", scripts) }
 
 // pinInputData is the data object of scripts/gomixPinInput.js.
-const pinInputData ScriptData = "gomixPinInput"
+const pinInputData behavior.ScriptData = "gomixPinInput"
 
 // cellBinding is its bind object for each cell.
-const cellBinding ScriptBinding = "cell"
+const cellBinding behavior.ScriptBinding = "cell"
 
 // options is the options object gomixPinInput takes.
 type options struct {

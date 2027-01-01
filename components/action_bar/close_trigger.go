@@ -1,16 +1,23 @@
 package action_bar
 
+import (
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // CloseTriggerComponent is the button that clears the selection.
 type CloseTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // CloseTrigger renders a button with a close glyph that unchecks the
 // selected items and hides the bar.
 func CloseTrigger() *CloseTriggerComponent {
-	element := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
+	element := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, partCloseTrigger)
-	element.AriaTranslation("label", Messages.ClearSelection())
+	element.AriaTranslation("label", messages.Messages.ClearSelection())
 	return &CloseTriggerComponent{element: element}
 }
 
@@ -22,4 +29,4 @@ func (trigger *CloseTriggerComponent) Label(label string) *CloseTriggerComponent
 }
 
 // Element returns the button's element.
-func (trigger *CloseTriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *CloseTriggerComponent) Element() *element.HtmlElement { return trigger.element }

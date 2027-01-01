@@ -1,15 +1,22 @@
 package text
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a run of text.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a paragraph holding children: text nodes and inline
 // components such as Em, Code or Link.
-func Root(children ...IsComponent) *RootComponent {
-	element := P().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.P().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -24,7 +31,7 @@ func (text *RootComponent) As(tag Tag) *RootComponent {
 
 // Size sets the text's size.
 func (text *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(text.element, KeySize, string(size))
+	recipe.Set(text.element, ui.KeySize, string(size))
 	return text
 }
 
@@ -50,12 +57,12 @@ func (text *RootComponent) Truncate() *RootComponent {
 // LineClamp shows at most lines lines of the text, ending the last with an
 // ellipsis.
 func (text *RootComponent) LineClamp(lines int) *RootComponent {
-	text.element.Style(LineClamp(lines))
+	text.element.Style(styles.LineClamp(lines))
 	return text
 }
 
 // Element returns the text's element.
-func (text *RootComponent) Element() *HtmlElement { return text.element }
+func (text *RootComponent) Element() *element.HtmlElement { return text.element }
 
 // Component returns the text for utility styles.
-func (text *RootComponent) Component() *Comp { return &Comp{El: text.element} }
+func (text *RootComponent) Component() *components.Comp { return &components.Comp{El: text.element} }

@@ -1,6 +1,7 @@
 package calendar
 
 import (
+	"github.com/raitucarp/gomix/element"
 	"slices"
 	"strings"
 	"time"
@@ -12,12 +13,12 @@ import (
 func (calendar *RootComponent) update() {
 	locale := calendar.locale
 	removeChildren(calendar.heading)
-	calendar.heading.Children(Text(locale.heading(calendar.month)))
+	calendar.heading.Children(element.Text(locale.heading(calendar.month)))
 	for column, weekday := range calendar.weekdays {
 		day := time.Weekday((int(locale.FirstDayOfWeek) + column) % 7)
 		removeChildren(weekday)
 		weekday.AddAttribute("abbr", locale.Weekdays[day])
-		weekday.Children(Text(locale.ShortWeekdays[day]))
+		weekday.Children(element.Text(locale.ShortWeekdays[day]))
 	}
 
 	focused := calendar.focused()
@@ -26,7 +27,7 @@ func (calendar *RootComponent) update() {
 		date := start.AddDate(0, 0, index)
 		state := calendar.dayState(date)
 		removeChildren(button)
-		button.Children(Text(decimal(date.Day())))
+		button.Children(element.Text(decimal(date.Day())))
 		button.AddAttribute("data-date", iso(date))
 		button.AddAttribute("aria-label", locale.label(date))
 		button.TabIndex(-1)
@@ -74,7 +75,7 @@ func (calendar *RootComponent) update() {
 
 	removeChildren(calendar.hiddenInputs)
 	if submitted := calendar.submitted(); submitted != "" {
-		calendar.hiddenInputs.Children(Input().Type(HiddenInputType).Name(calendar.name).Value(submitted))
+		calendar.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(calendar.name).Value(submitted))
 	}
 
 	calendar.options.Month = calendar.month.Format("2006-01")

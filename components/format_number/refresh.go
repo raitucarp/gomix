@@ -1,16 +1,20 @@
 package formatnumber
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("format-number", scripts)
+	behavior.RegisterScripts("format-number", scripts)
 }
 
 // formatNumberData is the browser behaviour that formats the number again.
-const formatNumberData ScriptData = "gomixFormatNumber"
+const formatNumberData behavior.ScriptData = "gomixFormatNumber"
 
 // refresh is whether, and in which locale, the browser formats the number
 // again.
@@ -30,7 +34,7 @@ type refreshOptions struct {
 }
 
 // attach puts the refresh behaviour on the number's element, if chosen.
-func (choice refresh) attach(element *HtmlElement, locale Locale, chosen options) {
+func (choice refresh) attach(element *element.HtmlElement, locale Locale, chosen options) {
 	switch choice {
 	case refreshInLocale:
 		formatNumberData.Attach(element, refreshOptions{Locale: locale, Format: chosen})

@@ -1,16 +1,22 @@
 package skeleton
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a placeholder box, or the content it stands in for.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a loading placeholder. With children it takes their size
 // and hides them until Loading(false); without, give it a size with
 // utilities, such as Element().Style(H(32)).
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.Div().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -33,12 +39,14 @@ func (skeleton *RootComponent) Loading(loading bool) *RootComponent {
 
 // Variant sets how the placeholder moves.
 func (skeleton *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(skeleton.element, KeyVariant, string(variant))
+	recipe.Set(skeleton.element, ui.KeyVariant, string(variant))
 	return skeleton
 }
 
 // Element returns the skeleton's element.
-func (skeleton *RootComponent) Element() *HtmlElement { return skeleton.element }
+func (skeleton *RootComponent) Element() *element.HtmlElement { return skeleton.element }
 
 // Component returns the skeleton for utility styles.
-func (skeleton *RootComponent) Component() *Comp { return &Comp{El: skeleton.element} }
+func (skeleton *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: skeleton.element}
+}

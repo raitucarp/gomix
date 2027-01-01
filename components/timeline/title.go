@@ -1,13 +1,18 @@
 package timeline
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // TitleComponent names an item's event.
 type TitleComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Title renders the name of an item's event.
-func Title(children ...IsComponent) *TitleComponent {
-	element := Div().Element()
+func Title(children ...components.IsComponent) *TitleComponent {
+	element := element.Div().Element()
 	recipe.Part(element, partTitle)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -16,4 +21,4 @@ func Title(children ...IsComponent) *TitleComponent {
 }
 
 // Element returns the title's element.
-func (title *TitleComponent) Element() *HtmlElement { return title.element }
+func (title *TitleComponent) Element() *element.HtmlElement { return title.element }

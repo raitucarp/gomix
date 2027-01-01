@@ -1,5 +1,7 @@
 package tabs
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The parts of tabs, each a class and data-part on its element.
 const (
 	partList      = "list"
@@ -9,7 +11,7 @@ const (
 )
 
 // keyFitted is the variant key of tabs that share the list's width.
-const keyFitted VariantKey = "fitted"
+const keyFitted ui.VariantKey = "fitted"
 
 // keyScrollable is the variant key of a list that scrolls sideways.
-const keyScrollable VariantKey = "scrollable"
+const keyScrollable ui.VariantKey = "scrollable"

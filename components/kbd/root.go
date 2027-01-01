@@ -1,16 +1,22 @@
 package kbd
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a key the reader presses.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a key holding children, usually its label.
-func Root(children ...IsComponent) *RootComponent {
-	element := Span().Element()
+func Root(children ...components.IsComponent) *RootComponent {
+	element := element.Span().Element()
 	element.ChangeTagName("kbd")
-	recipe.Part(element, RootPart)
-	SetPalette(element, defaultPalette)
+	recipe.Part(element, ui.RootPart)
+	ui.SetPalette(element, defaultPalette)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -19,24 +25,24 @@ func Root(children ...IsComponent) *RootComponent {
 
 // Variant sets the key's look.
 func (key *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(key.element, KeyVariant, string(variant))
+	recipe.Set(key.element, ui.KeyVariant, string(variant))
 	return key
 }
 
 // Size sets the key's size.
 func (key *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(key.element, KeySize, string(size))
+	recipe.Set(key.element, ui.KeySize, string(size))
 	return key
 }
 
 // Palette sets the key's colours.
-func (key *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(key.element, palette)
+func (key *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(key.element, palette)
 	return key
 }
 
 // Element returns the key's element.
-func (key *RootComponent) Element() *HtmlElement { return key.element }
+func (key *RootComponent) Element() *element.HtmlElement { return key.element }
 
 // Component returns the key for utility styles.
-func (key *RootComponent) Component() *Comp { return &Comp{El: key.element} }
+func (key *RootComponent) Component() *components.Comp { return &components.Comp{El: key.element} }

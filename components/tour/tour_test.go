@@ -6,15 +6,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func onboarding() *RootComponent {
 	return Root(
-		Step("#search", Title(Text("Search")), Description(Text("Find any page."))),
-		Step("#account", Title(Text("Your account")), Description(Text("Settings live here."))).Placement(PlacementLeft),
-		Step("", Title(Text("All set"))),
+		Step("#search", Title(element.Text("Search")), Description(element.Text("Find any page."))),
+		Step("#account", Title(element.Text("Your account")), Description(element.Text("Settings live here."))).Placement(PlacementLeft),
+		Step("", Title(element.Text("All set"))),
 	)
 }
 
@@ -67,7 +71,7 @@ func TestBehaviourCarriesTheStepsAndProgress(t *testing.T) {
 
 func TestTriggerSendsTheStartCommand(t *testing.T) {
 	tour := onboarding().ID("welcome")
-	html := Trigger(tour, Text("Take the tour")).Element().Render()
+	html := Trigger(tour, element.Text("Take the tour")).Element().Render()
 	if !strings.Contains(html, `commandfor="welcome"`) || !strings.Contains(html, `command="--start"`) || !strings.Contains(html, `type="button"`) {
 		t.Errorf("trigger does not address the tour:\n%s", html)
 	}
@@ -77,7 +81,7 @@ func TestTriggerSendsTheStartCommand(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := onboarding().Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := onboarding().Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := onboarding().SizeLarge().PaletteBlue().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="lg"`) || !strings.Contains(short, `data-palette="blue"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -93,20 +97,20 @@ func TestScriptDefinesTheBehaviour(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := CheckScript(scripts, tourData, contentBinding, previousBinding, nextBinding, closeBinding); err != nil {
+	if err := behavior.CheckScript(scripts, tourData, contentBinding, previousBinding, nextBinding, closeBinding); err != nil {
 		t.Error(err)
 	}
 	if !strings.Contains(string(content), `"`+startCommand+`"`) {
 		t.Errorf("gomixTour.js does not listen for %s", startCommand)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixTour") {
 		t.Errorf("bundle lacks gomixTour: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -121,7 +125,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-tour__spotlight", "outline-width:400rem", ":not(:popover-open)", `[data-importance=primary]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

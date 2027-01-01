@@ -1,19 +1,27 @@
 package combobox
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a combobox: an optional label, the input with its
 // buttons, the popover list of options and the hidden input that submits
 // the chosen value.
 type RootComponent struct {
-	element      *HtmlElement
-	control      *HtmlElement
-	input        *HtmlElement
-	content      *HtmlElement
-	list         *HtmlElement
-	itemsHolder  *HtmlElement
-	empty        *HtmlElement
-	hiddenInputs *HtmlElement
+	element      *element.HtmlElement
+	control      *element.HtmlElement
+	input        *element.HtmlElement
+	content      *element.HtmlElement
+	list         *element.HtmlElement
+	itemsHolder  *element.HtmlElement
+	empty        *element.HtmlElement
+	hiddenInputs *element.HtmlElement
 	name         string
 	identifier   string
 	disabled     bool
@@ -26,18 +34,18 @@ type RootComponent struct {
 // elements their ids, so it must be unique on the page.
 func Root(name string, entries ...Entry) *RootComponent {
 	combobox := &RootComponent{
-		element:      Div().Element(),
-		control:      Div().Element(),
-		input:        Input().Type(TextInputType).Element(),
-		content:      Div().Element(),
-		list:         Div().Element(),
-		itemsHolder:  Div().Element(),
-		empty:        Div(Translation(Messages.NoResults())).Element(),
-		hiddenInputs: Div().Element(),
+		element:      element.Div().Element(),
+		control:      element.Div().Element(),
+		input:        element.Input().Type(element.TextInputType).Element(),
+		content:      element.Div().Element(),
+		list:         element.Div().Element(),
+		itemsHolder:  element.Div().Element(),
+		empty:        element.Div(element.Translation(messages.Messages.NoResults())).Element(),
+		hiddenInputs: element.Div().Element(),
 		name:         name,
 		identifier:   identifier(name),
 	}
-	recipe.Part(combobox.element, RootPart)
+	recipe.Part(combobox.element, ui.RootPart)
 	recipe.Part(combobox.control, partControl)
 	recipe.Part(combobox.input, partInput)
 	recipe.Part(combobox.content, partContent)
@@ -55,16 +63,16 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.input.Aria("controls", id+"-list")
 	inputBinding.Bind(combobox.input)
 
-	clear := Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
+	clear := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(clear, partClearTrigger)
-	clear.AriaTranslation("label", Messages.Clear())
+	clear.AriaTranslation("label", messages.Messages.Clear())
 	clear.TabIndex(-1)
 	clear.AddAttributeBool("hidden")
 	clearTriggerBinding.Bind(clear)
 
-	trigger := Button(GlyphRender(GlyphChevronDown)).Type(ButtonTypeButton).Element()
+	trigger := element.Button(glyph.Render(ui.GlyphChevronDown)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
-	trigger.AriaTranslation("label", Messages.ShowSuggestions())
+	trigger.AriaTranslation("label", messages.Messages.ShowSuggestions())
 	trigger.Aria("expanded", "false")
 	trigger.Aria("controls", id+"-list")
 	trigger.TabIndex(-1)
@@ -102,7 +110,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	hiddenInputsBinding.Bind(combobox.hiddenInputs)
 
 	combobox.element.Children(combobox.control, combobox.content, combobox.hiddenInputs)
-	Anchor(combobox.control, combobox.content, id+"-control", BottomStart)
+	behavior.Anchor(combobox.control, combobox.content, id+"-control", behavior.BottomStart)
 	combobox.update()
 	return combobox
 }
@@ -119,7 +127,7 @@ func (combobox *RootComponent) update() {
 			combobox.input.AddAttribute("value", item.label)
 		}
 		if chosen && !combobox.disabled {
-			combobox.hiddenInputs.Children(Input().Type(HiddenInputType).Name(combobox.name).Value(item.value))
+			combobox.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(combobox.name).Value(item.value))
 		}
 	}
 	comboboxData.Attach(combobox.element, combobox.options)
@@ -128,7 +136,7 @@ func (combobox *RootComponent) update() {
 // Label shows a label above the input and names the input and the list
 // with it.
 func (combobox *RootComponent) Label(text string) *RootComponent {
-	label := Label(Text(text)).For(combobox.identifier).Element()
+	label := element.Label(element.Text(text)).For(combobox.identifier).Element()
 	recipe.Part(label, partLabel)
 	label.Id(combobox.identifier + "-label")
 	combobox.list.Aria("labelledby", combobox.identifier+"-label")
@@ -153,7 +161,7 @@ func (combobox *RootComponent) DefaultValue(value string) *RootComponent {
 // Empty sets the message shown when no option matches the typed text.
 func (combobox *RootComponent) Empty(message string) *RootComponent {
 	removeChildren(combobox.empty)
-	combobox.empty.Children(Text(message))
+	combobox.empty.Children(element.Text(message))
 	return combobox
 }
 
@@ -170,11 +178,11 @@ func (combobox *RootComponent) Filter(filter Filter) *RootComponent {
 // Creatable("Add tag"). Choosing it submits the text and dispatches a
 // gomix-create event from the combobox, with the value in its detail.
 func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
-	text := Span().Element()
+	text := element.Span().Element()
 	createTextBinding.Bind(text)
-	create := Div(
-		GlyphRender(GlyphPlus),
-		Span(Text(prompt+" “"), text, Text("”")),
+	create := element.Div(
+		glyph.Render(ui.GlyphPlus),
+		element.Span(element.Text(prompt+" “"), text, element.Text("”")),
 	).Element()
 	recipe.Part(create, partCreate)
 	create.Id(combobox.identifier + "-create")
@@ -223,8 +231,8 @@ func (combobox *RootComponent) Loop() *RootComponent {
 }
 
 // Placement sets where the list opens, relative to the input.
-func (combobox *RootComponent) Placement(placement Placement) *RootComponent {
-	Anchor(combobox.control, combobox.content, combobox.identifier+"-control", placement)
+func (combobox *RootComponent) Placement(placement behavior.Placement) *RootComponent {
+	behavior.Anchor(combobox.control, combobox.content, combobox.identifier+"-control", placement)
 	return combobox
 }
 
@@ -255,24 +263,26 @@ func (combobox *RootComponent) Required() *RootComponent {
 
 // Variant sets the look of the input.
 func (combobox *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(combobox.element, KeyVariant, string(variant))
+	recipe.Set(combobox.element, ui.KeyVariant, string(variant))
 	return combobox
 }
 
 // Size sets the combobox's size.
 func (combobox *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(combobox.element, KeySize, string(size))
+	recipe.Set(combobox.element, ui.KeySize, string(size))
 	return combobox
 }
 
 // Palette sets the colours of the chosen option and the focus ring.
-func (combobox *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(combobox.element, palette)
+func (combobox *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(combobox.element, palette)
 	return combobox
 }
 
 // Element returns the combobox's element.
-func (combobox *RootComponent) Element() *HtmlElement { return combobox.element }
+func (combobox *RootComponent) Element() *element.HtmlElement { return combobox.element }
 
 // Component returns the combobox for utility styles.
-func (combobox *RootComponent) Component() *Comp { return &Comp{El: combobox.element} }
+func (combobox *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: combobox.element}
+}

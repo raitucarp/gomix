@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func notes() *RootComponent {
-	return Root(Text("Version 2.4 adds dark mode."))
+	return Root(element.Text("Version 2.4 adds dark mode."))
 }
 
 func TestScrollAreaIsFocusableAndHoldsItsContent(t *testing.T) {
@@ -54,8 +56,8 @@ func TestHeightsAreUtilityStyles(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"scrollbar-gutter:stable", "scrollbar-width:thin", "scrollbar-color:var(--gomix-edge-strong) transparent", "scrollbar-color:transparent transparent", "overflow-y:auto", ":hover"} {

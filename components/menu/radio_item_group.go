@@ -1,15 +1,20 @@
 package menu
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RadioItemGroupComponent is a set of radio items of which one is chosen.
 type RadioItemGroupComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	items   []*RadioItemComponent
 }
 
 // RadioItemGroup renders a set of radio items. Choosing one unchecks the
 // others.
-func RadioItemGroup(children ...IsComponent) *RadioItemGroupComponent {
-	element := Div().Element()
+func RadioItemGroup(children ...components.IsComponent) *RadioItemGroupComponent {
+	element := element.Div().Element()
 	recipe.Part(element, partRadioItemGroup)
 	element.Role("group")
 	group := &RadioItemGroupComponent{element: element}
@@ -42,4 +47,4 @@ func (group *RadioItemGroupComponent) Label(label string) *RadioItemGroupCompone
 }
 
 // Element returns the group's element.
-func (group *RadioItemGroupComponent) Element() *HtmlElement { return group.element }
+func (group *RadioItemGroupComponent) Element() *element.HtmlElement { return group.element }

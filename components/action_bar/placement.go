@@ -1,5 +1,7 @@
 package action_bar
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Placement is where along the bottom of the page the bar sits.
 type Placement string
 
@@ -13,4 +15,4 @@ const (
 )
 
 // keyPlacement is the variant key of the placement.
-const keyPlacement VariantKey = "placement"
+const keyPlacement ui.VariantKey = "placement"

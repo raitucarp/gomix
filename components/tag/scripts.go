@@ -1,6 +1,9 @@
 package tag
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the close triggers' behaviour.
 //
@@ -8,5 +11,5 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("tag", scripts)
+	behavior.RegisterScripts("tag", scripts)
 }

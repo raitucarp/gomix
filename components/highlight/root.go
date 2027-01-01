@@ -1,8 +1,14 @@
 package highlight
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a text with its matches marked.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	text    string
 	queries []string
 	options matchOptions
@@ -10,9 +16,9 @@ type RootComponent struct {
 
 // Root renders text, marking every case-sensitive match of the queries.
 func Root(text string, queries ...string) *RootComponent {
-	element := Span().Element()
-	recipe.Part(element, RootPart)
-	SetPalette(element, defaultPalette)
+	element := element.Span().Element()
+	recipe.Part(element, ui.RootPart)
+	ui.SetPalette(element, defaultPalette)
 	highlight := &RootComponent{element: element, text: text, queries: queries}
 	highlight.render()
 	return highlight
@@ -27,16 +33,16 @@ func (highlight *RootComponent) render() {
 	position := 0
 	for _, found := range matches(highlight.text, highlight.queries, highlight.options) {
 		if found[0] > position {
-			highlight.element.Children(Text(highlight.text[position:found[0]]))
+			highlight.element.Children(element.Text(highlight.text[position:found[0]]))
 		}
-		match := Span(Text(highlight.text[found[0]:found[1]])).Element()
+		match := element.Span(element.Text(highlight.text[found[0]:found[1]])).Element()
 		match.ChangeTagName("mark")
 		recipe.Part(match, partMatch)
 		highlight.element.Children(match)
 		position = found[1]
 	}
 	if position < len(highlight.text) {
-		highlight.element.Children(Text(highlight.text[position:]))
+		highlight.element.Children(element.Text(highlight.text[position:]))
 	}
 }
 
@@ -64,18 +70,20 @@ func (highlight *RootComponent) FirstOnly() *RootComponent {
 
 // Variant sets the look of the matches.
 func (highlight *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(highlight.element, KeyVariant, string(variant))
+	recipe.Set(highlight.element, ui.KeyVariant, string(variant))
 	return highlight
 }
 
 // Palette sets the colours of the matches.
-func (highlight *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(highlight.element, palette)
+func (highlight *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(highlight.element, palette)
 	return highlight
 }
 
 // Element returns the highlighted text's element.
-func (highlight *RootComponent) Element() *HtmlElement { return highlight.element }
+func (highlight *RootComponent) Element() *element.HtmlElement { return highlight.element }
 
 // Component returns the highlighted text for utility styles.
-func (highlight *RootComponent) Component() *Comp { return &Comp{El: highlight.element} }
+func (highlight *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: highlight.element}
+}

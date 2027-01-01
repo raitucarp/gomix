@@ -1,25 +1,30 @@
 package segmented_control
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ItemComponent is one option of a segmented control.
 type ItemComponent struct {
 	value   string
-	element *HtmlElement
-	input   *HtmlElement
+	element *element.HtmlElement
+	input   *element.HtmlElement
 }
 
 // Item renders an option: a label holding a visually hidden radio button,
 // whose value is value, and the option's text or icon.
-func Item(value string, children ...IsComponent) *ItemComponent {
-	input := Input().Type(RadioInputType).Value(value).Element()
+func Item(value string, children ...components.IsComponent) *ItemComponent {
+	input := element.Input().Type(element.RadioInputType).Value(value).Element()
 	recipe.Part(input, partInput)
 
-	text := Span().Element()
+	text := element.Span().Element()
 	recipe.Part(text, partItemText)
 	for _, child := range children {
 		text.Children(child.Element())
 	}
 
-	element := Label(input).Element()
+	element := element.Label(input).Element()
 	element.Children(text)
 	recipe.Part(element, partItem)
 	element.AddAttribute("data-value", value)
@@ -34,4 +39,4 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 }
 
 // Element returns the item's element.
-func (item *ItemComponent) Element() *HtmlElement { return item.element }
+func (item *ItemComponent) Element() *element.HtmlElement { return item.element }

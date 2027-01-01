@@ -1,6 +1,7 @@
 package highlight
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
 	"strings"
 	"testing"
 )
@@ -46,7 +47,7 @@ func TestMatchingOptions(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("a b", "a").Variant(Solid).Palette(PaletteBlue).Element().Render()
+	long := Root("a b", "a").Variant(Solid).Palette(ui.PaletteBlue).Element().Render()
 	short := Root("a b", "a").VariantSolid().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

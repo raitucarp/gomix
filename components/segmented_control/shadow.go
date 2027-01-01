@@ -1,13 +1,17 @@
 package segmented_control
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/value"
+	"strings"
+)
 
 // shadow is a box shadow: offsets, blur, spread and colour, optionally
 // drawn inside the edge.
 type shadow struct {
 	inset              bool
-	x, y, blur, spread Value
-	color              Value
+	x, y, blur, spread value.Value
+	color              value.Value
 }
 
 // Value renders the shadow, e.g. "0 1px 2px 0 var(--gomix-edge)".
@@ -21,9 +25,9 @@ func (line shadow) Value() string {
 
 var (
 	// insetHairline outlines the track inside its edge.
-	insetHairline = shadow{inset: true, x: Number(0), y: Number(0), blur: Number(0), spread: ValuePx(1), color: TokenEdgeFaint}
+	insetHairline = shadow{inset: true, x: value.Number(0), y: value.Number(0), blur: value.Number(0), spread: value.Px(1), color: ui.TokenEdgeFaint}
 	// raised lifts the highlight off the track.
-	raised = shadow{x: Number(0), y: ValuePx(1), blur: ValuePx(2), spread: Number(0), color: TokenEdge}
+	raised = shadow{x: value.Number(0), y: value.Px(1), blur: value.Px(2), spread: value.Number(0), color: ui.TokenEdge}
 	// focusRing marks the item whose radio has keyboard focus.
-	focusRing = shadow{x: Number(0), y: Number(0), blur: Number(0), spread: ValuePx(2), color: TokenPaletteHalo}
+	focusRing = shadow{x: value.Number(0), y: value.Number(0), blur: value.Number(0), spread: value.Px(2), color: ui.TokenPaletteHalo}
 )

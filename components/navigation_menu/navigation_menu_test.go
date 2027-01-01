@@ -6,6 +6,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -13,13 +17,13 @@ import (
 func site() *RootComponent {
 	return Root(
 		Item("products",
-			Trigger(Text("Products")),
+			Trigger(element.Text("Products")),
 			Content(
-				Link("/analytics", Text("Analytics")),
-				Link("/automation", Text("Automation")),
+				Link("/analytics", element.Text("Analytics")),
+				Link("/automation", element.Text("Automation")),
 			),
 		),
-		Item("pricing", Link("/pricing", Text("Pricing")).Current()),
+		Item("pricing", Link("/pricing", element.Text("Pricing")).Current()),
 	)
 }
 
@@ -91,7 +95,7 @@ func TestVerticalOpensPanelsToTheSide(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := site().Variant(Solid).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := site().Variant(Solid).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := site().VariantSolid().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -104,17 +108,17 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesTheBehaviour(t *testing.T) {
-	if err := CheckScript(scripts, menuData, triggerBinding, contentBinding, viewportBinding); err != nil {
+	if err := behavior.CheckScript(scripts, menuData, triggerBinding, contentBinding, viewportBinding); err != nil {
 		t.Error(err)
 	}
-	bundle, err := Script()
+	bundle, err := behavior.Script()
 	if err != nil || !strings.Contains(bundle, "gomixNavigationMenu") {
 		t.Errorf("bundle lacks gomixNavigationMenu: %v", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if regexp.MustCompile(`[:;{]\s*;|:\s*}`).MatchString(rule) || strings.Contains(rule, "pxpx") {
 			t.Errorf("empty or broken declaration in %q", rule)
 		}
@@ -129,7 +133,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-navigation-menu__content", "inset:auto", "aria-expanded=true", `[data-variant="solid"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -151,11 +155,11 @@ func TestIDRenamesThePanels(t *testing.T) {
 // A trigger marked current says so with aria-current, which the recipe
 // styles, so the bar shows the reader's place while its panel is shut.
 func TestCurrentMarksTheTrigger(t *testing.T) {
-	rendered := Root(Item("docs", Trigger(Text("Docs")).Current(), Content(Link("/guide", Text("Guide"))))).Element().Render()
+	rendered := Root(Item("docs", Trigger(element.Text("Docs")).Current(), Content(Link("/guide", element.Text("Guide"))))).Element().Render()
 	if !strings.Contains(rendered, `aria-current="true"`) {
 		t.Errorf("a current trigger renders %s", rendered)
 	}
-	if all := strings.Join(recipe.CSS(ThemeDefault), "\n"); !strings.Contains(all, "trigger") || !strings.Contains(all, "aria-current") {
+	if all := strings.Join(recipe.CSS(theme.Default), "\n"); !strings.Contains(all, "trigger") || !strings.Contains(all, "aria-current") {
 		t.Error("the recipe does not style a current trigger")
 	}
 }

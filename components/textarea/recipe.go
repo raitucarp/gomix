@@ -1,51 +1,57 @@
 package textarea
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the textarea's default look. Apps can extend it.
-var recipe = NewRecipe("textarea",
-	RecipeBase(
-		RootStyle(
-			Block(), BoxBorder(), WFull(), MinW(0), Relative(), AppearanceNone(), RoundedMd(),
-			TextColor(TokenInk), TransitionColors(), ResizeY(),
-			Placeholder(TextColor(TokenInkFaint)),
-			CssData(SelectorParam("resize=none"), ResizeNone()),
-			CssData(SelectorParam("resize=vertical"), ResizeY()),
-			CssData(SelectorParam("resize=horizontal"), ResizeX()),
-			CssData(SelectorParam("resize=both"), Resize()),
+var recipe = ui.NewRecipe("textarea",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.Block(), styles.BoxBorder(), styles.WFull(), styles.MinW(0), styles.Relative(), styles.AppearanceNone(), styles.RoundedMd(),
+			styles.TextColor(ui.TokenInk), styles.TransitionColors(), styles.ResizeY(),
+			styles.Placeholder(styles.TextColor(ui.TokenInkFaint)),
+			styles.Data(styles.SelectorParam("resize=none"), styles.ResizeNone()),
+			styles.Data(styles.SelectorParam("resize=vertical"), styles.ResizeY()),
+			styles.Data(styles.SelectorParam("resize=horizontal"), styles.ResizeX()),
+			styles.Data(styles.SelectorParam("resize=both"), styles.Resize()),
 			// The scripts fit the height wherever field-sizing is not applied.
-			CssData(SelectorParam("autoresize"), FieldSizingContent(), MinH(16), ResizeNone()),
+			styles.Data(styles.SelectorParam("autoresize"), styles.FieldSizingContent(), styles.MinH(16), styles.ResizeNone()),
 		),
 	),
 
 	// Sizes come before variants, so the flushed variant's zero padding
 	// wins over a size's padding.
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(Px(2), Py(1), TextXs())),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(Px(3), Py(2), TextSm())),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(Px(3), Py(2), TextSm())),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(Px(4), Py(3), TextBase())),
-	RecipeVariant(KeySize, string(SizeXl), RootStyle(Px(4), Py(3), TextLg())),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.Px(2), styles.Py(1), styles.TextXs())),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.Px(3), styles.Py(2), styles.TextSm())),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.Px(3), styles.Py(2), styles.TextSm())),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.Px(4), styles.Py(3), styles.TextBase())),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.RootStyle(styles.Px(4), styles.Py(3), styles.TextLg())),
 
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(Border(), BorderColor(TokenEdge), BgTransparent()),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenEdge), styles.BgTransparent()),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(Border(), BorderColor(TokenSurfaceTint), BgColor(TokenSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenSurfaceTint), styles.BgColor(ui.TokenSurfaceTint)),
 	),
-	RecipeVariant(KeyVariant, string(Flushed),
-		RootStyle(
-			BorderT(Number(0)), BorderX(Number(0)), BorderB(), BorderColor(TokenEdge), RoundedNone(), Px(0), BgTransparent(),
-			FocusVisible(OutlineNone(), BorderColor(TokenPaletteHalo)),
+	ui.RecipeVariant(ui.KeyVariant, string(Flushed),
+		ui.RootStyle(
+			styles.BorderT(value.Number(0)), styles.BorderX(value.Number(0)), styles.BorderB(), styles.BorderColor(ui.TokenEdge), styles.RoundedNone(), styles.Px(0), styles.BgTransparent(),
+			styles.FocusVisible(styles.OutlineNone(), styles.BorderColor(ui.TokenPaletteHalo)),
 		),
 	),
 
 	// States, applied after every variant so they win over its border.
-	RecipeCompound(map[VariantKey]string{},
-		RootStyle(
-			FocusVisible(OutlineSolid(), OutlineWidth(1), OutlineColor(TokenPaletteHalo), BorderColor(TokenPaletteHalo)),
-			StateInvalid(BorderColor(TokenEdgeError), FocusVisible(OutlineColor(TokenEdgeError))),
-			StateDisabled(Opacity(Number(0.5)), CursorNotAllowed()),
+	ui.RecipeCompound(map[ui.VariantKey]string{},
+		ui.RootStyle(
+			styles.FocusVisible(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(ui.TokenPaletteHalo), styles.BorderColor(ui.TokenPaletteHalo)),
+			ui.StateInvalid(styles.BorderColor(ui.TokenEdgeError), styles.FocusVisible(styles.OutlineColor(ui.TokenEdgeError))),
+			ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),
 		),
 	),
 
-	RecipeDefault(KeyVariant, string(Outline)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Outline)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

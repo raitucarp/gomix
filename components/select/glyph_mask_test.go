@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 )
 
@@ -11,11 +12,11 @@ import (
 // native picker: the checkmark draws the replacement, and drawing the
 // original again restores it.
 func TestCheckmarkFollowsReplaceGlyph(t *testing.T) {
-	original := glyphImage(GlyphCheck)
-	ReplaceGlyph(GlyphCheck, lu.LuX)
-	defer ReplaceGlyph(GlyphCheck, lu.LuCheck)
+	original := glyphImage(ui.GlyphCheck)
+	ui.ReplaceGlyph(ui.GlyphCheck, lu.LuX)
+	defer ui.ReplaceGlyph(ui.GlyphCheck, lu.LuCheck)
 
-	replaced := glyphImage(GlyphCheck)
+	replaced := glyphImage(ui.GlyphCheck)
 	if replaced == original {
 		t.Fatal("ReplaceGlyph did not change the check glyph's image")
 	}

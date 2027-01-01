@@ -1,8 +1,10 @@
 package icon
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The icon's own variant keys, besides size.
 const (
-	keyColor  VariantKey = "color"
-	keyRotate VariantKey = "rotate"
-	keyFlip   VariantKey = "flip"
+	keyColor  ui.VariantKey = "color"
+	keyRotate ui.VariantKey = "rotate"
+	keyFlip   ui.VariantKey = "flip"
 )

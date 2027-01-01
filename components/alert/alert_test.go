@@ -4,12 +4,16 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func payment() *RootComponent {
-	return Root(Title(Text("Payment failed")), Description(Text("Your card was declined.")))
+	return Root(Title(element.Text("Payment failed")), Description(element.Text("Your card was declined.")))
 }
 
 func TestAlertHasIndicatorTitleAndDescription(t *testing.T) {
@@ -28,7 +32,7 @@ func TestStatusSetsRoleGlyphAndPalette(t *testing.T) {
 			t.Errorf("error alert lacks %s:\n%s", want, html)
 		}
 	}
-	if html := payment().Palette(PalettePurple).StatusSuccess().Element().Render(); !strings.Contains(html, `data-palette="purple"`) {
+	if html := payment().Palette(ui.PalettePurple).StatusSuccess().Element().Render(); !strings.Contains(html, `data-palette="purple"`) {
 		t.Errorf("status overrode the chosen palette:\n%s", html)
 	}
 }
@@ -42,7 +46,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestIconAndClosable(t *testing.T) {
-	html := payment().Icon(RenderGlyph(GlyphStar)).StatusError().Closable("Dismiss").Element().Render()
+	html := payment().Icon(ui.RenderGlyph(ui.GlyphStar)).StatusError().Closable("Dismiss").Element().Render()
 	if !strings.Contains(html, `data-glyph="star"`) || strings.Contains(html, `data-glyph="error"`) {
 		t.Errorf("custom icon was replaced:\n%s", html)
 	}
@@ -51,13 +55,13 @@ func TestIconAndClosable(t *testing.T) {
 			t.Errorf("closable alert lacks %s:\n%s", want, html)
 		}
 	}
-	if script, err := Script(); err != nil || !strings.Contains(script, "data-alert-close") {
+	if script, err := behavior.Script(); err != nil || !strings.Contains(script, "data-alert-close") {
 		t.Errorf("alert script missing from the bundle (%v)", err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	if !strings.Contains(all, ".gomix-alert:is([hidden]){display:none") {
 		t.Errorf("a closed alert stays visible:\n%s", all)
 	}

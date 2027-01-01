@@ -1,29 +1,33 @@
 package command
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"strings"
+)
 
 // ItemComponent is one command of a palette.
 type ItemComponent struct {
-	element *HtmlElement
-	text    *HtmlElement
+	element *element.HtmlElement
+	text    *element.HtmlElement
 }
 
 // Item renders a command. value identifies it in the gomix-command event
 // it dispatches when run; label is what it shows and what typing matches.
 func Item(value string, label string) *ItemComponent {
-	element := Div().Element()
-	recipe.Part(element, partItem)
-	element.Role("option")
-	element.AddAttribute("data-option", "")
-	element.AddAttribute("data-value", value)
-	element.AddAttribute("data-label", label)
-	element.Aria("selected", "false")
-	optionBinding.Bind(element)
+	theElement := element.Div().Element()
+	recipe.Part(theElement, partItem)
+	theElement.Role("option")
+	theElement.AddAttribute("data-option", "")
+	theElement.AddAttribute("data-value", value)
+	theElement.AddAttribute("data-label", label)
+	theElement.Aria("selected", "false")
+	optionBinding.Bind(theElement)
 
-	text := Span(Text(label)).Element()
+	text := element.Span(element.Text(label)).Element()
 	recipe.Part(text, partItemText)
-	element.Children(text)
-	return &ItemComponent{element: element, text: text}
+	theElement.Children(text)
+	return &ItemComponent{element: theElement, text: text}
 }
 
 // Href makes the command go to address when run.
@@ -33,8 +37,8 @@ func (item *ItemComponent) Href(address string) *ItemComponent {
 }
 
 // Icon shows an icon before the label.
-func (item *ItemComponent) Icon(icon IsComponent) *ItemComponent {
-	holder := Span(icon.Element()).Element()
+func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
+	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
 	holder.Aria("hidden", "true")
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
@@ -44,10 +48,10 @@ func (item *ItemComponent) Icon(icon IsComponent) *ItemComponent {
 // Shortcut shows the keys that run the command elsewhere in the app, such
 // as Shortcut("Ctrl", "S"). It only shows them: the app binds the keys.
 func (item *ItemComponent) Shortcut(keys ...string) *ItemComponent {
-	shortcut := Span().Element()
+	shortcut := element.Span().Element()
 	recipe.Part(shortcut, partItemShortcut)
 	for _, key := range keys {
-		shortcut.Children(Kbd(Text(key)))
+		shortcut.Children(element.Kbd(element.Text(key)))
 	}
 	item.element.Children(shortcut)
 	item.element.AddAttribute("aria-keyshortcuts", strings.Join(keys, "+"))
@@ -69,4 +73,4 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 }
 
 // Element returns the command's element.
-func (item *ItemComponent) Element() *HtmlElement { return item.element }
+func (item *ItemComponent) Element() *element.HtmlElement { return item.element }

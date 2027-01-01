@@ -1,14 +1,19 @@
 package data_list
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ItemValueComponent is an item's value.
 type ItemValueComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // ItemValue renders an item's value, a dd, which can hold any content,
 // such as a badge or a link.
-func ItemValue(children ...IsComponent) *ItemValueComponent {
-	element := Div().Element()
+func ItemValue(children ...components.IsComponent) *ItemValueComponent {
+	element := element.Div().Element()
 	element.ChangeTagName("dd")
 	recipe.Part(element, partItemValue)
 	for _, child := range children {
@@ -18,4 +23,4 @@ func ItemValue(children ...IsComponent) *ItemValueComponent {
 }
 
 // Element returns the value's element.
-func (value *ItemValueComponent) Element() *HtmlElement { return value.element }
+func (value *ItemValueComponent) Element() *element.HtmlElement { return value.element }

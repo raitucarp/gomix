@@ -1,18 +1,24 @@
 package clipboard
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/element"
+)
+
 // TriggerComponent is the button that copies the clipboard's value.
 type TriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Trigger renders the button that copies the clipboard's value, showing
 // children, or an Indicator when there are none.
-func Trigger(children ...IsComponent) *TriggerComponent {
-	element := Button().Type(ButtonTypeButton).Element()
+func Trigger(children ...components.IsComponent) *TriggerComponent {
+	element := element.Button().Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, partTrigger)
-	element.AriaTranslation("label", Messages.CopyToClipboard())
+	element.AriaTranslation("label", messages.Messages.CopyToClipboard())
 	if len(children) == 0 {
-		children = []IsComponent{Indicator()}
+		children = []components.IsComponent{Indicator()}
 	}
 	for _, child := range children {
 		element.Children(child.Element())
@@ -34,4 +40,4 @@ func (trigger *TriggerComponent) Disabled() *TriggerComponent {
 }
 
 // Element returns the trigger's element.
-func (trigger *TriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *TriggerComponent) Element() *element.HtmlElement { return trigger.element }

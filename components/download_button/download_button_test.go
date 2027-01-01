@@ -4,12 +4,16 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestTextIsADataURLWithTheFileName(t *testing.T) {
-	html := Root("notes.txt", Text("Download")).Text("hello").Element().Render()
+	html := Root("notes.txt", element.Text("Download")).Text("hello").Element().Render()
 	for _, want := range []string{"<a", `download="notes.txt"`, `href="data:text/plain;charset=utf-8;base64,aGVsbG8="`, "Download"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("download button lacks %s:\n%s", want, html)
@@ -18,7 +22,7 @@ func TestTextIsADataURLWithTheFileName(t *testing.T) {
 }
 
 func TestURLAndMimeType(t *testing.T) {
-	if html := Root("manual.pdf", Text("Manual")).URL("/files/manual.pdf").Element().Render(); !strings.Contains(html, `href="/files/manual.pdf"`) {
+	if html := Root("manual.pdf", element.Text("Manual")).URL("/files/manual.pdf").Element().Render(); !strings.Contains(html, `href="/files/manual.pdf"`) {
 		t.Errorf("URL is not the link's address:\n%s", html)
 	}
 	html := Root("data.json").Data([]byte("{}")).MimeTypeJSON().Element().Render()
@@ -28,23 +32,23 @@ func TestURLAndMimeType(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("a.csv", Text("CSV")).Text("a,b").MimeType(MimeTypeCSV).Variant(Outline).Size(SizeLg).Palette(PaletteTeal).Element().Render()
-	short := Root("a.csv", Text("CSV")).Text("a,b").MimeTypeCSV().VariantOutline().SizeLarge().PaletteTeal().Element().Render()
+	long := Root("a.csv", element.Text("CSV")).Text("a,b").MimeType(MimeTypeCSV).Variant(Outline).Size(SizeLg).Palette(ui.PaletteTeal).Element().Render()
+	short := Root("a.csv", element.Text("CSV")).Text("a,b").MimeTypeCSV().VariantOutline().SizeLarge().PaletteTeal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }
 
 func TestDisabledButtonDownloadsNothing(t *testing.T) {
-	html := Root("a.txt", Text("Get")).Text("a").Disabled().Element().Render()
+	html := Root("a.txt", element.Text("Get")).Text("a").Disabled().Element().Render()
 	if strings.Contains(html, "href") || !strings.Contains(html, `aria-disabled="true"`) {
 		t.Errorf("disabled button still downloads:\n%s", html)
 	}
 }
 
 func TestPageCSSIsValid(t *testing.T) {
-	page := Root("a.txt", Text("Get")).Text("a").Element()
-	all := checkCSS(t, []string{PageStyles(ThemeDefault, page.GetNode())})
+	page := Root("a.txt", element.Text("Get")).Text("a").Element()
+	all := checkCSS(t, []string{components.PageStyles(theme.Default, page.GetNode())})
 	if !strings.Contains(all, "gomix-button") {
 		t.Errorf("page CSS lacks the button recipe:\n%s", all)
 	}

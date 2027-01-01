@@ -1,14 +1,22 @@
 package close_button
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/icon_button"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a close button.
 type RootComponent struct {
-	button *IconButtonRootComponent
+	button *icon_button.RootComponent
 }
 
 // Root renders a close button labelled "Close".
 func Root() *RootComponent {
-	button := IconButton("", RenderGlyph(GlyphClose)).Variant(IconButtonGhost)
-	button.Element().AriaTranslation("label", Messages.Close())
+	button := icon_button.Root("", ui.RenderGlyph(ui.GlyphClose)).Variant(icon_button.Ghost)
+	button.Element().AriaTranslation("label", messages.Messages.Close())
 	return &RootComponent{button: button}
 }
 
@@ -21,18 +29,18 @@ func (closeButton *RootComponent) Label(label string) *RootComponent {
 
 // Variant sets the button's look.
 func (closeButton *RootComponent) Variant(variant Variant) *RootComponent {
-	closeButton.button.Variant(IconButtonVariant(variant))
+	closeButton.button.Variant(icon_button.Variant(variant))
 	return closeButton
 }
 
 // Size sets the button's size.
 func (closeButton *RootComponent) Size(size Size) *RootComponent {
-	closeButton.button.Size(IconButtonSize(size))
+	closeButton.button.Size(icon_button.Size(size))
 	return closeButton
 }
 
 // Palette sets the button's colours.
-func (closeButton *RootComponent) Palette(palette Palette) *RootComponent {
+func (closeButton *RootComponent) Palette(palette ui.Palette) *RootComponent {
 	closeButton.button.Palette(palette)
 	return closeButton
 }
@@ -52,12 +60,12 @@ func (closeButton *RootComponent) CommandFor(target string) *RootComponent {
 
 // Command sets how the button closes its CommandFor target.
 func (closeButton *RootComponent) Command(command Command) *RootComponent {
-	closeButton.button.Command(IconButtonCommand(command))
+	closeButton.button.Command(icon_button.Command(command))
 	return closeButton
 }
 
 // Element returns the button's element.
-func (closeButton *RootComponent) Element() *HtmlElement { return closeButton.button.Element() }
+func (closeButton *RootComponent) Element() *element.HtmlElement { return closeButton.button.Element() }
 
 // Component returns the button for utility styles.
-func (closeButton *RootComponent) Component() *Comp { return closeButton.button.Component() }
+func (closeButton *RootComponent) Component() *components.Comp { return closeButton.button.Component() }

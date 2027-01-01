@@ -1,5 +1,7 @@
 package alert
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Status is what an alert reports. It sets the alert's glyph, its palette
 // (which Palette can override) and how urgently it is announced.
 type Status string
@@ -19,13 +21,13 @@ const (
 
 // statusLooks gives each status its glyph, palette and role.
 var statusLooks = map[Status]struct {
-	glyph   GlyphName
-	palette Palette
+	glyph   ui.GlyphName
+	palette ui.Palette
 	role    string
 }{
-	StatusInfo:    {GlyphInfo, PaletteBlue, "status"},
-	StatusSuccess: {GlyphSuccess, PaletteGreen, "status"},
-	StatusWarning: {GlyphWarning, PaletteOrange, "alert"},
-	StatusError:   {GlyphError, PaletteRed, "alert"},
-	StatusNeutral: {GlyphInfo, PaletteGray, "status"},
+	StatusInfo:    {ui.GlyphInfo, ui.PaletteBlue, "status"},
+	StatusSuccess: {ui.GlyphSuccess, ui.PaletteGreen, "status"},
+	StatusWarning: {ui.GlyphWarning, ui.PaletteOrange, "alert"},
+	StatusError:   {ui.GlyphError, ui.PaletteRed, "alert"},
+	StatusNeutral: {ui.GlyphInfo, ui.PaletteGray, "status"},
 }

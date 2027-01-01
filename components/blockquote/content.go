@@ -1,13 +1,18 @@
 package blockquote
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ContentComponent is the quoted words.
 type ContentComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Content renders the quoted words in a blockquote element.
-func Content(children ...IsComponent) *ContentComponent {
-	element := Blockquote().Element()
+func Content(children ...components.IsComponent) *ContentComponent {
+	element := element.Blockquote().Element()
 	recipe.Part(element, partContent)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -22,4 +27,4 @@ func (content *ContentComponent) Cite(address string) *ContentComponent {
 }
 
 // Element returns the blockquote element.
-func (content *ContentComponent) Element() *HtmlElement { return content.element }
+func (content *ContentComponent) Element() *element.HtmlElement { return content.element }

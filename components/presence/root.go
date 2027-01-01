@@ -1,17 +1,24 @@
 package presence
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is content that animates in and out.
 type RootComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	state    State
 	present  bool
 	attached bool
 }
 
 // Root renders children, present while state is true.
-func Root(state State, children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	recipe.Part(element, RootPart)
+func Root(state State, children ...components.IsComponent) *RootComponent {
+	element := element.Div().Element()
+	recipe.Part(element, ui.RootPart)
 	for _, child := range children {
 		element.Children(child.Element())
 	}
@@ -38,10 +45,10 @@ func (presence *RootComponent) Speed(speed Speed) *RootComponent {
 }
 
 // Element returns the content's element, with its transition.
-func (presence *RootComponent) Element() *HtmlElement {
+func (presence *RootComponent) Element() *element.HtmlElement {
 	if !presence.attached {
 		presence.attached = true
-		TransitionPresence(presence.element, Expr(presence.state), presence.present, TransitionClasses{
+		behavior.TransitionPresence(presence.element, behavior.Expr(presence.state), presence.present, behavior.TransitionClasses{
 			Enter:      recipe.ClassOf(partEnter),
 			EnterStart: recipe.ClassOf(partAway),
 			EnterEnd:   recipe.ClassOf(partHere),
@@ -54,4 +61,6 @@ func (presence *RootComponent) Element() *HtmlElement {
 }
 
 // Component returns the content for utility styles.
-func (presence *RootComponent) Component() *Comp { return &Comp{El: presence.Element()} }
+func (presence *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: presence.Element()}
+}

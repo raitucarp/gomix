@@ -1,6 +1,11 @@
 package color_picker
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 )
@@ -8,13 +13,13 @@ import (
 // RootComponent is a colour picker: the native colour input, and the
 // picker that replaces it, in a popover or inline.
 type RootComponent struct {
-	element   *HtmlElement
+	element   *element.HtmlElement
 	name      string
 	id        string
 	label     string
 	inline    bool
 	swatches  []string
-	placement Placement
+	placement behavior.Placement
 	disabled  bool
 	options   options
 }
@@ -23,11 +28,11 @@ type RootComponent struct {
 // with alpha, writing hex.
 func Root() *RootComponent {
 	picker := &RootComponent{
-		element:   Div().Element(),
-		placement: BottomStart,
+		element:   element.Div().Element(),
+		placement: behavior.BottomStart,
 		options:   options{Value: "#000000", Format: FormatHexadecimal, Alpha: true},
 	}
-	recipe.Part(picker.element, RootPart)
+	recipe.Part(picker.element, ui.RootPart)
 	picker.render()
 	return picker
 }
@@ -49,11 +54,11 @@ func (picker *RootComponent) render() {
 		node.RemoveChild(child)
 	}
 	colorPickerData.Attach(picker.element, picker.options)
-	areaValueMessage.Attach(picker.element, Messages.Templates().SaturationAndBrightnessValue())
+	areaValueMessage.Attach(picker.element, messages.Messages.Templates().SaturationAndBrightnessValue())
 	id := picker.baseId()
 
 	if picker.label != "" {
-		label := Span(Text(picker.label)).Element()
+		label := element.Span(element.Text(picker.label)).Element()
 		label.ChangeTagName("label")
 		label.AddAttribute("id", id+"-label")
 		label.AddAttribute("for", id)
@@ -61,7 +66,7 @@ func (picker *RootComponent) render() {
 		picker.element.Children(label)
 	}
 
-	native := Input().Type(ColorInputType).Element()
+	native := element.Input().Type(element.ColorInputType).Element()
 	recipe.Part(native, partNativeInput)
 	native.AddAttribute("id", id)
 	native.AddAttribute("value", nativeValue(picker.options.Value))
@@ -84,22 +89,22 @@ func (picker *RootComponent) render() {
 	trigger := picker.trigger(id)
 	content.AddAttribute("popover", "auto")
 	picker.element.Children(trigger, content)
-	Anchor(trigger, content, id+"-trigger", picker.placement)
+	behavior.Anchor(trigger, content, id+"-trigger", picker.placement)
 }
 
 // trigger renders the button that opens the popover: a swatch of the
 // colour and its value.
-func (picker *RootComponent) trigger(id string) *HtmlElement {
+func (picker *RootComponent) trigger(id string) *element.HtmlElement {
 	preview := swatch("")
 	recipe.Part(preview, partTriggerSwatch)
 	triggerSwatchBinding.Bind(preview)
 
-	value := Span(Text(picker.options.Value)).Element()
+	value := element.Span(element.Text(picker.options.Value)).Element()
 	recipe.Part(value, partValueText)
 	value.AddAttribute("id", id+"-value")
 	valueTextBinding.Bind(value)
 
-	element := Button(preview).Type(ButtonTypeButton).Element()
+	element := element.Button(preview).Type(element.ButtonTypeButton).Element()
 	element.Children(value)
 	recipe.Part(element, partTrigger)
 	element.AddAttribute("popovertarget", id+"-content")
@@ -116,8 +121,8 @@ func (picker *RootComponent) trigger(id string) *HtmlElement {
 
 // content renders the picker itself: the area, the sliders with the
 // eyedropper and a preview, the channel inputs and the swatches.
-func (picker *RootComponent) content() *HtmlElement {
-	sliders := Div(channelSlider(channelHue, "Hue", 360)).Element()
+func (picker *RootComponent) content() *element.HtmlElement {
+	sliders := element.Div(channelSlider(channelHue, "Hue", 360)).Element()
 	recipe.Part(sliders, partSliders)
 	if picker.options.Alpha {
 		sliders.Children(channelSlider(channelAlpha, "Alpha", 100))
@@ -127,11 +132,11 @@ func (picker *RootComponent) content() *HtmlElement {
 	recipe.Part(preview, partTriggerSwatch)
 	triggerSwatchBinding.Bind(preview)
 
-	controls := Div(eyeDropperTrigger()).Element()
+	controls := element.Div(eyeDropperTrigger()).Element()
 	controls.Children(sliders, preview)
 	recipe.Part(controls, partControls)
 
-	element := Div(area()).Element()
+	element := element.Div(area()).Element()
 	recipe.Part(element, partContent)
 	element.Role("group")
 	element.Aria("label", picker.groupLabel())
@@ -213,7 +218,7 @@ func (picker *RootComponent) Inline() *RootComponent {
 
 // Placement sets where the popover opens beside its trigger; the default
 // is BottomStart.
-func (picker *RootComponent) Placement(placement Placement) *RootComponent {
+func (picker *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	picker.placement = placement
 	picker.render()
 	return picker
@@ -235,18 +240,20 @@ func (picker *RootComponent) ReadOnly() *RootComponent {
 
 // Size sets the picker's size.
 func (picker *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(picker.element, KeySize, string(size))
+	recipe.Set(picker.element, ui.KeySize, string(size))
 	return picker
 }
 
 // Palette sets the colour of the focus rings.
-func (picker *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(picker.element, palette)
+func (picker *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(picker.element, palette)
 	return picker
 }
 
 // Element returns the colour picker's element.
-func (picker *RootComponent) Element() *HtmlElement { return picker.element }
+func (picker *RootComponent) Element() *element.HtmlElement { return picker.element }
 
 // Component returns the colour picker for utility styles.
-func (picker *RootComponent) Component() *Comp { return &Comp{El: picker.element} }
+func (picker *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: picker.element}
+}

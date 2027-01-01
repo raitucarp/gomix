@@ -1,19 +1,21 @@
 package command
 
+import "github.com/raitucarp/gomix/components/internal/behavior"
+
 // The command palette's behaviours, defined in scripts/gomixCommand.js, on
 // top of the gomixListbox engine, and scripts/gomixCommandDialog.js.
 const (
-	commandData ScriptData = "gomixCommand"
-	dialogData  ScriptData = "gomixCommandDialog"
+	commandData behavior.ScriptData = "gomixCommand"
+	dialogData  behavior.ScriptData = "gomixCommandDialog"
 )
 
 // The bind objects the behaviours define for the parts.
 const (
-	rootBinding   ScriptBinding = "root"
-	inputBinding  ScriptBinding = "input"
-	optionBinding ScriptBinding = "option"
-	emptyBinding  ScriptBinding = "empty"
-	dialogBinding ScriptBinding = "dialog"
+	rootBinding   behavior.ScriptBinding = "root"
+	inputBinding  behavior.ScriptBinding = "input"
+	optionBinding behavior.ScriptBinding = "option"
+	emptyBinding  behavior.ScriptBinding = "empty"
+	dialogBinding behavior.ScriptBinding = "dialog"
 )
 
 // engineOptions is the options object gomixCommand takes.

@@ -1,32 +1,38 @@
 package action_bar
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
 
 // RootComponent is an action bar: a popover element holding the bar.
 type RootComponent struct {
-	element    *HtmlElement
-	positioner *HtmlElement
-	panel      *HtmlElement
+	element    *element.HtmlElement
+	positioner *element.HtmlElement
+	panel      *element.HtmlElement
 	options    actionBarOptions
 }
 
 // Root renders an action bar of children, hidden until it opens.
 // identifier is the bar's id and must be unique on the page; children are
 // the bar's selection, separators, buttons and close trigger.
-func Root(identifier string, children ...IsComponent) *RootComponent {
-	panel := Div().Element()
+func Root(identifier string, children ...components.IsComponent) *RootComponent {
+	panel := element.Div().Element()
 	recipe.Part(panel, partContent)
 	for _, child := range children {
 		panel.Children(child.Element())
 	}
-	positioner := Div(panel).Element()
+	positioner := element.Div(panel).Element()
 	recipe.Part(positioner, partPositioner)
 	positioner.Id(identifier)
 	positioner.AddAttribute("popover", "manual")
 	positioner.Role("toolbar")
-	positioner.AriaTranslation("label", Messages.Actions())
-	element := Div(positioner).Element()
-	recipe.Part(element, RootPart)
+	positioner.AriaTranslation("label", messages.Messages.Actions())
+	element := element.Div(positioner).Element()
+	recipe.Part(element, ui.RootPart)
 	bar := &RootComponent{element: element, positioner: positioner, panel: panel}
 	bar.applyOptions()
 	return bar
@@ -68,13 +74,13 @@ func (bar *RootComponent) Placement(placement Placement) *RootComponent {
 }
 
 // Palette sets the colours of the focus ring.
-func (bar *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(bar.element, palette)
+func (bar *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(bar.element, palette)
 	return bar
 }
 
 // Element returns the action bar's element.
-func (bar *RootComponent) Element() *HtmlElement { return bar.element }
+func (bar *RootComponent) Element() *element.HtmlElement { return bar.element }
 
 // Component returns the bar for utility styles.
-func (bar *RootComponent) Component() *Comp { return &Comp{El: bar.panel} }
+func (bar *RootComponent) Component() *components.Comp { return &components.Comp{El: bar.panel} }

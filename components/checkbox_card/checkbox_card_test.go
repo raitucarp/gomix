@@ -5,19 +5,22 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func addons() *GroupComponent {
 	return Group(
-		Root(Label(Text("Analytics")), Description(Text("Visitors"))).Value("analytics"),
-		Root(Label(Text("Backups")), Addon(Text("$4 a month"))).Value("backups"),
+		Root(Label(element.Text("Analytics")), Description(element.Text("Visitors"))).Value("analytics"),
+		Root(Label(element.Text("Backups")), Addon(element.Text("$4 a month"))).Value("backups"),
 	)
 }
 
 func TestCardIsALabelAroundANativeCheckbox(t *testing.T) {
-	html := Root(Label(Text("Analytics"))).Name("addons").Value("analytics").Element().Render()
+	html := Root(Label(element.Text("Analytics"))).Name("addons").Value("analytics").Element().Render()
 	for _, want := range []string{"<label", `type="checkbox"`, `name="addons"`, `value="analytics"`, "gomix-checkbox-card__label", `data-glyph="check"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)
@@ -48,7 +51,7 @@ func TestGroupNamesChecksAndDisables(t *testing.T) {
 
 func TestReadOnlyUsesTheCheckableScript(t *testing.T) {
 	html := Root().ReadOnly().Element().Render()
-	if !strings.Contains(html, CheckableReadOnlyAttribute) {
+	if !strings.Contains(html, behavior.CheckableReadOnlyAttribute) {
 		t.Errorf("read-only guard missing:\n%s", html)
 	}
 }
@@ -74,7 +77,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

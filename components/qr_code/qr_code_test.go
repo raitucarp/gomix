@@ -6,6 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -133,7 +136,7 @@ func TestTooLongTextLeavesTheCodeEmpty(t *testing.T) {
 }
 
 func TestDownloadButtonLinksToAnImage(t *testing.T) {
-	html := DownloadButton(Root("gomix"), "gomix.svg", Text("Download")).Element().Render()
+	html := DownloadButton(Root("gomix"), "gomix.svg", element.Text("Download")).Element().Render()
 	const prefix = `href="data:image/svg+xml;base64,`
 	start := strings.Index(html, prefix)
 	if start < 0 || !strings.Contains(html, `download="gomix.svg"`) || !strings.Contains(html, ">Download<") {
@@ -153,14 +156,14 @@ func TestDownloadButtonLinksToAnImage(t *testing.T) {
 }
 
 func TestOverlayIsDecorative(t *testing.T) {
-	html := Root("gomix").Overlay(Text("G")).Element().Render()
+	html := Root("gomix").Overlay(element.Text("G")).Element().Render()
 	if !strings.Contains(html, `data-part="overlay"`) || !strings.Contains(html, `aria-hidden="true"`) {
 		t.Errorf("overlay:\n%s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("gomix").Size(SizeLg).ErrorCorrection(ErrorCorrectionQuartile).Palette(PaletteBlue).Element().Render()
+	long := Root("gomix").Size(SizeLg).ErrorCorrection(ErrorCorrectionQuartile).Palette(ui.PaletteBlue).Element().Render()
 	short := Root("gomix").SizeLarge().ErrorCorrectionQuartile().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -173,7 +176,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
+	assertValidRecipe(t, recipe.CSS(theme.Default))
 }
 
 // assertValidRecipe fails the test if a rule does not parse as CSS or has a

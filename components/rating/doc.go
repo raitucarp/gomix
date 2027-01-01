@@ -9,5 +9,4 @@
 //	Rating().DefaultValue(3.5).AllowHalf().ReadOnly()
 package rating
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,components/internal/messages -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

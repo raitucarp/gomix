@@ -1,6 +1,7 @@
 package formatdate
 
 import (
+	formatnumber "github.com/raitucarp/gomix/components/format_number"
 	"math"
 	"strings"
 	"time"
@@ -65,7 +66,7 @@ func writeRelative(span relativeSpan, numeric Numeric, locale Locale, words cale
 	if count < 0 {
 		count = -count
 	}
-	number := FormatNumber(float64(count)).Locale(FormatNumberLocale(locale)).String()
+	number := formatnumber.Root(float64(count)).Locale(formatnumber.Locale(locale)).String()
 	pattern := unit.futureOther
 	switch {
 	case span.count < 0 && words.one(count):

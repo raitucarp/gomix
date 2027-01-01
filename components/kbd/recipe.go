@@ -1,45 +1,51 @@
 package kbd
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the key's default look: a small monospaced cap in the
 // palette's colours.
-var recipe = NewRecipe("kbd",
-	RecipeBase(
-		RootStyle(
-			InlineFlex(), ItemsCenter(), JustifyCenter(), FlexNone(),
-			FontMono(), FontMedium(), WhitespacePre(), RoundedSm(),
+var recipe = ui.NewRecipe("kbd",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone(),
+			styles.FontMono(), styles.FontMedium(), styles.WhitespacePre(), styles.RoundedSm(),
 		),
-		PartStyle(partGroup, InlineFlex(), ItemsCenter(), Gap(1), FontSans()),
-		PartStyle(partSeparator, TextColor(TokenInkSoft)),
+		ui.PartStyle(partGroup, styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(1), styles.FontSans()),
+		ui.PartStyle(partSeparator, styles.TextColor(ui.TokenInkSoft)),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(TextXs(), MinW(4), H(4), Px(1))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(TextSm(), MinW(5), H(5), Px(1))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(TextBase(), MinW(6), H(6), Px(2))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.TextXs(), styles.MinW(4), styles.H(4), styles.Px(1))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.TextSm(), styles.MinW(5), styles.H(5), styles.Px(1))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.TextBase(), styles.MinW(6), styles.H(6), styles.Px(2))),
 
-	RecipeVariant(KeyVariant, string(Raised),
-		RootStyle(
-			BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk),
+	ui.RecipeVariant(ui.KeyVariant, string(Raised),
+		ui.RootStyle(
+			styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.TextColor(ui.TokenPaletteInk),
 			// Sides set one by one: the declarations are sorted by name, so a
 			// border-width shorthand would undo the thicker bottom edge.
-			BorderX(), BorderT(), BorderB(Literal("2px")), BorderColor(TokenPaletteSurfaceStrong),
+			styles.BorderX(), styles.BorderT(), styles.BorderB(value.Literal("2px")), styles.BorderColor(ui.TokenPaletteSurfaceStrong),
 		),
 	),
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenPaletteSurfaceTint), TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceTint), styles.TextColor(ui.TokenPaletteInk)),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(Border(), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenPaletteEdge), styles.TextColor(ui.TokenPaletteInk)),
 	),
-	RecipeVariant(KeyVariant, string(Surface),
-		RootStyle(BgColor(TokenPaletteSurfaceSoft), Border(), BorderColor(TokenPaletteSurfaceTint), TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Surface),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.Border(), styles.BorderColor(ui.TokenPaletteSurfaceTint), styles.TextColor(ui.TokenPaletteInk)),
 	),
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(TextColor(TokenPaletteInk)),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.TextColor(ui.TokenPaletteInk)),
 	),
 
-	RecipeDefault(KeyVariant, string(Raised)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeyVariant, string(Raised)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

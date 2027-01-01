@@ -1,10 +1,13 @@
 package selectbox
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("select", scripts)
+	behavior.RegisterScripts("select", scripts)
 }

@@ -1,23 +1,30 @@
 package skipnav
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is the skip link.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders the skip link, labelled by children or, without children,
 // by "Skip to content". Put it first in the page body.
-func Root(children ...IsComponent) *RootComponent {
-	element := A().Element()
-	recipe.Part(element, RootPart)
-	element.AddAttribute("href", "#"+DefaultTarget)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.A().Element()
+	recipe.Part(theElement, ui.RootPart)
+	theElement.AddAttribute("href", "#"+DefaultTarget)
 	if len(children) == 0 {
-		children = []IsComponent{Translation(Messages.SkipToContent())}
+		children = []components.IsComponent{element.Translation(messages.Messages.SkipToContent())}
 	}
 	for _, child := range children {
-		element.Children(child.Element())
+		theElement.Children(child.Element())
 	}
-	return &RootComponent{element: element}
+	return &RootComponent{element: theElement}
 }
 
 // Target moves focus to the content with the given id instead of the
@@ -28,13 +35,13 @@ func (link *RootComponent) Target(id string) *RootComponent {
 }
 
 // Palette sets the colours the link shows when it has focus.
-func (link *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(link.element, palette)
+func (link *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(link.element, palette)
 	return link
 }
 
 // Element returns the link's element.
-func (link *RootComponent) Element() *HtmlElement { return link.element }
+func (link *RootComponent) Element() *element.HtmlElement { return link.element }
 
 // Component returns the link for utility styles.
-func (link *RootComponent) Component() *Comp { return &Comp{El: link.element} }
+func (link *RootComponent) Component() *components.Comp { return &components.Comp{El: link.element} }

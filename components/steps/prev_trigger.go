@@ -1,14 +1,19 @@
 package steps
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // PrevTriggerComponent is the button that goes back a step.
 type PrevTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // PrevTrigger renders the button that goes back a step; it is disabled on
 // the first step.
-func PrevTrigger(children ...IsComponent) *PrevTriggerComponent {
-	element := Button().Element()
+func PrevTrigger(children ...components.IsComponent) *PrevTriggerComponent {
+	element := element.Button().Element()
 	recipe.Part(element, partPrevTrigger)
 	element.AddAttribute("type", "button")
 	previousBinding.Bind(element)
@@ -19,4 +24,4 @@ func PrevTrigger(children ...IsComponent) *PrevTriggerComponent {
 }
 
 // Element returns the trigger's element.
-func (trigger *PrevTriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *PrevTriggerComponent) Element() *element.HtmlElement { return trigger.element }

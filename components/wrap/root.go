@@ -1,14 +1,21 @@
 package wrap
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a wrap.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders children in rows that wrap, with even gaps between them.
-func Root(children ...IsComponent) *RootComponent {
-	wrap := &RootComponent{element: Div().Element()}
-	recipe.Part(wrap.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	wrap := &RootComponent{element: element.Div().Element()}
+	recipe.Part(wrap.element, ui.RootPart)
 	for _, child := range children {
 		wrap.element.Children(child.Element())
 	}
@@ -30,24 +37,24 @@ func (wrap *RootComponent) Justify(justify Justify) *RootComponent {
 // Gap sets the space between children and between lines, in spacing
 // units.
 func (wrap *RootComponent) Gap(units int) *RootComponent {
-	wrap.element.Style(Gap(units))
+	wrap.element.Style(styles.Gap(units))
 	return wrap
 }
 
 // ColumnGap sets the space between children on a line, in spacing units.
 func (wrap *RootComponent) ColumnGap(units int) *RootComponent {
-	wrap.element.Style(GapX(units))
+	wrap.element.Style(styles.GapX(units))
 	return wrap
 }
 
 // RowGap sets the space between lines, in spacing units.
 func (wrap *RootComponent) RowGap(units int) *RootComponent {
-	wrap.element.Style(GapY(units))
+	wrap.element.Style(styles.GapY(units))
 	return wrap
 }
 
 // Element returns the wrap's element.
-func (wrap *RootComponent) Element() *HtmlElement { return wrap.element }
+func (wrap *RootComponent) Element() *element.HtmlElement { return wrap.element }
 
 // Component returns the wrap for utility styles.
-func (wrap *RootComponent) Component() *Comp { return &Comp{El: wrap.element} }
+func (wrap *RootComponent) Component() *components.Comp { return &components.Comp{El: wrap.element} }

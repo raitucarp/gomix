@@ -1,22 +1,25 @@
 package inline_edit
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("inline-edit", scripts) }
+func init() { behavior.RegisterScripts("inline-edit", scripts) }
 
 // inlineEditData is the data object of scripts/gomixInlineEdit.js.
-const inlineEditData ScriptData = "gomixInlineEdit"
+const inlineEditData behavior.ScriptData = "gomixInlineEdit"
 
 // Its bind objects, one per part.
 const (
-	previewBinding       ScriptBinding = "preview"
-	fieldBinding         ScriptBinding = "field"
-	editTriggerBinding   ScriptBinding = "editTrigger"
-	submitTriggerBinding ScriptBinding = "submitTrigger"
-	cancelTriggerBinding ScriptBinding = "cancelTrigger"
+	previewBinding       behavior.ScriptBinding = "preview"
+	fieldBinding         behavior.ScriptBinding = "field"
+	editTriggerBinding   behavior.ScriptBinding = "editTrigger"
+	submitTriggerBinding behavior.ScriptBinding = "submitTrigger"
+	cancelTriggerBinding behavior.ScriptBinding = "cancelTrigger"
 )
 
 // options is the options object gomixInlineEdit takes.

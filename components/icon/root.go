@@ -1,27 +1,34 @@
 package icon
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is an icon: the svg element itself, styled by the recipe.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders icon, any component that renders an svg element, such as an
 // icons.IsIcon from a gomix icon module. The icon is decorative: hidden
 // from assistive technology until Label names it.
-func Root(icon IsComponent) *RootComponent {
+func Root(icon components.IsComponent) *RootComponent {
 	return decorate(icon.Element())
 }
 
 // Glyph renders one of the glyphs components draw, such as GlyphCheck or
 // GlyphSpinner, as an icon. It follows any replacement made with
 // ReplaceGlyph.
-func Glyph(name GlyphName) *RootComponent {
-	return decorate(GlyphRender(name))
+func Glyph(name ui.GlyphName) *RootComponent {
+	return decorate(glyph.Render(name))
 }
 
 // decorate makes element an icon.
-func decorate(element *HtmlElement) *RootComponent {
-	recipe.Part(element, RootPart)
+func decorate(element *element.HtmlElement) *RootComponent {
+	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("aria-hidden", "true")
 	return &RootComponent{element: element}
 }
@@ -37,7 +44,7 @@ func (icon *RootComponent) Label(text string) *RootComponent {
 
 // Size sets the icon's size.
 func (icon *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(icon.element, KeySize, string(size))
+	recipe.Set(icon.element, ui.KeySize, string(size))
 	return icon
 }
 
@@ -48,8 +55,8 @@ func (icon *RootComponent) Color(color Color) *RootComponent {
 }
 
 // Palette draws the icon in the text colour of palette.
-func (icon *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(icon.element, palette)
+func (icon *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(icon.element, palette)
 	return icon.Color(ColorPalette)
 }
 
@@ -73,7 +80,7 @@ func (icon *RootComponent) Spin() *RootComponent {
 }
 
 // Element returns the icon's svg element.
-func (icon *RootComponent) Element() *HtmlElement { return icon.element }
+func (icon *RootComponent) Element() *element.HtmlElement { return icon.element }
 
 // Component returns the icon for utility styles.
-func (icon *RootComponent) Component() *Comp { return &Comp{El: icon.element} }
+func (icon *RootComponent) Component() *components.Comp { return &components.Comp{El: icon.element} }

@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -56,7 +60,7 @@ func TestDisabledDisablesFieldAndToggle(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(PaletteBlue).AutoComplete(NewPassword))
+	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteBlue).AutoComplete(NewPassword))
 	short := render(Root().VariantSubtle().SizeLarge().PaletteBlue().AutoCompleteNewPassword())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -69,14 +73,14 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	var messages []ScriptMessage
+	var messages []behavior.ScriptMessage
 	for _, said := range strengthMessages {
 		messages = append(messages, said.message)
 	}
-	if err := CheckMessages(scripts, passwordInputData, messages...); err != nil {
+	if err := behavior.CheckMessages(scripts, passwordInputData, messages...); err != nil {
 		t.Error(err)
 	}
-	err := CheckScript(scripts, passwordInputData, inputBinding, toggleBinding, showGlyphBinding, hideGlyphBinding, strengthBinding, meterBinding, strengthTextBinding)
+	err := behavior.CheckScript(scripts, passwordInputData, inputBinding, toggleBinding, showGlyphBinding, hideGlyphBinding, strengthBinding, meterBinding, strengthTextBinding)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -86,7 +90,7 @@ func TestScriptDefinesEveryBinding(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{".gomix-password-input__toggle", "[hidden]", "display:none", `[data-variant="flushed"]`} {
@@ -98,7 +102,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

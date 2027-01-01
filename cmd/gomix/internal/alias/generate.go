@@ -1,7 +1,8 @@
-// Package alias generates an alias.go file that re-exports the public API of
-// the gomix packages a module depends on, so application code can write
-// App(...), PageAt(...), VStack(...), BgSlate(950) without package
-// qualifiers.
+// Package alias generates an alias.go file that names the parts of the gomix
+// API an application package uses, so its code can write App(...),
+// PageAt(...), VStack(...), BgSlate(950) without package qualifiers. The file
+// holds only the names the package refers to, unless Options.All asks for
+// every name.
 package alias
 
 import (
@@ -53,6 +54,9 @@ type Options struct {
 	// Exclude removes package patterns (same syntax as Include, and "/..."
 	// suffixes match sub-packages).
 	Exclude []string
+	// All aliases every name of the scope, not only the names the package
+	// uses.
+	All bool
 }
 
 // Result reports what a run produced.
@@ -159,6 +163,15 @@ func Generate(o Options) (*Result, error) {
 
 	res := &Result{Renamed: map[string]string{}}
 	symbols = resolveNames(symbols, userNames, res)
+	if !o.All {
+		// Names are resolved over the whole scope first, so a name's alias
+		// never depends on which other names the package happens to use.
+		used, err := usedNames(o.Dir, o.Output, pkgName)
+		if err != nil {
+			return nil, err
+		}
+		symbols = keepUsed(symbols, used, res)
+	}
 
 	src, err := render(pkgName, symbols, names, res)
 	if err != nil {
@@ -211,4 +224,25 @@ func Write(o Options, log io.Writer) (*Result, error) {
 func sameDir(dir string, target string) bool {
 	absolute, err := filepath.Abs(dir)
 	return err == nil && strings.EqualFold(filepath.Clean(absolute), filepath.Clean(target))
+}
+
+// keepUsed leaves out the symbols whose alias the package never names, and
+// their entries in the report.
+func keepUsed(symbols []*symbol, used map[string]bool, res *Result) []*symbol {
+	var kept []*symbol
+	for _, s := range symbols {
+		if used[s.alias] {
+			kept = append(kept, s)
+		} else {
+			delete(res.Renamed, qualified(s))
+		}
+	}
+	userNames := res.UserNames[:0]
+	for _, name := range res.UserNames {
+		if _, ok := res.Renamed[name]; ok {
+			userNames = append(userNames, name)
+		}
+	}
+	res.UserNames = userNames
+	return kept
 }

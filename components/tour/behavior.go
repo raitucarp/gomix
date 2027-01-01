@@ -1,21 +1,24 @@
 package tour
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("tour", scripts) }
+func init() { behavior.RegisterScripts("tour", scripts) }
 
 // tourData is the data object of scripts/gomixTour.js, on the root.
-const tourData ScriptData = "gomixTour"
+const tourData behavior.ScriptData = "gomixTour"
 
 // The bind objects of gomixTour.
 const (
-	contentBinding  ScriptBinding = "step"
-	previousBinding ScriptBinding = "previous"
-	nextBinding     ScriptBinding = "next"
-	closeBinding    ScriptBinding = "close"
+	contentBinding  behavior.ScriptBinding = "step"
+	previousBinding behavior.ScriptBinding = "previous"
+	nextBinding     behavior.ScriptBinding = "next"
+	closeBinding    behavior.ScriptBinding = "close"
 )
 
 // startCommand is the custom command a Trigger sends the tour.

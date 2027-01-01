@@ -1,6 +1,9 @@
 package calendar
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"slices"
 	"time"
 )
@@ -123,24 +126,26 @@ func (calendar *RootComponent) HideOutsideDays() *RootComponent {
 
 // Variant sets the look of the chosen days.
 func (calendar *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(calendar.element, KeyVariant, string(variant))
+	recipe.Set(calendar.element, ui.KeyVariant, string(variant))
 	return calendar
 }
 
 // Size sets the calendar's size.
 func (calendar *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(calendar.element, KeySize, string(size))
+	recipe.Set(calendar.element, ui.KeySize, string(size))
 	return calendar
 }
 
 // Palette sets the colours of the chosen days and the focus ring.
-func (calendar *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(calendar.element, palette)
+func (calendar *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(calendar.element, palette)
 	return calendar
 }
 
 // Element returns the calendar's element.
-func (calendar *RootComponent) Element() *HtmlElement { return calendar.element }
+func (calendar *RootComponent) Element() *element.HtmlElement { return calendar.element }
 
 // Component returns the calendar for utility styles.
-func (calendar *RootComponent) Component() *Comp { return &Comp{El: calendar.element} }
+func (calendar *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: calendar.element}
+}

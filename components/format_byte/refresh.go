@@ -1,16 +1,21 @@
 package formatbyte
 
-import "embed"
+import (
+	"embed"
+	formatnumber "github.com/raitucarp/gomix/components/format_number"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("format-byte", scripts)
+	behavior.RegisterScripts("format-byte", scripts)
 }
 
 // formatByteData is the browser behaviour that formats the size again.
-const formatByteData ScriptData = "gomixFormatByte"
+const formatByteData behavior.ScriptData = "gomixFormatByte"
 
 // refresh is whether, and in which locale, the browser formats the size
 // again.
@@ -26,22 +31,22 @@ const (
 // value, and either an Intl unit or a label written after the number.
 type refreshOptions struct {
 	// Locale is empty to use the reader's language.
-	Locale                FormatNumberLocale `json:"locale,omitempty"`
-	Value                 float64            `json:"value"`
-	MaximumFractionDigits int                `json:"maximumFractionDigits"`
-	Unit                  FormatNumberUnit   `json:"unit,omitempty"`
-	UnitDisplay           UnitDisplay        `json:"unitDisplay"`
-	Label                 string             `json:"label,omitempty"`
-	Separator             string             `json:"separator,omitempty"`
+	Locale                formatnumber.Locale `json:"locale,omitempty"`
+	Value                 float64             `json:"value"`
+	MaximumFractionDigits int                 `json:"maximumFractionDigits"`
+	Unit                  formatnumber.Unit   `json:"unit,omitempty"`
+	UnitDisplay           UnitDisplay         `json:"unitDisplay"`
+	Label                 string              `json:"label,omitempty"`
+	Separator             string              `json:"separator,omitempty"`
 }
 
 // attach puts the refresh behaviour on the size's element, if chosen.
-func (choice refresh) attach(element *HtmlElement, locale Locale, written writtenSize) {
+func (choice refresh) attach(element *element.HtmlElement, locale Locale, written writtenSize) {
 	if choice == noRefresh {
 		return
 	}
 	options := refreshOptions{
-		Locale:                FormatNumberLocale(locale),
+		Locale:                formatnumber.Locale(locale),
 		Value:                 written.value,
 		MaximumFractionDigits: written.maximumFractionDigits,
 		Unit:                  written.unit,

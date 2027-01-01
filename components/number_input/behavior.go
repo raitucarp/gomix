@@ -1,20 +1,23 @@
 package number_input
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("number-input", scripts) }
+func init() { behavior.RegisterScripts("number-input", scripts) }
 
 // numberInputData is the data object of scripts/gomixNumberInput.js.
-const numberInputData ScriptData = "gomixNumberInput"
+const numberInputData behavior.ScriptData = "gomixNumberInput"
 
 // Its bind objects, one per part.
 const (
-	inputBinding     ScriptBinding = "input"
-	incrementBinding ScriptBinding = "increment"
-	decrementBinding ScriptBinding = "decrement"
+	inputBinding     behavior.ScriptBinding = "input"
+	incrementBinding behavior.ScriptBinding = "increment"
+	decrementBinding behavior.ScriptBinding = "decrement"
 )
 
 // options is the options object gomixNumberInput takes.

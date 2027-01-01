@@ -1,6 +1,9 @@
 package avatar
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the pictures' failure handling.
 //
@@ -8,5 +11,5 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("avatar", scripts)
+	behavior.RegisterScripts("avatar", scripts)
 }

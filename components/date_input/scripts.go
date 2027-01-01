@@ -1,10 +1,13 @@
 package dateinput
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("date-input", scripts)
+	behavior.RegisterScripts("date-input", scripts)
 }

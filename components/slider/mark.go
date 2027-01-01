@@ -1,6 +1,12 @@
 package slider
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+	"strconv"
+)
 
 // mark is a labelled point on the track.
 type mark struct {
@@ -19,29 +25,29 @@ func formatNumber(value float64) string {
 // marker renders a mark at its place along the track: a dot, and the label
 // when there is one. A mark at either end of the track says which, so its
 // label can line up with that end instead of hanging past it.
-func (slider *RootComponent) marker(point mark) *HtmlElement {
-	element := Span().Element()
-	recipe.Part(element, partMarker)
-	element.AddAttribute("data-value", formatNumber(point.value))
+func (slider *RootComponent) marker(point mark) *element.HtmlElement {
+	theElement := element.Span().Element()
+	recipe.Part(theElement, partMarker)
+	theElement.AddAttribute("data-value", formatNumber(point.value))
 	place := slider.percent(point.value)
 	switch {
 	case place <= 0:
-		element.AddAttribute(edgeAttribute, "start")
+		theElement.AddAttribute(edgeAttribute, "start")
 	case place >= 100:
-		element.AddAttribute(edgeAttribute, "end")
+		theElement.AddAttribute(edgeAttribute, "end")
 	}
-	at := Percent(place)
-	if slider.orientation == OrientationVertical {
-		element.Style(BottomBy(at))
+	at := value.Percent(place)
+	if slider.orientation == ui.OrientationVertical {
+		theElement.Style(styles.BottomBy(at))
 	} else {
-		element.Style(StartBy(at))
+		theElement.Style(styles.StartBy(at))
 	}
 	if point.label != "" {
-		label := Span(Text(point.label)).Element()
+		label := element.Span(element.Text(point.label)).Element()
 		recipe.Part(label, partMarkerLabel)
-		element.Children(label)
+		theElement.Children(label)
 	}
-	return element
+	return theElement
 }
 
 // percent places a value along the track, from 0 to 100.

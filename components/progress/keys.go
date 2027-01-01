@@ -1,12 +1,14 @@
 package progress
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Variant keys of the progress recipe, besides variant and size.
 const (
-	keyShape    VariantKey = "shape"
-	keyStriped  VariantKey = "striped"
-	keyAnimated VariantKey = "animated"
+	keyShape    ui.VariantKey = "shape"
+	keyStriped  ui.VariantKey = "striped"
+	keyAnimated ui.VariantKey = "animated"
 )
 
 // tokenRange is the colour of the filled part of the bar, which
 // stylesheet.css paints.
-const tokenRange Token = "progress-range"
+const tokenRange ui.Token = "progress-range"

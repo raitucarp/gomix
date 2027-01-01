@@ -1,18 +1,21 @@
 package toggle
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("toggle", scripts)
+	behavior.RegisterScripts("toggle", scripts)
 }
 
 // The toggle's behaviour, defined in scripts/gomixToggle.js.
 const (
-	toggleData    ScriptData    = "gomixToggle"
-	toggleBinding ScriptBinding = "root"
+	toggleData    behavior.ScriptData    = "gomixToggle"
+	toggleBinding behavior.ScriptBinding = "root"
 )
 
 // toggleOptions is the options object gomixToggle takes.

@@ -1,6 +1,10 @@
 package tabs
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -9,7 +13,7 @@ import (
 // RootComponent is a set of tabs: the element that holds the tab list and
 // the panels, and which tab is selected.
 type RootComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	list     *ListComponent
 	contents []*ContentComponent
 	options  tabsOptions
@@ -18,9 +22,9 @@ type RootComponent struct {
 // Root renders tabs. The first tab that is not disabled is selected until
 // DefaultValue chooses another.
 func Root(list *ListComponent, contents ...*ContentComponent) *RootComponent {
-	tabs := &RootComponent{element: Div().Element(), list: list, contents: contents}
-	recipe.Part(tabs.element, RootPart)
-	Controllable(tabs.element, "value")
+	tabs := &RootComponent{element: element.Div().Element(), list: list, contents: contents}
+	recipe.Part(tabs.element, ui.RootPart)
+	behavior.Controllable(tabs.element, "value")
 	tabs.element.Children(list.element)
 	for _, content := range contents {
 		tabs.element.Children(content.element)
@@ -106,9 +110,9 @@ func (tabs *RootComponent) ManualActivation() *RootComponent {
 // Vertical stacks the tabs in a column beside the panels; the Up and Down
 // arrow keys move between them.
 func (tabs *RootComponent) Vertical() *RootComponent {
-	recipe.Set(tabs.element, KeyOrientation, string(OrientationVertical))
-	tabs.list.element.Aria("orientation", string(OrientationVertical))
-	RovingFocus(tabs.list.element, RovingOptions{Orientation: OrientationVertical, NoTypeahead: true})
+	recipe.Set(tabs.element, ui.KeyOrientation, string(ui.OrientationVertical))
+	tabs.list.element.Aria("orientation", string(ui.OrientationVertical))
+	behavior.RovingFocus(tabs.list.element, behavior.RovingOptions{Orientation: ui.OrientationVertical, NoTypeahead: true})
 	return tabs
 }
 
@@ -138,24 +142,24 @@ func (tabs *RootComponent) ID(id string) *RootComponent {
 
 // Variant sets the tabs' look.
 func (tabs *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(tabs.element, KeyVariant, string(variant))
+	recipe.Set(tabs.element, ui.KeyVariant, string(variant))
 	return tabs
 }
 
 // Size sets the tabs' size.
 func (tabs *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(tabs.element, KeySize, string(size))
+	recipe.Set(tabs.element, ui.KeySize, string(size))
 	return tabs
 }
 
 // Palette sets the colours of the selected tab and the focus ring.
-func (tabs *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(tabs.element, palette)
+func (tabs *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(tabs.element, palette)
 	return tabs
 }
 
 // Element returns the tabs' element.
-func (tabs *RootComponent) Element() *HtmlElement { return tabs.element }
+func (tabs *RootComponent) Element() *element.HtmlElement { return tabs.element }
 
 // Component returns the tabs for utility styles.
-func (tabs *RootComponent) Component() *Comp { return &Comp{El: tabs.element} }
+func (tabs *RootComponent) Component() *components.Comp { return &components.Comp{El: tabs.element} }

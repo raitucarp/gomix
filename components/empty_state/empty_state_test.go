@@ -4,16 +4,19 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func cart() *RootComponent {
 	return Root(
-		Indicator(RenderGlyph(GlyphSearch)),
-		Title(Text("Your cart is empty")),
-		Description(Text("Browse the shop to add items.")),
-		Actions(Span(Text("Shop"))),
+		Indicator(ui.RenderGlyph(ui.GlyphSearch)),
+		Title(element.Text("Your cart is empty")),
+		Description(element.Text("Browse the shop to add items.")),
+		Actions(element.Span(element.Text("Shop"))),
 	)
 }
 
@@ -33,7 +36,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	checkCSS(t, recipe.CSS(ThemeDefault))
+	checkCSS(t, recipe.CSS(theme.Default))
 }
 
 // checkCSS fails on any rule that does not parse or holds an empty

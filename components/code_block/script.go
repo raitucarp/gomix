@@ -1,6 +1,9 @@
 package code_block
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the copy button's behaviour, bundled by Use.
 //
@@ -8,5 +11,5 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("code-block", scripts)
+	behavior.RegisterScripts("code-block", scripts)
 }

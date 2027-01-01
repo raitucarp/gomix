@@ -4,52 +4,59 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/styles"
 )
 
 // RootComponent is a carousel: the region holding the slides and their
 // controls.
 type RootComponent struct {
-	element    *HtmlElement
-	group      *HtmlElement
-	control    *HtmlElement
-	indicators *HtmlElement
-	autoplay   *HtmlElement
+	element    *element.HtmlElement
+	group      *element.HtmlElement
+	control    *element.HtmlElement
+	indicators *element.HtmlElement
+	autoplay   *element.HtmlElement
 	options    carouselOptions
 }
 
 // Root renders a carousel of items, one slide to a page, with previous and
 // next buttons and an indicator per slide.
 func Root(items ...*ItemComponent) *RootComponent {
-	group := Div().Element()
+	group := element.Div().Element()
 	recipe.Part(group, partItemGroup)
 	group.AddAttribute("tabindex", "0")
 	group.Aria("live", "polite")
 	itemGroupBinding.Bind(group)
 	for index, item := range items {
 		item.element.AddAttribute("data-index", strconv.Itoa(index))
-		item.element.AriaTranslation("label", Messages.SlideOf(index+1, len(items)))
+		item.element.AriaTranslation("label", messages.Messages.SlideOf(index+1, len(items)))
 		group.Children(item.element)
 	}
 
-	indicators := Div().Element()
+	indicators := element.Div().Element()
 	recipe.Part(indicators, partIndicatorGroup)
 	for index := range items {
 		indicators.Children(newIndicator(index))
 	}
-	control := Div(
-		newTrigger(partPrevTrigger, GlyphChevronLeft, Messages.PreviousSlide(), previousBinding),
+	control := element.Div(
+		newTrigger(partPrevTrigger, ui.GlyphChevronLeft, messages.Messages.PreviousSlide(), previousBinding),
 		indicators,
-		newTrigger(partNextTrigger, GlyphChevronRight, Messages.NextSlide(), nextBinding),
+		newTrigger(partNextTrigger, ui.GlyphChevronRight, messages.Messages.NextSlide(), nextBinding),
 	).Element()
 	recipe.Part(control, partControl)
 	control.AddAttributeBool("x-cloak") // the controls only work once the behaviour runs
 
-	element := Div(group, control).Element()
-	recipe.Part(element, RootPart)
+	element := element.Div(group, control).Element()
+	recipe.Part(element, ui.RootPart)
 	element.Role("region")
 	element.Aria("roledescription", "carousel")
-	element.AriaTranslation("label", Messages.Carousel())
+	element.AriaTranslation("label", messages.Messages.Carousel())
 
 	carousel := &RootComponent{
 		element: element, group: group, control: control, indicators: indicators,
@@ -60,8 +67,8 @@ func Root(items ...*ItemComponent) *RootComponent {
 }
 
 // newTrigger renders the previous or next button.
-func newTrigger(part string, glyph GlyphName, label i18n.Phrase, binding ScriptBinding) *HtmlElement {
-	element := Button(GlyphRender(glyph)).Element()
+func newTrigger(part string, theGlyph ui.GlyphName, label i18n.Phrase, binding behavior.ScriptBinding) *element.HtmlElement {
+	element := element.Button(glyph.Render(theGlyph)).Element()
 	recipe.Part(element, part)
 	element.AddAttribute("type", "button")
 	element.AriaTranslation("label", label)
@@ -70,12 +77,12 @@ func newTrigger(part string, glyph GlyphName, label i18n.Phrase, binding ScriptB
 }
 
 // newIndicator renders the button that shows slide index.
-func newIndicator(index int) *HtmlElement {
-	element := Button().Element()
+func newIndicator(index int) *element.HtmlElement {
+	element := element.Button().Element()
 	recipe.Part(element, partIndicator)
 	element.AddAttribute("type", "button")
 	element.AddAttribute("data-index", strconv.Itoa(index))
-	element.AriaTranslation("label", Messages.GoToSlide(index+1))
+	element.AriaTranslation("label", messages.Messages.GoToSlide(index+1))
 	if index == 0 {
 		element.Aria("current", "true")
 		element.AddAttributeBool("data-current")
@@ -91,7 +98,7 @@ func (carousel *RootComponent) update() {
 	carouselData.Attach(carousel.element, carousel.options)
 	last := max(0, carousel.options.Count-carousel.options.SlidesPerPage)
 	for child := carousel.indicators.GetNode().FirstChild; child != nil; child = child.NextSibling {
-		indicator := CreateElementByNode(child)
+		indicator := element.CreateElementByNode(child)
 		index, _ := strconv.Atoi(indicator.GetAttribute("data-index"))
 		if index > last {
 			indicator.AddAttributeBool("hidden")
@@ -122,19 +129,19 @@ func (carousel *RootComponent) Autoplay(delay time.Duration) *RootComponent {
 	carousel.options.Autoplay = delay.Milliseconds()
 	carousel.options.Loop = true
 	if carousel.autoplay == nil {
-		pause, play := GlyphRender(Pause), GlyphRender(Play)
+		pause, play := glyph.Render(glyph.Pause), glyph.Render(glyph.Play)
 		recipe.Part(pause, partAutoplayGlyph)
 		recipe.Part(play, partAutoplayGlyph)
 		autoplayGlyphBinding.Bind(pause)
 		autoplayGlyphBinding.Bind(play)
 		pause.AddAttributeBool("hidden")
-		carousel.autoplay = Button(pause, play).Element()
+		carousel.autoplay = element.Button(pause, play).Element()
 		recipe.Part(carousel.autoplay, partAutoplayTrigger)
 		carousel.autoplay.AddAttribute("type", "button")
-		carousel.autoplay.AriaTranslation("label", Messages.StartSlideRotation())
+		carousel.autoplay.AriaTranslation("label", messages.Messages.StartSlideRotation())
 		autoplayBinding.Bind(carousel.autoplay)
-		startRotationMessage.Attach(carousel.element, Messages.Templates().StartSlideRotation())
-		stopRotationMessage.Attach(carousel.element, Messages.Templates().StopSlideRotation())
+		startRotationMessage.Attach(carousel.element, messages.Messages.Templates().StartSlideRotation())
+		stopRotationMessage.Attach(carousel.element, messages.Messages.Templates().StopSlideRotation())
 		node := carousel.control.GetNode()
 		node.InsertBefore(carousel.autoplay.GetNode(), node.FirstChild)
 	}
@@ -145,7 +152,7 @@ func (carousel *RootComponent) Autoplay(delay time.Duration) *RootComponent {
 // SlidesPerPage shows count slides at once.
 func (carousel *RootComponent) SlidesPerPage(count int) *RootComponent {
 	carousel.options.SlidesPerPage = max(1, count)
-	carousel.element.Style(CSSProperty("--"+slidesPerPageName, strconv.Itoa(carousel.options.SlidesPerPage)))
+	carousel.element.Style(styles.CSSProperty("--"+slidesPerPageName, strconv.Itoa(carousel.options.SlidesPerPage)))
 	carousel.update()
 	return carousel
 }
@@ -153,14 +160,14 @@ func (carousel *RootComponent) SlidesPerPage(count int) *RootComponent {
 // Spacing sets the space between slides, in steps of the theme's spacing
 // scale; four by default.
 func (carousel *RootComponent) Spacing(steps int) *RootComponent {
-	carousel.element.Style(CSSProperty("--"+spacingName, spacing(steps)))
+	carousel.element.Style(styles.CSSProperty("--"+spacingName, spacing(steps)))
 	return carousel
 }
 
 // Vertical stacks the slides in a column, scrolled up and down. Give the
 // carousel a height.
 func (carousel *RootComponent) Vertical() *RootComponent {
-	recipe.Set(carousel.element, KeyOrientation, string(OrientationVertical))
+	recipe.Set(carousel.element, ui.KeyOrientation, string(ui.OrientationVertical))
 	return carousel
 }
 
@@ -172,13 +179,15 @@ func (carousel *RootComponent) HideIndicators() *RootComponent {
 }
 
 // Palette sets the colours of the current indicator and the focus ring.
-func (carousel *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(carousel.element, palette)
+func (carousel *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(carousel.element, palette)
 	return carousel
 }
 
 // Element returns the carousel's element.
-func (carousel *RootComponent) Element() *HtmlElement { return carousel.element }
+func (carousel *RootComponent) Element() *element.HtmlElement { return carousel.element }
 
 // Component returns the carousel for utility styles.
-func (carousel *RootComponent) Component() *Comp { return &Comp{El: carousel.element} }
+func (carousel *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: carousel.element}
+}

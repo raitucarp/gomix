@@ -1,14 +1,21 @@
 package flex
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // RootComponent is a flex container.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a flex row of children.
-func Root(children ...IsComponent) *RootComponent {
-	flex := &RootComponent{element: Div().Element()}
-	recipe.Part(flex.element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	flex := &RootComponent{element: element.Div().Element()}
+	recipe.Part(flex.element, ui.RootPart)
 	for _, child := range children {
 		flex.element.Children(child.Element())
 	}
@@ -57,25 +64,25 @@ func (flex *RootComponent) Inline() *RootComponent {
 
 // Gap sets the space between children, in spacing units.
 func (flex *RootComponent) Gap(units int) *RootComponent {
-	flex.element.Style(Gap(units))
+	flex.element.Style(styles.Gap(units))
 	return flex
 }
 
 // ColumnGap sets the space between children side by side, in spacing
 // units.
 func (flex *RootComponent) ColumnGap(units int) *RootComponent {
-	flex.element.Style(GapX(units))
+	flex.element.Style(styles.GapX(units))
 	return flex
 }
 
 // RowGap sets the space between wrapped lines, in spacing units.
 func (flex *RootComponent) RowGap(units int) *RootComponent {
-	flex.element.Style(GapY(units))
+	flex.element.Style(styles.GapY(units))
 	return flex
 }
 
 // Element returns the flex's element.
-func (flex *RootComponent) Element() *HtmlElement { return flex.element }
+func (flex *RootComponent) Element() *element.HtmlElement { return flex.element }
 
 // Component returns the flex for utility styles.
-func (flex *RootComponent) Component() *Comp { return &Comp{El: flex.element} }
+func (flex *RootComponent) Component() *components.Comp { return &components.Comp{El: flex.element} }

@@ -1,7 +1,10 @@
 package skipnav
 
 import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"strings"
 	"testing"
@@ -17,7 +20,7 @@ func TestLinkPointsAtTheContent(t *testing.T) {
 			t.Errorf("missing %s:\n%s", want, html)
 		}
 	}
-	content := Content(Text("Main")).Element().RenderIn(i18n.English)
+	content := Content(element.Text("Main")).Element().RenderIn(i18n.English)
 	for _, want := range []string{`id="gomix-skip-nav"`, `tabindex="-1"`, ">Main</div>"} {
 		if !strings.Contains(content, want) {
 			t.Errorf("missing %s:\n%s", want, content)
@@ -26,7 +29,7 @@ func TestLinkPointsAtTheContent(t *testing.T) {
 }
 
 func TestTargetAndIdPairACustomTarget(t *testing.T) {
-	link := Root(Text("Skip to results")).Target("results").Element().RenderIn(i18n.English)
+	link := Root(element.Text("Skip to results")).Target("results").Element().RenderIn(i18n.English)
 	content := Content().Id("results").Element().RenderIn(i18n.English)
 	if !strings.Contains(link, `href="#results"`) || !strings.Contains(link, ">Skip to results</a>") {
 		t.Errorf("unexpected link:\n%s", link)
@@ -37,13 +40,13 @@ func TestTargetAndIdPairACustomTarget(t *testing.T) {
 }
 
 func TestPaletteIsAShortcut(t *testing.T) {
-	if Root().Palette(PaletteGreen).Element().RenderIn(i18n.English) != Root().PaletteGreen().Element().RenderIn(i18n.English) {
+	if Root().Palette(ui.PaletteGreen).Element().RenderIn(i18n.English) != Root().PaletteGreen().Element().RenderIn(i18n.English) {
 		t.Error("shortcut differs from the option")
 	}
 }
 
 func TestLinkIsHiddenUntilFocused(t *testing.T) {
-	css := strings.Join(recipe.CSS(ThemeDefault), "")
+	css := strings.Join(recipe.CSS(theme.Default), "")
 	for _, want := range []string{"overflow:hidden", ":focus", "position:fixed"} {
 		if !strings.Contains(css, want) {
 			t.Errorf("missing %s in %s", want, css)
@@ -52,7 +55,7 @@ func TestLinkIsHiddenUntilFocused(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}

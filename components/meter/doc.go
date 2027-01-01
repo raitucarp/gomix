@@ -13,5 +13,4 @@
 //	).Value(75).High(90).Low(20).Optimum(10)
 package meter
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

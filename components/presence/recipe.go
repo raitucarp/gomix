@@ -1,36 +1,42 @@
 package presence
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // slideDistance is how far, in spacing steps, a slide travels.
 const slideDistance = 4
 
 // slide moves the content by relative positioning, from away to here.
 // Offsets rather than translate keep the start and end sides logical, so
 // slides follow the text direction.
-func slide(away ApplyProp, here ApplyProp) []PartProps {
-	return []PartProps{RootStyle(Relative()), PartStyle(partAway, away), PartStyle(partHere, here)}
+func slide(away styles.ApplyProp, here styles.ApplyProp) []ui.PartProps {
+	return []ui.PartProps{ui.RootStyle(styles.Relative()), ui.PartStyle(partAway, away), ui.PartStyle(partHere, here)}
 }
 
 // recipe draws the transition stages of each animation and speed. Apps
 // can extend it.
-var recipe = NewRecipe("presence",
-	RecipeBase(
-		PartStyle(partEnter, TransitionAll(), EaseOut(), MotionReduce(TransitionNone())),
-		PartStyle(partLeave, TransitionAll(), EaseIn(), MotionReduce(TransitionNone())),
-		PartStyle(partAway, Opacity(Number(0))),
-		PartStyle(partHere, Opacity(Number(1))),
+var recipe = ui.NewRecipe("presence",
+	ui.RecipeBase(
+		ui.PartStyle(partEnter, styles.TransitionAll(), styles.EaseOut(), styles.MotionReduce(styles.TransitionNone())),
+		ui.PartStyle(partLeave, styles.TransitionAll(), styles.EaseIn(), styles.MotionReduce(styles.TransitionNone())),
+		ui.PartStyle(partAway, styles.Opacity(value.Number(0))),
+		ui.PartStyle(partHere, styles.Opacity(value.Number(1))),
 	),
 
-	RecipeVariant(keyAnimation, string(AnimationFade)),
-	RecipeVariant(keyAnimation, string(AnimationScale), PartStyle(partAway, Scale(95))),
-	RecipeVariant(keyAnimation, string(AnimationSlideFromTop), slide(CssTop(-slideDistance), CssTop(0))...),
-	RecipeVariant(keyAnimation, string(AnimationSlideFromBottom), slide(CssTop(slideDistance), CssTop(0))...),
-	RecipeVariant(keyAnimation, string(AnimationSlideFromStart), slide(Start(-slideDistance), Start(0))...),
-	RecipeVariant(keyAnimation, string(AnimationSlideFromEnd), slide(Start(slideDistance), Start(0))...),
+	ui.RecipeVariant(keyAnimation, string(AnimationFade)),
+	ui.RecipeVariant(keyAnimation, string(AnimationScale), ui.PartStyle(partAway, styles.Scale(95))),
+	ui.RecipeVariant(keyAnimation, string(AnimationSlideFromTop), slide(styles.Top(-slideDistance), styles.Top(0))...),
+	ui.RecipeVariant(keyAnimation, string(AnimationSlideFromBottom), slide(styles.Top(slideDistance), styles.Top(0))...),
+	ui.RecipeVariant(keyAnimation, string(AnimationSlideFromStart), slide(styles.Start(-slideDistance), styles.Start(0))...),
+	ui.RecipeVariant(keyAnimation, string(AnimationSlideFromEnd), slide(styles.Start(slideDistance), styles.Start(0))...),
 
-	RecipeVariant(keySpeed, string(SpeedFast), PartStyle(partEnter, Duration(100)), PartStyle(partLeave, Duration(75))),
-	RecipeVariant(keySpeed, string(SpeedNormal), PartStyle(partEnter, Duration(200)), PartStyle(partLeave, Duration(150))),
-	RecipeVariant(keySpeed, string(SpeedSlow), PartStyle(partEnter, Duration(400)), PartStyle(partLeave, Duration(300))),
+	ui.RecipeVariant(keySpeed, string(SpeedFast), ui.PartStyle(partEnter, styles.Duration(100)), ui.PartStyle(partLeave, styles.Duration(75))),
+	ui.RecipeVariant(keySpeed, string(SpeedNormal), ui.PartStyle(partEnter, styles.Duration(200)), ui.PartStyle(partLeave, styles.Duration(150))),
+	ui.RecipeVariant(keySpeed, string(SpeedSlow), ui.PartStyle(partEnter, styles.Duration(400)), ui.PartStyle(partLeave, styles.Duration(300))),
 
-	RecipeDefault(keyAnimation, string(AnimationFade)),
-	RecipeDefault(keySpeed, string(SpeedNormal)),
+	ui.RecipeDefault(keyAnimation, string(AnimationFade)),
+	ui.RecipeDefault(keySpeed, string(SpeedNormal)),
 )

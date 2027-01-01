@@ -1,41 +1,47 @@
 package radio_card
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is one radio card.
 type RootComponent struct {
-	element   *HtmlElement
-	input     *HtmlElement
-	indicator *HtmlElement
+	element   *element.HtmlElement
+	input     *element.HtmlElement
+	indicator *element.HtmlElement
 }
 
 // Root renders a card around its children: a Label, a Description, any
 // other content such as an icon, and an Addon footer. Put cards in a
 // Group, which names them so that one is selected at a time.
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	element.ChangeTagName("label")
-	recipe.Part(element, partItem)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	theElement.ChangeTagName("label")
+	recipe.Part(theElement, partItem)
 
-	input := Input().Element()
+	input := element.Input().Element()
 	input.AddAttribute("type", "radio")
 	recipe.Part(input, partInput)
-	content := Div().Element()
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
-	dot := GlyphRender(Disc)
+	dot := glyph.Render(glyph.Disc)
 	recipe.Part(dot, partDot)
-	indicator := Span(dot).Element()
+	indicator := element.Span(dot).Element()
 	recipe.Part(indicator, partIndicator)
-	control := Div(content, indicator).Element()
+	control := element.Div(content, indicator).Element()
 	recipe.Part(control, partControl)
-	element.Children(input, control)
+	theElement.Children(input, control)
 
 	for _, child := range children {
 		if addon, isAddon := child.(*AddonComponent); isAddon {
-			element.Children(addon.element)
+			theElement.Children(addon.element)
 		} else {
 			content.Children(child.Element())
 		}
 	}
-	return &RootComponent{element: element, input: input, indicator: indicator}
+	return &RootComponent{element: theElement, input: input, indicator: indicator}
 }
 
 // Value sets the value submitted while this card is selected.
@@ -64,4 +70,4 @@ func (card *RootComponent) Disabled() *RootComponent {
 }
 
 // Element returns the card's element.
-func (card *RootComponent) Element() *HtmlElement { return card.element }
+func (card *RootComponent) Element() *element.HtmlElement { return card.element }

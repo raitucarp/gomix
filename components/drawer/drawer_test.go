@@ -5,6 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -13,12 +16,12 @@ var expectedCSS = []string{".gomix-drawer__positioner", "::backdrop", "@starting
 
 func filters() *RootComponent {
 	return Root("filters",
-		Trigger(Text("Filters")),
+		Trigger(element.Text("Filters")),
 		DrawerBackdrop(),
 		Content(
-			Header(Title(Text("Filters")), Description(Text("Narrow the results."))),
-			Body(Text("Colour")),
-			Footer(ActionTrigger(Text("Reset")), ActionTrigger(Text("Apply")).VariantSolid()),
+			Header(Title(element.Text("Filters")), Description(element.Text("Narrow the results."))),
+			Body(element.Text("Colour")),
+			Footer(ActionTrigger(element.Text("Reset")), ActionTrigger(element.Text("Apply")).VariantSolid()),
 			CloseTrigger(),
 		),
 	)
@@ -42,7 +45,7 @@ func TestTriggerOpensTheDialogElement(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := filters().Placement(PlacementStart).Size(SizeLg).Palette(PaletteGreen).Element().Render()
+	long := filters().Placement(PlacementStart).Size(SizeLg).Palette(ui.PaletteGreen).Element().Render()
 	short := filters().PlacementStart().SizeLarge().PaletteGreen().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -62,7 +65,7 @@ func TestPreventLightDismiss(t *testing.T) {
 
 func TestRecipeCSSIsValid(t *testing.T) {
 	empty := regexp.MustCompile(`[{;][a-z-]+:\s*[;}]`)
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if empty.MatchString(rule) {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -77,7 +80,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range expectedCSS {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

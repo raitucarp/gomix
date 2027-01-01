@@ -1,10 +1,12 @@
 package formatbyte
 
+import formatnumber "github.com/raitucarp/gomix/components/format_number"
+
 // decimalUnits are the units of the decimal system, by power of 1000, as
 // FormatNumber knows them.
-var decimalUnits = map[Unit][]FormatNumberUnit{
-	UnitByte: {FormatNumberByte, FormatNumberKilobyte, FormatNumberMegabyte, FormatNumberGigabyte, FormatNumberTerabyte, FormatNumberPetabyte},
-	UnitBit:  {FormatNumberBit, FormatNumberKilobit, FormatNumberMegabit, FormatNumberGigabit, FormatNumberTerabit},
+var decimalUnits = map[Unit][]formatnumber.Unit{
+	UnitByte: {formatnumber.Byte, formatnumber.Kilobyte, formatnumber.Megabyte, formatnumber.Gigabyte, formatnumber.Terabyte, formatnumber.Petabyte},
+	UnitBit:  {formatnumber.Bit, formatnumber.Kilobit, formatnumber.Megabit, formatnumber.Gigabit, formatnumber.Terabit},
 }
 
 // binaryLabel is how one unit of the binary system is written.

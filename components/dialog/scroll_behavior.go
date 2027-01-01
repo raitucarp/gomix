@@ -1,5 +1,7 @@
 package dialog
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // ScrollBehavior is what scrolls when a dialog's content is taller than
 // the viewport.
 type ScrollBehavior string
@@ -14,4 +16,4 @@ const (
 
 // keyScrollBehavior is the recipe key of the scroll behaviour,
 // data-scroll-behavior.
-const keyScrollBehavior VariantKey = "scroll-behavior"
+const keyScrollBehavior ui.VariantKey = "scroll-behavior"

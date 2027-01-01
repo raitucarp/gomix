@@ -4,17 +4,22 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func formatting() *RootComponent {
 	return Root(
-		Button(Text("Bold")).Pressed(),
-		Button(Text("Italic")),
+		Button(element.Text("Bold")).Pressed(),
+		Button(element.Text("Italic")),
 		Separator(),
-		Group(Button(Text("Left")), Button(Text("Right")).Disabled()).Label("Alignment"),
-		Link("/help", Text("Help")),
+		Group(Button(element.Text("Left")), Button(element.Text("Right")).Disabled()).Label("Alignment"),
+		Link("/help", element.Text("Help")),
 	).Label("Formatting")
 }
 
@@ -56,7 +61,7 @@ func TestSeparatorsRunAcrossTheToolbar(t *testing.T) {
 }
 
 func TestItemKeepsTheControlsOwnParts(t *testing.T) {
-	control := Select().Element()
+	control := element.Select().Element()
 	control.AddAttribute("data-part", "root")
 	html := Root(Item(control)).Element().Render()
 	for _, want := range []string{`data-part="root"`, "gomix-toolbar__item", "data-roving-item"} {
@@ -67,7 +72,7 @@ func TestItemKeepsTheControlsOwnParts(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := formatting().Variant(Subtle).Size(SizeLg).Orientation(OrientationVertical).Palette(PaletteBlue).Element().Render()
+	long := formatting().Variant(Subtle).Size(SizeLg).Orientation(ui.OrientationVertical).Palette(ui.PaletteBlue).Element().Render()
 	short := formatting().VariantSubtle().SizeLarge().OrientationVertical().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -80,8 +85,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{".gomix-toolbar__button", ".gomix-toolbar__link", "aria-pressed", ":disabled", "cursor:not-allowed"} {
@@ -109,10 +114,10 @@ func assertValidCSS(t *testing.T, rule string) {
 }
 
 func TestStyledItemKeepsItsUtilityClass(t *testing.T) {
-	control := Select().Element().Style(Px(3))
+	control := element.Select().Element().Style(styles.Px(3))
 	utility := control.GetData("classname")
 	toolbar := Root(Item(control))
-	ExtractCSS(toolbar.Component())
+	components.ExtractCSS(toolbar.Component())
 	html := toolbar.Element().Render()
 	if !strings.Contains(html, "gomix-toolbar__item "+utility) {
 		t.Errorf("item lost its utility class %s:\n%s", utility, html)

@@ -1,5 +1,7 @@
 package stack
 
+import "github.com/raitucarp/gomix/element"
+
 // Separator draws a line between each pair of children: across a column,
 // or down a row. Each line is an hr, so it is announced as a separator.
 func (stack *RootComponent) Separator() *RootComponent {
@@ -7,7 +9,7 @@ func (stack *RootComponent) Separator() *RootComponent {
 		return stack
 	}
 	for _, child := range stack.children[min(1, len(stack.children)):] {
-		separator := Hr().Element()
+		separator := element.Hr().Element()
 		recipe.Part(separator, partSeparator)
 		orientSeparator(separator, stack.direction)
 		stack.element.GetNode().InsertBefore(separator.GetNode(), child.GetNode())
@@ -18,7 +20,7 @@ func (stack *RootComponent) Separator() *RootComponent {
 
 // orientSeparator makes a separator run across the stack's axis: a
 // vertical line between children side by side.
-func orientSeparator(separator *HtmlElement, direction Direction) {
+func orientSeparator(separator *element.HtmlElement, direction Direction) {
 	if direction.horizontal() {
 		separator.Aria("orientation", "vertical")
 	} else {

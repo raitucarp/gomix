@@ -1,19 +1,22 @@
 package tabs
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("tabs", scripts) }
+func init() { behavior.RegisterScripts("tabs", scripts) }
 
 // tabsData is the data object of scripts/gomixTabs.js, on the root.
-const tabsData ScriptData = "gomixTabs"
+const tabsData behavior.ScriptData = "gomixTabs"
 
 // The bind objects of gomixTabs.
 const (
-	triggerBinding ScriptBinding = "trigger"
-	contentBinding ScriptBinding = "content"
+	triggerBinding behavior.ScriptBinding = "trigger"
+	contentBinding behavior.ScriptBinding = "content"
 )
 
 // tabsOptions is the options object gomixTabs takes.

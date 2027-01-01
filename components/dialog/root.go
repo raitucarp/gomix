@@ -1,20 +1,27 @@
 package dialog
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a dialog: its triggers and its content.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	content    *ContentComponent
-	modal      ModalOptions
+	modal      behavior.ModalOptions
 }
 
 // Root renders a dialog. identifier is the id of its dialog element, and
 // names its title and description; it must be unique on the page. parts
 // are the triggers, the backdrop and the content, which must be among
 // them.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
-	dialog := &RootComponent{element: Div().Element(), identifier: identifier}
-	recipe.Part(dialog.element, RootPart)
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
+	dialog := &RootComponent{element: element.Div().Element(), identifier: identifier}
+	recipe.Part(dialog.element, ui.RootPart)
 	backdrop := false
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -40,14 +47,14 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 // action triggers close it, and the title and description label it.
 func (dialog *RootComponent) wire() {
 	titled, described := false, false
-	EachPart(dialog.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(dialog.element, recipe.Name(), func(part behavior.WiredPart) {
 		switch part.Name {
 		case partTrigger:
-			part.Invoke(dialog.identifier, CommandShowModal)
+			part.Invoke(dialog.identifier, behavior.CommandShowModal)
 			part.SetAttribute("aria-haspopup", "dialog")
 			part.SetAttribute("aria-controls", dialog.identifier)
 		case partCloseTrigger, partActionTrigger:
-			part.Invoke(dialog.identifier, CommandClose)
+			part.Invoke(dialog.identifier, behavior.CommandClose)
 		case partTitle:
 			if part.Index == 0 {
 				part.SetAttribute("id", dialog.identifier+"-title")
@@ -60,7 +67,7 @@ func (dialog *RootComponent) wire() {
 			}
 		}
 	})
-	EachPart(dialog.element, recipe.Name(), func(part WiredPart) {
+	behavior.EachPart(dialog.element, recipe.Name(), func(part behavior.WiredPart) {
 		if part.Name != partPositioner || part.Index > 0 {
 			return
 		}
@@ -78,13 +85,13 @@ func (dialog *RootComponent) wire() {
 // current options.
 func (dialog *RootComponent) applyModal() {
 	if dialog.content != nil {
-		Modal(dialog.content.element, dialog.modal)
+		behavior.Modal(dialog.content.element, dialog.modal)
 	}
 }
 
 // Size sets how wide the dialog is.
 func (dialog *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(dialog.element, KeySize, string(size))
+	recipe.Set(dialog.element, ui.KeySize, string(size))
 	return dialog
 }
 
@@ -104,8 +111,8 @@ func (dialog *RootComponent) ScrollBehavior(behavior ScrollBehavior) *RootCompon
 }
 
 // Palette sets the colours of the solid action and the focus rings.
-func (dialog *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(dialog.element, palette)
+func (dialog *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(dialog.element, palette)
 	return dialog
 }
 
@@ -138,7 +145,9 @@ func (dialog *RootComponent) DefaultOpen() *RootComponent {
 }
 
 // Element returns the dialog's element.
-func (dialog *RootComponent) Element() *HtmlElement { return dialog.element }
+func (dialog *RootComponent) Element() *element.HtmlElement { return dialog.element }
 
 // Component returns the dialog for utility styles.
-func (dialog *RootComponent) Component() *Comp { return &Comp{El: dialog.element} }
+func (dialog *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: dialog.element}
+}

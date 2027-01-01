@@ -1,5 +1,12 @@
 package selectbox
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ItemComponent is one option of a select. It renders twice: as an option
 // of the native select, showing its label, and as an option of the
 // scripted picker, which can also show an icon and a description.
@@ -7,38 +14,38 @@ type ItemComponent struct {
 	value   string
 	label   string
 	rich    bool
-	option  *HtmlElement
-	element *HtmlElement
-	text    *HtmlElement
+	option  *element.HtmlElement
+	element *element.HtmlElement
+	text    *element.HtmlElement
 }
 
 // Item renders an option. value is what the select submits; label is what
 // the option shows, and what typing matches.
 func Item(value string, label string) *ItemComponent {
-	option := Option(Text(label)).Value(value).Element()
+	option := element.Option(element.Text(label)).Value(value).Element()
 	recipe.Part(option, partNativeOption)
 
-	element := Div().Element()
-	recipe.Part(element, partItem)
-	element.Role("option")
-	element.AddAttribute("data-option", "")
-	element.AddAttribute("data-value", value)
-	element.AddAttribute("data-label", label)
-	element.Aria("selected", "false")
-	optionBinding.Bind(element)
+	theElement := element.Div().Element()
+	recipe.Part(theElement, partItem)
+	theElement.Role("option")
+	theElement.AddAttribute("data-option", "")
+	theElement.AddAttribute("data-value", value)
+	theElement.AddAttribute("data-label", label)
+	theElement.Aria("selected", "false")
+	optionBinding.Bind(theElement)
 
-	text := Span(Text(label)).Element()
+	text := element.Span(element.Text(label)).Element()
 	recipe.Part(text, partItemText)
-	indicator := GlyphRender(GlyphCheck)
+	indicator := glyph.Render(ui.GlyphCheck)
 	recipe.Part(indicator, partItemIndicator)
-	element.Children(text, indicator)
-	return &ItemComponent{value: value, label: label, option: option, element: element, text: text}
+	theElement.Children(text, indicator)
+	return &ItemComponent{value: value, label: label, option: option, element: theElement, text: text}
 }
 
 // Description adds a line of secondary text under the label. Only the
 // scripted picker can show it, so the select uses that picker.
 func (item *ItemComponent) Description(description string) *ItemComponent {
-	line := Span(Text(description)).Element()
+	line := element.Span(element.Text(description)).Element()
 	recipe.Part(line, partItemDescription)
 	item.text.Children(line)
 	item.rich = true
@@ -47,8 +54,8 @@ func (item *ItemComponent) Description(description string) *ItemComponent {
 
 // Icon shows an icon before the label. Only the scripted picker can show
 // it, so the select uses that picker.
-func (item *ItemComponent) Icon(icon IsComponent) *ItemComponent {
-	holder := Span(icon.Element()).Element()
+func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
+	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
 	holder.Aria("hidden", "true")
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
@@ -78,4 +85,4 @@ func (item *ItemComponent) render(selected bool) {
 }
 
 // Element returns the option of the scripted picker.
-func (item *ItemComponent) Element() *HtmlElement { return item.element }
+func (item *ItemComponent) Element() *element.HtmlElement { return item.element }

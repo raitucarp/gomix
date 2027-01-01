@@ -5,11 +5,15 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/theme"
 	"golang.org/x/net/html"
 )
 
 func init() {
-	RegisterPageStyler(schemeStyles)
+	components.RegisterPageStyler(schemeStyles)
 }
 
 // schemeStyles returns, for a page whose scopes force a colour scheme,
@@ -21,27 +25,27 @@ func init() {
 // block a bare selector matches only below the scope, so each palette is
 // also written for the scope itself: a scope that sets both a scheme and
 // a palette keeps its palette instead of the default.
-func schemeStyles(theme *Theme, root *html.Node) string {
+func schemeStyles(theme *theme.Theme, root *html.Node) string {
 	schemes, palettes := scopesIn(root)
 	if len(schemes) == 0 {
 		return ""
 	}
 	var blocks strings.Builder
 	for _, scheme := range schemes {
-		rules := Rules(theme, ":scope", append([]ApplyProp{schemeProperty(scheme)}, SchemeTokens(scheme.dark())...)...)
+		rules := styles.Rules(theme, ":scope", append([]styles.ApplyProp{schemeProperty(scheme)}, ui.SchemeTokens(scheme.dark())...)...)
 		for _, palette := range palettes {
-			tokens := PaletteTokens(palette, scheme.dark())
-			rules = append(rules, Rules(theme, ":scope"+paletteSelector(palette), tokens...)...)
-			rules = append(rules, Rules(theme, paletteSelector(palette), tokens...)...)
+			tokens := ui.PaletteTokens(palette, scheme.dark())
+			rules = append(rules, styles.Rules(theme, ":scope"+paletteSelector(palette), tokens...)...)
+			rules = append(rules, styles.Rules(theme, paletteSelector(palette), tokens...)...)
 		}
 		blocks.WriteString(scopeBlock(scopeSelector(scheme), scopeSelector(scheme.other()), strings.Join(rules, "")))
 	}
-	return layerBlock(LayerTokens, blocks.String())
+	return layerBlock(components.LayerTokens, blocks.String())
 }
 
 // scopesIn returns the schemes the page's scopes force and the palettes
 // used inside them, each sorted.
-func scopesIn(root *html.Node) (schemes []ColorScheme, palettes []Palette) {
+func scopesIn(root *html.Node) (schemes []ColorScheme, palettes []ui.Palette) {
 	for node := range nodesOf(root) {
 		scheme := ColorScheme(attributeOf(node, "data-"+string(keyColorScheme)))
 		if attributeOf(node, "data-scope") != recipe.Name() || scheme == "" {
@@ -51,7 +55,7 @@ func scopesIn(root *html.Node) (schemes []ColorScheme, palettes []Palette) {
 			schemes = append(schemes, scheme)
 		}
 		for inside := range nodesOf(node) {
-			if palette := Palette(attributeOf(inside, PaletteAttribute)); palette != "" && !slices.Contains(palettes, palette) {
+			if palette := ui.Palette(attributeOf(inside, ui.PaletteAttribute)); palette != "" && !slices.Contains(palettes, palette) {
 				palettes = append(palettes, palette)
 			}
 		}
@@ -63,21 +67,21 @@ func scopesIn(root *html.Node) (schemes []ColorScheme, palettes []Palette) {
 
 // schemeProperty is the color-scheme declaration of a scheme, which makes
 // native controls and scrollbars draw in it.
-func schemeProperty(scheme ColorScheme) ApplyProp {
+func schemeProperty(scheme ColorScheme) styles.ApplyProp {
 	if scheme.dark() {
-		return SchemeDark()
+		return styles.SchemeDark()
 	}
-	return SchemeLight()
+	return styles.SchemeLight()
 }
 
 // scopeSelector selects the scopes that force scheme.
 func scopeSelector(scheme ColorScheme) string {
-	return "." + recipe.ClassOf(RootPart) + `[data-` + string(keyColorScheme) + `="` + string(scheme) + `"]`
+	return "." + recipe.ClassOf(ui.RootPart) + `[data-` + string(keyColorScheme) + `="` + string(scheme) + `"]`
 }
 
 // paletteSelector selects the elements that set palette.
-func paletteSelector(palette Palette) string {
-	return "[" + PaletteAttribute + `="` + strings.ReplaceAll(string(palette), `"`, `\"`) + `"]`
+func paletteSelector(palette ui.Palette) string {
+	return "[" + ui.PaletteAttribute + `="` + strings.ReplaceAll(string(palette), `"`, `\"`) + `"]`
 }
 
 // scopeBlock wraps rules in an @scope block from root down to, and not

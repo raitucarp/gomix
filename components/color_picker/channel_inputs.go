@@ -1,5 +1,10 @@
 package color_picker
 
+import (
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/element"
+)
+
 // channelField describes the input for one channel: its name, the letter
 // shown beside it, and its range (none for the hex input).
 type channelField struct {
@@ -37,25 +42,25 @@ var formatNames = map[Format]string{FormatHexadecimal: "HEX", FormatRgb: "RGB", 
 
 // channels renders the format select and, per format, the inputs for its
 // channels; the behaviour script shows the group of the chosen format.
-func channels(selected Format) *HtmlElement {
-	element := Div(formatSelect(selected)).Element()
-	recipe.Part(element, partChannels)
+func channels(selected Format) *element.HtmlElement {
+	theElement := element.Div(formatSelect(selected)).Element()
+	recipe.Part(theElement, partChannels)
 	for _, group := range channelFields {
-		groupElement := Div().Element()
+		groupElement := element.Div().Element()
 		recipe.Part(groupElement, partChannelGroup)
 		groupElement.AddAttribute("data-format", string(group.format))
 		channelGroupBinding.Bind(groupElement)
 		for _, field := range group.fields {
 			groupElement.Children(field.render())
 		}
-		element.Children(groupElement)
+		theElement.Children(groupElement)
 	}
-	return element
+	return theElement
 }
 
 // render renders the labelled input for a channel.
-func (field channelField) render() *HtmlElement {
-	input := Input().Element()
+func (field channelField) render() *element.HtmlElement {
+	input := element.Input().Element()
 	recipe.Part(input, partChannelInput)
 	input.AddAttribute("data-channel", field.channel)
 	input.Aria("label", field.label)
@@ -71,11 +76,11 @@ func (field channelField) render() *HtmlElement {
 	}
 	channelInputBinding.Bind(input)
 
-	letter := Span(Text(field.letter)).Element()
+	letter := element.Span(element.Text(field.letter)).Element()
 	recipe.Part(letter, partChannelLabel)
 	letter.Aria("hidden", "true")
 
-	element := Span(letter).Element()
+	element := element.Span(letter).Element()
 	element.ChangeTagName("label")
 	element.Children(input)
 	recipe.Part(element, partChannelField)
@@ -85,18 +90,18 @@ func (field channelField) render() *HtmlElement {
 }
 
 // formatSelect renders the choice of format.
-func formatSelect(selected Format) *HtmlElement {
-	element := Select().Element()
-	recipe.Part(element, partFormatSelect)
-	element.AriaTranslation("label", Messages.ColourFormat())
+func formatSelect(selected Format) *element.HtmlElement {
+	theElement := element.Select().Element()
+	recipe.Part(theElement, partFormatSelect)
+	theElement.AriaTranslation("label", messages.Messages.ColourFormat())
 	for _, format := range []Format{FormatHexadecimal, FormatRgb, FormatHsl} {
-		option := Option(Text(formatNames[format])).Element()
+		option := element.Option(element.Text(formatNames[format])).Element()
 		option.AddAttribute("value", string(format))
 		if format == selected {
 			option.AddAttributeBool("selected")
 		}
-		element.Children(option)
+		theElement.Children(option)
 	}
-	formatSelectBinding.Bind(element)
-	return element
+	formatSelectBinding.Bind(theElement)
+	return theElement
 }

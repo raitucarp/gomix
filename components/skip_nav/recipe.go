@@ -1,17 +1,22 @@
 package skipnav
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // recipe is the skip link's look. Apps can extend it.
-var recipe = NewRecipe("skip-nav",
-	RecipeBase(
-		RootStyle(
-			SrOnly(), OverflowHidden(), // SrOnly writes no valid overflow value
-			Focus(
-				NotSrOnly(), Fixed(), CssTop(4), Start(4), Z(9999),
-				Px(4), Py(2), RoundedMd(), ShadowLg(), FontMedium(), NoUnderline(),
-				BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
-				OutlineColor(TokenPaletteHalo),
+var recipe = ui.NewRecipe("skip-nav",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.SrOnly(), styles.OverflowHidden(), // SrOnly writes no valid overflow value
+			styles.Focus(
+				styles.NotSrOnly(), styles.Fixed(), styles.Top(4), styles.Start(4), styles.Z(9999),
+				styles.Px(4), styles.Py(2), styles.RoundedMd(), styles.ShadowLg(), styles.FontMedium(), styles.NoUnderline(),
+				styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill),
+				styles.OutlineColor(ui.TokenPaletteHalo),
 			),
 		),
-		PartStyle(partContent, Focus(OutlineNone())),
+		ui.PartStyle(partContent, styles.Focus(styles.OutlineNone())),
 	),
 )

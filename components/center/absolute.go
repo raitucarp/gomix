@@ -1,5 +1,7 @@
 package center
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Axis is the direction an absolute center centres along, in the middle of
 // its nearest positioned ancestor.
 type Axis string
@@ -14,7 +16,7 @@ const (
 )
 
 // keyAbsolute is the variant key of an absolute center.
-const keyAbsolute VariantKey = "absolute"
+const keyAbsolute ui.VariantKey = "absolute"
 
 // Absolute takes the center out of the flow and positions it in the middle
 // of its nearest positioned ancestor along axis, over the ancestor's other

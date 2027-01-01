@@ -5,13 +5,16 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestClipboardFillsInItsValue(t *testing.T) {
 	html := Root("npm install gomix",
-		Label(Text("Command")).For("command"),
+		Label(element.Text("Command")).For("command"),
 		Control(Input().Id("command"), Trigger()),
 		ValueText(),
 	).Element().Render()
@@ -34,7 +37,7 @@ func TestClipboardFillsInItsValue(t *testing.T) {
 }
 
 func TestOptionsSetTheirAttributes(t *testing.T) {
-	html := Root("x", Trigger(Indicator().Copied(Text("Copied!")), Text("Copy")).Label("Copy the link").Disabled()).
+	html := Root("x", Trigger(Indicator().Copied(element.Text("Copied!")), element.Text("Copy")).Label("Copy the link").Disabled()).
 		Timeout(3 * time.Second).CopiedMessage("Link copied").Element().Render()
 	for _, want := range []string{`data-timeout="3000"`, `data-message="Link copied"`, `aria-label="Copy the link"`, "disabled", "Copied!", ">Copy<"} {
 		if !strings.Contains(html, want) {
@@ -47,7 +50,7 @@ func TestOptionsSetTheirAttributes(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("x", Trigger()).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := Root("x", Trigger()).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := Root("x", Trigger()).SizeLarge().PaletteBlue().Element().Render()
 	if long != short || !strings.Contains(short, `data-size="lg"`) {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -62,8 +65,8 @@ func TestScriptIsEmbedded(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	if !strings.Contains(all, "[data-copied]") || !strings.Contains(all, "[data-copied-content]") {
 		t.Errorf("recipe CSS lacks the copied state:\n%s", all)
 	}

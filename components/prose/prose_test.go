@@ -1,9 +1,13 @@
 package prose
 
-import "testing"
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"testing"
+)
 
 func TestRendersItsChildrenAsTheyAre(t *testing.T) {
-	html := Root(H2(Text("Notes")), P(Text("Body"))).Element().Render()
+	html := Root(element.H2(element.Text("Notes")), element.P(element.Text("Body"))).Element().Render()
 	want := `<div class="gomix-prose" data-scope="prose" data-part="root" data-size="md"><h2>Notes</h2><p>Body</p></div>`
 	if html != want {
 		t.Errorf("got  %s\nwant %s", html, want)
@@ -11,7 +15,7 @@ func TestRendersItsChildrenAsTheyAre(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root().Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := Root().Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := Root().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)

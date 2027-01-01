@@ -1,14 +1,16 @@
 package clipboard
 
+import "github.com/raitucarp/gomix/element"
+
 // InputComponent shows the clipboard's value in a read-only text field.
 type InputComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Input renders a read-only text field showing the clipboard's value, so
 // it can also be selected and copied by hand.
 func Input() *InputComponent {
-	element := Span().Element()
+	element := element.Span().Element()
 	element.ChangeTagName("input")
 	element.AddAttribute("type", "text")
 	element.AddAttributeBool("readonly")
@@ -29,4 +31,4 @@ func (input *InputComponent) Id(id string) *InputComponent {
 }
 
 // Element returns the input's element.
-func (input *InputComponent) Element() *HtmlElement { return input.element }
+func (input *InputComponent) Element() *element.HtmlElement { return input.element }

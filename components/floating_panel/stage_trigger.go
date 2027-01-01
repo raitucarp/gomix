@@ -1,21 +1,27 @@
 package floating_panel
 
-import "github.com/raitucarp/gomix/i18n"
+import (
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
+)
 
 // StageTriggerComponent is a button that minimizes, maximizes or restores
 // the panel.
 type StageTriggerComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // stageLooks are the glyph and label of each stage trigger.
 var stageLooks = map[Stage]struct {
-	glyph GlyphName
+	glyph ui.GlyphName
 	label i18n.Phrase
 }{
-	StageMinimized: {GlyphMinus, Messages.Minimize()},
-	StageMaximized: {GlyphMaximize, Messages.Maximize()},
-	StageDefault:   {GlyphRestore, Messages.Restore()},
+	StageMinimized: {ui.GlyphMinus, messages.Messages.Minimize()},
+	StageMaximized: {ui.GlyphMaximize, messages.Messages.Maximize()},
+	StageDefault:   {ui.GlyphRestore, messages.Messages.Restore()},
 }
 
 // StageTrigger renders the button that moves the panel to stage. The
@@ -23,7 +29,7 @@ var stageLooks = map[Stage]struct {
 // is minimized or maximized.
 func StageTrigger(stage Stage) *StageTriggerComponent {
 	look := stageLooks[stage]
-	element := Button(GlyphRender(look.glyph)).Type(ButtonTypeButton).Element()
+	element := element.Button(glyph.Render(look.glyph)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, partStageTrigger)
 	element.AddAttribute("data-stage", string(stage))
 	element.AriaTranslation("label", look.label)
@@ -40,4 +46,4 @@ func (trigger *StageTriggerComponent) Label(label string) *StageTriggerComponent
 }
 
 // Element returns the button's element.
-func (trigger *StageTriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *StageTriggerComponent) Element() *element.HtmlElement { return trigger.element }

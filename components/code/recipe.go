@@ -1,41 +1,47 @@
 package code
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // preformatted undoes the chip inside a pre element, where the code is a
 // block that its container draws. Each variant applies it, so it wins over
 // the variant's own colours.
-var preformatted = In(SelectorParam("pre"),
-	BgTransparent(), TextInherit(), Border(Literal("0")), CssP(0), RoundedNone(),
-	TextSizeBy(Literal("inherit")), LeadingBy(Literal("inherit")),
+var preformatted = styles.In(styles.SelectorParam("pre"),
+	styles.BgTransparent(), styles.TextInherit(), styles.Border(value.Literal("0")), styles.P(0), styles.RoundedNone(),
+	styles.TextSizeBy(value.Literal("inherit")), styles.LeadingBy(value.Literal("inherit")),
 )
 
 // recipe is the code chip's default look. Sizes come before variants so
 // that preformatted, applied by each variant, also undoes their padding.
-var recipe = NewRecipe("code",
-	RecipeBase(
-		RootStyle(FontMono(), RoundedSm(), BoxDecorationClone(), WrapBreakWord()),
+var recipe = ui.NewRecipe("code",
+	ui.RecipeBase(
+		ui.RootStyle(styles.FontMono(), styles.RoundedSm(), styles.BoxDecorationClone(), styles.WrapBreakWord()),
 	),
 
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(TextXs(), Px(1))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(TextSm(), Px(1), PyBy(Literal("0.0625rem")))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(TextBase(), Px(2), PyBy(Literal("0.125rem")))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(TextLg(), Px(2), PyBy(Literal("0.125rem")))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.TextXs(), styles.Px(1))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.TextSm(), styles.Px(1), styles.PyBy(value.Literal("0.0625rem")))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.TextBase(), styles.Px(2), styles.PyBy(value.Literal("0.125rem")))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.TextLg(), styles.Px(2), styles.PyBy(value.Literal("0.125rem")))),
 
-	RecipeVariant(KeyVariant, string(Solid),
-		RootStyle(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), preformatted),
+	ui.RecipeVariant(ui.KeyVariant, string(Solid),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill), preformatted),
 	),
-	RecipeVariant(KeyVariant, string(Subtle),
-		RootStyle(BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk), preformatted),
+	ui.RecipeVariant(ui.KeyVariant, string(Subtle),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.TextColor(ui.TokenPaletteInk), preformatted),
 	),
-	RecipeVariant(KeyVariant, string(Outline),
-		RootStyle(Border(), BorderColor(TokenPaletteEdge), TextColor(TokenPaletteInk), preformatted),
+	ui.RecipeVariant(ui.KeyVariant, string(Outline),
+		ui.RootStyle(styles.Border(), styles.BorderColor(ui.TokenPaletteEdge), styles.TextColor(ui.TokenPaletteInk), preformatted),
 	),
-	RecipeVariant(KeyVariant, string(Surface),
-		RootStyle(BgColor(TokenPaletteSurfaceSoft), Border(), BorderColor(TokenPaletteSurfaceTint), TextColor(TokenPaletteInk), preformatted),
+	ui.RecipeVariant(ui.KeyVariant, string(Surface),
+		ui.RootStyle(styles.BgColor(ui.TokenPaletteSurfaceSoft), styles.Border(), styles.BorderColor(ui.TokenPaletteSurfaceTint), styles.TextColor(ui.TokenPaletteInk), preformatted),
 	),
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(TextColor(TokenPaletteInk), preformatted),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.TextColor(ui.TokenPaletteInk), preformatted),
 	),
 
-	RecipeDefault(KeyVariant, string(Subtle)),
-	RecipeDefault(KeySize, string(SizeSm)),
+	ui.RecipeDefault(ui.KeyVariant, string(Subtle)),
+	ui.RecipeDefault(ui.KeySize, string(SizeSm)),
 )

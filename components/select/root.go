@@ -1,6 +1,12 @@
 package selectbox
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"slices"
 	"strconv"
 	"strings"
@@ -10,14 +16,14 @@ import (
 // select, the scripted picker's button and an optional clear button) and
 // the scripted picker's popover listbox.
 type RootComponent struct {
-	element      *HtmlElement
-	control      *HtmlElement
-	native       *HtmlElement
-	trigger      *HtmlElement
-	valueText    *HtmlElement
-	content      *HtmlElement
-	clear        *HtmlElement
-	placeholder  *HtmlElement
+	element      *element.HtmlElement
+	control      *element.HtmlElement
+	native       *element.HtmlElement
+	trigger      *element.HtmlElement
+	valueText    *element.HtmlElement
+	content      *element.HtmlElement
+	clear        *element.HtmlElement
+	placeholder  *element.HtmlElement
 	identifier   string
 	placeholding string
 	items        []*ItemComponent
@@ -31,15 +37,15 @@ type RootComponent struct {
 // time unless Multiple is set.
 func Root(name string, entries ...Entry) *RootComponent {
 	field := &RootComponent{
-		element:    Div().Element(),
-		control:    Div().Element(),
-		native:     Select().Name(name).Element(),
-		trigger:    Button().Type(ButtonTypeButton).Element(),
-		valueText:  Span().Element(),
-		content:    Div().Element(),
+		element:    element.Div().Element(),
+		control:    element.Div().Element(),
+		native:     element.Select().Name(name).Element(),
+		trigger:    element.Button().Type(element.ButtonTypeButton).Element(),
+		valueText:  element.Span().Element(),
+		content:    element.Div().Element(),
 		identifier: identifier(name),
 	}
-	recipe.Part(field.element, RootPart)
+	recipe.Part(field.element, ui.RootPart)
 	recipe.Part(field.control, partControl)
 	recipe.Part(field.native, partNative)
 	recipe.Part(field.trigger, partTrigger)
@@ -56,7 +62,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	field.trigger.Aria("controls", field.identifier+"-content")
 	triggerBinding.Bind(field.trigger)
 	valueTextBinding.Bind(field.valueText)
-	indicator := GlyphRender(GlyphChevronDown)
+	indicator := glyph.Render(ui.GlyphChevronDown)
 	recipe.Part(indicator, partIndicator)
 	field.trigger.Children(field.valueText, indicator)
 
@@ -86,7 +92,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 
 	field.control.Children(field.native, field.trigger)
 	field.element.Children(field.control, field.content)
-	Anchor(field.control, field.content, field.identifier+"-control", BottomStart)
+	behavior.Anchor(field.control, field.content, field.identifier+"-control", behavior.BottomStart)
 	field.update()
 	return field
 }
@@ -112,10 +118,10 @@ func (field *RootComponent) update() {
 
 	removeChildren(field.valueText)
 	if len(labels) > 0 {
-		field.valueText.Children(Text(strings.Join(labels, ", ")))
+		field.valueText.Children(element.Text(strings.Join(labels, ", ")))
 		field.valueText.RemoveAttribute("data-placeholder-shown")
 	} else {
-		field.valueText.Children(Text(field.placeholding))
+		field.valueText.Children(element.Text(field.placeholding))
 		field.valueText.AddAttribute("data-placeholder-shown", "")
 	}
 
@@ -147,7 +153,7 @@ func (field *RootComponent) selection() []string {
 
 // Label shows a label above the field and names the field with it.
 func (field *RootComponent) Label(text string) *RootComponent {
-	label := Label(Text(text)).For(field.identifier).Element()
+	label := element.Label(element.Text(text)).For(field.identifier).Element()
 	recipe.Part(label, partLabel)
 	label.Id(field.identifier + "-label")
 	field.trigger.Aria("labelledby", field.identifier+"-label")
@@ -159,13 +165,13 @@ func (field *RootComponent) Label(text string) *RootComponent {
 // Placeholder is shown in the field while nothing is chosen.
 func (field *RootComponent) Placeholder(text string) *RootComponent {
 	if field.placeholder == nil {
-		field.placeholder = Option().Value("").Disabled().Element()
+		field.placeholder = element.Option().Value("").Disabled().Element()
 		field.placeholder.AddAttributeBool("hidden")
 		node := field.native.GetNode()
 		node.InsertBefore(field.placeholder.GetNode(), node.FirstChild)
 	}
 	removeChildren(field.placeholder)
-	field.placeholder.Children(Text(text))
+	field.placeholder.Children(element.Text(text))
 	field.placeholding = text
 	field.valueText.AddAttribute("data-placeholder", text)
 	field.update()
@@ -193,9 +199,9 @@ func (field *RootComponent) Multiple() *RootComponent {
 // Clearable adds a button that clears the value.
 func (field *RootComponent) Clearable() *RootComponent {
 	if field.clear == nil {
-		field.clear = Button(GlyphRender(GlyphClose)).Type(ButtonTypeButton).Element()
+		field.clear = element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
 		recipe.Part(field.clear, partClearTrigger)
-		field.clear.AriaTranslation("label", Messages.ClearSelection())
+		field.clear.AriaTranslation("label", messages.Messages.ClearSelection())
 		clearTriggerBinding.Bind(field.clear)
 		field.control.Children(field.clear)
 	}
@@ -212,8 +218,8 @@ func (field *RootComponent) CustomPicker() *RootComponent {
 }
 
 // Placement sets where the scripted picker opens, relative to the field.
-func (field *RootComponent) Placement(placement Placement) *RootComponent {
-	Anchor(field.control, field.content, field.identifier+"-control", placement)
+func (field *RootComponent) Placement(placement behavior.Placement) *RootComponent {
+	behavior.Anchor(field.control, field.content, field.identifier+"-control", placement)
 	return field
 }
 
@@ -245,24 +251,24 @@ func (field *RootComponent) Required() *RootComponent {
 
 // Variant sets the look of the field.
 func (field *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(field.element, KeyVariant, string(variant))
+	recipe.Set(field.element, ui.KeyVariant, string(variant))
 	return field
 }
 
 // Size sets the select's size.
 func (field *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(field.element, KeySize, string(size))
+	recipe.Set(field.element, ui.KeySize, string(size))
 	return field
 }
 
 // Palette sets the colours of the chosen options and the focus ring.
-func (field *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(field.element, palette)
+func (field *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(field.element, palette)
 	return field
 }
 
 // Element returns the select's element.
-func (field *RootComponent) Element() *HtmlElement { return field.element }
+func (field *RootComponent) Element() *element.HtmlElement { return field.element }
 
 // Component returns the select for utility styles.
-func (field *RootComponent) Component() *Comp { return &Comp{El: field.element} }
+func (field *RootComponent) Component() *components.Comp { return &components.Comp{El: field.element} }

@@ -1,5 +1,7 @@
 package avatar
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Shape is the outline of an avatar.
 type Shape string
 
@@ -13,4 +15,4 @@ const (
 )
 
 // keyShape is the variant key of the shape.
-const keyShape VariantKey = "shape"
+const keyShape ui.VariantKey = "shape"

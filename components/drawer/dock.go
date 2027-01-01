@@ -1,5 +1,11 @@
 package drawer
 
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // Dock is the narrowest screen on which a docked drawer stays in place in
 // the page instead of opening over it.
 type Dock string
@@ -18,7 +24,7 @@ const (
 )
 
 // keyDock is the recipe key of the dock, data-dock.
-const keyDock VariantKey = "dock"
+const keyDock ui.VariantKey = "dock"
 
 // Dock keeps the drawer in place in the page on screens at least dock
 // wide, as a site's navigation sits beside its pages: there its body lays
@@ -43,7 +49,7 @@ func (drawer *RootComponent) Dock(dock Dock) *RootComponent {
 // becomePopover puts the panel in a popover in place of the dialog
 // element, keeping the positioner's place, part and backdrop.
 func (content *ContentComponent) becomePopover(backdrop bool) {
-	popover := Div().Element().Popover()
+	popover := element.Div().Element().Popover()
 	recipe.Part(popover, partPositioner)
 	if backdrop {
 		popover.AddAttributeBool("data-backdrop")
@@ -60,9 +66,9 @@ func (content *ContentComponent) becomePopover(backdrop bool) {
 
 // commands are the invoker commands that open and close the drawer: a
 // modal window's, or a docked drawer's popover's.
-func (drawer *RootComponent) commands() (open, close InvokerCommand) {
+func (drawer *RootComponent) commands() (open, close behavior.InvokerCommand) {
 	if drawer.dock != "" {
-		return CommandTogglePopover, CommandHidePopover
+		return behavior.CommandTogglePopover, behavior.CommandHidePopover
 	}
-	return CommandShowModal, CommandClose
+	return behavior.CommandShowModal, behavior.CommandClose
 }

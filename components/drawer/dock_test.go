@@ -1,6 +1,8 @@
 package drawer
 
 import (
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"strings"
 	"testing"
 )
@@ -9,7 +11,7 @@ import (
 // it, and keeps its backdrop, with no modal window left behind.
 func TestDockedDrawerIsAPopover(t *testing.T) {
 	menu := filters().DockLg()
-	outside := Trigger(Text("Menu")).Opens(menu).Element().Render()
+	outside := Trigger(element.Text("Menu")).Opens(menu).Element().Render()
 	html := menu.Element().Render()
 	for _, want := range []string{
 		`data-dock="lg"`, `popover=""`, `id="filters"`, "data-backdrop",
@@ -37,7 +39,7 @@ func TestDockedDrawerIsAPopover(t *testing.T) {
 // From its breakpoint up, a docked drawer's boxes give way to its body
 // and the parts of a drawer that opens hide.
 func TestDockedDrawerLaysOutInThePage(t *testing.T) {
-	css := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	css := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{"@media (width >= 64rem)", `[data-dock="lg"]`, "display:contents", "display:none"} {
 		if !strings.Contains(strings.ReplaceAll(css, ": ", ":"), want) {
 			t.Errorf("the recipe misses %s", want)
@@ -47,7 +49,7 @@ func TestDockedDrawerLaysOutInThePage(t *testing.T) {
 
 // An outside trigger of a drawer that is not docked opens its window.
 func TestOutsideTriggerOpensTheWindow(t *testing.T) {
-	outside := Trigger(Text("Filters")).Opens(filters()).Element().Render()
+	outside := Trigger(element.Text("Filters")).Opens(filters()).Element().Render()
 	if !strings.Contains(outside, `commandfor="filters" command="show-modal"`) || strings.Contains(outside, "data-dock") {
 		t.Errorf("wrong outside trigger:\n%s", outside)
 	}

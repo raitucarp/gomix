@@ -1,17 +1,22 @@
 package input
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a text input.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a text input.
 func Root() *RootComponent {
-	input := &RootComponent{element: Input().Element()}
+	input := &RootComponent{element: element.Input().Element()}
 	input.element.AddAttribute("type", string(TypeText))
-	recipe.Part(input.element, RootPart)
+	recipe.Part(input.element, ui.RootPart)
 	return input
 }
 
@@ -94,24 +99,24 @@ func (input *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the input's look.
 func (input *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(input.element, KeyVariant, string(variant))
+	recipe.Set(input.element, ui.KeyVariant, string(variant))
 	return input
 }
 
 // Size sets the input's height, padding and text size.
 func (input *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(input.element, KeySize, string(size))
+	recipe.Set(input.element, ui.KeySize, string(size))
 	return input
 }
 
 // Palette sets the colour of the focus ring.
-func (input *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(input.element, palette)
+func (input *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(input.element, palette)
 	return input
 }
 
 // Element returns the input's element.
-func (input *RootComponent) Element() *HtmlElement { return input.element }
+func (input *RootComponent) Element() *element.HtmlElement { return input.element }
 
 // Component returns the input for utility styles.
-func (input *RootComponent) Component() *Comp { return &Comp{El: input.element} }
+func (input *RootComponent) Component() *components.Comp { return &components.Comp{El: input.element} }

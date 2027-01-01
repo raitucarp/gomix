@@ -3,12 +3,13 @@ package splitter
 import (
 	"embed"
 	"encoding/json"
+	"github.com/raitucarp/gomix/components/internal/behavior"
 )
 
 //go:embed scripts
 var scripts embed.FS
 
-func init() { RegisterScripts("splitter", scripts) }
+func init() { behavior.RegisterScripts("splitter", scripts) }
 
 // dataName names an Alpine data object defined in scripts/<name>.js.
 type dataName string
@@ -24,8 +25,8 @@ const (
 
 // behaviourOptions is the options object gomixSplitter takes.
 type behaviourOptions struct {
-	Orientation Orientation `json:"orientation"`
-	Step        int         `json:"step"`
+	Orientation behavior.Orientation `json:"orientation"`
+	Step        int                  `json:"step"`
 }
 
 // with is the x-data value that creates the data object with options.

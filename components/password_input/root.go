@@ -1,30 +1,37 @@
 package password_input
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a password input: the field, its visibility toggle and
 // its optional strength meter.
 type RootComponent struct {
-	element  *HtmlElement
-	input    *HtmlElement
-	toggle   *HtmlElement
-	strength *HtmlElement
+	element  *element.HtmlElement
+	input    *element.HtmlElement
+	toggle   *element.HtmlElement
+	strength *element.HtmlElement
 	options  options
 }
 
 // Root renders a password input. Name it, as any field, with Name.
 func Root() *RootComponent {
-	password := &RootComponent{element: Div().Element()}
-	recipe.Part(password.element, RootPart)
+	password := &RootComponent{element: element.Div().Element()}
+	recipe.Part(password.element, ui.RootPart)
 
-	password.input = Input().Type(PasswordInputType).Element()
+	password.input = element.Input().Type(element.PasswordInputType).Element()
 	recipe.Part(password.input, partInput)
 	password.input.AddAttribute("autocomplete", string(CurrentPassword))
 	password.input.AddAttribute("spellcheck", "false")
 	inputBinding.Bind(password.input)
 
 	password.toggle = toggle()
-	control := Div(password.input, password.toggle).Element()
+	control := element.Div(password.input, password.toggle).Element()
 	recipe.Part(control, partControl)
 
 	password.element.Children(control)
@@ -34,17 +41,17 @@ func Root() *RootComponent {
 
 // toggle renders the button that shows or hides the password: an eye when
 // the password is hidden and a crossed-out eye when it shows.
-func toggle() *HtmlElement {
-	showGlyph := GlyphRender(GlyphEye)
+func toggle() *element.HtmlElement {
+	showGlyph := glyph.Render(ui.GlyphEye)
 	showGlyphBinding.Bind(showGlyph)
-	hideGlyph := GlyphRender(GlyphEyeOff)
+	hideGlyph := glyph.Render(ui.GlyphEyeOff)
 	hideGlyphBinding.Bind(hideGlyph)
 	recipe.Part(showGlyph, partIndicator)
 	recipe.Part(hideGlyph, partIndicator)
 
-	button := Button(showGlyph, hideGlyph).Type(ButtonTypeButton).Element()
+	button := element.Button(showGlyph, hideGlyph).Type(element.ButtonTypeButton).Element()
 	recipe.Part(button, partToggle)
-	button.AriaTranslation("label", Messages.ShowPassword())
+	button.AriaTranslation("label", messages.Messages.ShowPassword())
 	button.Aria("pressed", "false")
 	button.AddAttributeBool("hidden") // shown once the script runs
 	toggleBinding.Bind(button)
@@ -125,18 +132,18 @@ func (password *RootComponent) Strength(labels ...string) *RootComponent {
 
 // strength renders the meter and its rating text. The meter's low, high and
 // optimum let the browser colour it red, yellow or green.
-func strength() *HtmlElement {
-	meter := Meter(Text("")).Min(0).Max(4).Low(2).High(3).Optimum(4).Value(0).Element()
+func strength() *element.HtmlElement {
+	meter := element.Meter(element.Text("")).Min(0).Max(4).Low(2).High(3).Optimum(4).Value(0).Element()
 	recipe.Part(meter, partMeter)
-	meter.AriaTranslation("label", Messages.PasswordStrength())
+	meter.AriaTranslation("label", messages.Messages.PasswordStrength())
 	meterBinding.Bind(meter)
 
-	text := Span().Element()
+	text := element.Span().Element()
 	recipe.Part(text, partStrengthText)
 	text.Aria("live", "polite")
 	strengthTextBinding.Bind(text)
 
-	group := Div(meter, text).Element()
+	group := element.Div(meter, text).Element()
 	recipe.Part(group, partStrength)
 	group.AddAttributeBool("hidden") // shown once the script runs
 	strengthBinding.Bind(group)
@@ -172,24 +179,26 @@ func (password *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the field's look.
 func (password *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(password.element, KeyVariant, string(variant))
+	recipe.Set(password.element, ui.KeyVariant, string(variant))
 	return password
 }
 
 // Size sets the field's size.
 func (password *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(password.element, KeySize, string(size))
+	recipe.Set(password.element, ui.KeySize, string(size))
 	return password
 }
 
 // Palette sets the colour of the field's focus ring.
-func (password *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(password.element, palette)
+func (password *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(password.element, palette)
 	return password
 }
 
 // Element returns the password input's element.
-func (password *RootComponent) Element() *HtmlElement { return password.element }
+func (password *RootComponent) Element() *element.HtmlElement { return password.element }
 
 // Component returns the password input for utility styles.
-func (password *RootComponent) Component() *Comp { return &Comp{El: password.element} }
+func (password *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: password.element}
+}

@@ -1,5 +1,7 @@
 package number_input
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Layout is where a number input's step buttons sit.
 type Layout string
 
@@ -12,4 +14,4 @@ const (
 )
 
 // keyLayout is the variant key that holds the layout.
-const keyLayout VariantKey = "layout"
+const keyLayout ui.VariantKey = "layout"

@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestButtonIsANativeButtonOfTypeButton(t *testing.T) {
-	html := Root(Text("Save")).Element().Render()
+	html := Root(element.Text("Save")).Element().Render()
 	for _, want := range []string{"<button", `type="button"`, `class="gomix-button"`, `data-variant="solid"`, `data-size="md"`, ">Save</button>"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("button lacks %s:\n%s", want, html)
@@ -18,9 +21,9 @@ func TestButtonIsANativeButtonOfTypeButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(Text("Save")).Variant(Outline).Size(Size2xl).Palette(PaletteBlue).Type(TypeSubmit).
+	long := Root(element.Text("Save")).Variant(Outline).Size(Size2xl).Palette(ui.PaletteBlue).Type(TypeSubmit).
 		SpinnerPlacement(SpinnerPlacementEnd).CommandFor("dialog").Command(CommandShowModal).Element().Render()
-	short := Root(Text("Save")).VariantOutline().SizeExtraExtraLarge().PaletteBlue().TypeSubmit().
+	short := Root(element.Text("Save")).VariantOutline().SizeExtraExtraLarge().PaletteBlue().TypeSubmit().
 		SpinnerPlacementEnd().CommandFor("dialog").CommandShowModal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -33,7 +36,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestIconsAreDecorationAroundTheLabel(t *testing.T) {
-	html := Root(Text("Next")).StartIcon(RenderGlyph(GlyphChevronLeft)).EndIcon(RenderGlyph(GlyphChevronRight)).Element().Render()
+	html := Root(element.Text("Next")).StartIcon(ui.RenderGlyph(ui.GlyphChevronLeft)).EndIcon(ui.RenderGlyph(ui.GlyphChevronRight)).Element().Render()
 	left, label, right := strings.Index(html, "chevron-left"), strings.Index(html, "Next"), strings.Index(html, "chevron-right")
 	if left < 0 || !(left < label && label < right) {
 		t.Errorf("icons are not around the label:\n%s", html)
@@ -44,7 +47,7 @@ func TestIconsAreDecorationAroundTheLabel(t *testing.T) {
 }
 
 func TestLoadingCoversTheLabelAndDisablesTheButton(t *testing.T) {
-	html := Root(Text("Save")).Loading().Element().Render()
+	html := Root(element.Text("Save")).Loading().Element().Render()
 	for _, want := range []string{"data-loading", `aria-busy="true"`, "disabled", "gomix-button__content", "gomix-button__overlay", "gomix-spinner", ">Save<"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("loading button lacks %s:\n%s", want, html)
@@ -56,25 +59,25 @@ func TestLoadingCoversTheLabelAndDisablesTheButton(t *testing.T) {
 }
 
 func TestLoadingTextReplacesTheLabel(t *testing.T) {
-	html := Root(Text("Save")).Loading().LoadingText("Saving…").SpinnerPlacementEnd().Element().Render()
+	html := Root(element.Text("Save")).Loading().LoadingText("Saving…").SpinnerPlacementEnd().Element().Render()
 	if strings.Contains(html, ">Save<") || strings.Index(html, "Saving…") > strings.Index(html, "gomix-spinner") {
 		t.Errorf("loading text does not replace the label, spinner last:\n%s", html)
 	}
 }
 
 func TestOptionsInAnyOrderRenderOnce(t *testing.T) {
-	html := Root(Text("Go")).StartIcon(RenderGlyph(GlyphCheck)).Loading().Disabled().Element().Render()
+	html := Root(element.Text("Go")).StartIcon(ui.RenderGlyph(ui.GlyphCheck)).Loading().Disabled().Element().Render()
 	if strings.Count(html, "Go") != 1 || strings.Count(html, "data-glyph") != 1 {
 		t.Errorf("re-rendering duplicated children:\n%s", html)
 	}
 }
 
 func TestLinkFormAndDisabledLink(t *testing.T) {
-	html := Root(Text("Docs")).AsLink("/docs").Element().Render()
+	html := Root(element.Text("Docs")).AsLink("/docs").Element().Render()
 	if !strings.HasPrefix(html, "<a") || !strings.Contains(html, `href="/docs"`) || strings.Contains(html, "type=") {
 		t.Errorf("link form is not a link:\n%s", html)
 	}
-	disabled := Root(Text("Docs")).AsLink("/docs").Disabled().Element().Render()
+	disabled := Root(element.Text("Docs")).AsLink("/docs").Disabled().Element().Render()
 	if strings.Contains(disabled, "href") || !strings.Contains(disabled, `aria-disabled="true"`) {
 		t.Errorf("disabled link still navigates:\n%s", disabled)
 	}
@@ -87,7 +90,7 @@ func TestCustomCommandIsDashed(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := checkCSS(t, recipe.CSS(ThemeDefault))
+	all := checkCSS(t, recipe.CSS(theme.Default))
 	for _, want := range []string{"[data-icon-only][data-size]", "aspect-ratio", `[data-variant="surface"]`, "cursor:not-allowed"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

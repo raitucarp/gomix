@@ -1,15 +1,22 @@
 package icon_button
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/button"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is an icon button.
 type RootComponent struct {
-	button *ButtonRootComponent
+	button *button.RootComponent
 }
 
 // Root renders a button showing icon, named label for assistive
 // technology: any icon of an icon module (LuSearch()) or a glyph
 // (RenderGlyph(GlyphSearch)).
-func Root(label string, icon IsComponent) *RootComponent {
-	button := Button(icon)
+func Root(label string, icon components.IsComponent) *RootComponent {
+	button := button.Root(icon)
 	button.Element().AddAttributeBool("data-icon-only")
 	button.Element().Aria("label", label)
 	return &RootComponent{button: button}
@@ -23,24 +30,24 @@ func (icon *RootComponent) Label(label string) *RootComponent {
 
 // Variant sets the button's look.
 func (icon *RootComponent) Variant(variant Variant) *RootComponent {
-	icon.button.Variant(ButtonVariant(variant))
+	icon.button.Variant(button.Variant(variant))
 	return icon
 }
 
 // Size sets the button's size.
 func (icon *RootComponent) Size(size Size) *RootComponent {
-	icon.button.Size(ButtonSize(size))
+	icon.button.Size(button.Size(size))
 	return icon
 }
 
 // Palette sets the button's colours.
-func (icon *RootComponent) Palette(palette Palette) *RootComponent {
+func (icon *RootComponent) Palette(palette ui.Palette) *RootComponent {
 	icon.button.Palette(palette)
 	return icon
 }
 
 // Element returns the button's element.
-func (icon *RootComponent) Element() *HtmlElement { return icon.button.Element() }
+func (icon *RootComponent) Element() *element.HtmlElement { return icon.button.Element() }
 
 // Component returns the button for utility styles.
-func (icon *RootComponent) Component() *Comp { return icon.button.Component() }
+func (icon *RootComponent) Component() *components.Comp { return icon.button.Component() }

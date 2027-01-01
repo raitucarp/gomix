@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -60,7 +63,7 @@ func TestNamelessAvatarShowsAFigureAndIsDecorative(t *testing.T) {
 }
 
 func TestIconReplacesTheInitials(t *testing.T) {
-	html := Root("Acme").Icon(GlyphRender(Star)).Element().Render()
+	html := Root("Acme").Icon(glyph.Render(glyph.Star)).Element().Render()
 	if strings.Contains(html, ">A<") || !strings.Contains(html, `data-glyph="star"`) {
 		t.Errorf("icon did not replace the initials:\n%s", html)
 	}
@@ -81,7 +84,7 @@ func TestPaletteFromNameIsStable(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("Ada").Variant(Solid).Size(Size2xl).Shape(ShapeSquare).Palette(PaletteBlue).Element().Render()
+	long := Root("Ada").Variant(Solid).Size(Size2xl).Shape(ShapeSquare).Palette(ui.PaletteBlue).Element().Render()
 	short := Root("Ada").VariantSolid().SizeExtraExtraLarge().ShapeSquare().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -116,9 +119,9 @@ func TestFirstOnTopStacksAvatarsDownwards(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	assertValidRecipe(t, groupRecipe.CSS(ThemeDefault))
-	all := strings.Join(append(recipe.CSS(ThemeDefault), groupRecipe.CSS(ThemeDefault)...), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	assertValidRecipe(t, groupRecipe.CSS(theme.Default))
+	all := strings.Join(append(recipe.CSS(theme.Default), groupRecipe.CSS(theme.Default)...), "\n")
 	for _, want := range []string{".gomix-avatar__image", ".gomix-avatar-group", "object-fit:cover", `[data-shape="square"]`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
@@ -151,7 +154,7 @@ func TestFailedPictureScriptIsEmbedded(t *testing.T) {
 	if _, err := scripts.ReadFile("scripts/avatar-image-error.js"); err != nil {
 		t.Error(err)
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	if !strings.Contains(all, `[data-state="error"]`) {
 		t.Errorf("recipe CSS does not hide a failed picture:\n%s", all)
 	}

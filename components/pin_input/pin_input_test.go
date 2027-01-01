@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -61,7 +65,7 @@ func TestStatesReachEveryCell(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Type(Alphabetic).Palette(PaletteTeal))
+	long := render(Root().Variant(Subtle).Size(SizeLg).Type(Alphabetic).Palette(ui.PaletteTeal))
 	short := render(Root().VariantSubtle().SizeLarge().TypeAlphabetic().PaletteTeal())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -74,13 +78,13 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	if err := CheckScript(scripts, pinInputData, cellBinding); err != nil {
+	if err := behavior.CheckScript(scripts, pinInputData, cellBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{":where([data-attached]) .gomix-pin-input__input", "margin-inline-start:-1px", "text-align:center"} {
@@ -92,7 +96,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

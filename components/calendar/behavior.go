@@ -1,20 +1,23 @@
 package calendar
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"time"
+)
 
 // calendarData is the calendar's behaviour, defined in
 // scripts/gomixCalendar.js.
-const calendarData ScriptData = "gomixCalendar"
+const calendarData behavior.ScriptData = "gomixCalendar"
 
 // The bind objects gomixCalendar defines for the parts.
 const (
-	rootBinding         ScriptBinding = "root"
-	previousBinding     ScriptBinding = "previous"
-	nextBinding         ScriptBinding = "next"
-	headingBinding      ScriptBinding = "heading"
-	cellBinding         ScriptBinding = "cell"
-	dayBinding          ScriptBinding = "day"
-	hiddenInputsBinding ScriptBinding = "hiddenInputs"
+	rootBinding         behavior.ScriptBinding = "root"
+	previousBinding     behavior.ScriptBinding = "previous"
+	nextBinding         behavior.ScriptBinding = "next"
+	headingBinding      behavior.ScriptBinding = "heading"
+	cellBinding         behavior.ScriptBinding = "cell"
+	dayBinding          behavior.ScriptBinding = "day"
+	hiddenInputsBinding behavior.ScriptBinding = "hiddenInputs"
 )
 
 // engineOptions is the options object gomixCalendar takes. Dates are ISO

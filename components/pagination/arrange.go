@@ -3,6 +3,11 @@ package pagination
 import (
 	"strconv"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
 )
 
@@ -16,7 +21,7 @@ func (pagination *RootComponent) arrange() {
 	pagination.element.RemoveAttribute("x-data")
 	pagination.element.RemoveAttribute("x-modelable")
 
-	list := Ul().Element()
+	list := element.Ul().Element()
 	recipe.Part(list, partList)
 	pagination.element.Children(list)
 
@@ -25,29 +30,29 @@ func (pagination *RootComponent) arrange() {
 		paginationData.Attach(pagination.element, paginationOptions{
 			Page: page, TotalPages: total, SiblingCount: pagination.siblingCount, BoundaryCount: pagination.boundaryCount,
 		})
-		Controllable(pagination.element, "page")
-		pageNumberMessage.Attach(pagination.element, Messages.Templates().PageNumber())
-		pageOfMessage.Attach(pagination.element, Messages.Templates().PageOf())
+		behavior.Controllable(pagination.element, "page")
+		pageNumberMessage.Attach(pagination.element, messages.Messages.Templates().PageNumber())
+		pageOfMessage.Attach(pagination.element, messages.Messages.Templates().PageOf())
 	}
 
-	list.Children(Li(pagination.trigger(partPrevTrigger, page-1, page <= 1, GlyphChevronLeft, Messages.PreviousPage(), previousBinding)))
+	list.Children(element.Li(pagination.trigger(partPrevTrigger, page-1, page <= 1, ui.GlyphChevronLeft, messages.Messages.PreviousPage(), previousBinding)))
 	if pagination.compact {
-		list.Children(Li(pagination.pageText(page, total)))
+		list.Children(element.Li(pagination.pageText(page, total)))
 	} else {
 		for slot, entry := range pageRange(page, total, pagination.siblingCount, pagination.boundaryCount) {
 			list.Children(pagination.slot(slot, entry, page))
 		}
 	}
-	list.Children(Li(pagination.trigger(partNextTrigger, page+1, page >= total, GlyphChevronRight, Messages.NextPage(), nextBinding)))
+	list.Children(element.Li(pagination.trigger(partNextTrigger, page+1, page >= total, ui.GlyphChevronRight, messages.Messages.NextPage(), nextBinding)))
 }
 
 // trigger renders the previous or next control, which goes to target and
 // is disabled at the end of the pages.
-func (pagination *RootComponent) trigger(part string, target int, disabled bool, glyph GlyphName, label i18n.Phrase, binding ScriptBinding) *HtmlElement {
+func (pagination *RootComponent) trigger(part string, target int, disabled bool, theGlyph ui.GlyphName, label i18n.Phrase, binding behavior.ScriptBinding) *element.HtmlElement {
 	element := pagination.control(target, disabled)
 	recipe.Part(element, part)
 	element.AriaTranslation("label", label)
-	element.Children(GlyphRender(glyph))
+	element.Children(glyph.Render(theGlyph))
 	if pagination.linkTo == nil {
 		binding.Bind(element)
 	}
@@ -57,8 +62,8 @@ func (pagination *RootComponent) trigger(part string, target int, disabled bool,
 // slot renders one entry of the page range: a page, or an ellipsis. In a
 // pagination without links each slot holds both, showing the one its
 // entry needs, so the browser behaviour can turn one into the other.
-func (pagination *RootComponent) slot(slot int, entry int, page int) *HtmlElement {
-	item := Li().Element()
+func (pagination *RootComponent) slot(slot int, entry int, page int) *element.HtmlElement {
+	item := element.Li().Element()
 	if pagination.linkTo != nil {
 		if entry == ellipsis {
 			return item.Children(newEllipsis())
@@ -67,7 +72,7 @@ func (pagination *RootComponent) slot(slot int, entry int, page int) *HtmlElemen
 	}
 
 	button, dots := pagination.pageItem(entry, page), newEllipsis()
-	for _, element := range []*HtmlElement{button, dots} {
+	for _, element := range []*element.HtmlElement{button, dots} {
 		element.AddAttribute("data-slot", strconv.Itoa(slot))
 	}
 	pageBinding.Bind(button)
@@ -82,32 +87,32 @@ func (pagination *RootComponent) slot(slot int, entry int, page int) *HtmlElemen
 
 // pageItem renders the control of page entry, marked when it is the
 // current page.
-func (pagination *RootComponent) pageItem(entry int, page int) *HtmlElement {
-	element := pagination.control(entry, false)
-	recipe.Part(element, partItem)
+func (pagination *RootComponent) pageItem(entry int, page int) *element.HtmlElement {
+	theElement := pagination.control(entry, false)
+	recipe.Part(theElement, partItem)
 	if entry == ellipsis {
-		return element
+		return theElement
 	}
-	element.AriaTranslation("label", Messages.PageNumber(entry))
-	element.Children(Text(strconv.Itoa(entry)))
+	theElement.AriaTranslation("label", messages.Messages.PageNumber(entry))
+	theElement.Children(element.Text(strconv.Itoa(entry)))
 	if entry == page {
-		element.Aria("current", "page")
+		theElement.Aria("current", "page")
 	}
-	return element
+	return theElement
 }
 
 // control renders a link to page, or a button when there are no links. A
 // disabled link has no address, so it is neither followed nor focused.
-func (pagination *RootComponent) control(page int, disabled bool) *HtmlElement {
+func (pagination *RootComponent) control(page int, disabled bool) *element.HtmlElement {
 	if pagination.linkTo == nil {
-		element := Button().Element()
+		element := element.Button().Element()
 		element.AddAttribute("type", "button")
 		if disabled {
 			element.AddAttributeBool("disabled")
 		}
 		return element
 	}
-	element := A().Element()
+	element := element.A().Element()
 	if disabled {
 		element.Role("link")
 		element.Aria("disabled", "true")
@@ -118,8 +123,8 @@ func (pagination *RootComponent) control(page int, disabled bool) *HtmlElement {
 }
 
 // pageText renders "Page 3 of 12".
-func (pagination *RootComponent) pageText(page int, total int) *HtmlElement {
-	element := Span(Translation(Messages.PageOf(page, total))).Element()
+func (pagination *RootComponent) pageText(page int, total int) *element.HtmlElement {
+	element := element.Span(element.Translation(messages.Messages.PageOf(page, total))).Element()
 	recipe.Part(element, partPageText)
 	element.Aria("live", "polite")
 	if pagination.linkTo == nil {
@@ -130,8 +135,8 @@ func (pagination *RootComponent) pageText(page int, total int) *HtmlElement {
 
 // newEllipsis renders the mark standing for left-out pages, hidden from
 // assistive technology.
-func newEllipsis() *HtmlElement {
-	element := Span(GlyphRender(GlyphMore)).Element()
+func newEllipsis() *element.HtmlElement {
+	element := element.Span(glyph.Render(ui.GlyphMore)).Element()
 	recipe.Part(element, partEllipsis)
 	element.Aria("hidden", "true")
 	return element

@@ -3,5 +3,6 @@
 -scope a,b          packages to alias instead of the default list
 -include a,b        packages to alias besides the default list
 -exclude a,b/...    packages to leave out; "/..." also leaves out their sub-packages
+-all                alias every name of the scope, not only the names the package uses
 -n                  print the file instead of writing it
 -tidy=false         do not run go mod tidy after writing

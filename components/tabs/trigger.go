@@ -1,21 +1,27 @@
 package tabs
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+)
+
 // TriggerComponent is a tab: the button that selects its panel.
 type TriggerComponent struct {
 	value    string
 	disabled bool
-	element  *HtmlElement
+	element  *element.HtmlElement
 }
 
 // Trigger renders a tab. Its value pairs it with the Content of the same
 // value.
-func Trigger(value string, children ...IsComponent) *TriggerComponent {
-	element := Button().Element()
+func Trigger(value string, children ...components.IsComponent) *TriggerComponent {
+	element := element.Button().Element()
 	recipe.Part(element, partTrigger)
 	element.AddAttribute("type", "button")
 	element.Role("tab")
 	element.AddAttribute("data-value", value)
-	RovingItem(element)
+	behavior.RovingItem(element)
 	triggerBinding.Bind(element)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -32,4 +38,4 @@ func (trigger *TriggerComponent) Disabled() *TriggerComponent {
 }
 
 // Element returns the tab's element.
-func (trigger *TriggerComponent) Element() *HtmlElement { return trigger.element }
+func (trigger *TriggerComponent) Element() *element.HtmlElement { return trigger.element }

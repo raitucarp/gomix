@@ -4,12 +4,15 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func TestIconButtonIsALabelledSquareButton(t *testing.T) {
-	html := Root("Search", RenderGlyph(GlyphSearch)).Element().Render()
+	html := Root("Search", ui.RenderGlyph(ui.GlyphSearch)).Element().Render()
 	for _, want := range []string{"<button", `aria-label="Search"`, "data-icon-only", `data-glyph="search"`, `class="gomix-button"`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("icon button lacks %s:\n%s", want, html)
@@ -18,8 +21,8 @@ func TestIconButtonIsALabelledSquareButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root("Menu", RenderGlyph(GlyphMenu)).Variant(Ghost).Size(SizeXs).Palette(PaletteRed).CommandFor("menu").Command(CommandTogglePopover).Element().Render()
-	short := Root("Menu", RenderGlyph(GlyphMenu)).VariantGhost().SizeExtraSmall().PaletteRed().CommandFor("menu").CommandTogglePopover().Element().Render()
+	long := Root("Menu", ui.RenderGlyph(ui.GlyphMenu)).Variant(Ghost).Size(SizeXs).Palette(ui.PaletteRed).CommandFor("menu").Command(CommandTogglePopover).Element().Render()
+	short := Root("Menu", ui.RenderGlyph(ui.GlyphMenu)).VariantGhost().SizeExtraSmall().PaletteRed().CommandFor("menu").CommandTogglePopover().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
@@ -31,20 +34,20 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestStatesReachTheButton(t *testing.T) {
-	html := Root("Save", RenderGlyph(GlyphCheck)).Label("Save draft").Loading().Element().Render()
+	html := Root("Save", ui.RenderGlyph(ui.GlyphCheck)).Label("Save draft").Loading().Element().Render()
 	for _, want := range []string{`aria-label="Save draft"`, `aria-busy="true"`, "disabled", "gomix-spinner"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("icon button lacks %s:\n%s", want, html)
 		}
 	}
-	if link := Root("Home", RenderGlyph(GlyphMenu)).AsLink("/").Element().Render(); !strings.Contains(link, `href="/"`) {
+	if link := Root("Home", ui.RenderGlyph(ui.GlyphMenu)).AsLink("/").Element().Render(); !strings.Contains(link, `href="/"`) {
 		t.Errorf("link form lacks its address:\n%s", link)
 	}
 }
 
 func TestPageCSSIsValid(t *testing.T) {
-	page := Root("Search", RenderGlyph(GlyphSearch)).Element()
-	all := checkCSS(t, []string{PageStyles(ThemeDefault, page.GetNode())})
+	page := Root("Search", ui.RenderGlyph(ui.GlyphSearch)).Element()
+	all := checkCSS(t, []string{components.PageStyles(theme.Default, page.GetNode())})
 	if !strings.Contains(all, "gomix-button") {
 		t.Errorf("page CSS lacks the button recipe:\n%s", all)
 	}

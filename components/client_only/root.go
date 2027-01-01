@@ -1,43 +1,52 @@
 package clientonly
 
+import (
+	"github.com/raitucarp/gomix/addons/alpinejs"
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is content shown once Alpine starts.
 type RootComponent struct {
-	children []IsComponent
-	fallback []IsComponent
+	children []components.IsComponent
+	fallback []components.IsComponent
 }
 
 // Root shows children once Alpine starts.
-func Root(children ...IsComponent) *RootComponent {
+func Root(children ...components.IsComponent) *RootComponent {
 	return &RootComponent{children: children}
 }
 
 // Fallback shows children until Alpine starts, and for good without
 // JavaScript.
-func (clientOnly *RootComponent) Fallback(children ...IsComponent) *RootComponent {
+func (clientOnly *RootComponent) Fallback(children ...components.IsComponent) *RootComponent {
 	clientOnly.fallback = children
 	return clientOnly
 }
 
 // Element returns the block: the cloaked content, then the fallback.
-func (clientOnly *RootComponent) Element() *HtmlElement {
-	content := Div().Element()
+func (clientOnly *RootComponent) Element() *element.HtmlElement {
+	content := element.Div().Element()
 	recipe.Part(content, partContent)
-	Alpine(content).Cloak()
+	alpinejs.Alpine(content).Cloak()
 	for _, child := range clientOnly.children {
 		content.Children(child.Element())
 	}
 
-	fallback := Div().Element()
+	fallback := element.Div().Element()
 	recipe.Part(fallback, partFallback)
 	for _, child := range clientOnly.fallback {
 		fallback.Children(child.Element())
 	}
 
-	root := Div(content, fallback).Element()
-	recipe.Part(root, RootPart)
-	Alpine(root).Data(map[string]any{})
+	root := element.Div(content, fallback).Element()
+	recipe.Part(root, ui.RootPart)
+	alpinejs.Alpine(root).Data(map[string]any{})
 	return root
 }
 
 // Component returns the block for utility styles.
-func (clientOnly *RootComponent) Component() *Comp { return &Comp{El: clientOnly.Element()} }
+func (clientOnly *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: clientOnly.Element()}
+}

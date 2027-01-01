@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
 	"golang.org/x/net/html"
 )
 
@@ -11,7 +12,7 @@ import (
 // browser does: a div inside a paragraph would end the paragraph early,
 // leaving the rest of the sentence outside it.
 func TestStaysInsideAParagraph(t *testing.T) {
-	sentence := P(Text("Written by "), profile(), Text(", 10 December.")).Element().Render()
+	sentence := element.P(element.Text("Written by "), profile(), element.Text(", 10 December.")).Element().Render()
 	document, err := html.Parse(strings.NewReader(sentence))
 	if err != nil {
 		t.Fatal(err)

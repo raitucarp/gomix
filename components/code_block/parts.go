@@ -1,5 +1,7 @@
 package code_block
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // The parts of a code block, each a class and data-part on its element.
 // Lines and line numbers get only their class, since a block has many.
 const (
@@ -16,4 +18,4 @@ const (
 )
 
 // keyWrap is the variant key that wraps long lines, rendered as data-wrap.
-const keyWrap VariantKey = "wrap"
+const keyWrap ui.VariantKey = "wrap"

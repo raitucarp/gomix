@@ -1,24 +1,30 @@
 package spinner
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the spinner's default look. Apps can extend it.
-var recipe = NewRecipe("spinner",
-	RecipeBase(
-		RootStyle(
-			InlineBlock(), FlexNone(), Rounded(Literal("9999px")), AnimateSpin(),
+var recipe = ui.NewRecipe("spinner",
+	ui.RecipeBase(
+		ui.RootStyle(
+			styles.InlineBlock(), styles.FlexNone(), styles.Rounded(value.Literal("9999px")), styles.AnimateSpin(),
 			// Per-axis colours rather than the border-color shorthand, which
 			// would be written after, and override, the transparent sides.
-			Border(Rem(0.125)), BorderSolid(), BorderXCurrent(), BorderYCurrent(),
-			BorderBottomTransparent(), BorderStartTransparent(),
-			CssData(SelectorParam("palette"), TextColor(TokenPaletteInk)),
+			styles.Border(value.Rem(0.125)), styles.BorderSolid(), styles.BorderXCurrent(), styles.BorderYCurrent(),
+			styles.BorderBottomTransparent(), styles.BorderStartTransparent(),
+			styles.Data(styles.SelectorParam("palette"), styles.TextColor(ui.TokenPaletteInk)),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeInherit), RootStyle(SizeBy(ValueEm(1)))),
-	RecipeVariant(KeySize, string(SizeXs), RootStyle(W(3), H(3))),
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(W(4), H(4))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(W(5), H(5))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(W(8), H(8), Border(Rem(0.1875)))),
-	RecipeVariant(KeySize, string(SizeXl), RootStyle(W(10), H(10), Border(Rem(0.1875)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeInherit), ui.RootStyle(styles.SizeBy(value.Em(1)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.RootStyle(styles.W(3), styles.H(3))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.W(4), styles.H(4))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.W(5), styles.H(5))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.W(8), styles.H(8), styles.Border(value.Rem(0.1875)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXl), ui.RootStyle(styles.W(10), styles.H(10), styles.Border(value.Rem(0.1875)))),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

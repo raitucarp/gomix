@@ -12,5 +12,4 @@
 // The content moves once Alpine starts, so a portal needs ui.Use().
 package portal
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,addons/alpinejs -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

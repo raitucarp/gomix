@@ -1,13 +1,18 @@
 package treeview
 
-import "slices"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"slices"
+)
 
 // RootComponent is a tree view: an optional label, the tree and the
 // hidden inputs that submit the selected or checked items.
 type RootComponent struct {
-	element      *HtmlElement
-	tree         *HtmlElement
-	hiddenInputs *HtmlElement
+	element      *element.HtmlElement
+	tree         *element.HtmlElement
+	hiddenInputs *element.HtmlElement
 	name         string
 	identifier   string
 	items        []*ItemComponent
@@ -19,14 +24,14 @@ type RootComponent struct {
 // their ids, so it must be unique on the page.
 func Root(name string, items ...*ItemComponent) *RootComponent {
 	view := &RootComponent{
-		element:      Div().Element(),
-		tree:         Ul().Element(),
-		hiddenInputs: Div().Element(),
+		element:      element.Div().Element(),
+		tree:         element.Ul().Element(),
+		hiddenInputs: element.Div().Element(),
 		name:         name,
 		identifier:   identifier(name),
 		items:        items,
 	}
-	recipe.Part(view.element, RootPart)
+	recipe.Part(view.element, ui.RootPart)
 	recipe.Part(view.tree, partTree)
 	recipe.Part(view.hiddenInputs, partHiddenInputs)
 	view.tree.Id(view.identifier)
@@ -84,7 +89,7 @@ func (view *RootComponent) update() {
 			item.row.AddAttributeBool("data-selected")
 		}
 		if (selected || (view.options.Checkboxes && checked[item.value] && len(item.children) == 0)) && !item.disabled {
-			view.hiddenInputs.Children(Input().Type(HiddenInputType).Name(view.name).Value(item.value))
+			view.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(view.name).Value(item.value))
 		}
 		if item.group != nil {
 			open := slices.Contains(view.options.Expanded, item.value)
@@ -115,7 +120,7 @@ func (view *RootComponent) visible(items []*ItemComponent) []*ItemComponent {
 
 // Label names the tree with a heading above it.
 func (view *RootComponent) Label(text string) *RootComponent {
-	label := Div(Text(text)).Element()
+	label := element.Div(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
 	label.Id(view.identifier + "-label")
 	view.tree.Aria("labelledby", view.identifier+"-label")
@@ -191,25 +196,25 @@ func (view *RootComponent) DefaultChecked(values ...string) *RootComponent {
 
 // Variant sets the look of the selected item.
 func (view *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(view.element, KeyVariant, string(variant))
+	recipe.Set(view.element, ui.KeyVariant, string(variant))
 	return view
 }
 
 // Size sets the tree's size.
 func (view *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(view.element, KeySize, string(size))
+	recipe.Set(view.element, ui.KeySize, string(size))
 	return view
 }
 
 // Palette sets the colours of the selected item, the checkboxes and the
 // focus ring.
-func (view *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(view.element, palette)
+func (view *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(view.element, palette)
 	return view
 }
 
 // Element returns the tree view's element.
-func (view *RootComponent) Element() *HtmlElement { return view.element }
+func (view *RootComponent) Element() *element.HtmlElement { return view.element }
 
 // Component returns the tree view for utility styles.
-func (view *RootComponent) Component() *Comp { return &Comp{El: view.element} }
+func (view *RootComponent) Component() *components.Comp { return &components.Comp{El: view.element} }

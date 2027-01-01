@@ -1,22 +1,27 @@
 package wrap
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // recipe is the wrap's default look. Apps can extend it.
-var recipe = NewRecipe("wrap",
-	RecipeBase(
-		RootStyle(Flex(), FlexWrap(), Gap(2)),
-		PartStyle(partItem, Flex(), ItemsStart()),
+var recipe = ui.NewRecipe("wrap",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.FlexWrap(), styles.Gap(2)),
+		ui.PartStyle(partItem, styles.Flex(), styles.ItemsStart()),
 	),
 
-	RecipeVariant(keyAlign, string(AlignStart), RootStyle(ItemsStart())),
-	RecipeVariant(keyAlign, string(AlignCenter), RootStyle(ItemsCenter())),
-	RecipeVariant(keyAlign, string(AlignEnd), RootStyle(ItemsEnd())),
-	RecipeVariant(keyAlign, string(AlignStretch), RootStyle(ItemsStretch())),
-	RecipeVariant(keyAlign, string(AlignBaseline), RootStyle(ItemsBaseline())),
+	ui.RecipeVariant(keyAlign, string(AlignStart), ui.RootStyle(styles.ItemsStart())),
+	ui.RecipeVariant(keyAlign, string(AlignCenter), ui.RootStyle(styles.ItemsCenter())),
+	ui.RecipeVariant(keyAlign, string(AlignEnd), ui.RootStyle(styles.ItemsEnd())),
+	ui.RecipeVariant(keyAlign, string(AlignStretch), ui.RootStyle(styles.ItemsStretch())),
+	ui.RecipeVariant(keyAlign, string(AlignBaseline), ui.RootStyle(styles.ItemsBaseline())),
 
-	RecipeVariant(keyJustify, string(Start), RootStyle(JustifyStart())),
-	RecipeVariant(keyJustify, string(Center), RootStyle(JustifyCenter())),
-	RecipeVariant(keyJustify, string(End), RootStyle(JustifyEnd())),
-	RecipeVariant(keyJustify, string(Between), RootStyle(JustifyBetween())),
-	RecipeVariant(keyJustify, string(Around), RootStyle(JustifyAround())),
-	RecipeVariant(keyJustify, string(Evenly), RootStyle(JustifyEvenly())),
+	ui.RecipeVariant(keyJustify, string(Start), ui.RootStyle(styles.JustifyStart())),
+	ui.RecipeVariant(keyJustify, string(Center), ui.RootStyle(styles.JustifyCenter())),
+	ui.RecipeVariant(keyJustify, string(End), ui.RootStyle(styles.JustifyEnd())),
+	ui.RecipeVariant(keyJustify, string(Between), ui.RootStyle(styles.JustifyBetween())),
+	ui.RecipeVariant(keyJustify, string(Around), ui.RootStyle(styles.JustifyAround())),
+	ui.RecipeVariant(keyJustify, string(Evenly), ui.RootStyle(styles.JustifyEvenly())),
 )

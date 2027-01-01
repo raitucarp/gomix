@@ -1,5 +1,7 @@
 package indicator
 
+import "github.com/raitucarp/gomix/components/ui"
+
 // Placement is the corner or edge an indicator is pinned to. Start and end
 // follow the text direction.
 type Placement string
@@ -17,4 +19,4 @@ const (
 )
 
 // keyPlacement is the variant key of the placement.
-const keyPlacement VariantKey = "placement"
+const keyPlacement ui.VariantKey = "placement"

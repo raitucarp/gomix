@@ -1,36 +1,42 @@
 package radio
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is one radio with its label.
 type RootComponent struct {
-	element *HtmlElement
-	input   *HtmlElement
+	element *element.HtmlElement
+	input   *element.HtmlElement
 }
 
 // Root renders a radio labelled by its children. Put radios in a Group,
 // which names them so that one is selected at a time.
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	element.ChangeTagName("label")
-	recipe.Part(element, partItem)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	theElement.ChangeTagName("label")
+	recipe.Part(theElement, partItem)
 
-	input := Input().Element()
+	input := element.Input().Element()
 	input.AddAttribute("type", "radio")
 	recipe.Part(input, partInput)
-	indicator := GlyphRender(Disc)
+	indicator := glyph.Render(glyph.Disc)
 	recipe.Part(indicator, partIndicator)
-	control := Span(input, indicator).Element()
+	control := element.Span(input, indicator).Element()
 	recipe.Part(control, partControl)
-	element.Children(control)
+	theElement.Children(control)
 
 	if len(children) > 0 {
-		label := Span().Element()
+		label := element.Span().Element()
 		recipe.Part(label, partLabel)
 		for _, child := range children {
 			label.Children(child.Element())
 		}
-		element.Children(label)
+		theElement.Children(label)
 	}
-	return &RootComponent{element: element, input: input}
+	return &RootComponent{element: theElement, input: input}
 }
 
 // Value sets the value submitted while this radio is selected.
@@ -60,4 +66,4 @@ func (radio *RootComponent) Disabled() *RootComponent {
 }
 
 // Element returns the radio's element.
-func (radio *RootComponent) Element() *HtmlElement { return radio.element }
+func (radio *RootComponent) Element() *element.HtmlElement { return radio.element }

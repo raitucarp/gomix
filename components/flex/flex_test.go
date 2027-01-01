@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func toolbar() *RootComponent {
-	return Root(Text("Inbox"), Text("12 unread"))
+	return Root(element.Text("Inbox"), element.Text("12 unread"))
 }
 
 func TestFlexHoldsItsChildren(t *testing.T) {
@@ -56,8 +58,8 @@ func TestGapsAreUtilityStyles(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{".gomix-flex{display:flex", `[data-justify="between"]`, "justify-content:space-between", "flex-wrap:wrap", "display:inline-flex"} {

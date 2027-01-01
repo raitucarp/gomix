@@ -1,14 +1,19 @@
 package tags_input
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a tags input: its tags, its text box and the template
 // for new tags.
 type RootComponent struct {
-	element  *HtmlElement
-	control  *HtmlElement
-	input    *HtmlElement
-	template *HtmlElement
+	element  *element.HtmlElement
+	control  *element.HtmlElement
+	input    *element.HtmlElement
+	template *element.HtmlElement
 	name     string
 	values   []string
 	disabled bool
@@ -18,22 +23,22 @@ type RootComponent struct {
 // Root renders an empty tags input whose delimiter is a comma.
 func Root() *RootComponent {
 	tags := &RootComponent{
-		element: Div().Element(),
-		control: Div().Element(),
-		input:   Input().Type(TextInputType).Element(),
+		element: element.Div().Element(),
+		control: element.Div().Element(),
+		input:   element.Input().Type(element.TextInputType).Element(),
 		options: options{Delimiter: ","},
 	}
-	recipe.Part(tags.element, RootPart)
+	recipe.Part(tags.element, ui.RootPart)
 	recipe.Part(tags.control, partControl)
 	controlBinding.Bind(tags.control)
 	recipe.Part(tags.input, partInput)
 	tags.input.AddAttribute("autocomplete", "off")
 	inputBinding.Bind(tags.input)
 
-	tags.template = Template(item("", "")).Element()
+	tags.template = element.Template(item("", "")).Element()
 	recipe.Part(tags.template, partItemTemplate)
 
-	region := Span().Element()
+	region := element.Span().Element()
 	recipe.Part(region, partLiveRegion)
 	region.AddAttribute("aria-live", "polite")
 	region.Role("status")
@@ -144,10 +149,10 @@ func (tags *RootComponent) Disabled() *RootComponent {
 
 // disable disables the hidden input and the remove button of a tag, so a
 // disabled tags input submits nothing.
-func disable(tag *HtmlElement) {
+func disable(tag *element.HtmlElement) {
 	for part := tag.GetNode().FirstChild; part != nil; part = part.NextSibling {
 		if part.Data == "input" || part.Data == "button" {
-			CreateElementByNode(part).AddAttributeBool("disabled")
+			element.CreateElementByNode(part).AddAttributeBool("disabled")
 		}
 	}
 }
@@ -168,24 +173,24 @@ func (tags *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the look of the control.
 func (tags *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(tags.element, KeyVariant, string(variant))
+	recipe.Set(tags.element, ui.KeyVariant, string(variant))
 	return tags
 }
 
 // Size sets the tags input's size.
 func (tags *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(tags.element, KeySize, string(size))
+	recipe.Set(tags.element, ui.KeySize, string(size))
 	return tags
 }
 
 // Palette sets the colour of the tags and the focus ring.
-func (tags *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(tags.element, palette)
+func (tags *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(tags.element, palette)
 	return tags
 }
 
 // Element returns the tags input's element.
-func (tags *RootComponent) Element() *HtmlElement { return tags.element }
+func (tags *RootComponent) Element() *element.HtmlElement { return tags.element }
 
 // Component returns the tags input for utility styles.
-func (tags *RootComponent) Component() *Comp { return &Comp{El: tags.element} }
+func (tags *RootComponent) Component() *components.Comp { return &components.Comp{El: tags.element} }

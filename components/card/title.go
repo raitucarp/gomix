@@ -1,15 +1,19 @@
 package card
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // TitleComponent is a card's heading.
 type TitleComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Title renders a card's heading, an h3 unless Level says otherwise.
-func Title(children ...IsComponent) *TitleComponent {
-	element := H3().Element()
+func Title(children ...components.IsComponent) *TitleComponent {
+	element := element.H3().Element()
 	recipe.Part(element, partTitle)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -27,4 +31,4 @@ func (title *TitleComponent) Level(level int) *TitleComponent {
 }
 
 // Element returns the title's element.
-func (title *TitleComponent) Element() *HtmlElement { return title.element }
+func (title *TitleComponent) Element() *element.HtmlElement { return title.element }

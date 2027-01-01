@@ -1,6 +1,9 @@
 package textarea
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the autoresize fallback for browsers without CSS
 // field-sizing.
@@ -9,7 +12,7 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("textarea", scripts)
+	behavior.RegisterScripts("textarea", scripts)
 }
 
 // autoresizeAttribute marks a textarea the fallback script resizes.

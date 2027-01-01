@@ -1,26 +1,32 @@
 package hover_card
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"time"
+)
 
 // RootComponent is a hover card: its link and its card.
 type RootComponent struct {
-	element    *HtmlElement
+	element    *element.HtmlElement
 	identifier string
 	trigger    *TriggerComponent
 	content    *ContentComponent
-	interest   InterestOptions
+	interest   behavior.InterestOptions
 }
 
 // Root renders a hover card. identifier is the id of the card and must be
 // unique on the page. parts are the trigger and the content; the card
 // shows below the link.
-func Root(identifier string, parts ...IsComponent) *RootComponent {
+func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 	hoverCard := &RootComponent{
-		element:    Span().Element(),
+		element:    element.Span().Element(),
 		identifier: identifier,
-		interest:   InterestOptions{OpenDelay: 600 * time.Millisecond, CloseDelay: 300 * time.Millisecond, Native: true},
+		interest:   behavior.InterestOptions{OpenDelay: 600 * time.Millisecond, CloseDelay: 300 * time.Millisecond, Native: true},
 	}
-	recipe.Part(hoverCard.element, RootPart)
+	recipe.Part(hoverCard.element, ui.RootPart)
 	for _, part := range parts {
 		switch part := part.(type) {
 		case *TriggerComponent:
@@ -35,25 +41,25 @@ func Root(identifier string, parts ...IsComponent) *RootComponent {
 		hoverCard.trigger.element.Aria("details", identifier)
 		hoverCard.applyInterest()
 	}
-	return hoverCard.Placement(PlacementBottom)
+	return hoverCard.Placement(ui.PlacementBottom)
 }
 
 // applyInterest shows the card on interest in the link, with the current
 // options.
 func (hoverCard *RootComponent) applyInterest() {
 	if hoverCard.trigger != nil {
-		Interest(hoverCard.trigger.element, hoverCard.identifier, hoverCard.interest)
+		behavior.Interest(hoverCard.trigger.element, hoverCard.identifier, hoverCard.interest)
 	}
 }
 
 // Placement sets where the card sits next to the link. It moves to the
 // opposite side when there is no room.
-func (hoverCard *RootComponent) Placement(placement Placement) *RootComponent {
+func (hoverCard *RootComponent) Placement(placement behavior.Placement) *RootComponent {
 	if hoverCard.trigger != nil && hoverCard.content != nil {
 		positioner := hoverCard.content.element
 		positioner.RemoveAttribute("data-style-default")
 		positioner.RemoveAttribute("data-classname")
-		Anchor(hoverCard.trigger.element, positioner, hoverCard.identifier+"-trigger", placement)
+		behavior.Anchor(hoverCard.trigger.element, positioner, hoverCard.identifier+"-trigger", placement)
 	}
 	return hoverCard
 }
@@ -86,18 +92,20 @@ func (hoverCard *RootComponent) Disabled() *RootComponent {
 
 // Size sets how wide the card is.
 func (hoverCard *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(hoverCard.element, KeySize, string(size))
+	recipe.Set(hoverCard.element, ui.KeySize, string(size))
 	return hoverCard
 }
 
 // Palette sets the colours of the link.
-func (hoverCard *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(hoverCard.element, palette)
+func (hoverCard *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(hoverCard.element, palette)
 	return hoverCard
 }
 
 // Element returns the hover card's element.
-func (hoverCard *RootComponent) Element() *HtmlElement { return hoverCard.element }
+func (hoverCard *RootComponent) Element() *element.HtmlElement { return hoverCard.element }
 
 // Component returns the hover card for utility styles.
-func (hoverCard *RootComponent) Component() *Comp { return &Comp{El: hoverCard.element} }
+func (hoverCard *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: hoverCard.element}
+}

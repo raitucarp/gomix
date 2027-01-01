@@ -1,10 +1,15 @@
 package list
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a list of items.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	items   []*ItemComponent
 }
 
@@ -12,8 +17,8 @@ type RootComponent struct {
 // until Marker or Indicator changes them. When every item already has an
 // icon, the list draws no markers and leaves no room for them.
 func Root(items ...*ItemComponent) *RootComponent {
-	element := Ul().Element()
-	recipe.Part(element, RootPart)
+	element := element.Ul().Element()
+	recipe.Part(element, ui.RootPart)
 	decorated := len(items) > 0
 	for _, item := range items {
 		element.Children(item.element)
@@ -56,13 +61,13 @@ func (list *RootComponent) Indicator(indicator Indicator) *RootComponent {
 }
 
 // Palette sets the colour of the markers and indicators.
-func (list *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(list.element, palette)
+func (list *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(list.element, palette)
 	return list
 }
 
 // Element returns the list's element.
-func (list *RootComponent) Element() *HtmlElement { return list.element }
+func (list *RootComponent) Element() *element.HtmlElement { return list.element }
 
 // Component returns the list for utility styles.
-func (list *RootComponent) Component() *Comp { return &Comp{El: list.element} }
+func (list *RootComponent) Component() *components.Comp { return &components.Comp{El: list.element} }

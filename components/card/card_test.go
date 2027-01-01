@@ -4,15 +4,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func plan() *RootComponent {
 	return Root(
-		Header(Title(Text("Team plan")), Description(Text("For up to ten people."))),
-		Body(Text("Shared projects.")),
-		Footer(Text("Upgrade")),
+		Header(Title(element.Text("Team plan")), Description(element.Text("For up to ten people."))),
+		Body(element.Text("Shared projects.")),
+		Footer(element.Text("Upgrade")),
 	)
 }
 
@@ -30,7 +33,7 @@ func TestCardStacksItsPartsInAContentPart(t *testing.T) {
 }
 
 func TestMediaComesBeforeTheContent(t *testing.T) {
-	html := Root(Body(Text("Body")), Media(Text("Picture"))).Element().Render()
+	html := Root(Body(element.Text("Body")), Media(element.Text("Picture"))).Element().Render()
 	media, content := strings.Index(html, `data-part="media"`), strings.Index(html, `data-part="content"`)
 	if media < 0 || content < 0 || media > content {
 		t.Errorf("media is not placed before the content:\n%s", html)
@@ -38,16 +41,16 @@ func TestMediaComesBeforeTheContent(t *testing.T) {
 }
 
 func TestTitleLevel(t *testing.T) {
-	if html := Title(Text("Plan")).Level(2).Element().Render(); !strings.HasPrefix(html, "<h2") {
+	if html := Title(element.Text("Plan")).Level(2).Element().Render(); !strings.HasPrefix(html, "<h2") {
 		t.Errorf("title level 2 renders %s", html)
 	}
-	if html := Title(Text("Plan")).Level(9).Element().Render(); !strings.HasPrefix(html, "<h3") {
+	if html := Title(element.Text("Plan")).Level(9).Element().Render(); !strings.HasPrefix(html, "<h3") {
 		t.Errorf("an invalid level changed the title: %s", html)
 	}
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := plan().Variant(Elevated).Size(SizeLg).Orientation(OrientationHorizontal).Element().Render()
+	long := plan().Variant(Elevated).Size(SizeLg).Orientation(ui.OrientationHorizontal).Element().Render()
 	short := plan().VariantElevated().SizeLarge().OrientationHorizontal().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -60,8 +63,8 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	assertValidRecipe(t, recipe.CSS(ThemeDefault))
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	assertValidRecipe(t, recipe.CSS(theme.Default))
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-card__body", `.gomix-card[data-orientation="horizontal"]`, "box-shadow"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

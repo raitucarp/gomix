@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -44,7 +45,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{"conic-gradient(", "background-size:8px", "::after", "background-color:currentColor", "inset 0 0 0 1px", "border-start-start-radius:50%"} {

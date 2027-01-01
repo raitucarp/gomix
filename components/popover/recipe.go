@@ -1,48 +1,54 @@
 package popover
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // recipe is the popover's default look. Apps can extend it.
 //
 // The positioner is the popover element: transparent, with padding that
 // keeps the panel clear of the trigger. The content part inside it is the
 // panel.
-var recipe = NewRecipe("popover",
-	RecipeBase(
-		RootStyle(Contents()),
-		PartStyle(partTrigger,
-			InlineFlex(), ItemsCenter(), JustifyCenter(), Gap(2), H(10), Px(4),
-			Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk),
-			TextSm(), FontMedium(), CursorPointer(), SelectNone(), WhitespaceNowrap(),
-			Hover(BgColor(TokenSurfaceSoft)),
-			FocusVisible(OutlineColor(TokenPaletteHalo)),
+var recipe = ui.NewRecipe("popover",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Contents()),
+		ui.PartStyle(partTrigger,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.Gap(2), styles.H(10), styles.Px(4),
+			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk),
+			styles.TextSm(), styles.FontMedium(), styles.CursorPointer(), styles.SelectNone(), styles.WhitespaceNowrap(),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceSoft)),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
-		PartStyle(partPositioner,
-			Border(Number(0)), CssP(2), BgTransparent(), TextColor(TokenInk), OverflowVisible(), InsetAuto(),
-			TransitionOpacity(), Duration(150),
-			Starting(Open(Opacity(Number(0)))),
+		ui.PartStyle(partPositioner,
+			styles.Border(value.Number(0)), styles.P(2), styles.BgTransparent(), styles.TextColor(ui.TokenInk), styles.OverflowVisible(), styles.InsetAuto(),
+			styles.TransitionOpacity(), styles.Duration(150),
+			styles.Starting(styles.Open(styles.Opacity(value.Number(0)))),
 		),
-		PartStyle(partContent,
-			Relative(), Flex(), FlexCol(),
-			BgColor(TokenSurfaceCard), Border(), BorderColor(TokenEdge), RoundedLg(), ShadowLg(),
-			TextSm(), TextColor(TokenInk),
+		ui.PartStyle(partContent,
+			styles.Relative(), styles.Flex(), styles.FlexCol(),
+			styles.BgColor(ui.TokenSurfaceCard), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedLg(), styles.ShadowLg(),
+			styles.TextSm(), styles.TextColor(ui.TokenInk),
 		),
-		PartStyle(partArrow, arrowStyle()...),
-		PartStyle(partHeader, Flex(), FlexCol(), Gap(1), Px(4), Pt(4), Pe(10)),
-		PartStyle(partTitle, M(0), TextBase(), FontSemibold(), TextColor(TokenInk)),
-		PartStyle(partDescription, M(0), TextSm(), TextColor(TokenInkSoft)),
-		PartStyle(partBody, Flex(), FlexCol(), Gap(3), CssP(4)),
-		PartStyle(partFooter, Flex(), ItemsCenter(), JustifyEnd(), Gap(2), Px(4), Pb(4)),
-		PartStyle(partCloseTrigger,
-			Absolute(), CssTop(2), End(2), InlineFlex(), ItemsCenter(), JustifyCenter(), W(7), H(7),
-			Border(Number(0)), RoundedMd(), BgTransparent(), TextColor(TokenInkSoft), CursorPointer(),
-			Hover(BgColor(TokenSurfaceSoft), TextColor(TokenInk)),
-			FocusVisible(OutlineColor(TokenPaletteHalo)),
+		ui.PartStyle(partArrow, arrowStyle()...),
+		ui.PartStyle(partHeader, styles.Flex(), styles.FlexCol(), styles.Gap(1), styles.Px(4), styles.Pt(4), styles.Pe(10)),
+		ui.PartStyle(partTitle, styles.M(0), styles.TextBase(), styles.FontSemibold(), styles.TextColor(ui.TokenInk)),
+		ui.PartStyle(partDescription, styles.M(0), styles.TextSm(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partBody, styles.Flex(), styles.FlexCol(), styles.Gap(3), styles.P(4)),
+		ui.PartStyle(partFooter, styles.Flex(), styles.ItemsCenter(), styles.JustifyEnd(), styles.Gap(2), styles.Px(4), styles.Pb(4)),
+		ui.PartStyle(partCloseTrigger,
+			styles.Absolute(), styles.Top(2), styles.End(2), styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.W(7), styles.H(7),
+			styles.Border(value.Number(0)), styles.RoundedMd(), styles.BgTransparent(), styles.TextColor(ui.TokenInkSoft), styles.CursorPointer(),
+			styles.Hover(styles.BgColor(ui.TokenSurfaceSoft), styles.TextColor(ui.TokenInk)),
+			styles.FocusVisible(styles.OutlineColor(ui.TokenPaletteHalo)),
 		),
 	),
 
-	RecipeVariant(KeySize, string(SizeXs), PartStyle(partContent, W(48))),
-	RecipeVariant(KeySize, string(SizeSm), PartStyle(partContent, W(64))),
-	RecipeVariant(KeySize, string(SizeMd), PartStyle(partContent, W(80))),
-	RecipeVariant(KeySize, string(SizeLg), PartStyle(partContent, W(96))),
+	ui.RecipeVariant(ui.KeySize, string(SizeXs), ui.PartStyle(partContent, styles.W(48))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.PartStyle(partContent, styles.W(64))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.PartStyle(partContent, styles.W(80))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.PartStyle(partContent, styles.W(96))),
 
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 )

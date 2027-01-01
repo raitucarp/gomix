@@ -1,6 +1,10 @@
 package field
 
-import "strings"
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
+	"strings"
+)
 
 // wire applies the field's ids and state to its parts and control. It runs
 // after every option, so options can be given in any order.
@@ -23,7 +27,7 @@ func (field *RootComponent) wire() {
 		}
 	}
 
-	states := []*HtmlElement{field.element}
+	states := []*element.HtmlElement{field.element}
 	for index, label := range field.labels {
 		states = append(states, label.element)
 		label.element.AddAttribute("id", partIdentifier(field.identifier, "label", index))
@@ -86,7 +90,7 @@ func (field *RootComponent) wireControl(describedBy string) {
 		case takesReadOnly(node):
 			setAttribute(node, "readonly", "")
 		case isCheckable(node):
-			setAttribute(node, CheckableReadOnlyAttribute, "")
+			setAttribute(node, behavior.CheckableReadOnlyAttribute, "")
 			setAttribute(node, "aria-readonly", "true")
 		default:
 			setAttribute(node, "aria-readonly", "true")
@@ -96,7 +100,7 @@ func (field *RootComponent) wireControl(describedBy string) {
 }
 
 // markState sets or removes a boolean data attribute.
-func markState(element *HtmlElement, key string, on bool) {
+func markState(element *element.HtmlElement, key string, on bool) {
 	if on {
 		element.AddAttributeBool(key)
 	} else {

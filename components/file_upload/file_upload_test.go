@@ -1,7 +1,11 @@
 package file_upload
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/theme"
 
 	"html"
 	"strings"
@@ -63,7 +67,7 @@ func TestOptionsReachTheScript(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Capture(CaptureUser).Palette(PaletteGreen))
+	long := render(Root().Capture(CaptureUser).Palette(ui.PaletteGreen))
 	short := render(Root().CaptureUser().PaletteGreen())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -80,20 +84,20 @@ func TestDisabledAndInvalid(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	var messages []ScriptMessage
+	var messages []behavior.ScriptMessage
 	for _, said := range fileUploadMessages {
 		messages = append(messages, said.message)
 	}
-	if err := CheckMessages(scripts, fileUploadData, messages...); err != nil {
+	if err := behavior.CheckMessages(scripts, fileUploadData, messages...); err != nil {
 		t.Error(err)
 	}
-	if err := CheckScript(scripts, fileUploadData, inputBinding, dropzoneBinding, itemGroupBinding, itemDeleteTriggerBinding, clearTriggerBinding); err != nil {
+	if err := behavior.CheckScript(scripts, fileUploadData, inputBinding, dropzoneBinding, itemGroupBinding, itemDeleteTriggerBinding, clearTriggerBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{"border-width:2px", "border-style:dashed", ".gomix-file-upload__dropzone[data-dragging]", ":where([data-enhanced]) .gomix-file-upload__input"} {
@@ -108,7 +112,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().RenderIn(i18n.English))
 }
 

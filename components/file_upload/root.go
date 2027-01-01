@@ -1,6 +1,9 @@
 package file_upload
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -8,9 +11,9 @@ import (
 
 // RootComponent is a file upload: the native file input and its parts.
 type RootComponent struct {
-	element *HtmlElement
-	input   *HtmlElement
-	labels  []*HtmlElement
+	element *element.HtmlElement
+	input   *element.HtmlElement
+	labels  []*element.HtmlElement
 	id      string
 	options options
 }
@@ -19,19 +22,19 @@ type RootComponent struct {
 // ItemGroup and a ClearTrigger, in any order. Without parts it shows a
 // Dropzone and an ItemGroup. It takes one file until MaximumFiles says
 // otherwise.
-func Root(parts ...IsComponent) *RootComponent {
+func Root(parts ...components.IsComponent) *RootComponent {
 	upload := &RootComponent{
-		element: Div().Element(),
-		input:   Input().Type(FileInputType).Element(),
+		element: element.Div().Element(),
+		input:   element.Input().Type(element.FileInputType).Element(),
 		options: options{MaximumFiles: 1},
 	}
-	recipe.Part(upload.element, RootPart)
+	recipe.Part(upload.element, ui.RootPart)
 	recipe.Part(upload.input, partInput)
 	inputBinding.Bind(upload.input)
 	upload.element.Children(upload.input)
 
 	if len(parts) == 0 {
-		parts = []IsComponent{Dropzone(), ItemGroup()}
+		parts = []components.IsComponent{Dropzone(), ItemGroup()}
 	}
 	for _, part := range parts {
 		switch part := part.(type) {
@@ -45,7 +48,7 @@ func Root(parts ...IsComponent) *RootComponent {
 		upload.element.Children(part.Element())
 	}
 
-	region := Span().Element()
+	region := element.Span().Element()
 	recipe.Part(region, partLiveRegion)
 	region.AddAttribute("aria-live", "polite")
 	region.Role("status")
@@ -168,13 +171,15 @@ func (upload *RootComponent) Invalid() *RootComponent {
 
 // Palette sets the colour of the drop area while files are dragged over
 // it, and of the focus ring.
-func (upload *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(upload.element, palette)
+func (upload *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(upload.element, palette)
 	return upload
 }
 
 // Element returns the file upload's element.
-func (upload *RootComponent) Element() *HtmlElement { return upload.element }
+func (upload *RootComponent) Element() *element.HtmlElement { return upload.element }
 
 // Component returns the file upload for utility styles.
-func (upload *RootComponent) Component() *Comp { return &Comp{El: upload.element} }
+func (upload *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: upload.element}
+}

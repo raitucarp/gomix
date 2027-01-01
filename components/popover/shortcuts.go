@@ -2,100 +2,117 @@
 
 package popover
 
-// PaletteBlue is Palette(PaletteBlue).
-func (component *RootComponent) PaletteBlue() *RootComponent { return component.Palette(PaletteBlue) }
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+)
 
-// PaletteCyan is Palette(PaletteCyan).
-func (component *RootComponent) PaletteCyan() *RootComponent { return component.Palette(PaletteCyan) }
+// PaletteBlue is Palette(ui.PaletteBlue).
+func (component *RootComponent) PaletteBlue() *RootComponent {
+	return component.Palette(ui.PaletteBlue)
+}
 
-// PaletteGray is Palette(PaletteGray).
-func (component *RootComponent) PaletteGray() *RootComponent { return component.Palette(PaletteGray) }
+// PaletteCyan is Palette(ui.PaletteCyan).
+func (component *RootComponent) PaletteCyan() *RootComponent {
+	return component.Palette(ui.PaletteCyan)
+}
 
-// PaletteGreen is Palette(PaletteGreen).
-func (component *RootComponent) PaletteGreen() *RootComponent { return component.Palette(PaletteGreen) }
+// PaletteGray is Palette(ui.PaletteGray).
+func (component *RootComponent) PaletteGray() *RootComponent {
+	return component.Palette(ui.PaletteGray)
+}
 
-// PaletteOrange is Palette(PaletteOrange).
+// PaletteGreen is Palette(ui.PaletteGreen).
+func (component *RootComponent) PaletteGreen() *RootComponent {
+	return component.Palette(ui.PaletteGreen)
+}
+
+// PaletteOrange is Palette(ui.PaletteOrange).
 func (component *RootComponent) PaletteOrange() *RootComponent {
-	return component.Palette(PaletteOrange)
+	return component.Palette(ui.PaletteOrange)
 }
 
-// PalettePink is Palette(PalettePink).
-func (component *RootComponent) PalettePink() *RootComponent { return component.Palette(PalettePink) }
+// PalettePink is Palette(ui.PalettePink).
+func (component *RootComponent) PalettePink() *RootComponent {
+	return component.Palette(ui.PalettePink)
+}
 
-// PalettePurple is Palette(PalettePurple).
+// PalettePurple is Palette(ui.PalettePurple).
 func (component *RootComponent) PalettePurple() *RootComponent {
-	return component.Palette(PalettePurple)
+	return component.Palette(ui.PalettePurple)
 }
 
-// PaletteRed is Palette(PaletteRed).
-func (component *RootComponent) PaletteRed() *RootComponent { return component.Palette(PaletteRed) }
+// PaletteRed is Palette(ui.PaletteRed).
+func (component *RootComponent) PaletteRed() *RootComponent { return component.Palette(ui.PaletteRed) }
 
-// PaletteTeal is Palette(PaletteTeal).
-func (component *RootComponent) PaletteTeal() *RootComponent { return component.Palette(PaletteTeal) }
+// PaletteTeal is Palette(ui.PaletteTeal).
+func (component *RootComponent) PaletteTeal() *RootComponent {
+	return component.Palette(ui.PaletteTeal)
+}
 
-// PaletteYellow is Palette(PaletteYellow).
+// PaletteYellow is Palette(ui.PaletteYellow).
 func (component *RootComponent) PaletteYellow() *RootComponent {
-	return component.Palette(PaletteYellow)
+	return component.Palette(ui.PaletteYellow)
 }
 
-// PlacementBottom is Placement(PlacementBottom).
+// PlacementBottom is Placement(behavior.Bottom).
 func (component *RootComponent) PlacementBottom() *RootComponent {
-	return component.Placement(PlacementBottom)
+	return component.Placement(behavior.Bottom)
 }
 
-// PlacementBottomEnd is Placement(PlacementBottomEnd).
+// PlacementBottomEnd is Placement(behavior.BottomEnd).
 func (component *RootComponent) PlacementBottomEnd() *RootComponent {
-	return component.Placement(PlacementBottomEnd)
+	return component.Placement(behavior.BottomEnd)
 }
 
-// PlacementBottomStart is Placement(PlacementBottomStart).
+// PlacementBottomStart is Placement(behavior.BottomStart).
 func (component *RootComponent) PlacementBottomStart() *RootComponent {
-	return component.Placement(PlacementBottomStart)
+	return component.Placement(behavior.BottomStart)
 }
 
-// PlacementLeft is Placement(PlacementLeft).
+// PlacementLeft is Placement(behavior.Left).
 func (component *RootComponent) PlacementLeft() *RootComponent {
-	return component.Placement(PlacementLeft)
+	return component.Placement(behavior.Left)
 }
 
-// PlacementLeftEnd is Placement(PlacementLeftEnd).
+// PlacementLeftEnd is Placement(behavior.LeftEnd).
 func (component *RootComponent) PlacementLeftEnd() *RootComponent {
-	return component.Placement(PlacementLeftEnd)
+	return component.Placement(behavior.LeftEnd)
 }
 
-// PlacementLeftStart is Placement(PlacementLeftStart).
+// PlacementLeftStart is Placement(behavior.LeftStart).
 func (component *RootComponent) PlacementLeftStart() *RootComponent {
-	return component.Placement(PlacementLeftStart)
+	return component.Placement(behavior.LeftStart)
 }
 
-// PlacementRight is Placement(PlacementRight).
+// PlacementRight is Placement(behavior.Right).
 func (component *RootComponent) PlacementRight() *RootComponent {
-	return component.Placement(PlacementRight)
+	return component.Placement(behavior.Right)
 }
 
-// PlacementRightEnd is Placement(PlacementRightEnd).
+// PlacementRightEnd is Placement(behavior.RightEnd).
 func (component *RootComponent) PlacementRightEnd() *RootComponent {
-	return component.Placement(PlacementRightEnd)
+	return component.Placement(behavior.RightEnd)
 }
 
-// PlacementRightStart is Placement(PlacementRightStart).
+// PlacementRightStart is Placement(behavior.RightStart).
 func (component *RootComponent) PlacementRightStart() *RootComponent {
-	return component.Placement(PlacementRightStart)
+	return component.Placement(behavior.RightStart)
 }
 
-// PlacementTop is Placement(PlacementTop).
+// PlacementTop is Placement(behavior.Top).
 func (component *RootComponent) PlacementTop() *RootComponent {
-	return component.Placement(PlacementTop)
+	return component.Placement(behavior.Top)
 }
 
-// PlacementTopEnd is Placement(PlacementTopEnd).
+// PlacementTopEnd is Placement(behavior.TopEnd).
 func (component *RootComponent) PlacementTopEnd() *RootComponent {
-	return component.Placement(PlacementTopEnd)
+	return component.Placement(behavior.TopEnd)
 }
 
-// PlacementTopStart is Placement(PlacementTopStart).
+// PlacementTopStart is Placement(behavior.TopStart).
 func (component *RootComponent) PlacementTopStart() *RootComponent {
-	return component.Placement(PlacementTopStart)
+	return component.Placement(behavior.TopStart)
 }
 
 // SizeXs is Size(SizeXs).

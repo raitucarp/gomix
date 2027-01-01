@@ -1,6 +1,9 @@
 package menu
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the menu behaviour, gomixMenu.
 //
@@ -8,7 +11,7 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("menu", scripts)
+	behavior.RegisterScripts("menu", scripts)
 }
 
 // menuData names the menu behaviour, defined in scripts/gomixMenu.js. It

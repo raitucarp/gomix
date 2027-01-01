@@ -5,6 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -64,7 +68,7 @@ func TestDisabledTagsSubmitNothing(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(PaletteTeal))
+	long := render(Root().Variant(Subtle).Size(SizeLg).Palette(ui.PaletteTeal))
 	short := render(Root().VariantSubtle().SizeLarge().PaletteTeal())
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -77,20 +81,20 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptDefinesEveryBinding(t *testing.T) {
-	var messages []ScriptMessage
+	var messages []behavior.ScriptMessage
 	for _, said := range tagsInputMessages {
 		messages = append(messages, said.message)
 	}
-	if err := CheckMessages(scripts, tagsInputData, messages...); err != nil {
+	if err := behavior.CheckMessages(scripts, tagsInputData, messages...); err != nil {
 		t.Error(err)
 	}
-	if err := CheckScript(scripts, tagsInputData, controlBinding, inputBinding, deleteTriggerBinding); err != nil {
+	if err := behavior.CheckScript(scripts, tagsInputData, controlBinding, inputBinding, deleteTriggerBinding); err != nil {
 		t.Fatal(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	assertValidCSS(t, rules)
 	all := strings.Join(rules, "\n")
 	for _, want := range []string{`.gomix-tags-input__control[data-variant="outline"]):is(.gomix-tags-input[data-invalid] > :focus-within)`, ".gomix-tags-input__item[data-highlighted]", ".gomix-tags-input__item-delete-trigger:is([hidden])"} {
@@ -105,7 +109,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 
 // render renders a component with its attributes unescaped, so JSON options
 // read as written.
-func render(component IsComponent) string {
+func render(component components.IsComponent) string {
 	return html.UnescapeString(component.Element().Render())
 }
 

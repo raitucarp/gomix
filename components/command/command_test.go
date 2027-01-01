@@ -4,6 +4,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -49,7 +53,7 @@ func TestModalPutsThePaletteInADialog(t *testing.T) {
 			t.Errorf("modal lacks %s:\n%s", want, html)
 		}
 	}
-	trigger := ModalTrigger(modal, Text("Search")).Element().Render()
+	trigger := ModalTrigger(modal, element.Text("Search")).Element().Render()
 	for _, want := range []string{`commandfor="gomix-command-actions"`, `command="show-modal"`, `aria-haspopup="dialog"`, ">Search</button>"} {
 		if !strings.Contains(trigger, want) {
 			t.Errorf("trigger lacks %s:\n%s", want, trigger)
@@ -67,7 +71,7 @@ func TestOptionsReachTheBehaviour(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := actions().Variant(Elevated).Size(SizeLg).Palette(PaletteBlue).Filter(FilterContains).Element().Render()
+	long := actions().Variant(Elevated).Size(SizeLg).Palette(ui.PaletteBlue).Filter(FilterContains).Element().Render()
 	short := actions().VariantElevated().SizeLarge().PaletteBlue().FilterContains().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -80,16 +84,16 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestScriptsDefineTheBehavioursAndTheirBindings(t *testing.T) {
-	if err := CheckScript(scripts, commandData, rootBinding, inputBinding, optionBinding, emptyBinding); err != nil {
+	if err := behavior.CheckScript(scripts, commandData, rootBinding, inputBinding, optionBinding, emptyBinding); err != nil {
 		t.Error(err)
 	}
-	if err := CheckScript(scripts, dialogData, dialogBinding); err != nil {
+	if err := behavior.CheckScript(scripts, dialogData, dialogBinding); err != nil {
 		t.Error(err)
 	}
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	for _, rule := range recipe.CSS(theme.Default) {
 		if strings.Contains(rule, ":;") || strings.Contains(rule, ":}") {
 			t.Errorf("empty declaration in %q", rule)
 		}
@@ -104,7 +108,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 			}
 		}
 	}
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{".gomix-command__item", "[hidden]", `::backdrop`} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

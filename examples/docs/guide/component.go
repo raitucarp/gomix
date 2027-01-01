@@ -20,16 +20,16 @@ func ownComponent() IsComponent {
 		Subheading("The shape of a component package"),
 		Paragraph("gomix's own components each live in a package of their own, and the accordion is a good one to read. One purpose per file:"),
 		DataTable([]string{"File", "What it holds"},
-			[]string{"doc.go", "The package comment, with a usage example, and the two go:generate lines."},
+			[]string{"doc.go", "The package comment, with a usage example, and the go:generate line of gomix shortcuts."},
 			[]string{"variant.go, size.go", "The option types: named string types and their values."},
 			[]string{"parts.go", "The names of the component's parts."},
 			[]string{"recipe.go", "The recipe: every style the component has."},
 			[]string{"root.go, item.go, ...", "One constructor per part, with its options."},
 			[]string{"shortcuts.go", "Written by gomix shortcuts."},
-			[]string{"alias.go", "Written by gomix alias, so the package is written without qualifiers."},
 			[]string{"accordion_test.go", "Markup, behaviour and CSS tests."},
 		),
 		Paragraph("In a package of its own, the constructor is called Root, so aliasing flattens it: accordion.Root is Accordion in an app, accordion.Item is AccordionItem. The callout here lives in this site's guide package instead, so its names carry Callout themselves."),
+		Paragraph("A component package names what it uses with its package, as in element.Div, styles.P and ui.PaletteBlue, and has no alias.go: aliases belong to an app's packages, and in a library they would join its exported API."),
 
 		Subheading("Option types"),
 		Paragraph("Every option takes a named type, never a bare string, so only its values compile and gomix shortcuts can find them. Sizes use the short names of the rest of gomix and add long names, which get shortcuts too."),
@@ -56,7 +56,7 @@ func ownComponent() IsComponent {
 		Example("Palettes", calloutPalettes),
 
 		Subheading("Shortcuts"),
-		Paragraph("In a package of its own, the component adds the shortcuts line to doc.go after the alias line, and VariantSolid(), SizeLarge() and PaletteGreen() are generated from the options and types above. Here the options are written plainly, because the guide package holds many unrelated pages and their types; generating shortcuts for all of them would add methods no page needs."),
+		Paragraph("In a package of its own, the component adds the shortcuts line to doc.go, and VariantSolid(), SizeLarge() and PaletteGreen() are generated from the options and types above. Here the options are written plainly, because the guide package holds many unrelated pages and their types; generating shortcuts for all of them would add methods no page needs."),
 		CodeListing(aliasesShortcutsLineSnippet),
 		ExternalLink("How gomix shortcuts finds options", "/guides/aliases-and-shortcuts"),
 

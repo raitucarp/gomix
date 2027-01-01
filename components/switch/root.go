@@ -1,37 +1,44 @@
 package switchcontrol
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a switch with its label.
 type RootComponent struct {
-	element *HtmlElement
-	input   *HtmlElement
+	element *element.HtmlElement
+	input   *element.HtmlElement
 }
 
 // Root renders a switch labelled by its children. Without children, give
 // it a label with a Field.
-func Root(children ...IsComponent) *RootComponent {
-	element := Div().Element()
-	element.ChangeTagName("label")
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	theElement := element.Div().Element()
+	theElement.ChangeTagName("label")
+	recipe.Part(theElement, ui.RootPart)
 
-	input := Input().Element()
+	input := element.Input().Element()
 	input.AddAttribute("type", "checkbox")
 	input.Role("switch")
 	recipe.Part(input, partInput)
-	thumb := Span().Element()
+	thumb := element.Span().Element()
 	recipe.Part(thumb, partThumb)
-	control := Span(input, thumb).Element()
+	control := element.Span(input, thumb).Element()
 	recipe.Part(control, partControl)
-	element.Children(control)
+	theElement.Children(control)
 
 	if len(children) > 0 {
-		label := Span().Element()
+		label := element.Span().Element()
 		recipe.Part(label, partLabel)
 		for _, child := range children {
 			label.Children(child.Element())
 		}
-		element.Children(label)
+		theElement.Children(label)
 	}
-	return &RootComponent{element: element, input: input}
+	return &RootComponent{element: theElement, input: input}
 }
 
 // Name sets the name the value is submitted under while the switch is on.
@@ -75,7 +82,7 @@ func (control *RootComponent) Disabled() *RootComponent {
 
 // ReadOnly keeps the switch in its state while still submitting it.
 func (control *RootComponent) ReadOnly() *RootComponent {
-	CheckableReadOnly(control.input)
+	behavior.CheckableReadOnly(control.input)
 	control.element.AddAttributeBool("data-readonly")
 	return control
 }
@@ -90,24 +97,26 @@ func (control *RootComponent) Invalid() *RootComponent {
 
 // Variant sets the switch's look.
 func (control *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(control.element, KeyVariant, string(variant))
+	recipe.Set(control.element, ui.KeyVariant, string(variant))
 	return control
 }
 
 // Size sets the size of the track, thumb and label.
 func (control *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(control.element, KeySize, string(size))
+	recipe.Set(control.element, ui.KeySize, string(size))
 	return control
 }
 
 // Palette sets the colour of the track while on, and of the focus ring.
-func (control *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(control.element, palette)
+func (control *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(control.element, palette)
 	return control
 }
 
 // Element returns the switch's element.
-func (control *RootComponent) Element() *HtmlElement { return control.element }
+func (control *RootComponent) Element() *element.HtmlElement { return control.element }
 
 // Component returns the switch for utility styles.
-func (control *RootComponent) Component() *Comp { return &Comp{El: control.element} }
+func (control *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: control.element}
+}

@@ -1,12 +1,14 @@
 package center
 
 import (
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"strings"
 	"testing"
 )
 
 func TestAbsoluteCentresInTheAncestor(t *testing.T) {
-	html := Root(Text("Sold out")).AbsoluteBoth().Element().Render()
+	html := Root(element.Text("Sold out")).AbsoluteBoth().Element().Render()
 	for _, want := range []string{`class="gomix-center"`, `data-absolute="both"`, "Sold out"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("absolute center lacks %s:\n%s", want, html)
@@ -35,7 +37,7 @@ func TestAbsoluteShortcutsSetTheSameAttributesAsTheOption(t *testing.T) {
 }
 
 func TestAbsoluteRecipeCSS(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
 	for _, want := range []string{`[data-absolute="both"]`, "position:absolute", "margin-inline:auto", "margin-block:auto", "width:fit-content"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)

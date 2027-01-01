@@ -1,8 +1,15 @@
 package command
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ModalComponent is a dialog element holding a command palette.
 type ModalComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	options dialogOptions
 }
 
@@ -11,13 +18,13 @@ type ModalComponent struct {
 // Escape closes it, and running a command closes it too; closing empties
 // the palette's input.
 func Modal(palette *RootComponent) *ModalComponent {
-	recipe.Set(palette.element, KeyVariant, string(Plain))
+	recipe.Set(palette.element, ui.KeyVariant, string(Plain))
 	palette.input.AddAttributeBool("autofocus")
-	element := Dialog(palette.element).Element()
+	element := element.Dialog(palette.element).Element()
 	recipe.Part(element, partModal)
 	element.Id(palette.identifier)
 	element.AddAttribute("closedby", "any")
-	element.AriaTranslation("label", Messages.CommandPalette())
+	element.AriaTranslation("label", messages.Messages.CommandPalette())
 	dialogBinding.Bind(element)
 	modal := &ModalComponent{element: element}
 	modal.update()
@@ -39,7 +46,7 @@ func (modal *ModalComponent) Hotkey(key string) *ModalComponent {
 }
 
 // Element returns the dialog element.
-func (modal *ModalComponent) Element() *HtmlElement { return modal.element }
+func (modal *ModalComponent) Element() *element.HtmlElement { return modal.element }
 
 // Component returns the dialog for utility styles.
-func (modal *ModalComponent) Component() *Comp { return &Comp{El: modal.element} }
+func (modal *ModalComponent) Component() *components.Comp { return &components.Comp{El: modal.element} }

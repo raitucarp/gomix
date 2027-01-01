@@ -82,8 +82,9 @@ func main() {
 	if line := goProblemMatcher.FindString(log.String()); line != "" {
 		t.Errorf("CI would report this summary as an error in a Go file:\n%s", line)
 	}
-	if res.Aliases < 1000 {
-		t.Errorf("only %d aliases generated", res.Aliases)
+	// main.go names 23 parts of gomix, from App to WScreen.
+	if res.Aliases != 23 {
+		t.Errorf("%d aliases generated, want the 23 main.go uses", res.Aliases)
 	}
 	for _, s := range res.Skipped {
 		t.Errorf("skipped %s", s)
@@ -94,6 +95,17 @@ func main() {
 	}
 	if strings.Contains(src, "\tHome ") {
 		t.Errorf("alias generated for Home, which main.go declares")
+	}
+	if strings.Contains(src, "\tVStack ") {
+		t.Errorf("alias generated for VStack, which main.go never uses")
+	}
+
+	every, err := Generate(Options{Dir: dir, All: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if every.Aliases < 1000 {
+		t.Errorf("only %d aliases generated with All", every.Aliases)
 	}
 
 	cmd := exec.Command("go", "vet", ".")

@@ -2,52 +2,69 @@
 
 package checkbox_card
 
-// OrientationHorizontal is Orientation(OrientationHorizontal).
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+)
+
+// OrientationHorizontal is Orientation(behavior.Horizontal).
 func (component *GroupComponent) OrientationHorizontal() *GroupComponent {
-	return component.Orientation(OrientationHorizontal)
+	return component.Orientation(behavior.Horizontal)
 }
 
-// OrientationVertical is Orientation(OrientationVertical).
+// OrientationVertical is Orientation(behavior.Vertical).
 func (component *GroupComponent) OrientationVertical() *GroupComponent {
-	return component.Orientation(OrientationVertical)
+	return component.Orientation(behavior.Vertical)
 }
 
-// PaletteBlue is Palette(PaletteBlue).
-func (component *GroupComponent) PaletteBlue() *GroupComponent { return component.Palette(PaletteBlue) }
+// PaletteBlue is Palette(ui.PaletteBlue).
+func (component *GroupComponent) PaletteBlue() *GroupComponent {
+	return component.Palette(ui.PaletteBlue)
+}
 
-// PaletteCyan is Palette(PaletteCyan).
-func (component *GroupComponent) PaletteCyan() *GroupComponent { return component.Palette(PaletteCyan) }
+// PaletteCyan is Palette(ui.PaletteCyan).
+func (component *GroupComponent) PaletteCyan() *GroupComponent {
+	return component.Palette(ui.PaletteCyan)
+}
 
-// PaletteGray is Palette(PaletteGray).
-func (component *GroupComponent) PaletteGray() *GroupComponent { return component.Palette(PaletteGray) }
+// PaletteGray is Palette(ui.PaletteGray).
+func (component *GroupComponent) PaletteGray() *GroupComponent {
+	return component.Palette(ui.PaletteGray)
+}
 
-// PaletteGreen is Palette(PaletteGreen).
+// PaletteGreen is Palette(ui.PaletteGreen).
 func (component *GroupComponent) PaletteGreen() *GroupComponent {
-	return component.Palette(PaletteGreen)
+	return component.Palette(ui.PaletteGreen)
 }
 
-// PaletteOrange is Palette(PaletteOrange).
+// PaletteOrange is Palette(ui.PaletteOrange).
 func (component *GroupComponent) PaletteOrange() *GroupComponent {
-	return component.Palette(PaletteOrange)
+	return component.Palette(ui.PaletteOrange)
 }
 
-// PalettePink is Palette(PalettePink).
-func (component *GroupComponent) PalettePink() *GroupComponent { return component.Palette(PalettePink) }
+// PalettePink is Palette(ui.PalettePink).
+func (component *GroupComponent) PalettePink() *GroupComponent {
+	return component.Palette(ui.PalettePink)
+}
 
-// PalettePurple is Palette(PalettePurple).
+// PalettePurple is Palette(ui.PalettePurple).
 func (component *GroupComponent) PalettePurple() *GroupComponent {
-	return component.Palette(PalettePurple)
+	return component.Palette(ui.PalettePurple)
 }
 
-// PaletteRed is Palette(PaletteRed).
-func (component *GroupComponent) PaletteRed() *GroupComponent { return component.Palette(PaletteRed) }
+// PaletteRed is Palette(ui.PaletteRed).
+func (component *GroupComponent) PaletteRed() *GroupComponent {
+	return component.Palette(ui.PaletteRed)
+}
 
-// PaletteTeal is Palette(PaletteTeal).
-func (component *GroupComponent) PaletteTeal() *GroupComponent { return component.Palette(PaletteTeal) }
+// PaletteTeal is Palette(ui.PaletteTeal).
+func (component *GroupComponent) PaletteTeal() *GroupComponent {
+	return component.Palette(ui.PaletteTeal)
+}
 
-// PaletteYellow is Palette(PaletteYellow).
+// PaletteYellow is Palette(ui.PaletteYellow).
 func (component *GroupComponent) PaletteYellow() *GroupComponent {
-	return component.Palette(PaletteYellow)
+	return component.Palette(ui.PaletteYellow)
 }
 
 // SizeSm is Size(SizeSm).
@@ -80,40 +97,52 @@ func (component *GroupComponent) VariantSubtle() *GroupComponent { return compon
 // VariantSolid is Variant(Solid).
 func (component *GroupComponent) VariantSolid() *GroupComponent { return component.Variant(Solid) }
 
-// PaletteBlue is Palette(PaletteBlue).
-func (component *RootComponent) PaletteBlue() *RootComponent { return component.Palette(PaletteBlue) }
+// PaletteBlue is Palette(ui.PaletteBlue).
+func (component *RootComponent) PaletteBlue() *RootComponent {
+	return component.Palette(ui.PaletteBlue)
+}
 
-// PaletteCyan is Palette(PaletteCyan).
-func (component *RootComponent) PaletteCyan() *RootComponent { return component.Palette(PaletteCyan) }
+// PaletteCyan is Palette(ui.PaletteCyan).
+func (component *RootComponent) PaletteCyan() *RootComponent {
+	return component.Palette(ui.PaletteCyan)
+}
 
-// PaletteGray is Palette(PaletteGray).
-func (component *RootComponent) PaletteGray() *RootComponent { return component.Palette(PaletteGray) }
+// PaletteGray is Palette(ui.PaletteGray).
+func (component *RootComponent) PaletteGray() *RootComponent {
+	return component.Palette(ui.PaletteGray)
+}
 
-// PaletteGreen is Palette(PaletteGreen).
-func (component *RootComponent) PaletteGreen() *RootComponent { return component.Palette(PaletteGreen) }
+// PaletteGreen is Palette(ui.PaletteGreen).
+func (component *RootComponent) PaletteGreen() *RootComponent {
+	return component.Palette(ui.PaletteGreen)
+}
 
-// PaletteOrange is Palette(PaletteOrange).
+// PaletteOrange is Palette(ui.PaletteOrange).
 func (component *RootComponent) PaletteOrange() *RootComponent {
-	return component.Palette(PaletteOrange)
+	return component.Palette(ui.PaletteOrange)
 }
 
-// PalettePink is Palette(PalettePink).
-func (component *RootComponent) PalettePink() *RootComponent { return component.Palette(PalettePink) }
+// PalettePink is Palette(ui.PalettePink).
+func (component *RootComponent) PalettePink() *RootComponent {
+	return component.Palette(ui.PalettePink)
+}
 
-// PalettePurple is Palette(PalettePurple).
+// PalettePurple is Palette(ui.PalettePurple).
 func (component *RootComponent) PalettePurple() *RootComponent {
-	return component.Palette(PalettePurple)
+	return component.Palette(ui.PalettePurple)
 }
 
-// PaletteRed is Palette(PaletteRed).
-func (component *RootComponent) PaletteRed() *RootComponent { return component.Palette(PaletteRed) }
+// PaletteRed is Palette(ui.PaletteRed).
+func (component *RootComponent) PaletteRed() *RootComponent { return component.Palette(ui.PaletteRed) }
 
-// PaletteTeal is Palette(PaletteTeal).
-func (component *RootComponent) PaletteTeal() *RootComponent { return component.Palette(PaletteTeal) }
+// PaletteTeal is Palette(ui.PaletteTeal).
+func (component *RootComponent) PaletteTeal() *RootComponent {
+	return component.Palette(ui.PaletteTeal)
+}
 
-// PaletteYellow is Palette(PaletteYellow).
+// PaletteYellow is Palette(ui.PaletteYellow).
 func (component *RootComponent) PaletteYellow() *RootComponent {
-	return component.Palette(PaletteYellow)
+	return component.Palette(ui.PaletteYellow)
 }
 
 // SizeSm is Size(SizeSm).

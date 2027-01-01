@@ -1,14 +1,19 @@
 package alert
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // DescriptionComponent is the detail under an alert's title.
 type DescriptionComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Description renders the detail under an alert's title: text, links or
 // actions.
-func Description(children ...IsComponent) *DescriptionComponent {
-	element := Div().Element()
+func Description(children ...components.IsComponent) *DescriptionComponent {
+	element := element.Div().Element()
 	recipe.Part(element, partDescription)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -17,4 +22,4 @@ func Description(children ...IsComponent) *DescriptionComponent {
 }
 
 // Element returns the description's element.
-func (description *DescriptionComponent) Element() *HtmlElement { return description.element }
+func (description *DescriptionComponent) Element() *element.HtmlElement { return description.element }

@@ -5,16 +5,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func contact() *RootComponent {
 	return Root(
-		Legend(Text("Contact details")),
-		HelperText(Text("We reply within a day.")),
-		Content(Text("fields")),
-		ErrorText(Text("Fill in every field.")),
+		Legend(element.Text("Contact details")),
+		HelperText(element.Text("We reply within a day.")),
+		Content(element.Text("fields")),
+		ErrorText(element.Text("Fill in every field.")),
 	)
 }
 
@@ -67,7 +69,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 // and that no declaration is empty or carries a formatting error.
 func recipeCSS(t *testing.T) string {
 	t.Helper()
-	rules := recipe.CSS(ThemeDefault)
+	rules := recipe.CSS(theme.Default)
 	for _, rule := range rules {
 		parser := css.NewParser(parse.NewInputString(rule), false)
 		for {

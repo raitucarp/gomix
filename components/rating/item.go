@@ -1,6 +1,11 @@
 package rating
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // half says which half of a star an item is, when stars are split.
 type half string
@@ -13,9 +18,9 @@ const (
 
 // item renders the radio for one score: a label holding a visually hidden
 // radio button and the star (or half star) it fills.
-func (rating *RootComponent) item(score float64, part half) *HtmlElement {
+func (rating *RootComponent) item(score float64, part half) *element.HtmlElement {
 	value := strconv.FormatFloat(score, 'f', -1, 64)
-	radio := Input().Type(RadioInputType).Element()
+	radio := element.Input().Type(element.RadioInputType).Element()
 	recipe.Part(radio, partInput)
 	radio.AddAttribute("name", rating.groupName())
 	radio.AddAttribute("value", value)
@@ -30,10 +35,10 @@ func (rating *RootComponent) item(score float64, part half) *HtmlElement {
 		radio.AddAttributeBool("required")
 	}
 
-	indicator := GlyphRender(GlyphStar)
+	indicator := glyph.Render(ui.GlyphStar)
 	recipe.Part(indicator, partIndicator)
 
-	label := Label(radio).Element()
+	label := element.Label(radio).Element()
 	label.Children(indicator)
 	recipe.Part(label, partItem)
 	label.AddAttribute("data-value", value)

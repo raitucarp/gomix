@@ -1,6 +1,10 @@
 package segmented_control
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -9,18 +13,18 @@ import (
 // RootComponent is a segmented control: the group of options and the
 // highlight under the chosen one.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 	items   []*ItemComponent
 }
 
 // Root renders a segmented control of items.
 func Root(items ...*ItemComponent) *RootComponent {
-	control := &RootComponent{element: Div().Element(), items: items}
-	recipe.Part(control.element, RootPart)
+	control := &RootComponent{element: element.Div().Element(), items: items}
+	recipe.Part(control.element, ui.RootPart)
 	control.element.Role("radiogroup")
 	segmentedControlData.Attach(control.element, nil)
 
-	indicator := Span().Element()
+	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
 	indicator.AddAttributeBool("hidden")
 	indicator.Aria("hidden", "true")
@@ -32,7 +36,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 		item.input.AddAttribute("name", name)
 		control.element.Children(item.element)
 	}
-	control.Orientation(OrientationHorizontal)
+	control.Orientation(ui.OrientationHorizontal)
 	return control
 }
 
@@ -94,23 +98,25 @@ func (control *RootComponent) Disabled() *RootComponent {
 
 // Orientation lays the items out in a row (OrientationHorizontal, the
 // default) or a column (OrientationVertical).
-func (control *RootComponent) Orientation(orientation Orientation) *RootComponent {
-	if orientation != OrientationVertical {
-		orientation = OrientationHorizontal
+func (control *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
+	if orientation != ui.OrientationVertical {
+		orientation = ui.OrientationHorizontal
 	}
-	recipe.Set(control.element, KeyOrientation, string(orientation))
+	recipe.Set(control.element, ui.KeyOrientation, string(orientation))
 	control.element.Aria("orientation", string(orientation))
 	return control
 }
 
 // Size sets the control's size.
 func (control *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(control.element, KeySize, string(size))
+	recipe.Set(control.element, ui.KeySize, string(size))
 	return control
 }
 
 // Element returns the segmented control's element.
-func (control *RootComponent) Element() *HtmlElement { return control.element }
+func (control *RootComponent) Element() *element.HtmlElement { return control.element }
 
 // Component returns the segmented control for utility styles.
-func (control *RootComponent) Component() *Comp { return &Comp{El: control.element} }
+func (control *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: control.element}
+}

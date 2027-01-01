@@ -1,14 +1,16 @@
 package dateinput
 
+import "github.com/raitucarp/gomix/components/internal/behavior"
+
 // dateInputData is the segmented date input's behaviour, defined in
 // scripts/gomixDateInput.js.
-const dateInputData ScriptData = "gomixDateInput"
+const dateInputData behavior.ScriptData = "gomixDateInput"
 
 // The bind objects gomixDateInput defines for the parts.
 const (
-	rootBinding        ScriptBinding = "root"
-	segmentBinding     ScriptBinding = "segment"
-	hiddenInputBinding ScriptBinding = "hiddenInput"
+	rootBinding        behavior.ScriptBinding = "root"
+	segmentBinding     behavior.ScriptBinding = "segment"
+	hiddenInputBinding behavior.ScriptBinding = "hiddenInput"
 )
 
 // engineOptions is the options object gomixDateInput takes.

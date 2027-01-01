@@ -1,14 +1,19 @@
 package collapsible
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ContentComponent is the section the collapsible shows when open.
 type ContentComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Content renders the collapsible's section. Padding belongs on this part,
 // not on the details-content box that slides, so the slide stays smooth.
-func Content(children ...IsComponent) *ContentComponent {
-	element := Div().Element()
+func Content(children ...components.IsComponent) *ContentComponent {
+	element := element.Div().Element()
 	recipe.Part(element, partContent)
 	for _, child := range children {
 		element.Children(child.Element())
@@ -17,4 +22,4 @@ func Content(children ...IsComponent) *ContentComponent {
 }
 
 // Element returns the content's element.
-func (content *ContentComponent) Element() *HtmlElement { return content.element }
+func (content *ContentComponent) Element() *element.HtmlElement { return content.element }

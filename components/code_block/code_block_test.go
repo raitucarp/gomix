@@ -1,6 +1,8 @@
 package code_block
 
 import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
 	"strings"
 	"testing"
 )
@@ -74,7 +76,7 @@ func TestOptionsInAnyOrderRenderTheSame(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Root(program).Language(LanguageGo).Variant(Outline).Size(SizeLg).Palette(PaletteBlue).Element().Render()
+	long := Root(program).Language(LanguageGo).Variant(Outline).Size(SizeLg).Palette(ui.PaletteBlue).Element().Render()
 	short := Root(program).LanguageGo().VariantOutline().SizeLarge().PaletteBlue().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
@@ -82,7 +84,7 @@ func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
 }
 
 func TestCopyScriptIsRegisteredAndBundled(t *testing.T) {
-	script, err := Script()
+	script, err := behavior.Script()
 	if err != nil {
 		t.Fatalf("Script: %v", err)
 	}

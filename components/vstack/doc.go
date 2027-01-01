@@ -9,5 +9,4 @@ package vstack
 
 //gomix:alias VStack
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph,components/stack -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

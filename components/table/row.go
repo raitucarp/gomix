@@ -1,13 +1,18 @@
 package table
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RowComponent is a row of cells.
 type RowComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Row renders a row of ColumnHeaders and Cells.
-func Row(cells ...IsComponent) *RowComponent {
-	element := Tr().Element()
+func Row(cells ...components.IsComponent) *RowComponent {
+	element := element.Tr().Element()
 	recipe.Part(element, partRow)
 	for _, cell := range cells {
 		element.Children(cell.Element())
@@ -23,4 +28,4 @@ func (row *RowComponent) Selected() *RowComponent {
 }
 
 // Element returns the row's element.
-func (row *RowComponent) Element() *HtmlElement { return row.element }
+func (row *RowComponent) Element() *element.HtmlElement { return row.element }

@@ -7,5 +7,4 @@
 //	StyledText(Text("Run "), Code(Text("go generate")), Text(" after editing."))
 package code
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -scope=element,styles,value,theme,components,components/ui,components/internal/behavior,components/internal/glyph -tidy=false
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts

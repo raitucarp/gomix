@@ -2,14 +2,18 @@
 
 package marquee
 
-// OrientationHorizontal is Orientation(OrientationHorizontal).
+import (
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
+
+// OrientationHorizontal is Orientation(behavior.Horizontal).
 func (component *RootComponent) OrientationHorizontal() *RootComponent {
-	return component.Orientation(OrientationHorizontal)
+	return component.Orientation(behavior.Horizontal)
 }
 
-// OrientationVertical is Orientation(OrientationVertical).
+// OrientationVertical is Orientation(behavior.Vertical).
 func (component *RootComponent) OrientationVertical() *RootComponent {
-	return component.Orientation(OrientationVertical)
+	return component.Orientation(behavior.Vertical)
 }
 
 // SpacingSm is Spacing(SpacingSm).

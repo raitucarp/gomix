@@ -1,10 +1,15 @@
 package inline_edit
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is an inline edit: its preview, its field and its buttons.
 type RootComponent struct {
-	element  *HtmlElement
+	element  *element.HtmlElement
 	preview  *PreviewComponent
 	field    fieldPart
 	triggers []*TriggerComponent
@@ -14,12 +19,12 @@ type RootComponent struct {
 // Root renders an inline edit of parts: a Preview, an Input or a Textarea,
 // and optionally a Control of triggers. A missing Preview or field is
 // added.
-func Root(parts ...IsComponent) *RootComponent {
+func Root(parts ...components.IsComponent) *RootComponent {
 	inlineEdit := &RootComponent{
-		element: Div().Element(),
+		element: element.Div().Element(),
 		options: options{Activation: ActivationFocus, Submit: SubmitBoth},
 	}
-	recipe.Part(inlineEdit.element, RootPart)
+	recipe.Part(inlineEdit.element, ui.RootPart)
 	for _, part := range parts {
 		switch part := part.(type) {
 		case *PreviewComponent:
@@ -53,7 +58,7 @@ func (inlineEdit *RootComponent) attach() {
 // DefaultValue sets the text the inline edit starts with.
 func (inlineEdit *RootComponent) DefaultValue(text string) *RootComponent {
 	inlineEdit.field.setValue(text)
-	inlineEdit.preview.element.Children(Text(text))
+	inlineEdit.preview.element.Children(element.Text(text))
 	return inlineEdit
 }
 
@@ -145,18 +150,20 @@ func (inlineEdit *RootComponent) Invalid() *RootComponent {
 
 // Size sets the inline edit's size.
 func (inlineEdit *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(inlineEdit.element, KeySize, string(size))
+	recipe.Set(inlineEdit.element, ui.KeySize, string(size))
 	return inlineEdit
 }
 
 // Palette sets the colour of the field's focus ring.
-func (inlineEdit *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(inlineEdit.element, palette)
+func (inlineEdit *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(inlineEdit.element, palette)
 	return inlineEdit
 }
 
 // Element returns the inline edit's element.
-func (inlineEdit *RootComponent) Element() *HtmlElement { return inlineEdit.element }
+func (inlineEdit *RootComponent) Element() *element.HtmlElement { return inlineEdit.element }
 
 // Component returns the inline edit for utility styles.
-func (inlineEdit *RootComponent) Component() *Comp { return &Comp{El: inlineEdit.element} }
+func (inlineEdit *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: inlineEdit.element}
+}

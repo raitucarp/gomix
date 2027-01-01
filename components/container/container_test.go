@@ -4,12 +4,14 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
 
 func notes() *RootComponent {
-	return Root(Text("Release notes"))
+	return Root(element.Text("Release notes"))
 }
 
 func TestContainerDefaultsToTheExtraLargeSize(t *testing.T) {
@@ -39,8 +41,8 @@ func TestFluidAndCenterContentSetTheirAttributes(t *testing.T) {
 }
 
 func TestRecipeCSSIsValid(t *testing.T) {
-	all := strings.Join(recipe.CSS(ThemeDefault), "\n")
-	for _, rule := range recipe.CSS(ThemeDefault) {
+	all := strings.Join(recipe.CSS(theme.Default), "\n")
+	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
 	for _, want := range []string{"max-width:90rem", "max-width:none", "margin-inline:auto", "@media"} {

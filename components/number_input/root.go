@@ -1,13 +1,18 @@
 package number_input
 
-import "strconv"
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"strconv"
+)
 
 // RootComponent is a number input: the field and its step buttons.
 type RootComponent struct {
-	element   *HtmlElement
-	input     *HtmlElement
-	increment *HtmlElement
-	decrement *HtmlElement
+	element   *element.HtmlElement
+	input     *element.HtmlElement
+	increment *element.HtmlElement
+	decrement *element.HtmlElement
 	layout    Layout
 	disabled  bool
 	options   options
@@ -16,10 +21,10 @@ type RootComponent struct {
 // Root renders a number input that steps by 1. Name it, as any field, with
 // Name.
 func Root() *RootComponent {
-	number := &RootComponent{element: Div().Element(), layout: Stacked, options: options{Step: 1}}
-	recipe.Part(number.element, RootPart)
+	number := &RootComponent{element: element.Div().Element(), layout: Stacked, options: options{Step: 1}}
+	recipe.Part(number.element, ui.RootPart)
 
-	number.input = Input().Type(NumberInputType).Element()
+	number.input = element.Input().Type(element.NumberInputType).Element()
 	recipe.Part(number.input, partInput)
 	number.input.AddAttribute("step", "1")
 	inputBinding.Bind(number.input)
@@ -48,7 +53,7 @@ func (number *RootComponent) arrange() {
 		number.element.Children(number.decrement, number.input, number.increment)
 		return
 	}
-	control := Div(number.increment, number.decrement).Element()
+	control := element.Div(number.increment, number.decrement).Element()
 	recipe.Part(control, partControl)
 	number.element.Children(number.input, control)
 }
@@ -212,24 +217,26 @@ func (number *RootComponent) Layout(layout Layout) *RootComponent {
 
 // Variant sets the field's look.
 func (number *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(number.element, KeyVariant, string(variant))
+	recipe.Set(number.element, ui.KeyVariant, string(variant))
 	return number
 }
 
 // Size sets the field's size.
 func (number *RootComponent) Size(size Size) *RootComponent {
-	recipe.Set(number.element, KeySize, string(size))
+	recipe.Set(number.element, ui.KeySize, string(size))
 	return number
 }
 
 // Palette sets the colour of the field's focus ring.
-func (number *RootComponent) Palette(palette Palette) *RootComponent {
-	SetPalette(number.element, palette)
+func (number *RootComponent) Palette(palette ui.Palette) *RootComponent {
+	ui.SetPalette(number.element, palette)
 	return number
 }
 
 // Element returns the number input's element.
-func (number *RootComponent) Element() *HtmlElement { return number.element }
+func (number *RootComponent) Element() *element.HtmlElement { return number.element }
 
 // Component returns the number input for utility styles.
-func (number *RootComponent) Component() *Comp { return &Comp{El: number.element} }
+func (number *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: number.element}
+}

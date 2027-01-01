@@ -1,6 +1,9 @@
 package clipboard
 
-import "embed"
+import (
+	"embed"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+)
 
 // scripts holds the triggers' behaviour.
 //
@@ -8,5 +11,5 @@ import "embed"
 var scripts embed.FS
 
 func init() {
-	RegisterScripts("clipboard", scripts)
+	behavior.RegisterScripts("clipboard", scripts)
 }

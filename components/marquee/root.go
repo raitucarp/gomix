@@ -1,21 +1,25 @@
 package marquee
 
 import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 	"strconv"
 	"time"
 )
 
 // RootComponent is a marquee.
 type RootComponent struct {
-	element  *HtmlElement
-	viewport *HtmlElement
-	content  *HtmlElement
+	element  *element.HtmlElement
+	viewport *element.HtmlElement
+	content  *element.HtmlElement
 }
 
 // Root renders a marquee that scrolls its items past in a loop. Each item
 // is wrapped in an Item part unless it already is one.
-func Root(items ...IsComponent) *RootComponent {
-	group := Div().Element()
+func Root(items ...components.IsComponent) *RootComponent {
+	group := element.Div().Element()
 	recipe.Part(group, partGroup)
 	for _, item := range items {
 		if wrapped, isItem := item.(*ItemComponent); isItem {
@@ -24,18 +28,18 @@ func Root(items ...IsComponent) *RootComponent {
 		}
 		group.Children(Item(item).element)
 	}
-	clone := DetachedCopy(group)
+	clone := behavior.DetachedCopy(group)
 	clone.AddAttribute("data-clone", "")
 	clone.AddAttribute("aria-hidden", "true")
 	clone.AddAttributeBool("inert")
 
-	content := Div(group, clone).Element()
+	content := element.Div(group, clone).Element()
 	recipe.Part(content, partContent)
-	viewport := Div(content).Element()
+	viewport := element.Div(content).Element()
 	recipe.Part(viewport, partViewport)
 
-	element := Div(viewport).Element()
-	recipe.Part(element, RootPart)
+	element := element.Div(viewport).Element()
+	recipe.Part(element, ui.RootPart)
 	element.Role("region")
 	element.AddAttribute("aria-roledescription", "marquee")
 	return &RootComponent{element: element, viewport: viewport, content: content}
@@ -51,8 +55,8 @@ func (marquee *RootComponent) Label(text string) *RootComponent {
 // Orientation sets the direction the content moves: across, the default,
 // or up. A vertical marquee is 16rem tall unless utility styles size its
 // viewport.
-func (marquee *RootComponent) Orientation(orientation Orientation) *RootComponent {
-	recipe.Set(marquee.element, KeyOrientation, string(orientation))
+func (marquee *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
+	recipe.Set(marquee.element, ui.KeyOrientation, string(orientation))
 	return marquee
 }
 
@@ -91,11 +95,15 @@ func (marquee *RootComponent) Edges() *RootComponent {
 }
 
 // Element returns the marquee's element.
-func (marquee *RootComponent) Element() *HtmlElement { return marquee.element }
+func (marquee *RootComponent) Element() *element.HtmlElement { return marquee.element }
 
 // Component returns the marquee for utility styles.
-func (marquee *RootComponent) Component() *Comp { return &Comp{El: marquee.element} }
+func (marquee *RootComponent) Component() *components.Comp {
+	return &components.Comp{El: marquee.element}
+}
 
 // Viewport returns the viewport for utility styles, such as the height of
 // a vertical marquee.
-func (marquee *RootComponent) Viewport() *Comp { return &Comp{El: marquee.viewport} }
+func (marquee *RootComponent) Viewport() *components.Comp {
+	return &components.Comp{El: marquee.viewport}
+}
