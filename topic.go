@@ -50,7 +50,7 @@ func (topic *Topic[Message]) Publish(message Message) {
 	link, subject := topic.sharing()
 	if link == nil {
 		defer topic.lock.Unlock()
-		topic.current().deliver(&publishedMessage[Message]{message: message})
+		topic.current().deliver(newPublished(message))
 		return
 	}
 	topic.lock.Unlock()

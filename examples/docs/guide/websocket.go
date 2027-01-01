@@ -42,10 +42,10 @@ func webSockets() IsComponent {
 		CodeListing(webSocketHtmxHandlerSnippet),
 		Bullets(
 			"A component brings its styles, as a fragment does. The first time a socket sends a stylesheet, it goes ahead of the markup, into the page's head, so the same message sent again brings no more.",
-			"A topic renders each component once, however many sockets send it, so a component must not change once it is published.",
+			"A topic renders each component once in each language, however many sockets send it, so a component must not change once it is published.",
 			"htmx sends every field as text, with the headers it sends a request with in Headers. A number needs a string field, or the json option string.",
 			"The extension opens the socket again after CloseTryAgainLater, CloseServiceRestart or CloseInternalError, or when the connection drops.",
-			"Components render in the site's first language.",
+			"A page in another language opens the socket at its address under the language's tag, /id/ws/rooms/42, as its links go, and the socket renders the components it sends in that language. Language says which it is.",
 		),
 
 		Subheading("Functions for hyperscript"),
@@ -81,7 +81,7 @@ func webSockets() IsComponent {
 		CodeListing(webSocketBrokerSnippet),
 		Bullets(
 			"Each key of a Topics has a subject of its own, and a server subscribes to it only while it has sockets there, so it hears only the rooms it has someone in.",
-			"A message crosses the broker as JSON. A component crosses as its markup, rendered once on the server that published it; Subscribe's functions on other servers get no component, since markup cannot be read back into one.",
+			"A message crosses the broker as JSON. A component crosses as its markup, rendered on the server that published it once in each language the site speaks, so every server sends each socket the language of its page; Subscribe's functions on other servers get no component, since markup cannot be read back into one.",
 			"A shared topic's Publish waits for the broker to take the message, and its subscribers, here too, hear it when the broker passes it back.",
 			"MemoryBroker shares topics within one process, so a test can run two apps as two servers.",
 		),

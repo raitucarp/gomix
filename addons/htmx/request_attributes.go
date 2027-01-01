@@ -11,10 +11,17 @@ const (
 	deleteAttribute = "hx-delete"
 )
 
+// The attributes that open a connection to an address in the site.
+const (
+	connectSocketAttribute      = "ws-connect"
+	connectEventStreamAttribute = "sse-connect"
+)
+
 // A page in another language sends its requests to the same addresses in
-// its own language, as its links go.
+// its own language, as its links go, and opens its sockets and event
+// streams there too, so the components they send are in its language.
 func init() {
-	for _, name := range []string{getAttribute, postAttribute, putAttribute, patchAttribute, deleteAttribute} {
+	for _, name := range []string{getAttribute, postAttribute, putAttribute, patchAttribute, deleteAttribute, connectSocketAttribute, connectEventStreamAttribute} {
 		gomix.RegisterAddressAttribute(name)
 	}
 }

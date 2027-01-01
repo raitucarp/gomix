@@ -48,7 +48,8 @@ func AppHandler(params ...AppParam) http.Handler {
 }
 
 // handler is the app's server with every route in place: the API's
-// operations, the pages, fragments and files, and the not-found page for
+// operations, the sockets and streams at their path in every language the
+// site speaks, the pages, fragments and files, and the not-found page for
 // every other request.
 func (app *Application) handler() http.Handler {
 	server := app.server
@@ -58,8 +59,11 @@ func (app *Application) handler() http.Handler {
 	for _, operation := range app.rest.operations {
 		server.Handle(operation.method, operation.path, operation.handler)
 	}
+	languages := app.siteLanguages()
 	for _, live := range app.liveRoutes {
-		server.Handle(MethodGet, live.path, live.handler)
+		for _, language := range languages {
+			server.Handle(MethodGet, LocationPath(languagePath(language, languages, string(live.path))), live.handler)
+		}
 	}
 	app.routeWeb(server)
 	return server

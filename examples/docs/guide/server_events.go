@@ -24,10 +24,18 @@ func serverSentEvents() IsComponent {
 		Paragraph("A handler takes an EventStream, whose types say what it is opened at and what it sends: EventStream[MarketAddress, Price] sends Price, as JSON. Send sends a ServerMessage, the event a page hears when it names none; SendEvent names the event. Join and JoinAs send every message of a topic, the same topics web sockets join. A handler that only joins topics waits for the stream to end, which its Context says."),
 		CodeListing(serverEventsHandlerSnippet),
 		Bullets(
-			"A stream whose messages are components sends each as its markup, with its styles ahead the first time, as a web socket does.",
+			"A stream whose messages are components sends each as its markup, with its styles ahead the first time, as a web socket does, and in the language of the page that opened it: a page in Indonesian opens /id/events/markets/GO.",
 			"A stream that falls too far behind a topic is ended rather than slowing the rest, and the browser opens it again.",
 			"When the handler returns, the stream ends, and the browser opens it again after a while. An error goes to the log, never to the browser.",
 			"A path variable that does not fit its field answers 404 Not Found.",
+		),
+
+		Subheading("Resuming"),
+		Paragraph("When the connection drops, the browser opens the stream again by itself, and what was sent meanwhile is lost unless the events carry ids. SendWithID and SendEventWithID send an event with a ServerEventID, such as a message's number in a chat's history. The browser keeps the last id it read and sends it when it opens the stream again; LastEventID reads it, so the handler sends what came after and the page misses nothing."),
+		CodeListing(serverEventsResumeSnippet),
+		Bullets(
+			"An event sent without an id leaves the browser's last id as it is.",
+			"Line breaks and NUL characters are left out of an id, as the stream cannot carry them.",
 		),
 
 		Subheading("HTML for htmx"),

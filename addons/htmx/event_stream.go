@@ -12,13 +12,15 @@ import (
 // sse-connect. It turns on ExtensionServerSentEvents, whose script
 // ExtensionAddon loads. The browser opens the stream again when it ends;
 // given closeOn, the page closes it instead when the server sends that
-// event: sse-close.
+// event: sse-close. A page in another language opens the stream at the
+// address in its language, as its links go, so the components the stream
+// sends are in the page's language.
 func (builder *htmx) ConnectEventStream(address string, closeOn ...gomix.ServerEvent) *htmx {
 	builder.addExtensions(ExtensionServerSentEvents)
 	if len(closeOn) > 0 {
 		builder.attribute("sse-close", string(closeOn[0]))
 	}
-	return builder.attribute("sse-connect", address)
+	return builder.attribute(connectEventStreamAttribute, address)
 }
 
 // SwapOnServerEvent swaps the data of each of these events into the

@@ -1,0 +1,24 @@
+type Post struct {
+	ID   ServerEventID `json:"id"`
+	Text string        `json:"text"`
+}
+
+func feed(stream *EventStream[FeedAddress, Post]) error {
+	// Empty the first time; after a drop, the last post the browser read.
+	last, _ := stream.LastEventID()
+	ticker := time.NewTicker(time.Second)
+	defer ticker.Stop()
+	for {
+		for _, post := range store.PostsAfter(stream.Address.Feed, last) {
+			if err := stream.SendWithID(post.ID, post); err != nil {
+				return err
+			}
+			last = post.ID
+		}
+		select {
+		case <-stream.Context().Done():
+			return nil
+		case <-ticker.C:
+		}
+	}
+}
