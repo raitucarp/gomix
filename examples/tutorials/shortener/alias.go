@@ -86,6 +86,10 @@ var (
 	Target                = styles.Target
 )
 
+func Created[Answer any](p0 Answer) *gomix.Response[Answer] {
+	return gomix.Created[Answer](p0)
+}
+
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
 }

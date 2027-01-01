@@ -1,0 +1,8 @@
+func TestShowsABook(t *testing.T) {
+	app := AppHandler(RestAPI(Get(BookRoute, showBook)))
+	recorder := httptest.NewRecorder()
+	app.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/books/1", nil))
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", recorder.Code, recorder.Body)
+	}
+}

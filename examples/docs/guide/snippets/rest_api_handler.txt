@@ -1,0 +1,11 @@
+func showBook(request Request[BookAddress, Nothing]) (*Response[Book], error) {
+	book, found := shelf.Find(request.Address.ID)
+	if !found {
+		return nil, NotFound("No book has that number.")
+	}
+	return JSON(book), nil
+}
+
+func listBooks(request Request[ShelfAddress, Nothing]) (*Response[[]Book], error) {
+	return JSON(shelf.First(request.Address.Limit)), nil
+}

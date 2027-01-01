@@ -29,6 +29,10 @@ type Application struct {
 	addons   []string
 
 	web *webPage
+	// rest is the app's API; see RestAPI.
+	rest restAPI
+	// server carries the app's requests; see ServeWith.
+	server Server
 
 	enableLogger bool
 }
@@ -75,6 +79,9 @@ func (app *Application) run() {
 	}
 
 	if app.static != "" {
+		if len(app.rest.operations) > 0 {
+			log.Println("The API is not part of a static build: it answers requests as they come.")
+		}
 		app.generateSSG()
 	} else if app.port > 0 {
 		app.serve()
@@ -149,16 +156,6 @@ func Logger() AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return AppScope, func(params ...any) {
 			app.features = append(app.features, "logger")
-		}
-	}
-}
-
-func Rest(apis ...AppParam) AppParam {
-	return func(app *Application) (Scope, func(params ...any)) {
-		return AppScope, func(params ...any) {
-			for _, aa := range apis {
-				aa(app)
-			}
 		}
 	}
 }
@@ -352,12 +349,12 @@ func (app *Application) generateSSG() {
 }
 
 func (app *Application) serve() {
-	r := app.getMuxRouter()
+	handler := app.handler()
 
 	logString := fmt.Sprintf("Server %s listening on %d", app.name, app.port)
 
 	srv := &http.Server{
-		Handler:      r,
+		Handler:      handler,
 		Addr:         fmt.Sprintf("%s:%d", app.host, app.port),
 		WriteTimeout: 15 * time.Second,
 		ReadTimeout:  15 * time.Second,
