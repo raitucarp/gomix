@@ -20,22 +20,22 @@ type subscriber[Message any] struct {
 }
 
 // publishedMessage is a message on its way to a topic's subscribers. The
-// sockets among them encode it once for all of them, so a component is
-// rendered once however many sockets send it.
+// sockets and streams among them encode it once for all of them, so a component is
+// rendered once however many send it.
 type publishedMessage[Message any] struct {
 	message Message
 	once    sync.Once
-	frame   socketFrame
+	encoded encodedMessage
 	err     error
 }
 
-// encode is the message as a socket writes it, encoded the first time it
+// encode is the message as a socket or stream writes it, encoded the first time it
 // is asked for.
-func (published *publishedMessage[Message]) encode(rendering socketRendering) (socketFrame, error) {
+func (published *publishedMessage[Message]) encode(rendering messageRendering) (encodedMessage, error) {
 	published.once.Do(func() {
-		published.frame, published.err = rendering.frame(published.message)
+		published.encoded, published.err = rendering.encode(published.message)
 	})
-	return published.frame, published.err
+	return published.encoded, published.err
 }
 
 // topicFamily holds the topics of a Topics that have subscribers, by key.
