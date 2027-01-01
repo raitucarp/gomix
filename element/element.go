@@ -53,7 +53,7 @@ const (
 )
 
 type globalAttributes interface {
-	AccessKey(character string) *HtmlElement
+	AccessKey(keys ...rune) *HtmlElement
 	Class(classnames ...string) *HtmlElement
 	ContentEditable(editable bool) *HtmlElement
 	Data(name string, value string) *HtmlElement
@@ -157,8 +157,15 @@ func (e *HtmlElement) Render() string {
 	return buffer.String()
 }
 
-func (e *HtmlElement) AccessKey(character string) *HtmlElement {
-	e.AddAttribute("accesskey", character)
+// AccessKey sets the key that, with the browser's modifier keys, moves
+// to or activates the element. Give more keys for the browser to choose
+// the first it can use: AccessKey('s').
+func (e *HtmlElement) AccessKey(keys ...rune) *HtmlElement {
+	written := make([]string, len(keys))
+	for index, key := range keys {
+		written[index] = string(key)
+	}
+	e.AddAttribute("accesskey", strings.Join(written, " "))
 	return e
 }
 
