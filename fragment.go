@@ -30,6 +30,8 @@ type Fragment struct {
 	// addressLanguages are the languages of the pages that name theirs.
 	addressLanguages addressLanguages
 	language         i18n.Language
+	// spoken are the languages FragmentLanguages names.
+	spoken []i18n.Language
 
 	request  *http.Request
 	response http.ResponseWriter

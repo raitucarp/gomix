@@ -1,6 +1,8 @@
 package gomix
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 
@@ -27,10 +29,12 @@ func iconShop() *Application {
 				for _, language := range page.SpokenLanguages() {
 					links = append(links, element.A(element.Text(string(language))).Href(page.AddressIn(language)).HrefLang(element.LanguageCode(language)))
 				}
+				links = append(links, element.A(element.Text("Code")).Href("/code/menu/"))
 				return element.Nav(links...)
 			})),
 			PageAt("/icons/", PageTitle("Icons"), PageLanguages(i18n.English), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("icons")) })),
 			PageAt("/menu/", PageTitle("Menu"), PageLanguages(i18n.Japanese), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("menu")) })),
+			FragmentAt("/code/menu/", FragmentLanguages(i18n.English), FragmentComponent(func(*Fragment) components.IsComponent { return element.Pre(element.Text("menu.go")) })),
 			PageAt("/guides/", PageTitle("Guides"), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("guides")) })),
 		),
 	)
@@ -50,12 +54,26 @@ func TestPageIsServedOnlyInItsLanguages(t *testing.T) {
 	}
 }
 
+// A fragment is served only in the languages it names and the default.
+func TestFragmentIsServedOnlyInItsLanguages(t *testing.T) {
+	router := iconShop().getMuxRouter()
+	for path, want := range map[string]int{"/code/menu/": 200, "/id/code/menu/": 404, "/ja/code/menu/": 404} {
+		request := httptest.NewRequest(http.MethodGet, path, nil)
+		request.Header.Set("HX-Request", "true")
+		response := httptest.NewRecorder()
+		router.ServeHTTP(response, request)
+		if response.Code != want {
+			t.Errorf("%s answered %d, want %d", path, response.Code, want)
+		}
+	}
+}
+
 // A page in another language links to a page it lacks at its default
 // address, and leaves a link that names its language as it is.
 func TestLinksPointAtLanguagesThePageHas(t *testing.T) {
 	router := iconShop().getMuxRouter()
 	indonesian := get(t, router, "/id/").Body.String()
-	for _, want := range []string{`href=/icons/>`, `href=/menu/>`, `href=/id/guides/>`, `href=/ hreflang=en`, `href=/id/ hreflang=id`, `href=/ja/ hreflang=ja`} {
+	for _, want := range []string{`href=/icons/>`, `href=/menu/>`, `href=/id/guides/>`, `href=/code/menu/>`, `href=/ hreflang=en`, `href=/id/ hreflang=id`, `href=/ja/ hreflang=ja`} {
 		if !strings.Contains(indonesian, want) {
 			t.Errorf("want %s in %s", want, indonesian)
 		}

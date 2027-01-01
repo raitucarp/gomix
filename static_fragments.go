@@ -17,7 +17,7 @@ import (
 // answers nothing else.
 func (app *Application) generateFragments(router http.Handler) {
 	for _, fragment := range app.web.fragments {
-		for _, address := range app.everyLanguage(fragment.generatedPaths()) {
+		for _, address := range app.addressesIn(spokenLanguages(fragment.spoken, app.siteLanguages()), fragment.generatedPaths()) {
 			request := httptest.NewRequest(http.MethodGet, address, nil)
 			request.Header.Set("HX-Request", "true")
 			response := httptest.NewRecorder()

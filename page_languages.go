@@ -24,6 +24,21 @@ func PageLanguages(languages ...i18n.Language) AppParam {
 	}
 }
 
+// FragmentLanguages are the languages, of those the site speaks, that a
+// fragment is served in, as for one no translation would change, such as a
+// file's code. The site's default language is always one of them, and
+// pages in other languages load the fragment from its default address.
+// Give it to FragmentAt.
+func FragmentLanguages(languages ...i18n.Language) AppParam {
+	return func(app *Application) (Scope, func(params ...any)) {
+		return FragmentScope, func(params ...any) {
+			if fragment, ok := fragmentOf(params); ok {
+				fragment.spoken = languages
+			}
+		}
+	}
+}
+
 // SpokenLanguages are the languages the page is served in, the site's
 // default first: those it names with PageLanguages that the site speaks,
 // or else every language the site speaks.
@@ -60,21 +75,31 @@ func spokenLanguages(named []i18n.Language, site []i18n.Language) []i18n.Languag
 // point at the page's default address instead of one it does not have.
 type addressLanguages map[string][]i18n.Language
 
-// pageAddressLanguages indexes the pages that name their languages, at
-// their own path and at each path a static build writes for them.
-func pageAddressLanguages(pages []*Page, site []i18n.Language) addressLanguages {
+// siteAddressLanguages indexes the pages and fragments that name their
+// languages, at their own path and at each path a static build writes for
+// them.
+func siteAddressLanguages(pages []*Page, fragments []*Fragment, site []i18n.Language) addressLanguages {
 	index := addressLanguages{}
 	for _, page := range pages {
-		if len(page.spoken) == 0 {
-			continue
-		}
-		spoken := spokenLanguages(page.spoken, site)
-		index[routeKey(string(page.path))] = spoken
-		for _, path := range page.staticGenerationPaths {
-			index[routeKey(path)] = spoken
-		}
+		index.add(page.spoken, site, string(page.path), page.staticGenerationPaths)
+	}
+	for _, fragment := range fragments {
+		index.add(fragment.spoken, site, string(fragment.path), fragment.staticGenerationPaths)
 	}
 	return index
+}
+
+// add records the languages a page or fragment names at its path and at
+// each path a static build writes for it.
+func (index addressLanguages) add(named []i18n.Language, site []i18n.Language, path string, generated []string) {
+	if len(named) == 0 {
+		return
+	}
+	spoken := spokenLanguages(named, site)
+	index[routeKey(path)] = spoken
+	for _, route := range generated {
+		index[routeKey(route)] = spoken
+	}
 }
 
 // speaks reports whether the page at a path is served in the language;
@@ -82,6 +107,15 @@ func pageAddressLanguages(pages []*Page, site []i18n.Language) addressLanguages 
 func (index addressLanguages) speaks(route string, language i18n.Language) bool {
 	spoken, named := index[routeKey(route)]
 	return !named || slices.Contains(spoken, language)
+}
+
+// fragmentOf returns the fragment a fragment parameter is applied to.
+func fragmentOf(params []any) (*Fragment, bool) {
+	if len(params) == 0 {
+		return nil, false
+	}
+	fragment, ok := params[0].(*Fragment)
+	return fragment, ok
 }
 
 // routeKey is a path without its trailing slash, so /icons/ and /icons

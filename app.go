@@ -225,7 +225,7 @@ func (app *Application) resolvePages() (pages []*Page) {
 	for _, p := range pages {
 		app.describeForSearch(p)
 	}
-	app.web.addressLanguages = pageAddressLanguages(pages, app.siteLanguages())
+	app.web.addressLanguages = siteAddressLanguages(pages, app.web.fragments, app.siteLanguages())
 	for _, p := range pages {
 		p.addressLanguages = app.web.addressLanguages
 	}
@@ -271,7 +271,7 @@ func (app *Application) getMuxRouter() *mux.Router {
 		}
 		fragment.languages = languages
 		fragment.addressLanguages = app.web.addressLanguages
-		for _, language := range languages {
+		for _, language := range spokenLanguages(fragment.spoken, languages) {
 			r.HandleFunc(languagePath(language, languages, string(fragment.path)), fragment.handler)
 		}
 	}
