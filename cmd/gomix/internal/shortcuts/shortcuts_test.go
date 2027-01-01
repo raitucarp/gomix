@@ -1,6 +1,8 @@
 package shortcuts
 
 import (
+	"go/token"
+	"go/types"
 	"os"
 	"path/filepath"
 	"strings"
@@ -37,9 +39,18 @@ const (
 	DefaultSize = SizeMd
 )
 
+// ButtonType names its values after itself, so Type gets TypeSubmit.
+type ButtonType string
+
+const (
+	ButtonTypeSubmit ButtonType = "submit"
+	ButtonTypeReset  ButtonType = "reset"
+)
+
 type root struct {
-	variant Variant
-	size    Size
+	variant    Variant
+	size       Size
+	buttonType ButtonType
 }
 
 func New() *root { return &root{} }
@@ -47,6 +58,12 @@ func New() *root { return &root{} }
 func (component *root) Variant(variant Variant) *root { component.variant = variant; return component }
 func (component *root) Size(size Size) *root          { component.size = size; return component }
 func (component *root) Label(text string) *root       { return component }
+func (component *root) Type(kind ButtonType) *root    { component.buttonType = kind; return component }
+
+// Kind has too many values to name, so it has no shortcuts.
+//
+//gomix:noshortcuts
+func (component *root) Kind(kind ButtonType) *root { return component }
 func (component *root) VariantSolid() *root           { return component.Variant(Solid) }
 `)
 	write("shortcuts.go", "package badge\n\nthis file is stale and ignored\n")
@@ -61,7 +78,7 @@ func (component *root) VariantSolid() *root           { return component.Variant
 		names = append(names, shortcut.Name)
 	}
 	got := strings.Join(names, ",")
-	want := "SizeSm,SizeMd,SizeMedium,VariantOutline"
+	want := "SizeSm,SizeMd,SizeMedium,TypeSubmit,TypeReset,VariantOutline"
 	if got != want {
 		t.Errorf("shortcuts = %s, want %s (VariantSolid is declared by hand)", got, want)
 	}
@@ -72,6 +89,9 @@ func (component *root) VariantSolid() *root           { return component.Variant
 	}
 	if !strings.Contains(string(source), "func (component *root) SizeMedium() *root { return component.Size(SizeMedium) }") {
 		t.Errorf("unexpected output:\n%s", source)
+	}
+	if !strings.Contains(string(source), "func (component *root) TypeSubmit() *root { return component.Type(ButtonTypeSubmit) }") {
+		t.Errorf("a value named after its type is not named after the option:\n%s", source)
 	}
 }
 
@@ -115,6 +135,23 @@ func (component *root) As(tag Tag) *root { component.tag = tag; return component
 	}
 	if got, want := strings.Join(names, ","), "AsAside,AsSection,AsLevel1"; got != want {
 		t.Errorf("shortcuts = %s, want %s", got, want)
+	}
+}
+
+func TestValueNameLeavesOutTheWordsOfItsType(t *testing.T) {
+	for constant, want := range map[string]string{
+		"ButtonTypeSubmit":       "Submit",
+		"InputAutoCompleteEmail": "Email",
+		"DateInputType":          "Date",
+		"Level1":                 "Level1",
+		"Solid":                  "Solid",
+		"InputType":              "InputType",
+	} {
+		typeName := map[string]string{"ButtonTypeSubmit": "ButtonType", "InputAutoCompleteEmail": "InputAutoCompleteValue", "DateInputType": "InputType", "Level1": "Level", "Solid": "Variant", "InputType": "InputType"}[constant]
+		parameter := types.NewNamed(types.NewTypeName(token.NoPos, nil, typeName, nil), types.Typ[types.String], nil)
+		if got := valueName(constant, parameter); got != want {
+			t.Errorf("valueName(%s, %s) = %s, want %s", constant, typeName, got, want)
+		}
 	}
 }
 
