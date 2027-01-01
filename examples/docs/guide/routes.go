@@ -51,6 +51,14 @@ func typedRoutes() IsComponent {
 			"A variable with a pattern of its own, such as {file:.+}, keeps the slashes of its value.",
 		),
 
+		Subheading("How paths are matched"),
+		Paragraph("Pages, fragments, files and the API share one server, which matches each request to the most specific path: /posts/new wins over /posts/{slug}, and an operation for GET wins over a page at the same path, which still takes the forms posted to it. A variable matches one segment of the path."),
+		Bullets(
+			"A variable with a pattern of its own, such as {number:[0-9]+}, matches a segment the pattern matches whole; any other segment is not found.",
+			"A last variable {file:.+} takes the rest of the path, slashes and all, so it ends the path.",
+			"A page answers at its path as declared, with a trailing slash or without, and sends a browser that asks for the other form there, as static hosts do.",
+		),
+
 		Subheading("A route that does not fit"),
 		Paragraph("Go cannot check a struct against a string as it compiles, so NewRoute checks it as the program starts: every variable of the path needs a field, every field tagged route a variable, and every exported field a tag. A route declared at package level stops the program with the reason before it serves a page."),
 		CodeListing(routesMismatchSnippet),

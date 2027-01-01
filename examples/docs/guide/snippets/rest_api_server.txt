@@ -1,7 +1,7 @@
 // Server carries an app's requests to what answers them.
 type Server interface {
-	Handle(method Method, pattern LocationPath, handler http.Handler)
-	Otherwise(handler http.Handler) // the pages
+	Handle(method Method, pattern LocationPath, handler http.Handler) // MethodAny for pages
+	Otherwise(handler http.Handler)                                   // the not-found page
 	http.Handler
 }
 
