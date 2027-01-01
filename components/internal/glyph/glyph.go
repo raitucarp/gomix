@@ -8,6 +8,7 @@ import (
 
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/icons"
+	"github.com/raitucarp/gomix/value"
 )
 
 // Name names a glyph.
@@ -46,8 +47,7 @@ func Render(name Name) *element.HtmlElement {
 	}
 
 	el := icon().Element()
-	el.AddAttribute("width", "1em")
-	el.AddAttribute("height", "1em")
+	element.SvgFrom(el).Size(value.Em(1))
 	el.AriaHidden(true)
 	el.AddAttribute("data-glyph", string(name))
 	return el

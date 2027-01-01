@@ -2561,6 +2561,24 @@ func (component *svg) PreserveAspectRatioXMaxYMax() *svg {
 	return component.PreserveAspectRatio(AspectRatioAlignmentXMaxYMax)
 }
 
+// ShapeRenderingAuto is ShapeRendering(ShapeRenderingAuto).
+func (component *svg) ShapeRenderingAuto() *svg { return component.ShapeRendering(ShapeRenderingAuto) }
+
+// ShapeRenderingOptimizeSpeed is ShapeRendering(ShapeRenderingOptimizeSpeed).
+func (component *svg) ShapeRenderingOptimizeSpeed() *svg {
+	return component.ShapeRendering(ShapeRenderingOptimizeSpeed)
+}
+
+// ShapeRenderingCrispEdges is ShapeRendering(ShapeRenderingCrispEdges).
+func (component *svg) ShapeRenderingCrispEdges() *svg {
+	return component.ShapeRendering(ShapeRenderingCrispEdges)
+}
+
+// ShapeRenderingGeometricPrecision is ShapeRendering(ShapeRenderingGeometricPrecision).
+func (component *svg) ShapeRenderingGeometricPrecision() *svg {
+	return component.ShapeRendering(ShapeRenderingGeometricPrecision)
+}
+
 // ShadowRootModeOpen is ShadowRootMode(ShadowRootOpen).
 func (component *template) ShadowRootModeOpen() *template {
 	return component.ShadowRootMode(ShadowRootOpen)
