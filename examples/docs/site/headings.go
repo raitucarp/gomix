@@ -15,6 +15,9 @@ type pageHeading struct {
 	// said in the page's language in the contents too.
 	content []*html.Node
 	level   int
+	// language is the language the heading is written in, when the page
+	// marks it, as it marks English words on a page in another language.
+	language Language
 }
 
 // words is what the heading says, for a link to it.
@@ -23,7 +26,26 @@ func (heading pageHeading) words() *HtmlElement {
 	for _, node := range heading.content {
 		holder.AppendChild(copyNode(node))
 	}
-	return CreateElementByNode(holder)
+	words := CreateElementByNode(holder)
+	if heading.language != "" {
+		words.InLanguage(heading.language)
+	}
+	return words
+}
+
+// languageOf is the language the page marks a node as written in: the
+// lang of the node or of its nearest ancestor up to within, or nothing
+// when none of them says.
+func languageOf(node *html.Node, within *html.Node) Language {
+	for marked := node; marked != nil; marked = marked.Parent {
+		if language := attributeOf(marked, "lang"); language != "" {
+			return Language(language)
+		}
+		if marked == within {
+			break
+		}
+	}
+	return ""
 }
 
 // copyNode is a copy of a node and everything under it.
@@ -67,7 +89,7 @@ func headingsOf(article *HtmlElement) []pageHeading {
 		for child := node.FirstChild; child != nil; child = child.NextSibling {
 			content = append(content, copyNode(child))
 		}
-		found = append(found, pageHeading{id: id, content: content, level: level})
+		found = append(found, pageHeading{id: id, content: content, level: level, language: languageOf(node, article.GetNode())})
 	}
 	return found
 }
