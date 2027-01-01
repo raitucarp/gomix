@@ -13,11 +13,14 @@
 //	FormatDate(launch).DateStyleShort().TimeStyleShort()
 //	FormatDate(comment.Posted).Relative()             // 3 hours ago
 //
-// The server knows the locales declared here, and other tags fall back
-// to their language or to English. Refresh formats the date again in the
-// browser with Intl, which knows every locale, and keeps relative times
-// current as time passes; ReaderLocale formats it in the reader's own
-// language and time zone.
+// Without a Locale, the date is written for the language of the page it
+// is rendered in. The server knows the locales declared here, and other
+// tags fall back to their language or to English; on a page in a language
+// the server does not know, the browser writes the date again in that
+// language with Intl once Alpine starts. Refresh formats the date again
+// in the browser with Intl, which knows every locale, and keeps relative
+// times current as time passes; ReaderLocale formats it in the reader's
+// own language and time zone.
 package formatdate
 
 //gomix:alias FormatDate

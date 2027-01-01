@@ -46,6 +46,16 @@ func (choice refresh) attach(date *RootComponent) {
 	if choice == noRefresh {
 		return
 	}
+	options := date.refreshOptions(choice)
+	if choice == refreshInLocale {
+		options.Locale = date.locale
+	}
+	formatDateData.Attach(date.element, options)
+}
+
+// refreshOptions are what the browser formats the date with, but for the
+// locale: in the date's time zone, unless the reader's own is chosen.
+func (date *RootComponent) refreshOptions(choice refresh) refreshOptions {
 	options := refreshOptions{Relative: date.relative}
 	if date.relative {
 		options.Numeric = date.numeric
@@ -60,14 +70,13 @@ func (choice refresh) attach(date *RootComponent) {
 			options.TimeStyle = date.timeStyle
 		}
 	}
-	if choice == refreshInLocale {
-		options.Locale = date.locale
+	if choice != refreshInReaderLocale {
 		options.TimeZone = date.localMoment().Location().String()
-		if options.TimeZone == "Local" {
+		if options.TimeZone == time.Local.String() {
 			options.TimeZone = ""
 		}
 	}
-	formatDateData.Attach(date.element, options)
+	return options
 }
 
 // Refresh formats the date again in the browser with Intl, which knows
