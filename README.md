@@ -79,9 +79,11 @@ with `StaticGenerationPath(...)`.
 
 ## Aliases
 
-`gomix alias` writes `alias.go`, which re-exports the gomix API into your
-package. It reads the gomix version your module requires, so after upgrading
-gomix, run `go generate` again to pick up new components.
+`gomix alias` writes `alias.go`, which names the parts of the gomix API your
+package uses, so its code needs no package qualifiers. The file holds only
+the names your package refers to: write a new one, run `go generate`, and it
+is added. It reads the gomix version your module requires, so run
+`go generate` again after upgrading gomix too.
 
 ```sh
 go run github.com/raitucarp/gomix/cmd/gomix alias [flags]
@@ -103,7 +105,8 @@ go run github.com/raitucarp/gomix/cmd/gomix alias [flags]
   `LuHouse`). A package sets its prefix with a `//gomix:alias Prefix` line.
 - Names your package declares itself are left out, and the command lists
   them.
-- `-n` prints the file instead of writing it. `-o`, `-pkg` and `-exclude`
+- `-all` aliases every name instead of only the ones you use. `-n` prints the
+  file instead of writing it. `-o`, `-pkg` and `-exclude`
   change the file name, the package name and the packages covered.
 
 ## Theme presets

@@ -14,15 +14,16 @@ func init() {
 func aliases() IsComponent {
 	return Content(
 		Headline("Aliases"),
-		Lead("gomix alias re-exports the gomix API into your package, so all your code reads as one vocabulary."),
+		Lead("gomix alias names the parts of the gomix API your package uses, so all your code reads as one vocabulary."),
 		CodeListing(aliasCommand),
 		Bullets(
+			"The file holds only the names your package uses: write a new one and run go generate, and it is added. Pass -all for every name.",
 			"By default it covers the application, every component, HTML elements, styles and CSS values; add optional packages with -include.",
 			"Components are flattened: the accordion package's Root, Item and Enclosed become Accordion, AccordionItem and AccordionEnclosed.",
 			"When two packages export the same name, the application keeps it first, then components, elements, styles and values; the others get a prefix such as Html or Css.",
 			"Your own module's packages, added with -include, keep their names unprefixed: they are your vocabulary.",
 			"Addons, icon sets and presets carry their prefix: AlpineCore, HtmxAddon, OpenPropsGray5, LuHouse.",
-			"Run go generate again after upgrading gomix to pick up new names.",
+			"Run go generate again after writing a new gomix name and after upgrading gomix.",
 		),
 
 		Subheading("Shortcuts"),
