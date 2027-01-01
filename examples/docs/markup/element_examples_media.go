@@ -43,11 +43,11 @@ func iframeElement() IsComponent {
 }
 
 func objectElement() IsComponent {
-	return Object(Text("The harbour drawing")).Data(harbourDayImage).Type("image/svg+xml").Width(240).Height(135)
+	return Object(Text("The harbour drawing")).Data(harbourDayImage).TypeSVG().Width(240).Height(135)
 }
 
 func paramElement() IsComponent {
-	return Object(Text("The harbour drawing")).Data(harbourDayImage).Type("image/svg+xml").Width(240).Height(135).
+	return Object(Text("The harbour drawing")).Data(harbourDayImage).TypeSVG().Width(240).Height(135).
 		Element().Children(Param().Name("background").Value("transparent"))
 }
 

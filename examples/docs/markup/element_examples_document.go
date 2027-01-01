@@ -13,7 +13,7 @@ func htmlElement() IsComponent {
 
 func headElement() IsComponent {
 	return HtmlHead(
-		Meta().CharSet("utf-8"),
+		Meta().CharSetUTF8(),
 		Meta().Name(MetaNameViewport).Content("width=device-width, initial-scale=1"),
 		Title("Harbour Ferries"),
 		HtmlLink().Rel(RelStylesheet).Href("/styles.css"),
@@ -28,7 +28,7 @@ func titleElement() IsComponent { return Title("Timetable | Harbour Ferries") }
 
 func metaElement() IsComponent {
 	return HtmlHead(
-		Meta().CharSet("utf-8"),
+		Meta().CharSetUTF8(),
 		Meta().Name(MetaNameDescription).Content("Ferry times between Portsmouth and Ryde."),
 		Meta().Name(MetaNameThemeColor).Content("#0e7490"),
 	)
@@ -37,8 +37,8 @@ func metaElement() IsComponent {
 func linkElement() IsComponent {
 	return HtmlHead(
 		HtmlLink().Rel(RelStylesheet).Href("/styles.css"),
-		HtmlLink().Rel(RelPreload).Href("/fonts/inter.woff2").As(AsFont).Type("font/woff2").CrossOrigin(CrossOriginAnonymous),
-		HtmlLink().Rel(RelIcon).Href("/favicon.svg").Type("image/svg+xml"),
+		HtmlLink().Rel(RelPreload).Href("/fonts/inter.woff2").As(AsFont).TypeWOFF2().CrossOrigin(CrossOriginAnonymous),
+		HtmlLink().Rel(RelIcon).Href("/favicon.svg").TypeSVG(),
 	)
 }
 
@@ -48,7 +48,7 @@ func styleElement() IsComponent {
 
 func scriptElement() IsComponent {
 	return HtmlHead(
-		Script().Src("/scripts/timetable.js").Type("module").Defer(),
+		Script().Src("/scripts/timetable.js").TypeModule().Defer(),
 		Script().Src("/scripts/legacy.js").NoModule(),
 	)
 }
