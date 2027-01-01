@@ -1,0 +1,15 @@
+// Plausible: the site's own script, from Plausible's installation page.
+AnalyticsPlausible("https://plausible.io/js/pa-XXXXXXXX.js").
+	Endpoint("/proxy/plausible/event").
+	OutboundLinks().FileDownloads().FormSubmissions()
+
+// Umami: the tracker, hosted or your own, and the site's identifier.
+AnalyticsUmami("https://cloud.umami.is/script.js", "94db1cb1-74f4-4a40-ad6c-962362670409").
+	Domains("example.com").
+	ExcludeSearch()
+
+// Google Analytics 4: the measurement identifier of the data stream.
+GoogleAnalytics("G-XXXXXXXXXX").UrlPassthrough()
+
+// The site's own server, where AnalyticsReceiver reads each hit.
+AnalyticsBeacon("/analytics/hit")

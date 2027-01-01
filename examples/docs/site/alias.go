@@ -387,6 +387,7 @@ var (
 	LuCaseUpper                       = lu.LuCaseUpper
 	LuChartLine                       = lu.LuChartLine
 	LuChartNoAxesGantt                = lu.LuChartNoAxesGantt
+	LuChartPie                        = lu.LuChartPie
 	LuCheck                           = lu.LuCheck
 	LuChefHat                         = lu.LuChefHat
 	LuChevronDown                     = lu.LuChevronDown
