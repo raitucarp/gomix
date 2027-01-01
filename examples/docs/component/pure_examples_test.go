@@ -75,8 +75,13 @@ func TestExamplesUsePureComponents(t *testing.T) {
 	}
 }
 
+// attributeValueBuilders come from the element package but build the
+// values a component's options take, such as an image's sources, not
+// elements.
+var attributeValueBuilders = []string{"Media", "Sources", "Sizes"}
+
 // elementBuilders are the names alias.go gives the element package's
-// builders, Text aside.
+// builders, Text and the attribute value builders aside.
 func elementBuilders(t *testing.T, fileSet *token.FileSet) map[string]bool {
 	alias, err := parser.ParseFile(fileSet, "alias.go", nil, 0)
 	if err != nil {
@@ -109,5 +114,8 @@ func elementBuilders(t *testing.T, fileSet *token.FileSet) map[string]bool {
 		}
 	}
 	delete(names, "Text")
+	for _, value := range attributeValueBuilders {
+		delete(names, value)
+	}
 	return names
 }
