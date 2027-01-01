@@ -16,6 +16,7 @@ require (
 	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/contacts v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/expenses v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
@@ -97,6 +98,8 @@ replace github.com/raitucarp/gomix/examples/tutorials/todo => ../tutorials/todo
 replace github.com/raitucarp/gomix/examples/tutorials/shop => ../tutorials/shop
 
 replace github.com/raitucarp/gomix/examples/tutorials/expenses => ../tutorials/expenses
+
+replace github.com/raitucarp/gomix/examples/tutorials/contacts => ../tutorials/contacts
 
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 

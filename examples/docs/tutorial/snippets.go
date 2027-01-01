@@ -36,4 +36,6 @@ var (
 	shopRunCommands string
 	//go:embed snippets/expenses_run.txt
 	expensesRunCommands string
+	//go:embed snippets/contacts_run.txt
+	contactsRunCommands string
 )

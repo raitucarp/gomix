@@ -37,6 +37,7 @@ func tutorials() IsComponent {
 			tutorialCard("Build a todo list", "/tutorials/todo/", "Add, tick off and delete tasks: a typed route per task, PATCH and DELETE, and small answers."),
 			tutorialCard("Build a shop cart", "/tutorials/shop/", "A basket kept in the browser with the state addon, a total that follows every change, and an order the server prices."),
 			tutorialCard("Build an expense tracker", "/tutorials/expenses/", "Money in cents, a checked form, and a month summed on the server into statistics and charts."),
+			tutorialCard("Build a contacts app", "/tutorials/contacts/", "Search as you type, pages of plain links, a dialog that adds a contact, and toasts."),
 		),
 	)
 }
