@@ -33,11 +33,11 @@ func tutorials() IsComponent {
 		Paragraph("Parts of the page that change without reloading it, with htmx or state."),
 		Gallery(
 			tutorialCard("Build a dashboard", "/tutorials/dashboard/", "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment."),
-			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
 			tutorialCard("Build a todo list", "/tutorials/todo/", "Add, tick off and delete tasks: a typed route per task, PATCH and DELETE, and small answers."),
 			tutorialCard("Build a shop cart", "/tutorials/shop/", "A basket kept in the browser with the state addon, a total that follows every change, and an order the server prices."),
 			tutorialCard("Build an expense tracker", "/tutorials/expenses/", "Money in cents, a checked form, and a month summed on the server into statistics and charts."),
 			tutorialCard("Build a contacts app", "/tutorials/contacts/", "Search as you type, pages of plain links, a dialog that adds a contact, and toasts."),
+			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
 		),
 	)
 }

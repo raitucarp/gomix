@@ -3,7 +3,7 @@ package tutorial
 func init() {
 	Register(DocumentationPage{
 		Section: Tutorials,
-		Order:   5,
+		Order:   25,
 		Slug:    "chat",
 		Title:   "Build a chat",
 		Summary: "A support chat: htmx sends each message, and the answer is written word by word.",
