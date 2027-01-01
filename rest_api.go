@@ -1,0 +1,57 @@
+package gomix
+
+import "net/http"
+
+// restAPI is what RestAPI declares: the operations of the app's API.
+type restAPI struct {
+	operations []operation
+}
+
+// RestAPI declares the app's API, a peer of Web: each operation a method at
+// a route, answered by a typed handler. The API and the pages are served
+// together, on the server ServeWith names.
+//
+//	App(
+//		Web(...),
+//		RestAPI(
+//			Get(BooksRoute, listBooks),
+//			Post(BooksRoute, addBook),
+//			Get(BookRoute, showBook),
+//			Delete(BookRoute, removeBook),
+//		),
+//	)
+//
+// A static build leaves the API out: it answers requests as they come.
+func RestAPI(operations ...AppParam) AppParam {
+	return func(app *Application) (Scope, func(params ...any)) {
+		return AppScope, func(params ...any) {
+			for _, operation := range operations {
+				scope, declare := operation(app)
+				if scope == RestScope {
+					declare()
+				}
+			}
+		}
+	}
+}
+
+// AppHandler builds the app that params declare and answers its requests,
+// pages and API alike, without starting a server: for tests, with
+// net/http/httptest, and for serving the app inside another program.
+func AppHandler(params ...AppParam) http.Handler {
+	return newApplication(params...).handler()
+}
+
+// handler is the app's server with every route in place: the API's
+// operations, then the pages for every other request.
+func (app *Application) handler() http.Handler {
+	server := app.server
+	if server == nil {
+		server = StandardServer()
+	}
+	for _, operation := range app.rest.operations {
+		server.Handle(operation.method, operation.path, operation.handler)
+	}
+	server.Otherwise(app.getMuxRouter())
+	return server
+}

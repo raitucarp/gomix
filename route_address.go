@@ -132,7 +132,7 @@ func (fields addressFields) read(address any, pathValue func(string) string, que
 		if field.inPath {
 			text := pathValue(field.name)
 			if err := parseValue(text, item); err != nil {
-				return fmt.Errorf("%s %q: %w", field.name, text, err)
+				return &addressValueError{name: field.name, text: text, inPath: true, err: err}
 			}
 			continue
 		}
@@ -144,15 +144,33 @@ func (fields addressFields) read(address any, pathValue func(string) string, que
 			items := reflect.MakeSlice(item.Type(), len(texts), len(texts))
 			for index, text := range texts {
 				if err := parseValue(text, items.Index(index)); err != nil {
-					return fmt.Errorf("%s %q: %w", field.name, text, err)
+					return &addressValueError{name: field.name, text: text, err: err}
 				}
 			}
 			item.Set(items)
 			continue
 		}
 		if err := parseValue(texts[0], item); err != nil {
-			return fmt.Errorf("%s %q: %w", field.name, texts[0], err)
+			return &addressValueError{name: field.name, text: texts[0], err: err}
 		}
 	}
 	return nil
+}
+
+// addressValueError is a variable of an address whose text does not fit
+// its field, such as page=two for an int: in the path, the address names
+// nothing; in the query string, it asks for something wrong.
+type addressValueError struct {
+	name   string
+	text   string
+	inPath bool
+	err    error
+}
+
+func (failure *addressValueError) Error() string {
+	return fmt.Sprintf("%s %q: %v", failure.name, failure.text, failure.err)
+}
+
+func (failure *addressValueError) Unwrap() error {
+	return failure.err
 }
