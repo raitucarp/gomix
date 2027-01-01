@@ -215,7 +215,6 @@ var methodExamples = map[string]methodExample{
 	"Form.TargetTop":                         {Source: "HtmlForm(Text(\"Harbour times\")).TargetTop()", Make: func() IsElement { return HtmlForm(Text("Harbour times")).TargetTop() }},
 	"Html.Lang":                              {Source: "Html(Text(\"Harbour times\")).Lang(LangAbkhazian)", Make: func() IsElement { return Html(Text("Harbour times")).Lang(LangAbkhazian) }},
 	"HtmlElement.AccessKey":                  {Source: "Span(Text(\"Harbour times\")).Element().AccessKey(\"s\")", Make: func() IsElement { return Span(Text("Harbour times")).Element().AccessKey("s") }},
-	"HtmlElement.Aria":                       {Source: "Span(Text(\"Harbour times\")).Element().Aria(\"label\", \"Timetable\")", Make: func() IsElement { return Span(Text("Harbour times")).Element().Aria("label", "Timetable") }},
 	"HtmlElement.AriaActiveDescendant":       {Source: "Span(Text(\"Harbour times\")).Element().AriaActiveDescendant(\"value\")", Make: func() IsElement { return Span(Text("Harbour times")).Element().AriaActiveDescendant("value") }},
 	"HtmlElement.AriaAtomic":                 {Source: "Span(Text(\"Harbour times\")).Element().AriaAtomic(true)", Make: func() IsElement { return Span(Text("Harbour times")).Element().AriaAtomic(true) }},
 	"HtmlElement.AriaAutoComplete":           {Source: "Span(Text(\"Harbour times\")).Element().AriaAutoComplete(AriaCompletionInline)", Make: func() IsElement { return Span(Text("Harbour times")).Element().AriaAutoComplete(AriaCompletionInline) }},

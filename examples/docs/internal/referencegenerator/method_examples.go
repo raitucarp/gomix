@@ -47,7 +47,7 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 		if strings.HasSuffix(path, "_test.go") {
 			continue
 		}
-		file, err := parser.ParseFile(fileSet, path, nil, 0)
+		file, err := parser.ParseFile(fileSet, path, nil, parser.ParseComments)
 		if err != nil {
 			return nil, err
 		}
@@ -100,7 +100,7 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 		}
 		made := source.construct(builder)
 		for _, method := range source.methods[receiver] {
-			if sharedBuilderMethods[method.Name.Name] {
+			if sharedBuilderMethods[method.Name.Name] || deprecated(method) {
 				continue
 			}
 			arguments, ok := source.sampleArguments(method)
@@ -118,7 +118,7 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 		}
 	}
 	for _, method := range source.methods["HtmlElement"] {
-		if sharedBuilderMethods[method.Name.Name] {
+		if sharedBuilderMethods[method.Name.Name] || deprecated(method) {
 			continue
 		}
 		if arguments, ok := source.sampleArguments(method); ok {
@@ -127,6 +127,12 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 	}
 	sort.Slice(examples, func(i, j int) bool { return examples[i].key < examples[j].key })
 	return examples, nil
+}
+
+// deprecated reports whether a method's doc comment marks it deprecated,
+// so the reference shows no example of it.
+func deprecated(method *ast.FuncDecl) bool {
+	return method.Doc != nil && strings.Contains(method.Doc.Text(), "Deprecated:")
 }
 
 // optionOf is the method a shortcut calls, such as FormEncType for
