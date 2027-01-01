@@ -23,10 +23,22 @@ var (
 	Content        = site.Content
 	ExternalLink   = site.ExternalLink
 	GettingStarted = site.GettingStarted
-	Headline       = site.Headline
-	Lead           = site.Lead
-	Paragraph      = site.Paragraph
 	Register       = site.Register
-	Subheading     = site.Subheading
 	Order          = styles.Order
 )
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}

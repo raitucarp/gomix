@@ -76,16 +76,12 @@ var (
 	Title                = element.Title
 	CodeFile             = site.CodeFile
 	Content              = site.Content
-	DataTable            = site.DataTable
+	DesignSystemGroup    = site.DesignSystemGroup
 	Example              = site.Example
 	ExternalLink         = site.ExternalLink
-	Headline             = site.Headline
-	Lead                 = site.Lead
-	Paragraph            = site.Paragraph
 	Register             = site.Register
 	RelatedLinks         = site.RelatedLinks
 	Styles               = site.Styles
-	Subheading           = site.Subheading
 	BgColor              = styles.BgColor
 	Border               = styles.Border
 	BorderColor          = styles.BorderColor
@@ -114,6 +110,26 @@ var (
 	ThemeSpacingVar      = theme.SpacingVar
 	Literal              = value.Literal
 )
+
+func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
+	return site.DataTable[Said](p0, p1...)
+}
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}
 
 func CssP[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.P[Step](p0)

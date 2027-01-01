@@ -106,17 +106,12 @@ var (
 	Bullets                                             = site.Bullets
 	CodeListing                                         = site.CodeListing
 	Content                                             = site.Content
-	DataTable                                           = site.DataTable
 	Example                                             = site.Example
 	ExternalLink                                        = site.ExternalLink
 	Gallery                                             = site.Gallery
-	Headline                                            = site.Headline
 	Icons                                               = site.Icons
-	Lead                                                = site.Lead
-	Paragraph                                           = site.Paragraph
 	Register                                            = site.Register
 	RegisterSubpage                                     = site.RegisterSubpage
-	Subheading                                          = site.Subheading
 	AiFillAccountBook                                   = ai.AiFillAccountBook
 	AiFillAlert                                         = ai.AiFillAlert
 	AiFillAlipayCircle                                  = ai.AiFillAlipayCircle
@@ -54077,6 +54072,26 @@ var (
 	TextXs                                              = styles.TextXs
 	TransitionColors                                    = styles.TransitionColors
 )
+
+func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
+	return site.DataTable[Said](p0, p1...)
+}
+
+func Headline[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Headline[Said](p0)
+}
+
+func Lead[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Lead[Said](p0)
+}
+
+func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Paragraph[Said](p0)
+}
+
+func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
+	return site.Subheading[Said](p0)
+}
 
 func Gap[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Gap[Step](p0)
