@@ -6,6 +6,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"golang.org/x/net/html"
 )
 
@@ -105,6 +106,13 @@ func (breadcrumb *RootComponent) MaxItems(count int) *RootComponent {
 // "Breadcrumb" by default.
 func (breadcrumb *RootComponent) Label(label string) *RootComponent {
 	breadcrumb.element.Aria("label", label)
+	return breadcrumb
+}
+
+// LabelTranslation names the navigation landmark for assistive technology, said in the
+// page's language.
+func (breadcrumb *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	breadcrumb.element.AriaTranslation("label", phrase)
 	return breadcrumb
 }
 
