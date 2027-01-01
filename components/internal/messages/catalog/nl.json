@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} is al toegevoegd",
   "GoToSlide": "Naar dia {slide:number}",
   "SlideOf": "{slide:number} van {total:number}",
-  "StepOf": "Stap {step:number} van {total:number}"
+  "StepOf": "Stap {step:number} van {total:number}",
+  "Conversation": "Gesprek",
+  "Message": "Bericht",
+  "SendMessage": "Bericht versturen",
+  "IsTyping": "{name} is aan het typen",
+  "SomeoneIsTyping": "Iemand is aan het typen",
+  "MessageSending": "Verzenden",
+  "MessageSent": "Verzonden",
+  "MessageDelivered": "Afgeleverd",
+  "MessageRead": "Gelezen",
+  "MessageFailed": "Niet verzonden"
 }

@@ -100,5 +100,15 @@
   "AlreadyAdded": "{name} כבר נוסף",
   "GoToSlide": "מעבר לשקופית {slide:number}",
   "SlideOf": "{slide:number} מתוך {total:number}",
-  "StepOf": "שלב {step:number} מתוך {total:number}"
+  "StepOf": "שלב {step:number} מתוך {total:number}",
+  "Conversation": "שיחה",
+  "Message": "הודעה",
+  "SendMessage": "שליחת הודעה",
+  "IsTyping": "{name} מקליד/ה",
+  "SomeoneIsTyping": "מישהו מקליד/ה",
+  "MessageSending": "בשליחה",
+  "MessageSent": "נשלחה",
+  "MessageDelivered": "נמסרה",
+  "MessageRead": "נקראה",
+  "MessageFailed": "לא נשלחה"
 }

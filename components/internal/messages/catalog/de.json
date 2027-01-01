@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} wurde bereits hinzugefügt",
   "GoToSlide": "Zu Folie {slide:number}",
   "SlideOf": "{slide:number} von {total:number}",
-  "StepOf": "Schritt {step:number} von {total:number}"
+  "StepOf": "Schritt {step:number} von {total:number}",
+  "Conversation": "Unterhaltung",
+  "Message": "Nachricht",
+  "SendMessage": "Nachricht senden",
+  "IsTyping": "{name} schreibt",
+  "SomeoneIsTyping": "Jemand schreibt",
+  "MessageSending": "Wird gesendet",
+  "MessageSent": "Gesendet",
+  "MessageDelivered": "Zugestellt",
+  "MessageRead": "Gelesen",
+  "MessageFailed": "Nicht gesendet"
 }

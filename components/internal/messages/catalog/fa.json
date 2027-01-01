@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} قبلاً اضافه شده است",
   "GoToSlide": "رفتن به اسلاید {slide:number}",
   "SlideOf": "{slide:number} از {total:number}",
-  "StepOf": "گام {step:number} از {total:number}"
+  "StepOf": "گام {step:number} از {total:number}",
+  "Conversation": "گفتگو",
+  "Message": "پیام",
+  "SendMessage": "ارسال پیام",
+  "IsTyping": "{name} در حال نوشتن است",
+  "SomeoneIsTyping": "کسی در حال نوشتن است",
+  "MessageSending": "در حال ارسال",
+  "MessageSent": "ارسال شد",
+  "MessageDelivered": "تحویل شد",
+  "MessageRead": "خوانده شد",
+  "MessageFailed": "ارسال نشد"
 }

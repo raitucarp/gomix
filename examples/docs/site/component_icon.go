@@ -115,6 +115,7 @@ var componentIcons = map[string]func() IsComponent{
 	"Tag":       func() IsComponent { return LuTag() },
 	"Avatar":    func() IsComponent { return LuCircleUser() },
 	"Card":      func() IsComponent { return LuCreditCard() },
+	"Chat":      func() IsComponent { return LuMessagesSquare() },
 	"Icon":      func() IsComponent { return LuShapes() },
 	"Image":     func() IsComponent { return LuImage() },
 	"Clipboard": func() IsComponent { return LuClipboard() },

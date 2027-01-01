@@ -12,6 +12,8 @@ var (
 	fragmentRequest string
 	//go:embed snippets/blog_run.txt
 	blogRunCommands string
+	//go:embed snippets/chat_run.txt
+	chatRunCommands string
 	//go:embed snippets/dashboard_run.txt
 	dashboardRunCommands string
 	//go:embed snippets/landing_run.txt

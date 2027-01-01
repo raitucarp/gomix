@@ -100,5 +100,15 @@
   "AlreadyAdded": "{name}: již přidáno",
   "GoToSlide": "Přejít na snímek {slide:number}",
   "SlideOf": "{slide:number} z {total:number}",
-  "StepOf": "Krok {step:number} z {total:number}"
+  "StepOf": "Krok {step:number} z {total:number}",
+  "Conversation": "Konverzace",
+  "Message": "Zpráva",
+  "SendMessage": "Odeslat zprávu",
+  "IsTyping": "{name} píše",
+  "SomeoneIsTyping": "Někdo píše",
+  "MessageSending": "Odesílání",
+  "MessageSent": "Odesláno",
+  "MessageDelivered": "Doručeno",
+  "MessageRead": "Přečteno",
+  "MessageFailed": "Neodesláno"
 }

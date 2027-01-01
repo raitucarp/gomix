@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} har redan lagts till",
   "GoToSlide": "Gå till bild {slide:number}",
   "SlideOf": "{slide:number} av {total:number}",
-  "StepOf": "Steg {step:number} av {total:number}"
+  "StepOf": "Steg {step:number} av {total:number}",
+  "Conversation": "Konversation",
+  "Message": "Meddelande",
+  "SendMessage": "Skicka meddelande",
+  "IsTyping": "{name} skriver",
+  "SomeoneIsTyping": "Någon skriver",
+  "MessageSending": "Skickar",
+  "MessageSent": "Skickat",
+  "MessageDelivered": "Levererat",
+  "MessageRead": "Läst",
+  "MessageFailed": "Inte skickat"
 }

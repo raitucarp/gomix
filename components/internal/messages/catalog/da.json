@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} er allerede tilføjet",
   "GoToSlide": "Gå til dias {slide:number}",
   "SlideOf": "{slide:number} af {total:number}",
-  "StepOf": "Trin {step:number} af {total:number}"
+  "StepOf": "Trin {step:number} af {total:number}",
+  "Conversation": "Samtale",
+  "Message": "Besked",
+  "SendMessage": "Send besked",
+  "IsTyping": "{name} skriver",
+  "SomeoneIsTyping": "Nogen skriver",
+  "MessageSending": "Sender",
+  "MessageSent": "Sendt",
+  "MessageDelivered": "Leveret",
+  "MessageRead": "Læst",
+  "MessageFailed": "Ikke sendt"
 }

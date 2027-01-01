@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name}はすでに追加されています",
   "GoToSlide": "スライド{slide:number}へ移動",
   "SlideOf": "{total:number}枚中{slide:number}枚目",
-  "StepOf": "{total:number}ステップ中{step:number}ステップ目"
+  "StepOf": "{total:number}ステップ中{step:number}ステップ目",
+  "Conversation": "会話",
+  "Message": "メッセージ",
+  "SendMessage": "メッセージを送信",
+  "IsTyping": "{name}さんが入力中",
+  "SomeoneIsTyping": "誰かが入力中",
+  "MessageSending": "送信中",
+  "MessageSent": "送信済み",
+  "MessageDelivered": "配信済み",
+  "MessageRead": "既読",
+  "MessageFailed": "送信できませんでした"
 }

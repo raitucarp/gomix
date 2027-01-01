@@ -20,6 +20,7 @@ func tutorials() IsComponent {
 			tutorialCard("Build a dashboard", "/tutorials/dashboard/", "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment."),
 			tutorialCard("Build a landing page", "/tutorials/landing/", "A hero, a feature grid with icons, pricing and questions, for every screen size."),
 			tutorialCard("Theme an app", "/tutorials/theming/", "The Open Props preset, a palette of your own, a recipe for buttons, and dark mode."),
+			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
 		),
 	)
 }

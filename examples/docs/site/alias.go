@@ -482,6 +482,7 @@ var (
 	LuMessageSquare                   = lu.LuMessageSquare
 	LuMessageSquareQuote              = lu.LuMessageSquareQuote
 	LuMessageSquareText               = lu.LuMessageSquareText
+	LuMessagesSquare                  = lu.LuMessagesSquare
 	LuMinus                           = lu.LuMinus
 	LuMonitor                         = lu.LuMonitor
 	LuMoon                            = lu.LuMoon

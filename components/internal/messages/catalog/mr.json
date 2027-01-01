@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} आधीच जोडले आहे",
   "GoToSlide": "स्लाइड {slide:number} वर जा",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "पायरी {step:number} / {total:number}"
+  "StepOf": "पायरी {step:number} / {total:number}",
+  "Conversation": "संभाषण",
+  "Message": "संदेश",
+  "SendMessage": "संदेश पाठवा",
+  "IsTyping": "{name} टाइप करत आहे",
+  "SomeoneIsTyping": "कोणीतरी टाइप करत आहे",
+  "MessageSending": "पाठवत आहे",
+  "MessageSent": "पाठवला",
+  "MessageDelivered": "पोहोचला",
+  "MessageRead": "वाचला",
+  "MessageFailed": "पाठवला नाही"
 }

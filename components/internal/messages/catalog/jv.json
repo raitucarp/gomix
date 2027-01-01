@@ -91,5 +91,15 @@
   "AlreadyAdded": "{name} wis ditambahaké",
   "GoToSlide": "Menyang slide {slide:number}",
   "SlideOf": "{slide:number} saka {total:number}",
-  "StepOf": "Langkah {step:number} saka {total:number}"
+  "StepOf": "Langkah {step:number} saka {total:number}",
+  "Conversation": "Obrolan",
+  "Message": "Pesen",
+  "SendMessage": "Kirim pesen",
+  "IsTyping": "{name} lagi ngetik",
+  "SomeoneIsTyping": "Ana sing lagi ngetik",
+  "MessageSending": "Lagi ngirim",
+  "MessageSent": "Wis dikirim",
+  "MessageDelivered": "Wis tekan",
+  "MessageRead": "Wis diwaca",
+  "MessageFailed": "Ora kekirim"
 }

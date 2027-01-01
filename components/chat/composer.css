@@ -1,0 +1,11 @@
+/* The composer's field starts one line high and grows to ten lines before
+   it scrolls, in the chat's own typeface. The rule is more specific than
+   the textarea's own, which gives a growing textarea room for several
+   lines. */
+
+.gomix-chat-composer__input > .gomix-textarea[data-autoresize] {
+  min-block-size: 0;
+  max-block-size: 10rem;
+  overflow-y: auto;
+  font-family: inherit;
+}

@@ -100,5 +100,15 @@
   "AlreadyAdded": "{name}: już dodano",
   "GoToSlide": "Przejdź do slajdu {slide:number}",
   "SlideOf": "{slide:number} z {total:number}",
-  "StepOf": "Krok {step:number} z {total:number}"
+  "StepOf": "Krok {step:number} z {total:number}",
+  "Conversation": "Rozmowa",
+  "Message": "Wiadomość",
+  "SendMessage": "Wyślij wiadomość",
+  "IsTyping": "{name} pisze",
+  "SomeoneIsTyping": "Ktoś pisze",
+  "MessageSending": "Wysyłanie",
+  "MessageSent": "Wysłano",
+  "MessageDelivered": "Dostarczono",
+  "MessageRead": "Przeczytano",
+  "MessageFailed": "Nie wysłano"
 }

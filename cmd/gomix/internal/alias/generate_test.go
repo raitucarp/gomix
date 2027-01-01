@@ -6,7 +6,6 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
-	"runtime"
 	"strings"
 	"testing"
 )
@@ -21,8 +20,9 @@ func TestGenerateCompiles(t *testing.T) {
 	if testing.Short() {
 		t.Skip("runs the go command")
 	}
-	_, file, _, _ := runtime.Caller(0)
-	repo, err := filepath.Abs(filepath.Join(filepath.Dir(file), "..", "..", "..", ".."))
+	// go test runs in the package's folder; the caller's file path would
+	// not do, since -trimpath turns it into an import path.
+	repo, err := filepath.Abs(filepath.Join("..", "..", "..", ".."))
 	if err != nil {
 		t.Fatal(err)
 	}

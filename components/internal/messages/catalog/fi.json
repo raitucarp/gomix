@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} on jo lisätty",
   "GoToSlide": "Siirry diaan {slide:number}",
   "SlideOf": "{slide:number}/{total:number}",
-  "StepOf": "Vaihe {step:number}/{total:number}"
+  "StepOf": "Vaihe {step:number}/{total:number}",
+  "Conversation": "Keskustelu",
+  "Message": "Viesti",
+  "SendMessage": "Lähetä viesti",
+  "IsTyping": "{name} kirjoittaa",
+  "SomeoneIsTyping": "Joku kirjoittaa",
+  "MessageSending": "Lähetetään",
+  "MessageSent": "Lähetetty",
+  "MessageDelivered": "Toimitettu",
+  "MessageRead": "Luettu",
+  "MessageFailed": "Ei lähetetty"
 }

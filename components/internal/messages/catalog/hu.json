@@ -94,5 +94,15 @@
   "AlreadyAdded": "{name} már hozzá van adva",
   "GoToSlide": "Ugrás a(z) {slide:number}. diára",
   "SlideOf": "{slide:number} / {total:number}",
-  "StepOf": "{step:number}. lépés / {total:number}"
+  "StepOf": "{step:number}. lépés / {total:number}",
+  "Conversation": "Beszélgetés",
+  "Message": "Üzenet",
+  "SendMessage": "Üzenet küldése",
+  "IsTyping": "{name} éppen ír",
+  "SomeoneIsTyping": "Valaki éppen ír",
+  "MessageSending": "Küldés folyamatban",
+  "MessageSent": "Elküldve",
+  "MessageDelivered": "Kézbesítve",
+  "MessageRead": "Elolvasva",
+  "MessageFailed": "Nincs elküldve"
 }

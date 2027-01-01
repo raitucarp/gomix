@@ -106,5 +106,15 @@
   "AlreadyAdded": "{name} مضاف بالفعل",
   "GoToSlide": "الانتقال إلى الشريحة {slide:number}",
   "SlideOf": "{slide:number} من {total:number}",
-  "StepOf": "الخطوة {step:number} من {total:number}"
+  "StepOf": "الخطوة {step:number} من {total:number}",
+  "Conversation": "المحادثة",
+  "Message": "الرسالة",
+  "SendMessage": "إرسال الرسالة",
+  "IsTyping": "{name} يكتب",
+  "SomeoneIsTyping": "شخص ما يكتب",
+  "MessageSending": "جارٍ الإرسال",
+  "MessageSent": "تم الإرسال",
+  "MessageDelivered": "تم التسليم",
+  "MessageRead": "تمت القراءة",
+  "MessageFailed": "لم يتم الإرسال"
 }
