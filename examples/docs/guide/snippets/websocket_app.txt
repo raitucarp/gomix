@@ -1,0 +1,12 @@
+type RoomAddress struct {
+	Room int `route:"room"`
+}
+
+var RoomSocketRoute = NewRoute[RoomAddress]("/ws/rooms/{room}")
+
+App(
+	Web(...),
+	WebSocket(
+		SocketAt(RoomSocketRoute, chat),
+	),
+)

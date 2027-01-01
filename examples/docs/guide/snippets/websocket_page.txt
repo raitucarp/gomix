@@ -1,0 +1,9 @@
+// The JSON field the page reads, named once.
+const EventText HyperScriptPropertyName = "text"
+
+address, _ := url.Parse(RoomSocketRoute.Href(RoomAddress{Room: 42}))
+
+socket := HyperScriptNewSocket(address).
+	OnJsonMessage(HyperScriptPut(HyperScriptIt().Property(EventText)).AtEndOf(HyperScriptElement(messages)))
+
+HyperScriptDefinitions(socket)

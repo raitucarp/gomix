@@ -1,0 +1,17 @@
+func TestEchoesInTheRoom(t *testing.T) {
+	server := httptest.NewServer(AppHandler(WebSocket(SocketAt(RoomSocketRoute, chat))))
+	defer server.Close()
+
+	address := "ws" + strings.TrimPrefix(server.URL, "http") + RoomSocketRoute.Href(RoomAddress{Room: 1})
+	connection, _, err := websocket.Dial(t.Context(), address, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer connection.CloseNow()
+	wsjson.Write(t.Context(), connection, ChatMessage{Text: "hello"})
+	var event ChatEvent
+	wsjson.Read(t.Context(), connection, &event)
+	if event.Text != "hello" {
+		t.Errorf("event %+v", event)
+	}
+}
