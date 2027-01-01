@@ -20,7 +20,7 @@ func TestPage_MinifierKeepsInlineWhitespace(t *testing.T) {
 		})),
 	))
 
-	body := get(t, app.getMuxRouter(), "/").Body.String()
+	body := get(t, app.handler(), "/").Body.String()
 
 	for _, want := range []string{"</span> after an empty span", "<span>a</span> b"} {
 		if !strings.Contains(body, want) {
@@ -32,7 +32,7 @@ func TestPage_MinifierKeepsInlineWhitespace(t *testing.T) {
 func TestPage_StylesheetIsMinified(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
 
-	css := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
+	css := pageStyle(t, get(t, app.handler(), "/").Body.String())
 
 	if strings.Contains(css, "\n") || strings.Contains(css, "; ") {
 		t.Errorf("stylesheet is not minified:\n%.400s", css)

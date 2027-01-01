@@ -23,7 +23,7 @@ func TestLanguageModelIndex(t *testing.T) {
 	want := "# Bakery\n\n> Bread, baked daily.\n\nRecipes come with weights in grams.\n\n" +
 		"## Recipes\n\n- [Rye](https://bakery.example/rye/): Rye bread, step by step.\n\n" +
 		"## Optional\n\n- [History](https://bakery.example/history/)\n"
-	if got := get(t, app.getMuxRouter(), "/llms.txt").Body.String(); got != want {
+	if got := get(t, app.handler(), "/llms.txt").Body.String(); got != want {
 		t.Errorf("llms.txt =\n%s\nwant\n%s", got, want)
 	}
 }

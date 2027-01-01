@@ -72,7 +72,7 @@ func TestRouteAddressFromRequest(t *testing.T) {
 			return element.P(element.Text(fmt.Sprintf("%s|%d|%v|%v|%s", address.Slug, address.Page, address.Tags, address.Drafts, address.Since.Format(time.DateOnly))))
 		})),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 	for address, want := range map[string]string{
 		"/posts/hello":                                        "hello|0|[]|false|0001-01-01",
 		"/posts/hello?page=2&tag=go&tag=web":                  "hello|2|[go web]|false|0001-01-01",

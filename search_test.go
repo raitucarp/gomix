@@ -43,7 +43,7 @@ func bakery() *Application {
 }
 
 func TestPagesDescribeThemselvesForSearchAndPreviews(t *testing.T) {
-	router := bakery().getMuxRouter()
+	router := bakery().handler()
 	rye := get(t, router, "/rye").Body.String()
 	for _, want := range []string{
 		`rel=canonical href=https://bakery.example/rye/`,
@@ -85,7 +85,7 @@ func TestPagesDescribeThemselvesForSearchAndPreviews(t *testing.T) {
 }
 
 func TestSitemapListsIndexedPages(t *testing.T) {
-	sitemap := get(t, bakery().getMuxRouter(), "/sitemap.xml").Body.String()
+	sitemap := get(t, bakery().handler(), "/sitemap.xml").Body.String()
 	var list sitemapList
 	if err := xml.Unmarshal([]byte(sitemap), &list); err != nil {
 		t.Fatalf("%v in:\n%s", err, sitemap)
@@ -106,7 +106,7 @@ func TestSitemapListsIndexedPages(t *testing.T) {
 }
 
 func TestRobotsAndFeed(t *testing.T) {
-	router := bakery().getMuxRouter()
+	router := bakery().handler()
 	robots := get(t, router, "/robots.txt").Body.String()
 	if robots != "User-agent: *\nDisallow: /private/\nDisallow: /code/\nDisallow: /rye/reviews/\n\nSitemap: https://bakery.example/sitemap.xml\n" {
 		t.Errorf("robots.txt =\n%s", robots)
@@ -138,7 +138,7 @@ func TestPageCardsPictureEachIndexedPage(t *testing.T) {
 			PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("own")) })),
 		PageAt("/draft", PageTitle("Draft"), PageNoIndex(), PageComponent(func(*Page) components.IsComponent { return element.P(element.Text("draft")) })),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 	rye := get(t, router, "/rye").Body.String()
 	if !strings.Contains(rye, `<meta property="og:image" content="https://bakery.example/cards/rye.png">`) {
 		t.Errorf("the rye page names no card of its own:\n%.2000s", rye)

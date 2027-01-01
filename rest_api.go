@@ -50,7 +50,8 @@ func AppHandler(params ...AppParam) http.Handler {
 }
 
 // handler is the app's server with every route in place: the API's
-// operations, then the pages for every other request.
+// operations, the pages, fragments and files, and the not-found page for
+// every other request.
 func (app *Application) handler() http.Handler {
 	server := app.server
 	if server == nil {
@@ -59,6 +60,6 @@ func (app *Application) handler() http.Handler {
 	for _, operation := range app.rest.operations {
 		server.Handle(operation.method, operation.path, operation.handler)
 	}
-	server.Otherwise(app.getMuxRouter())
+	app.routeWeb(server)
 	return server
 }

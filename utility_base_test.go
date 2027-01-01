@@ -26,7 +26,7 @@ func TestUtilityBaseResetsBoxSizingAndHidden(t *testing.T) {
 // of inheriting a parent's.
 func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
-	style := pageStyle(t, get(t, app.getMuxRouter(), "/").Body.String())
+	style := pageStyle(t, get(t, app.handler(), "/").Body.String())
 	for _, name := range []string{
 		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
 		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",

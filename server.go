@@ -9,11 +9,16 @@ import "net/http"
 // A server routes with Handle and falls back to Otherwise. Patterns are
 // gomix route paths, such as /books/{id}; however it matches them, the
 // server makes each variable readable with the request's PathValue, which
-// Route.Address reads.
+// Route.Address reads. A pattern that ends in a slash matches itself
+// alone, not the paths under it. Where two patterns match a request, the
+// more specific answers it: a method over MethodAny, and /books/new over
+// /books/{id}.
 type Server interface {
-	// Handle routes requests with method at pattern to handler.
+	// Handle routes requests with method at pattern to handler; MethodAny
+	// routes every method not routed there by name.
 	Handle(method Method, pattern LocationPath, handler http.Handler)
-	// Otherwise answers the requests no pattern matches: the app's pages.
+	// Otherwise answers the requests no pattern matches, with the app's
+	// not-found page.
 	Otherwise(handler http.Handler)
 	http.Handler
 }

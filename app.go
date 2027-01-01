@@ -10,7 +10,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/gorilla/mux"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
@@ -243,44 +242,6 @@ func (app *Application) favicon(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte{})
 }
 
-func (app *Application) getMuxRouter() *mux.Router {
-	r := mux.NewRouter()
-	languages := app.siteLanguages()
-
-	for _, page := range app.flattenPages() {
-		switch page.kind {
-		case pageNotFound:
-			r.NotFoundHandler = http.HandlerFunc(page.handler)
-		case pageNormal:
-			for _, language := range page.SpokenLanguages() {
-				r.HandleFunc(languagePath(language, languages, string(page.path)), page.handler)
-			}
-		}
-	}
-
-	for _, file := range app.web.files {
-		r.HandleFunc(string(file.address), file.handler)
-	}
-
-	for _, fragment := range app.web.fragments {
-		if fragment.theme == nil {
-			fragment.theme = app.web.theme
-		}
-		fragment.languages = languages
-		fragment.addressLanguages = app.web.addressLanguages
-		for _, language := range spokenLanguages(fragment.spoken, languages) {
-			r.HandleFunc(languagePath(language, languages, string(fragment.path)), fragment.handler)
-		}
-	}
-
-	r.PathPrefix(sharedAssetFolder).HandlerFunc(serveSharedAsset)
-	app.routeAssets(r)
-
-	r.HandleFunc("/favicon.ico", app.favicon)
-
-	return r
-}
-
 func (app *Application) generateSSG() {
 	log.Printf("Generating static site to directory: %s\n", app.static)
 
@@ -295,7 +256,7 @@ func (app *Application) generateSSG() {
 		log.Printf("Failed to copy assets: %v\n", err)
 	}
 
-	r := app.getMuxRouter()
+	r := app.handler()
 	allPages := app.flattenPages()
 
 	for _, page := range allPages {

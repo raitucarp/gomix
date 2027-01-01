@@ -54,7 +54,7 @@ func TestPage_StylesOfAFragmentReachItsChildren(t *testing.T) {
 		})),
 	))
 
-	body := get(t, app.getMuxRouter(), "/").Body.String()
+	body := get(t, app.handler(), "/").Body.String()
 	css := pageStyle(t, body)
 
 	assertStyled(t, body, css, "color:red", "first")
@@ -75,7 +75,7 @@ func TestFragment_ResponseCarriesItsStyles(t *testing.T) {
 	request := httptest.NewRequest(http.MethodGet, "/more", nil)
 	request.Header.Set("HX-Request", "true")
 	response := httptest.NewRecorder()
-	app.getMuxRouter().ServeHTTP(response, request)
+	app.handler().ServeHTTP(response, request)
 	body := response.Body.String()
 
 	if strings.Contains(body, "data-style") || strings.Contains(body, "data-classname") {

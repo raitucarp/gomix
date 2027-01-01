@@ -26,7 +26,7 @@ func TestPagesShareTheirStylesheetsAndScripts(t *testing.T) {
 		PageAt("/"),
 		PageAt("/about"),
 	))
-	router := app.getMuxRouter()
+	router := app.handler()
 	home := get(t, router, "/").Body.String()
 	about := get(t, router, "/about").Body.String()
 

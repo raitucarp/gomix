@@ -76,8 +76,8 @@ func restAPI() IsComponent {
 		CodeListing(restAPITestSnippet),
 
 		Subheading("The server"),
-		Paragraph("A Server carries the app's requests to what answers them. StandardServer, built on the patterns of Go's http.ServeMux, is the default, and routes every request no operation matches to the pages. ServeWith puts another in its place, such as an adapter for a router you already use: it routes each operation with Handle and the pages with Otherwise, and makes each path variable readable with the request's PathValue."),
+		Paragraph("A Server carries the app's requests to what answers them: the operations, and the pages, fragments and files beside them. StandardServer, built on the patterns of Go's http.ServeMux, is the default. ServeWith puts another in its place, such as an adapter for a router you already use: it routes each path with Handle, with MethodAny for pages, which take every method, and the not-found page with Otherwise, and makes each path variable readable with the request's PathValue."),
 		CodeListing(restAPIServerSnippet),
-		Paragraph("The standard server takes variables as {name}, and a last {name:.+} for the rest of the path. A variable with a pattern of its own, such as {id:[0-9]+}, needs a server that matches patterns. A static build leaves the API out, since an API answers requests as they come."),
+		Paragraph("The standard server takes variables as {name}, a variable with a pattern of its own such as {id:[0-9]+}, and a last {name:.+} for the rest of the path. A static build leaves the API out, since an API answers requests as they come."),
 	)
 }
