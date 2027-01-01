@@ -39,12 +39,27 @@ jobs:
       - name: Vet
         run: go vet github.com/raitucarp/gomix/...
 
-      # Someone who runs go get has no workspace: they get the versions the
-      # root go.mod requires. The root module must build with those too, so a
-      # change that needs a newer nested module fails here until that module
-      # is tagged and required.
-      - name: Vet without the workspace
-        run: go vet ./...
+      # Someone who runs go get, or copies an example, has no workspace: they
+      # get the versions each go.mod requires. Every module must build with
+      # those too, so a change that needs a newer module fails here until that
+      # module is tagged and required. The icon sets are generated, so they
+      # are built rather than vetted.
+      - name: Vet every module without the workspace
+        run: |
+          failed=""
+          for dir in $(git ls-files '*go.mod' | xargs -n1 dirname | sort); do
+            case "$dir" in
+              icons/*) check="go build ./..." ;;
+              *) check="go vet ./..." ;;
+            esac
+            if ! (cd "$dir" && $check); then
+              failed="$failed $dir"
+            fi
+          done
+          if [ -n "$failed" ]; then
+            echo "Fails without the workspace:$failed"
+            exit 1
+          fi
         env:
           GOWORK: "off"
 
