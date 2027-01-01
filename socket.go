@@ -1,0 +1,184 @@
+package gomix
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"iter"
+	"net/http"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/coder/websocket"
+)
+
+// Socket is an open web socket: the address it was opened at, the messages
+// of type In the browser sends, and the messages of type Out it is sent.
+// Messages are JSON. A Socket may be sent to from any goroutine.
+type Socket[Address, In, Out any] struct {
+	// Address is the address the socket was opened at, read from its route.
+	Address Address
+
+	request    *http.Request
+	connection *websocket.Conn
+	context    context.Context
+	cancel     context.CancelFunc
+	received   chan receivedMessage[In]
+	// failure is why the connection failed, if it did, set before the
+	// context ends.
+	failure error
+
+	closing sync.Once
+	// closed is set when the server closes the socket, so its own close
+	// is not taken for the connection failing.
+	closed atomic.Bool
+}
+
+// receivedMessage is a message read from the browser, or why it could not
+// be read.
+type receivedMessage[In any] struct {
+	message In
+	err     error
+}
+
+// Receive is the messages the browser sends, in order, until it closes the
+// socket or the socket ends. A message that does not fit In comes with an
+// error and the socket goes on; a connection that fails ends with one.
+//
+//	for message, err := range socket.Receive() {
+//		if err != nil {
+//			return err
+//		}
+//		...
+//	}
+func (socket *Socket[Address, In, Out]) Receive() iter.Seq2[In, error] {
+	return func(yield func(In, error) bool) {
+		for {
+			select {
+			case <-socket.context.Done():
+				if socket.failure != nil {
+					var nothing In
+					yield(nothing, socket.failure)
+				}
+				return
+			case received := <-socket.received:
+				if !yield(received.message, received.err) {
+					return
+				}
+			}
+		}
+	}
+}
+
+// Send sends message to the browser, as JSON, and waits until it is sent.
+func (socket *Socket[Address, In, Out]) Send(message Out) error {
+	data, err := json.Marshal(message)
+	if err != nil {
+		return err
+	}
+	timeout, cancel := context.WithTimeout(socket.context, socketWriteTimeout)
+	defer cancel()
+	return socket.connection.Write(timeout, websocket.MessageText, data)
+}
+
+// Close closes the socket with code and a reason the browser reads, such as
+// CloseTryAgainLater and "The room is full.". The handler returns after.
+func (socket *Socket[Address, In, Out]) Close(code CloseCode, reason string) error {
+	err := errors.New("gomix: the socket is closed")
+	socket.closing.Do(func() {
+		socket.closed.Store(true)
+		err = socket.connection.Close(websocket.StatusCode(code), reason)
+		socket.cancel()
+	})
+	return err
+}
+
+// Context ends when the socket does: when the browser closes it, the
+// connection fails, or the handler returns.
+func (socket *Socket[Address, In, Out]) Context() context.Context {
+	return socket.context
+}
+
+// Header is the value of the request header name that opened the socket.
+func (socket *Socket[Address, In, Out]) Header(name HeaderName) string {
+	return socket.request.Header.Get(string(name))
+}
+
+// Cookie is the value of the cookie called name that the request opening
+// the socket sent, and whether it sent one.
+func (socket *Socket[Address, In, Out]) Cookie(name string) (string, bool) {
+	cookie, err := socket.request.Cookie(name)
+	if err != nil {
+		return "", false
+	}
+	return cookie.Value, true
+}
+
+// Request is the request that opened the socket, as net/http holds it.
+func (socket *Socket[Address, In, Out]) Request() *http.Request {
+	return socket.request
+}
+
+// read reads the browser's messages for Receive until the connection
+// ends, and then ends the socket's context, keeping why it failed for
+// Receive, if it did. It reads whether or not the handler receives, since
+// pings are answered as messages are read.
+func (socket *Socket[Address, In, Out]) read() {
+	defer socket.cancel()
+	for {
+		_, data, err := socket.connection.Read(socket.context)
+		if err != nil {
+			if !closedCleanly(err) && socket.context.Err() == nil && !socket.closed.Load() {
+				socket.failure = err
+			}
+			return
+		}
+		var received receivedMessage[In]
+		if err := json.Unmarshal(data, &received.message); err != nil {
+			received.err = fmt.Errorf("gomix: a message that does not fit: %w", err)
+		}
+		if !socket.hand(received) {
+			return
+		}
+	}
+}
+
+// hand passes received to Receive, and tells whether the socket goes on.
+func (socket *Socket[Address, In, Out]) hand(received receivedMessage[In]) bool {
+	select {
+	case socket.received <- received:
+		return true
+	case <-socket.context.Done():
+		return false
+	}
+}
+
+// closedCleanly tells whether err is the browser closing the socket as it
+// meant to: normally, or going away from the page.
+func closedCleanly(err error) bool {
+	status := websocket.CloseStatus(err)
+	return status == websocket.StatusNormalClosure || status == websocket.StatusGoingAway
+}
+
+// ping pings the browser every interval, and ends the socket when an
+// answer does not come in that time.
+func (socket *Socket[Address, In, Out]) ping(interval time.Duration) {
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-socket.context.Done():
+			return
+		case <-ticker.C:
+			timeout, cancel := context.WithTimeout(socket.context, interval)
+			err := socket.connection.Ping(timeout)
+			cancel()
+			if err != nil {
+				socket.cancel()
+				return
+			}
+		}
+	}
+}

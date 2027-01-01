@@ -77,7 +77,7 @@ func GroupTags(tags ...string) AppParam {
 func (app *Application) declareGroup(params []AppParam, scopes ...Scope) {
 	outer, outerScopes := app.group, app.declaring
 	app.group, app.declaring = routeGroup{}, scopes
-	firstOperation := len(app.rest.operations)
+	firstOperation, firstSocket := len(app.rest.operations), len(app.sockets)
 	for _, param := range params {
 		scope, declare := param(app)
 		if scope == GroupScope || slices.Contains(scopes, scope) {
@@ -90,6 +90,9 @@ func (app *Application) declareGroup(params []AppParam, scopes ...Scope) {
 		operation := &app.rest.operations[index]
 		operation.tags = append(append([]string{}, group.tags...), operation.tags...)
 		operation.handler = group.wrap(operation.handler)
+	}
+	for index := firstSocket; index < len(app.sockets); index++ {
+		app.sockets[index].handler = group.wrap(app.sockets[index].handler)
 	}
 }
 

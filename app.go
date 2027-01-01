@@ -32,6 +32,8 @@ type Application struct {
 	rest restAPI
 	// server carries the app's requests; see ServeWith.
 	server Server
+	// sockets are the app's web sockets; see WebSocket.
+	sockets []socketRoute
 	// group is what the group being declared gives its routes, and
 	// declaring the scopes of the routes it takes; see OperationGroup.
 	group     routeGroup
@@ -84,6 +86,9 @@ func (app *Application) run() {
 	if app.static != "" {
 		if len(app.rest.operations) > 0 {
 			log.Println("The API is not part of a static build: it answers requests as they come.")
+		}
+		if len(app.sockets) > 0 {
+			log.Println("The web sockets are not part of a static build: they need a server.")
 		}
 		app.generateSSG()
 	} else if app.port > 0 {

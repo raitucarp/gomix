@@ -74,6 +74,7 @@ require (
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
+	github.com/coder/websocket v1.8.17 // indirect
 	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect

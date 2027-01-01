@@ -58,6 +58,9 @@ func (app *Application) handler() http.Handler {
 	for _, operation := range app.rest.operations {
 		server.Handle(operation.method, operation.path, operation.handler)
 	}
+	for _, socket := range app.sockets {
+		server.Handle(MethodGet, socket.path, socket.handler)
+	}
 	app.routeWeb(server)
 	return server
 }
