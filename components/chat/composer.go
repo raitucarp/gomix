@@ -1,10 +1,20 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/button"
+	"github.com/raitucarp/gomix/components/internal/glyph"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/textarea"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // ComposerComponent is the form in which the reader writes a message.
 type ComposerComponent struct {
-	element *HtmlElement
-	field   *TextareaRootComponent
-	send    *ButtonRootComponent
+	element *element.HtmlElement
+	field   *textarea.RootComponent
+	send    *button.RootComponent
 }
 
 // Composer renders a form with a text field that grows with its text and
@@ -13,22 +23,22 @@ type ComposerComponent struct {
 // ComposerActions among children go before the field, such as a button to
 // attach a file; other children go between the field and the send button.
 // The text is submitted as "message" unless Name says otherwise.
-func Composer(children ...IsComponent) *ComposerComponent {
-	element := Form().Element()
-	composerRecipe.Part(element, RootPart)
+func Composer(children ...components.IsComponent) *ComposerComponent {
+	part := element.Form().Element()
+	composerRecipe.Part(part, ui.RootPart)
 
-	field := Textarea().Name(defaultFieldName).Rows(1).Autoresize().Required()
-	field.Element().AriaTranslation("label", Messages.Message())
+	field := textarea.Root().Name(defaultFieldName).Rows(1).Autoresize().Required()
+	field.Element().AriaTranslation("label", messages.Messages.Message())
 	field.Element().AddAttributeBool(submitOnEnterAttribute)
-	holder := Div().Element()
+	holder := element.Div().Element()
 	composerRecipe.Part(holder, partInput)
 	holder.Children(field.Element())
 
-	send := Button(GlyphRender(GlyphSend)).Type(ButtonTypeSubmit)
+	send := button.Root(glyph.Render(ui.GlyphSend)).Type(button.TypeSubmit)
 	send.Element().AddAttributeBool("data-icon-only")
-	send.Element().AriaTranslation("label", Messages.SendMessage())
+	send.Element().AriaTranslation("label", messages.Messages.SendMessage())
 
-	var before, after []IsComponent
+	var before, after []components.IsComponent
 	for _, child := range children {
 		if actions, isActions := child.(*ComposerActionsComponent); isActions {
 			before = append(before, actions)
@@ -37,15 +47,15 @@ func Composer(children ...IsComponent) *ComposerComponent {
 		after = append(after, child)
 	}
 	for _, child := range before {
-		element.Children(child.Element())
+		part.Children(child.Element())
 	}
-	element.Children(holder)
+	part.Children(holder)
 	for _, child := range after {
-		element.Children(child.Element())
+		part.Children(child.Element())
 	}
-	element.Children(send.Element())
+	part.Children(send.Element())
 
-	composer := &ComposerComponent{element: element, field: field, send: send}
+	composer := &ComposerComponent{element: part, field: field, send: send}
 	return composer.Size(SizeMd)
 }
 
@@ -98,43 +108,45 @@ func (composer *ComposerComponent) Disabled() *ComposerComponent {
 
 // Size sets the size of the field and the send button.
 func (composer *ComposerComponent) Size(size Size) *ComposerComponent {
-	composer.field.Size(TextareaSize(size))
-	composer.send.Size(ButtonSize(size))
-	composerRecipe.Set(composer.element, KeySize, string(size))
+	composer.field.Size(textarea.Size(size))
+	composer.send.Size(button.Size(size))
+	composerRecipe.Set(composer.element, ui.KeySize, string(size))
 	return composer
 }
 
 // Palette sets the colour of the send button and of the field's focus
 // ring.
-func (composer *ComposerComponent) Palette(palette Palette) *ComposerComponent {
-	SetPalette(composer.element, palette)
+func (composer *ComposerComponent) Palette(palette ui.Palette) *ComposerComponent {
+	ui.SetPalette(composer.element, palette)
 	return composer
 }
 
 // Element returns the form's element.
-func (composer *ComposerComponent) Element() *HtmlElement { return composer.element }
+func (composer *ComposerComponent) Element() *element.HtmlElement { return composer.element }
 
 // Component returns the form for utility styles.
-func (composer *ComposerComponent) Component() *Comp { return &Comp{El: composer.element} }
+func (composer *ComposerComponent) Component() *components.Comp {
+	return &components.Comp{El: composer.element}
+}
 
 // ComposerActionsComponent holds buttons before a composer's field.
 type ComposerActionsComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // ComposerActions renders buttons, such as one to attach a file, before
 // a composer's field.
-func ComposerActions(children ...IsComponent) *ComposerActionsComponent {
-	element := Div().Element()
-	composerRecipe.Part(element, partActions)
+func ComposerActions(children ...components.IsComponent) *ComposerActionsComponent {
+	part := element.Div().Element()
+	composerRecipe.Part(part, partActions)
 	for _, child := range children {
-		element.Children(child.Element())
+		part.Children(child.Element())
 	}
-	return &ComposerActionsComponent{element: element}
+	return &ComposerActionsComponent{element: part}
 }
 
 // Element returns the actions' element.
-func (actions *ComposerActionsComponent) Element() *HtmlElement { return actions.element }
+func (actions *ComposerActionsComponent) Element() *element.HtmlElement { return actions.element }
 
 // defaultFieldName is the name a composer's text is submitted under.
 const defaultFieldName = "message"

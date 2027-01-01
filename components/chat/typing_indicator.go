@@ -1,9 +1,18 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/internal/messages"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // TypingIndicatorComponent shows that someone is writing a message.
 type TypingIndicatorComponent struct {
-	element *HtmlElement
-	label   *HtmlElement
+	element *element.HtmlElement
+	label   *element.HtmlElement
 }
 
 // TypingIndicator renders three bouncing dots in a bubble, and says "name
@@ -11,37 +20,37 @@ type TypingIndicatorComponent struct {
 // It is a status region: render it in the log while the other person
 // writes, and replace it with their message.
 func TypingIndicator(name string) *TypingIndicatorComponent {
-	element := Div().Element()
-	typingRecipe.Part(element, RootPart)
-	element.Role("status")
+	part := element.Div().Element()
+	typingRecipe.Part(part, ui.RootPart)
+	part.Role("status")
 
-	bubble := Span().Element()
+	bubble := element.Span().Element()
 	typingRecipe.Part(bubble, partBubble)
 	bubble.Aria("hidden", "true")
 	for range 3 {
-		dot := Span().Element()
+		dot := element.Span().Element()
 		typingRecipe.Part(dot, partDot)
 		bubble.Children(dot)
 	}
 
-	phrase := Messages.SomeoneIsTyping()
+	phrase := messages.Messages.SomeoneIsTyping()
 	if name != "" {
-		phrase = Messages.IsTyping(name)
+		phrase = messages.Messages.IsTyping(name)
 	}
 	// The page replaces a translation's own element with its text, so the
 	// label is an element around it.
-	label := Span().Element()
+	label := element.Span().Element()
 	typingRecipe.Part(label, partLabel)
-	label.Children(Translation(phrase))
+	label.Children(element.Translation(phrase))
 
-	element.Children(bubble, label)
-	return &TypingIndicatorComponent{element: element, label: label}
+	part.Children(bubble, label)
+	return &TypingIndicatorComponent{element: part, label: label}
 }
 
 // Avatar shows avatar, usually an Avatar, before the dots, lined up with
 // the avatars of the messages.
-func (indicator *TypingIndicatorComponent) Avatar(avatar IsComponent) *TypingIndicatorComponent {
-	holder := Div().Element()
+func (indicator *TypingIndicatorComponent) Avatar(avatar components.IsComponent) *TypingIndicatorComponent {
+	holder := element.Div().Element()
 	typingRecipe.Part(holder, partAvatar)
 	holder.Aria("hidden", "true")
 	holder.Children(avatar.Element())
@@ -64,27 +73,27 @@ func (indicator *TypingIndicatorComponent) Id(identifier string) *TypingIndicato
 }
 
 // Element returns the indicator's element.
-func (indicator *TypingIndicatorComponent) Element() *HtmlElement { return indicator.element }
+func (indicator *TypingIndicatorComponent) Element() *element.HtmlElement { return indicator.element }
 
 // Component returns the indicator for utility styles.
-func (indicator *TypingIndicatorComponent) Component() *Comp {
-	return &Comp{El: indicator.element}
+func (indicator *TypingIndicatorComponent) Component() *components.Comp {
+	return &components.Comp{El: indicator.element}
 }
 
 // shownLabelAttribute marks a label written on the page.
 const shownLabelAttribute = "data-shown"
 
 // typingRecipe is the typing indicator's default look. Apps can extend it.
-var typingRecipe = NewRecipe("chat-typing-indicator",
-	RecipeBase(
-		RootStyle(Flex(), ItemsCenter(), Gap(3), TextSm(), TextColor(TokenInkSoft)),
-		PartStyle(partAvatar, Flex(), FlexNone()),
-		PartStyle(partBubble,
-			InlineFlex(), ItemsCenter(), GapBy(Rem(0.25)), Px(4), PyBy(Rem(0.875)),
-			Rounded2xl(), RoundedEs(Rem(0.25)), BgColor(TokenSurfaceTint),
+var typingRecipe = ui.NewRecipe("chat-typing-indicator",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.ItemsCenter(), styles.Gap(3), styles.TextSm(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partAvatar, styles.Flex(), styles.FlexNone()),
+		ui.PartStyle(partBubble,
+			styles.InlineFlex(), styles.ItemsCenter(), styles.GapBy(value.Rem(0.25)), styles.Px(4), styles.PyBy(value.Rem(0.875)),
+			styles.Rounded2xl(), styles.RoundedEs(value.Rem(0.25)), styles.BgColor(ui.TokenSurfaceTint),
 		),
-		PartStyle(partDot, Block(), WBy(Rem(0.375)), HValueBy(Rem(0.375)), RoundedFull(), BgColor(TokenInkSoft)),
-		PartStyle(partLabel, SrOnly(), CssData(SelectorParam("shown"), NotSrOnly())),
+		ui.PartStyle(partDot, styles.Block(), styles.WBy(value.Rem(0.375)), styles.HValueBy(value.Rem(0.375)), styles.RoundedFull(), styles.BgColor(ui.TokenInkSoft)),
+		ui.PartStyle(partLabel, styles.SrOnly(), styles.Data(styles.SelectorParam("shown"), styles.NotSrOnly())),
 	),
-	RecipeStylesheet(typingStylesheet),
+	ui.RecipeStylesheet(typingStylesheet),
 )

@@ -1,21 +1,27 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // RootComponent is a chat: a header, a log of messages and a composer,
 // stacked to fill the chat's height.
 type RootComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // Root renders a chat holding children, usually a Header, a Log and a
 // Composer. Give the chat a height, or place it in one, and the log
 // scrolls between the header and the composer.
-func Root(children ...IsComponent) *RootComponent {
-	element := Section().Element()
-	recipe.Part(element, RootPart)
+func Root(children ...components.IsComponent) *RootComponent {
+	part := element.Section().Element()
+	recipe.Part(part, ui.RootPart)
 	for _, child := range children {
-		element.Children(child.Element())
+		part.Children(child.Element())
 	}
-	return &RootComponent{element: element}
+	return &RootComponent{element: part}
 }
 
 // Label names the chat for assistive technology, such as the person or
@@ -27,12 +33,12 @@ func (chat *RootComponent) Label(label string) *RootComponent {
 
 // Variant sets the look of the chat's frame.
 func (chat *RootComponent) Variant(variant Variant) *RootComponent {
-	recipe.Set(chat.element, KeyVariant, string(variant))
+	recipe.Set(chat.element, ui.KeyVariant, string(variant))
 	return chat
 }
 
 // Element returns the chat's element.
-func (chat *RootComponent) Element() *HtmlElement { return chat.element }
+func (chat *RootComponent) Element() *element.HtmlElement { return chat.element }
 
 // Component returns the chat for utility styles.
-func (chat *RootComponent) Component() *Comp { return &Comp{El: chat.element} }
+func (chat *RootComponent) Component() *components.Comp { return &components.Comp{El: chat.element} }

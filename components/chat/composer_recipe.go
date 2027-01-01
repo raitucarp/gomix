@@ -1,16 +1,21 @@
 package chat
 
-// composerRecipe is the composer's default look. Apps can extend it.
-var composerRecipe = NewRecipe("chat-composer",
-	RecipeBase(
-		RootStyle(Flex(), ItemsEnd(), Gap(2), FlexNone(), Px(4), Py(3), BorderT(), BorderColor(TokenEdge)),
-		PartStyle(partActions, Flex(), ItemsCenter(), Gap(1)),
-		PartStyle(partInput, Grow(), MinW(0)),
-	),
-	RecipeVariant(KeySize, string(SizeSm)),
-	RecipeVariant(KeySize, string(SizeMd)),
-	RecipeVariant(KeySize, string(SizeLg)),
-	RecipeDefault(KeySize, string(SizeMd)),
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+)
 
-	RecipeStylesheet(composerStylesheet),
+// composerRecipe is the composer's default look. Apps can extend it.
+var composerRecipe = ui.NewRecipe("chat-composer",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.ItemsEnd(), styles.Gap(2), styles.FlexNone(), styles.Px(4), styles.Py(3), styles.BorderT(), styles.BorderColor(ui.TokenEdge)),
+		ui.PartStyle(partActions, styles.Flex(), styles.ItemsCenter(), styles.Gap(1)),
+		ui.PartStyle(partInput, styles.Grow(), styles.MinW(0)),
+	),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm)),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd)),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
+
+	ui.RecipeStylesheet(composerStylesheet),
 )

@@ -1,22 +1,26 @@
 package chat
 
-import "time"
+import (
+	"github.com/raitucarp/gomix/components/format_date"
+	"github.com/raitucarp/gomix/element"
+	"time"
+)
 
 // MessageTimeComponent is when a message was sent.
 type MessageTimeComponent struct {
-	date    *FormatDateRootComponent
-	element *HtmlElement
+	date    *formatdate.RootComponent
+	element *element.HtmlElement
 }
 
 // MessageTime renders the time of day moment, such as 3:04 PM, in a time
 // element whose datetime attribute keeps the instant.
 func MessageTime(moment time.Time) *MessageTimeComponent {
-	return &MessageTimeComponent{date: FormatDate(moment).DateStyle(FormatDateDateStyleNone).TimeStyle(FormatDateTimeStyleShort)}
+	return &MessageTimeComponent{date: formatdate.Root(moment).DateStyle(formatdate.DateStyleNone).TimeStyle(formatdate.TimeStyleShort)}
 }
 
 // Locale writes the time for locale, such as 15:04 in German. English is
 // the default.
-func (moment *MessageTimeComponent) Locale(locale FormatDateLocale) *MessageTimeComponent {
+func (moment *MessageTimeComponent) Locale(locale formatdate.Locale) *MessageTimeComponent {
 	moment.date.Locale(locale)
 	return moment
 }
@@ -29,9 +33,9 @@ func (moment *MessageTimeComponent) TimeZone(location *time.Location) *MessageTi
 }
 
 // Element returns the time's element.
-func (moment *MessageTimeComponent) Element() *HtmlElement {
+func (moment *MessageTimeComponent) Element() *element.HtmlElement {
 	if moment.element == nil {
-		moment.element = Span().Element()
+		moment.element = element.Span().Element()
 		messageRecipe.Part(moment.element, partTime)
 		moment.element.Children(moment.date.Element())
 	}

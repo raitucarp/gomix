@@ -1,5 +1,9 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+)
+
 // MessageVariant is the look of a message.
 type MessageVariant string
 
@@ -23,4 +27,4 @@ const (
 )
 
 // keyDirection is the variant key of a message's direction.
-const keyDirection VariantKey = "direction"
+const keyDirection ui.VariantKey = "direction"

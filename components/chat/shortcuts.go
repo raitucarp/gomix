@@ -2,56 +2,6 @@
 
 package chat
 
-// PaletteBlue is Palette(PaletteBlue).
-func (component *ComposerComponent) PaletteBlue() *ComposerComponent {
-	return component.Palette(PaletteBlue)
-}
-
-// PaletteCyan is Palette(PaletteCyan).
-func (component *ComposerComponent) PaletteCyan() *ComposerComponent {
-	return component.Palette(PaletteCyan)
-}
-
-// PaletteGray is Palette(PaletteGray).
-func (component *ComposerComponent) PaletteGray() *ComposerComponent {
-	return component.Palette(PaletteGray)
-}
-
-// PaletteGreen is Palette(PaletteGreen).
-func (component *ComposerComponent) PaletteGreen() *ComposerComponent {
-	return component.Palette(PaletteGreen)
-}
-
-// PaletteOrange is Palette(PaletteOrange).
-func (component *ComposerComponent) PaletteOrange() *ComposerComponent {
-	return component.Palette(PaletteOrange)
-}
-
-// PalettePink is Palette(PalettePink).
-func (component *ComposerComponent) PalettePink() *ComposerComponent {
-	return component.Palette(PalettePink)
-}
-
-// PalettePurple is Palette(PalettePurple).
-func (component *ComposerComponent) PalettePurple() *ComposerComponent {
-	return component.Palette(PalettePurple)
-}
-
-// PaletteRed is Palette(PaletteRed).
-func (component *ComposerComponent) PaletteRed() *ComposerComponent {
-	return component.Palette(PaletteRed)
-}
-
-// PaletteTeal is Palette(PaletteTeal).
-func (component *ComposerComponent) PaletteTeal() *ComposerComponent {
-	return component.Palette(PaletteTeal)
-}
-
-// PaletteYellow is Palette(PaletteYellow).
-func (component *ComposerComponent) PaletteYellow() *ComposerComponent {
-	return component.Palette(PaletteYellow)
-}
-
 // SizeSm is Size(SizeSm).
 func (component *ComposerComponent) SizeSm() *ComposerComponent { return component.Size(SizeSm) }
 
@@ -71,56 +21,6 @@ func (component *ComposerComponent) SizeMedium() *ComposerComponent {
 
 // SizeLarge is Size(SizeLarge).
 func (component *ComposerComponent) SizeLarge() *ComposerComponent { return component.Size(SizeLarge) }
-
-// PaletteBlue is Palette(PaletteBlue).
-func (component *MessageComponent) PaletteBlue() *MessageComponent {
-	return component.Palette(PaletteBlue)
-}
-
-// PaletteCyan is Palette(PaletteCyan).
-func (component *MessageComponent) PaletteCyan() *MessageComponent {
-	return component.Palette(PaletteCyan)
-}
-
-// PaletteGray is Palette(PaletteGray).
-func (component *MessageComponent) PaletteGray() *MessageComponent {
-	return component.Palette(PaletteGray)
-}
-
-// PaletteGreen is Palette(PaletteGreen).
-func (component *MessageComponent) PaletteGreen() *MessageComponent {
-	return component.Palette(PaletteGreen)
-}
-
-// PaletteOrange is Palette(PaletteOrange).
-func (component *MessageComponent) PaletteOrange() *MessageComponent {
-	return component.Palette(PaletteOrange)
-}
-
-// PalettePink is Palette(PalettePink).
-func (component *MessageComponent) PalettePink() *MessageComponent {
-	return component.Palette(PalettePink)
-}
-
-// PalettePurple is Palette(PalettePurple).
-func (component *MessageComponent) PalettePurple() *MessageComponent {
-	return component.Palette(PalettePurple)
-}
-
-// PaletteRed is Palette(PaletteRed).
-func (component *MessageComponent) PaletteRed() *MessageComponent {
-	return component.Palette(PaletteRed)
-}
-
-// PaletteTeal is Palette(PaletteTeal).
-func (component *MessageComponent) PaletteTeal() *MessageComponent {
-	return component.Palette(PaletteTeal)
-}
-
-// PaletteYellow is Palette(PaletteYellow).
-func (component *MessageComponent) PaletteYellow() *MessageComponent {
-	return component.Palette(PaletteYellow)
-}
 
 // SizeSm is Size(SizeSm).
 func (component *MessageComponent) SizeSm() *MessageComponent { return component.Size(SizeSm) }
@@ -147,46 +47,6 @@ func (component *MessageComponent) VariantBubble() *MessageComponent {
 
 // VariantPlain is Variant(Plain).
 func (component *MessageComponent) VariantPlain() *MessageComponent { return component.Variant(Plain) }
-
-// LocaleFormatDateBrazilianPortuguese is Locale(FormatDateBrazilianPortuguese).
-func (component *MessageTimeComponent) LocaleFormatDateBrazilianPortuguese() *MessageTimeComponent {
-	return component.Locale(FormatDateBrazilianPortuguese)
-}
-
-// LocaleFormatDateBritishEnglish is Locale(FormatDateBritishEnglish).
-func (component *MessageTimeComponent) LocaleFormatDateBritishEnglish() *MessageTimeComponent {
-	return component.Locale(FormatDateBritishEnglish)
-}
-
-// LocaleFormatDateEnglish is Locale(FormatDateEnglish).
-func (component *MessageTimeComponent) LocaleFormatDateEnglish() *MessageTimeComponent {
-	return component.Locale(FormatDateEnglish)
-}
-
-// LocaleFormatDateFrench is Locale(FormatDateFrench).
-func (component *MessageTimeComponent) LocaleFormatDateFrench() *MessageTimeComponent {
-	return component.Locale(FormatDateFrench)
-}
-
-// LocaleFormatDateGerman is Locale(FormatDateGerman).
-func (component *MessageTimeComponent) LocaleFormatDateGerman() *MessageTimeComponent {
-	return component.Locale(FormatDateGerman)
-}
-
-// LocaleFormatDateIndonesian is Locale(FormatDateIndonesian).
-func (component *MessageTimeComponent) LocaleFormatDateIndonesian() *MessageTimeComponent {
-	return component.Locale(FormatDateIndonesian)
-}
-
-// LocaleFormatDateJapanese is Locale(FormatDateJapanese).
-func (component *MessageTimeComponent) LocaleFormatDateJapanese() *MessageTimeComponent {
-	return component.Locale(FormatDateJapanese)
-}
-
-// LocaleFormatDateSpanish is Locale(FormatDateSpanish).
-func (component *MessageTimeComponent) LocaleFormatDateSpanish() *MessageTimeComponent {
-	return component.Locale(FormatDateSpanish)
-}
 
 // VariantOutline is Variant(Outline).
 func (component *RootComponent) VariantOutline() *RootComponent { return component.Variant(Outline) }

@@ -1,10 +1,16 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+)
+
 // MessageComponent is one message of a conversation, or several in a row
 // from the same author.
 type MessageComponent struct {
-	element  *HtmlElement
-	contents []*HtmlElement
+	element  *element.HtmlElement
+	contents []*element.HtmlElement
 }
 
 // Message renders a message from its parts, in any order: an avatar
@@ -12,26 +18,26 @@ type MessageComponent struct {
 // bubble of its own; and a delivery status below it. It is an article, so
 // assistive technology can move from message to message. A message is
 // incoming unless Outgoing says it is the reader's own.
-func Message(children ...IsComponent) *MessageComponent {
-	message := &MessageComponent{element: Article().Element()}
-	messageRecipe.Part(message.element, RootPart)
+func Message(children ...components.IsComponent) *MessageComponent {
+	message := &MessageComponent{element: element.Article().Element()}
+	messageRecipe.Part(message.element, ui.RootPart)
 
-	body := Div().Element()
+	body := element.Div().Element()
 	messageRecipe.Part(body, partBody)
-	var header, footer *HtmlElement
+	var header, footer *element.HtmlElement
 	for _, child := range children {
 		switch part := child.(type) {
 		case *MessageAvatarComponent:
 			message.element.Children(part.Element())
 		case *MessageAuthorComponent, *MessageTimeComponent:
 			if header == nil {
-				header = Div().Element()
+				header = element.Div().Element()
 				messageRecipe.Part(header, partHeader)
 			}
 			header.Children(part.Element())
 		case *MessageStatusComponent:
 			if footer == nil {
-				footer = Div().Element()
+				footer = element.Div().Element()
 				messageRecipe.Part(footer, partFooter)
 			}
 			footer.Children(part.Element())
@@ -88,28 +94,30 @@ func (message *MessageComponent) Id(identifier string) *MessageComponent {
 
 // Variant sets the message's look.
 func (message *MessageComponent) Variant(variant MessageVariant) *MessageComponent {
-	messageRecipe.Set(message.element, KeyVariant, string(variant))
+	messageRecipe.Set(message.element, ui.KeyVariant, string(variant))
 	return message
 }
 
 // Size sets the message's text size and the room around its content.
 func (message *MessageComponent) Size(size Size) *MessageComponent {
-	messageRecipe.Set(message.element, KeySize, string(size))
+	messageRecipe.Set(message.element, ui.KeySize, string(size))
 	return message
 }
 
 // Palette sets the colour of the reader's own bubbles and of the read
 // status.
-func (message *MessageComponent) Palette(palette Palette) *MessageComponent {
-	SetPalette(message.element, palette)
+func (message *MessageComponent) Palette(palette ui.Palette) *MessageComponent {
+	ui.SetPalette(message.element, palette)
 	return message
 }
 
 // Element returns the message's element.
-func (message *MessageComponent) Element() *HtmlElement { return message.element }
+func (message *MessageComponent) Element() *element.HtmlElement { return message.element }
 
 // Component returns the message for utility styles.
-func (message *MessageComponent) Component() *Comp { return &Comp{El: message.element} }
+func (message *MessageComponent) Component() *components.Comp {
+	return &components.Comp{El: message.element}
+}
 
 // streamingAttribute marks the content a caret follows while a message is
 // being written.

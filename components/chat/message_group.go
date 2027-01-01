@@ -1,8 +1,14 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
+)
+
 // MessageGroupComponent is several messages in a row from one author.
 type MessageGroupComponent struct {
-	element *HtmlElement
+	element *element.HtmlElement
 }
 
 // MessageGroup renders messages one after another, closer together than
@@ -10,18 +16,18 @@ type MessageGroupComponent struct {
 // the whole group: the later messages keep their room but hide them, and
 // their author is still read by assistive technology.
 func MessageGroup(messages ...*MessageComponent) *MessageGroupComponent {
-	element := Div().Element()
-	groupRecipe.Part(element, RootPart)
+	part := element.Div().Element()
+	groupRecipe.Part(part, ui.RootPart)
 	for _, message := range messages {
-		element.Children(message.Element())
+		part.Children(message.Element())
 	}
-	return &MessageGroupComponent{element: element}
+	return &MessageGroupComponent{element: part}
 }
 
 // Element returns the group's element.
-func (group *MessageGroupComponent) Element() *HtmlElement { return group.element }
+func (group *MessageGroupComponent) Element() *element.HtmlElement { return group.element }
 
 // groupRecipe is a message group's default look. Apps can extend it.
-var groupRecipe = NewRecipe("chat-message-group",
-	RecipeBase(RootStyle(Flex(), FlexCol(), Gap(1))),
+var groupRecipe = ui.NewRecipe("chat-message-group",
+	ui.RecipeBase(ui.RootStyle(styles.Flex(), styles.FlexCol(), styles.Gap(1))),
 )

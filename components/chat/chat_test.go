@@ -5,6 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -13,16 +16,16 @@ var sentAt = time.Date(2027, time.January, 1, 9, 41, 0, 0, time.UTC)
 
 func conversation() *RootComponent {
 	return Root(
-		Header(Text("Ana Lima")),
+		Header(element.Text("Ana Lima")),
 		Log(
-			DayDivider(Text("Today")),
+			DayDivider(element.Text("Today")),
 			Message(
-				MessageContent(Text("Is my order on its way?")),
+				MessageContent(element.Text("Is my order on its way?")),
 				MessageTime(sentAt),
-				MessageAuthor(Text("Ana Lima")),
-				MessageAvatar(Text("AL")),
+				MessageAuthor(element.Text("Ana Lima")),
+				MessageAvatar(element.Text("AL")),
 			),
-			Message(MessageContent(Text("It left this morning.")), MessageStatus(StatusRead)).Outgoing(),
+			Message(MessageContent(element.Text("It left this morning.")), MessageStatus(StatusRead)).Outgoing(),
 			TypingIndicator("Ana Lima"),
 		),
 		Composer(),
@@ -66,10 +69,10 @@ func TestLogIsAKeyboardScrollableLiveRegion(t *testing.T) {
 func TestMessagePlacesItsPartsWhateverTheirOrder(t *testing.T) {
 	html := Message(
 		MessageStatus(StatusSent),
-		MessageContent(Text("Hello")),
+		MessageContent(element.Text("Hello")),
 		MessageTime(sentAt),
-		MessageAuthor(Text("Ana")),
-		MessageAvatar(Text("A")),
+		MessageAuthor(element.Text("Ana")),
+		MessageAvatar(element.Text("A")),
 	).Element().Render()
 	assertInOrder(t, html,
 		`<article class="gomix-chat-message"`, `data-part="avatar"`, `aria-hidden="true"`,
@@ -79,16 +82,16 @@ func TestMessagePlacesItsPartsWhateverTheirOrder(t *testing.T) {
 }
 
 func TestMessageIsIncomingUnlessOutgoing(t *testing.T) {
-	if html := Message(MessageContent(Text("Hi"))).Element().Render(); !strings.Contains(html, `data-direction="incoming"`) {
+	if html := Message(MessageContent(element.Text("Hi"))).Element().Render(); !strings.Contains(html, `data-direction="incoming"`) {
 		t.Errorf("a message is not incoming by default:\n%s", html)
 	}
-	if html := Message(MessageContent(Text("Hi"))).Outgoing().Element().Render(); !strings.Contains(html, `data-direction="outgoing"`) {
+	if html := Message(MessageContent(element.Text("Hi"))).Outgoing().Element().Render(); !strings.Contains(html, `data-direction="outgoing"`) {
 		t.Errorf("Outgoing is not set:\n%s", html)
 	}
 }
 
 func TestMessageOmitsTheHeaderAndFooterItHasNoPartsFor(t *testing.T) {
-	html := Message(MessageContent(Text("Hi"))).Element().Render()
+	html := Message(MessageContent(element.Text("Hi"))).Element().Render()
 	for _, unwanted := range []string{`data-part="header"`, `data-part="footer"`} {
 		if strings.Contains(html, unwanted) {
 			t.Errorf("an empty %s is rendered:\n%s", unwanted, html)
@@ -97,7 +100,7 @@ func TestMessageOmitsTheHeaderAndFooterItHasNoPartsFor(t *testing.T) {
 }
 
 func TestStreamingMarksTheMessageBusyAndItsLastContent(t *testing.T) {
-	html := Message(MessageContent(Text("One")), MessageContent(Text("Two"))).Streaming().Element().Render()
+	html := Message(MessageContent(element.Text("One")), MessageContent(element.Text("Two"))).Streaming().Element().Render()
 	if !strings.Contains(html, `aria-busy="true"`) {
 		t.Errorf("a streaming message is not busy:\n%s", html)
 	}
@@ -126,7 +129,7 @@ func TestTypingIndicatorIsAStatusWithHiddenDots(t *testing.T) {
 	if html := TypingIndicator("").Element().Render(); !strings.Contains(html, "Someone is typing") {
 		t.Errorf("an indicator without a name does not say someone is typing:\n%s", html)
 	}
-	if html := TypingIndicator("Ana").Avatar(Text("A")).ShowLabel().Element().Render(); !strings.Contains(html, "data-shown") {
+	if html := TypingIndicator("Ana").Avatar(element.Text("A")).ShowLabel().Element().Render(); !strings.Contains(html, "data-shown") {
 		t.Errorf("ShowLabel does not mark the label:\n%s", html)
 	} else {
 		assertInOrder(t, html, `data-part="avatar"`, `data-part="bubble"`)
@@ -134,7 +137,7 @@ func TestTypingIndicatorIsAStatusWithHiddenDots(t *testing.T) {
 }
 
 func TestComposerSubmitsALabelledFieldWithASendButton(t *testing.T) {
-	html := Composer(Text("Emoji"), ComposerActions(Text("Attach"))).Name("text").Placeholder("Write a message").Element().Render()
+	html := Composer(element.Text("Emoji"), ComposerActions(element.Text("Attach"))).Name("text").Placeholder("Write a message").Element().Render()
 	assertInOrder(t, html,
 		`<form class="gomix-chat-composer"`, `data-part="actions"`, "Attach",
 		`<textarea`, `name="text"`, `aria-label="Message"`, `data-submit-on-enter`,
@@ -153,18 +156,18 @@ func TestComposerDisabledDisablesFieldAndButton(t *testing.T) {
 }
 
 func TestShortcutsSetTheSameAttributesAsOptions(t *testing.T) {
-	long := Message(MessageContent(Text("Hi"))).Variant(Plain).Size(SizeLg).Element().Render()
-	short := Message(MessageContent(Text("Hi"))).VariantPlain().SizeLarge().Element().Render()
+	long := Message(MessageContent(element.Text("Hi"))).Variant(Plain).Size(SizeLg).Element().Render()
+	short := Message(MessageContent(element.Text("Hi"))).VariantPlain().SizeLarge().Element().Render()
 	if long != short {
 		t.Errorf("shortcuts differ from options:\n%s\n%s", long, short)
 	}
 }
 
 func TestRecipesAreValidCSS(t *testing.T) {
-	for _, rules := range [][]string{recipe.CSS(ThemeDefault), messageRecipe.CSS(ThemeDefault), groupRecipe.CSS(ThemeDefault), typingRecipe.CSS(ThemeDefault), composerRecipe.CSS(ThemeDefault)} {
+	for _, rules := range [][]string{recipe.CSS(theme.Default), messageRecipe.CSS(theme.Default), groupRecipe.CSS(theme.Default), typingRecipe.CSS(theme.Default), composerRecipe.CSS(theme.Default)} {
 		assertValidRecipe(t, rules)
 	}
-	all := strings.Join(messageRecipe.CSS(ThemeDefault), "\n")
+	all := strings.Join(messageRecipe.CSS(theme.Default), "\n")
 	for _, want := range []string{
 		`.gomix-chat-message[data-direction="outgoing"]`, "flex-direction:row-reverse",
 		":is([data-scope=chat-message-group] > [data-scope=chat-message] ~ [data-scope=chat-message] *)",
@@ -176,8 +179,8 @@ func TestRecipesAreValidCSS(t *testing.T) {
 }
 
 func TestPagesGetTheKeyframesOfTheCaretAndTheDots(t *testing.T) {
-	page := Div(Message(MessageContent(Text("Hi"))).Streaming(), TypingIndicator("Ana")).Element()
-	stylesheet := PageStyles(ThemeDefault, page.GetNode())
+	page := element.Div(Message(MessageContent(element.Text("Hi"))).Streaming(), TypingIndicator("Ana")).Element()
+	stylesheet := components.PageStyles(theme.Default, page.GetNode())
 	for _, want := range []string{"@keyframes gomix-chat-caret", "@keyframes gomix-chat-typing", "prefers-reduced-motion"} {
 		if !strings.Contains(stylesheet, want) {
 			t.Errorf("the page's styles lack %s", want)

@@ -1,67 +1,73 @@
 package chat
 
+import (
+	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
+	"github.com/raitucarp/gomix/value"
+)
+
 // messageRecipe is a message's default look. Apps can extend it.
-var messageRecipe = NewRecipe("chat-message",
-	RecipeBase(
-		RootStyle(Flex(), Gap(3), MinW(0), TextColor(TokenInk)),
-		PartStyle(partAvatar, Flex(), FlexNone(), Is(SelectorParam(laterInGroup), Invisible())),
-		PartStyle(partBody, Flex(), FlexCol(), ItemsStart(), Gap(1), MinW(0), MaxWBy(Percent(80))),
-		PartStyle(partHeader,
-			Flex(), ItemsBaseline(), Gap(2), TextXs(), TextColor(TokenInkSoft),
-			Is(SelectorParam(laterInGroup), SrOnly()),
+var messageRecipe = ui.NewRecipe("chat-message",
+	ui.RecipeBase(
+		ui.RootStyle(styles.Flex(), styles.Gap(3), styles.MinW(0), styles.TextColor(ui.TokenInk)),
+		ui.PartStyle(partAvatar, styles.Flex(), styles.FlexNone(), styles.Is(styles.SelectorParam(laterInGroup), styles.Invisible())),
+		ui.PartStyle(partBody, styles.Flex(), styles.FlexCol(), styles.ItemsStart(), styles.Gap(1), styles.MinW(0), styles.MaxWBy(value.Percent(80))),
+		ui.PartStyle(partHeader,
+			styles.Flex(), styles.ItemsBaseline(), styles.Gap(2), styles.TextXs(), styles.TextColor(ui.TokenInkSoft),
+			styles.Is(styles.SelectorParam(laterInGroup), styles.SrOnly()),
 		),
-		PartStyle(partAuthor, FontSemibold(), TextColor(TokenInk)),
-		PartStyle(partTime, TabularNums()),
-		PartStyle(partContent, MaxWFull(), WrapBreakWord(), WhitespacePreWrap()),
-		PartStyle(partFooter, Flex(), ItemsCenter(), Gap(2), TextXs(), TextColor(TokenInkSoft)),
-		PartStyle(partStatus,
-			InlineFlex(), ItemsCenter(),
-			CssData(SelectorParam("status=read"), TextColor(TokenPaletteInk)),
-			CssData(SelectorParam("status=failed"), TextColor(TokenInkError)),
+		ui.PartStyle(partAuthor, styles.FontSemibold(), styles.TextColor(ui.TokenInk)),
+		ui.PartStyle(partTime, styles.TabularNums()),
+		ui.PartStyle(partContent, styles.MaxWFull(), styles.WrapBreakWord(), styles.WhitespacePreWrap()),
+		ui.PartStyle(partFooter, styles.Flex(), styles.ItemsCenter(), styles.Gap(2), styles.TextXs(), styles.TextColor(ui.TokenInkSoft)),
+		ui.PartStyle(partStatus,
+			styles.InlineFlex(), styles.ItemsCenter(),
+			styles.Data(styles.SelectorParam("status=read"), styles.TextColor(ui.TokenPaletteInk)),
+			styles.Data(styles.SelectorParam("status=failed"), styles.TextColor(ui.TokenInkError)),
 		),
-		PartStyle(partStatusLabel, SrOnly()),
+		ui.PartStyle(partStatusLabel, styles.SrOnly()),
 	),
 
-	RecipeVariant(keyDirection, string(incoming)),
-	RecipeVariant(keyDirection, string(outgoing),
-		RootStyle(FlexRowReverse()),
-		PartStyle(partBody, ItemsEnd()),
+	ui.RecipeVariant(keyDirection, string(incoming)),
+	ui.RecipeVariant(keyDirection, string(outgoing),
+		ui.RootStyle(styles.FlexRowReverse()),
+		ui.PartStyle(partBody, styles.ItemsEnd()),
 	),
 
-	RecipeVariant(KeyVariant, string(Bubble),
-		RootStyle(ItemsEnd()),
-		PartStyle(partContent, Rounded2xl(), BgColor(TokenSurfaceTint)),
+	ui.RecipeVariant(ui.KeyVariant, string(Bubble),
+		ui.RootStyle(styles.ItemsEnd()),
+		ui.PartStyle(partContent, styles.Rounded2xl(), styles.BgColor(ui.TokenSurfaceTint)),
 	),
-	RecipeVariant(KeyVariant, string(Plain),
-		RootStyle(ItemsStart()),
+	ui.RecipeVariant(ui.KeyVariant, string(Plain),
+		ui.RootStyle(styles.ItemsStart()),
 	),
 
-	RecipeVariant(KeySize, string(SizeSm), RootStyle(TextSm()), PartStyle(partContent, Px(3), PyBy(Rem(0.375)))),
-	RecipeVariant(KeySize, string(SizeMd), RootStyle(TextSm()), PartStyle(partContent, Px(4), Py(2))),
-	RecipeVariant(KeySize, string(SizeLg), RootStyle(TextBase()), PartStyle(partContent, Px(5), PyBy(Rem(0.625)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeSm), ui.RootStyle(styles.TextSm()), ui.PartStyle(partContent, styles.Px(3), styles.PyBy(value.Rem(0.375)))),
+	ui.RecipeVariant(ui.KeySize, string(SizeMd), ui.RootStyle(styles.TextSm()), ui.PartStyle(partContent, styles.Px(4), styles.Py(2))),
+	ui.RecipeVariant(ui.KeySize, string(SizeLg), ui.RootStyle(styles.TextBase()), ui.PartStyle(partContent, styles.Px(5), styles.PyBy(value.Rem(0.625)))),
 
 	// The reader's own bubbles take the palette's colour, and each bubble
 	// points at its author's side with a sharper bottom corner.
-	RecipeCompound(map[VariantKey]string{KeyVariant: string(Bubble), keyDirection: string(incoming)},
-		PartStyle(partContent, RoundedEs(Rem(0.25))),
+	ui.RecipeCompound(map[ui.VariantKey]string{ui.KeyVariant: string(Bubble), keyDirection: string(incoming)},
+		ui.PartStyle(partContent, styles.RoundedEs(value.Rem(0.25))),
 	),
-	RecipeCompound(map[VariantKey]string{KeyVariant: string(Bubble), keyDirection: string(outgoing)},
-		PartStyle(partContent, RoundedEe(Rem(0.25)), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)),
+	ui.RecipeCompound(map[ui.VariantKey]string{ui.KeyVariant: string(Bubble), keyDirection: string(outgoing)},
+		ui.PartStyle(partContent, styles.RoundedEe(value.Rem(0.25)), styles.BgColor(ui.TokenPaletteFill), styles.TextColor(ui.TokenPaletteOnFill)),
 	),
 	// Plain messages all start at the same edge, without padding.
-	RecipeCompound(map[VariantKey]string{KeyVariant: string(Plain)},
-		PartStyle(partContent, CssP(0)),
+	ui.RecipeCompound(map[ui.VariantKey]string{ui.KeyVariant: string(Plain)},
+		ui.PartStyle(partContent, styles.P(0)),
 	),
-	RecipeCompound(map[VariantKey]string{KeyVariant: string(Plain), keyDirection: string(outgoing)},
-		RootStyle(FlexRow()),
-		PartStyle(partBody, ItemsStart()),
+	ui.RecipeCompound(map[ui.VariantKey]string{ui.KeyVariant: string(Plain), keyDirection: string(outgoing)},
+		ui.RootStyle(styles.FlexRow()),
+		ui.PartStyle(partBody, styles.ItemsStart()),
 	),
 
-	RecipeDefault(keyDirection, string(incoming)),
-	RecipeDefault(KeyVariant, string(Bubble)),
-	RecipeDefault(KeySize, string(SizeMd)),
+	ui.RecipeDefault(keyDirection, string(incoming)),
+	ui.RecipeDefault(ui.KeyVariant, string(Bubble)),
+	ui.RecipeDefault(ui.KeySize, string(SizeMd)),
 
-	RecipeStylesheet(messageStylesheet),
+	ui.RecipeStylesheet(messageStylesheet),
 )
 
 // laterInGroup matches what is inside every message of a group but the

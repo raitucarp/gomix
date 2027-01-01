@@ -171,8 +171,8 @@ func chatComposerWithActions() IsComponent {
 
 func chatPalette() IsComponent {
 	return ChatLog(
-		ChatMessage(ChatMessageContent(Text("Teal")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteTeal(),
-		ChatMessage(ChatMessageContent(Text("Green")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteGreen(),
-		ChatMessage(ChatMessageContent(Text("Orange")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteOrange(),
+		ChatMessage(ChatMessageContent(Text("Teal")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteTeal),
+		ChatMessage(ChatMessageContent(Text("Green")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteGreen),
+		ChatMessage(ChatMessageContent(Text("Orange")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteOrange),
 	)
 }
