@@ -11,7 +11,7 @@ const searchDelay = 300 * time.Millisecond
 // of value (Changed) once typing pauses (Delay), and the search field's
 // own search, as its clear button sends; the answer replaces the results.
 func SearchForm(query string) IsComponent {
-	field := Input().TypeSearch().Name(queryField).Value(query).Placeholder("Search by name, email or phone").AutoComplete("off")
+	field := Input().TypeSearch().Name(queryField).Value(query).Placeholder("Search by name, email or phone").AutoCompleteOff()
 	return Form(
 		Field(
 			FieldLabel(Text("Search")),

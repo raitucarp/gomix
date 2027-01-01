@@ -38,9 +38,9 @@ func ShippingAddressFieldset(prefix string) *FieldsetRootComponent {
 		FieldsetLegend(Text("Shipping address")),
 		FieldsetHelperText(Text("Where we deliver your order.")),
 		FieldsetContent(
-			Field(FieldLabel(Text("Street")), Input().Name(prefix+"-street").AutoComplete("street-address")),
-			Field(FieldLabel(Text("City")), Input().Name(prefix+"-city").AutoComplete("address-level2")),
-			Field(FieldLabel(Text("Postal code")), Input().Name(prefix+"-postal-code").AutoComplete("postal-code")),
+			Field(FieldLabel(Text("Street")), Input().Name(prefix+"-street").AutoCompleteStreetAddress()),
+			Field(FieldLabel(Text("City")), Input().Name(prefix+"-city").AutoCompleteAddressLevel2()),
+			Field(FieldLabel(Text("Postal code")), Input().Name(prefix+"-postal-code").AutoCompletePostalCode()),
 		),
 	)
 }
@@ -50,9 +50,9 @@ func basicFieldset() IsComponent {
 		FieldsetLegend(Text("Shipping address")),
 		FieldsetHelperText(Text("Where we deliver your order.")),
 		FieldsetContent(
-			Field(FieldLabel(Text("Street")), Input().Name("shipping-street").AutoComplete("street-address")),
-			Field(FieldLabel(Text("City")), Input().Name("shipping-city").AutoComplete("address-level2")),
-			Field(FieldLabel(Text("Postal code")), Input().Name("shipping-postal-code").AutoComplete("postal-code")),
+			Field(FieldLabel(Text("Street")), Input().Name("shipping-street").AutoCompleteStreetAddress()),
+			Field(FieldLabel(Text("City")), Input().Name("shipping-city").AutoCompleteAddressLevel2()),
+			Field(FieldLabel(Text("Postal code")), Input().Name("shipping-postal-code").AutoCompletePostalCode()),
 		),
 	)
 }

@@ -8,7 +8,7 @@ package guestbook
 func signForm(draft Draft) IsComponent {
 	form := Form(
 		textField("Your name", draft.NameProblem,
-			Input().Name(nameField).Value(draft.Name).MaxLength(longestName).AutoComplete("nickname")),
+			Input().Name(nameField).Value(draft.Name).MaxLength(longestName).AutoCompleteNickname()),
 		textField("Your message", draft.MessageProblem,
 			Textarea().Name(messageField).Value(draft.Message).MaxLength(longestMessage).Rows(4)),
 		Button(Text("Sign the guestbook")).TypeSubmit().VariantSolid().PaletteTeal(),

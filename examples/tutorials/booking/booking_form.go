@@ -23,9 +23,9 @@ func BookingForm(event Event, draft Draft) IsComponent {
 			labelledField("Seats, up to "+strconv.Itoa(mostSeats), draft.SeatsProblem,
 				Input().TypeNumber().Name(seatsField).Value(draft.SeatsText).Required().Component().W(24)),
 			labelledField("Name", draft.NameProblem,
-				Input().Name(nameField).Value(draft.Name).Required().AutoComplete("name")),
+				Input().Name(nameField).Value(draft.Name).Required().AutoCompleteName()),
 			labelledField("Email", draft.EmailProblem,
-				Input().TypeEmail().Name(emailField).Value(draft.Email).Required().AutoComplete("email")),
+				Input().TypeEmail().Name(emailField).Value(draft.Email).Required().AutoCompleteEmail()),
 			Button(Text("Book"), LuTicket()).TypeSubmit().PaletteTeal(),
 		).Gap(4).AlignStart(),
 	).Action(EventRoute.Href(EventAddress{Slug: event.Slug})).MethodPost()

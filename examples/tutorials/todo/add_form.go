@@ -9,7 +9,7 @@ func AddForm(problem string) IsComponent {
 	field := Field(
 		FieldLabel(Text("New task")),
 		Stack(
-			Input().Name(titleField).MaxLength(longestTitle).Placeholder("What is there to do?").AutoComplete("off"),
+			Input().Name(titleField).MaxLength(longestTitle).Placeholder("What is there to do?").AutoCompleteOff(),
 			Button(LuPlus(), Text("Add")).TypeSubmit().VariantSolid().PaletteTeal(),
 		).DirectionRow().Gap(2),
 		If(problem != "", FieldErrorText(FieldErrorIcon(), Text(problem))),

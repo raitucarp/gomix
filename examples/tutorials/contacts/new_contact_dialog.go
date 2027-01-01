@@ -17,11 +17,11 @@ func NewContactDialog(draft Draft) IsComponent {
 				Form(
 					Stack(
 						labelledField("Name", draft.NameProblem, true,
-							Input().Name(nameField).Value(draft.Name).MaxLength(longestName).AutoComplete("name")),
+							Input().Name(nameField).Value(draft.Name).MaxLength(longestName).AutoCompleteName()),
 						labelledField("Email", draft.EmailProblem, true,
-							Input().TypeEmail().Name(emailField).Value(draft.Email).AutoComplete("email")),
+							Input().TypeEmail().Name(emailField).Value(draft.Email).AutoCompleteEmail()),
 						labelledField("Telephone", draft.PhoneProblem, false,
-							Input().TypeTelephone().Name(phoneField).Value(draft.Phone).AutoComplete("tel")),
+							Input().TypeTelephone().Name(phoneField).Value(draft.Phone).AutoCompleteTelephone()),
 						Button(Text("Add them")).TypeSubmit().VariantSolid().PaletteTeal(),
 					).Gap(4).AlignStart(),
 				).Action(string(ContactsRoute.Path())).MethodPost(),
