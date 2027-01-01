@@ -1,0 +1,21 @@
+type ChatMessage struct {
+	Text string `json:"text"`
+}
+
+type ChatEvent struct {
+	Author string `json:"author"`
+	Text   string `json:"text"`
+}
+
+func chat(socket *Socket[RoomAddress, ChatMessage, ChatEvent]) error {
+	author, _ := socket.Cookie("name")
+	for message, err := range socket.Receive() {
+		if err != nil {
+			return err
+		}
+		if err := socket.Send(ChatEvent{Author: author, Text: message.Text}); err != nil {
+			return err
+		}
+	}
+	return nil
+}

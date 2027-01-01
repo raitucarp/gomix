@@ -1,0 +1,9 @@
+const RoomFull CloseCode = 4001
+
+func chat(socket *Socket[RoomAddress, ChatMessage, ChatEvent]) error {
+	room := rooms.Of(socket.Address.Room)
+	if room.Subscribers() >= 50 {
+		return socket.Close(RoomFull, "The room is full.")
+	}
+	...
+}

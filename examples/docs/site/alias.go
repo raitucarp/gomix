@@ -379,6 +379,7 @@ var (
 	LuBraces                          = lu.LuBraces
 	LuBrush                           = lu.LuBrush
 	LuBug                             = lu.LuBug
+	LuCable                           = lu.LuCable
 	LuCalendar                        = lu.LuCalendar
 	LuCalendarClock                   = lu.LuCalendarClock
 	LuCalendarDays                    = lu.LuCalendarDays

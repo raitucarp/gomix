@@ -1,0 +1,16 @@
+var rooms = NewTopics[int, ChatEvent]()
+
+func chat(socket *Socket[RoomAddress, ChatMessage, ChatEvent]) error {
+	room := rooms.Of(socket.Address.Room)
+	socket.Join(room)
+	for message, err := range socket.Receive() {
+		if err != nil {
+			return err
+		}
+		room.Publish(ChatEvent{Text: message.Text})
+	}
+	return nil
+}
+
+// Anything else may publish too, such as an API operation.
+rooms.Publish(42, ChatEvent{Author: "gomix", Text: "The room closes at ten."})

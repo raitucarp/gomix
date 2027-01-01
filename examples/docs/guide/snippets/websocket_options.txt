@@ -1,0 +1,8 @@
+WebSocket(
+	UseMiddleware(signedIn),
+	SocketAt(RoomSocketRoute, chat,
+		SocketOrigins("app.example.com", "*.example.com"),
+		SocketReadLimit(4<<10),
+		SocketPingEvery(15*time.Second),
+	),
+)
