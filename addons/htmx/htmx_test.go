@@ -74,6 +74,10 @@ func TestAttributes(t *testing.T) {
 		{"sync default", func(builder *htmx) { builder.SyncAbort() }, "hx-sync", "this:abort"},
 		{"sync with", func(builder *htmx) { builder.SyncQueueLast().SyncWith(Closest("form")) }, "hx-sync", "closest form:queue last"},
 		{"extensions", func(builder *htmx) { builder.Extensions("json-enc", "preload") }, "hx-ext", "json-enc,preload"},
+		{"extensions add up", func(builder *htmx) {
+			builder.Extensions("preload").ConnectSocket("/ws").Extensions(ExtensionWebSocket)
+		}, "hx-ext", "preload,ws"},
+		{"connect socket", func(builder *htmx) { builder.ConnectSocket("/ws/rooms/1") }, "ws-connect", "/ws/rooms/1"},
 		{"inherit", func(builder *htmx) { builder.Inherit("hx-target", "hx-swap") }, "hx-inherit", "hx-target hx-swap"},
 		{"inherit all", func(builder *htmx) { builder.InheritAll() }, "hx-inherit", "*"},
 		{"disinherit", func(builder *htmx) { builder.Disinherit("hx-target") }, "hx-disinherit", "hx-target"},
@@ -94,9 +98,9 @@ func TestAttributes(t *testing.T) {
 }
 
 func TestBooleanAttributes(t *testing.T) {
-	builder := Htmx(button()).Disable().Preserve().HistoryElement()
+	builder := Htmx(button()).Disable().Preserve().HistoryElement().SendToSocket()
 	rendered := builder.Render()
-	for _, attribute := range []string{"hx-disable", "hx-preserve", "hx-history-elt"} {
+	for _, attribute := range []string{"hx-disable", "hx-preserve", "hx-history-elt", "ws-send"} {
 		if !containsWord(rendered, attribute) {
 			t.Errorf("%s missing from %s", attribute, rendered)
 		}

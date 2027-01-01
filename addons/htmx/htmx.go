@@ -14,6 +14,8 @@ type htmx struct {
 	request  requestConfiguration
 	sync     synchronization
 	triggers []string
+	// extensions are those hx-ext turns on.
+	extensions []Extension
 }
 
 // Htmx returns a builder for the htmx attributes of a component's element.
