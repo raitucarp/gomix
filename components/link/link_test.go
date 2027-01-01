@@ -3,6 +3,7 @@ package link
 import (
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"strings"
 	"testing"
 )
@@ -29,6 +30,15 @@ func TestExternalOpensSafelyInANewTabAndSaysSo(t *testing.T) {
 func TestCurrentMarksThePage(t *testing.T) {
 	if html := Root(element.Text("Home")).Current().Element().Render(); !strings.Contains(html, `aria-current="page"`) {
 		t.Errorf("current link lacks aria-current:\n%s", html)
+	}
+}
+
+func TestLanguageNamesTheLanguageOfThePageAndOfTheWords(t *testing.T) {
+	html := Root(element.Text("Bahasa Indonesia")).Href("/id/").Language(i18n.Indonesian).Element().Render()
+	for _, want := range []string{`hreflang="id"`, `lang="id"`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("language link lacks %s:\n%s", want, html)
+		}
 	}
 }
 

@@ -3,7 +3,7 @@ package tutorial
 func init() {
 	Register(DocumentationPage{
 		Section: Tutorials,
-		Order:   3,
+		Order:   10,
 		Slug:    "landing",
 		Title:   "Build a landing page",
 		Summary: "A hero, a feature grid with icons, pricing and questions, for every screen size.",

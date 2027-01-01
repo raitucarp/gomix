@@ -5,6 +5,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/glyph"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 )
 
 // RootComponent is a hyperlink.
@@ -45,6 +46,17 @@ func (link *RootComponent) External() *RootComponent {
 	hint := element.Span(element.Text(externalHint)).Element()
 	recipe.Part(hint, partExternalHint)
 	link.element.Children(indicator, hint)
+	return link
+}
+
+// Language says the link goes to a page in language, as a language
+// switcher's links do: hreflang tells browsers and search engines, lang
+// lets a screen reader say the link's own words, such as "Bahasa
+// Indonesia", in that language, and a page in another language leaves the
+// address as it is instead of pointing it at its own language.
+func (link *RootComponent) Language(language i18n.Language) *RootComponent {
+	link.element.AddAttribute("hreflang", string(language))
+	link.element.Lang(element.LanguageCode(language))
 	return link
 }
 

@@ -3,7 +3,7 @@ package tutorial
 func init() {
 	Register(DocumentationPage{
 		Section: Tutorials,
-		Order:   4,
+		Order:   12,
 		Slug:    "theming",
 		Title:   "Theme an app",
 		Summary: "Extend the theme with Open Props, add a palette, style buttons with a recipe, and support dark mode.",

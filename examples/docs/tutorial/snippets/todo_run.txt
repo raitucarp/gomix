@@ -1,0 +1,4 @@
+cd examples/tutorials/todo
+
+# serve it on http://localhost:3000
+go run ./cmd/todo

@@ -4,7 +4,192 @@ package link
 
 import (
 	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/i18n"
 )
+
+// LanguageArabic is Language(i18n.Arabic).
+func (component *RootComponent) LanguageArabic() *RootComponent {
+	return component.Language(i18n.Arabic)
+}
+
+// LanguageBengali is Language(i18n.Bengali).
+func (component *RootComponent) LanguageBengali() *RootComponent {
+	return component.Language(i18n.Bengali)
+}
+
+// LanguageChineseSimplified is Language(i18n.ChineseSimplified).
+func (component *RootComponent) LanguageChineseSimplified() *RootComponent {
+	return component.Language(i18n.ChineseSimplified)
+}
+
+// LanguageChineseTraditional is Language(i18n.ChineseTraditional).
+func (component *RootComponent) LanguageChineseTraditional() *RootComponent {
+	return component.Language(i18n.ChineseTraditional)
+}
+
+// LanguageCzech is Language(i18n.Czech).
+func (component *RootComponent) LanguageCzech() *RootComponent { return component.Language(i18n.Czech) }
+
+// LanguageDanish is Language(i18n.Danish).
+func (component *RootComponent) LanguageDanish() *RootComponent {
+	return component.Language(i18n.Danish)
+}
+
+// LanguageDutch is Language(i18n.Dutch).
+func (component *RootComponent) LanguageDutch() *RootComponent { return component.Language(i18n.Dutch) }
+
+// LanguageEnglish is Language(i18n.English).
+func (component *RootComponent) LanguageEnglish() *RootComponent {
+	return component.Language(i18n.English)
+}
+
+// LanguageFilipino is Language(i18n.Filipino).
+func (component *RootComponent) LanguageFilipino() *RootComponent {
+	return component.Language(i18n.Filipino)
+}
+
+// LanguageFinnish is Language(i18n.Finnish).
+func (component *RootComponent) LanguageFinnish() *RootComponent {
+	return component.Language(i18n.Finnish)
+}
+
+// LanguageFrench is Language(i18n.French).
+func (component *RootComponent) LanguageFrench() *RootComponent {
+	return component.Language(i18n.French)
+}
+
+// LanguageGerman is Language(i18n.German).
+func (component *RootComponent) LanguageGerman() *RootComponent {
+	return component.Language(i18n.German)
+}
+
+// LanguageGreek is Language(i18n.Greek).
+func (component *RootComponent) LanguageGreek() *RootComponent { return component.Language(i18n.Greek) }
+
+// LanguageHebrew is Language(i18n.Hebrew).
+func (component *RootComponent) LanguageHebrew() *RootComponent {
+	return component.Language(i18n.Hebrew)
+}
+
+// LanguageHindi is Language(i18n.Hindi).
+func (component *RootComponent) LanguageHindi() *RootComponent { return component.Language(i18n.Hindi) }
+
+// LanguageHungarian is Language(i18n.Hungarian).
+func (component *RootComponent) LanguageHungarian() *RootComponent {
+	return component.Language(i18n.Hungarian)
+}
+
+// LanguageIndonesian is Language(i18n.Indonesian).
+func (component *RootComponent) LanguageIndonesian() *RootComponent {
+	return component.Language(i18n.Indonesian)
+}
+
+// LanguageItalian is Language(i18n.Italian).
+func (component *RootComponent) LanguageItalian() *RootComponent {
+	return component.Language(i18n.Italian)
+}
+
+// LanguageJapanese is Language(i18n.Japanese).
+func (component *RootComponent) LanguageJapanese() *RootComponent {
+	return component.Language(i18n.Japanese)
+}
+
+// LanguageJavanese is Language(i18n.Javanese).
+func (component *RootComponent) LanguageJavanese() *RootComponent {
+	return component.Language(i18n.Javanese)
+}
+
+// LanguageKorean is Language(i18n.Korean).
+func (component *RootComponent) LanguageKorean() *RootComponent {
+	return component.Language(i18n.Korean)
+}
+
+// LanguageMalay is Language(i18n.Malay).
+func (component *RootComponent) LanguageMalay() *RootComponent { return component.Language(i18n.Malay) }
+
+// LanguageMarathi is Language(i18n.Marathi).
+func (component *RootComponent) LanguageMarathi() *RootComponent {
+	return component.Language(i18n.Marathi)
+}
+
+// LanguageNorwegian is Language(i18n.Norwegian).
+func (component *RootComponent) LanguageNorwegian() *RootComponent {
+	return component.Language(i18n.Norwegian)
+}
+
+// LanguagePersian is Language(i18n.Persian).
+func (component *RootComponent) LanguagePersian() *RootComponent {
+	return component.Language(i18n.Persian)
+}
+
+// LanguagePolish is Language(i18n.Polish).
+func (component *RootComponent) LanguagePolish() *RootComponent {
+	return component.Language(i18n.Polish)
+}
+
+// LanguagePortugueseBrazil is Language(i18n.PortugueseBrazil).
+func (component *RootComponent) LanguagePortugueseBrazil() *RootComponent {
+	return component.Language(i18n.PortugueseBrazil)
+}
+
+// LanguagePortuguesePortugal is Language(i18n.PortuguesePortugal).
+func (component *RootComponent) LanguagePortuguesePortugal() *RootComponent {
+	return component.Language(i18n.PortuguesePortugal)
+}
+
+// LanguageRomanian is Language(i18n.Romanian).
+func (component *RootComponent) LanguageRomanian() *RootComponent {
+	return component.Language(i18n.Romanian)
+}
+
+// LanguageRussian is Language(i18n.Russian).
+func (component *RootComponent) LanguageRussian() *RootComponent {
+	return component.Language(i18n.Russian)
+}
+
+// LanguageSpanish is Language(i18n.Spanish).
+func (component *RootComponent) LanguageSpanish() *RootComponent {
+	return component.Language(i18n.Spanish)
+}
+
+// LanguageSwahili is Language(i18n.Swahili).
+func (component *RootComponent) LanguageSwahili() *RootComponent {
+	return component.Language(i18n.Swahili)
+}
+
+// LanguageSwedish is Language(i18n.Swedish).
+func (component *RootComponent) LanguageSwedish() *RootComponent {
+	return component.Language(i18n.Swedish)
+}
+
+// LanguageTamil is Language(i18n.Tamil).
+func (component *RootComponent) LanguageTamil() *RootComponent { return component.Language(i18n.Tamil) }
+
+// LanguageTelugu is Language(i18n.Telugu).
+func (component *RootComponent) LanguageTelugu() *RootComponent {
+	return component.Language(i18n.Telugu)
+}
+
+// LanguageThai is Language(i18n.Thai).
+func (component *RootComponent) LanguageThai() *RootComponent { return component.Language(i18n.Thai) }
+
+// LanguageTurkish is Language(i18n.Turkish).
+func (component *RootComponent) LanguageTurkish() *RootComponent {
+	return component.Language(i18n.Turkish)
+}
+
+// LanguageUkrainian is Language(i18n.Ukrainian).
+func (component *RootComponent) LanguageUkrainian() *RootComponent {
+	return component.Language(i18n.Ukrainian)
+}
+
+// LanguageUrdu is Language(i18n.Urdu).
+func (component *RootComponent) LanguageUrdu() *RootComponent { return component.Language(i18n.Urdu) }
+
+// LanguageVietnamese is Language(i18n.Vietnamese).
+func (component *RootComponent) LanguageVietnamese() *RootComponent {
+	return component.Language(i18n.Vietnamese)
+}
 
 // PaletteBlue is Palette(ui.PaletteBlue).
 func (component *RootComponent) PaletteBlue() *RootComponent {

@@ -3,7 +3,7 @@ package tutorial
 func init() {
 	Register(DocumentationPage{
 		Section: Tutorials,
-		Order:   1,
+		Order:   11,
 		Slug:    "blog",
 		Title:   "Build a blog",
 		Summary: "Pages, a shared layout, a route per post and a static build.",

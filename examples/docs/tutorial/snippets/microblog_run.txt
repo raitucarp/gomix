@@ -1,0 +1,4 @@
+cd examples/tutorials/microblog
+
+# serve it on http://localhost:3000
+go run ./cmd/microblog

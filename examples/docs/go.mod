@@ -9,16 +9,29 @@ require (
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
 	github.com/raitucarp/gomix/addons/highlight v0.0.0
-	github.com/raitucarp/gomix/addons/markdown v0.0.0-00010101000000-000000000000
+	github.com/raitucarp/gomix/addons/markdown v0.0.0
 	github.com/raitucarp/gomix/addons/math v0.0.0
 	github.com/raitucarp/gomix/addons/motion v0.0.0
 	github.com/raitucarp/gomix/addons/socialcard v0.0.0
 	github.com/raitucarp/gomix/addons/three v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/booking v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/cafe v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/contacts v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/expenses v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/guestbook v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/handbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/microblog v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/shop v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/shortener v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/todo v0.0.0
 	github.com/raitucarp/gomix/icons v0.1.2
 	github.com/raitucarp/gomix/icons/ant-design-icons v0.1.1
 	github.com/raitucarp/gomix/icons/bootstrap-icons v0.1.1
@@ -76,11 +89,37 @@ replace github.com/raitucarp/gomix v0.0.36 => ../../
 
 replace github.com/raitucarp/gomix/examples/tutorials/blog => ../tutorials/blog
 
+replace github.com/raitucarp/gomix/examples/tutorials/booking => ../tutorials/booking
+
+replace github.com/raitucarp/gomix/examples/tutorials/cafe => ../tutorials/cafe
+
 replace github.com/raitucarp/gomix/examples/tutorials/chat => ../tutorials/chat
 
 replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/dashboard
 
+replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/gallery
+
+replace github.com/raitucarp/gomix/examples/tutorials/guestbook => ../tutorials/guestbook
+
+replace github.com/raitucarp/gomix/examples/tutorials/handbook => ../tutorials/handbook
+
+replace github.com/raitucarp/gomix/examples/tutorials/todo => ../tutorials/todo
+
+replace github.com/raitucarp/gomix/examples/tutorials/shop => ../tutorials/shop
+
+replace github.com/raitucarp/gomix/examples/tutorials/expenses => ../tutorials/expenses
+
+replace github.com/raitucarp/gomix/examples/tutorials/contacts => ../tutorials/contacts
+
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
+
+replace github.com/raitucarp/gomix/examples/tutorials/microblog => ../tutorials/microblog
+
+replace github.com/raitucarp/gomix/examples/tutorials/poll => ../tutorials/poll
+
+replace github.com/raitucarp/gomix/examples/tutorials/quiz => ../tutorials/quiz
+
+replace github.com/raitucarp/gomix/examples/tutorials/shortener => ../tutorials/shortener
 
 replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/theming
 

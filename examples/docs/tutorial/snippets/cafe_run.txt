@@ -1,0 +1,7 @@
+cd examples/tutorials/cafe
+
+# serve it on http://localhost:3000
+go run ./cmd/cafe
+
+# or write every page in every language into ./dist
+go run ./cmd/cafe -ssg

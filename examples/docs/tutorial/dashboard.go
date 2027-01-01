@@ -3,7 +3,7 @@ package tutorial
 func init() {
 	Register(DocumentationPage{
 		Section: Tutorials,
-		Order:   2,
+		Order:   20,
 		Slug:    "dashboard",
 		Title:   "Build a dashboard",
 		Summary: "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment.",

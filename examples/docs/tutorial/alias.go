@@ -5,66 +5,143 @@ package tutorial
 import (
 	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
+	code "github.com/raitucarp/gomix/components/code"
 	icon "github.com/raitucarp/gomix/components/icon"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
 	blog "github.com/raitucarp/gomix/examples/tutorials/blog"
+	booking "github.com/raitucarp/gomix/examples/tutorials/booking"
+	cafe "github.com/raitucarp/gomix/examples/tutorials/cafe"
 	chat "github.com/raitucarp/gomix/examples/tutorials/chat"
+	contacts "github.com/raitucarp/gomix/examples/tutorials/contacts"
 	dashboard "github.com/raitucarp/gomix/examples/tutorials/dashboard"
+	expenses "github.com/raitucarp/gomix/examples/tutorials/expenses"
+	gallery "github.com/raitucarp/gomix/examples/tutorials/gallery"
+	guestbook "github.com/raitucarp/gomix/examples/tutorials/guestbook"
+	handbook "github.com/raitucarp/gomix/examples/tutorials/handbook"
 	landing "github.com/raitucarp/gomix/examples/tutorials/landing"
+	microblog "github.com/raitucarp/gomix/examples/tutorials/microblog"
+	poll "github.com/raitucarp/gomix/examples/tutorials/poll"
+	quiz "github.com/raitucarp/gomix/examples/tutorials/quiz"
+	shop "github.com/raitucarp/gomix/examples/tutorials/shop"
+	shortener "github.com/raitucarp/gomix/examples/tutorials/shortener"
 	theming "github.com/raitucarp/gomix/examples/tutorials/theming"
+	todo "github.com/raitucarp/gomix/examples/tutorials/todo"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
 )
 
 type (
-	LocationPath      = gomix.LocationPath
-	IsComponent       = components.IsComponent
-	HtmlElement       = element.HtmlElement
-	DocumentationPage = site.DocumentationPage
-	BlogPost          = blog.Post
-	DashboardStat     = dashboard.Stat
-	LandingPlan       = landing.Plan
-	Value             = value.Value
+	LocationPath        = gomix.LocationPath
+	IsComponent         = components.IsComponent
+	HtmlElement         = element.HtmlElement
+	DocumentationPage   = site.DocumentationPage
+	BlogPost            = blog.Post
+	DashboardStat       = dashboard.Stat
+	GuestbookEntry      = guestbook.Entry
+	LandingPlan         = landing.Plan
+	QuizQuestionAddress = quiz.QuestionAddress
+	ShortenerShortLink  = shortener.ShortLink
+	ShortenerSubmission = shortener.Submission
+	TodoTask            = todo.Task
+	Value               = value.Value
 )
 
 const (
-	TokenEdge        = ui.TokenEdge
-	TokenSurfaceSoft = ui.TokenSurfaceSoft
+	TokenEdge              = ui.TokenEdge
+	TokenSurfaceSoft       = ui.TokenSurfaceSoft
+	ShortenerProblemNotWeb = shortener.ProblemNotWeb
 )
 
 var (
-	Name               = gomix.Name
-	Icon               = icon.Root
-	Div                = element.Div
-	Label              = element.Label
-	Section            = element.Section
-	Summary            = element.Summary
-	Title              = element.Title
-	CodeListing        = site.CodeListing
-	Content            = site.Content
-	Gallery            = site.Gallery
-	Register           = site.Register
-	SectionGalleryCard = site.SectionGalleryCard
-	SourceExcerpt      = site.SourceExcerpt
-	SourceFile         = site.SourceFile
-	Tutorials          = site.Tutorials
-	BlogPostCard       = blog.PostCard
-	BlogSource         = blog.Source
-	ChatSource         = chat.Source
-	DashboardSource    = dashboard.Source
-	DashboardStatCard  = dashboard.StatCard
-	LandingPlanCard    = landing.PlanCard
-	LandingSource      = landing.Source
-	ThemingSource      = theming.Source
-	LuMessagesSquare   = lu.LuMessagesSquare
-	BgColor            = styles.BgColor
-	Border             = styles.Border
-	BorderColor        = styles.BorderColor
-	Order              = styles.Order
-	RoundedLg          = styles.RoundedLg
+	Name                        = gomix.Name
+	Code                        = code.Root
+	Icon                        = icon.Root
+	Div                         = element.Div
+	Label                       = element.Label
+	Section                     = element.Section
+	Summary                     = element.Summary
+	Title                       = element.Title
+	CodeFile                    = site.CodeFile
+	CodeListing                 = site.CodeListing
+	Content                     = site.Content
+	Gallery                     = site.Gallery
+	Note                        = site.Note
+	Register                    = site.Register
+	SectionGalleryCard          = site.SectionGalleryCard
+	SourceExcerpt               = site.SourceExcerpt
+	SourceFile                  = site.SourceFile
+	Tutorials                   = site.Tutorials
+	BlogPostCard                = blog.PostCard
+	BlogSource                  = blog.Source
+	BookingSampleEventCard      = booking.SampleEventCard
+	BookingSampleForm           = booking.SampleForm
+	BookingSampleTicket         = booking.SampleTicket
+	BookingSource               = booking.Source
+	CafeSampleDishes            = cafe.SampleDishes
+	CafeSampleSwitcher          = cafe.SampleSwitcher
+	CafeSource                  = cafe.Source
+	ChatSource                  = chat.Source
+	ContactsSampleCard          = contacts.SampleCard
+	ContactsSampleResults       = contacts.SampleResults
+	ContactsSource              = contacts.Source
+	DashboardSource             = dashboard.Source
+	DashboardStatCard           = dashboard.StatCard
+	ExpensesSampleCategoryChart = expenses.SampleCategoryChart
+	ExpensesSampleForm          = expenses.SampleForm
+	ExpensesSampleStatistics    = expenses.SampleStatistics
+	ExpensesSource              = expenses.Source
+	GallerySource               = gallery.Source
+	GuestbookCheckDraft         = guestbook.CheckDraft
+	GuestbookEntryCard          = guestbook.EntryCard
+	GuestbookSignForm           = guestbook.SignForm
+	GuestbookSource             = guestbook.Source
+	HandbookSampleChapter       = handbook.SampleChapter
+	HandbookSampleSidebar       = handbook.SampleSidebar
+	HandbookSource              = handbook.Source
+	LandingPlanCard             = landing.PlanCard
+	LandingSource               = landing.Source
+	MicroblogSampleComposer     = microblog.SampleComposer
+	MicroblogSamplePostCard     = microblog.SamplePostCard
+	MicroblogSource             = microblog.Source
+	PollBallot                  = poll.Ballot
+	PollResultsPreview          = poll.ResultsPreview
+	PollSource                  = poll.Source
+	QuizAskQuestion             = quiz.AskQuestion
+	QuizResult                  = quiz.Result
+	QuizSource                  = quiz.Source
+	ShopSampleReceipt           = shop.SampleReceipt
+	ShopSource                  = shop.Source
+	ShortenerResultCard         = shortener.ResultCard
+	ShortenerShortenForm        = shortener.ShortenForm
+	ShortenerSource             = shortener.Source
+	ThemingSource               = theming.Source
+	TodoAddForm                 = todo.AddForm
+	TodoRemaining               = todo.Remaining
+	TodoSource                  = todo.Source
+	TodoTaskItem                = todo.TaskItem
+	LuBookOpen                  = lu.LuBookOpen
+	LuBookUser                  = lu.LuBookUser
+	LuImages                    = lu.LuImages
+	LuLanguages                 = lu.LuLanguages
+	LuLink2                     = lu.LuLink2
+	LuListChecks                = lu.LuListChecks
+	LuListTodo                  = lu.LuListTodo
+	LuMessagesSquare            = lu.LuMessagesSquare
+	LuNotebookPen               = lu.LuNotebookPen
+	LuShoppingBasket            = lu.LuShoppingBasket
+	LuTicket                    = lu.LuTicket
+	LuVote                      = lu.LuVote
+	LuWallet                    = lu.LuWallet
+	LuWaves                     = lu.LuWaves
+	BgColor                     = styles.BgColor
+	Border                      = styles.Border
+	BorderColor                 = styles.BorderColor
+	Order                       = styles.Order
+	RoundedLg                   = styles.RoundedLg
+	Target                      = styles.Target
 )
 
 func Headline[Said site.Words](p0 Said) *site.HtmlElement {
@@ -93,4 +170,8 @@ func Px[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Py[Step](p0)
+}
+
+func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
+	return value.Number[T](p0)
 }

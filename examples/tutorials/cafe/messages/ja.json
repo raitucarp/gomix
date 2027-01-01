@@ -1,0 +1,31 @@
+{
+  "Home": "ホーム",
+  "Menu": "メニュー",
+  "Languages": "言語",
+  "Tagline": "朝6時から、ジョグジャカルタ流の朝ごはん",
+  "Welcome": "おはようございます！",
+  "Introduction": "温かいご飯に甘いお茶、できたてのお菓子。マリオボロ通りから歩いてすぐです。",
+  "DishesToday": {
+    "other": "本日のメニューは{count:number}品"
+  },
+  "SeeTheMenu": "メニューを見る",
+  "OpeningHours": "営業時間",
+  "EveryDay": "毎日 {opens}〜{closes}",
+  "FindUs": "アクセス",
+  "Price": "{amount}ルピア",
+  "Plates": "お食事",
+  "Drinks": "ドリンク",
+  "Sweets": "スイーツ",
+  "Gudeg": "グドゥッ",
+  "GudegAbout": "若いジャックフルーツをヤシ砂糖とココナッツミルクで煮込み、ご飯と卵を添えて",
+  "FriedRice": "ナシゴレン",
+  "FriedRiceAbout": "甘い醤油で炒めたご飯に目玉焼きをのせて",
+  "ChickenPorridge": "ブブール・アヤム",
+  "ChickenPorridgeAbout": "ほぐした鶏肉とフライドエシャロットをのせたお粥",
+  "CharcoalCoffee": "コピ・ジョス",
+  "CharcoalCoffeeAbout": "赤く燃える炭を入れた、ジョグジャカルタ名物のコーヒー",
+  "SweetTea": "テ・マニス",
+  "SweetTeaAbout": "砂糖入りのジャスミンティー。ホットかアイスで",
+  "Klepon": "クレポン",
+  "KleponAbout": "ヤシ砂糖を包んだ餅に、すりおろしたココナッツをまぶして"
+}
