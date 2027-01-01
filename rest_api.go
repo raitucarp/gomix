@@ -10,6 +10,8 @@ import (
 // what is said of it.
 type restAPI struct {
 	operations []operation
+	// group is what the group being declared names for its operations.
+	group restGroup
 	// formats are the formats the API reads and writes bodies in; see
 	// BodyFormats.
 	formats []BodyFormat
@@ -35,12 +37,7 @@ type restAPI struct {
 func RestAPI(operations ...AppParam) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return AppScope, func(params ...any) {
-			for _, operation := range operations {
-				scope, declare := operation(app)
-				if scope == RestScope {
-					declare()
-				}
-			}
+			app.rest.declareGroup(app, operations)
 		}
 	}
 }
