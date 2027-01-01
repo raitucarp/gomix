@@ -12,7 +12,7 @@ import (
 )
 
 func TestInputIsANativeTextInput(t *testing.T) {
-	html := Root().TypeEmail().Name("email").Placeholder("you@example.com").AutoComplete("email").Required().Element().Render()
+	html := Root().TypeEmail().Name("email").Placeholder("you@example.com").AutoCompleteEmail().Required().Element().Render()
 	for _, want := range []string{"<input", `type="email"`, `name="email"`, `placeholder="you@example.com"`, `autocomplete="email"`, "required", "gomix-input"} {
 		if !strings.Contains(html, want) {
 			t.Errorf("missing %s:\n%s", want, html)

@@ -105,8 +105,8 @@ const (
 	InputAutoCompleteAdditionalName           InputAutoCompleteValue = "additional-name"      // Expects the middle name
 	InputAutoCompleteFamilyName               InputAutoCompleteValue = "family-name"          // Expects the last name
 	InputAutoCompleteGivenName                InputAutoCompleteValue = "given-name"           // Expects the first name
-	InputAutoCompleteHonoricPrefix            InputAutoCompleteValue = "honoric-prefix"       // Expects the title, like "Mr", "Ms" etc.
-	InputAutoCompleteHonoricSuffix            InputAutoCompleteValue = "honoric-suffix"       // Expects the suffix, like "5", "Jr." etc.
+	InputAutoCompleteHonorificPrefix          InputAutoCompleteValue = "honorific-prefix"     // Expects the title, like "Mr", "Ms" etc.
+	InputAutoCompleteHonorificSuffix          InputAutoCompleteValue = "honorific-suffix"     // Expects the suffix, like "5", "Jr." etc.
 	InputAutoCompleteNickname                 InputAutoCompleteValue = "nickname"             // Expects the nickname
 	InputAutoCompleteOrganizationTitle        InputAutoCompleteValue = "organization-title"   // Expects the job title
 	InputAutoCompleteUsername                 InputAutoCompleteValue = "username"             // Expects the username
@@ -124,9 +124,9 @@ const (
 	InputAutoCompleteCreditCardAdditionalName InputAutoCompleteValue = "cc-additional-name"   // Expects the credit card owner's middle name
 	InputAutoCompleteCreditCardFamilyName     InputAutoCompleteValue = "cc-family-name"       // Expects the credit card owner's family name
 	InputAutoCompleteCreditCardNumber         InputAutoCompleteValue = "cc-number"            // Expects the credit card's number
-	InputAutoCompleteCreditCardExpired        InputAutoCompleteValue = "cc-exp"               // Expects the credit card's expiration date
-	InputAutoCompleteCreditCardExpiredMonth   InputAutoCompleteValue = "cc-exp-month"         // Expects the credit card's expiration month
-	InputAutoCompleteCreditCardExpiredYear    InputAutoCompleteValue = "cc-exp-year"          // Expects the credit card's expiration year
+	InputAutoCompleteCreditCardExpiry         InputAutoCompleteValue = "cc-exp"               // Expects the credit card's expiration date
+	InputAutoCompleteCreditCardExpiryMonth    InputAutoCompleteValue = "cc-exp-month"         // Expects the credit card's expiration month
+	InputAutoCompleteCreditCardExpiryYear     InputAutoCompleteValue = "cc-exp-year"          // Expects the credit card's expiration year
 	InputAutoCompleteCreditCardCvc            InputAutoCompleteValue = "cc-csc"               // Expects the CVC code
 	InputAutoCompleteCreditCardType           InputAutoCompleteValue = "cc-type"              // Expects the credit card's type of payment
 	InputAutoCompleteTransactionCurrency      InputAutoCompleteValue = "transaction-currency" // Expects the currency
@@ -144,6 +144,7 @@ const (
 	InputAutoCompleteTelephoneLocalSuffix     InputAutoCompleteValue = "tel-local-suffix"     // Expects the local suffix of the phone number
 	InputAutoCompleteTelephoneExtension       InputAutoCompleteValue = "tel-extension"        // Expects the extension code of the phone number
 	InputAutoCompleteInstantMessagingProtocol InputAutoCompleteValue = "impp"                 // Expects the url of an instant messaging protocol endpoint
+	InputAutoCompleteWebAuthentication        InputAutoCompleteValue = "webauthn"             // Offers the passkeys saved for the site, as well as passwords
 )
 
 func (i *input) AutoComplete(value InputAutoCompleteValue) *input {

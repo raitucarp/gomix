@@ -4,7 +4,293 @@ package input
 
 import (
 	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 )
+
+// AutoCompleteAdditionalName is AutoComplete(element.InputAutoCompleteAdditionalName).
+func (component *RootComponent) AutoCompleteAdditionalName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAdditionalName)
+}
+
+// AutoCompleteAddressLevel1 is AutoComplete(element.InputAutoCompleteAddressLevel1).
+func (component *RootComponent) AutoCompleteAddressLevel1() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLevel1)
+}
+
+// AutoCompleteAddressLevel2 is AutoComplete(element.InputAutoCompleteAddressLevel2).
+func (component *RootComponent) AutoCompleteAddressLevel2() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLevel2)
+}
+
+// AutoCompleteAddressLevel3 is AutoComplete(element.InputAutoCompleteAddressLevel3).
+func (component *RootComponent) AutoCompleteAddressLevel3() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLevel3)
+}
+
+// AutoCompleteAddressLevel4 is AutoComplete(element.InputAutoCompleteAddressLevel4).
+func (component *RootComponent) AutoCompleteAddressLevel4() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLevel4)
+}
+
+// AutoCompleteAddressLine1 is AutoComplete(element.InputAutoCompleteAddressLine1).
+func (component *RootComponent) AutoCompleteAddressLine1() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLine1)
+}
+
+// AutoCompleteAddressLine2 is AutoComplete(element.InputAutoCompleteAddressLine2).
+func (component *RootComponent) AutoCompleteAddressLine2() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLine2)
+}
+
+// AutoCompleteAddressLine3 is AutoComplete(element.InputAutoCompleteAddressLine3).
+func (component *RootComponent) AutoCompleteAddressLine3() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteAddressLine3)
+}
+
+// AutoCompleteBirthday is AutoComplete(element.InputAutoCompleteBirthday).
+func (component *RootComponent) AutoCompleteBirthday() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteBirthday)
+}
+
+// AutoCompleteBirthdayDay is AutoComplete(element.InputAutoCompleteBirthdayDay).
+func (component *RootComponent) AutoCompleteBirthdayDay() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteBirthdayDay)
+}
+
+// AutoCompleteBirthdayMonth is AutoComplete(element.InputAutoCompleteBirthdayMonth).
+func (component *RootComponent) AutoCompleteBirthdayMonth() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteBirthdayMonth)
+}
+
+// AutoCompleteBirthdayYear is AutoComplete(element.InputAutoCompleteBirthdayYear).
+func (component *RootComponent) AutoCompleteBirthdayYear() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteBirthdayYear)
+}
+
+// AutoCompleteCountry is AutoComplete(element.InputAutoCompleteCountry).
+func (component *RootComponent) AutoCompleteCountry() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCountry)
+}
+
+// AutoCompleteCountryName is AutoComplete(element.InputAutoCompleteCountryName).
+func (component *RootComponent) AutoCompleteCountryName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCountryName)
+}
+
+// AutoCompleteCreditCardAdditionalName is AutoComplete(element.InputAutoCompleteCreditCardAdditionalName).
+func (component *RootComponent) AutoCompleteCreditCardAdditionalName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardAdditionalName)
+}
+
+// AutoCompleteCreditCardCvc is AutoComplete(element.InputAutoCompleteCreditCardCvc).
+func (component *RootComponent) AutoCompleteCreditCardCvc() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardCvc)
+}
+
+// AutoCompleteCreditCardExpiry is AutoComplete(element.InputAutoCompleteCreditCardExpiry).
+func (component *RootComponent) AutoCompleteCreditCardExpiry() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardExpiry)
+}
+
+// AutoCompleteCreditCardExpiryMonth is AutoComplete(element.InputAutoCompleteCreditCardExpiryMonth).
+func (component *RootComponent) AutoCompleteCreditCardExpiryMonth() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardExpiryMonth)
+}
+
+// AutoCompleteCreditCardExpiryYear is AutoComplete(element.InputAutoCompleteCreditCardExpiryYear).
+func (component *RootComponent) AutoCompleteCreditCardExpiryYear() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardExpiryYear)
+}
+
+// AutoCompleteCreditCardFamilyName is AutoComplete(element.InputAutoCompleteCreditCardFamilyName).
+func (component *RootComponent) AutoCompleteCreditCardFamilyName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardFamilyName)
+}
+
+// AutoCompleteCreditCardGivenName is AutoComplete(element.InputAutoCompleteCreditCardGivenName).
+func (component *RootComponent) AutoCompleteCreditCardGivenName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardGivenName)
+}
+
+// AutoCompleteCreditCardName is AutoComplete(element.InputAutoCompleteCreditCardName).
+func (component *RootComponent) AutoCompleteCreditCardName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardName)
+}
+
+// AutoCompleteCreditCardNumber is AutoComplete(element.InputAutoCompleteCreditCardNumber).
+func (component *RootComponent) AutoCompleteCreditCardNumber() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardNumber)
+}
+
+// AutoCompleteCreditCardType is AutoComplete(element.InputAutoCompleteCreditCardType).
+func (component *RootComponent) AutoCompleteCreditCardType() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCreditCardType)
+}
+
+// AutoCompleteCurrentPassword is AutoComplete(element.InputAutoCompleteCurrentPassword).
+func (component *RootComponent) AutoCompleteCurrentPassword() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteCurrentPassword)
+}
+
+// AutoCompleteEmail is AutoComplete(element.InputAutoCompleteEmail).
+func (component *RootComponent) AutoCompleteEmail() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteEmail)
+}
+
+// AutoCompleteFamilyName is AutoComplete(element.InputAutoCompleteFamilyName).
+func (component *RootComponent) AutoCompleteFamilyName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteFamilyName)
+}
+
+// AutoCompleteGivenName is AutoComplete(element.InputAutoCompleteGivenName).
+func (component *RootComponent) AutoCompleteGivenName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteGivenName)
+}
+
+// AutoCompleteHonorificPrefix is AutoComplete(element.InputAutoCompleteHonorificPrefix).
+func (component *RootComponent) AutoCompleteHonorificPrefix() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteHonorificPrefix)
+}
+
+// AutoCompleteHonorificSuffix is AutoComplete(element.InputAutoCompleteHonorificSuffix).
+func (component *RootComponent) AutoCompleteHonorificSuffix() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteHonorificSuffix)
+}
+
+// AutoCompleteInstantMessagingProtocol is AutoComplete(element.InputAutoCompleteInstantMessagingProtocol).
+func (component *RootComponent) AutoCompleteInstantMessagingProtocol() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteInstantMessagingProtocol)
+}
+
+// AutoCompleteLanguage is AutoComplete(element.InputAutoCompleteLanguage).
+func (component *RootComponent) AutoCompleteLanguage() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteLanguage)
+}
+
+// AutoCompleteName is AutoComplete(element.InputAutoCompleteName).
+func (component *RootComponent) AutoCompleteName() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteName)
+}
+
+// AutoCompleteNewPassword is AutoComplete(element.InputAutoCompleteNewPassword).
+func (component *RootComponent) AutoCompleteNewPassword() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteNewPassword)
+}
+
+// AutoCompleteNickname is AutoComplete(element.InputAutoCompleteNickname).
+func (component *RootComponent) AutoCompleteNickname() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteNickname)
+}
+
+// AutoCompleteOff is AutoComplete(element.InputAutoCompleteOff).
+func (component *RootComponent) AutoCompleteOff() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteOff)
+}
+
+// AutoCompleteOn is AutoComplete(element.InputAutoCompleteOn).
+func (component *RootComponent) AutoCompleteOn() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteOn)
+}
+
+// AutoCompleteOneTimeCode is AutoComplete(element.InputAutoCompleteOneTimeCode).
+func (component *RootComponent) AutoCompleteOneTimeCode() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteOneTimeCode)
+}
+
+// AutoCompleteOrganization is AutoComplete(element.InputAutoCompleteOrganization).
+func (component *RootComponent) AutoCompleteOrganization() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteOrganization)
+}
+
+// AutoCompleteOrganizationTitle is AutoComplete(element.InputAutoCompleteOrganizationTitle).
+func (component *RootComponent) AutoCompleteOrganizationTitle() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteOrganizationTitle)
+}
+
+// AutoCompletePhoto is AutoComplete(element.InputAutoCompletePhoto).
+func (component *RootComponent) AutoCompletePhoto() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompletePhoto)
+}
+
+// AutoCompletePostalCode is AutoComplete(element.InputAutoCompletePostalCode).
+func (component *RootComponent) AutoCompletePostalCode() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompletePostalCode)
+}
+
+// AutoCompleteSex is AutoComplete(element.InputAutoCompleteSex).
+func (component *RootComponent) AutoCompleteSex() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteSex)
+}
+
+// AutoCompleteStreetAddress is AutoComplete(element.InputAutoCompleteStreetAddress).
+func (component *RootComponent) AutoCompleteStreetAddress() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteStreetAddress)
+}
+
+// AutoCompleteTelephone is AutoComplete(element.InputAutoCompleteTelephone).
+func (component *RootComponent) AutoCompleteTelephone() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephone)
+}
+
+// AutoCompleteTelephoneAreaCode is AutoComplete(element.InputAutoCompleteTelephoneAreaCode).
+func (component *RootComponent) AutoCompleteTelephoneAreaCode() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneAreaCode)
+}
+
+// AutoCompleteTelephoneCountryCode is AutoComplete(element.InputAutoCompleteTelephoneCountryCode).
+func (component *RootComponent) AutoCompleteTelephoneCountryCode() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneCountryCode)
+}
+
+// AutoCompleteTelephoneExtension is AutoComplete(element.InputAutoCompleteTelephoneExtension).
+func (component *RootComponent) AutoCompleteTelephoneExtension() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneExtension)
+}
+
+// AutoCompleteTelephoneLocal is AutoComplete(element.InputAutoCompleteTelephoneLocal).
+func (component *RootComponent) AutoCompleteTelephoneLocal() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneLocal)
+}
+
+// AutoCompleteTelephoneLocalPrefix is AutoComplete(element.InputAutoCompleteTelephoneLocalPrefix).
+func (component *RootComponent) AutoCompleteTelephoneLocalPrefix() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneLocalPrefix)
+}
+
+// AutoCompleteTelephoneLocalSuffix is AutoComplete(element.InputAutoCompleteTelephoneLocalSuffix).
+func (component *RootComponent) AutoCompleteTelephoneLocalSuffix() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneLocalSuffix)
+}
+
+// AutoCompleteTelephoneNational is AutoComplete(element.InputAutoCompleteTelephoneNational).
+func (component *RootComponent) AutoCompleteTelephoneNational() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTelephoneNational)
+}
+
+// AutoCompleteTransactionAmount is AutoComplete(element.InputAutoCompleteTransactionAmount).
+func (component *RootComponent) AutoCompleteTransactionAmount() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTransactionAmount)
+}
+
+// AutoCompleteTransactionCurrency is AutoComplete(element.InputAutoCompleteTransactionCurrency).
+func (component *RootComponent) AutoCompleteTransactionCurrency() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteTransactionCurrency)
+}
+
+// AutoCompleteUrl is AutoComplete(element.InputAutoCompleteUrl).
+func (component *RootComponent) AutoCompleteUrl() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteUrl)
+}
+
+// AutoCompleteUsername is AutoComplete(element.InputAutoCompleteUsername).
+func (component *RootComponent) AutoCompleteUsername() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteUsername)
+}
+
+// AutoCompleteWebAuthentication is AutoComplete(element.InputAutoCompleteWebAuthentication).
+func (component *RootComponent) AutoCompleteWebAuthentication() *RootComponent {
+	return component.AutoComplete(element.InputAutoCompleteWebAuthentication)
+}
 
 // PaletteBlue is Palette(ui.PaletteBlue).
 func (component *RootComponent) PaletteBlue() *RootComponent {

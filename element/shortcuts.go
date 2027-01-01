@@ -1305,14 +1305,14 @@ func (component *input) AutoCompleteGivenName() *input {
 	return component.AutoComplete(InputAutoCompleteGivenName)
 }
 
-// AutoCompleteHonoricPrefix is AutoComplete(InputAutoCompleteHonoricPrefix).
-func (component *input) AutoCompleteHonoricPrefix() *input {
-	return component.AutoComplete(InputAutoCompleteHonoricPrefix)
+// AutoCompleteHonorificPrefix is AutoComplete(InputAutoCompleteHonorificPrefix).
+func (component *input) AutoCompleteHonorificPrefix() *input {
+	return component.AutoComplete(InputAutoCompleteHonorificPrefix)
 }
 
-// AutoCompleteHonoricSuffix is AutoComplete(InputAutoCompleteHonoricSuffix).
-func (component *input) AutoCompleteHonoricSuffix() *input {
-	return component.AutoComplete(InputAutoCompleteHonoricSuffix)
+// AutoCompleteHonorificSuffix is AutoComplete(InputAutoCompleteHonorificSuffix).
+func (component *input) AutoCompleteHonorificSuffix() *input {
+	return component.AutoComplete(InputAutoCompleteHonorificSuffix)
 }
 
 // AutoCompleteNickname is AutoComplete(InputAutoCompleteNickname).
@@ -1398,19 +1398,19 @@ func (component *input) AutoCompleteCreditCardNumber() *input {
 	return component.AutoComplete(InputAutoCompleteCreditCardNumber)
 }
 
-// AutoCompleteCreditCardExpired is AutoComplete(InputAutoCompleteCreditCardExpired).
-func (component *input) AutoCompleteCreditCardExpired() *input {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpired)
+// AutoCompleteCreditCardExpiry is AutoComplete(InputAutoCompleteCreditCardExpiry).
+func (component *input) AutoCompleteCreditCardExpiry() *input {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiry)
 }
 
-// AutoCompleteCreditCardExpiredMonth is AutoComplete(InputAutoCompleteCreditCardExpiredMonth).
-func (component *input) AutoCompleteCreditCardExpiredMonth() *input {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredMonth)
+// AutoCompleteCreditCardExpiryMonth is AutoComplete(InputAutoCompleteCreditCardExpiryMonth).
+func (component *input) AutoCompleteCreditCardExpiryMonth() *input {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryMonth)
 }
 
-// AutoCompleteCreditCardExpiredYear is AutoComplete(InputAutoCompleteCreditCardExpiredYear).
-func (component *input) AutoCompleteCreditCardExpiredYear() *input {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredYear)
+// AutoCompleteCreditCardExpiryYear is AutoComplete(InputAutoCompleteCreditCardExpiryYear).
+func (component *input) AutoCompleteCreditCardExpiryYear() *input {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryYear)
 }
 
 // AutoCompleteCreditCardCvc is AutoComplete(InputAutoCompleteCreditCardCvc).
@@ -1494,6 +1494,11 @@ func (component *input) AutoCompleteTelephoneExtension() *input {
 // AutoCompleteInstantMessagingProtocol is AutoComplete(InputAutoCompleteInstantMessagingProtocol).
 func (component *input) AutoCompleteInstantMessagingProtocol() *input {
 	return component.AutoComplete(InputAutoCompleteInstantMessagingProtocol)
+}
+
+// AutoCompleteWebAuthentication is AutoComplete(InputAutoCompleteWebAuthentication).
+func (component *input) AutoCompleteWebAuthentication() *input {
+	return component.AutoComplete(InputAutoCompleteWebAuthentication)
 }
 
 // FormEncTypeXWWWFormUrlEncoded is FormEncType(XWWWFormUrlEncoded).
@@ -2214,14 +2219,14 @@ func (component *selectEl) AutoCompleteGivenName() *selectEl {
 	return component.AutoComplete(InputAutoCompleteGivenName)
 }
 
-// AutoCompleteHonoricPrefix is AutoComplete(InputAutoCompleteHonoricPrefix).
-func (component *selectEl) AutoCompleteHonoricPrefix() *selectEl {
-	return component.AutoComplete(InputAutoCompleteHonoricPrefix)
+// AutoCompleteHonorificPrefix is AutoComplete(InputAutoCompleteHonorificPrefix).
+func (component *selectEl) AutoCompleteHonorificPrefix() *selectEl {
+	return component.AutoComplete(InputAutoCompleteHonorificPrefix)
 }
 
-// AutoCompleteHonoricSuffix is AutoComplete(InputAutoCompleteHonoricSuffix).
-func (component *selectEl) AutoCompleteHonoricSuffix() *selectEl {
-	return component.AutoComplete(InputAutoCompleteHonoricSuffix)
+// AutoCompleteHonorificSuffix is AutoComplete(InputAutoCompleteHonorificSuffix).
+func (component *selectEl) AutoCompleteHonorificSuffix() *selectEl {
+	return component.AutoComplete(InputAutoCompleteHonorificSuffix)
 }
 
 // AutoCompleteNickname is AutoComplete(InputAutoCompleteNickname).
@@ -2309,19 +2314,19 @@ func (component *selectEl) AutoCompleteCreditCardNumber() *selectEl {
 	return component.AutoComplete(InputAutoCompleteCreditCardNumber)
 }
 
-// AutoCompleteCreditCardExpired is AutoComplete(InputAutoCompleteCreditCardExpired).
-func (component *selectEl) AutoCompleteCreditCardExpired() *selectEl {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpired)
+// AutoCompleteCreditCardExpiry is AutoComplete(InputAutoCompleteCreditCardExpiry).
+func (component *selectEl) AutoCompleteCreditCardExpiry() *selectEl {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiry)
 }
 
-// AutoCompleteCreditCardExpiredMonth is AutoComplete(InputAutoCompleteCreditCardExpiredMonth).
-func (component *selectEl) AutoCompleteCreditCardExpiredMonth() *selectEl {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredMonth)
+// AutoCompleteCreditCardExpiryMonth is AutoComplete(InputAutoCompleteCreditCardExpiryMonth).
+func (component *selectEl) AutoCompleteCreditCardExpiryMonth() *selectEl {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryMonth)
 }
 
-// AutoCompleteCreditCardExpiredYear is AutoComplete(InputAutoCompleteCreditCardExpiredYear).
-func (component *selectEl) AutoCompleteCreditCardExpiredYear() *selectEl {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredYear)
+// AutoCompleteCreditCardExpiryYear is AutoComplete(InputAutoCompleteCreditCardExpiryYear).
+func (component *selectEl) AutoCompleteCreditCardExpiryYear() *selectEl {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryYear)
 }
 
 // AutoCompleteCreditCardCvc is AutoComplete(InputAutoCompleteCreditCardCvc).
@@ -2407,6 +2412,11 @@ func (component *selectEl) AutoCompleteTelephoneExtension() *selectEl {
 // AutoCompleteInstantMessagingProtocol is AutoComplete(InputAutoCompleteInstantMessagingProtocol).
 func (component *selectEl) AutoCompleteInstantMessagingProtocol() *selectEl {
 	return component.AutoComplete(InputAutoCompleteInstantMessagingProtocol)
+}
+
+// AutoCompleteWebAuthentication is AutoComplete(InputAutoCompleteWebAuthentication).
+func (component *selectEl) AutoCompleteWebAuthentication() *selectEl {
+	return component.AutoComplete(InputAutoCompleteWebAuthentication)
 }
 
 // TypeJSON is Type(MediaTypeJSON).
@@ -2646,14 +2656,14 @@ func (component *textarea) AutoCompleteGivenName() *textarea {
 	return component.AutoComplete(InputAutoCompleteGivenName)
 }
 
-// AutoCompleteHonoricPrefix is AutoComplete(InputAutoCompleteHonoricPrefix).
-func (component *textarea) AutoCompleteHonoricPrefix() *textarea {
-	return component.AutoComplete(InputAutoCompleteHonoricPrefix)
+// AutoCompleteHonorificPrefix is AutoComplete(InputAutoCompleteHonorificPrefix).
+func (component *textarea) AutoCompleteHonorificPrefix() *textarea {
+	return component.AutoComplete(InputAutoCompleteHonorificPrefix)
 }
 
-// AutoCompleteHonoricSuffix is AutoComplete(InputAutoCompleteHonoricSuffix).
-func (component *textarea) AutoCompleteHonoricSuffix() *textarea {
-	return component.AutoComplete(InputAutoCompleteHonoricSuffix)
+// AutoCompleteHonorificSuffix is AutoComplete(InputAutoCompleteHonorificSuffix).
+func (component *textarea) AutoCompleteHonorificSuffix() *textarea {
+	return component.AutoComplete(InputAutoCompleteHonorificSuffix)
 }
 
 // AutoCompleteNickname is AutoComplete(InputAutoCompleteNickname).
@@ -2741,19 +2751,19 @@ func (component *textarea) AutoCompleteCreditCardNumber() *textarea {
 	return component.AutoComplete(InputAutoCompleteCreditCardNumber)
 }
 
-// AutoCompleteCreditCardExpired is AutoComplete(InputAutoCompleteCreditCardExpired).
-func (component *textarea) AutoCompleteCreditCardExpired() *textarea {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpired)
+// AutoCompleteCreditCardExpiry is AutoComplete(InputAutoCompleteCreditCardExpiry).
+func (component *textarea) AutoCompleteCreditCardExpiry() *textarea {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiry)
 }
 
-// AutoCompleteCreditCardExpiredMonth is AutoComplete(InputAutoCompleteCreditCardExpiredMonth).
-func (component *textarea) AutoCompleteCreditCardExpiredMonth() *textarea {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredMonth)
+// AutoCompleteCreditCardExpiryMonth is AutoComplete(InputAutoCompleteCreditCardExpiryMonth).
+func (component *textarea) AutoCompleteCreditCardExpiryMonth() *textarea {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryMonth)
 }
 
-// AutoCompleteCreditCardExpiredYear is AutoComplete(InputAutoCompleteCreditCardExpiredYear).
-func (component *textarea) AutoCompleteCreditCardExpiredYear() *textarea {
-	return component.AutoComplete(InputAutoCompleteCreditCardExpiredYear)
+// AutoCompleteCreditCardExpiryYear is AutoComplete(InputAutoCompleteCreditCardExpiryYear).
+func (component *textarea) AutoCompleteCreditCardExpiryYear() *textarea {
+	return component.AutoComplete(InputAutoCompleteCreditCardExpiryYear)
 }
 
 // AutoCompleteCreditCardCvc is AutoComplete(InputAutoCompleteCreditCardCvc).
@@ -2839,6 +2849,11 @@ func (component *textarea) AutoCompleteTelephoneExtension() *textarea {
 // AutoCompleteInstantMessagingProtocol is AutoComplete(InputAutoCompleteInstantMessagingProtocol).
 func (component *textarea) AutoCompleteInstantMessagingProtocol() *textarea {
 	return component.AutoComplete(InputAutoCompleteInstantMessagingProtocol)
+}
+
+// AutoCompleteWebAuthentication is AutoComplete(InputAutoCompleteWebAuthentication).
+func (component *textarea) AutoCompleteWebAuthentication() *textarea {
+	return component.AutoComplete(InputAutoCompleteWebAuthentication)
 }
 
 // WrapSoft is Wrap(TextAreaWrapSoft).
