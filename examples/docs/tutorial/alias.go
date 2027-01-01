@@ -35,6 +35,7 @@ import (
 
 type (
 	LocationPath        = gomix.LocationPath
+	Problem             = gomix.Problem
 	IsComponent         = components.IsComponent
 	HtmlElement         = element.HtmlElement
 	DocumentationPage   = site.DocumentationPage
