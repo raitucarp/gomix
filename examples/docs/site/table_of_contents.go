@@ -3,7 +3,7 @@ package site
 // tableOfContents lists the page's headings beside it on very wide
 // screens; tableOfContentsScript marks the one being read.
 func tableOfContents(headings []pageHeading) IsComponent {
-	aside := Aside().Element().AriaTranslation("label", SiteMessages.OnThisPage()).Style(tableOfContentsStyle...)
+	aside := Aside().Element().AriaLabelTranslation(SiteMessages.OnThisPage()).Style(tableOfContentsStyle...)
 	if len(headings) < 2 {
 		return aside
 	}

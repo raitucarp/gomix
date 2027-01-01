@@ -89,6 +89,7 @@ type (
 	Palette                     = ui.Palette
 	Recipe                      = ui.Recipe
 	VariantKey                  = ui.VariantKey
+	ElementIdentifier           = element.ElementIdentifier
 	HtmlElement                 = element.HtmlElement
 	IsElement                   = element.IsElement
 	LanguageCode                = element.LanguageCode

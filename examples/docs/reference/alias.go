@@ -20,6 +20,7 @@ import (
 
 type (
 	IsComponent       = components.IsComponent
+	ElementIdentifier = element.ElementIdentifier
 	HtmlElement       = element.HtmlElement
 	IsElement         = element.IsElement
 	DocumentationPage = site.DocumentationPage

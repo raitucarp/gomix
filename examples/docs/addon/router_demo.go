@@ -52,12 +52,12 @@ func harbourWalk(stop harbourStop) IsComponent {
 // harbourStopLinks are the links between the stops. They stay as the
 // reader walks, and CurrentPage keeps the current one marked.
 func harbourStopLinks(current harbourStop) *HtmlElement {
-	links := Nav().Element().Aria("label", "Stops of the walk").Element().Style(harbourLinksStyle...)
+	links := Nav().Element().AriaLabel("Stops of the walk").Element().Style(harbourLinksStyle...)
 	for _, stop := range harbourStops {
 		link := routerDemoRoute.Link(routerDemoAddress{Stop: stop.slug}, Icon(stop.icon()).SizeSm(), Text(stop.name)).Style(harbourLinkStyle...)
 		Router(link).CurrentPage()
 		if stop.slug == current.slug {
-			link.Aria("current", "page")
+			link.AriaCurrentPage()
 		}
 		links.Children(link)
 	}

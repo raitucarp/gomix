@@ -14,13 +14,14 @@ import (
 )
 
 type (
-	AppParam     = gomix.AppParam
-	Fragment     = gomix.Fragment
-	FragmentPath = gomix.FragmentPath
-	Page         = gomix.Page
-	HtmxSelector = htmx.Selector
-	IsComponent  = components.IsComponent
-	ApplyProp    = styles.ApplyProp
+	AppParam          = gomix.AppParam
+	Fragment          = gomix.Fragment
+	FragmentPath      = gomix.FragmentPath
+	Page              = gomix.Page
+	HtmxSelector      = htmx.Selector
+	IsComponent       = components.IsComponent
+	ElementIdentifier = element.ElementIdentifier
+	ApplyProp         = styles.ApplyProp
 )
 
 const (

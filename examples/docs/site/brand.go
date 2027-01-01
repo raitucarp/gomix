@@ -5,7 +5,7 @@ func brand() IsComponent {
 	return A(
 		Image("/favicon.svg", "").Dimensions(28, 28).Eager().Element().Style(brandMarkStyle...),
 		Span(Text("gomix")),
-	).Href("/").Element().Aria("label", "gomix home").Element().Style(brandStyle...)
+	).Href("/").Element().AriaLabel("gomix home").Element().Style(brandStyle...)
 }
 
 var brandMarkStyle = []ApplyProp{W(7), H(7), ShrinkBy(Number(0))}

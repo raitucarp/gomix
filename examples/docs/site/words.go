@@ -18,9 +18,9 @@ func said[Said Words](words Said) *HtmlElement {
 // labelled names an element for assistive technology with words.
 func labelled[Said Words](named *HtmlElement, words Said) *HtmlElement {
 	if phrase, isPhrase := any(words).(LanguagePhrase); isPhrase {
-		return named.AriaTranslation("label", phrase)
+		return named.AriaLabelTranslation(phrase)
 	}
-	return named.Aria("label", any(words).(string))
+	return named.AriaLabel(any(words).(string))
 }
 
 // written marks a block whose words are plain text as English, which the

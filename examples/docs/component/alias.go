@@ -201,6 +201,7 @@ type (
 	TreeViewRootComponent         = treeview.RootComponent
 	Palette                       = ui.Palette
 	VisuallyHiddenRootComponent   = visuallyhidden.RootComponent
+	ElementIdentifier             = element.ElementIdentifier
 	AnatomyPart                   = site.AnatomyPart
 	ComponentPage                 = site.ComponentPage
 	Demonstration                 = site.Demonstration

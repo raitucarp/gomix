@@ -73,7 +73,7 @@ func stateFerryBoard() IsComponent {
 	}
 
 	board := Box()
-	board.Element().Aria("live", "polite")
+	board.Element().AriaLivePolite()
 	State(board).Matches(status.Cases(
 		StateCase(crossingBoarding, Alert(AlertTitle(Text("The 9:30 to the island is boarding at gate 2."))).StatusInfo()),
 		StateCase(crossingAtSea, Alert(AlertTitle(Text("The 9:30 left on time and is at sea."))).StatusNeutral()),

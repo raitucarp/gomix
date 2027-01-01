@@ -3,7 +3,7 @@ package site
 // pager links to the pages before and after this one, in navigation
 // order, as cards.
 func pager(pages []DocumentationPage, current DocumentationPage) IsComponent {
-	bar := Nav().Element().AriaTranslation("label", SiteMessages.PreviousAndNextPages()).Style(pagerStyle...)
+	bar := Nav().Element().AriaLabelTranslation(SiteMessages.PreviousAndNextPages()).Style(pagerStyle...)
 	for index, page := range pages {
 		if page.Path() != current.Path() {
 			continue

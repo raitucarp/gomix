@@ -35,7 +35,7 @@ func stateBooking() IsComponent {
 		Entering(bookingWaiting, HyperScriptFocus(HyperScriptElement(restart)))
 
 	steps := Box()
-	steps.Element().Aria("live", "polite")
+	steps.Element().AriaLivePolite()
 	State(steps).Matches(booking.Cases(
 		StateCase(bookingChoosing, State(book).OnClick(booking.Send(chose))),
 		StateCase(bookingConfirming, Stack(

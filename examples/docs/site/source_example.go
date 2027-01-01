@@ -1,7 +1,6 @@
 package site
 
 import (
-	"github.com/raitucarp/gomix/element"
 	"hash/fnv"
 	"strconv"
 )
@@ -28,7 +27,7 @@ func SourceExample(title string, source string, made *HtmlElement, css string, p
 	)
 	return Section(
 		H3(Text(title)).Element().Style(exampleTitleStyle...),
-		Tabs(TabsList(triggers...), contents...).Id(element.ElementIdentifier(id)).VariantLine().SizeSm(),
+		Tabs(TabsList(triggers...), contents...).Id(ElementIdentifier(id)).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
 }
 

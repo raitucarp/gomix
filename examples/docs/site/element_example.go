@@ -1,7 +1,5 @@
 package site
 
-import "github.com/raitucarp/gomix/element"
-
 // ElementExample shows an element example in three tabs: the element
 // itself, the Go that made it, and the HTML it renders.
 func ElementExample(title string, render func() IsComponent) *HtmlElement {
@@ -34,7 +32,7 @@ func elementExample(title string, render func() IsComponent, preview bool) *Html
 	)
 	return Section(
 		H3(Text(title)).Element().Style(exampleTitleStyle...),
-		Tabs(TabsList(triggers...), contents...).Id(element.ElementIdentifier(element.ElementIdentifier(exampleId(render)))).VariantLine().SizeSm(),
+		Tabs(TabsList(triggers...), contents...).Id(ElementIdentifier(exampleId(render))).VariantLine().SizeSm(),
 	).Element().Style(exampleStyle...)
 }
 

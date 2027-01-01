@@ -25,7 +25,7 @@ func notFound(page *Page) IsComponent {
 				).Element().Style(notFoundWordsStyle...),
 			).Element().Style(notFoundTopStyle...),
 			Nav(sectionLink(GettingStarted), sectionLink(Components), sectionLink(Reference)).
-				Element().AriaTranslation("label", SiteMessages.Sections()).Style(notFoundSectionsStyle...),
+				Element().AriaLabelTranslation(SiteMessages.Sections()).Style(notFoundSectionsStyle...),
 		).Element().Style(notFoundStyle...).Id(mainContentId))).Outlet(pageOutlet),
 		footer(pages),
 	)

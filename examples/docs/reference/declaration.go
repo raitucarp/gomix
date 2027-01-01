@@ -1,7 +1,6 @@
 package reference
 
 import (
-	"github.com/raitucarp/gomix/element"
 	"strings"
 )
 
@@ -14,10 +13,10 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 	id := anchor(item)
 	head := Div().Element().Style(declarationHeadStyle...)
 	if !strings.Contains(item.Name, ",") {
-		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(element.ElementIdentifier(id)))
+		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(ElementIdentifier(id)))
 	}
 	head.Children(
-		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().Aria("hidden", "true").Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
+		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().AriaHidden(true).Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
 		A(Text(item.File)).Href(itemSource(documented, item)).Element().
 			Title("Read the source").Style(sourceStyle...),
 	)
@@ -26,7 +25,7 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 	entry := Div(blocks...).Element().Style(declarationStyle...)
 	if strings.Contains(item.Name, ",") {
 		// A block of several values is named by its code, not a heading.
-		entry.Id(element.ElementIdentifier(id)).Style(ScrollMt(24))
+		entry.Id(ElementIdentifier(id)).Style(ScrollMt(24))
 	}
 	return entry
 }

@@ -45,7 +45,7 @@ func iconsGuide() IsComponent {
 
 func labelledIconButton() IsComponent {
 	return Button(
-		LuDownload().Element().Aria("hidden", "true").Style(W(4), H(4)),
+		LuDownload().Element().AriaHidden(true).Style(W(4), H(4)),
 		Text("Download"),
 	).Element().Style(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2), RoundedMd(),
@@ -57,7 +57,7 @@ func iconOnlyControls() IsComponent {
 	return Div(
 		iconOnlyButton("Search", LuSearch),
 		iconOnlyButton("Settings", LuSettings),
-		A(LuExternalLink().Element().Aria("hidden", "true").Style(W(5), H(5))).
+		A(LuExternalLink().Element().AriaHidden(true).Style(W(5), H(5))).
 			Href("https://github.com/raitucarp/gomix").Element().
 			Aria("label", "gomix on GitHub").
 			Style(InlineFlex(), Px(2), Py(2), RoundedMd(), TextColor(TokenPaletteInk)),
@@ -65,16 +65,16 @@ func iconOnlyControls() IsComponent {
 }
 
 func iconOnlyButton(label string, icon func() IconsIsIcon) *HtmlElement {
-	return Button(icon().Element().Aria("hidden", "true").Style(W(5), H(5))).Element().
+	return Button(icon().Element().AriaHidden(true).Style(W(5), H(5))).Element().
 		Aria("label", label).
 		Style(InlineFlex(), Px(2), Py(2), RoundedMd(), Border(), BorderColor(TokenEdge), TextColor(TokenInk))
 }
 
 func statusIcons() IsComponent {
 	return Div(
-		LuCircleCheck().Element().Role("img").Aria("label", "passed").Style(W(6), H(6), TextColor(TokenInkSuccess)),
-		LuTriangleAlert().Element().Role("img").Aria("label", "warning").Style(W(6), H(6), TextColor(TokenInkWarning)),
-		LuInfo().Element().Role("img").Aria("label", "information").Style(W(6), H(6), TextColor(TokenInkInfo)),
-		LuStar().Element().Aria("hidden", "true").Style(W(10), H(10), TextColor(TokenPaletteInk)),
+		LuCircleCheck().Element().RoleImage().AriaLabel("passed").Style(W(6), H(6), TextColor(TokenInkSuccess)),
+		LuTriangleAlert().Element().RoleImage().AriaLabel("warning").Style(W(6), H(6), TextColor(TokenInkWarning)),
+		LuInfo().Element().RoleImage().AriaLabel("information").Style(W(6), H(6), TextColor(TokenInkInfo)),
+		LuStar().Element().AriaHidden(true).Style(W(10), H(10), TextColor(TokenPaletteInk)),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(4))
 }

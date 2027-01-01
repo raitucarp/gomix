@@ -17,7 +17,7 @@ func navElement() IsComponent {
 			Li(A(Text("Fares")).Href("/fares")),
 			Li(A(Text("Contact")).Href("/contact")),
 		),
-	).Element().Aria("label", "Main")
+	).Element().AriaLabel("Main")
 }
 
 func mainElement() IsComponent {
@@ -39,7 +39,7 @@ func sectionElement() IsComponent {
 	return Section(
 		H2(Text("Fares")),
 		P(Text("Children under five travel free.")),
-	).Element().Aria("labelledby", "fares")
+	).Element().AriaLabelledBy("fares")
 }
 
 func asideElement() IsComponent {

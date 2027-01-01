@@ -1,7 +1,5 @@
 package component
 
-import "github.com/raitucarp/gomix/element"
-
 func init() {
 	Register(ComponentPage{
 		Name:        "Accordion",
@@ -86,5 +84,5 @@ func ShippingAccordion(id string) *AccordionRootComponent {
 	return Accordion(
 		AccordionItem("shipping", AccordionTrigger(Text("Shipping")), AccordionContent(Text("Two working days."))),
 		AccordionItem("returns", AccordionTrigger(Text("Returns")), AccordionContent(Text("Within 30 days."))),
-	).Id(element.ElementIdentifier(element.ElementIdentifier(id)))
+	).Id(ElementIdentifier(id))
 }

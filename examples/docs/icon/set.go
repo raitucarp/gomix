@@ -138,7 +138,7 @@ func (set IconSetPage) partLinks(parts []galleryPart, current int) *HtmlElement 
 	for index, part := range parts {
 		link := A(Text(part.Label)).Href(set.path() + "/" + part.Slug).Element().Style(partLinkStyle...)
 		if index == current {
-			link.Aria("current", "page")
+			link.AriaCurrentPage()
 		}
 		list.Children(Li(link))
 	}

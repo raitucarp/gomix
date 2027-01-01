@@ -26,13 +26,14 @@ import (
 )
 
 type (
-	AppParam     = gomix.AppParam
-	Fragment     = gomix.Fragment
-	FragmentPath = gomix.FragmentPath
-	LocationPath = gomix.LocationPath
-	Page         = gomix.Page
-	HtmxSelector = htmx.Selector
-	IsComponent  = components.IsComponent
+	AppParam          = gomix.AppParam
+	Fragment          = gomix.Fragment
+	FragmentPath      = gomix.FragmentPath
+	LocationPath      = gomix.LocationPath
+	Page              = gomix.Page
+	HtmxSelector      = htmx.Selector
+	IsComponent       = components.IsComponent
+	ElementIdentifier = element.ElementIdentifier
 )
 
 const (

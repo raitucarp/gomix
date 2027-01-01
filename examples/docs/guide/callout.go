@@ -20,7 +20,7 @@ func Callout(title string, body ...IsElement) *CalloutComponent {
 	content := Div(body...).Element()
 	calloutRecipe.Part(content, calloutBody)
 
-	root := Div(icon, Div(heading, content)).Element().Role("note")
+	root := Div(icon, Div(heading, content)).Element().RoleNote()
 	calloutRecipe.Part(root, RootPart)
 	return &CalloutComponent{element: root}
 }

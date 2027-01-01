@@ -1,7 +1,5 @@
 package component
 
-import "github.com/raitucarp/gomix/element"
-
 func init() {
 	Register(ComponentPage{
 		Name:        "Tabs",
@@ -146,5 +144,5 @@ func SettingsTabs(id string) *TabsRootComponent {
 		TabsContent("profile", Text("Your name and photo.")),
 		TabsContent("team", Text("Invite and remove members.")),
 		TabsContent("billing", Text("Plan and invoices.")),
-	).Id(element.ElementIdentifier(element.ElementIdentifier(id)))
+	).Id(ElementIdentifier(id))
 }
