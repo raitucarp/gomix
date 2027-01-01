@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"strings"
 
+	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/prose"
 	"github.com/raitucarp/gomix/element"
 	"github.com/yuin/goldmark"
@@ -30,7 +31,7 @@ func render(source string, chosen settings) *element.HtmlElement {
 	if err != nil {
 		nodes = []*html.Node{{Type: html.TextNode, Data: source}}
 	}
-	children := make([]prose.IsComponent, 0, len(nodes))
+	children := make([]components.IsComponent, 0, len(nodes))
 	tree := treeConverter{settings: chosen}
 	for _, node := range nodes {
 		children = append(children, element.CreateElementByNode(tree.convert(node)))
