@@ -2,9 +2,13 @@ package gomix
 
 import "net/http"
 
-// restAPI is what RestAPI declares: the operations of the app's API.
+// restAPI is what RestAPI declares: the operations of the app's API, and
+// what is said of it.
 type restAPI struct {
 	operations []operation
+	// formats are the formats the API reads and writes bodies in; see
+	// BodyFormats.
+	formats []BodyFormat
 }
 
 // RestAPI declares the app's API, a peer of Web: each operation a method at

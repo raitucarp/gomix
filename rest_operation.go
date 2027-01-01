@@ -60,7 +60,7 @@ func restOperation[Address, Body, Answer any](method Method, route *Route[Addres
 			app.rest.operations = append(app.rest.operations, operation{
 				method:  method,
 				path:    route.Path(),
-				handler: operationHandler(route, handle),
+				handler: operationHandler(&app.rest, route, handle),
 			})
 		}
 	}
@@ -68,7 +68,7 @@ func restOperation[Address, Body, Answer any](method Method, route *Route[Addres
 
 // operationHandler reads a request's address and body, asks handle, and
 // sends its answer, or the problem that stopped it.
-func operationHandler[Address, Body, Answer any](route *Route[Address], handle func(Request[Address, Body]) (*Response[Answer], error)) http.Handler {
+func operationHandler[Address, Body, Answer any](api *restAPI, route *Route[Address], handle func(Request[Address, Body]) (*Response[Answer], error)) http.Handler {
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		address, err := route.Address(heldRequest{request})
 		if err != nil {
@@ -79,7 +79,7 @@ func operationHandler[Address, Body, Answer any](route *Route[Address], handle f
 			BadRequest(err.Error()).Because(err).write(writer)
 			return
 		}
-		body, problem := readBody[Body](writer, request)
+		body, problem := readBody[Body](writer, request, api.bodyFormats())
 		if problem != nil {
 			problem.write(writer)
 			return
@@ -90,9 +90,9 @@ func operationHandler[Address, Body, Answer any](route *Route[Address], handle f
 			return
 		}
 		if response == nil {
-			NoContent().write(writer)
+			NoContent().write(writer, request, nil)
 			return
 		}
-		response.write(writer)
+		response.write(writer, request, api.bodyFormats())
 	})
 }

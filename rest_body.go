@@ -1,18 +1,16 @@
 package gomix
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"mime"
 	"net/http"
 	"reflect"
-	"strings"
 )
 
-// bodyLimit is the most a request body may hold, 1 MiB for JSON and
-// forms; a larger one is answered with StatusContentTooLarge.
+// bodyLimit is the most a request body may hold, 1 MiB; a larger one is
+// answered with StatusContentTooLarge.
 const bodyLimit = 1 << 20
 
 // validated is a body that checks itself once read: a non-nil error turns
@@ -22,9 +20,9 @@ type validated interface {
 	Validate() error
 }
 
-// readBody reads the request's body into Body, from JSON or a form, then
-// checks it. A Nothing body is not read.
-func readBody[Body any](writer http.ResponseWriter, request *http.Request) (Body, *Problem) {
+// readBody reads the request's body into Body, in one of formats or from a
+// form, then checks it. A Nothing body is not read.
+func readBody[Body any](writer http.ResponseWriter, request *http.Request, formats []BodyFormat) (Body, *Problem) {
 	var body Body
 	if _, isNothing := any(body).(Nothing); isNothing {
 		return body, nil
@@ -38,14 +36,13 @@ func readBody[Body any](writer http.ResponseWriter, request *http.Request) (Body
 		mediaType = ""
 	}
 	var problem *Problem
-	switch {
-	case mediaType == string(MediaTypeJSON) || strings.HasSuffix(mediaType, "+json"):
-		problem = readJSON(request.Body, &body)
-	case mediaType == string(MediaTypeForm) || mediaType == string(MediaTypeMultipartForm):
+	if format, found := formatReading(formats, MediaType(mediaType)); found {
+		problem = readFormatted(request.Body, format, &body)
+	} else if MediaType(mediaType) == MediaTypeForm || MediaType(mediaType) == MediaTypeMultipartForm {
 		problem = readForm(request, &body)
-	default:
+	} else {
 		problem = NewProblem(StatusUnsupportedMediaType,
-			fmt.Sprintf("Send the body as %s or %s.", MediaTypeJSON, MediaTypeForm))
+			fmt.Sprintf("Send the body as %s or %s.", mediaTypes(formats), MediaTypeForm))
 	}
 	if problem != nil {
 		return body, problem
@@ -61,16 +58,30 @@ func readBody[Body any](writer http.ResponseWriter, request *http.Request) (Body
 	return body, nil
 }
 
-// readJSON decodes a JSON body into body.
-func readJSON(from io.Reader, body any) *Problem {
-	err := json.NewDecoder(from).Decode(body)
-	if err == nil {
-		return nil
+// formatReading is the format of formats that reads a body sent as
+// mediaType.
+func formatReading(formats []BodyFormat, mediaType MediaType) (BodyFormat, bool) {
+	for _, format := range formats {
+		if format.reads(mediaType) {
+			return format, true
+		}
 	}
+	return BodyFormat{}, false
+}
+
+// readFormatted decodes a body in format into body.
+func readFormatted(from io.Reader, format BodyFormat, body any) *Problem {
+	data, err := io.ReadAll(from)
 	if _, tooLarge := errors.AsType[*http.MaxBytesError](err); tooLarge {
 		return NewProblem(StatusContentTooLarge, "The body is larger than the API takes.")
 	}
-	return BadRequest("The body is not JSON the API can read: " + err.Error()).Because(err)
+	if err != nil {
+		return BadRequest("The body could not be read.").Because(err)
+	}
+	if err := format.Decode(data, body); err != nil {
+		return BadRequest(fmt.Sprintf("The body is not %s the API can read: %v", format.MediaType, err)).Because(err)
+	}
+	return nil
 }
 
 // readForm decodes a form body into body, whose fields say which form
