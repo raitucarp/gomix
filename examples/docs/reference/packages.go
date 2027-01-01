@@ -11843,6 +11843,74 @@ var packages = []ReferencePackage{
 			},
 		},
 	},
+	{Path: "components/call_to_action", Name: "call_to_action", Synopsis: "Package call_to_action renders a band that asks the visitor to act, usually at the end of a landing page: a title, a line of text and one or two buttons, in the palette's colours.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package call_to_action renders a band that asks the visitor to act, usually at the end of a landing page: a title, a line of text and one or two buttons, in the palette's colours."}, {Kind: BlockCode, Text: "CallToAction(\n\tCallToActionTitle(Text(\"Ready for a calmer week?\")),\n\tCallToActionDescription(Text(\"Start free; no card needed.\")),\n\tCallToActionActions(Button(Text(\"Start for free\"))),\n).VariantSolid().PaletteTeal()"}},
+		Constants: []ReferenceItem{
+			ReferenceItem{Kind: DeclarationConstant, Name: "KeyLayout", Declaration: "const KeyLayout ui.VariantKey = \"layout\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "KeyLayout is the variant key of the band's layout."}}, File: "parts.go", Line: 17},
+		},
+		Types: []ReferenceType{
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ActionsComponent", Declaration: "type ActionsComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ActionsComponent holds a call to action's buttons."}}, File: "actions.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Actions", Declaration: "func Actions(children ...components.IsComponent) *ActionsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Actions renders the band's buttons or links, the main one first."}}, File: "actions.go", Line: 14},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "ActionsComponent.Element", Declaration: "func (actions *ActionsComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the actions' element."}}, File: "actions.go", Line: 19},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "DescriptionComponent", Declaration: "type DescriptionComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DescriptionComponent is the line under a call to action's title."}}, File: "description.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Description", Declaration: "func Description(children ...components.IsComponent) *DescriptionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Description renders a line under the title, such as what it costs or that no card is needed."}}, File: "description.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "DescriptionComponent.Element", Declaration: "func (description *DescriptionComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the description's element."}}, File: "description.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Layout", Declaration: "type Layout string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Layout is how a call to action arranges its text and actions."}}, File: "layout.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "LayoutCentered, LayoutSplit", Declaration: "const (\n\t// LayoutCentered centers the text, with the actions under it.\n\tLayoutCentered Layout = \"centered\"\n\t// LayoutSplit sets the text at the start and the actions at the end\n\t// on wide screens, under the text on narrow ones.\n\tLayoutSplit Layout = \"split\"\n)", Documentation: nil, File: "layout.go", Line: 6},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a call to action."}}, File: "root.go", Line: 10},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(parts ...components.IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a call to action of parts: a Title, a Description and Actions. The title and description stand together, the actions after them: under them when centered, beside them in LayoutSplit."}}, File: "root.go", Line: 17},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (band *RootComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the band for utility styles."}}, File: "root.go", Line: 55},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (band *RootComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the band's element."}}, File: "root.go", Line: 52},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Layout", Declaration: "func (band *RootComponent) Layout(layout Layout) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Layout sets how the text and the actions are arranged."}}, File: "root.go", Line: 40},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.LayoutCentered", Declaration: "func (component *RootComponent) LayoutCentered() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutCentered is Layout(LayoutCentered)."}}, File: "shortcuts.go", Line: 10},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.LayoutSplit", Declaration: "func (component *RootComponent) LayoutSplit() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutSplit is Layout(LayoutSplit)."}}, File: "shortcuts.go", Line: 15},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Palette", Declaration: "func (band *RootComponent) Palette(palette ui.Palette) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Palette sets the band's colours."}}, File: "root.go", Line: 46},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(ui.PaletteBlue)."}}, File: "shortcuts.go", Line: 18},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(ui.PaletteCyan)."}}, File: "shortcuts.go", Line: 23},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(ui.PaletteGray)."}}, File: "shortcuts.go", Line: 28},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(ui.PaletteGreen)."}}, File: "shortcuts.go", Line: 33},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(ui.PaletteOrange)."}}, File: "shortcuts.go", Line: 38},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(ui.PalettePink)."}}, File: "shortcuts.go", Line: 43},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(ui.PalettePurple)."}}, File: "shortcuts.go", Line: 48},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(ui.PaletteRed)."}}, File: "shortcuts.go", Line: 53},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(ui.PaletteTeal)."}}, File: "shortcuts.go", Line: 56},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(ui.PaletteYellow)."}}, File: "shortcuts.go", Line: 61},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Variant", Declaration: "func (band *RootComponent) Variant(variant Variant) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant sets the band's look."}}, File: "root.go", Line: 34},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}, File: "shortcuts.go", Line: 72},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantSolid", Declaration: "func (component *RootComponent) VariantSolid() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSolid is Variant(Solid)."}}, File: "shortcuts.go", Line: 66},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}, File: "shortcuts.go", Line: 69},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a call to action's heading."}}, File: "title.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...components.IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the band's heading, a second-level heading: what the visitor gains by acting."}}, File: "title.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}, File: "title.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a call to action."}}, File: "variant.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "Solid, Subtle, Outline", Declaration: "const (\n\t// Solid fills the band with the palette's strongest colour.\n\tSolid Variant = \"solid\"\n\t// Subtle tints the band with a light shade of the palette.\n\tSubtle Variant = \"subtle\"\n\t// Outline draws the palette's border around the band.\n\tOutline Variant = \"outline\"\n)", Documentation: nil, File: "variant.go", Line: 6},
+				},
+			},
+		},
+	},
 	{Path: "components/card", Name: "card", Synopsis: "Package card renders a box of content about one subject, such as a product, a person or a setting: Open UI's Card.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package card renders a box of content about one subject, such as a product, a person or a setting: Open UI's Card."}, {Kind: BlockParagraph, Text: "A card stacks a header (title and description), a body and a footer, optionally after a media part such as an image. Horizontal lays the media beside the rest."}, {Kind: BlockCode, Text: "Card(\n\tCardHeader(\n\t\tCardTitle(Text(\"Team plan\")),\n\t\tCardDescription(Text(\"For up to ten people.\")),\n\t),\n\tCardBody(Text(\"Shared projects, roles and single sign-on.\")),\n\tCardFooter(Button(Text(\"Upgrade\"))),\n).VariantElevated().SizeLarge()"}},
 		Constants: []ReferenceItem{
 			ReferenceItem{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall  = SizeSm\n\tSizeMedium = SizeMd\n\tSizeLarge  = SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}, File: "size.go", Line: 13},
@@ -14751,6 +14819,94 @@ var packages = []ReferencePackage{
 			},
 		},
 	},
+	{Path: "components/hero", Name: "hero", Synopsis: "Package hero renders the top of a landing page: what the product is, in one sentence, and what a visitor can do next.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package hero renders the top of a landing page: what the product is, in one sentence, and what a visitor can do next."}, {Kind: BlockParagraph, Text: "It holds an eyebrow, a title, a description, actions and, beside or under them, a picture or a demo. LayoutCentered centers the text; LayoutSplit sets the media beside it on wide screens and under it on narrow ones."}, {Kind: BlockCode, Text: "Hero(\n\tHeroEyebrow(Text(\"Plan your week\")),\n\tHeroTitle(Text(\"Every task in one calm place\")),\n\tHeroDescription(Text(\"Tidewater gathers your tasks, notes and deadlines into one list.\")),\n\tHeroActions(Button(Text(\"Start for free\")), Button(Text(\"See the features\")).VariantOutline()),\n\tHeroMedia(Image().Src(\"/screenshot.png\").Alt(\"The task list\")),\n).LayoutSplit()"}},
+		Constants: []ReferenceItem{
+			ReferenceItem{Kind: DeclarationConstant, Name: "SizeSmall, SizeMedium, SizeLarge", Declaration: "const (\n\tSizeSmall  = SizeSm\n\tSizeMedium = SizeMd\n\tSizeLarge  = SizeLg\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}, File: "size.go", Line: 13},
+			ReferenceItem{Kind: DeclarationConstant, Name: "KeyLayout", Declaration: "const KeyLayout ui.VariantKey = \"layout\"", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "KeyLayout is the variant key of the hero's layout."}}, File: "parts.go", Line: 20},
+		},
+		Types: []ReferenceType{
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ActionsComponent", Declaration: "type ActionsComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ActionsComponent holds a hero's buttons."}}, File: "actions.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Actions", Declaration: "func Actions(children ...components.IsComponent) *ActionsComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Actions renders a row of buttons or links: what a visitor can do next, the main one first."}}, File: "actions.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "ActionsComponent.Element", Declaration: "func (actions *ActionsComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the actions' element."}}, File: "actions.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "DescriptionComponent", Declaration: "type DescriptionComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "DescriptionComponent is the paragraph under a hero's title."}}, File: "description.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Description", Declaration: "func Description(children ...components.IsComponent) *DescriptionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Description renders the paragraph under the title: what the product does, for whom, in a sentence or two."}}, File: "description.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "DescriptionComponent.Element", Declaration: "func (description *DescriptionComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the description's element."}}, File: "description.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "EyebrowComponent", Declaration: "type EyebrowComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "EyebrowComponent is the short line above a hero's title."}}, File: "eyebrow.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Eyebrow", Declaration: "func Eyebrow(children ...components.IsComponent) *EyebrowComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Eyebrow renders a short line above the title, such as the product's category or a piece of news, in the palette's colour."}}, File: "eyebrow.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "EyebrowComponent.Element", Declaration: "func (eyebrow *EyebrowComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the eyebrow's element."}}, File: "eyebrow.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Layout", Declaration: "type Layout string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Layout is how a hero arranges its text and media."}}, File: "layout.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "LayoutCentered, LayoutSplit", Declaration: "const (\n\t// LayoutCentered centers the text, with the media under it.\n\tLayoutCentered Layout = \"centered\"\n\t// LayoutSplit sets the text at the start and the media beside it on\n\t// wide screens, under it on narrow ones.\n\tLayoutSplit Layout = \"split\"\n)", Documentation: nil, File: "layout.go", Line: 6},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "MediaComponent", Declaration: "type MediaComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "MediaComponent is a hero's picture or demo."}}, File: "media.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Media", Declaration: "func Media(children ...components.IsComponent) *MediaComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Media renders a picture, a video or a demo of the product: beside the text in LayoutSplit, under it in LayoutCentered. Give a picture a text alternative, or mark it decorative."}}, File: "media.go", Line: 16},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "MediaComponent.Element", Declaration: "func (media *MediaComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the media's element."}}, File: "media.go", Line: 21},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a hero."}}, File: "root.go", Line: 10},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(parts ...components.IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a hero of parts: an Eyebrow, a Title, a Description, Actions and Media, or any other content. Media goes beside or under the rest, wherever it is given; the other parts keep their order."}}, File: "root.go", Line: 17},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (hero *RootComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the hero for utility styles."}}, File: "root.go", Line: 56},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (hero *RootComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the hero's element."}}, File: "root.go", Line: 53},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Layout", Declaration: "func (hero *RootComponent) Layout(layout Layout) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Layout sets how the text and the media are arranged."}}, File: "root.go", Line: 34},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.LayoutCentered", Declaration: "func (component *RootComponent) LayoutCentered() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutCentered is Layout(LayoutCentered)."}}, File: "shortcuts.go", Line: 10},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.LayoutSplit", Declaration: "func (component *RootComponent) LayoutSplit() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "LayoutSplit is Layout(LayoutSplit)."}}, File: "shortcuts.go", Line: 15},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Palette", Declaration: "func (hero *RootComponent) Palette(palette ui.Palette) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Palette sets the colours of the eyebrow, and of anything inside that follows the palette."}}, File: "root.go", Line: 47},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteBlue", Declaration: "func (component *RootComponent) PaletteBlue() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteBlue is Palette(ui.PaletteBlue)."}}, File: "shortcuts.go", Line: 18},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteCyan", Declaration: "func (component *RootComponent) PaletteCyan() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteCyan is Palette(ui.PaletteCyan)."}}, File: "shortcuts.go", Line: 23},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteGray", Declaration: "func (component *RootComponent) PaletteGray() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGray is Palette(ui.PaletteGray)."}}, File: "shortcuts.go", Line: 28},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteGreen", Declaration: "func (component *RootComponent) PaletteGreen() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteGreen is Palette(ui.PaletteGreen)."}}, File: "shortcuts.go", Line: 33},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteOrange", Declaration: "func (component *RootComponent) PaletteOrange() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteOrange is Palette(ui.PaletteOrange)."}}, File: "shortcuts.go", Line: 38},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PalettePink", Declaration: "func (component *RootComponent) PalettePink() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePink is Palette(ui.PalettePink)."}}, File: "shortcuts.go", Line: 43},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PalettePurple", Declaration: "func (component *RootComponent) PalettePurple() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PalettePurple is Palette(ui.PalettePurple)."}}, File: "shortcuts.go", Line: 48},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteRed", Declaration: "func (component *RootComponent) PaletteRed() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteRed is Palette(ui.PaletteRed)."}}, File: "shortcuts.go", Line: 53},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteTeal", Declaration: "func (component *RootComponent) PaletteTeal() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteTeal is Palette(ui.PaletteTeal)."}}, File: "shortcuts.go", Line: 56},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.PaletteYellow", Declaration: "func (component *RootComponent) PaletteYellow() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PaletteYellow is Palette(ui.PaletteYellow)."}}, File: "shortcuts.go", Line: 61},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Size", Declaration: "func (hero *RootComponent) Size(size Size) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size sets the hero's size: its spacing and the size of its title."}}, File: "root.go", Line: 40},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeLarge", Declaration: "func (component *RootComponent) SizeLarge() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLarge is Size(SizeLarge)."}}, File: "shortcuts.go", Line: 81},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeLg", Declaration: "func (component *RootComponent) SizeLg() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeLg is Size(SizeLg)."}}, File: "shortcuts.go", Line: 72},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeMd", Declaration: "func (component *RootComponent) SizeMd() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMd is Size(SizeMd)."}}, File: "shortcuts.go", Line: 69},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeMedium", Declaration: "func (component *RootComponent) SizeMedium() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeMedium is Size(SizeMedium)."}}, File: "shortcuts.go", Line: 78},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeSm", Declaration: "func (component *RootComponent) SizeSm() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSm is Size(SizeSm)."}}, File: "shortcuts.go", Line: 66},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.SizeSmall", Declaration: "func (component *RootComponent) SizeSmall() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "SizeSmall is Size(SizeSmall)."}}, File: "shortcuts.go", Line: 75},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Size", Declaration: "type Size string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Size is a hero size."}}, File: "size.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "SizeSm, SizeMd, SizeLg", Declaration: "const (\n\tSizeSm Size = \"sm\"\n\tSizeMd Size = \"md\"\n\tSizeLg Size = \"lg\"\n)", Documentation: nil, File: "size.go", Line: 6},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "TitleComponent", Declaration: "type TitleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "TitleComponent is a hero's heading."}}, File: "title.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Title", Declaration: "func Title(children ...components.IsComponent) *TitleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Title renders the hero's heading, the page's first-level heading: a page has one, and the hero's title is usually it."}}, File: "title.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "TitleComponent.Element", Declaration: "func (title *TitleComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the title's element."}}, File: "title.go", Line: 20},
+				},
+			},
+		},
+	},
 	{Path: "components/highlight", Name: "highlight", Synopsis: "Package highlight marks the parts of a text that match a query, such as a search term in its results.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package highlight marks the parts of a text that match a query, such as a search term in its results."}, {Kind: BlockParagraph, Text: "The matching happens on the server: the text is split around every match and each match becomes a mark element, so the page needs no script."}, {Kind: BlockCode, Text: "Highlight(\"Server-rendered pages with no build step\", \"server\", \"build\").\n\tIgnoreCase()"}},
 		Types: []ReferenceType{
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a text with its matches marked."}}, File: "root.go", Line: 10},
@@ -16685,6 +16841,44 @@ var packages = []ReferencePackage{
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "State", Declaration: "type State string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "State is Alpine state, or an expression over it, that is true while the content is present, such as \"open\"."}}, File: "state.go", Line: 5}},
 		},
 	},
+	{Path: "components/pricing", Name: "pricing", Synopsis: "Package pricing renders the plans a product sells, side by side, with one plan highlighted and, if prices depend on it, a switch between paying monthly and yearly.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package pricing renders the plans a product sells, side by side, with one plan highlighted and, if prices depend on it, a switch between paying monthly and yearly."}, {Kind: BlockParagraph, Text: "Each plan has a name, a description, its prices, the features it includes and an action. The switch is a group of radio buttons the server writes; the page's stylesheet shows the prices of the period chosen, so it works without a script."}, {Kind: BlockCode, Text: "Pricing(\n\tPricingPlan(Text(\"Personal\")).Price(Text(\"Free\"), Text(\"for ever\")).\n\t\tFeatures(Text(\"Unlimited tasks\"), Text(\"One device\")).\n\t\tAction(Button(Text(\"Start\")).VariantOutline()),\n\tPricingPlan(Text(\"Pro\")).\n\t\tPriceFor(PricingPeriodMonthly, Text(\"€6\"), Text(\"a month\")).\n\t\tPriceFor(PricingPeriodYearly, Text(\"€60\"), Text(\"a year\")).\n\t\tFeatures(Text(\"Everything in Personal\"), Text(\"All your devices\")).\n\t\tAction(Button(Text(\"Choose Pro\"))).\n\t\tHighlighted(Text(\"Most popular\")),\n).Switch(\"billing\", Text(\"Billing period\"),\n\tPricingPeriodOption(PricingPeriodMonthly, Text(\"Monthly\")),\n\tPricingPeriodOption(PricingPeriodYearly, Text(\"Yearly\")),\n)"}},
+		Types: []ReferenceType{
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Period", Declaration: "type Period string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Period is how often a price is paid, which the switch chooses between."}}, File: "period.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "PeriodMonthly, PeriodYearly", Declaration: "const (\n\t// PeriodMonthly is a price paid every month.\n\tPeriodMonthly Period = \"monthly\"\n\t// PeriodYearly is a price paid every year.\n\tPeriodYearly Period = \"yearly\"\n)", Documentation: nil, File: "period.go", Line: 6},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "PeriodOptionComponent", Declaration: "type PeriodOptionComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PeriodOptionComponent is one choice of the period switch."}}, File: "period_option.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "PeriodOption", Declaration: "func PeriodOption(period Period, label components.IsComponent) *PeriodOptionComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PeriodOption is one choice of the period switch: the period, and its label, such as \"Yearly, two months free\"."}}, File: "period_option.go", Line: 16},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "PlanComponent", Declaration: "type PlanComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PlanComponent is one plan of a pricing section."}}, File: "plan.go", Line: 10},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Plan", Declaration: "func Plan(name components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Plan renders a plan named name, a third-level heading. Its parts are written in a fixed order whatever the order of the calls: the name and badge, the description, the prices, the features and the action."}}, File: "plan.go", Line: 23},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Action", Declaration: "func (plan *PlanComponent) Action(component components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Action is what a visitor does to choose the plan, such as a button or a link to sign up."}}, File: "plan.go", Line: 59},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Description", Declaration: "func (plan *PlanComponent) Description(children ...components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Description says who the plan is for, in a sentence."}}, File: "plan.go", Line: 28},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Element", Declaration: "func (plan *PlanComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element builds the plan once."}}, File: "plan.go", Line: 73},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Features", Declaration: "func (plan *PlanComponent) Features(features ...components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Features lists what the plan includes, each with a check mark that assistive technology skips."}}, File: "plan.go", Line: 52},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Highlighted", Declaration: "func (plan *PlanComponent) Highlighted(label components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Highlighted marks the plan most visitors should choose: its border takes the palette's colour and label, such as \"Most popular\", shows beside its name."}}, File: "plan.go", Line: 67},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.Price", Declaration: "func (plan *PlanComponent) Price(amount components.IsComponent, unit components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Price is what the plan costs whatever the period: an amount, such as \"€6\" or \"Free\", and a unit, such as \"a month\" or \"for ever\"."}}, File: "plan.go", Line: 35},
+					ReferenceItem{Kind: DeclarationMethod, Name: "PlanComponent.PriceFor", Declaration: "func (plan *PlanComponent) PriceFor(period Period, amount components.IsComponent, unit components.IsComponent) *PlanComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "PriceFor is what the plan costs for one period of the switch; the plan shows it while that period is chosen. Give one for each option of the switch."}}, File: "plan.go", Line: 43},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a pricing section."}}, File: "root.go", Line: 10},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(plans ...*PlanComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders plans side by side, as many columns as fit, in the order given."}}, File: "root.go", Line: 20},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (pricing *RootComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the pricing section for utility styles."}}, File: "root.go", Line: 65},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (pricing *RootComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element builds the pricing section once."}}, File: "root.go", Line: 37},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Switch", Declaration: "func (pricing *RootComponent) Switch(name string, label components.IsComponent, options ...*PeriodOptionComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Switch adds a choice of period above the plans: a group of radio buttons named name, unique on the page, and labelled label for assistive technology. The first option is chosen as the page loads, and each plan shows the price it has for the period chosen, given with PriceFor. A second Switch replaces the first."}}, File: "root.go", Line: 29},
+				},
+			},
+		},
+	},
 	{Path: "components/progress", Name: "progress", Synopsis: "Package progress renders a bar showing how far a task has got, with the native progress element.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package progress renders a bar showing how far a task has got, with the native progress element."}, {Kind: BlockParagraph, Text: "The bar is a native progress element, so assistive technology reads its value with no ARIA. Without a value it is indeterminate. A label and a value text sit above the bar."}, {Kind: BlockCode, Text: "Progress(\n\tProgressLabel(Text(\"Uploading\")),\n\tProgressValueText(),\n).Value(42).PaletteBlue().Striped()"}},
 		Constants: []ReferenceItem{
 			ReferenceItem{Kind: DeclarationConstant, Name: "SizeExtraSmall, SizeSmall, SizeMedium, SizeLarge, SizeExtraLarge", Declaration: "const (\n\tSizeExtraSmall = SizeXs\n\tSizeSmall      = SizeSm\n\tSizeMedium     = SizeMd\n\tSizeLarge      = SizeLg\n\tSizeExtraLarge = SizeXl\n)", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Long names for the sizes above."}}, File: "size.go", Line: 15},
@@ -18499,6 +18693,60 @@ var packages = []ReferencePackage{
 			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "ring", Declaration: "type ring", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "ring is a box shadow that draws a line just outside an element's edge, used as the focus ring so it follows the element's rounded corners."}}, File: "ring.go", Line: 11},
 				Methods: []ReferenceItem{
 					ReferenceItem{Kind: DeclarationMethod, Name: "ring.Value", Declaration: "func (line ring) Value() string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Value renders the shadow, e.g. \"0 0 0 1px var(--gomix-palette-halo)\"."}}, File: "ring.go", Line: 17},
+				},
+			},
+		},
+	},
+	{Path: "components/testimonial", Name: "testimonial", Synopsis: "Package testimonial renders what a customer says about a product: the quote, and who said it.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package testimonial renders what a customer says about a product: the quote, and who said it."}, {Kind: BlockParagraph, Text: "It is a figure: the quote is a blockquote, and the caption holds the person's avatar, name and role. Several sit side by side in a Grid."}, {Kind: BlockCode, Text: "Testimonial(\n\tTestimonialQuote(Text(\"Tidewater gave our team its Mondays back.\")),\n\tTestimonialAuthor(\n\t\tAvatar(\"Ada Lovelace\"),\n\t\tTestimonialName(Text(\"Ada Lovelace\")),\n\t\tTestimonialRole(Text(\"Head of engineering, Analytical Engines\")),\n\t),\n).VariantSubtle()"}},
+		Types: []ReferenceType{
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "AuthorComponent", Declaration: "type AuthorComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "AuthorComponent is who said the quote."}}, File: "author.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Author", Declaration: "func Author(parts ...components.IsComponent) *AuthorComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Author renders who said the quote, as the figure's caption: an Avatar, then the Name and Role stacked beside it. Other parts, such as an avatar or a company's logo, keep their place before the name."}}, File: "author.go", Line: 16},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "AuthorComponent.Element", Declaration: "func (author *AuthorComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the author's element."}}, File: "author.go", Line: 34},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "NameComponent", Declaration: "type NameComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "NameComponent is the name of who said the quote."}}, File: "name.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Name", Declaration: "func Name(children ...components.IsComponent) *NameComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Name renders the person's name."}}, File: "name.go", Line: 14},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "NameComponent.Element", Declaration: "func (name *NameComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the name's element."}}, File: "name.go", Line: 19},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "QuoteComponent", Declaration: "type QuoteComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "QuoteComponent is what the person said."}}, File: "quote.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Quote", Declaration: "func Quote(children ...components.IsComponent) *QuoteComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Quote renders what the person said, as a blockquote."}}, File: "quote.go", Line: 14},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "QuoteComponent.Element", Declaration: "func (quote *QuoteComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the quote's element."}}, File: "quote.go", Line: 19},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RoleComponent", Declaration: "type RoleComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RoleComponent is what the person does."}}, File: "role.go", Line: 9},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Role", Declaration: "func Role(children ...components.IsComponent) *RoleComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Role renders what the person does and where, such as their title and company."}}, File: "role.go", Line: 15},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "RoleComponent.Element", Declaration: "func (role *RoleComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the role's element."}}, File: "role.go", Line: 20},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "RootComponent", Declaration: "type RootComponent struct {\n}", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "RootComponent is a testimonial."}}, File: "root.go", Line: 10},
+				Constructors: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationFunction, Name: "Root", Declaration: "func Root(parts ...components.IsComponent) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Root renders a testimonial of parts: a Quote and an Author, or any other content, such as a Rating."}}, File: "root.go", Line: 16},
+				},
+				Methods: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Component", Declaration: "func (testimonial *RootComponent) Component() *components.Comp", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Component returns the testimonial for utility styles."}}, File: "root.go", Line: 30},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Element", Declaration: "func (testimonial *RootComponent) Element() *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Element returns the testimonial's element."}}, File: "root.go", Line: 27},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.Variant", Declaration: "func (testimonial *RootComponent) Variant(variant Variant) *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant sets the testimonial's look."}}, File: "root.go", Line: 21},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantOutline", Declaration: "func (component *RootComponent) VariantOutline() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantOutline is Variant(Outline)."}}, File: "shortcuts.go", Line: 6},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantPlain", Declaration: "func (component *RootComponent) VariantPlain() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantPlain is Variant(Plain)."}}, File: "shortcuts.go", Line: 12},
+					ReferenceItem{Kind: DeclarationMethod, Name: "RootComponent.VariantSubtle", Declaration: "func (component *RootComponent) VariantSubtle() *RootComponent", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "VariantSubtle is Variant(Subtle)."}}, File: "shortcuts.go", Line: 9},
+				},
+			},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "Variant", Declaration: "type Variant string", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Variant is the look of a testimonial."}}, File: "variant.go", Line: 4},
+				Constants: []ReferenceItem{
+					ReferenceItem{Kind: DeclarationConstant, Name: "Outline, Subtle, Plain", Declaration: "const (\n\t// Outline draws a border around the testimonial.\n\tOutline Variant = \"outline\"\n\t// Subtle tints the testimonial's background.\n\tSubtle Variant = \"subtle\"\n\t// Plain draws neither, for a testimonial on its own in a section.\n\tPlain Variant = \"plain\"\n)", Documentation: nil, File: "variant.go", Line: 6},
 				},
 			},
 		},
