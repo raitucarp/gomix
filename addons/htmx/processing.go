@@ -1,6 +1,9 @@
 package htmx
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // Disable stops htmx from processing the element and its children:
 // hx-disable.
@@ -16,9 +19,23 @@ func (builder *htmx) Preserve() *htmx {
 	return builder
 }
 
-// Extensions turns on htmx extensions, by name, for the element and its
-// children: hx-ext. The extensions' scripts must be loaded.
-func (builder *htmx) Extensions(names ...string) *htmx {
+// Extensions turns on htmx extensions for the element and its children:
+// hx-ext. ExtensionAddon loads their scripts.
+func (builder *htmx) Extensions(extensions ...Extension) *htmx {
+	return builder.addExtensions(extensions...)
+}
+
+// addExtensions adds extensions to those hx-ext turns on, each once.
+func (builder *htmx) addExtensions(extensions ...Extension) *htmx {
+	for _, extension := range extensions {
+		if !slices.Contains(builder.extensions, extension) {
+			builder.extensions = append(builder.extensions, extension)
+		}
+	}
+	names := make([]string, len(builder.extensions))
+	for index, extension := range builder.extensions {
+		names[index] = string(extension)
+	}
 	return builder.attribute("hx-ext", strings.Join(names, ","))
 }
 

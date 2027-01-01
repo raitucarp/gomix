@@ -11,6 +11,12 @@ var (
 	webSocketHandlerSnippet string
 	//go:embed snippets/websocket_topics.txt
 	webSocketTopicsSnippet string
+	//go:embed snippets/websocket_htmx_page.txt
+	webSocketHtmxPageSnippet string
+	//go:embed snippets/websocket_htmx_handler.txt
+	webSocketHtmxHandlerSnippet string
+	//go:embed snippets/websocket_remote.txt
+	webSocketRemoteSnippet string
 	//go:embed snippets/websocket_close.txt
 	webSocketCloseSnippet string
 	//go:embed snippets/websocket_options.txt

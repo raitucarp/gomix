@@ -1,0 +1,26 @@
+// The function's name, declared once for the server and the page.
+const Increment HyperScriptMethodName = "increment"
+
+type IncrementArguments struct {
+	By int
+}
+
+func increment(request *HyperScriptRemoteRequest[CounterAddress, IncrementArguments]) (int, error) {
+	if request.Arguments.By < 1 {
+		return 0, &HyperScriptRemoteError{Message: "Count up by one or more."}
+	}
+	return counters.Add(request.Address.Counter, request.Arguments.By)
+}
+
+WebSocket(
+	SocketAt(CounterSocketRoute, HyperScriptRemoteFunctions(
+		HyperScriptNewRemoteFunction(Increment, increment),
+	)),
+)
+
+// In the page, the call returns what increment returns.
+address, _ := url.Parse(CounterSocketRoute.Href(CounterAddress{Counter: "visits"}))
+socket := HyperScriptNewSocket(address)
+HyperScript(button).On(HyperScriptEventClick,
+	HyperScriptPut(socket.RemoteCall(Increment, HyperScriptNumber(1))).Into(HyperScriptElement(count)),
+)

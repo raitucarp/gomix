@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"iter"
+	"log"
 	"net/http"
 	"sync"
 	"sync/atomic"
@@ -16,7 +17,9 @@ import (
 
 // Socket is an open web socket: the address it was opened at, the messages
 // of type In the browser sends, and the messages of type Out it is sent.
-// Messages are JSON. A Socket may be sent to from any goroutine.
+// Messages are JSON, but for an Out that is a component: those are sent
+// as their markup, for htmx to swap into the page. A Socket may be sent
+// to from any goroutine.
 type Socket[Address, In, Out any] struct {
 	// Address is the address the socket was opened at, read from its route.
 	Address Address
@@ -26,14 +29,20 @@ type Socket[Address, In, Out any] struct {
 	context    context.Context
 	cancel     context.CancelFunc
 	received   chan receivedMessage[In]
-	outbox     chan Out
-	// failure is why the connection failed, if it did, set before the
-	// context ends.
-	failure error
+	outbox     chan *publishedMessage[Out]
+	rendering  socketRendering
+	// failure is why the connection failed, if it did, set before read
+	// ends and readDone is closed.
+	failure  error
+	readDone chan struct{}
 
 	mutex   sync.Mutex
 	leaving []func()
-	closing sync.Once
+	// writing is held while a message is written, with the styles the
+	// socket has sent, by their key, so each goes to the page once.
+	writing    sync.Mutex
+	sentStyles map[uint64]bool
+	closing    sync.Once
 	// closed is set when the server closes the socket, so its own close
 	// is not taken for the connection failing.
 	closed atomic.Bool
@@ -61,6 +70,7 @@ func (socket *Socket[Address, In, Out]) Receive() iter.Seq2[In, error] {
 		for {
 			select {
 			case <-socket.context.Done():
+				<-socket.readDone
 				if socket.failure != nil {
 					var nothing In
 					yield(nothing, socket.failure)
@@ -75,15 +85,40 @@ func (socket *Socket[Address, In, Out]) Receive() iter.Seq2[In, error] {
 	}
 }
 
-// Send sends message to the browser, as JSON, and waits until it is sent.
+// Send sends message to the browser and waits until it is sent: as JSON,
+// or as its markup for a component. A component's styles go ahead of it,
+// in an element htmx adds to the page's head, the first time the socket
+// sends them.
 func (socket *Socket[Address, In, Out]) Send(message Out) error {
-	data, err := json.Marshal(message)
+	frame, err := socket.rendering.frame(message)
 	if err != nil {
 		return err
 	}
+	return socket.writeFrame(frame)
+}
+
+// writeFrame writes frame, led by its styles when the socket has not sent
+// them yet.
+func (socket *Socket[Address, In, Out]) writeFrame(frame socketFrame) error {
+	socket.writing.Lock()
+	defer socket.writing.Unlock()
+	data := frame.data
+	withStyles := frame.styles != "" && !socket.sentStyles[frame.stylesKey]
+	if withStyles {
+		data = append([]byte(frame.styles), frame.data...)
+	}
 	timeout, cancel := context.WithTimeout(socket.context, socketWriteTimeout)
 	defer cancel()
-	return socket.connection.Write(timeout, websocket.MessageText, data)
+	if err := socket.connection.Write(timeout, websocket.MessageText, data); err != nil {
+		return err
+	}
+	if withStyles {
+		if socket.sentStyles == nil {
+			socket.sentStyles = map[uint64]bool{}
+		}
+		socket.sentStyles[frame.stylesKey] = true
+	}
+	return nil
 }
 
 // Join sends the socket every message published to topic, until the socket
@@ -91,7 +126,7 @@ func (socket *Socket[Address, In, Out]) Send(message Out) error {
 // waiting that it cannot send as fast as they come, is closed with
 // CloseTryAgainLater, so one slow browser never holds up the others.
 func (socket *Socket[Address, In, Out]) Join(topic *Topic[Out]) (leave func()) {
-	leave = topic.Subscribe(socket.deliver)
+	leave = topic.subscribe(socket.deliver)
 	socket.mutex.Lock()
 	socket.leaving = append(socket.leaving, leave)
 	socket.mutex.Unlock()
@@ -138,14 +173,17 @@ func (socket *Socket[Address, In, Out]) Request() *http.Request {
 
 // read reads the browser's messages for Receive until the connection
 // ends, and then ends the socket's context, keeping why it failed for
-// Receive, if it did. It reads whether or not the handler receives, since
-// pings are answered as messages are read.
+// Receive, if it did: anything but the browser closing it cleanly or the
+// server closing it, whichever ended the context first. It reads whether
+// or not the handler receives, since pings are answered as messages are
+// read.
 func (socket *Socket[Address, In, Out]) read() {
+	defer close(socket.readDone)
 	defer socket.cancel()
 	for {
 		_, data, err := socket.connection.Read(socket.context)
 		if err != nil {
-			if !closedCleanly(err) && socket.context.Err() == nil && !socket.closed.Load() {
+			if !closedCleanly(err) && !socket.closed.Load() {
 				socket.failure = err
 			}
 			return
@@ -179,7 +217,7 @@ func closedCleanly(err error) bool {
 
 // deliver queues a published message for write, or closes a socket whose
 // queue is full.
-func (socket *Socket[Address, In, Out]) deliver(message Out) {
+func (socket *Socket[Address, In, Out]) deliver(message *publishedMessage[Out]) {
 	select {
 	case socket.outbox <- message:
 	default:
@@ -193,8 +231,13 @@ func (socket *Socket[Address, In, Out]) write() {
 		select {
 		case <-socket.context.Done():
 			return
-		case message := <-socket.outbox:
-			if err := socket.Send(message); err != nil {
+		case published := <-socket.outbox:
+			frame, err := published.encode(socket.rendering)
+			if err != nil {
+				log.Printf("gomix: a published message cannot be sent: %v", err)
+				continue
+			}
+			if err := socket.writeFrame(frame); err != nil {
 				socket.cancel()
 				return
 			}

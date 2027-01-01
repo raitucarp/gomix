@@ -21,6 +21,9 @@ const (
 	CloseMessageTooBig CloseCode = 1009
 	// CloseInternalError: the server failed.
 	CloseInternalError CloseCode = 1011
+	// CloseServiceRestart: the server is restarting; the browser may
+	// open the socket again after a while, as htmx's ws extension does.
+	CloseServiceRestart CloseCode = 1012
 	// CloseTryAgainLater: the server is busy, or the client reads too
 	// slowly to keep up.
 	CloseTryAgainLater CloseCode = 1013

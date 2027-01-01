@@ -98,7 +98,12 @@ func htmxPage() IsComponent {
 		Paragraph("A fragment brings its own styles. It is led by a style element with what its markup needs: the styles of the components it renders, in the page's cascade layers, and its utility styles. The theme's variables and the layer order are already on the page, so they are not sent again."),
 		Paragraph("A fragment can update other parts of the page as well: an element marked with SwapOutOfBand replaces the element with its id, wherever it is."),
 		CodeListing(SourceExcerpt(addonQuotedSources, "htmx_server_examples.go", "countBadge")),
+
+		Subheading("Web sockets"),
+		Paragraph("htmx's ws extension keeps a web socket open instead of sending requests: the server sends HTML whenever it likes, and each element of it replaces the element of the page with its id. HtmxExtensionAddon loads the extension, and the app's WebSocket serves the socket, sending components as their markup."),
+		htmxSocketTable(),
 		pageLinks(
+			pageLink{"Guide: WebSockets", "/guides/websockets"},
 			pageLink{"Guide: htmx fragments", "/guides/htmx"},
 			pageLink{"Tutorial: a dashboard that refreshes a panel with a fragment", "/tutorials/dashboard"},
 		),

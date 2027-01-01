@@ -65,14 +65,14 @@ func SocketAt[Address, In, Out any](route *Route[Address], handle func(*Socket[A
 			}
 			app.sockets = append(app.sockets, socketRoute{
 				path:    route.Path(),
-				handler: socketHandler(route, handle, settings),
+				handler: socketHandler(app, route, handle, settings),
 			})
 		}
 	}
 }
 
 // socketHandler reads the address, opens the socket and runs handle.
-func socketHandler[Address, In, Out any](route *Route[Address], handle func(*Socket[Address, In, Out]) error, settings socketSettings) http.Handler {
+func socketHandler[Address, In, Out any](app *Application, route *Route[Address], handle func(*Socket[Address, In, Out]) error, settings socketSettings) http.Handler {
 	return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 		address, err := route.Address(heldRequest{request})
 		if err != nil {
@@ -92,7 +92,9 @@ func socketHandler[Address, In, Out any](route *Route[Address], handle func(*Soc
 			context:    opened,
 			cancel:     cancel,
 			received:   make(chan receivedMessage[In]),
-			outbox:     make(chan Out, socketOutbox),
+			readDone:   make(chan struct{}),
+			outbox:     make(chan *publishedMessage[Out], socketOutbox),
+			rendering:  app.socketRendering(),
 		}
 		go socket.read()
 		go socket.write()

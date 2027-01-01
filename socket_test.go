@@ -314,6 +314,42 @@ func TestAHandlerEndsWhenTheConnectionDrops(t *testing.T) {
 	}
 }
 
+// TestReceiveSaysWhyWhateverEndedTheSocket ends a socket from outside it,
+// as net/http ends a request's context when its connection goes, before
+// the socket reads that the connection failed.
+func TestReceiveSaysWhyWhateverEndedTheSocket(t *testing.T) {
+	received := make(chan error, 1)
+	endingSoon := func(next http.Handler) http.Handler {
+		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+			ending, end := context.WithCancel(request.Context())
+			time.AfterFunc(100*time.Millisecond, end)
+			next.ServeHTTP(writer, request.WithContext(ending))
+		})
+	}
+	server := serve(t, WebSocket(
+		UseMiddleware(endingSoon),
+		SocketAt(roomSocketRoute, func(socket *Socket[roomAddress, chatMessage, chatEvent]) error {
+			for _, err := range socket.Receive() {
+				received <- err
+				return nil
+			}
+			received <- nil
+			return nil
+		}),
+	))
+	if _, _, err := dial(t, server, "/ws/rooms/1", nil); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-received:
+		if err == nil {
+			t.Error("Receive ended without saying why")
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("the handler never heard the socket end")
+	}
+}
+
 func TestASlowSocketIsClosedRatherThanHoldingUpATopic(t *testing.T) {
 	topic := NewTopic[chatEvent]()
 	joined := make(chan struct{})
