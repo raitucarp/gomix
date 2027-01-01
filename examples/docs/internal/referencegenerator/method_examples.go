@@ -108,9 +108,10 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 				continue
 			}
 			call := made
-			if match := inputTypeCheck.FindStringSubmatch(bodies[method]); match != nil && method.Name.Name != "Type" {
+			body := bodies[optionOf(method, source.methods[receiver])]
+			if match := inputTypeCheck.FindStringSubmatch(body); match != nil && method.Name.Name != "Type" {
 				call += ".Type(" + source.alias(match[1]) + ")"
-			} else if strings.Contains(bodies[method], "takesRange()") {
+			} else if strings.Contains(body, "takesRange()") {
 				call += ".Type(" + source.alias("NumberInputType") + ")"
 			}
 			examples = append(examples, methodExample{key: builder.name + "." + method.Name.Name, source: call + "." + method.Name.Name + "(" + arguments + ")"})
@@ -126,6 +127,33 @@ func loadMethodExamples(root string, aliasFile string, builders []elementBuilder
 	}
 	sort.Slice(examples, func(i, j int) bool { return examples[i].key < examples[j].key })
 	return examples, nil
+}
+
+// optionOf is the method a shortcut calls, such as FormEncType for
+// FormEncTypeMultiPartFormData, whose body says what the attribute needs;
+// any other method is its own.
+func optionOf(method *ast.FuncDecl, methods []*ast.FuncDecl) *ast.FuncDecl {
+	if method.Body == nil || len(method.Body.List) != 1 {
+		return method
+	}
+	returned, isReturn := method.Body.List[0].(*ast.ReturnStmt)
+	if !isReturn || len(returned.Results) != 1 {
+		return method
+	}
+	call, isCall := returned.Results[0].(*ast.CallExpr)
+	if !isCall {
+		return method
+	}
+	selector, isSelector := call.Fun.(*ast.SelectorExpr)
+	if !isSelector {
+		return method
+	}
+	for _, option := range methods {
+		if option.Name.Name == selector.Sel.Name && option != method {
+			return option
+		}
+	}
+	return method
 }
 
 // sharedBuilderMethods write no attribute, or take what an example cannot
