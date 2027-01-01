@@ -78,6 +78,8 @@ func TestAttributes(t *testing.T) {
 			builder.Extensions("preload").ConnectSocket("/ws").Extensions(ExtensionWebSocket)
 		}, "hx-ext", "preload,ws"},
 		{"connect socket", func(builder *htmx) { builder.ConnectSocket("/ws/rooms/1") }, "ws-connect", "/ws/rooms/1"},
+		{"swap out of band with", func(builder *htmx) { builder.SwapOutOfBand(SwapBeforeEnd) }, "hx-swap-oob", "beforeend"},
+		{"swap out of band into", func(builder *htmx) { builder.SwapOutOfBandInto(SwapAfterBegin, "#messages") }, "hx-swap-oob", "afterbegin:#messages"},
 		{"inherit", func(builder *htmx) { builder.Inherit("hx-target", "hx-swap") }, "hx-inherit", "hx-target hx-swap"},
 		{"inherit all", func(builder *htmx) { builder.InheritAll() }, "hx-inherit", "*"},
 		{"disinherit", func(builder *htmx) { builder.Disinherit("hx-target") }, "hx-disinherit", "hx-target"},
