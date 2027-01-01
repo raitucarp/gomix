@@ -9,6 +9,7 @@ import (
 	accordion "github.com/raitucarp/gomix/components/accordion"
 	action_bar "github.com/raitucarp/gomix/components/action_bar"
 	alert "github.com/raitucarp/gomix/components/alert"
+	api_reference "github.com/raitucarp/gomix/components/api_reference"
 	aspect_ratio "github.com/raitucarp/gomix/components/aspect_ratio"
 	avatar "github.com/raitucarp/gomix/components/avatar"
 	badge "github.com/raitucarp/gomix/components/badge"
@@ -140,6 +141,9 @@ import (
 )
 
 type (
+	Nothing                       = gomix.Nothing
+	Request[Address, Body any]    = gomix.Request[Address, Body]
+	Response[Answer any]          = gomix.Response[Answer]
 	AnalyticsEventName            = analytics.EventName
 	Comp                          = components.Comp
 	IsComponent                   = components.IsComponent
@@ -204,6 +208,7 @@ type (
 )
 
 const (
+	StatusCreated                  = gomix.StatusCreated
 	AvatarStatusOnline             = avatar.StatusOnline
 	ButtonTypeButton               = button.TypeButton
 	ChatBubble                     = chat.Bubble
@@ -265,7 +270,15 @@ const (
 )
 
 var (
+	APIDescription            = gomix.APIDescription
+	APITitle                  = gomix.APITitle
+	APIVersion                = gomix.APIVersion
+	GroupTags                 = gomix.GroupTags
 	Name                      = gomix.Name
+	OpenAPIDocumentOf         = gomix.OpenAPIDocumentOf
+	OperationAnswers          = gomix.OperationAnswers
+	OperationSummary          = gomix.OperationSummary
+	RestAPI                   = gomix.RestAPI
 	Analytics                 = analytics.Analytics
 	Accordion                 = accordion.Root
 	AccordionContent          = accordion.Content
@@ -279,6 +292,7 @@ var (
 	Alert                     = alert.Root
 	AlertDescription          = alert.Description
 	AlertTitle                = alert.Title
+	ApiReference              = api_reference.Root
 	AspectRatio               = aspect_ratio.Root
 	Avatar                    = avatar.Root
 	AvatarGroup               = avatar.Group
@@ -658,6 +672,7 @@ var (
 	Td                        = element.Td
 	Text                      = element.Text
 	Th                        = element.Th
+	Title                     = element.Title
 	Tr                        = element.Tr
 	Ul                        = element.Ul
 	Anatomy                   = site.Anatomy
@@ -723,6 +738,26 @@ var (
 	Uppercase                 = styles.Uppercase
 	Z                         = styles.Z
 )
+
+func Created[Answer any](p0 Answer) *gomix.Response[Answer] {
+	return gomix.Created[Answer](p0)
+}
+
+func Get[Address, Body, Answer any](p0 *gomix.Route[Address], p1 func(gomix.Request[Address, Body]) (*gomix.Response[Answer], error), p2 ...gomix.OperationOption) gomix.AppParam {
+	return gomix.Get[Address, Body, Answer](p0, p1, p2...)
+}
+
+func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
+	return gomix.NewRoute[Address](p0)
+}
+
+func OK[Answer any](p0 Answer) *gomix.Response[Answer] {
+	return gomix.OK[Answer](p0)
+}
+
+func Post[Address, Body, Answer any](p0 *gomix.Route[Address], p1 func(gomix.Request[Address, Body]) (*gomix.Response[Answer], error), p2 ...gomix.OperationOption) gomix.AppParam {
+	return gomix.Post[Address, Body, Answer](p0, p1, p2...)
+}
 
 func Choose[Component site.IsComponent](p0 string, p1 func(Component, int) Component, p2 ...int) site.PlaygroundNumbers[Component] {
 	return site.Choose[Component](p0, p1, p2...)
