@@ -27,8 +27,6 @@ type (
 )
 
 const (
-	ButtonTypeButton        = button.TypeButton
-	ButtonTypeSubmit        = button.TypeSubmit
 	PaletteBlue             = ui.PaletteBlue
 	PaletteGreen            = ui.PaletteGreen
 	PaletteOrange           = ui.PaletteOrange
@@ -49,8 +47,6 @@ const (
 	TokenSurfaceCard        = ui.TokenSurfaceCard
 	TokenSurfaceSoft        = ui.TokenSurfaceSoft
 	TokenSurfaceTint        = ui.TokenSurfaceTint
-	EmailInputType          = element.EmailInputType
-	GetFormMethod           = element.GetFormMethod
 )
 
 var (

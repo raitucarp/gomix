@@ -109,7 +109,7 @@ func BlogArticleFragment(fragment *Fragment) IsComponent {
 
 	raitucarpLink := A(
 		Text("Raitucarp is " + permalinkValue),
-	).Href("https://raitucarp.xyz").Target(TargetBlank)
+	).Href("https://raitucarp.xyz").TargetBlank()
 
 	return Div(
 		Text("what is "+permalinkValue),

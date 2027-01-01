@@ -12,7 +12,7 @@ func TimelinePosts(posts []Post, more bool, author string, reader string) []IsCo
 	if more && len(posts) > 0 {
 		older := MoreRoute.Href(MoreAddress{Before: posts[len(posts)-1].Number, Author: author})
 		marker := StyledText(Text("Loading older posts…")).ToneMuted().SizeSmall()
-		cards = append(cards, Htmx(marker).Get(older).Trigger(HtmxRevealed).Swap(HtmxSwapOuterHTML))
+		cards = append(cards, Htmx(marker).Get(older).TriggerRevealed().SwapOuterHTML())
 	}
 	return cards
 }

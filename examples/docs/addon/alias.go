@@ -120,7 +120,6 @@ const (
 	TokenSurfaceCard                 = ui.TokenSurfaceCard
 	TokenSurfaceSoft                 = ui.TokenSurfaceSoft
 	TokenSurfaceTint                 = ui.TokenSurfaceTint
-	RelStylesheet                    = element.RelStylesheet
 )
 
 var (

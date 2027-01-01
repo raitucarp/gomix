@@ -150,7 +150,6 @@ const (
 	TokenSurfaceCard              = ui.TokenSurfaceCard
 	TokenSurfaceSoft              = ui.TokenSurfaceSoft
 	TokenSurfaceTint              = ui.TokenSurfaceTint
-	DirectionLtr                  = element.DirectionLtr
 	LanguageArabic                = i18n.Arabic
 	LanguageChineseSimplified     = i18n.ChineseSimplified
 	LanguageEnglish               = i18n.English

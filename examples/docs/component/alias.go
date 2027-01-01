@@ -210,8 +210,6 @@ type (
 
 const (
 	StatusCreated                  = gomix.StatusCreated
-	AvatarStatusOnline             = avatar.StatusOnline
-	ButtonTypeButton               = button.TypeButton
 	ChatBubble                     = chat.Bubble
 	ChatPlain                      = chat.Plain
 	ChatStatusDelivered            = chat.StatusDelivered
@@ -219,7 +217,6 @@ const (
 	ChatStatusRead                 = chat.StatusRead
 	ChatStatusSending              = chat.StatusSending
 	ChatStatusSent                 = chat.StatusSent
-	DrawerDockMd                   = drawer.DockMd
 	FloatingPanelStageDefault      = floating_panel.StageDefault
 	FloatingPanelStageMaximized    = floating_panel.StageMaximized
 	FloatingPanelStageMinimized    = floating_panel.StageMinimized

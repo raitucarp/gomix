@@ -6,7 +6,7 @@ package markup
 func sailingsTable() *HtmlElement {
 	return HtmlTable(
 		Caption(Text("Morning sailings")),
-		THead(Tr(Th(Text("Departs")).Scope(ScopeCol), Th(Text("Arrives")).Scope(ScopeCol))),
+		THead(Tr(Th(Text("Departs")).ScopeCol(), Th(Text("Arrives")).ScopeCol())),
 		TBody(
 			Tr(Td(Text("06:20")), Td(Text("07:00"))),
 			Tr(Td(Text("07:40")), Td(Text("08:20"))),
@@ -26,12 +26,12 @@ func tbodyElement() IsComponent { return sailingsTable() }
 func tfootElement() IsComponent { return sailingsTable() }
 
 func trElement() IsComponent {
-	return HtmlTable(TBody(Tr(Th(Text("Monday")).Scope(ScopeRow), Td(Text("12 sailings")))))
+	return HtmlTable(TBody(Tr(Th(Text("Monday")).ScopeRow(), Td(Text("12 sailings")))))
 }
 
 func thElement() IsComponent {
 	return HtmlTable(
-		Tr(Th(Text("Return fare")).Abbr("Return").Scope(ScopeCol).Element().Id("return-fare")),
+		Tr(Th(Text("Return fare")).Abbr("Return").ScopeCol().Element().Id("return-fare")),
 		Tr(Td(Text("£18")).Headers("return-fare")),
 	)
 }

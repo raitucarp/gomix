@@ -59,7 +59,7 @@ func installCommand() IsComponent {
 		Span(Text("$")).Element().Style(installPromptStyle...),
 		Code(Text(landingInstall)).Element().Style(installCodeStyle...),
 		Clipboard(landingInstall, ClipboardTrigger()).SizeSm(),
-	).Element().Dir(DirectionLtr).Style(installStyle...)
+	).Element().DirLtr().Style(installStyle...)
 }
 
 // showcaseCard is what landingCard renders.

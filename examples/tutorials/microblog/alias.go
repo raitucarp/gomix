@@ -42,13 +42,6 @@ type (
 	Value        = value.Value
 )
 
-const (
-	HtmxRevealed       = htmx.Revealed
-	HtmxSwapAfterBegin = htmx.SwapAfterBegin
-	HtmxSwapOuterHTML  = htmx.SwapOuterHTML
-	HtmxThis           = htmx.This
-)
-
 var (
 	FragmentAt            = gomix.FragmentAt
 	FragmentComponent     = gomix.FragmentComponent

@@ -47,9 +47,6 @@ const (
 	TokenSurfaceSoft        = ui.TokenSurfaceSoft
 	TokenSurfaceStrong      = ui.TokenSurfaceStrong
 	TokenSurfaceTint        = ui.TokenSurfaceTint
-	CheckboxInputType       = element.CheckboxInputType
-	SearchInputType         = element.SearchInputType
-	TextInputType           = element.TextInputType
 )
 
 var (

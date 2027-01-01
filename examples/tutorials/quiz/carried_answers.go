@@ -9,7 +9,7 @@ import "strconv"
 func carriedAnswers(answers []int) []IsComponent {
 	inputs := make([]IsComponent, 0, len(answers))
 	for _, answer := range answers {
-		inputs = append(inputs, HtmlInput().Type(HiddenInputType).Name(answerField).Value(strconv.Itoa(answer)))
+		inputs = append(inputs, HtmlInput().TypeHidden().Name(answerField).Value(strconv.Itoa(answer)))
 	}
 	return inputs
 }

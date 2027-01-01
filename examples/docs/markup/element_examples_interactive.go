@@ -15,9 +15,9 @@ func summaryElement() IsComponent {
 
 func dialogElement() IsComponent {
 	return Div(
-		HtmlButton(Text("Show the notice")).Command(CommandShowModal).CommandFor("ferry-notice"),
-		HtmlDialog(P(Text("The 07:40 sailing is cancelled."))).ClosedBy(ClosedByAny).Element().Id("ferry-notice").Children(
-			HtmlButton(Text("Close")).Command(CommandClose).CommandFor("ferry-notice"),
+		HtmlButton(Text("Show the notice")).CommandShowModal().CommandFor("ferry-notice"),
+		HtmlDialog(P(Text("The 07:40 sailing is cancelled."))).ClosedByAny().Element().Id("ferry-notice").Children(
+			HtmlButton(Text("Close")).CommandClose().CommandFor("ferry-notice"),
 		),
 	)
 }

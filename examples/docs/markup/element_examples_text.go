@@ -20,7 +20,7 @@ func aElement() IsComponent {
 	return P(
 		A(Text("Download the timetable")).Href("/timetable.pdf").Download("timetable.pdf"),
 		Text(" or "),
-		A(Text("open the map")).Href("https://example.com/map").Target(TargetBlank).Rel(Noopener),
+		A(Text("open the map")).Href("https://example.com/map").TargetBlank().RelNoopener(),
 	)
 }
 

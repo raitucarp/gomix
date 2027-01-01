@@ -53,7 +53,7 @@ func displayName(item ReferenceItem) string {
 // declares in bold, so the eye finds it in a long parameter list. A block
 // of several constants or variables names them all, so none stands out.
 func signature(item ReferenceItem) *HtmlElement {
-	block := HighlightCode(item.Declaration).Language(HighlightLanguageGo).Wrap()
+	block := HighlightCode(item.Declaration).LanguageGo().Wrap()
 	if item.Kind != DeclarationConstant && item.Kind != DeclarationVariable {
 		block.Emphasize(displayName(item))
 	}

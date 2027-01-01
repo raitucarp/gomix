@@ -42,10 +42,6 @@ type (
 	RadioCardRootComponent = radio_card.RootComponent
 )
 
-const (
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
-)
-
 var (
 	FragmentAt           = gomix.FragmentAt
 	FragmentComponent    = gomix.FragmentComponent

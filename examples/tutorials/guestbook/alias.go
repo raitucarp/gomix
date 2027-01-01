@@ -32,11 +32,6 @@ type (
 	IsComponent  = components.IsComponent
 )
 
-const (
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
-	HtmxThis          = htmx.This
-)
-
 var (
 	FragmentAt        = gomix.FragmentAt
 	FragmentComponent = gomix.FragmentComponent

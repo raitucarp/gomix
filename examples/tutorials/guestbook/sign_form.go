@@ -13,7 +13,7 @@ func signForm(draft Draft) IsComponent {
 			Textarea().Name(messageField).Value(draft.Message).MaxLength(longestMessage).Rows(4)),
 		Button(Text("Sign the guestbook")).TypeSubmit().VariantSolid().PaletteTeal(),
 	).Action(string(homePath)).MethodPost()
-	return Htmx(form).Post(string(signPath)).Target(HtmxThis).Swap(HtmxSwapOuterHTML)
+	return Htmx(form).Post(string(signPath)).TargetThis().SwapOuterHTML()
 }
 
 // textField is a labelled, required field around control, marked invalid

@@ -2249,13 +2249,13 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 		return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), utility)
 	},
 	"accent-color": func(utility ApplyProp) *HtmlElement {
-		return HtmlInput().Type(CheckboxInputType).Checked().Element().Style(W(6), H(6), utility)
+		return HtmlInput().TypeCheckbox().Checked().Element().Style(W(6), H(6), utility)
 	},
 	"appearance": func(utility ApplyProp) *HtmlElement {
 		return HtmlSelect(Option(Text("Portsmouth")), Option(Text("Ryde"))).Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), utility)
 	},
 	"caret-color": func(utility ApplyProp) *HtmlElement {
-		return HtmlInput().Type(TextInputType).Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), utility)
+		return HtmlInput().TypeText().Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), utility)
 	},
 	"cursor": func(utility ApplyProp) *HtmlElement {
 		return Div(Text("Try it here")).Element().Style(Px(4), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), utility)
@@ -4316,14 +4316,14 @@ var propertyExamples = map[string][]propertyExample{
 		}},
 	},
 	"accent-color": {
-		{Name: "basic", Source: "HtmlInput().Type(CheckboxInputType).Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(CheckboxInputType).Checked().Element().Style(W(6), H(6), AccentBlue(700))
+		{Name: "basic", Source: "HtmlInput().TypeCheckbox().Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeCheckbox().Checked().Element().Style(W(6), H(6), AccentBlue(700))
 		}, Styles: func() []ApplyProp { return []ApplyProp{W(6), H(6), AccentBlue(700)} }},
-		{Name: "hover", Source: "HtmlInput().Type(CheckboxInputType).Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n\tHover(AccentGold(700)),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(CheckboxInputType).Checked().Element().Style(W(6), H(6), AccentBlue(700), Hover(AccentGold(700)))
+		{Name: "hover", Source: "HtmlInput().TypeCheckbox().Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n\tHover(AccentGold(700)),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeCheckbox().Checked().Element().Style(W(6), H(6), AccentBlue(700), Hover(AccentGold(700)))
 		}, Styles: func() []ApplyProp { return []ApplyProp{W(6), H(6), AccentBlue(700), Hover(AccentGold(700))} }},
-		{Name: "responsive", Source: "HtmlInput().Type(CheckboxInputType).Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n\tMd(AccentGold(700)),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(CheckboxInputType).Checked().Element().Style(W(6), H(6), AccentBlue(700), Md(AccentGold(700)))
+		{Name: "responsive", Source: "HtmlInput().TypeCheckbox().Checked().Element().Style(\n\tW(6),\n\tH(6),\n\tAccentBlue(700),\n\tMd(AccentGold(700)),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeCheckbox().Checked().Element().Style(W(6), H(6), AccentBlue(700), Md(AccentGold(700)))
 		}, Styles: func() []ApplyProp { return []ApplyProp{W(6), H(6), AccentBlue(700), Md(AccentGold(700))} }},
 	},
 	"appearance": {
@@ -4357,18 +4357,18 @@ var propertyExamples = map[string][]propertyExample{
 		}},
 	},
 	"caret-color": {
-		{Name: "basic", Source: "HtmlInput().Type(TextInputType).Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(TextInputType).Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700))
+		{Name: "basic", Source: "HtmlInput().TypeText().Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeText().Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700))
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700)}
 		}},
-		{Name: "hover", Source: "HtmlInput().Type(TextInputType).Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n\tHover(CaretGold(700)),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(TextInputType).Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Hover(CaretGold(700)))
+		{Name: "hover", Source: "HtmlInput().TypeText().Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n\tHover(CaretGold(700)),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeText().Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Hover(CaretGold(700)))
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Hover(CaretGold(700))}
 		}},
-		{Name: "responsive", Source: "HtmlInput().Type(TextInputType).Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n\tMd(CaretGold(700)),\n)", Make: func() *HtmlElement {
-			return HtmlInput().Type(TextInputType).Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Md(CaretGold(700)))
+		{Name: "responsive", Source: "HtmlInput().TypeText().Value(\"Click and type\").Element().Style(\n\tPx(3),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tCaretBlue(700),\n\tMd(CaretGold(700)),\n)", Make: func() *HtmlElement {
+			return HtmlInput().TypeText().Value("Click and type").Element().Style(Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Md(CaretGold(700)))
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), CaretBlue(700), Md(CaretGold(700))}
 		}},

@@ -41,9 +41,8 @@ type (
 )
 
 const (
-	HtmxInput         = htmx.Input
-	HtmxSearch        = htmx.Search
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
+	HtmxInput  = htmx.Input
+	HtmxSearch = htmx.Search
 )
 
 var (

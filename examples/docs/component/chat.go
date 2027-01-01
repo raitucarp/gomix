@@ -57,7 +57,7 @@ var chatMorning = time.Date(2027, time.January, 1, 9, 41, 0, 0, time.UTC)
 
 func basicChat() IsComponent {
 	return Chat(
-		ChatHeader(Avatar("Ana Lima").SizeSmall().PaletteFromName().Status(AvatarStatusOnline), Text("Ana Lima")),
+		ChatHeader(Avatar("Ana Lima").SizeSmall().PaletteFromName().StatusOnline(), Text("Ana Lima")),
 		ChatLog(
 			ChatDayDivider(Text("Today")),
 			ChatMessage(
@@ -171,8 +171,8 @@ func chatComposerWithActions() IsComponent {
 
 func chatPalette() IsComponent {
 	return ChatLog(
-		ChatMessage(ChatMessageContent(Text("Teal")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteTeal),
-		ChatMessage(ChatMessageContent(Text("Green")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteGreen),
-		ChatMessage(ChatMessageContent(Text("Orange")), ChatMessageStatus(ChatStatusRead)).Outgoing().Palette(PaletteOrange),
+		ChatMessage(ChatMessageContent(Text("Teal")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteTeal(),
+		ChatMessage(ChatMessageContent(Text("Green")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteGreen(),
+		ChatMessage(ChatMessageContent(Text("Orange")), ChatMessageStatus(ChatStatusRead)).Outgoing().PaletteOrange(),
 	)
 }

@@ -103,7 +103,7 @@ func dockedDrawer() IsComponent {
 			).Gap(2)),
 			DrawerCloseTrigger(),
 		),
-	).PlacementStart().Dock(DrawerDockMd)
+	).PlacementStart().DockMd()
 	return Stack(
 		DrawerTrigger(Text("Contents")).Opens(contents),
 		HStack(contents, Text("On screens 48rem wide and wider the contents stand beside this text, and the button hides; on narrower ones the button opens them over the page.")).Gap(8),

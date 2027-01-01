@@ -25,7 +25,6 @@ type (
 )
 
 const (
-	ButtonTypeButton        = button.TypeButton
 	KeyVariant              = ui.KeyVariant
 	PaletteGray             = ui.PaletteGray
 	PalettePink             = ui.PalettePink

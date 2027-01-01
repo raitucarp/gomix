@@ -28,7 +28,6 @@ type (
 )
 
 const (
-	HighlightLanguageGo     = highlight.LanguageGo
 	TokenEdgeFaint          = ui.TokenEdgeFaint
 	TokenHalo               = ui.TokenHalo
 	TokenInk                = ui.TokenInk

@@ -35,12 +35,6 @@ type (
 	ElementIdentifier = element.ElementIdentifier
 )
 
-const (
-	HtmxChange        = htmx.Change
-	HtmxSwapBeforeEnd = htmx.SwapBeforeEnd
-	HtmxSwapOuterHTML = htmx.SwapOuterHTML
-)
-
 var (
 	FragmentAt        = gomix.FragmentAt
 	FragmentComponent = gomix.FragmentComponent

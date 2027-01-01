@@ -18,7 +18,7 @@ func AddForm(problem string) IsComponent {
 		field = field.Invalid()
 	}
 	form := Form(field).Component().Id(addFormAnchor)
-	return Htmx(form).Post(string(addPath)).Target(selectorOf(taskListAnchor)).Swap(HtmxSwapBeforeEnd)
+	return Htmx(form).Post(string(addPath)).Target(selectorOf(taskListAnchor)).SwapBeforeEnd()
 }
 
 // selectorOf picks the element with the identifier anchor, for an htmx

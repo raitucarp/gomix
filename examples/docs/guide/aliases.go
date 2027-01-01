@@ -104,7 +104,7 @@ func shortcutMatchesOption() IsComponent {
 		)
 	}
 	shortcut := questions().VariantSubtle().Element()
-	option := questions().Variant(AccordionSubtle).Element()
+	option := questions().VariantSubtle().Element()
 	identical := shortcut.Render() == option.Render()
 	return Div(
 		shortcut,

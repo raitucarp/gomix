@@ -14,9 +14,9 @@ func htmlElement() IsComponent {
 func headElement() IsComponent {
 	return HtmlHead(
 		Meta().CharSetUTF8(),
-		Meta().Name(MetaNameViewport).Content("width=device-width, initial-scale=1"),
+		Meta().NameViewport().Content("width=device-width, initial-scale=1"),
 		Title("Harbour Ferries"),
-		HtmlLink().Rel(RelStylesheet).Href("/styles.css"),
+		HtmlLink().RelStylesheet().Href("/styles.css"),
 	)
 }
 
@@ -29,16 +29,16 @@ func titleElement() IsComponent { return Title("Timetable | Harbour Ferries") }
 func metaElement() IsComponent {
 	return HtmlHead(
 		Meta().CharSetUTF8(),
-		Meta().Name(MetaNameDescription).Content("Ferry times between Portsmouth and Ryde."),
-		Meta().Name(MetaNameThemeColor).Content("#0e7490"),
+		Meta().NameDescription().Content("Ferry times between Portsmouth and Ryde."),
+		Meta().NameThemeColor().Content("#0e7490"),
 	)
 }
 
 func linkElement() IsComponent {
 	return HtmlHead(
-		HtmlLink().Rel(RelStylesheet).Href("/styles.css"),
-		HtmlLink().Rel(RelPreload).Href("/fonts/inter.woff2").As(AsFont).TypeWOFF2().CrossOrigin(CrossOriginAnonymous),
-		HtmlLink().Rel(RelIcon).Href("/favicon.svg").TypeSVG(),
+		HtmlLink().RelStylesheet().Href("/styles.css"),
+		HtmlLink().RelPreload().Href("/fonts/inter.woff2").AsFont().TypeWOFF2().CrossOriginAnonymous(),
+		HtmlLink().RelIcon().Href("/favicon.svg").TypeSVG(),
 	)
 }
 
@@ -58,7 +58,7 @@ func noScriptElement() IsComponent {
 }
 
 func baseElement() IsComponent {
-	return HtmlHead(Base().Href("https://example.com/ferries/").Target(TargetSelf))
+	return HtmlHead(Base().Href("https://example.com/ferries/").TargetSelf())
 }
 
 func fragmentElement() IsComponent {

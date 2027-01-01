@@ -3,9 +3,9 @@ package markup
 func signUpForm() IsComponent {
 	control := []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), BgColor(TokenSurface), TextColor(TokenInk)}
 
-	name := HtmlInput().Type(TextInputType).Name("name").AutoComplete(InputAutoCompleteName).Required().
+	name := HtmlInput().TypeText().Name("name").AutoCompleteName().Required().
 		Element().Id("signup-name").Style(control...)
-	email := HtmlInput().Type(EmailInputType).Name("email").Placeholder("you@example.com").AutoComplete(InputAutoCompleteEmail).Required().
+	email := HtmlInput().TypeEmail().Name("email").Placeholder("you@example.com").AutoCompleteEmail().Required().
 		Element().Id("signup-email").Style(control...)
 	plan := HtmlSelect(
 		Option(Text("Monthly")).Value("monthly"),
@@ -13,12 +13,12 @@ func signUpForm() IsComponent {
 	).Name("plan").Element().Id("signup-plan").Style(control...)
 	message := TextArea().Name("message").Rows(3).Placeholder("Anything we should know?").
 		Element().Id("signup-message").Style(control...)
-	send := HtmlButton(Text("Sign up")).Type(HtmlButtonTypeSubmit).Element().Style(
+	send := HtmlButton(Text("Sign up")).TypeSubmit().Element().Style(
 		JustifySelfStart(), Px(4), Py(2), RoundedMd(),
 		BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill),
 	)
 
-	return HtmlForm().Action("/elements/forms").Method(GetFormMethod).Element().Children(
+	return HtmlForm().Action("/elements/forms").MethodGet().Element().Children(
 		Label(Text("Name")).For("signup-name"), name,
 		Label(Text("Email")).For("signup-email"), email,
 		Label(Text("Plan")).For("signup-plan"), plan,
@@ -30,12 +30,12 @@ func signUpForm() IsComponent {
 func choicesAndRanges() IsComponent {
 	cabin := FieldSet(
 		Legend(Text("Cabin")),
-		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("inside").Checked()).Element().Children(Text(" Inside")),
-		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("window")).Element().Children(Text(" Window")),
-		Label(HtmlInput().Type(CheckboxInputType).Name("meals").Value("included")).Element().Children(Text(" Meals included")),
+		Label(HtmlInput().TypeRadio().Name("cabin").Value("inside").Checked()).Element().Children(Text(" Inside")),
+		Label(HtmlInput().TypeRadio().Name("cabin").Value("window")).Element().Children(Text(" Window")),
+		Label(HtmlInput().TypeCheckbox().Name("meals").Value("included")).Element().Children(Text(" Meals included")),
 	).Element().Style(CssFlex(), FlexWrap(), Gap(4), Px(4), Py(3), Border(), BorderColor(TokenEdge), RoundedMd())
 
-	passengers := HtmlInput().Type(RangeInputType).Name("passengers").Min("1").Max("8").Value("2").
+	passengers := HtmlInput().TypeRange().Name("passengers").Min("1").Max("8").Value("2").
 		Element().Id("passengers")
 
 	return Div(

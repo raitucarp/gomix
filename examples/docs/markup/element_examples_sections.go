@@ -60,7 +60,7 @@ func searchElement() IsComponent {
 	return Search(
 		Form(
 			Label(Text("Find a sailing")).For("sailing-search"),
-			HtmlInput().Type(SearchInputType).Name("q").Element().Id("sailing-search"),
+			HtmlInput().TypeSearch().Name("q").Element().Id("sailing-search"),
 			HtmlButton(Text("Search")),
 		),
 	)

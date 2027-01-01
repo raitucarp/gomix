@@ -5,17 +5,17 @@ package markup
 func formElement() IsComponent {
 	return HtmlForm(
 		Label(Text("Email")).For("subscribe-email"),
-		HtmlInput().Type(EmailInputType).Name("email").Required().Element().Id("subscribe-email"),
-		HtmlButton(Text("Subscribe")).Type(HtmlButtonTypeSubmit),
-	).Action("/subscribe").Method(PostFormMethod).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
+		HtmlInput().TypeEmail().Name("email").Required().Element().Id("subscribe-email"),
+		HtmlButton(Text("Subscribe")).TypeSubmit(),
+	).Action("/subscribe").MethodPost().Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
 func inputElement() IsComponent {
 	return Div(
-		HtmlInput().Type(EmailInputType).Name("email").Placeholder("you@example.com").AutoComplete(InputAutoCompleteEmail).Required(),
-		HtmlInput().Type(NumberInputType).Name("passengers").Min("1").Max("8").Step(1).Value("2"),
-		HtmlInput().Type(FileInputType).Name("photo").Accept(InputImage),
-		HtmlInput().Type(CheckboxInputType).Name("meals").Checked(),
+		HtmlInput().TypeEmail().Name("email").Placeholder("you@example.com").AutoCompleteEmail().Required(),
+		HtmlInput().TypeNumber().Name("passengers").Min("1").Max("8").Step(1).Value("2"),
+		HtmlInput().TypeFile().Name("photo").Accept(InputImage),
+		HtmlInput().TypeCheckbox().Name("meals").Checked(),
 	).Element().Style(CssFlex(), FlexWrap(), ItemsCenter(), Gap(3))
 }
 
@@ -47,16 +47,16 @@ func optGroupElement() IsComponent {
 
 func dataListElement() IsComponent {
 	return Div(
-		HtmlInput().Type(TextInputType).Name("port").List("ports"),
+		HtmlInput().TypeText().Name("port").List("ports"),
 		HtmlDataList(Option(Text("Portsmouth")), Option(Text("Ryde")), Option(Text("Cowes"))).Element().Id("ports"),
 	)
 }
 
 func buttonElement() IsComponent {
 	return Div(
-		HtmlButton(Text("Save")).Type(HtmlButtonTypeSubmit),
-		HtmlButton(Text("Clear")).Type(HtmlButtonTypeReset),
-		HtmlButton(Text("Help")).Type(HtmlButtonTypeButton).PopoverTarget("button-help"),
+		HtmlButton(Text("Save")).TypeSubmit(),
+		HtmlButton(Text("Clear")).TypeReset(),
+		HtmlButton(Text("Help")).TypeButton().PopoverTarget("button-help"),
 		Div(Text("Ask at the harbour office.")).Element().Id("button-help").Popover(),
 	).Element().Style(CssFlex(), Gap(3))
 }
@@ -64,22 +64,22 @@ func buttonElement() IsComponent {
 func labelElement() IsComponent {
 	return Div(
 		Label(Text("Your name")).For("label-name"),
-		HtmlInput().Type(TextInputType).Name("name").Element().Id("label-name"),
+		HtmlInput().TypeText().Name("name").Element().Id("label-name"),
 	).Element().Style(CssFlex(), ItemsCenter(), Gap(3))
 }
 
 func fieldSetElement() IsComponent {
 	return FieldSet(
 		Legend(Text("Cabin")),
-		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("inside")).Element().Children(Text(" Inside")),
-		Label(HtmlInput().Type(RadioInputType).Name("cabin").Value("window")).Element().Children(Text(" Window")),
+		Label(HtmlInput().TypeRadio().Name("cabin").Value("inside")).Element().Children(Text(" Inside")),
+		Label(HtmlInput().TypeRadio().Name("cabin").Value("window")).Element().Children(Text(" Window")),
 	).Name("cabin")
 }
 
 func legendElement() IsComponent {
 	return FieldSet(
 		Legend(Text("Meals")),
-		Label(HtmlInput().Type(CheckboxInputType).Name("breakfast")).Element().Children(Text(" Breakfast")),
+		Label(HtmlInput().TypeCheckbox().Name("breakfast")).Element().Children(Text(" Breakfast")),
 	)
 }
 

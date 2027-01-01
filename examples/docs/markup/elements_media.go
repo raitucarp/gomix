@@ -3,7 +3,7 @@ package markup
 func imagesAndFigures() IsComponent {
 	return Div(
 		Figure(
-			Img().Src(harbourDayImage).Alt("A lighthouse at the end of a harbour wall").Width(320).Height(180).Loading(LoadingLazy),
+			Img().Src(harbourDayImage).Alt("A lighthouse at the end of a harbour wall").Width(320).Height(180).LoadingLazy(),
 			FigCaption(Text("Img, with its size and lazy loading")),
 		),
 		Figure(
@@ -18,7 +18,7 @@ func imagesAndFigures() IsComponent {
 
 func videoAndFrame() IsComponent {
 	return Div(
-		Video().Controls().Preload(VideoPreloadNone).Poster(harbourDayImage).Width(320).Height(180),
+		Video().Controls().PreloadNone().Poster(harbourDayImage).Width(320).Height(180),
 		Iframe().
 			SrcDoc(P(Text("This paragraph is a whole document, shown inside the frame."))).
 			Width(320).Height(80).

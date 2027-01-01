@@ -17,7 +17,7 @@ func SearchForm(query string) IsComponent {
 			FieldLabel(Text("Search")),
 			Htmx(field).Get(string(ResultsRoute.Path())).
 				TriggerWith(HtmxOn(HtmxInput).Changed().Delay(searchDelay), HtmxOn(HtmxSearch)).
-				Target(HtmxSelector("#"+resultsAnchor)).Swap(HtmxSwapOuterHTML),
+				Target(HtmxSelector("#"+resultsAnchor)).SwapOuterHTML(),
 		),
 	).Action(string(ContactsRoute.Path())).MethodGet()
 }

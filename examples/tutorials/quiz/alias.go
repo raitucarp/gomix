@@ -34,10 +34,6 @@ type (
 	StepsItemComponent = steps.ItemComponent
 )
 
-const (
-	HiddenInputType = element.HiddenInputType
-)
-
 var (
 	Layout                  = gomix.Layout
 	PageAt                  = gomix.PageAt

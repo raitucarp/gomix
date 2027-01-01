@@ -56,7 +56,6 @@ const (
 	AlpineKeyEnter            = alpinejs.KeyEnter
 	AlpineKeyEscape           = alpinejs.KeyEscape
 	HtmxVersion               = htmx.Version
-	AccordionSubtle           = accordion.Subtle
 	GlyphSearch               = ui.GlyphSearch
 	KeySize                   = ui.KeySize
 	KeyVariant                = ui.KeyVariant
@@ -83,7 +82,6 @@ const (
 	TokenSurfaceCard          = ui.TokenSurfaceCard
 	TokenSurfaceSoft          = ui.TokenSurfaceSoft
 	TokenSurfaceTint          = ui.TokenSurfaceTint
-	RelStylesheet             = element.RelStylesheet
 	LanguageArabic            = i18n.Arabic
 	LanguageEnglish           = i18n.English
 	LanguageFrench            = i18n.French

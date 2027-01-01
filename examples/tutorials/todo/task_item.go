@@ -17,10 +17,10 @@ func TaskItem(task Task) IsComponent {
 	return Card(
 		CardBody(
 			Stack(
-				Htmx(checkbox).Patch(task.Address()).Trigger(HtmxChange).IncludeThis().
-					Target(selectorOf(task.Anchor())).Swap(HtmxSwapOuterHTML),
+				Htmx(checkbox).Patch(task.Address()).TriggerChange().IncludeThis().
+					Target(selectorOf(task.Anchor())).SwapOuterHTML(),
 				Htmx(remove).Delete(task.Address()).Confirm("Delete “"+task.Title+"”?").
-					Target(selectorOf(task.Anchor())).Swap(HtmxSwapOuterHTML),
+					Target(selectorOf(task.Anchor())).SwapOuterHTML(),
 			).DirectionRow().JustifyBetween().AlignCenter().Gap(3),
 		),
 	).SizeSmall().Component().Id(ElementIdentifier(task.Anchor()))
