@@ -38,4 +38,6 @@ var (
 	expensesRunCommands string
 	//go:embed snippets/contacts_run.txt
 	contactsRunCommands string
+	//go:embed snippets/cafe_run.txt
+	cafeRunCommands string
 )

@@ -38,6 +38,7 @@ func tutorials() IsComponent {
 			tutorialCard("Build an expense tracker", "/tutorials/expenses/", "Money in cents, a checked form, and a month summed on the server into statistics and charts."),
 			tutorialCard("Build a contacts app", "/tutorials/contacts/", "Search as you type, pages of plain links, a dialog that adds a contact, and toasts."),
 			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
+			tutorialCard("Build a multilingual site", "/tutorials/multilingual/", "A café in three languages: typed messages, plurals, numbers in each language's style, and a language switcher."),
 		),
 	)
 }
