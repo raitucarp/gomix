@@ -1,0 +1,20 @@
+type ChatForm struct {
+	HtmxSocketRequest
+	Text string `json:"text"`
+}
+
+var rooms = NewTopics[int, IsComponent]()
+
+func chat(socket *Socket[RoomAddress, ChatForm, IsComponent]) error {
+	room := rooms.Of(socket.Address.Room)
+	socket.Join(room)
+	for form, err := range socket.Receive() {
+		if err != nil {
+			return err
+		}
+		// Adds the message to the end of every open page's list.
+		line := Div(Li(Text(form.Text)))
+		room.Publish(Htmx(line).SwapOutOfBandInto(HtmxSwapBeforeEnd, "#messages"))
+	}
+	return nil
+}

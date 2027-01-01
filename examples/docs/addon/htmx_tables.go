@@ -32,7 +32,16 @@ func htmxTargetTable() *HtmlElement {
 		[]string{"Target, TargetThis, TargetNext, TargetPrevious", "hx-target", "the element the response goes into; without it, the element itself"},
 		[]string{"Select", "hx-select", "keep only the part of the response matching a CSS selector"},
 		[]string{"SelectOutOfBand", "hx-select-oob", "swap other parts of the response into the elements with their ids"},
-		[]string{"SwapOutOfBand", "hx-swap-oob", "on an element of a response: replace the element with the same id, wherever it is"},
+		[]string{"SwapOutOfBand", "hx-swap-oob", "on an element of a response: replace the element with the same id, wherever it is, or swap into it with a style"},
+		[]string{"SwapOutOfBandInto", "hx-swap-oob", "on an element of a response: swap its children into the elements a CSS selector matches, with a style"},
+	)
+}
+
+func htmxSocketTable() *HtmlElement {
+	return DataTable(
+		[]string{"Method", "Attribute", "What it does"},
+		[]string{"ConnectSocket", "ws-connect, hx-ext", "open a web socket and swap in the HTML it sends"},
+		[]string{"SendToSocket", "ws-send", "send the form over the socket, as JSON, when it is triggered"},
 	)
 }
 
@@ -148,7 +157,7 @@ func htmxProcessingTable() *HtmlElement {
 		[]string{"Method", "Attribute", "What it does"},
 		[]string{"Disable", "hx-disable", "htmx ignores the element and its children"},
 		[]string{"Preserve", "hx-preserve", "keep the element, by id, when a swap replaces its parent"},
-		[]string{"Extensions", "hx-ext", "turn on htmx extensions by name"},
+		[]string{"Extensions", "hx-ext", "turn on htmx extensions, such as HtmxExtensionWebSocket"},
 		[]string{"Inherit, InheritAll", "hx-inherit", "let children inherit attributes, when inheritance is off"},
 		[]string{"Disinherit, DisinheritAll", "hx-disinherit", "stop children inheriting attributes"},
 	)

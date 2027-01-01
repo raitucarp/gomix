@@ -1,0 +1,13 @@
+WebAddons(
+	HtmxAddon(),
+	HtmxExtensionAddon(HtmxExtensionWebSocket),
+)
+
+messages := Ul()
+messages.Element().Id("messages")
+form := Form(Input().Name("text"), Button(Text("Send")))
+
+// The room opens the socket; the form sends its fields over it.
+room := Div(messages, form)
+Htmx(room).ConnectSocket(RoomSocketRoute.Href(RoomAddress{Room: 42}))
+Htmx(form).SendToSocket()

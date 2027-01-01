@@ -6,7 +6,7 @@ func init() {
 		Order:   18,
 		Slug:    "websockets",
 		Title:   "WebSockets",
-		Summary: "A connection held open with the browser: typed messages both ways, topics that pass a message to everyone in a room, and safe limits from the start.",
+		Summary: "A connection held open with the browser: typed messages both ways, HTML that htmx swaps in, functions that hyperscript calls, topics that pass a message to everyone in a room, and safe limits from the start.",
 		Content: webSockets,
 	})
 }
@@ -35,6 +35,29 @@ func webSockets() IsComponent {
 		CodeListing(webSocketTopicsSnippet),
 		Paragraph("Topics live in the app's memory, so they reach the sockets of one server."),
 
+		Subheading("HTML for htmx"),
+		Paragraph("A socket whose messages are components sends each as its markup, and htmx's ws extension swaps every element of it into the element of the page with its id, as an out-of-band swap. ConnectSocket opens the socket from an element of the page, and SendToSocket sends a form over it. HtmxExtensionAddon loads the extension after htmx."),
+		CodeListing(webSocketHtmxPageSnippet),
+		Paragraph("The handler reads the form into a struct that embeds HtmxSocketRequest, and sends components. An element replaces the one with its id, unless SwapOutOfBand or SwapOutOfBandInto says otherwise: here each message goes to the end of the list, on every page open in the room."),
+		CodeListing(webSocketHtmxHandlerSnippet),
+		Bullets(
+			"A component brings its styles, as a fragment does. The first time a socket sends a stylesheet, it goes ahead of the markup, into the page's head, so the same message sent again brings no more.",
+			"A topic renders each component once, however many sockets send it, so a component must not change once it is published.",
+			"htmx sends every field as text, with the headers it sends a request with in Headers. A number needs a string field, or the json option string.",
+			"The extension opens the socket again after CloseTryAgainLater, CloseServiceRestart or CloseInternalError, or when the connection drops.",
+			"Components render in the site's first language.",
+		),
+
+		Subheading("Functions for hyperscript"),
+		Paragraph("HyperScriptRemoteFunctions serves Go functions to hyperscript's socket: the page calls a function by its name with RemoteCall, and the call returns what the function returns, as JSON. The name is a HyperScriptMethodName declared once, so the page and the server cannot disagree on it."),
+		CodeListing(webSocketRemoteSnippet),
+		Bullets(
+			"Arguments is a struct whose fields take the call's arguments in order. An argument that does not fit its field makes the call throw, and the function does not run.",
+			"A HyperScriptRemoteError is thrown in the page with its message, for a catch block to read. Any other error goes to the log, and the page reads only that the server failed.",
+			"A socket's calls run one at a time, in the order they come. RemoteRequest has the socket's address, and the headers and cookies of the request that opened it.",
+			"RemoteFunctions is a handler like any other, so SocketAt's options and the group's middleware apply to it.",
+		),
+
 		Subheading("Closing"),
 		Paragraph("When the handler returns nil, the socket closes normally. When it returns an error, the socket closes with CloseInternalError, and the error goes to the log, never to the browser. Close closes it with a code and a reason the page can show; codes from 4000 to 4999 are the app's own."),
 		CodeListing(webSocketCloseSnippet),
@@ -49,8 +72,8 @@ func webSockets() IsComponent {
 			"A static build leaves the sockets out, since they need a server.",
 		),
 
-		Subheading("In the page"),
-		Paragraph("The hyperscript addon's socket connects a page to a socket, and puts what it sends into the page. Load it with HyperScriptExtensionSocket."),
+		Subheading("JSON in the page"),
+		Paragraph("A socket of JSON messages can feed a page too: the hyperscript addon's socket reads each message, and puts what it holds into the page. Load it with HyperScriptExtensionSocket."),
 		CodeListing(webSocketPageSnippet),
 
 		Subheading("Testing"),
