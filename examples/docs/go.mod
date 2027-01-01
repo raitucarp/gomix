@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/raitucarp/gomix v0.1.0
-	github.com/raitucarp/gomix/addons/alpinejs v0.3.0
+	github.com/raitucarp/gomix/addons/alpinejs v0.3.1
 	github.com/raitucarp/gomix/addons/chart v0.0.0
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1

@@ -10,7 +10,7 @@ require (
 
 require (
 	github.com/coder/websocket v1.8.17 // indirect
-	github.com/raitucarp/gomix/addons/alpinejs v0.3.0 // indirect
+	github.com/raitucarp/gomix/addons/alpinejs v0.3.1 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect

@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/coder/websocket v1.8.17
-	github.com/raitucarp/gomix/addons/alpinejs v0.3.0
+	github.com/raitucarp/gomix/addons/alpinejs v0.3.1
 	github.com/raitucarp/gomix/icons v0.1.2
 	github.com/raitucarp/gomix/icons/lucide v0.1.1
 	github.com/tdewolff/minify/v2 v2.25.1
