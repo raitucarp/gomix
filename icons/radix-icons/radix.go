@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "svg"
-	name        = "Radix Icons"
+	svgPath = "svg"
+	name    = "Radix Icons"
 )
 
 type radixIcon struct {

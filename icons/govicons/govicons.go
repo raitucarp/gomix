@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath     = "svg"
-	name        = "Govicons"
+	svgPath = "svg"
+	name    = "Govicons"
 )
 
 type govicons struct {

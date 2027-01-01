@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath      = "svg"
-	name         = "Typicons"
+	svgPath = "svg"
+	name    = "Typicons"
 )
 
 type typicons struct {

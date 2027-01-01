@@ -11,8 +11,8 @@ import (
 var svgFiles embed.FS
 
 const (
-	svgPath      = "svg"
-	name         = "Themify Icons"
+	svgPath = "svg"
+	name    = "Themify Icons"
 )
 
 type themifyIcon struct {
