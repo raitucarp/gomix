@@ -17,11 +17,13 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/expenses v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/guestbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/shop v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/shortener v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/todo v0.0.0
@@ -91,6 +93,10 @@ replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/ga
 replace github.com/raitucarp/gomix/examples/tutorials/guestbook => ../tutorials/guestbook
 
 replace github.com/raitucarp/gomix/examples/tutorials/todo => ../tutorials/todo
+
+replace github.com/raitucarp/gomix/examples/tutorials/shop => ../tutorials/shop
+
+replace github.com/raitucarp/gomix/examples/tutorials/expenses => ../tutorials/expenses
 
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 

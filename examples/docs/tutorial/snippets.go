@@ -32,4 +32,8 @@ var (
 	guestbookRunCommands string
 	//go:embed snippets/todo_run.txt
 	todoRunCommands string
+	//go:embed snippets/shop_run.txt
+	shopRunCommands string
+	//go:embed snippets/expenses_run.txt
+	expensesRunCommands string
 )
