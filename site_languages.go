@@ -92,6 +92,20 @@ func (fragment *Fragment) Language() i18n.Language {
 	return fragment.language
 }
 
+// pageAddresses is each of a page's paths in every language it speaks: as
+// it is, then under each other language's tag.
+func (app *Application) pageAddresses(page *Page, paths []string) []string {
+	languages := app.siteLanguages()
+	spoken := spokenLanguages(page.spoken, languages)
+	all := make([]string, 0, len(paths)*len(spoken))
+	for _, language := range spoken {
+		for _, path := range paths {
+			all = append(all, languagePath(language, languages, path))
+		}
+	}
+	return all
+}
+
 // everyLanguage is each path in every language the site speaks: as it is,
 // then under each other language's tag.
 func (app *Application) everyLanguage(paths []string) []string {

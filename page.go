@@ -72,6 +72,10 @@ type Page struct {
 	// asks for.
 	languages []i18n.Language
 	language  i18n.Language
+	// spoken are the languages PageLanguages names, and addressLanguages
+	// the languages of every page that names them, for its links.
+	spoken           []i18n.Language
+	addressLanguages addressLanguages
 
 	flattened bool
 	request   *http.Request
@@ -231,6 +235,9 @@ func (page *Page) flattenPages() (pages []*Page) {
 		if p.theme == nil {
 			p.theme = page.theme
 		}
+		if p.spoken == nil {
+			p.spoken = page.spoken
+		}
 
 		pages = append(pages, p)
 		if len(p.children) > 0 {
@@ -255,7 +262,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		theLayout = components.ApplyLayout(theLayout, appliedLayout)
 	}
 	language := i18n.Language(lang)
-	translate(theLayout.Element().GetNode(), language, page.languages)
+	translate(theLayout.Element().GetNode(), language, page.languages, page.addressLanguages)
 
 	head := []element.IsHeadElement{
 		element.Meta().CharSet("UTF-8"),

@@ -136,7 +136,7 @@ func TestLocalAddress(t *testing.T) {
 		"https://example.com": "https://example.com",
 		"#top":                "#top",
 	} {
-		if got := localAddress(address, i18n.Indonesian, languages); got != want {
+		if got := localAddress(address, i18n.Indonesian, languages, nil); got != want {
 			t.Errorf("%s: got %s, want %s", address, got, want)
 		}
 	}

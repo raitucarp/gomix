@@ -55,8 +55,9 @@ type sitemapAlternate struct {
 }
 
 // sitemap writes the sitemap of the app's indexed pages, each address
-// once, in every language the site speaks; with more than one, each entry
-// lists the page's address in every language, as search engines ask.
+// once, in every language the page speaks; with more than one, each entry
+// lists the page's address in every language it speaks, as search engines
+// ask.
 func (app *Application) sitemap() ([]byte, error) {
 	if app.web.siteAddress == "" {
 		return nil, errors.New("a sitemap needs SiteAddress")
@@ -75,17 +76,18 @@ func (app *Application) sitemap() ([]byte, error) {
 		if len(paths) == 0 {
 			paths = []string{string(page.path)}
 		}
+		spoken := spokenLanguages(page.spoken, languages)
 		for _, path := range paths {
 			var alternates []sitemapAlternate
-			if len(languages) > 1 {
-				for _, language := range languages {
+			if len(spoken) > 1 {
+				for _, language := range spoken {
 					alternates = append(alternates, sitemapAlternate{
 						Relation: string(element.RelAlternate), Language: string(language),
 						Address: absoluteAddress(app.web.siteAddress, publishedPath(languagePath(language, languages, path))),
 					})
 				}
 			}
-			for _, language := range languages {
+			for _, language := range spoken {
 				address := absoluteAddress(app.web.siteAddress, publishedPath(languagePath(language, languages, path)))
 				if seen[address] {
 					continue
