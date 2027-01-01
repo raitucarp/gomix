@@ -16,11 +16,11 @@ type RadioItemComponent struct {
 // is chosen. value names it for the group's Value. Choosing it keeps the
 // menu open.
 func RadioItem(value string, children ...components.IsComponent) *RadioItemComponent {
-	element := newItem(partItem, "menuitemradio", value, nil)
-	element.Children(indicator(ui.GlyphDot))
-	appendChildren(element, children)
-	element.Aria("checked", "false")
-	return &RadioItemComponent{value: value, element: element}
+	tag := newItem(partItem, element.AriaRoleMenuItemRadio, value, nil)
+	tag.Children(indicator(ui.GlyphDot))
+	appendChildren(tag, children)
+	tag.AriaChecked(false)
+	return &RadioItemComponent{value: value, element: tag}
 }
 
 // Disabled keeps the item from being chosen or focused.

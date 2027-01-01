@@ -25,10 +25,10 @@ type RootComponent struct {
 func Root(items ...*ItemComponent) *RootComponent {
 	list := element.Ol().Element()
 	recipe.Part(list, partList)
-	element := element.Nav(list).Element()
-	recipe.Part(element, ui.RootPart)
-	element.AriaTranslation("label", messages.Messages.Breadcrumb())
-	breadcrumb := &RootComponent{element: element, list: list, items: items}
+	tag := element.Nav(list).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaLabelTranslation(messages.Messages.Breadcrumb())
+	breadcrumb := &RootComponent{element: tag, list: list, items: items}
 	breadcrumb.arrange()
 	return breadcrumb
 }
@@ -63,8 +63,8 @@ func (breadcrumb *RootComponent) shown() []*ItemComponent {
 func (breadcrumb *RootComponent) newSeparator() *element.HtmlElement {
 	theElement := element.Li().Element()
 	recipe.Part(theElement, partSeparator)
-	theElement.Role("presentation")
-	theElement.Aria("hidden", "true")
+	theElement.RolePresentation()
+	theElement.AriaHidden(true)
 	if len(breadcrumb.separator) == 0 {
 		theElement.Children(glyph.Render(ui.GlyphChevronRight))
 		return theElement
@@ -105,14 +105,14 @@ func (breadcrumb *RootComponent) MaxItems(count int) *RootComponent {
 // Label names the navigation landmark for assistive technology; it is
 // "Breadcrumb" by default.
 func (breadcrumb *RootComponent) Label(label string) *RootComponent {
-	breadcrumb.element.Aria("label", label)
+	breadcrumb.element.AriaLabel(label)
 	return breadcrumb
 }
 
 // LabelTranslation names the navigation landmark for assistive technology, said in the
 // page's language.
 func (breadcrumb *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
-	breadcrumb.element.AriaTranslation("label", phrase)
+	breadcrumb.element.AriaLabelTranslation(phrase)
 	return breadcrumb
 }
 

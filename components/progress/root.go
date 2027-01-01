@@ -33,7 +33,7 @@ func Root(parts ...components.IsComponent) *RootComponent {
 		case *LabelComponent:
 			id := labelID(part.element)
 			part.element.Id(element.ElementIdentifier(id))
-			track.Aria("labelledby", id)
+			track.AriaLabelledBy(element.ElementIdentifier(id))
 		case *ValueTextComponent:
 			progress.valueText = part
 		}
@@ -68,7 +68,7 @@ func (progress *RootComponent) Max(maximum float64) *RootComponent {
 
 // AriaLabel names a bar that has no Label, for assistive technology.
 func (progress *RootComponent) AriaLabel(text string) *RootComponent {
-	progress.track.Aria("label", text)
+	progress.track.AriaLabel(text)
 	return progress
 }
 

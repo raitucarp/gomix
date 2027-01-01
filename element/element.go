@@ -223,6 +223,10 @@ func (e *HtmlElement) InputMode(mode InputMode) *HtmlElement {
 	e.AddAttribute("inputmode", string(mode))
 	return e
 }
+
+// Lang says the language of the element's text.
+//
+//gomix:noshortcuts
 func (e *HtmlElement) Lang(langcode LanguageCode) *HtmlElement {
 	e.AddAttribute("lang", string(langcode))
 	return e
@@ -236,8 +240,10 @@ func (e *HtmlElement) Spellcheck(check bool) *HtmlElement {
 	return e
 }
 
-func (e *HtmlElement) Role(role string) *HtmlElement {
-	e.AddAttribute("role", role)
+// Role says what the element is to assistive technology, when its tag
+// does not say so already.
+func (e *HtmlElement) Role(role AriaRole) *HtmlElement {
+	e.AddAttribute("role", string(role))
 	return e
 }
 
@@ -307,9 +313,19 @@ func (e *HtmlElement) Translate(translate TranslateOptions) *HtmlElement {
 	return e
 }
 
-func (e *HtmlElement) Aria(aria string, value string) *HtmlElement {
-	e.AddAttribute("aria-"+aria, value)
+// aria sets a WAI-ARIA state or property, such as aria-expanded; the
+// methods named after each call it.
+func (e *HtmlElement) aria(property ariaProperty, value string) *HtmlElement {
+	e.AddAttribute("aria-"+string(property), value)
 	return e
+}
+
+// Aria sets a WAI-ARIA state or property by its name.
+//
+// Deprecated: use the method named after the property, such as
+// AriaHidden(true) or AriaLabel(text), whose name cannot be misspelled.
+func (e *HtmlElement) Aria(property ariaProperty, value string) *HtmlElement {
+	return e.aria(property, value)
 }
 
 func (e *HtmlElement) GetNode() *html.Node {

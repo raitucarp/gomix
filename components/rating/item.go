@@ -24,7 +24,7 @@ func (rating *RootComponent) item(score float64, part half) *element.HtmlElement
 	recipe.Part(radio, partInput)
 	radio.AddAttribute("name", rating.groupName())
 	radio.AddAttribute("value", value)
-	radio.Aria("label", value+" "+stars(score))
+	radio.AriaLabel(value + " " + stars(score))
 	if score == rating.value {
 		radio.AddAttributeBool("checked")
 	}

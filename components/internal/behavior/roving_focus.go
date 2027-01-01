@@ -15,12 +15,13 @@ type RovingOptions struct {
 	NoTypeahead bool
 }
 
-// Orientation is the axis a focus group's arrow keys move along.
-type Orientation string
+// Orientation is the axis a focus group's arrow keys move along, the one
+// aria-orientation announces.
+type Orientation = element.AriaOrientation
 
 const (
-	Horizontal Orientation = "horizontal"
-	Vertical   Orientation = "vertical"
+	Horizontal = element.AriaOrientationHorizontal
+	Vertical   = element.AriaOrientationVertical
 )
 
 // rovingOptions is the options object gomixRovingFocus takes.

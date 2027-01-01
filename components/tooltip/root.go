@@ -36,7 +36,7 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 	}
 	if tooltip.trigger != nil && tooltip.content != nil {
 		tooltip.content.element.Id(element.ElementIdentifier(identifier))
-		tooltip.trigger.element.Aria("describedby", identifier)
+		tooltip.trigger.element.AriaDescribedBy(element.ElementIdentifier(identifier))
 		tooltip.applyInterest()
 	}
 	return tooltip.Placement(ui.PlacementTop)

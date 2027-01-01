@@ -20,11 +20,11 @@ type RootComponent struct {
 // five seconds. Rendered inside a Toaster, the toaster times it;
 // anywhere else it stays.
 func Root(title string) *RootComponent {
-	element := element.Div().Element()
-	recipe.Part(element, ui.RootPart)
-	element.Aria("atomic", "true")
+	tag := element.Div().Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaAtomic(true)
 	toast := &RootComponent{
-		element: element,
+		element: tag,
 		options: options{Title: title, Type: TypeInfo, Duration: defaultDuration.Milliseconds()},
 	}
 	toast.render()
@@ -97,7 +97,7 @@ func (toast *RootComponent) render() {
 func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions options) {
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	indicator.Aria("hidden", "true")
+	indicator.AriaHidden(true)
 	for _, glyphType := range glyphTypes {
 		indicator.Children(glyphType.indicator())
 	}

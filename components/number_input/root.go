@@ -197,7 +197,7 @@ func (number *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (number *RootComponent) Invalid() *RootComponent {
-	number.input.Aria("invalid", "true")
+	number.input.AriaInvalid(true)
 	number.input.AddAttributeBool("data-invalid")
 	number.element.AddAttributeBool("data-invalid")
 	return number

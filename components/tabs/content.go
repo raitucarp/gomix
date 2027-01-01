@@ -15,16 +15,16 @@ type ContentComponent struct {
 // is selected. The panel is focusable, so a keyboard user reaches it with
 // Tab straight from the tab list.
 func Content(value string, children ...components.IsComponent) *ContentComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partContent)
-	element.Role("tabpanel")
-	element.AddAttribute("tabindex", "0")
-	element.AddAttribute("data-value", value)
-	contentBinding.Bind(element)
+	tag := element.Div().Element()
+	recipe.Part(tag, partContent)
+	tag.RoleTabPanel()
+	tag.AddAttribute("tabindex", "0")
+	tag.AddAttribute("data-value", value)
+	contentBinding.Bind(tag)
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &ContentComponent{value: value, element: element}
+	return &ContentComponent{value: value, element: tag}
 }
 
 // Element returns the panel's element.

@@ -74,10 +74,10 @@ func (splitter *RootComponent) connectTriggers() {
 			continue
 		}
 		total := before.size + after.size
-		trigger.element.Aria("controls", name+"-"+before.id)
-		trigger.element.Aria("valuenow", strconv.Itoa(before.size))
-		trigger.element.Aria("valuemin", strconv.Itoa(max(before.minimum, total-after.maximum)))
-		trigger.element.Aria("valuemax", strconv.Itoa(min(before.maximum, total-after.minimum)))
+		trigger.element.AriaControls(element.ElementIdentifier(name + "-" + before.id))
+		trigger.element.AriaValueNow(float64(before.size))
+		trigger.element.AriaValueMinimum(float64(max(before.minimum, total-after.maximum)))
+		trigger.element.AriaValueMaximum(float64(min(before.maximum, total-after.minimum)))
 	}
 	splitter.orientTriggers()
 }
@@ -116,7 +116,7 @@ func (splitter *RootComponent) orientTriggers() {
 		across = ui.OrientationHorizontal
 	}
 	for _, trigger := range splitter.triggers {
-		trigger.element.Aria("orientation", string(across))
+		trigger.element.AriaOrientation(across)
 	}
 }
 

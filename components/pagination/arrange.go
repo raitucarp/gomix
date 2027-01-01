@@ -49,14 +49,14 @@ func (pagination *RootComponent) arrange() {
 // trigger renders the previous or next control, which goes to target and
 // is disabled at the end of the pages.
 func (pagination *RootComponent) trigger(part string, target int, disabled bool, theGlyph ui.GlyphName, label i18n.Phrase, binding behavior.ScriptBinding) *element.HtmlElement {
-	element := pagination.control(target, disabled)
-	recipe.Part(element, part)
-	element.AriaTranslation("label", label)
-	element.Children(glyph.Render(theGlyph))
+	tag := pagination.control(target, disabled)
+	recipe.Part(tag, part)
+	tag.AriaLabelTranslation(label)
+	tag.Children(glyph.Render(theGlyph))
 	if pagination.linkTo == nil {
-		binding.Bind(element)
+		binding.Bind(tag)
 	}
-	return element
+	return tag
 }
 
 // slot renders one entry of the page range: a page, or an ellipsis. In a
@@ -93,10 +93,10 @@ func (pagination *RootComponent) pageItem(entry int, page int) *element.HtmlElem
 	if entry == ellipsis {
 		return theElement
 	}
-	theElement.AriaTranslation("label", messages.Messages.PageNumber(entry))
+	theElement.AriaLabelTranslation(messages.Messages.PageNumber(entry))
 	theElement.Children(element.Text(strconv.Itoa(entry)))
 	if entry == page {
-		theElement.Aria("current", "page")
+		theElement.AriaCurrentPage()
 	}
 	return theElement
 }
@@ -105,39 +105,39 @@ func (pagination *RootComponent) pageItem(entry int, page int) *element.HtmlElem
 // disabled link has no address, so it is neither followed nor focused.
 func (pagination *RootComponent) control(page int, disabled bool) *element.HtmlElement {
 	if pagination.linkTo == nil {
-		element := element.Button().Element()
-		element.AddAttribute("type", "button")
+		tag := element.Button().Element()
+		tag.AddAttribute("type", "button")
 		if disabled {
-			element.AddAttributeBool("disabled")
+			tag.AddAttributeBool("disabled")
 		}
-		return element
+		return tag
 	}
-	element := element.A().Element()
+	tag := element.A().Element()
 	if disabled {
-		element.Role("link")
-		element.Aria("disabled", "true")
+		tag.RoleLink()
+		tag.AriaDisabled(true)
 	} else {
-		element.AddAttribute("href", pagination.linkTo(page))
+		tag.AddAttribute("href", pagination.linkTo(page))
 	}
-	return element
+	return tag
 }
 
 // pageText renders "Page 3 of 12".
 func (pagination *RootComponent) pageText(page int, total int) *element.HtmlElement {
-	element := element.Span(element.Translation(messages.Messages.PageOf(page, total))).Element()
-	recipe.Part(element, partPageText)
-	element.Aria("live", "polite")
+	tag := element.Span(element.Translation(messages.Messages.PageOf(page, total))).Element()
+	recipe.Part(tag, partPageText)
+	tag.AriaLivePolite()
 	if pagination.linkTo == nil {
-		pageTextBinding.Bind(element)
+		pageTextBinding.Bind(tag)
 	}
-	return element
+	return tag
 }
 
 // newEllipsis renders the mark standing for left-out pages, hidden from
 // assistive technology.
 func newEllipsis() *element.HtmlElement {
-	element := element.Span(glyph.Render(ui.GlyphMore)).Element()
-	recipe.Part(element, partEllipsis)
-	element.Aria("hidden", "true")
-	return element
+	tag := element.Span(glyph.Render(ui.GlyphMore)).Element()
+	recipe.Part(tag, partEllipsis)
+	tag.AriaHidden(true)
+	return tag
 }

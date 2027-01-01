@@ -55,25 +55,25 @@ func Root(name string, entries ...Entry) *RootComponent {
 
 	id := combobox.identifier
 	combobox.input.Id(id)
-	combobox.input.Role("combobox")
+	combobox.input.RoleCombobox()
 	combobox.input.AddAttribute("autocomplete", "off")
-	combobox.input.Aria("autocomplete", "list")
-	combobox.input.Aria("expanded", "false")
-	combobox.input.Aria("controls", string(id+"-list"))
+	combobox.input.AriaAutoCompleteList()
+	combobox.input.AriaExpanded(false)
+	combobox.input.AriaControls(id + "-list")
 	inputBinding.Bind(combobox.input)
 
 	clear := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(clear, partClearTrigger)
-	clear.AriaTranslation("label", messages.Messages.Clear())
+	clear.AriaLabelTranslation(messages.Messages.Clear())
 	clear.TabIndex(-1)
 	clear.AddAttributeBool("hidden")
 	clearTriggerBinding.Bind(clear)
 
 	trigger := element.Button(glyph.Render(ui.GlyphChevronDown)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
-	trigger.AriaTranslation("label", messages.Messages.ShowSuggestions())
-	trigger.Aria("expanded", "false")
-	trigger.Aria("controls", string(id+"-list"))
+	trigger.AriaLabelTranslation(messages.Messages.ShowSuggestions())
+	trigger.AriaExpanded(false)
+	trigger.AriaControls(id + "-list")
 	trigger.TabIndex(-1)
 	triggerBinding.Bind(trigger)
 	combobox.control.Children(combobox.input, clear, trigger)
@@ -81,9 +81,9 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.content.AddAttribute("popover", "manual")
 	contentBinding.Bind(combobox.content)
 	combobox.list.Id(id.Part("list"))
-	combobox.list.Role("listbox")
+	combobox.list.RoleListBox()
 	combobox.itemsHolder.Id(id.Part("items"))
-	combobox.empty.Role("status")
+	combobox.empty.RoleStatus()
 	combobox.empty.AddAttributeBool("hidden")
 	emptyBinding.Bind(combobox.empty)
 
@@ -92,7 +92,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
 			heading := id.Numbered("group", groups)
 			group.label.Id(heading)
-			group.element.Aria("labelledby", string(heading))
+			group.element.AriaLabelledBy(heading)
 			groups++
 		}
 		combobox.itemsHolder.Children(entry.Element())
@@ -138,7 +138,7 @@ func (combobox *RootComponent) Label(text string) *RootComponent {
 	label := element.Label(element.Text(text)).For(combobox.identifier).Element()
 	recipe.Part(label, partLabel)
 	label.Id(combobox.identifier.Part("label"))
-	combobox.list.Aria("labelledby", string(combobox.identifier+"-label"))
+	combobox.list.AriaLabelledBy(combobox.identifier + "-label")
 	combobox.element.GetNode().InsertBefore(label.GetNode(), combobox.control.GetNode())
 	return combobox
 }
@@ -185,11 +185,11 @@ func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
 	).Element()
 	recipe.Part(create, partCreate)
 	create.Id(combobox.identifier.Part("create"))
-	create.Role("option")
+	create.RoleOption()
 	create.AddAttribute("data-option", "")
 	create.AddAttribute("data-create", "")
 	create.AddAttribute("data-value", "")
-	create.Aria("selected", "false")
+	create.AriaSelected(false)
 	create.AddAttributeBool("hidden")
 	optionBinding.Bind(create)
 	createBinding.Bind(create)
@@ -249,7 +249,7 @@ func (combobox *RootComponent) Disabled() *RootComponent {
 // technology.
 func (combobox *RootComponent) Invalid() *RootComponent {
 	combobox.element.AddAttributeBool("data-invalid")
-	combobox.input.Aria("invalid", "true")
+	combobox.input.AriaInvalid(true)
 	return combobox
 }
 

@@ -35,7 +35,7 @@ func Root(name string, items ...*ItemComponent) *RootComponent {
 	recipe.Part(view.tree, partTree)
 	recipe.Part(view.hiddenInputs, partHiddenInputs)
 	view.tree.Id(element.ElementIdentifier(view.identifier))
-	view.tree.Role("tree")
+	view.tree.RoleTree()
 	treeBinding.Bind(view.tree)
 	for _, item := range items {
 		view.tree.Children(item.element)
@@ -80,10 +80,14 @@ func (view *RootComponent) update() {
 		item.row.RemoveAttribute("data-selected")
 		if view.options.Checkboxes {
 			state := checkState(item, checked)
-			item.element.Aria("checked", state)
-			item.checkbox.AddAttribute("data-state", map[string]string{"true": "checked", "mixed": "indeterminate", "false": "unchecked"}[state])
+			if state == statePartlyChecked {
+				item.element.AriaCheckedMixed()
+			} else {
+				item.element.AriaChecked(state == stateChecked)
+			}
+			item.checkbox.AddAttribute("data-state", string(state))
 		} else {
-			item.element.Aria("selected", map[bool]string{true: "true", false: "false"}[selected])
+			item.element.AriaSelected(selected)
 		}
 		if selected {
 			item.row.AddAttributeBool("data-selected")
@@ -94,7 +98,7 @@ func (view *RootComponent) update() {
 		if item.group != nil {
 			open := slices.Contains(view.options.Expanded, item.value)
 			state := map[bool]string{true: "open", false: "closed"}[open]
-			item.element.Aria("expanded", map[bool]string{true: "true", false: "false"}[open])
+			item.element.AriaExpanded(open)
 			item.row.AddAttribute("data-state", state)
 			item.indicator.AddAttribute("data-state", state)
 			item.group.RemoveAttribute("hidden")
@@ -123,7 +127,7 @@ func (view *RootComponent) Label(text string) *RootComponent {
 	label := element.Div(element.Text(text)).Element()
 	recipe.Part(label, partLabel)
 	label.Id(element.ElementIdentifier(view.identifier + "-label"))
-	view.tree.Aria("labelledby", view.identifier+"-label")
+	view.tree.AriaLabelledBy(element.ElementIdentifier(view.identifier + "-label"))
 	view.element.GetNode().InsertBefore(label.GetNode(), view.tree.GetNode())
 	return view
 }
@@ -159,7 +163,7 @@ func (view *RootComponent) DefaultValue(values ...string) *RootComponent {
 // selection.
 func (view *RootComponent) Multiple() *RootComponent {
 	view.options.Multiple = true
-	view.tree.Aria("multiselectable", "true")
+	view.tree.AriaMultiselectable(true)
 	view.update()
 	return view
 }

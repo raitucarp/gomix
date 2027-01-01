@@ -38,7 +38,7 @@ func Root(identifier string, parts ...components.IsComponent) *RootComponent {
 	}
 	if hoverCard.trigger != nil && hoverCard.content != nil {
 		hoverCard.content.element.Id(element.ElementIdentifier(identifier))
-		hoverCard.trigger.element.Aria("details", identifier)
+		hoverCard.trigger.element.AriaDetails(element.ElementIdentifier(identifier))
 		hoverCard.applyInterest()
 	}
 	return hoverCard.Placement(ui.PlacementBottom)

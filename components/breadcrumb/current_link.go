@@ -10,7 +10,7 @@ import (
 func CurrentLink(children ...components.IsComponent) *ItemComponent {
 	current := element.Span().Element()
 	recipe.Part(current, partCurrentLink)
-	current.Aria("current", "page")
+	current.AriaCurrentPage()
 	for _, child := range children {
 		current.Children(child.Element())
 	}

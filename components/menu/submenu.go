@@ -15,14 +15,14 @@ type SubmenuComponent struct {
 // right arrow key, a click or hovering opens it; the left arrow key or
 // Escape closes it.
 func Submenu(identifier element.ElementIdentifier, trigger *TriggerItemComponent, content *ContentComponent) *SubmenuComponent {
-	element := element.Div(trigger.element, content.element).Element()
-	recipe.Part(element, partSubmenu)
+	tag := element.Div(trigger.element, content.element).Element()
+	recipe.Part(tag, partSubmenu)
 	content.element.Id(identifier)
 	trigger.element.AddAttribute("popovertarget", string(identifier))
-	trigger.element.Aria("controls", string(identifier))
+	trigger.element.AriaControls(identifier)
 	anchor(trigger.element, content.element, string(identifier), ui.PlacementRightStart)
-	content.element.Aria("labelledby", string(identifier+"-trigger"))
-	return &SubmenuComponent{element: element}
+	content.element.AriaLabelledBy(identifier + "-trigger")
+	return &SubmenuComponent{element: tag}
 }
 
 // Element returns the submenu's element.

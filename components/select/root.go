@@ -55,10 +55,10 @@ func Root(name string, entries ...Entry) *RootComponent {
 	nativeBinding.Bind(field.native)
 
 	field.trigger.Id(field.identifier.Part("trigger"))
-	field.trigger.Role("combobox")
-	field.trigger.Aria("haspopup", "listbox")
-	field.trigger.Aria("expanded", "false")
-	field.trigger.Aria("controls", string(field.identifier+"-content"))
+	field.trigger.RoleCombobox()
+	field.trigger.AriaHasPopupListBox()
+	field.trigger.AriaExpanded(false)
+	field.trigger.AriaControls(field.identifier + "-content")
 	triggerBinding.Bind(field.trigger)
 	valueTextBinding.Bind(field.valueText)
 	indicator := glyph.Render(ui.GlyphChevronDown)
@@ -66,7 +66,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	field.trigger.Children(field.valueText, indicator)
 
 	field.content.Id(field.identifier.Part("content"))
-	field.content.Role("listbox")
+	field.content.RoleListBox()
 	field.content.AddAttribute("popover", "manual")
 	field.content.TabIndex(-1)
 	contentBinding.Bind(field.content)
@@ -81,7 +81,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 		if group, isGroup := entry.(*ItemGroupComponent); isGroup {
 			id := field.identifier.Numbered("group", groups)
 			group.label.Id(id)
-			group.element.Aria("labelledby", string(id))
+			group.element.AriaLabelledBy(id)
 			groups++
 		}
 	}
@@ -155,8 +155,8 @@ func (field *RootComponent) Label(text string) *RootComponent {
 	label := element.Label(element.Text(text)).For(field.identifier).Element()
 	recipe.Part(label, partLabel)
 	label.Id(field.identifier.Part("label"))
-	field.trigger.Aria("labelledby", string(field.identifier+"-label"))
-	field.content.Aria("labelledby", string(field.identifier+"-label"))
+	field.trigger.AriaLabelledBy(field.identifier + "-label")
+	field.content.AriaLabelledBy(field.identifier + "-label")
 	field.element.GetNode().InsertBefore(label.GetNode(), field.control.GetNode())
 	return field
 }
@@ -190,7 +190,7 @@ func (field *RootComponent) DefaultValue(values ...string) *RootComponent {
 func (field *RootComponent) Multiple() *RootComponent {
 	field.options.Multiple = true
 	field.native.AddAttributeBool("multiple")
-	field.content.Aria("multiselectable", "true")
+	field.content.AriaMultiselectable(true)
 	field.update()
 	return field
 }
@@ -200,7 +200,7 @@ func (field *RootComponent) Clearable() *RootComponent {
 	if field.clear == nil {
 		field.clear = element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
 		recipe.Part(field.clear, partClearTrigger)
-		field.clear.AriaTranslation("label", messages.Messages.ClearSelection())
+		field.clear.AriaLabelTranslation(messages.Messages.ClearSelection())
 		clearTriggerBinding.Bind(field.clear)
 		field.control.Children(field.clear)
 	}
@@ -235,8 +235,8 @@ func (field *RootComponent) Disabled() *RootComponent {
 // technology.
 func (field *RootComponent) Invalid() *RootComponent {
 	field.element.AddAttributeBool("data-invalid")
-	field.native.Aria("invalid", "true")
-	field.trigger.Aria("invalid", "true")
+	field.native.AriaInvalid(true)
+	field.trigger.AriaInvalid(true)
 	return field
 }
 
@@ -244,7 +244,7 @@ func (field *RootComponent) Invalid() *RootComponent {
 func (field *RootComponent) Required() *RootComponent {
 	field.element.AddAttributeBool("data-required")
 	field.native.AddAttributeBool("required")
-	field.trigger.Aria("required", "true")
+	field.trigger.AriaRequired(true)
 	return field
 }
 

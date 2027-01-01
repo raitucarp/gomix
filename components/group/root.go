@@ -18,7 +18,7 @@ type RootComponent struct {
 func Root(children ...components.IsComponent) *RootComponent {
 	group := &RootComponent{element: element.Div().Element()}
 	recipe.Part(group.element, ui.RootPart)
-	group.element.Role("group")
+	group.element.RoleGroup()
 	for index, child := range children {
 		item := child.Element()
 		addClass(item, recipe.ClassOf(partItem))
@@ -63,21 +63,21 @@ func (group *RootComponent) Grow() *RootComponent {
 // stacked.
 func (group *RootComponent) Orientation(orientation behavior.Orientation) *RootComponent {
 	recipe.Set(group.element, ui.KeyOrientation, string(orientation))
-	group.element.Aria("orientation", string(orientation))
+	group.element.AriaOrientation(orientation)
 	group.markItems(keyItemOrientation, string(orientation))
 	return group
 }
 
 // Label names the group for assistive technology, as in "Text alignment".
 func (group *RootComponent) Label(label string) *RootComponent {
-	group.element.Aria("label", label)
+	group.element.AriaLabel(label)
 	return group
 }
 
 // LabelTranslation names the group for assistive technology, said in the
 // page's language.
 func (group *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
-	group.element.AriaTranslation("label", phrase)
+	group.element.AriaLabelTranslation(phrase)
 	return group
 }
 

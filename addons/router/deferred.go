@@ -90,8 +90,8 @@ func (deferred *DeferredContent) Element() *element.HtmlElement {
 		return deferred.built
 	}
 	region := element.Div().Element()
-	region.Aria("live", "polite")
-	region.Aria("busy", "true")
+	region.AriaLivePolite()
+	region.AriaBusy(true)
 	region.AddAttributeBool(deferredAttribute)
 	if deferred.failed != nil {
 		kept := element.Template(deferred.failed.Element())

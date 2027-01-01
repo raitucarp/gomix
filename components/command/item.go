@@ -17,11 +17,11 @@ type ItemComponent struct {
 func Item(value string, label string) *ItemComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partItem)
-	theElement.Role("option")
+	theElement.RoleOption()
 	theElement.AddAttribute("data-option", "")
 	theElement.AddAttribute("data-value", value)
 	theElement.AddAttribute("data-label", label)
-	theElement.Aria("selected", "false")
+	theElement.AriaSelected(false)
 	optionBinding.Bind(theElement)
 
 	text := element.Span(element.Text(label)).Element()
@@ -40,7 +40,7 @@ func (item *ItemComponent) Href(address string) *ItemComponent {
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
-	holder.Aria("hidden", "true")
+	holder.AriaHidden(true)
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
 	return item
 }
@@ -54,7 +54,7 @@ func (item *ItemComponent) Shortcut(keys ...string) *ItemComponent {
 		shortcut.Children(element.Kbd(element.Text(key)))
 	}
 	item.element.Children(shortcut)
-	item.element.AddAttribute("aria-keyshortcuts", strings.Join(keys, "+"))
+	item.element.AriaKeyShortcuts(strings.Join(keys, "+"))
 	return item
 }
 
@@ -67,7 +67,7 @@ func (item *ItemComponent) Keywords(keywords ...string) *ItemComponent {
 
 // Disabled shows the command but keeps it from being highlighted or run.
 func (item *ItemComponent) Disabled() *ItemComponent {
-	item.element.Aria("disabled", "true")
+	item.element.AriaDisabled(true)
 	item.element.AddAttributeBool("data-disabled")
 	return item
 }

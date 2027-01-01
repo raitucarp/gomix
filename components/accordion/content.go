@@ -12,13 +12,13 @@ type ContentComponent struct {
 
 // Content renders an item's section.
 func Content(children ...components.IsComponent) *ContentComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partContent)
-	element.AddAttribute("role", "region")
+	tag := element.Div().Element()
+	recipe.Part(tag, partContent)
+	tag.RoleRegion()
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &ContentComponent{element: element}
+	return &ContentComponent{element: tag}
 }
 
 // Element returns the content's element.

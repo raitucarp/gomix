@@ -40,6 +40,9 @@ func (l *link) Href(url string) *link {
 	return l
 }
 
+// HrefLang says the language of the resource the link points at.
+//
+//gomix:noshortcuts
 func (l *link) HrefLang(code LanguageCode) *link {
 	l.el.AddAttribute("hreflang", string(code))
 	return l

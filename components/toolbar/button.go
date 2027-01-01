@@ -30,14 +30,14 @@ func Button(children ...components.IsComponent) *ButtonComponent {
 
 // Label names a button whose content is an icon, as in "Bold".
 func (button *ButtonComponent) Label(label string) *ButtonComponent {
-	button.element.Aria("label", label)
+	button.element.AriaLabel(label)
 	return button
 }
 
 // Pressed shows the button as switched on, as a formatting toggle that
 // applies to the current selection.
 func (button *ButtonComponent) Pressed() *ButtonComponent {
-	button.element.Aria("pressed", "true")
+	button.element.AriaPressed(true)
 	return button
 }
 

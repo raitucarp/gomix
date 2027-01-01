@@ -79,7 +79,7 @@ func (message *MessageComponent) Incoming() *MessageComponent {
 // content, and assistive technology waits for the message to be finished
 // before reading it. Render the finished message without Streaming.
 func (message *MessageComponent) Streaming() *MessageComponent {
-	message.element.Aria("busy", "true")
+	message.element.AriaBusy(true)
 	if count := len(message.contents); count > 0 {
 		message.contents[count-1].AddAttributeBool(streamingAttribute)
 	}

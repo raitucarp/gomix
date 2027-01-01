@@ -63,7 +63,7 @@ func (field channelField) render() *element.HtmlElement {
 	input := element.Input().Element()
 	recipe.Part(input, partChannelInput)
 	input.AddAttribute("data-channel", field.channel)
-	input.Aria("label", field.label)
+	input.AriaLabel(field.label)
 	if field.maximum == "" {
 		input.AddAttribute("type", "text")
 		input.AddAttribute("maxlength", "9")
@@ -78,7 +78,7 @@ func (field channelField) render() *element.HtmlElement {
 
 	letter := element.Span(element.Text(field.letter)).Element()
 	recipe.Part(letter, partChannelLabel)
-	letter.Aria("hidden", "true")
+	letter.AriaHidden(true)
 
 	element := element.Span(letter).Element()
 	element.ChangeTagName("label")
@@ -93,7 +93,7 @@ func (field channelField) render() *element.HtmlElement {
 func formatSelect(selected Format) *element.HtmlElement {
 	theElement := element.Select().Element()
 	recipe.Part(theElement, partFormatSelect)
-	theElement.AriaTranslation("label", messages.Messages.ColourFormat())
+	theElement.AriaLabelTranslation(messages.Messages.ColourFormat())
 	for _, format := range []Format{FormatHexadecimal, FormatRgb, FormatHsl} {
 		option := element.Option(element.Text(formatNames[format])).Element()
 		option.AddAttribute("value", string(format))

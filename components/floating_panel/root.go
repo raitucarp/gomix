@@ -53,7 +53,7 @@ func (panel *RootComponent) wire() {
 		handle := element.Div().Element()
 		recipe.Part(handle, partResizeTrigger)
 		handle.AddAttribute("data-axis", string(axis))
-		handle.Aria("hidden", "true")
+		handle.AriaHidden(true)
 		panel.content.panel.Children(handle)
 	}
 	behavior.EachPart(panel.element, recipe.Name(), func(part behavior.WiredPart) {
@@ -66,7 +66,7 @@ func (panel *RootComponent) wire() {
 			part.SetAttribute("popovertargetaction", "hide")
 		case partTitle:
 			part.SetAttribute("id", panel.identifier+"-title")
-			positioner.Aria("labelledby", panel.identifier+"-title")
+			positioner.AriaLabelledBy(element.ElementIdentifier(panel.identifier + "-title"))
 		}
 	})
 }

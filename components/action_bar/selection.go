@@ -14,13 +14,13 @@ type SelectionComponent struct {
 // as a selection count followed by " selected". It is a live region, so
 // screen readers announce changes.
 func Selection(children ...components.IsComponent) *SelectionComponent {
-	element := element.Output().Element()
-	recipe.Part(element, partSelection)
-	element.Aria("live", "polite")
+	tag := element.Output().Element()
+	recipe.Part(tag, partSelection)
+	tag.AriaLivePolite()
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &SelectionComponent{element: element}
+	return &SelectionComponent{element: tag}
 }
 
 // Element returns the selection's element.

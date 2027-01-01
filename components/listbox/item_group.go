@@ -16,7 +16,7 @@ type ItemGroupComponent struct {
 func ItemGroup(label string, items ...*ItemComponent) *ItemGroupComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partItemGroup)
-	theElement.Role("group")
+	theElement.RoleGroup()
 	theElement.AddAttribute("data-option-group", "")
 	heading := element.Div(element.Text(label)).Element()
 	recipe.Part(heading, partItemGroupLabel)
@@ -31,7 +31,7 @@ func ItemGroup(label string, items ...*ItemComponent) *ItemGroupComponent {
 func (group *ItemGroupComponent) name(identifier string, index int) {
 	id := identifier + "-group-" + strconv.Itoa(index)
 	group.label.Id(element.ElementIdentifier(id))
-	group.element.Aria("labelledby", id)
+	group.element.AriaLabelledBy(element.ElementIdentifier(id))
 }
 
 // Element returns the group's element.

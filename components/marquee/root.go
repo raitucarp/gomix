@@ -30,7 +30,7 @@ func Root(items ...components.IsComponent) *RootComponent {
 	}
 	clone := behavior.DetachedCopy(group)
 	clone.AddAttribute("data-clone", "")
-	clone.AddAttribute("aria-hidden", "true")
+	clone.AriaHidden(true)
 	clone.AddAttributeBool("inert")
 
 	content := element.Div(group, clone).Element()
@@ -38,17 +38,17 @@ func Root(items ...components.IsComponent) *RootComponent {
 	viewport := element.Div(content).Element()
 	recipe.Part(viewport, partViewport)
 
-	element := element.Div(viewport).Element()
-	recipe.Part(element, ui.RootPart)
-	element.Role("region")
-	element.AddAttribute("aria-roledescription", "marquee")
-	return &RootComponent{element: element, viewport: viewport, content: content}
+	tag := element.Div(viewport).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.RoleRegion()
+	tag.AriaRoleDescription("marquee")
+	return &RootComponent{element: tag, viewport: viewport, content: content}
 }
 
 // Label names the marquee for assistive technology, such as "Our
 // customers".
 func (marquee *RootComponent) Label(text string) *RootComponent {
-	marquee.element.Aria("label", text)
+	marquee.element.AriaLabel(text)
 	return marquee
 }
 

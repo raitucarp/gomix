@@ -23,7 +23,7 @@ type GroupComponent struct {
 func Group(avatars ...*RootComponent) *GroupComponent {
 	group := &GroupComponent{element: element.Div().Element(), avatars: avatars, size: SizeMd, stacking: StackingLastOnTop}
 	groupRecipe.Part(group.element, ui.RootPart)
-	group.element.Role("group")
+	group.element.RoleGroup()
 	return group
 }
 
@@ -85,8 +85,8 @@ func (group *GroupComponent) build() {
 func moreAvatar(count int) *RootComponent {
 	more := Root("").Variant(Subtle).Palette(ui.PaletteGray)
 	more.element.RemoveAttribute("aria-hidden")
-	more.element.Role("img")
-	more.element.Aria("label", strconv.Itoa(count)+" more")
+	more.element.RoleImage()
+	more.element.AriaLabel(strconv.Itoa(count) + " more")
 	fallback := more.fallback.GetNode()
 	for fallback.FirstChild != nil {
 		fallback.RemoveChild(fallback.FirstChild)

@@ -38,7 +38,7 @@ func (item *ItemComponent) Indicator(indicator Indicator) *ItemComponent {
 // hidden from assistive technology.
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	indicator := element.Span(icon.Element()).Element()
-	indicator.Aria("hidden", "true")
+	indicator.AriaHidden(true)
 	recipe.Part(indicator, partIndicator)
 
 	node := item.element.GetNode()

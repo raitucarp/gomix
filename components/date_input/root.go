@@ -80,7 +80,7 @@ func (input *RootComponent) native() *element.HtmlElement {
 		}
 	}
 	if input.accessibleName != "" {
-		field.Aria("label", input.accessibleName)
+		field.AriaLabel(input.accessibleName)
 	}
 	if !input.submitted {
 		field.RemoveAttribute("name")
@@ -95,12 +95,12 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	control := element.Div().Element()
 	recipe.Part(control, partControl)
 	control.Id(element.ElementIdentifier(input.identifier))
-	control.Role("group")
+	control.RoleGroup()
 	if input.label != nil {
-		control.Aria("labelledby", input.identifier+"-label")
+		control.AriaLabelledBy(element.ElementIdentifier(input.identifier + "-label"))
 	}
 	if input.accessibleName != "" {
-		control.Aria("label", input.accessibleName)
+		control.AriaLabel(input.accessibleName)
 	}
 	values := map[string]string{}
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
@@ -110,23 +110,25 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		if index > 0 {
 			separator := element.Span(element.Text(input.separator)).Element()
 			recipe.Part(separator, partSeparator)
-			separator.Aria("hidden", "true")
+			separator.AriaHidden(true)
 			control.Children(separator)
 		}
 		segment := element.Span().Element()
 		recipe.Part(segment, partSegment)
-		segment.Role("spinbutton")
+		segment.RoleSpinButton()
 		segment.AddAttribute("data-segment", name)
-		segment.AriaTranslation("label", segmentLabels[name])
-		segment.Aria("valuemin", "1")
-		segment.Aria("valuemax", strconv.Itoa(segmentMaximums[name]))
+		segment.AriaLabelTranslation(segmentLabels[name])
+		segment.AriaValueMinimum(1)
+		segment.AriaValueMaximum(float64(segmentMaximums[name]))
 		segment.AddAttribute("inputmode", "numeric")
 		if values[name] != "" {
-			segment.Aria("valuenow", values[name])
-			segment.Aria("valuetext", values[name])
+			if number, err := strconv.ParseFloat(values[name], 64); err == nil {
+				segment.AriaValueNow(number)
+			}
+			segment.AriaValueText(values[name])
 			segment.Children(element.Text(padded(values[name], name)))
 		} else {
-			segment.AriaTranslation("valuetext", messages.Messages.Empty())
+			segment.AriaValueTextTranslation(messages.Messages.Empty())
 			segment.AddAttributeBool("data-placeholder-shown")
 			segment.Children(element.Text(segmentPlaceholders[name]))
 		}
@@ -160,25 +162,25 @@ func (input *RootComponent) states(target *element.HtmlElement) {
 		if native {
 			target.AddAttributeBool("disabled")
 		} else {
-			target.Aria("disabled", "true")
+			target.AriaDisabled(true)
 		}
 	}
 	if input.readOnly {
 		if native {
 			target.AddAttributeBool("readonly")
 		} else {
-			target.Aria("readonly", "true")
+			target.AriaReadOnly(true)
 		}
 	}
 	if input.required {
 		if native {
 			target.AddAttributeBool("required")
 		} else {
-			target.Aria("required", "true")
+			target.AriaRequired(true)
 		}
 	}
 	if input.invalid {
-		target.Aria("invalid", "true")
+		target.AriaInvalid(true)
 	}
 }
 

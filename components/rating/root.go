@@ -26,7 +26,7 @@ type RootComponent struct {
 func Root() *RootComponent {
 	rating := &RootComponent{element: element.Div().Element(), count: 5}
 	recipe.Part(rating.element, ui.RootPart)
-	rating.element.Role("radiogroup")
+	rating.element.RoleRadioGroup()
 	ui.SetPalette(rating.element, ui.PaletteOrange)
 	rating.render()
 	return rating
@@ -52,9 +52,9 @@ func (rating *RootComponent) render() {
 		rating.element.Children(hidden)
 	}
 	if rating.label == "" {
-		rating.element.AriaTranslation("label", messages.Messages.Rating())
+		rating.element.AriaLabelTranslation(messages.Messages.Rating())
 	} else {
-		rating.element.Aria("label", rating.label)
+		rating.element.AriaLabel(rating.label)
 	}
 }
 
@@ -118,7 +118,7 @@ func (rating *RootComponent) AllowHalf() *RootComponent {
 func (rating *RootComponent) ReadOnly() *RootComponent {
 	rating.readOnly = true
 	rating.element.AddAttributeBool("data-readonly")
-	rating.element.Aria("readonly", "true")
+	rating.element.AriaReadOnly(true)
 	rating.render()
 	return rating
 }
@@ -127,7 +127,7 @@ func (rating *RootComponent) ReadOnly() *RootComponent {
 func (rating *RootComponent) Disabled() *RootComponent {
 	rating.disabled = true
 	rating.element.AddAttributeBool("data-disabled")
-	rating.element.Aria("disabled", "true")
+	rating.element.AriaDisabled(true)
 	rating.render()
 	return rating
 }
@@ -135,7 +135,7 @@ func (rating *RootComponent) Disabled() *RootComponent {
 // Required requires a score before the form submits.
 func (rating *RootComponent) Required() *RootComponent {
 	rating.required = true
-	rating.element.Aria("required", "true")
+	rating.element.AriaRequired(true)
 	rating.render()
 	return rating
 }

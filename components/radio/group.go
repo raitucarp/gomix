@@ -22,7 +22,7 @@ type GroupComponent struct {
 // or with a Field.
 func Group(items ...*RootComponent) *GroupComponent {
 	group := &GroupComponent{element: element.Div().Element(), items: items}
-	group.element.Role("radiogroup")
+	group.element.RoleRadioGroup()
 	recipe.Part(group.element, ui.RootPart)
 	group.element.AddAttribute("data-orientation", string(ui.OrientationVertical))
 	for _, item := range items {
@@ -71,7 +71,7 @@ func (group *GroupComponent) Orientation(orientation behavior.Orientation) *Grou
 
 // Required makes the form refuse to submit until a radio is selected.
 func (group *GroupComponent) Required() *GroupComponent {
-	group.element.Aria("required", "true")
+	group.element.AriaRequired(true)
 	for _, item := range group.items {
 		item.input.AddAttributeBool("required")
 	}
@@ -81,7 +81,7 @@ func (group *GroupComponent) Required() *GroupComponent {
 // Disabled disables every radio of the group.
 func (group *GroupComponent) Disabled() *GroupComponent {
 	group.element.AddAttributeBool("data-disabled")
-	group.element.Aria("disabled", "true")
+	group.element.AriaDisabled(true)
 	for _, item := range group.items {
 		item.Disabled()
 	}
@@ -91,7 +91,7 @@ func (group *GroupComponent) Disabled() *GroupComponent {
 // ReadOnly keeps the selection while still submitting it.
 func (group *GroupComponent) ReadOnly() *GroupComponent {
 	group.element.AddAttributeBool("data-readonly")
-	group.element.Aria("readonly", "true")
+	group.element.AriaReadOnly(true)
 	for _, item := range group.items {
 		behavior.CheckableReadOnly(item.input)
 		item.input.RemoveAttribute("aria-readonly")
@@ -103,7 +103,7 @@ func (group *GroupComponent) ReadOnly() *GroupComponent {
 // technology announces it.
 func (group *GroupComponent) Invalid() *GroupComponent {
 	group.element.AddAttributeBool("data-invalid")
-	group.element.Aria("invalid", "true")
+	group.element.AriaInvalid(true)
 	return group
 }
 

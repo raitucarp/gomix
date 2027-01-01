@@ -21,11 +21,11 @@ func Content(children ...components.IsComponent) *ContentComponent {
 	for _, child := range children {
 		panel.Children(child.Element())
 	}
-	element := element.Span(panel).Element()
-	recipe.Part(element, partPositioner)
-	element.Popover()
-	element.Role("status")
-	return &ContentComponent{element: element, panel: panel}
+	tag := element.Span(panel).Element()
+	recipe.Part(tag, partPositioner)
+	tag.Popover()
+	tag.RoleStatus()
+	return &ContentComponent{element: tag, panel: panel}
 }
 
 // Element returns the popover element.

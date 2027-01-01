@@ -102,7 +102,7 @@ func (card *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the card as wrong: its border turns red and assistive
 // technology announces it.
 func (card *RootComponent) Invalid() *RootComponent {
-	card.input.Aria("invalid", "true")
+	card.input.AriaInvalid(true)
 	card.element.AddAttributeBool("data-invalid")
 	return card
 }

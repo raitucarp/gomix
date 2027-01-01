@@ -10,10 +10,10 @@ type SeparatorComponent struct {
 // Separator renders a line between commands or groups. It hides while the
 // user is typing, since filtering leaves the groups it divides apart.
 func Separator() *SeparatorComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partSeparator)
-	element.Role("separator")
-	return &SeparatorComponent{element: element}
+	tag := element.Div().Element()
+	recipe.Part(tag, partSeparator)
+	tag.RoleSeparator()
+	return &SeparatorComponent{element: tag}
 }
 
 // Element returns the separator's element.

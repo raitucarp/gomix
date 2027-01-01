@@ -22,13 +22,13 @@ func swatch(color string) *element.HtmlElement {
 func swatchGroup(colors []string) *element.HtmlElement {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partSwatchGroup)
-	theElement.Role("group")
-	theElement.AriaTranslation("label", messages.Messages.Swatches())
+	theElement.RoleGroup()
+	theElement.AriaLabelTranslation(messages.Messages.Swatches())
 	for _, color := range colors {
 		button := element.Button(swatch(color)).Type(element.ButtonTypeButton).Element()
 		recipe.Part(button, partSwatchTrigger)
 		button.AddAttribute("data-value", color)
-		button.Aria("label", color)
+		button.AriaLabel(color)
 		swatchTriggerBinding.Bind(button)
 		theElement.Children(button)
 	}
@@ -38,11 +38,11 @@ func swatchGroup(colors []string) *element.HtmlElement {
 // eyeDropperTrigger renders the button that picks a colour from the
 // screen, shown only where the browser has an eyedropper.
 func eyeDropperTrigger() *element.HtmlElement {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	element.Children(glyph.Render(glyph.Pipette))
-	recipe.Part(element, partEyeDropper)
-	element.AriaTranslation("label", messages.Messages.PickColourFromScreen())
-	element.AddAttributeBool("hidden")
-	eyeDropperTriggerBinding.Bind(element)
-	return element
+	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	tag.Children(glyph.Render(glyph.Pipette))
+	recipe.Part(tag, partEyeDropper)
+	tag.AriaLabelTranslation(messages.Messages.PickColourFromScreen())
+	tag.AddAttributeBool("hidden")
+	eyeDropperTriggerBinding.Bind(tag)
+	return tag
 }

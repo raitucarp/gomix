@@ -12,7 +12,7 @@ import (
 func template() *element.HtmlElement {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, ui.RootPart)
-	theElement.Aria("atomic", "true")
+	theElement.AriaAtomic(true)
 	fill(theElement, types, options{Description: " ", Closable: true, Action: &action{}})
 	return element.Template(theElement).Element()
 }

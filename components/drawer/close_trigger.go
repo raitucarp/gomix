@@ -15,15 +15,15 @@ type CloseTriggerComponent struct {
 // CloseTrigger renders a button with a close glyph that closes the
 // drawer. Put it in the content.
 func CloseTrigger() *CloseTriggerComponent {
-	element := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partCloseTrigger)
-	element.AriaTranslation("label", messages.Messages.Close())
-	return &CloseTriggerComponent{element: element}
+	tag := element.Button(glyph.Render(ui.GlyphClose)).Type(element.ButtonTypeButton).Element()
+	recipe.Part(tag, partCloseTrigger)
+	tag.AriaLabelTranslation(messages.Messages.Close())
+	return &CloseTriggerComponent{element: tag}
 }
 
 // Label sets the button's accessible name, "Close" by default.
 func (closeTrigger *CloseTriggerComponent) Label(label string) *CloseTriggerComponent {
-	closeTrigger.element.Aria("label", label)
+	closeTrigger.element.AriaLabel(label)
 	return closeTrigger
 }
 

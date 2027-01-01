@@ -12,14 +12,14 @@ type ItemComponent struct {
 
 // Item renders a slide, announced as "slide, 2 of 5".
 func Item(children ...components.IsComponent) *ItemComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partItem)
-	element.Role("group")
-	element.Aria("roledescription", "slide")
+	tag := element.Div().Element()
+	recipe.Part(tag, partItem)
+	tag.RoleGroup()
+	tag.AriaRoleDescription("slide")
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &ItemComponent{element: element}
+	return &ItemComponent{element: tag}
 }
 
 // Element returns the slide's element.

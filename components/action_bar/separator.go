@@ -9,11 +9,11 @@ type SeparatorComponent struct {
 
 // Separator renders a vertical line between groups of actions.
 func Separator() *SeparatorComponent {
-	element := element.Span().Element()
-	recipe.Part(element, partSeparator)
-	element.Role("separator")
-	element.Aria("orientation", "vertical")
-	return &SeparatorComponent{element: element}
+	tag := element.Span().Element()
+	recipe.Part(tag, partSeparator)
+	tag.RoleSeparator()
+	tag.AriaOrientationVertical()
+	return &SeparatorComponent{element: tag}
 }
 
 // Element returns the separator's element.

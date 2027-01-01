@@ -15,7 +15,7 @@ type GroupComponent struct {
 func Group(statistics ...*RootComponent) *GroupComponent {
 	group := &GroupComponent{element: element.Div().Element()}
 	groupRecipe.Part(group.element, ui.RootPart)
-	group.element.Role("group")
+	group.element.RoleGroup()
 	for _, statistic := range statistics {
 		group.element.Children(statistic.element)
 	}

@@ -23,10 +23,10 @@ type RootComponent struct {
 // Root renders the pagination of count items, ten to a page, on the first
 // page.
 func Root(count int) *RootComponent {
-	element := element.Nav().Element()
-	recipe.Part(element, ui.RootPart)
-	element.AriaTranslation("label", messages.Messages.Pagination())
-	pagination := &RootComponent{element: element, count: count, pageSize: 10, page: 1, siblingCount: 1, boundaryCount: 1}
+	tag := element.Nav().Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AriaLabelTranslation(messages.Messages.Pagination())
+	pagination := &RootComponent{element: tag, count: count, pageSize: 10, page: 1, siblingCount: 1, boundaryCount: 1}
 	pagination.arrange()
 	return pagination
 }
@@ -92,7 +92,7 @@ func (pagination *RootComponent) Compact() *RootComponent {
 // Label names the navigation landmark for assistive technology; it is
 // "Pagination" by default.
 func (pagination *RootComponent) Label(label string) *RootComponent {
-	pagination.element.Aria("label", label)
+	pagination.element.AriaLabel(label)
 	return pagination
 }
 

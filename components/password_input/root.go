@@ -51,8 +51,8 @@ func toggle() *element.HtmlElement {
 
 	button := element.Button(showGlyph, hideGlyph).Type(element.ButtonTypeButton).Element()
 	recipe.Part(button, partToggle)
-	button.AriaTranslation("label", messages.Messages.ShowPassword())
-	button.Aria("pressed", "false")
+	button.AriaLabelTranslation(messages.Messages.ShowPassword())
+	button.AriaPressed(false)
 	button.AddAttributeBool("hidden") // shown once the script runs
 	toggleBinding.Bind(button)
 	return button
@@ -98,7 +98,7 @@ func (password *RootComponent) MinimumLength(length int) *RootComponent {
 // place of "Show password". The button is a toggle: its pressed state says
 // whether the password shows.
 func (password *RootComponent) ToggleLabel(label string) *RootComponent {
-	password.toggle.Aria("label", label)
+	password.toggle.AriaLabel(label)
 	return password
 }
 
@@ -106,7 +106,7 @@ func (password *RootComponent) ToggleLabel(label string) *RootComponent {
 func (password *RootComponent) DefaultVisible() *RootComponent {
 	password.options.Visible = true
 	password.input.AddAttribute("type", "text")
-	password.toggle.Aria("pressed", "true")
+	password.toggle.AriaPressed(true)
 	password.attach()
 	return password
 }
@@ -135,12 +135,12 @@ func (password *RootComponent) Strength(labels ...string) *RootComponent {
 func strength() *element.HtmlElement {
 	meter := element.Meter(element.Text("")).Min(0).Max(4).Low(2).High(3).Optimum(4).Value(0).Element()
 	recipe.Part(meter, partMeter)
-	meter.AriaTranslation("label", messages.Messages.PasswordStrength())
+	meter.AriaLabelTranslation(messages.Messages.PasswordStrength())
 	meterBinding.Bind(meter)
 
 	text := element.Span().Element()
 	recipe.Part(text, partStrengthText)
-	text.Aria("live", "polite")
+	text.AriaLivePolite()
 	strengthTextBinding.Bind(text)
 
 	group := element.Div(meter, text).Element()
@@ -172,7 +172,7 @@ func (password *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (password *RootComponent) Invalid() *RootComponent {
-	password.input.Aria("invalid", "true")
+	password.input.AriaInvalid(true)
 	password.element.AddAttributeBool("data-invalid")
 	return password
 }

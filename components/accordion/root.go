@@ -58,9 +58,9 @@ func (accordion *RootComponent) identify(base string) {
 		triggerID := base + "-trigger-" + item.value
 		contentID := base + "-content-" + item.value
 		item.trigger.element.AddAttribute("id", triggerID)
-		item.trigger.element.Aria("controls", contentID)
+		item.trigger.element.AriaControls(element.ElementIdentifier(contentID))
 		item.content.element.AddAttribute("id", contentID)
-		item.content.element.Aria("labelledby", triggerID)
+		item.content.element.AriaLabelledBy(element.ElementIdentifier(triggerID))
 	}
 }
 

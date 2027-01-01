@@ -53,7 +53,7 @@ func (item *ItemComponent) connect(base string, inViewport bool) {
 	trigger.AddAttribute("data-value", item.value)
 	if inViewport {
 		trigger.RemoveAttribute("popovertarget")
-		trigger.Aria("controls", id)
+		trigger.AriaControls(element.ElementIdentifier(id))
 	} else {
 		trigger.AddAttribute("popovertarget", id)
 	}

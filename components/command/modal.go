@@ -24,7 +24,7 @@ func Modal(palette *RootComponent) *ModalComponent {
 	recipe.Part(dialog, partModal)
 	dialog.Id(element.ElementIdentifier(palette.identifier))
 	dialog.AddAttribute("closedby", "any")
-	dialog.AriaTranslation("label", messages.Messages.CommandPalette())
+	dialog.AriaLabelTranslation(messages.Messages.CommandPalette())
 	dialogBinding.Bind(dialog)
 	modal := &ModalComponent{element: dialog}
 	modal.update()
@@ -40,7 +40,7 @@ func (modal *ModalComponent) update() {
 // Command on Apple keyboards, with key, such as Hotkey("k").
 func (modal *ModalComponent) Hotkey(key string) *ModalComponent {
 	modal.options.Hotkey = key
-	modal.element.AddAttribute("aria-keyshortcuts", "Control+"+key+" Meta+"+key)
+	modal.element.AriaKeyShortcuts("Control+" + key + " Meta+" + key)
 	modal.update()
 	return modal
 }

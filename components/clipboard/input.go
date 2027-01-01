@@ -20,7 +20,7 @@ func Input() *InputComponent {
 
 // Label names the field for assistive technology when no Label part does.
 func (input *InputComponent) Label(text string) *InputComponent {
-	input.element.Aria("label", text)
+	input.element.AriaLabel(text)
 	return input
 }
 

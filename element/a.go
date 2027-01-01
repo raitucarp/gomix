@@ -59,6 +59,9 @@ func (a *anchor) Href(url string) *anchor {
 	return a
 }
 
+// HrefLang says the language of the page the link leads to.
+//
+//gomix:noshortcuts
 func (a *anchor) HrefLang(code LanguageCode) *anchor {
 	a.el.AddAttribute("hreflang", string(code))
 	return a

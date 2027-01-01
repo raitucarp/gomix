@@ -35,7 +35,7 @@ func Root(identifier element.ElementIdentifier, parts ...components.IsComponent)
 	if toggleTip.trigger != nil && toggleTip.content != nil {
 		toggleTip.content.element.Id(identifier)
 		toggleTip.trigger.element.AddAttribute("popovertarget", string(identifier))
-		toggleTip.trigger.element.Aria("controls", string(identifier))
+		toggleTip.trigger.element.AriaControls(identifier)
 	}
 	return toggleTip.Placement(ui.PlacementBottom)
 }

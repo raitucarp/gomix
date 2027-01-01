@@ -18,7 +18,7 @@ type GroupComponent struct {
 // says otherwise. Name the group with the legend of a Fieldset around it.
 func Group(items ...*RootComponent) *GroupComponent {
 	group := &GroupComponent{element: element.Div().Element(), items: items}
-	group.element.Role("group")
+	group.element.RoleGroup()
 	recipe.Part(group.element, partGroup)
 	group.element.AddAttribute("data-orientation", string(ui.OrientationVertical))
 	for _, item := range items {

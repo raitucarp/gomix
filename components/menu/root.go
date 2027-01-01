@@ -34,9 +34,9 @@ func Root(identifier element.ElementIdentifier, parts ...components.IsComponent)
 	}
 	if menu.trigger != nil && menu.content != nil {
 		menu.content.element.Id(identifier)
-		menu.content.element.Aria("labelledby", string(identifier+"-trigger"))
+		menu.content.element.AriaLabelledBy(identifier + "-trigger")
 		menu.trigger.element.AddAttribute("popovertarget", string(identifier))
-		menu.trigger.element.Aria("controls", string(identifier))
+		menu.trigger.element.AriaControls(identifier)
 	}
 	menu.labelGroups()
 	return menu.Placement(ui.PlacementBottomStart)

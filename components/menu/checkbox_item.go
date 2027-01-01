@@ -15,11 +15,11 @@ type CheckboxItemComponent struct {
 // CheckboxItem renders an item that toggles an option, with a check when
 // it is on. value names it in data-value. Choosing it keeps the menu open.
 func CheckboxItem(value string, children ...components.IsComponent) *CheckboxItemComponent {
-	element := newItem(partItem, "menuitemcheckbox", value, nil)
-	element.Children(indicator(ui.GlyphCheck))
-	appendChildren(element, children)
-	element.Aria("checked", "false")
-	return &CheckboxItemComponent{element: element}
+	tag := newItem(partItem, element.AriaRoleMenuItemCheckbox, value, nil)
+	tag.Children(indicator(ui.GlyphCheck))
+	appendChildren(tag, children)
+	tag.AriaChecked(false)
+	return &CheckboxItemComponent{element: tag}
 }
 
 // indicator renders the mark shown on a checked item.
@@ -31,7 +31,7 @@ func indicator(theGlyph ui.GlyphName) *element.HtmlElement {
 
 // Checked turns the option on when the page loads.
 func (item *CheckboxItemComponent) Checked() *CheckboxItemComponent {
-	item.element.Aria("checked", "true")
+	item.element.AriaChecked(true)
 	return item
 }
 

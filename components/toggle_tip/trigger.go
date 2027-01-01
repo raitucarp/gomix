@@ -16,22 +16,22 @@ type TriggerComponent struct {
 // Trigger renders the button that toggles the tip. With no children it
 // shows an info glyph and is named "More information".
 func Trigger(children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partTrigger)
+	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	recipe.Part(tag, partTrigger)
 	if len(children) == 0 {
-		element.Children(glyph.Render(ui.GlyphInfo))
-		element.AriaTranslation("label", messages.Messages.MoreInformation())
+		tag.Children(glyph.Render(ui.GlyphInfo))
+		tag.AriaLabelTranslation(messages.Messages.MoreInformation())
 	}
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &TriggerComponent{element: element}
+	return &TriggerComponent{element: tag}
 }
 
 // Label sets the button's accessible name, needed when it shows only a
 // glyph.
 func (trigger *TriggerComponent) Label(label string) *TriggerComponent {
-	trigger.element.Aria("label", label)
+	trigger.element.AriaLabel(label)
 	return trigger
 }
 

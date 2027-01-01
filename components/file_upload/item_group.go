@@ -46,7 +46,7 @@ func itemTemplate() *element.HtmlElement {
 	remove := element.Button().Type(element.ButtonTypeButton).Element()
 	remove.Children(glyph.Render(ui.GlyphClose))
 	recipe.Part(remove, partItemDeleteTrigger)
-	remove.AriaTranslation("label", messages.Messages.Remove())
+	remove.AriaLabelTranslation(messages.Messages.Remove())
 	itemDeleteTriggerBinding.Bind(remove)
 
 	item := element.Li(preview).Element()

@@ -77,15 +77,15 @@ func (picker *RootComponent) update() {
 
 	control := element.Div().Element()
 	recipe.Part(control, partControl)
-	control.Role("group")
+	control.RoleGroup()
 	if picker.label != "" {
-		control.Aria("labelledby", id+"-label")
+		control.AriaLabelledBy(element.ElementIdentifier(id + "-label"))
 	}
 	if picker.isRange {
 		control.Children(picker.input("start", "Start date", 0))
 		separator := element.Span(element.Text("–")).Element()
 		recipe.Part(separator, partRangeSeparator)
-		separator.Aria("hidden", "true")
+		separator.AriaHidden(true)
 		control.Children(separator, picker.input("end", "End date", 1))
 	} else {
 		control.Children(picker.input("date", "Date", 0))
@@ -94,8 +94,8 @@ func (picker *RootComponent) update() {
 	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).Type(element.ButtonTypeButton).Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AddAttribute("popovertarget", id+"-content")
-	trigger.Aria("haspopup", "dialog")
-	trigger.AriaTranslation("label", picker.chooseLabel())
+	trigger.AriaHasPopupDialog()
+	trigger.AriaLabelTranslation(picker.chooseLabel())
 	if picker.disabled {
 		trigger.AddAttributeBool("disabled")
 	}
@@ -105,8 +105,8 @@ func (picker *RootComponent) update() {
 	recipe.Part(content, partContent)
 	content.Id(element.ElementIdentifier(id + "-content"))
 	content.AddAttribute("popover", "auto")
-	content.Role("dialog")
-	content.AriaTranslation("label", picker.chooseLabel())
+	content.RoleDialog()
+	content.AriaLabelTranslation(picker.chooseLabel())
 	contentBinding.Bind(content)
 	if len(picker.presets) > 0 {
 		content.Children(picker.presetList())
@@ -191,15 +191,15 @@ func (picker *RootComponent) calendar() *calendar.RootComponent {
 func (picker *RootComponent) presetList() *element.HtmlElement {
 	list := element.Div().Element()
 	recipe.Part(list, partPresets)
-	list.Role("group")
-	list.AriaTranslation("label", messages.Messages.Presets())
+	list.RoleGroup()
+	list.AriaLabelTranslation(messages.Messages.Presets())
 	current := picker.serialized()
 	for _, preset := range picker.presets {
 		button := element.Button(element.Text(preset.Label)).Type(element.ButtonTypeButton).Element()
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
-		button.Aria("pressed", map[bool]string{true: "true", false: "false"}[value == current])
+		button.AriaPressed(value == current)
 		presetBinding.Bind(button)
 		list.Children(button)
 	}

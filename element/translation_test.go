@@ -17,7 +17,7 @@ var shopCatalog = i18n.MustLoad("element-test", fstest.MapFS{
 // tree rendered on its own still makes sense.
 func TestTranslationReadsInItsSourceLanguageUntilTranslated(t *testing.T) {
 	button := Button(Translation(shopCatalog.Phrase("Close"))).Element()
-	button.AriaTranslation("label", shopCatalog.Phrase("Basket", i18n.Number("count", 2)))
+	button.AriaLabelTranslation(shopCatalog.Phrase("Basket", i18n.Number("count", 2)))
 	rendered := button.Render()
 	if !strings.Contains(rendered, ">Close</span>") || !strings.Contains(rendered, `aria-label="2 loaves"`) {
 		t.Errorf("untranslated: %s", rendered)
@@ -27,7 +27,7 @@ func TestTranslationReadsInItsSourceLanguageUntilTranslated(t *testing.T) {
 // TranslateNode says every phrase in the page's language and leaves no mark.
 func TestTranslateSaysEveryPhraseInTheLanguage(t *testing.T) {
 	button := Button(Text("× "), Translation(shopCatalog.Phrase("Close"))).Element()
-	button.AriaTranslation("label", shopCatalog.Phrase("Basket", i18n.Number("count", 2)))
+	button.AriaLabelTranslation(shopCatalog.Phrase("Basket", i18n.Number("count", 2)))
 	button.TitleTranslation(shopCatalog.Phrase("Close"))
 	TranslateNode(button.GetNode(), i18n.Indonesian)
 	rendered := button.Render()
@@ -71,8 +71,8 @@ func TestTranslateWritesTemplatesInTheLanguage(t *testing.T) {
 // A value set on an attribute later replaces the phrase it was given, so
 // a component's own label wins over its default.
 func TestALaterValueReplacesAPhrase(t *testing.T) {
-	button := Button().Element().AriaTranslation("label", shopCatalog.Phrase("Close"))
-	button.Aria("label", "Dismiss the offer")
+	button := Button().Element().AriaLabelTranslation(shopCatalog.Phrase("Close"))
+	button.AriaLabel("Dismiss the offer")
 	TranslateNode(button.GetNode(), i18n.Indonesian)
 	if rendered := button.Render(); !strings.Contains(rendered, `aria-label="Dismiss the offer"`) || strings.Contains(rendered, "Tutup") {
 		t.Errorf("the default came back: %s", rendered)

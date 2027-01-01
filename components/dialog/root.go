@@ -122,7 +122,7 @@ func (dialog *RootComponent) Palette(palette ui.Palette) *RootComponent {
 // dialog's own buttons still close it.
 func (dialog *RootComponent) Alert() *RootComponent {
 	if dialog.content != nil {
-		dialog.content.element.Role("alertdialog")
+		dialog.content.element.RoleAlertDialog()
 	}
 	dialog.modal.NoLightDismiss = true
 	dialog.applyModal()

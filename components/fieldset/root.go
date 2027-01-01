@@ -56,7 +56,7 @@ func (fieldset *RootComponent) wire() {
 		}
 	}
 	if len(described) > 0 {
-		fieldset.element.Aria("describedby", strings.Join(described, " "))
+		fieldset.element.AriaDescribedBy(element.ElementIdentifier(strings.Join(described, " ")))
 	}
 }
 

@@ -82,7 +82,7 @@ func (banner *ConsentBannerComponent) Element() *element.HtmlElement {
 	root := element.Section(title, message, actions).Element()
 	bannerRecipe.Part(root, partRoot)
 	bannerRecipe.Set(root, keyPlacement, string(banner.placement))
-	root.Aria("labelledby", bannerTitleIdentifier)
+	root.AriaLabelledBy(element.ElementIdentifier(bannerTitleIdentifier))
 	root.AddAttributeBool(bannerAttribute)
 	root.Hidden()
 	banner.built = root

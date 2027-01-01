@@ -92,7 +92,7 @@ func (input *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the value as wrong: the border turns red and assistive
 // technology announces it.
 func (input *RootComponent) Invalid() *RootComponent {
-	input.element.Aria("invalid", "true")
+	input.element.AriaInvalid(true)
 	input.element.AddAttributeBool("data-invalid")
 	return input
 }

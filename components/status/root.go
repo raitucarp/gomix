@@ -17,7 +17,7 @@ func Root(children ...components.IsComponent) *RootComponent {
 	recipe.Part(theElement, ui.RootPart)
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	indicator.Aria("hidden", "true")
+	indicator.AriaHidden(true)
 	theElement.Children(indicator)
 	for _, child := range children {
 		theElement.Children(child.Element())

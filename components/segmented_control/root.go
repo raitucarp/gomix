@@ -21,13 +21,13 @@ type RootComponent struct {
 func Root(items ...*ItemComponent) *RootComponent {
 	control := &RootComponent{element: element.Div().Element(), items: items}
 	recipe.Part(control.element, ui.RootPart)
-	control.element.Role("radiogroup")
+	control.element.RoleRadioGroup()
 	segmentedControlData.Attach(control.element, nil)
 
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
 	indicator.AddAttributeBool("hidden")
-	indicator.Aria("hidden", "true")
+	indicator.AriaHidden(true)
 	indicatorBinding.Bind(indicator)
 	control.element.Children(indicator)
 
@@ -74,7 +74,7 @@ func (control *RootComponent) DefaultValue(value string) *RootComponent {
 
 // Label names the control for assistive technology, e.g. "View".
 func (control *RootComponent) Label(label string) *RootComponent {
-	control.element.Aria("label", label)
+	control.element.AriaLabel(label)
 	return control
 }
 
@@ -83,7 +83,7 @@ func (control *RootComponent) Required() *RootComponent {
 	if len(control.items) > 0 {
 		control.items[0].input.AddAttributeBool("required")
 	}
-	control.element.Aria("required", "true")
+	control.element.AriaRequired(true)
 	return control
 }
 
@@ -103,7 +103,7 @@ func (control *RootComponent) Orientation(orientation behavior.Orientation) *Roo
 		orientation = ui.OrientationHorizontal
 	}
 	recipe.Set(control.element, ui.KeyOrientation, string(orientation))
-	control.element.Aria("orientation", string(orientation))
+	control.element.AriaOrientation(orientation)
 	return control
 }
 

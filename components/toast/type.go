@@ -29,11 +29,11 @@ const (
 var types = []Type{TypeInfo, TypeSuccess, TypeWarning, TypeError, TypeLoading}
 
 // role is how urgently a toast of the type is announced.
-func (toastType Type) role() string {
+func (toastType Type) role() element.AriaRole {
 	if toastType == TypeError {
-		return "alert"
+		return element.AriaRoleAlert
 	}
-	return "status"
+	return element.AriaRoleStatus
 }
 
 // indicator draws the type's glyph, marked with the type.

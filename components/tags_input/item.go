@@ -26,7 +26,7 @@ func item(text string, name string) *element.HtmlElement {
 	remove.Children(glyph.Render(ui.GlyphClose))
 	recipe.Part(remove, partDeleteTrigger)
 	remove.AddAttribute("tabindex", "-1") // Backspace and Delete remove tags from the keyboard
-	remove.AriaTranslation("label", removeLabel(text))
+	remove.AriaLabelTranslation(removeLabel(text))
 	remove.AddAttributeBool("hidden") // shown once the script runs
 	deleteTriggerBinding.Bind(remove)
 

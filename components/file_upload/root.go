@@ -50,8 +50,8 @@ func Root(parts ...components.IsComponent) *RootComponent {
 
 	region := element.Span().Element()
 	recipe.Part(region, partLiveRegion)
-	region.AddAttribute("aria-live", "polite")
-	region.Role("status")
+	region.AriaLivePolite()
+	region.RoleStatus()
 	upload.element.Children(region)
 
 	upload.setId(fieldId(""))
@@ -145,7 +145,7 @@ func (upload *RootComponent) Capture(capture Capture) *RootComponent {
 // Label names the input for assistive technology when no Label part
 // does, e.g. "Attachments".
 func (upload *RootComponent) Label(label string) *RootComponent {
-	upload.input.Aria("label", label)
+	upload.input.AriaLabel(label)
 	return upload
 }
 
@@ -164,7 +164,7 @@ func (upload *RootComponent) Disabled() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (upload *RootComponent) Invalid() *RootComponent {
-	upload.input.Aria("invalid", "true")
+	upload.input.AriaInvalid(true)
 	upload.element.AddAttributeBool("data-invalid")
 	return upload
 }

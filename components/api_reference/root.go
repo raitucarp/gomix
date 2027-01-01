@@ -99,7 +99,7 @@ func contents(operations []listedOperation) *element.HtmlElement {
 		).Href("#" + operation.anchor())))
 	}
 	navigation := element.Nav(list).Element()
-	navigation.AriaTranslation("label", messages.Messages.ApiReferenceOperations())
+	navigation.AriaLabelTranslation(messages.Messages.ApiReferenceOperations())
 	return navigation
 }
 

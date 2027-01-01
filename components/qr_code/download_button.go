@@ -18,19 +18,19 @@ type DownloadButtonComponent struct {
 // with the code's error correction and quiet zone, whatever its colours
 // on the page.
 func DownloadButton(code *RootComponent, fileName string, children ...components.IsComponent) *DownloadButtonComponent {
-	element := element.A().Element()
-	recipe.Part(element, partDownloadButton)
-	element.AddAttribute("download", fileName)
+	tag := element.A().Element()
+	recipe.Part(tag, partDownloadButton)
+	tag.AddAttribute("download", fileName)
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
 	if grid := code.encode(); grid != nil {
 		file := standaloneImage(grid, code.margin).Render()
-		element.AddAttribute("href", "data:image/svg+xml;base64,"+base64.StdEncoding.EncodeToString([]byte(file)))
+		tag.AddAttribute("href", "data:image/svg+xml;base64,"+base64.StdEncoding.EncodeToString([]byte(file)))
 	} else {
-		element.AddAttribute("aria-disabled", "true")
+		tag.AriaDisabled(true)
 	}
-	return &DownloadButtonComponent{element: element}
+	return &DownloadButtonComponent{element: tag}
 }
 
 // Element returns the download button's element.

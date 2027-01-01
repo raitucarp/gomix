@@ -43,7 +43,7 @@ func (header *ColumnHeaderComponent) Numeric() *ColumnHeaderComponent {
 
 // Sort says which order the rows are sorted in by this column.
 func (header *ColumnHeaderComponent) Sort(sort Sort) *ColumnHeaderComponent {
-	header.element.Aria("sort", string(sort))
+	header.element.AriaSort(sort)
 	return header
 }
 

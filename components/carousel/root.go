@@ -31,11 +31,11 @@ func Root(items ...*ItemComponent) *RootComponent {
 	group := element.Div().Element()
 	recipe.Part(group, partItemGroup)
 	group.AddAttribute("tabindex", "0")
-	group.Aria("live", "polite")
+	group.AriaLivePolite()
 	itemGroupBinding.Bind(group)
 	for index, item := range items {
 		item.element.AddAttribute("data-index", strconv.Itoa(index))
-		item.element.AriaTranslation("label", messages.Messages.SlideOf(index+1, len(items)))
+		item.element.AriaLabelTranslation(messages.Messages.SlideOf(index+1, len(items)))
 		group.Children(item.element)
 	}
 
@@ -52,14 +52,14 @@ func Root(items ...*ItemComponent) *RootComponent {
 	recipe.Part(control, partControl)
 	control.AddAttributeBool("x-cloak") // the controls only work once the behaviour runs
 
-	element := element.Div(group, control).Element()
-	recipe.Part(element, ui.RootPart)
-	element.Role("region")
-	element.Aria("roledescription", "carousel")
-	element.AriaTranslation("label", messages.Messages.Carousel())
+	tag := element.Div(group, control).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.RoleRegion()
+	tag.AriaRoleDescription("carousel")
+	tag.AriaLabelTranslation(messages.Messages.Carousel())
 
 	carousel := &RootComponent{
-		element: element, group: group, control: control, indicators: indicators,
+		element: tag, group: group, control: control, indicators: indicators,
 		options: carouselOptions{Count: len(items), SlidesPerPage: 1},
 	}
 	carousel.update()
@@ -68,27 +68,27 @@ func Root(items ...*ItemComponent) *RootComponent {
 
 // newTrigger renders the previous or next button.
 func newTrigger(part string, theGlyph ui.GlyphName, label i18n.Phrase, binding behavior.ScriptBinding) *element.HtmlElement {
-	element := element.Button(glyph.Render(theGlyph)).Element()
-	recipe.Part(element, part)
-	element.AddAttribute("type", "button")
-	element.AriaTranslation("label", label)
-	binding.Bind(element)
-	return element
+	tag := element.Button(glyph.Render(theGlyph)).Element()
+	recipe.Part(tag, part)
+	tag.AddAttribute("type", "button")
+	tag.AriaLabelTranslation(label)
+	binding.Bind(tag)
+	return tag
 }
 
 // newIndicator renders the button that shows slide index.
 func newIndicator(index int) *element.HtmlElement {
-	element := element.Button().Element()
-	recipe.Part(element, partIndicator)
-	element.AddAttribute("type", "button")
-	element.AddAttribute("data-index", strconv.Itoa(index))
-	element.AriaTranslation("label", messages.Messages.GoToSlide(index+1))
+	tag := element.Button().Element()
+	recipe.Part(tag, partIndicator)
+	tag.AddAttribute("type", "button")
+	tag.AddAttribute("data-index", strconv.Itoa(index))
+	tag.AriaLabelTranslation(messages.Messages.GoToSlide(index + 1))
 	if index == 0 {
-		element.Aria("current", "true")
-		element.AddAttributeBool("data-current")
+		tag.AriaCurrentItem()
+		tag.AddAttributeBool("data-current")
 	}
-	indicatorBinding.Bind(element)
-	return element
+	indicatorBinding.Bind(tag)
+	return tag
 }
 
 // update renders the behaviour's options, and hides the indicators of
@@ -111,7 +111,7 @@ func (carousel *RootComponent) update() {
 // Label names the carousel for assistive technology, which announces it
 // as a carousel; it is "Carousel" by default.
 func (carousel *RootComponent) Label(label string) *RootComponent {
-	carousel.element.Aria("label", label)
+	carousel.element.AriaLabel(label)
 	return carousel
 }
 
@@ -138,7 +138,7 @@ func (carousel *RootComponent) Autoplay(delay time.Duration) *RootComponent {
 		carousel.autoplay = element.Button(pause, play).Element()
 		recipe.Part(carousel.autoplay, partAutoplayTrigger)
 		carousel.autoplay.AddAttribute("type", "button")
-		carousel.autoplay.AriaTranslation("label", messages.Messages.StartSlideRotation())
+		carousel.autoplay.AriaLabelTranslation(messages.Messages.StartSlideRotation())
 		autoplayBinding.Bind(carousel.autoplay)
 		startRotationMessage.Attach(carousel.element, messages.Messages.Templates().StartSlideRotation())
 		stopRotationMessage.Attach(carousel.element, messages.Messages.Templates().StopSlideRotation())

@@ -13,15 +13,15 @@ type ModalTriggerComponent struct {
 // ModalTrigger renders a button that opens modal, through the platform's
 // invoker commands where supported and the dialog's behaviour elsewhere.
 func ModalTrigger(modal *ModalComponent, children ...components.IsComponent) *ModalTriggerComponent {
-	element := element.Button().Type(element.ButtonTypeButton).Element()
-	recipe.Part(element, partModalTrigger)
-	element.AddAttribute("commandfor", modal.element.GetAttribute("id"))
-	element.AddAttribute("command", "show-modal")
-	element.Aria("haspopup", "dialog")
+	tag := element.Button().Type(element.ButtonTypeButton).Element()
+	recipe.Part(tag, partModalTrigger)
+	tag.AddAttribute("commandfor", modal.element.GetAttribute("id"))
+	tag.AddAttribute("command", "show-modal")
+	tag.AriaHasPopupDialog()
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &ModalTriggerComponent{element: element}
+	return &ModalTriggerComponent{element: tag}
 }
 
 // Element returns the button's element.

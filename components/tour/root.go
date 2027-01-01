@@ -23,7 +23,7 @@ func Root(steps ...*StepComponent) *RootComponent {
 	spotlight := element.Div().Element()
 	recipe.Part(spotlight, partSpotlight)
 	spotlight.AddAttribute("popover", "manual")
-	spotlight.Aria("hidden", "true")
+	spotlight.AriaHidden(true)
 
 	element := element.Div(spotlight).Element()
 	recipe.Part(element, ui.RootPart)

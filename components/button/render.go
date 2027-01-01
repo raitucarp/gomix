@@ -14,30 +14,30 @@ func (button *RootComponent) render() {
 }
 
 func (button *RootComponent) renderAttributes() {
-	element := button.element
+	tag := button.element
 	inactive := button.disabled || button.loading
 	for _, attribute := range []string{"type", "href", "disabled", "aria-disabled", "aria-busy", "data-loading"} {
-		element.RemoveAttribute(attribute)
+		tag.RemoveAttribute(attribute)
 	}
 
 	if button.link {
-		element.ChangeTagName("a")
+		tag.ChangeTagName("a")
 		if inactive {
-			element.Aria("disabled", "true")
+			tag.AriaDisabled(true)
 		} else {
-			element.AddAttribute("href", button.href)
+			tag.AddAttribute("href", button.href)
 		}
 	} else {
-		element.ChangeTagName("button")
-		element.AddAttribute("type", string(button.buttonType))
+		tag.ChangeTagName("button")
+		tag.AddAttribute("type", string(button.buttonType))
 		if inactive {
-			element.AddAttributeBool("disabled")
+			tag.AddAttributeBool("disabled")
 		}
 	}
 
 	if button.loading {
-		element.AddAttributeBool("data-loading")
-		element.Aria("busy", "true")
+		tag.AddAttributeBool("data-loading")
+		tag.AriaBusy(true)
 	}
 }
 
@@ -99,6 +99,6 @@ func (button *RootComponent) spinner() *element.HtmlElement {
 	spinner := spinner.Root().Size(spinner.SizeInherit).Element()
 	spinner.RemoveAttribute("role")
 	spinner.RemoveAttribute("aria-label")
-	spinner.Aria("hidden", "true")
+	spinner.AriaHidden(true)
 	return spinner
 }

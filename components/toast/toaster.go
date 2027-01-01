@@ -20,19 +20,19 @@ type toasterOptions struct {
 // page, holding toasts rendered by the server. A page needs one; toasts
 // from triggers and client code go to the first.
 func Toaster(toasts ...*RootComponent) *ToasterComponent {
-	element := element.Section().Element()
-	recipe.Part(element, partGroup)
-	element.AriaTranslation("label", messages.Messages.Notifications())
-	element.Aria("live", "polite")
-	element.Aria("relevant", "additions text")
-	element.TabIndex(-1)
+	tag := element.Section().Element()
+	recipe.Part(tag, partGroup)
+	tag.AriaLabelTranslation(messages.Messages.Notifications())
+	tag.AriaLivePolite()
+	tag.AriaRelevantAdditions().AriaRelevantText()
+	tag.TabIndex(-1)
 	for _, toast := range toasts {
-		element.Children(toast.element)
+		tag.Children(toast.element)
 	}
-	element.Children(template())
+	tag.Children(template())
 
-	toaster := &ToasterComponent{element: element, options: toasterOptions{Max: 5}}
-	toasterBinding.Bind(element)
+	toaster := &ToasterComponent{element: tag, options: toasterOptions{Max: 5}}
+	toasterBinding.Bind(tag)
 	return toaster.Placement(PlacementBottomEnd).Max(5)
 }
 
@@ -53,7 +53,7 @@ func (toaster *ToasterComponent) Max(count int) *ToasterComponent {
 // Label names the region for assistive technology; it is
 // "Notifications" unless set.
 func (toaster *ToasterComponent) Label(text string) *ToasterComponent {
-	toaster.element.Aria("label", text)
+	toaster.element.AriaLabel(text)
 	return toaster
 }
 

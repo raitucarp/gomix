@@ -16,17 +16,17 @@ type TriggerComponent struct {
 // Trigger renders a tab. Its value pairs it with the Content of the same
 // value.
 func Trigger(value string, children ...components.IsComponent) *TriggerComponent {
-	element := element.Button().Element()
-	recipe.Part(element, partTrigger)
-	element.AddAttribute("type", "button")
-	element.Role("tab")
-	element.AddAttribute("data-value", value)
-	behavior.RovingItem(element)
-	triggerBinding.Bind(element)
+	tag := element.Button().Element()
+	recipe.Part(tag, partTrigger)
+	tag.AddAttribute("type", "button")
+	tag.RoleTab()
+	tag.AddAttribute("data-value", value)
+	behavior.RovingItem(tag)
+	triggerBinding.Bind(tag)
 	for _, child := range children {
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
-	return &TriggerComponent{value: value, element: element}
+	return &TriggerComponent{value: value, element: tag}
 }
 
 // Disabled keeps the tab from being selected or focused.

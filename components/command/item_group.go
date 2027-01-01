@@ -14,7 +14,7 @@ type ItemGroupComponent struct {
 func ItemGroup(label string, items ...*ItemComponent) *ItemGroupComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partItemGroup)
-	theElement.Role("group")
+	theElement.RoleGroup()
 	theElement.AddAttribute("data-option-group", "")
 	heading := element.Div(element.Text(label)).Element()
 	recipe.Part(heading, partItemGroupLabel)

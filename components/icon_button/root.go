@@ -19,20 +19,20 @@ type RootComponent struct {
 func Root(label string, icon components.IsComponent) *RootComponent {
 	button := button.Root(icon)
 	button.Element().AddAttributeBool("data-icon-only")
-	button.Element().Aria("label", label)
+	button.Element().AriaLabel(label)
 	return &RootComponent{button: button}
 }
 
 // Label renames the button for assistive technology.
 func (icon *RootComponent) Label(label string) *RootComponent {
-	icon.button.Element().Aria("label", label)
+	icon.button.Element().AriaLabel(label)
 	return icon
 }
 
 // LabelTranslation names the button for assistive technology, said in the
 // page's language.
 func (icon *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
-	icon.button.Element().AriaTranslation("label", phrase)
+	icon.button.Element().AriaLabelTranslation(phrase)
 	return icon
 }
 

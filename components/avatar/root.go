@@ -21,15 +21,15 @@ func Root(name string) *RootComponent {
 	avatar := &RootComponent{element: element.Span().Element(), fallback: element.Span().Element(), name: name}
 	recipe.Part(avatar.element, ui.RootPart)
 	recipe.Part(avatar.fallback, partFallback)
-	avatar.fallback.AddAttribute("aria-hidden", "true")
+	avatar.fallback.AriaHidden(true)
 	avatar.element.Children(avatar.fallback)
 
 	if initials := Initials(name); initials != "" {
-		avatar.element.Role("img")
-		avatar.element.Aria("label", name)
+		avatar.element.RoleImage()
+		avatar.element.AriaLabel(name)
 		avatar.fallback.Children(element.Text(initials))
 	} else {
-		avatar.element.AddAttribute("aria-hidden", "true")
+		avatar.element.AriaHidden(true)
 		avatar.fallback.Children(glyph.Render(glyph.User))
 	}
 	return avatar
@@ -49,13 +49,13 @@ func (avatar *RootComponent) Image(source string) *RootComponent {
 // Icon shows icon in place of the initials, such as a building for an
 // organisation.
 func (avatar *RootComponent) Icon(icon components.IsComponent) *RootComponent {
-	element := icon.Element()
-	element.AddAttribute("aria-hidden", "true")
+	tag := icon.Element()
+	tag.AriaHidden(true)
 	fallback := avatar.fallback.GetNode()
 	for fallback.FirstChild != nil {
 		fallback.RemoveChild(fallback.FirstChild)
 	}
-	avatar.fallback.Children(element)
+	avatar.fallback.Children(tag)
 	return avatar
 }
 
@@ -67,7 +67,7 @@ func (avatar *RootComponent) Status(status Status) *RootComponent {
 	dot.AddAttribute("data-status", string(status))
 	avatar.element.Children(dot)
 	if avatar.name != "" {
-		avatar.element.Aria("label", avatar.name+" ("+string(status)+")")
+		avatar.element.AriaLabel(avatar.name + " (" + string(status) + ")")
 	}
 	return avatar
 }

@@ -28,8 +28,8 @@ func Root(parts ...components.IsComponent) *RootComponent {
 	recipe.Part(theElement, ui.RootPart)
 	circle := element.Div().Element()
 	recipe.Part(circle, partCircle)
-	circle.Role("progressbar")
-	circle.Aria("valuemin", "0")
+	circle.RoleProgressBar()
+	circle.AriaValueMinimum(0)
 	svg, rangeCircle := ring()
 	circle.Children(svg)
 
@@ -41,7 +41,7 @@ func Root(parts ...components.IsComponent) *RootComponent {
 			label = part
 			id := labelID(part.element)
 			part.element.Id(element.ElementIdentifier(id))
-			circle.Aria("labelledby", id)
+			circle.AriaLabelledBy(element.ElementIdentifier(id))
 		case *ValueTextComponent:
 			progress.valueText = part
 			circle.Children(part.element)
@@ -81,7 +81,7 @@ func (progress *RootComponent) Max(maximum float64) *RootComponent {
 
 // AriaLabel names a circle that has no Label, for assistive technology.
 func (progress *RootComponent) AriaLabel(text string) *RootComponent {
-	progress.circle.Aria("label", text)
+	progress.circle.AriaLabel(text)
 	return progress
 }
 
@@ -96,7 +96,7 @@ func (progress *RootComponent) Rounded() *RootComponent {
 func (progress *RootComponent) render() {
 	percent := 25.0
 	state := "indeterminate"
-	progress.circle.Aria("valuemax", number(progress.maximum))
+	progress.circle.AriaValueMaximum(progress.maximum)
 	progress.circle.RemoveAttribute("aria-valuenow")
 	if progress.known && progress.maximum > 0 {
 		percent = math.Max(0, math.Min(100, progress.value/progress.maximum*100))
@@ -104,7 +104,7 @@ func (progress *RootComponent) render() {
 		if percent >= 100 {
 			state = "complete"
 		}
-		progress.circle.Aria("valuenow", number(progress.value))
+		progress.circle.AriaValueNow(progress.value)
 	}
 	progress.element.AddAttribute("data-state", state)
 	progress.rangeCircle.AddAttribute("stroke-dasharray", number(percent)+" 100")

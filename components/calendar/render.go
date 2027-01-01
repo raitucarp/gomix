@@ -29,7 +29,7 @@ func (calendar *RootComponent) update() {
 		removeChildren(button)
 		button.Children(element.Text(decimal(date.Day())))
 		button.AddAttribute("data-date", iso(date))
-		button.AddAttribute("aria-label", locale.label(date))
+		button.AriaLabel(locale.label(date))
 		button.TabIndex(-1)
 		if date.Equal(focused) {
 			button.TabIndex(0)
@@ -38,11 +38,11 @@ func (calendar *RootComponent) update() {
 			button.RemoveAttribute(attribute)
 		}
 		if state.disabled {
-			button.Aria("disabled", "true")
+			button.AriaDisabled(true)
 			button.AddAttributeBool("data-disabled")
 		}
 		if date.Equal(calendar.today) {
-			button.Aria("current", "date")
+			button.AriaCurrentDate()
 			button.AddAttributeBool("data-today")
 		}
 		if date.Month() != calendar.month.Month() {
@@ -62,7 +62,7 @@ func (calendar *RootComponent) update() {
 				button.AddAttributeBool(flag.attribute)
 			}
 		}
-		calendar.cells[index].Aria("selected", map[bool]string{true: "true", false: "false"}[state.selected])
+		calendar.cells[index].AriaSelected(state.selected)
 	}
 	calendar.previous.RemoveAttribute("disabled")
 	if calendar.options.Min != "" && iso(firstOfMonth(calendar.month).AddDate(0, 0, -1)) < calendar.options.Min {
@@ -87,7 +87,7 @@ func (calendar *RootComponent) update() {
 	calendar.options.Value = calendar.engineValue()
 	calendar.grid.RemoveAttribute("aria-multiselectable")
 	if calendar.options.Range {
-		calendar.grid.Aria("multiselectable", "true")
+		calendar.grid.AriaMultiselectable(true)
 	}
 	calendar.element.AddAttribute("data-mode", map[bool]string{true: "range", false: "single"}[calendar.options.Range])
 	calendarData.Attach(calendar.element, calendar.options)

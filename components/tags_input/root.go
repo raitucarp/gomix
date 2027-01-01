@@ -40,8 +40,8 @@ func Root() *RootComponent {
 
 	region := element.Span().Element()
 	recipe.Part(region, partLiveRegion)
-	region.AddAttribute("aria-live", "polite")
-	region.Role("status")
+	region.AriaLivePolite()
+	region.RoleStatus()
 
 	tags.element.Children(tags.control, tags.template, region)
 	tags.render()
@@ -100,7 +100,7 @@ func (tags *RootComponent) Placeholder(text string) *RootComponent {
 
 // Label names the text box for assistive technology, e.g. "Topics".
 func (tags *RootComponent) Label(label string) *RootComponent {
-	tags.input.Aria("label", label)
+	tags.input.AriaLabel(label)
 	return tags
 }
 
@@ -166,7 +166,7 @@ func (tags *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the tags as failing validation.
 func (tags *RootComponent) Invalid() *RootComponent {
-	tags.input.Aria("invalid", "true")
+	tags.input.AriaInvalid(true)
 	tags.element.AddAttributeBool("data-invalid")
 	return tags
 }

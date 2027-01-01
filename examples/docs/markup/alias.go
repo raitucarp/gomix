@@ -49,6 +49,14 @@ const (
 	AreaShapeCircle                = element.AreaShapeCircle
 	AreaShapeDefault               = element.AreaShapeDefault
 	AreaShapeRect                  = element.AreaShapeRect
+	AriaCompletionInline           = element.AriaCompletionInline
+	AriaCurrentPage                = element.AriaCurrentPage
+	AriaLivenessOff                = element.AriaLivenessOff
+	AriaOrientationHorizontal      = element.AriaOrientationHorizontal
+	AriaPopupMenu                  = element.AriaPopupMenu
+	AriaRelevanceAdditions         = element.AriaRelevanceAdditions
+	AriaRoleAlert                  = element.AriaRoleAlert
+	AriaSortingAscending           = element.AriaSortingAscending
 	AsFont                         = element.AsFont
 	AudioPreloadAuto               = element.AudioPreloadAuto
 	AudioPreloadNone               = element.AudioPreloadNone

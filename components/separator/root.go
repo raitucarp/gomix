@@ -46,7 +46,7 @@ func (separator *RootComponent) Orientation(orientation behavior.Orientation) *R
 // is vertical; hr is horizontal unless told otherwise.
 func (separator *RootComponent) describeOrientation() {
 	if separator.orientation == ui.OrientationVertical && !separator.labelled {
-		separator.element.Aria("orientation", "vertical")
+		separator.element.AriaOrientationVertical()
 	} else {
 		separator.element.RemoveAttribute("aria-orientation")
 	}

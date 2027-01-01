@@ -13,7 +13,7 @@ func trigger(part string, label string, theGlyph ui.GlyphName, binding behavior.
 	indicator := glyph.Render(theGlyph)
 	button := element.Button(indicator).Type(element.ButtonTypeButton).Element()
 	recipe.Part(button, part)
-	button.Aria("label", label)
+	button.AriaLabel(label)
 	button.AddAttribute("tabindex", "-1")
 	button.AddAttributeBool("hidden")
 	binding.Bind(button)

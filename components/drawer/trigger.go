@@ -27,11 +27,11 @@ func Trigger(children ...components.IsComponent) *TriggerComponent {
 func (trigger *TriggerComponent) Opens(drawer *RootComponent) *TriggerComponent {
 	open, _ := drawer.commands()
 	behavior.Invoke(trigger.element, element.ElementIdentifier(drawer.identifier), open)
-	trigger.element.AddAttribute("aria-controls", drawer.identifier)
+	trigger.element.AriaControls(element.ElementIdentifier(drawer.identifier))
 	if drawer.dock != "" {
 		recipe.Set(trigger.element, keyDock, string(drawer.dock))
 	} else {
-		trigger.element.AddAttribute("aria-haspopup", "drawer")
+		trigger.element.AriaHasPopupDialog()
 	}
 	return trigger
 }

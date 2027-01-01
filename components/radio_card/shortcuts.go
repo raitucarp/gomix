@@ -3,18 +3,18 @@
 package radio_card
 
 import (
-	"github.com/raitucarp/gomix/components/internal/behavior"
 	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/element"
 )
 
-// OrientationHorizontal is Orientation(behavior.Horizontal).
+// OrientationHorizontal is Orientation(element.AriaOrientationHorizontal).
 func (component *GroupComponent) OrientationHorizontal() *GroupComponent {
-	return component.Orientation(behavior.Horizontal)
+	return component.Orientation(element.AriaOrientationHorizontal)
 }
 
-// OrientationVertical is Orientation(behavior.Vertical).
+// OrientationVertical is Orientation(element.AriaOrientationVertical).
 func (component *GroupComponent) OrientationVertical() *GroupComponent {
-	return component.Orientation(behavior.Vertical)
+	return component.Orientation(element.AriaOrientationVertical)
 }
 
 // PaletteBlue is Palette(ui.PaletteBlue).

@@ -63,7 +63,7 @@ func (link *RootComponent) Language(language i18n.Language) *RootComponent {
 // Current marks the link as pointing at the page being shown, as in a
 // navigation bar.
 func (link *RootComponent) Current() *RootComponent {
-	link.element.Aria("current", "page")
+	link.element.AriaCurrentPage()
 	return link
 }
 

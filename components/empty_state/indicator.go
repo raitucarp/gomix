@@ -13,10 +13,10 @@ type IndicatorComponent struct {
 // Indicator renders an icon that pictures what is missing, hidden from
 // assistive technology.
 func Indicator(icon components.IsComponent) *IndicatorComponent {
-	element := element.Div(icon.Element()).Element()
-	recipe.Part(element, partIndicator)
-	element.Aria("hidden", "true")
-	return &IndicatorComponent{element: element}
+	tag := element.Div(icon.Element()).Element()
+	recipe.Part(tag, partIndicator)
+	tag.AriaHidden(true)
+	return &IndicatorComponent{element: tag}
 }
 
 // Element returns the indicator's element.

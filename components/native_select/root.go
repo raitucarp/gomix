@@ -104,7 +104,7 @@ func (selection *RootComponent) Disabled() *RootComponent {
 // Invalid marks the choice as wrong: the border turns red and assistive
 // technology announces it.
 func (selection *RootComponent) Invalid() *RootComponent {
-	selection.field.Aria("invalid", "true")
+	selection.field.AriaInvalid(true)
 	selection.field.AddAttributeBool("data-invalid")
 	return selection
 }

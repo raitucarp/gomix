@@ -12,13 +12,13 @@ type CircleComponent struct {
 
 // Circle renders a round placeholder, hidden from assistive technology.
 func Circle() *CircleComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partCircle)
-	element.AddAttributeBool("data-loading")
-	element.Aria("hidden", "true")
-	recipe.Set(element, ui.KeyVariant, recipe.Default(ui.KeyVariant))
-	recipe.Set(element, ui.KeySize, string(SizeMd))
-	return &CircleComponent{element: element}
+	tag := element.Div().Element()
+	recipe.Part(tag, partCircle)
+	tag.AddAttributeBool("data-loading")
+	tag.AriaHidden(true)
+	recipe.Set(tag, ui.KeyVariant, recipe.Default(ui.KeyVariant))
+	recipe.Set(tag, ui.KeySize, string(SizeMd))
+	return &CircleComponent{element: tag}
 }
 
 // Size sets the circle's size.

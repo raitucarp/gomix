@@ -1,6 +1,8 @@
 package button
 
-import "github.com/raitucarp/gomix/components"
+import (
+	"github.com/raitucarp/gomix/components"
+)
 
 // StartIcon puts an icon before the label: any icon of an icon module
 // (LuSearch()) or a glyph (RenderGlyph(GlyphSearch)).
@@ -21,10 +23,10 @@ func (button *RootComponent) EndIcon(icon components.IsComponent) *RootComponent
 // assistive technology, since the label carries the meaning. A component
 // with a recipe of its own keeps its styles.
 func decorative(icon components.IsComponent) components.IsComponent {
-	element := icon.Element()
-	if element.GetAttribute("data-scope") == "" {
-		recipe.Part(element, partIcon)
+	tag := icon.Element()
+	if tag.GetAttribute("data-scope") == "" {
+		recipe.Part(tag, partIcon)
 	}
-	element.Aria("hidden", "true")
+	tag.AriaHidden(true)
 	return icon
 }

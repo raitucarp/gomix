@@ -57,11 +57,11 @@ func baseID(triggers []*TriggerComponent) string {
 func (tabs *RootComponent) identify(base string) {
 	for _, trigger := range tabs.list.triggers {
 		trigger.element.AddAttribute("id", base+"-trigger-"+trigger.value)
-		trigger.element.Aria("controls", base+"-content-"+trigger.value)
+		trigger.element.AriaControls(element.ElementIdentifier(base + "-content-" + trigger.value))
 	}
 	for _, content := range tabs.contents {
 		content.element.AddAttribute("id", base+"-content-"+content.value)
-		content.element.Aria("labelledby", base+"-trigger-"+content.value)
+		content.element.AriaLabelledBy(element.ElementIdentifier(base + "-trigger-" + content.value))
 	}
 }
 
@@ -70,7 +70,7 @@ func (tabs *RootComponent) identify(base string) {
 func (tabs *RootComponent) update() {
 	for _, trigger := range tabs.list.triggers {
 		selected := trigger.value == tabs.options.Value
-		trigger.element.Aria("selected", strconv.FormatBool(selected))
+		trigger.element.AriaSelected(selected)
 		if selected {
 			trigger.element.AddAttributeBool("data-selected")
 			trigger.element.AddAttribute("tabindex", "0")
@@ -111,7 +111,7 @@ func (tabs *RootComponent) ManualActivation() *RootComponent {
 // arrow keys move between them.
 func (tabs *RootComponent) Vertical() *RootComponent {
 	recipe.Set(tabs.element, ui.KeyOrientation, string(ui.OrientationVertical))
-	tabs.list.element.Aria("orientation", string(ui.OrientationVertical))
+	tabs.list.element.AriaOrientation(ui.OrientationVertical)
 	behavior.RovingFocus(tabs.list.element, behavior.RovingOptions{Orientation: ui.OrientationVertical, NoTypeahead: true})
 	return tabs
 }

@@ -16,19 +16,19 @@ type RootComponent struct {
 // Root renders a swatch of color, any CSS colour: "#3b82f6",
 // "rgb(59 130 246 / 50%)", "hsl(217 91% 60%)" or a name.
 func Root(color string) *RootComponent {
-	element := element.Span().Element()
-	recipe.Part(element, ui.RootPart)
-	element.Role("img")
-	element.Aria("label", color)
-	element.AddAttribute("data-value", color)
-	element.Style(styles.TextColor(value.Literal(color)))
-	return &RootComponent{element: element}
+	tag := element.Span().Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.RoleImage()
+	tag.AriaLabel(color)
+	tag.AddAttribute("data-value", color)
+	tag.Style(styles.TextColor(value.Literal(color)))
+	return &RootComponent{element: tag}
 }
 
 // Label names the swatch for assistive technology in place of its colour
 // value, e.g. "Brand blue".
 func (swatch *RootComponent) Label(label string) *RootComponent {
-	swatch.element.Aria("label", label)
+	swatch.element.AriaLabel(label)
 	return swatch
 }
 

@@ -19,11 +19,11 @@ func Root() *RootComponent {
 	indeterminate := glyph.Render(ui.GlyphMinus)
 	recipe.Part(indeterminate, partIndeterminate)
 
-	element := element.Span(check, indeterminate).Element()
-	recipe.Part(element, ui.RootPart)
-	element.AddAttribute("data-state", stateUnchecked)
-	element.Aria("hidden", "true")
-	return &RootComponent{element: element}
+	tag := element.Span(check, indeterminate).Element()
+	recipe.Part(tag, ui.RootPart)
+	tag.AddAttribute("data-state", stateUnchecked)
+	tag.AriaHidden(true)
+	return &RootComponent{element: tag}
 }
 
 // Checked draws the tick.

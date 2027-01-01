@@ -15,12 +15,12 @@ type ItemComponent struct {
 // Item renders an action. value names it in data-value. Choosing it runs
 // its click handlers and closes the menu.
 func Item(value string, children ...components.IsComponent) *ItemComponent {
-	element := newItem(partItem, "menuitem", value, children)
+	element := newItem(partItem, element.AriaRoleMenuItem, value, children)
 	return &ItemComponent{element: element}
 }
 
 // newItem renders a focusable item button with role.
-func newItem(part string, role string, value string, children []components.IsComponent) *element.HtmlElement {
+func newItem(part string, role element.AriaRole, value string, children []components.IsComponent) *element.HtmlElement {
 	element := element.Button().Type(element.ButtonTypeButton).Element()
 	recipe.Part(element, part)
 	element.Role(role)
@@ -61,13 +61,13 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 
 // disable turns an item off: a disabled button, or a link with no
 // address.
-func disable(element *element.HtmlElement) {
-	if element.GetNode().Data == "a" {
-		element.RemoveAttribute("href")
+func disable(tag *element.HtmlElement) {
+	if tag.GetNode().Data == "a" {
+		tag.RemoveAttribute("href")
 	} else {
-		element.AddAttributeBool("disabled")
+		tag.AddAttributeBool("disabled")
 	}
-	element.Aria("disabled", "true")
+	tag.AriaDisabled(true)
 }
 
 // Element returns the item's element.

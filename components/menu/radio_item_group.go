@@ -14,15 +14,15 @@ type RadioItemGroupComponent struct {
 // RadioItemGroup renders a set of radio items. Choosing one unchecks the
 // others.
 func RadioItemGroup(children ...components.IsComponent) *RadioItemGroupComponent {
-	element := element.Div().Element()
-	recipe.Part(element, partRadioItemGroup)
-	element.Role("group")
-	group := &RadioItemGroupComponent{element: element}
+	tag := element.Div().Element()
+	recipe.Part(tag, partRadioItemGroup)
+	tag.RoleGroup()
+	group := &RadioItemGroupComponent{element: tag}
 	for _, child := range children {
 		if item, isRadio := child.(*RadioItemComponent); isRadio {
 			group.items = append(group.items, item)
 		}
-		element.Children(child.Element())
+		tag.Children(child.Element())
 	}
 	return group
 }
@@ -31,9 +31,9 @@ func RadioItemGroup(children ...components.IsComponent) *RadioItemGroupComponent
 func (group *RadioItemGroupComponent) Value(value string) *RadioItemGroupComponent {
 	for _, item := range group.items {
 		if item.value == value {
-			item.element.Aria("checked", "true")
+			item.element.AriaChecked(true)
 		} else {
-			item.element.Aria("checked", "false")
+			item.element.AriaChecked(false)
 		}
 	}
 	return group
@@ -42,7 +42,7 @@ func (group *RadioItemGroupComponent) Value(value string) *RadioItemGroupCompone
 // Label names the group for assistive technology, when no item group
 // label shows its name.
 func (group *RadioItemGroupComponent) Label(label string) *RadioItemGroupComponent {
-	group.element.Aria("label", label)
+	group.element.AriaLabel(label)
 	return group
 }
 

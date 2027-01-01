@@ -3,15 +3,15 @@
 package splitter
 
 import (
-	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/element"
 )
 
-// OrientationHorizontal is Orientation(behavior.Horizontal).
+// OrientationHorizontal is Orientation(element.AriaOrientationHorizontal).
 func (component *RootComponent) OrientationHorizontal() *RootComponent {
-	return component.Orientation(behavior.Horizontal)
+	return component.Orientation(element.AriaOrientationHorizontal)
 }
 
-// OrientationVertical is Orientation(behavior.Vertical).
+// OrientationVertical is Orientation(element.AriaOrientationVertical).
 func (component *RootComponent) OrientationVertical() *RootComponent {
-	return component.Orientation(behavior.Vertical)
+	return component.Orientation(element.AriaOrientationVertical)
 }
