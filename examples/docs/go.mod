@@ -17,7 +17,11 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/blog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/shortener v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
 	github.com/raitucarp/gomix/icons v0.1.2
 	github.com/raitucarp/gomix/icons/ant-design-icons v0.1.1
@@ -80,7 +84,15 @@ replace github.com/raitucarp/gomix/examples/tutorials/chat => ../tutorials/chat
 
 replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/dashboard
 
+replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/gallery
+
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
+
+replace github.com/raitucarp/gomix/examples/tutorials/poll => ../tutorials/poll
+
+replace github.com/raitucarp/gomix/examples/tutorials/quiz => ../tutorials/quiz
+
+replace github.com/raitucarp/gomix/examples/tutorials/shortener => ../tutorials/shortener
 
 replace github.com/raitucarp/gomix/examples/tutorials/theming => ../tutorials/theming
 

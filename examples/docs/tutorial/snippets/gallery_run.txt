@@ -1,0 +1,7 @@
+cd examples/tutorials/gallery
+
+# serve it on http://localhost:3000
+go run ./cmd/gallery
+
+# or write the static site, posters included, into ./dist
+go run ./cmd/gallery -ssg

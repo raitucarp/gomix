@@ -20,4 +20,12 @@ var (
 	landingRunCommands string
 	//go:embed snippets/theming_run.txt
 	themingRunCommands string
+	//go:embed snippets/poll_run.txt
+	pollRunCommands string
+	//go:embed snippets/gallery_run.txt
+	galleryRunCommands string
+	//go:embed snippets/shortener_run.txt
+	shortenerRunCommands string
+	//go:embed snippets/quiz_run.txt
+	quizRunCommands string
 )
