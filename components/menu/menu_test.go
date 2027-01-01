@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/behavior"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/theme"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
@@ -125,5 +126,13 @@ func TestRecipeCSSIsValid(t *testing.T) {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
+	}
+}
+
+// A link item can name the language of the page it links to.
+func TestLinkItemNamesItsLanguage(t *testing.T) {
+	html := Item("indonesian", element.Text("Bahasa Indonesia")).Href("/id/").HrefLang(i18n.Indonesian).Element().Render()
+	if !strings.Contains(html, `href="/id/"`) || !strings.Contains(html, `hreflang="id"`) {
+		t.Errorf("the link does not name its language: %s", html)
 	}
 }
