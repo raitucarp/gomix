@@ -5,10 +5,12 @@ package htmx
 // element with its id, as hx-swap-oob does: ws-connect. It turns on
 // ExtensionWebSocket, whose script ExtensionAddon loads. The extension
 // opens the socket again when it closes with CloseTryAgainLater,
-// CloseServiceRestart or CloseInternalError, or drops.
+// CloseServiceRestart or CloseInternalError, or drops. A page in another
+// language opens the socket at the address in its language, as its links
+// go, so the components the socket sends are in the page's language.
 func (builder *htmx) ConnectSocket(address string) *htmx {
 	builder.addExtensions(ExtensionWebSocket)
-	return builder.attribute("ws-connect", address)
+	return builder.attribute(connectSocketAttribute, address)
 }
 
 // SendToSocket sends the element's form, or its own value, over the
