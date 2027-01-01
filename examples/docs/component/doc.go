@@ -2,4 +2,4 @@
 // after the component.
 package component
 
-//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site,icons/lucide -tidy=false
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=examples/docs/site,addons/analytics,icons/lucide -tidy=false
