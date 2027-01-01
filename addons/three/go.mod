@@ -3,15 +3,15 @@ module github.com/raitucarp/gomix/addons/three
 go 1.26.0
 
 require (
-	github.com/raitucarp/gomix v0.0.36
-	github.com/tdewolff/minify/v2 v2.24.3
-	github.com/tdewolff/parse/v2 v2.8.3
+	github.com/raitucarp/gomix v0.1.0
+	github.com/tdewolff/minify/v2 v2.25.1
+	github.com/tdewolff/parse/v2 v2.25.0
 	golang.org/x/net v0.65.0
 )
 
 require (
-	github.com/gorilla/mux v1.8.1 // indirect
-	github.com/raitucarp/gomix/icons v0.0.0-20251016061643-d8d8126c0836 // indirect
+	github.com/coder/websocket v1.8.17 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
