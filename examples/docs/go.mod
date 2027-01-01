@@ -24,6 +24,7 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/shortener v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/todo v0.0.0
 	github.com/raitucarp/gomix/icons v0.1.2
 	github.com/raitucarp/gomix/icons/ant-design-icons v0.1.1
 	github.com/raitucarp/gomix/icons/bootstrap-icons v0.1.1
@@ -88,6 +89,8 @@ replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/
 replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/gallery
 
 replace github.com/raitucarp/gomix/examples/tutorials/guestbook => ../tutorials/guestbook
+
+replace github.com/raitucarp/gomix/examples/tutorials/todo => ../tutorials/todo
 
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 

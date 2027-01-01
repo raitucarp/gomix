@@ -34,6 +34,7 @@ func tutorials() IsComponent {
 		Gallery(
 			tutorialCard("Build a dashboard", "/tutorials/dashboard/", "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment."),
 			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
+			tutorialCard("Build a todo list", "/tutorials/todo/", "Add, tick off and delete tasks: a typed route per task, PATCH and DELETE, and small answers."),
 		),
 	)
 }

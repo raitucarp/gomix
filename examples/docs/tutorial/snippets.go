@@ -30,4 +30,6 @@ var (
 	quizRunCommands string
 	//go:embed snippets/guestbook_run.txt
 	guestbookRunCommands string
+	//go:embed snippets/todo_run.txt
+	todoRunCommands string
 )
