@@ -14,12 +14,24 @@ func init() {
 func tutorials() IsComponent {
 	return Content(
 		Headline("Tutorials"),
-		Lead("Step-by-step builds of complete apps. Each is a runnable module in the repository under examples/tutorials, and every step quotes its code exactly."),
+		Lead("Step-by-step builds of complete apps, from a single page to a site with accounts. Each is a runnable module in the repository under examples/tutorials, and every step quotes its code exactly."),
+
+		Subheading("Beginner"),
+		Paragraph("Pages, layouts, styles and forms that the server reads."),
 		Gallery(
-			tutorialCard("Build a blog", "/tutorials/blog/", "Pages, a shared layout, a route per post and a static build."),
-			tutorialCard("Build a dashboard", "/tutorials/dashboard/", "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment."),
 			tutorialCard("Build a landing page", "/tutorials/landing/", "A hero, a feature grid with icons, pricing and questions, for every screen size."),
+			tutorialCard("Build a blog", "/tutorials/blog/", "Pages, a shared layout, a route per post and a static build."),
 			tutorialCard("Theme an app", "/tutorials/theming/", "The Open Props preset, a palette of your own, a recipe for buttons, and dark mode."),
+			tutorialCard("Build a poll", "/tutorials/poll/", "A native form that posts to the server, a cookie so each browser votes once, and results as bars."),
+			tutorialCard("Build a photo gallery", "/tutorials/gallery/", "Image files served with the pages, a carousel, a responsive grid of cards and a lightbox dialog."),
+			tutorialCard("Build a URL shortener", "/tutorials/shortener/", "A form checked on the server, a typed route that redirects, and a link to copy or scan."),
+			tutorialCard("Build a quiz", "/tutorials/quiz/", "One question per page, the answers carried in a typed address, steps, and a score at the end."),
+		),
+
+		Subheading("Intermediate"),
+		Paragraph("Parts of the page that change without reloading it, with htmx or state."),
+		Gallery(
+			tutorialCard("Build a dashboard", "/tutorials/dashboard/", "A grid layout, stat cards, a table, a form, an accordion and an htmx fragment."),
 			tutorialCard("Build a chat", "/tutorials/chat/", "A support chat: htmx sends each message, and the answer is written word by word."),
 		),
 	)
