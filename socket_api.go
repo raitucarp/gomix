@@ -8,12 +8,6 @@ import (
 	"github.com/coder/websocket"
 )
 
-// socketRoute is a socket WebSocket declares: its path, and what opens it.
-type socketRoute struct {
-	path    LocationPath
-	handler http.Handler
-}
-
 // WebSocket declares the app's web sockets, a peer of Web and RestAPI:
 // each a typed handler at a route, holding a connection to the browser
 // open to send messages both ways. UseMiddleware and OperationGroup work
@@ -63,7 +57,7 @@ func SocketAt[Address, In, Out any](route *Route[Address], handle func(*Socket[A
 			for _, option := range options {
 				option(&settings)
 			}
-			app.sockets = append(app.sockets, socketRoute{
+			app.liveRoutes = append(app.liveRoutes, liveRoute{
 				path:    route.Path(),
 				handler: socketHandler(app, route, handle, settings),
 			})
@@ -93,8 +87,9 @@ func socketHandler[Address, In, Out any](app *Application, route *Route[Address]
 			cancel:     cancel,
 			received:   make(chan receivedMessage[In]),
 			readDone:   make(chan struct{}),
+			sent:       sentStyles{},
 			outbox:     make(chan *publishedMessage[Out], socketOutbox),
-			rendering:  app.socketRendering(),
+			rendering:  app.messageRendering(),
 		}
 		go socket.read()
 		go socket.write()

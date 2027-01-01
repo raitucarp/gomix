@@ -1,0 +1,19 @@
+type Price struct {
+	Symbol string `json:"symbol"`
+	Cents  int    `json:"cents"`
+}
+
+var markets = NewTopics[string, Price]()
+
+func prices(stream *EventStream[MarketAddress, Price]) error {
+	// The price now, then every change as it is published.
+	if err := stream.SendEvent(PriceChanged, latest(stream.Address.Market)); err != nil {
+		return err
+	}
+	stream.JoinAs(PriceChanged, markets.Of(stream.Address.Market))
+	<-stream.Context().Done()
+	return nil
+}
+
+// Anything may publish, such as an API operation or a job.
+markets.Publish("GO", Price{Symbol: "GO", Cents: 12_50})

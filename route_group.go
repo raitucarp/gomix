@@ -72,12 +72,12 @@ func GroupTags(tags ...string) AppParam {
 }
 
 // declareGroup declares params as a group of the routes scopes take: the
-// operations and sockets they add take the group's tags and pass through
-// its middleware, whether those come before or after them.
+// operations, sockets and streams they add take the group's tags and pass
+// through its middleware, whether those come before or after them.
 func (app *Application) declareGroup(params []AppParam, scopes ...Scope) {
 	outer, outerScopes := app.group, app.declaring
 	app.group, app.declaring = routeGroup{}, scopes
-	firstOperation, firstSocket := len(app.rest.operations), len(app.sockets)
+	firstOperation, firstLive := len(app.rest.operations), len(app.liveRoutes)
 	for _, param := range params {
 		scope, declare := param(app)
 		if scope == GroupScope || slices.Contains(scopes, scope) {
@@ -91,8 +91,8 @@ func (app *Application) declareGroup(params []AppParam, scopes ...Scope) {
 		operation.tags = append(append([]string{}, group.tags...), operation.tags...)
 		operation.handler = group.wrap(operation.handler)
 	}
-	for index := firstSocket; index < len(app.sockets); index++ {
-		app.sockets[index].handler = group.wrap(app.sockets[index].handler)
+	for index := firstLive; index < len(app.liveRoutes); index++ {
+		app.liveRoutes[index].handler = group.wrap(app.liveRoutes[index].handler)
 	}
 }
 

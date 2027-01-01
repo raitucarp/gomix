@@ -30,7 +30,7 @@ type Socket[Address, In, Out any] struct {
 	cancel     context.CancelFunc
 	received   chan receivedMessage[In]
 	outbox     chan *publishedMessage[Out]
-	rendering  socketRendering
+	rendering  messageRendering
 	// failure is why the connection failed, if it did, set before read
 	// ends and readDone is closed.
 	failure  error
@@ -40,9 +40,9 @@ type Socket[Address, In, Out any] struct {
 	leaving []func()
 	// writing is held while a message is written, with the styles the
 	// socket has sent, by their key, so each goes to the page once.
-	writing    sync.Mutex
-	sentStyles map[uint64]bool
-	closing    sync.Once
+	writing sync.Mutex
+	sent    sentStyles
+	closing sync.Once
 	// closed is set when the server closes the socket, so its own close
 	// is not taken for the connection failing.
 	closed atomic.Bool
@@ -90,33 +90,26 @@ func (socket *Socket[Address, In, Out]) Receive() iter.Seq2[In, error] {
 // in an element htmx adds to the page's head, the first time the socket
 // sends them.
 func (socket *Socket[Address, In, Out]) Send(message Out) error {
-	frame, err := socket.rendering.frame(message)
+	encoded, err := socket.rendering.encode(message)
 	if err != nil {
 		return err
 	}
-	return socket.writeFrame(frame)
+	return socket.writeEncoded(encoded)
 }
 
-// writeFrame writes frame, led by its styles when the socket has not sent
+// writeEncoded writes encoded, led by its styles when the socket has not sent
 // them yet.
-func (socket *Socket[Address, In, Out]) writeFrame(frame socketFrame) error {
+func (socket *Socket[Address, In, Out]) writeEncoded(encoded encodedMessage) error {
 	socket.writing.Lock()
 	defer socket.writing.Unlock()
-	data := frame.data
-	withStyles := frame.styles != "" && !socket.sentStyles[frame.stylesKey]
-	if withStyles {
-		data = append([]byte(frame.styles), frame.data...)
-	}
+	data, withStyles := socket.sent.ahead(encoded)
 	timeout, cancel := context.WithTimeout(socket.context, socketWriteTimeout)
 	defer cancel()
 	if err := socket.connection.Write(timeout, websocket.MessageText, data); err != nil {
 		return err
 	}
 	if withStyles {
-		if socket.sentStyles == nil {
-			socket.sentStyles = map[uint64]bool{}
-		}
-		socket.sentStyles[frame.stylesKey] = true
+		socket.sent[encoded.stylesKey] = true
 	}
 	return nil
 }
@@ -232,12 +225,12 @@ func (socket *Socket[Address, In, Out]) write() {
 		case <-socket.context.Done():
 			return
 		case published := <-socket.outbox:
-			frame, err := published.encode(socket.rendering)
+			encoded, err := published.encode(socket.rendering)
 			if err != nil {
 				log.Printf("gomix: a published message cannot be sent: %v", err)
 				continue
 			}
-			if err := socket.writeFrame(frame); err != nil {
+			if err := socket.writeEncoded(encoded); err != nil {
 				socket.cancel()
 				return
 			}

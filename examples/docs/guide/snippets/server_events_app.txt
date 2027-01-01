@@ -1,0 +1,15 @@
+type MarketAddress struct {
+	Market string `route:"market"`
+}
+
+var PricesRoute = NewRoute[MarketAddress]("/events/markets/{market}")
+
+// The event's name, declared once for the stream and the page.
+const PriceChanged ServerEvent = "price"
+
+App(
+	Web(...),
+	ServerSentEvents(
+		EventStreamAt(PricesRoute, prices),
+	),
+)

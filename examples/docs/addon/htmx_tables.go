@@ -42,6 +42,9 @@ func htmxSocketTable() *HtmlElement {
 		[]string{"Method", "Attribute", "What it does"},
 		[]string{"ConnectSocket", "ws-connect, hx-ext", "open a web socket and swap in the HTML it sends"},
 		[]string{"SendToSocket", "ws-send", "send the form over the socket, as JSON, when it is triggered"},
+		[]string{"ConnectEventStream", "sse-connect, sse-close, hx-ext", "open a stream of server-sent events, closing it on an event when given one"},
+		[]string{"SwapOnServerEvent", "sse-swap", "swap in the data of the events named"},
+		[]string{"HtmxServerEventOf", "hx-trigger", "send the element's request each time an event comes"},
 	)
 }
 

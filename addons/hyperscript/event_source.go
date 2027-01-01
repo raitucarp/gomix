@@ -3,14 +3,17 @@ package hyperscript
 import (
 	"net/url"
 	"strings"
+
+	"github.com/raitucarp/gomix"
 )
 
-// ServerEvent is the name of an event a server sends: declare it once as
-// a constant, for the server that sends it and the page that listens.
-type ServerEvent string
+// ServerEvent is the name of an event a server sends: gomix's own, so one
+// constant names it for the EventStream that sends it and the page that
+// listens.
+type ServerEvent = gomix.ServerEvent
 
 // ServerMessage is the event a server sends when it names none.
-const ServerMessage ServerEvent = "message"
+const ServerMessage = gomix.ServerMessage
 
 // NewEventSource declares a stream of server-sent events from address. It
 // needs ExtensionEventSource.

@@ -1,0 +1,13 @@
+var rooms = NewTopics[int, ChatEvent]()
+
+App(
+	// The same subject on every server: rooms.42 is room 42 everywhere.
+	ShareTopics(broker, rooms.Shared("rooms")),
+	WebSocket(SocketAt(RoomSocketRoute, chat)),
+)
+
+// A broker is two methods, so a few lines of Redis, NATS or Postgres fit.
+type Broker interface {
+	Publish(ctx context.Context, subject string, payload []byte) error
+	Subscribe(subject string, deliver func(payload []byte)) (unsubscribe func(), err error)
+}

@@ -15,6 +15,10 @@ const (
 	// ExtensionWebSocket opens a web socket, sends forms over it and swaps
 	// in the HTML the server sends: ConnectSocket and SendToSocket.
 	ExtensionWebSocket Extension = "ws"
+	// ExtensionServerSentEvents opens a stream of server-sent events and
+	// swaps in the HTML of its events: ConnectEventStream and
+	// SwapOnServerEvent.
+	ExtensionServerSentEvents Extension = "sse"
 )
 
 // extensionCdnUrl is where a release of an extension is loaded from, by
@@ -25,7 +29,8 @@ const extensionCdnUrl = "https://cdn.jsdelivr.net/npm/htmx-ext-%s@%s/dist/%s.min
 // package was checked against. Any other extension loads its latest
 // release for htmx 2.
 var extensionReleases = map[Extension]string{
-	ExtensionWebSocket: "2.0.4",
+	ExtensionWebSocket:        "2.0.4",
+	ExtensionServerSentEvents: "2.2.4",
 }
 
 // latestForHtmx2 is the release range of an extension not checked.

@@ -4,7 +4,9 @@ import "sync"
 
 // Topic passes the messages published to it to everyone subscribed, such
 // as the sockets of everyone in a chat room. Publish never waits: each
-// socket that joined sends the message in its own time.
+// socket that joined sends the message in its own time. A topic reaches
+// the subscribers of one server, unless ShareTopics shares it through a
+// Broker with the app's other servers.
 type Topic[Message any] struct {
 	lock        sync.Locker
 	subscribers map[*subscriber[Message]]struct{}
@@ -12,6 +14,12 @@ type Topic[Message any] struct {
 	// key there.
 	family *topicFamily[Message]
 	key    any
+	// link shares a topic of its own through a broker; unlink ends the
+	// broker's deliveries to the topic, shared alone or in a family, and
+	// listening is set while the subscription is being made.
+	link      *topicLink
+	unlink    func()
+	listening bool
 }
 
 // subscriber is what a topic hands its messages to.
@@ -19,29 +27,12 @@ type subscriber[Message any] struct {
 	deliver func(*publishedMessage[Message])
 }
 
-// publishedMessage is a message on its way to a topic's subscribers. The
-// sockets among them encode it once for all of them, so a component is
-// rendered once however many sockets send it.
-type publishedMessage[Message any] struct {
-	message Message
-	once    sync.Once
-	frame   socketFrame
-	err     error
-}
-
-// encode is the message as a socket writes it, encoded the first time it
-// is asked for.
-func (published *publishedMessage[Message]) encode(rendering socketRendering) (socketFrame, error) {
-	published.once.Do(func() {
-		published.frame, published.err = rendering.frame(published.message)
-	})
-	return published.frame, published.err
-}
-
-// topicFamily holds the topics of a Topics that have subscribers, by key.
+// topicFamily holds the topics of a Topics that have subscribers, by key,
+// and the link that shares them, if they are shared.
 type topicFamily[Message any] struct {
 	mutex  sync.Mutex
 	topics map[any]*Topic[Message]
+	link   *topicLink
 }
 
 // NewTopic makes a topic of Message.
@@ -50,21 +41,39 @@ func NewTopic[Message any]() *Topic[Message] {
 }
 
 // Publish passes message to everyone subscribed now. A message must not
-// change once it is published: the sockets that joined send it later.
+// change once it is published: the sockets that joined send it later. A
+// shared topic hands the message to its broker, which passes it to every
+// server's subscribers, this server's too; Publish waits for the broker
+// to take it.
 func (topic *Topic[Message]) Publish(message Message) {
 	topic.lock.Lock()
-	defer topic.lock.Unlock()
-	published := &publishedMessage[Message]{message: message}
-	for subscribed := range topic.current().subscribers {
+	link, subject := topic.sharing()
+	if link == nil {
+		defer topic.lock.Unlock()
+		topic.current().deliver(&publishedMessage[Message]{message: message})
+		return
+	}
+	topic.lock.Unlock()
+	publishShared(link, subject, message)
+}
+
+// deliver hands published to every subscriber. The lock is held.
+func (topic *Topic[Message]) deliver(published *publishedMessage[Message]) {
+	for subscribed := range topic.subscribers {
 		subscribed.deliver(published)
 	}
 }
 
 // Subscribe passes deliver every message published from now, until leave
-// is called. deliver must not wait; Socket.Join subscribes a socket.
+// is called. deliver must not wait; Socket.Join subscribes a socket. From
+// other servers, a shared topic's messages come read back from JSON, and
+// a topic of components, whose markup goes to sockets and streams, passes
+// deliver none.
 func (topic *Topic[Message]) Subscribe(deliver func(Message)) (leave func()) {
 	return topic.subscribe(func(published *publishedMessage[Message]) {
-		deliver(published.message)
+		if message, found := published.value(); found {
+			deliver(message)
+		}
 	})
 }
 
@@ -72,21 +81,30 @@ func (topic *Topic[Message]) Subscribe(deliver func(Message)) (leave func()) {
 // its way, until leave is called.
 func (topic *Topic[Message]) subscribe(deliver func(*publishedMessage[Message])) (leave func()) {
 	topic.lock.Lock()
-	defer topic.lock.Unlock()
 	target := topic.current()
 	if target.family != nil {
 		target.family.topics[target.key] = target
 	}
 	subscribed := &subscriber[Message]{deliver: deliver}
 	target.subscribers[subscribed] = struct{}{}
+	listen := target.claimListening()
+	topic.lock.Unlock()
+	listen()
 	var once sync.Once
 	return func() {
 		once.Do(func() {
 			topic.lock.Lock()
-			defer topic.lock.Unlock()
 			delete(target.subscribers, subscribed)
-			if target.family != nil && len(target.subscribers) == 0 && target.family.topics[target.key] == target {
-				delete(target.family.topics, target.key)
+			var unlink func()
+			if len(target.subscribers) == 0 {
+				unlink, target.unlink = target.unlink, nil
+				if target.family != nil && target.family.topics[target.key] == target {
+					delete(target.family.topics, target.key)
+				}
+			}
+			topic.lock.Unlock()
+			if unlink != nil {
+				unlink()
 			}
 		})
 	}
