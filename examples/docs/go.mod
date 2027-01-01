@@ -18,6 +18,7 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/chat v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/dashboard v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/gallery v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/guestbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
@@ -85,6 +86,8 @@ replace github.com/raitucarp/gomix/examples/tutorials/chat => ../tutorials/chat
 replace github.com/raitucarp/gomix/examples/tutorials/dashboard => ../tutorials/dashboard
 
 replace github.com/raitucarp/gomix/examples/tutorials/gallery => ../tutorials/gallery
+
+replace github.com/raitucarp/gomix/examples/tutorials/guestbook => ../tutorials/guestbook
 
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
 

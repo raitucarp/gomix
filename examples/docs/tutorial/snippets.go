@@ -28,4 +28,6 @@ var (
 	shortenerRunCommands string
 	//go:embed snippets/quiz_run.txt
 	quizRunCommands string
+	//go:embed snippets/guestbook_run.txt
+	guestbookRunCommands string
 )

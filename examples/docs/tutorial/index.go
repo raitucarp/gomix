@@ -26,6 +26,7 @@ func tutorials() IsComponent {
 			tutorialCard("Build a photo gallery", "/tutorials/gallery/", "Image files served with the pages, a carousel, a responsive grid of cards and a lightbox dialog."),
 			tutorialCard("Build a URL shortener", "/tutorials/shortener/", "A form checked on the server, a typed route that redirects, and a link to copy or scan."),
 			tutorialCard("Build a quiz", "/tutorials/quiz/", "One question per page, the answers carried in a typed address, steps, and a score at the end."),
+			tutorialCard("Build a guestbook", "/tutorials/guestbook/", "A form that htmx sends, errors beside each field and an out-of-band swap that adds the entry."),
 		),
 
 		Subheading("Intermediate"),
