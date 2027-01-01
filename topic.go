@@ -16,7 +16,26 @@ type Topic[Message any] struct {
 
 // subscriber is what a topic hands its messages to.
 type subscriber[Message any] struct {
-	deliver func(Message)
+	deliver func(*publishedMessage[Message])
+}
+
+// publishedMessage is a message on its way to a topic's subscribers. The
+// sockets among them encode it once for all of them, so a component is
+// rendered once however many sockets send it.
+type publishedMessage[Message any] struct {
+	message Message
+	once    sync.Once
+	frame   socketFrame
+	err     error
+}
+
+// encode is the message as a socket writes it, encoded the first time it
+// is asked for.
+func (published *publishedMessage[Message]) encode(rendering socketRendering) (socketFrame, error) {
+	published.once.Do(func() {
+		published.frame, published.err = rendering.frame(published.message)
+	})
+	return published.frame, published.err
 }
 
 // topicFamily holds the topics of a Topics that have subscribers, by key.
@@ -30,18 +49,28 @@ func NewTopic[Message any]() *Topic[Message] {
 	return &Topic[Message]{lock: &sync.Mutex{}, subscribers: map[*subscriber[Message]]struct{}{}}
 }
 
-// Publish passes message to everyone subscribed now.
+// Publish passes message to everyone subscribed now. A message must not
+// change once it is published: the sockets that joined send it later.
 func (topic *Topic[Message]) Publish(message Message) {
 	topic.lock.Lock()
 	defer topic.lock.Unlock()
+	published := &publishedMessage[Message]{message: message}
 	for subscribed := range topic.current().subscribers {
-		subscribed.deliver(message)
+		subscribed.deliver(published)
 	}
 }
 
 // Subscribe passes deliver every message published from now, until leave
 // is called. deliver must not wait; Socket.Join subscribes a socket.
 func (topic *Topic[Message]) Subscribe(deliver func(Message)) (leave func()) {
+	return topic.subscribe(func(published *publishedMessage[Message]) {
+		deliver(published.message)
+	})
+}
+
+// subscribe passes deliver every message published from now, as it is on
+// its way, until leave is called.
+func (topic *Topic[Message]) subscribe(deliver func(*publishedMessage[Message])) (leave func()) {
 	topic.lock.Lock()
 	defer topic.lock.Unlock()
 	target := topic.current()
