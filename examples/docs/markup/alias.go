@@ -3,6 +3,7 @@
 package markup
 
 import (
+	gomix "github.com/raitucarp/gomix"
 	components "github.com/raitucarp/gomix/components"
 	badge "github.com/raitucarp/gomix/components/badge"
 	button "github.com/raitucarp/gomix/components/button"
