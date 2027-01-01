@@ -46,6 +46,7 @@ func tutorials() IsComponent {
 		Gallery(
 			tutorialCard("Build an event booking site", "/tutorials/booking/", "Seats that count down live, a box office that never oversells, a redirect after booking, and a ticket."),
 			tutorialCard("Build and deploy a documentation site", "/tutorials/docs-site/", "Markdown files, a sidebar and a pager, a static build, and a GitHub Pages workflow."),
+			tutorialCard("Build a microblog", "/tutorials/microblog/", "Accounts and sessions, posts and likes through htmx, follows, and a timeline that loads as you read."),
 		),
 	)
 }

@@ -25,6 +25,7 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/guestbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/handbook v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/landing v0.0.0
+	github.com/raitucarp/gomix/examples/tutorials/microblog v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/poll v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/quiz v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/shop v0.0.0
@@ -111,6 +112,8 @@ replace github.com/raitucarp/gomix/examples/tutorials/expenses => ../tutorials/e
 replace github.com/raitucarp/gomix/examples/tutorials/contacts => ../tutorials/contacts
 
 replace github.com/raitucarp/gomix/examples/tutorials/landing => ../tutorials/landing
+
+replace github.com/raitucarp/gomix/examples/tutorials/microblog => ../tutorials/microblog
 
 replace github.com/raitucarp/gomix/examples/tutorials/poll => ../tutorials/poll
 

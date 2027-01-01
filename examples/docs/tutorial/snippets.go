@@ -44,4 +44,6 @@ var (
 	bookingRunCommands string
 	//go:embed snippets/handbook_run.txt
 	handbookRunCommands string
+	//go:embed snippets/microblog_run.txt
+	microblogRunCommands string
 )
