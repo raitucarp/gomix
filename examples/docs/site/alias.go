@@ -150,9 +150,7 @@ const (
 	TokenSurfaceCard              = ui.TokenSurfaceCard
 	TokenSurfaceSoft              = ui.TokenSurfaceSoft
 	TokenSurfaceTint              = ui.TokenSurfaceTint
-	Author                        = element.Author
 	DirectionLtr                  = element.DirectionLtr
-	License                       = element.License
 	LoadingLazy                   = element.LoadingLazy
 	LanguageArabic                = i18n.Arabic
 	LanguageChineseSimplified     = i18n.ChineseSimplified
@@ -176,7 +174,6 @@ var (
 	JavaScripts                       = gomix.JavaScripts
 	LanguageModelIndex                = gomix.LanguageModelIndex
 	Layout                            = gomix.Layout
-	Name                              = gomix.Name
 	NotFoundPage                      = gomix.NotFoundPage
 	PageAt                            = gomix.PageAt
 	PageCards                         = gomix.PageCards
@@ -219,8 +216,6 @@ var (
 	SocialCardStandard                = socialcard.Standard
 	StateAddon                        = state.Addon
 	ThreeAddon                        = three.Addon
-	Component                         = components.Component
-	Render                            = components.Render
 	AspectRatio                       = aspect_ratio.Root
 	Badge                             = badge.Root
 	Breadcrumb                        = breadcrumb.Root
@@ -291,14 +286,12 @@ var (
 	Slot                              = utility.Slot
 	DesignScaleColor                  = design.ScaleColor
 	A                                 = element.A
-	Address                           = element.Address
 	Article                           = element.Article
 	Aside                             = element.Aside
 	CreateElementByNode               = element.CreateElementByNode
 	Data                              = element.Data
 	Details                           = element.Details
 	Div                               = element.Div
-	Element                           = element.Element
 	Footer                            = element.Footer
 	H1                                = element.H1
 	H2                                = element.H2
@@ -312,7 +305,6 @@ var (
 	Main                              = element.Main
 	Nav                               = element.Nav
 	P                                 = element.P
-	Picture                           = element.Picture
 	Section                           = element.Section
 	Span                              = element.Span
 	Summary                           = element.Summary
@@ -324,7 +316,6 @@ var (
 	Text                              = element.Text
 	TextArea                          = element.TextArea
 	Th                                = element.Th
-	Title                             = element.Title
 	Tr                                = element.Tr
 	Translation                       = element.Translation
 	Ul                                = element.Ul
@@ -731,7 +722,6 @@ var (
 	MxAuto                            = styles.MxAuto
 	NoUnderline                       = styles.NoUnderline
 	Opacity                           = styles.Opacity
-	Order                             = styles.Order
 	OrderLast                         = styles.OrderLast
 	Outline                           = styles.Outline
 	OutlineColor                      = styles.OutlineColor

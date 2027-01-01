@@ -41,7 +41,6 @@ var (
 	FragmentAt        = gomix.FragmentAt
 	FragmentComponent = gomix.FragmentComponent
 	Layout            = gomix.Layout
-	Name              = gomix.Name
 	PageAt            = gomix.PageAt
 	PageComponent     = gomix.PageComponent
 	PageTitle         = gomix.PageTitle

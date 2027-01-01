@@ -38,7 +38,6 @@ type (
 )
 
 var (
-	Description           = gomix.Description
 	Layout                = gomix.Layout
 	PageAt                = gomix.PageAt
 	PageComponent         = gomix.PageComponent

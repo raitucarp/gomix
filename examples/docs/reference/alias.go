@@ -3,12 +3,10 @@
 package reference
 
 import (
-	gomix "github.com/raitucarp/gomix"
 	highlight "github.com/raitucarp/gomix/addons/highlight"
 	components "github.com/raitucarp/gomix/components"
 	button "github.com/raitucarp/gomix/components/button"
 	clipboard "github.com/raitucarp/gomix/components/clipboard"
-	group "github.com/raitucarp/gomix/components/group"
 	icon "github.com/raitucarp/gomix/components/icon"
 	ui "github.com/raitucarp/gomix/components/ui"
 	element "github.com/raitucarp/gomix/element"
@@ -44,12 +42,10 @@ const (
 )
 
 var (
-	Name              = gomix.Name
 	HighlightCode     = highlight.Code
 	Button            = button.Root
 	Clipboard         = clipboard.Root
 	ClipboardTrigger  = clipboard.Trigger
-	Group             = group.Root
 	Icon              = icon.Root
 	A                 = element.A
 	Details           = element.Details
@@ -60,11 +56,9 @@ var (
 	Li                = element.Li
 	P                 = element.P
 	Pre               = element.Pre
-	Section           = element.Section
 	Span              = element.Span
 	Summary           = element.Summary
 	Text              = element.Text
-	Title             = element.Title
 	Ul                = element.Ul
 	Addons            = site.Addons
 	AddonsGroup       = site.AddonsGroup
@@ -93,7 +87,6 @@ var (
 	CssFlex           = styles.Flex
 	CssGrid           = styles.Grid
 	CursorPointer     = styles.CursorPointer
-	File              = styles.File
 	FlexCol           = styles.FlexCol
 	FlexNone          = styles.FlexNone
 	FlexWrap          = styles.FlexWrap
@@ -120,7 +113,6 @@ var (
 	MtAuto            = styles.MtAuto
 	NoUnderline       = styles.NoUnderline
 	Open              = styles.Open
-	Order             = styles.Order
 	Outline           = styles.Outline
 	OutlineColor      = styles.OutlineColor
 	OutlineOffset     = styles.OutlineOffset

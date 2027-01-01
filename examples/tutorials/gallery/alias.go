@@ -34,7 +34,6 @@ type (
 var (
 	App                = gomix.App
 	Assets             = gomix.Assets
-	Description        = gomix.Description
 	Layout             = gomix.Layout
 	PageAt             = gomix.PageAt
 	PageComponent      = gomix.PageComponent
@@ -71,7 +70,6 @@ var (
 	Use                = ui.Use
 	Slot               = utility.Slot
 	Text               = element.Text
-	Title              = element.Title
 )
 
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {

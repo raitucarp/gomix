@@ -275,7 +275,6 @@ var (
 	APITitle                  = gomix.APITitle
 	APIVersion                = gomix.APIVersion
 	GroupTags                 = gomix.GroupTags
-	Name                      = gomix.Name
 	OpenAPIDocumentOf         = gomix.OpenAPIDocumentOf
 	OperationAnswers          = gomix.OperationAnswers
 	OperationSummary          = gomix.OperationSummary
@@ -652,7 +651,6 @@ var (
 	VStack                    = vstack.Root
 	Wrap                      = wrap.Root
 	A                         = element.A
-	Address                   = element.Address
 	Div                       = element.Div
 	H1                        = element.H1
 	H2                        = element.H2
@@ -661,19 +659,16 @@ var (
 	HtmlBlockquote            = element.Blockquote
 	HtmlCode                  = element.Code
 	HtmlKbd                   = element.Kbd
-	Label                     = element.Label
 	Li                        = element.Li
 	Ol                        = element.Ol
 	P                         = element.P
 	Pre                       = element.Pre
 	Strong                    = element.Strong
-	Summary                   = element.Summary
 	TBody                     = element.TBody
 	THead                     = element.THead
 	Td                        = element.Td
 	Text                      = element.Text
 	Th                        = element.Th
-	Title                     = element.Title
 	Tr                        = element.Tr
 	Ul                        = element.Ul
 	Anatomy                   = site.Anatomy
@@ -794,10 +789,6 @@ func Px[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Py[Step](p0)
-}
-
-func Start[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
-	return styles.Start[Step](p0)
 }
 
 func Number[T value.Numeric](p0 T) *value.NumberValue[T] {

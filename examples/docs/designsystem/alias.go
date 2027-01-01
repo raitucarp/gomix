@@ -71,9 +71,7 @@ var (
 	H2                   = element.H2
 	H3                   = element.H3
 	P                    = element.P
-	Summary              = element.Summary
 	Text                 = element.Text
-	Title                = element.Title
 	CodeFile             = site.CodeFile
 	Content              = site.Content
 	DesignSystemGroup    = site.DesignSystemGroup

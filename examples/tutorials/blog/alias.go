@@ -44,9 +44,7 @@ var (
 	Main           = element.Main
 	Nav            = element.Nav
 	P              = element.P
-	Summary        = element.Summary
 	Text           = element.Text
-	Title          = element.Title
 	BgColor        = styles.BgColor
 	Block          = styles.Block
 	Border         = styles.Border

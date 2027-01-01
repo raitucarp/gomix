@@ -22,7 +22,6 @@ import (
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
 	lu "github.com/raitucarp/gomix/icons/lucide"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
@@ -75,7 +74,6 @@ var (
 	Slot              = utility.Slot
 	HtmlFragment      = element.Fragment
 	Text              = element.Text
-	Title             = element.Title
 	LuCheckCheck      = lu.LuCheckCheck
 	LuListTodo        = lu.LuListTodo
 	LuPlus            = lu.LuPlus
@@ -84,8 +82,4 @@ var (
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)
-}
-
-func Number[T value.Numeric](p0 T) *value.NumberValue[T] {
-	return value.Number[T](p0)
 }

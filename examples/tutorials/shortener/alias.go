@@ -10,7 +10,6 @@ import (
 	button "github.com/raitucarp/gomix/components/button"
 	card "github.com/raitucarp/gomix/components/card"
 	clipboard "github.com/raitucarp/gomix/components/clipboard"
-	code "github.com/raitucarp/gomix/components/code"
 	container "github.com/raitucarp/gomix/components/container"
 	data_list "github.com/raitucarp/gomix/components/data_list"
 	empty_state "github.com/raitucarp/gomix/components/empty_state"
@@ -25,7 +24,6 @@ import (
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
-	styles "github.com/raitucarp/gomix/styles"
 )
 
 type (
@@ -59,7 +57,6 @@ var (
 	ClipboardInput        = clipboard.Input
 	ClipboardLabel        = clipboard.Label
 	ClipboardTrigger      = clipboard.Trigger
-	Code                  = code.Root
 	Container             = container.Root
 	DataList              = data_list.Root
 	DataListItem          = data_list.Item
@@ -83,12 +80,7 @@ var (
 	Use                   = ui.Use
 	Slot                  = utility.Slot
 	Text                  = element.Text
-	Target                = styles.Target
 )
-
-func Created[Answer any](p0 Answer) *gomix.Response[Answer] {
-	return gomix.Created[Answer](p0)
-}
 
 func NewRoute[Address any](p0 gomix.LocationPath) *gomix.Route[Address] {
 	return gomix.NewRoute[Address](p0)

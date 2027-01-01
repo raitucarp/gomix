@@ -4,9 +4,7 @@ package page
 
 import (
 	components "github.com/raitucarp/gomix/components"
-	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
-	styles "github.com/raitucarp/gomix/styles"
 )
 
 type (
@@ -15,16 +13,12 @@ type (
 )
 
 var (
-	Section        = element.Section
-	Summary        = element.Summary
-	Title          = element.Title
 	Bullets        = site.Bullets
 	CodeListing    = site.CodeListing
 	Content        = site.Content
 	ExternalLink   = site.ExternalLink
 	GettingStarted = site.GettingStarted
 	Register       = site.Register
-	Order          = styles.Order
 )
 
 func Headline[Said site.Words](p0 Said) *site.HtmlElement {
