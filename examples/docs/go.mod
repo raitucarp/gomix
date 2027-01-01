@@ -3,7 +3,7 @@ module github.com/raitucarp/gomix/examples/docs
 go 1.26.0
 
 require (
-	github.com/raitucarp/gomix v0.0.36
+	github.com/raitucarp/gomix v0.1.0
 	github.com/raitucarp/gomix/addons/alpinejs v0.3.0
 	github.com/raitucarp/gomix/addons/chart v0.0.0
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
@@ -85,8 +85,6 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 )
 
-replace github.com/raitucarp/gomix v0.0.36 => ../../
-
 replace github.com/raitucarp/gomix/examples/tutorials/blog => ../tutorials/blog
 
 replace github.com/raitucarp/gomix/examples/tutorials/booking => ../tutorials/booking
@@ -138,3 +136,7 @@ replace github.com/raitucarp/gomix/addons/diagram => ../../addons/diagram
 replace github.com/raitucarp/gomix/addons/markdown => ../../addons/markdown
 
 replace github.com/raitucarp/gomix/addons/socialcard => ../../addons/socialcard
+
+replace github.com/raitucarp/gomix/addons/google-fonts => ../../addons/google-fonts
+
+replace github.com/raitucarp/gomix => ../../
