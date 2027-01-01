@@ -13,10 +13,13 @@
 //	FormatNumber(1_500_000).NotationCompact()             // 1.5M
 //	FormatNumber(16).UnitKilometerPerHour()               // 16 km/h
 //
-// The server knows the locales declared here (English, British English,
-// German, French, Spanish, Brazilian Portuguese, Japanese, Indonesian),
-// and other tags fall back to their language or to English; long unit
-// names are English. Refresh formats the number again in the browser with
+// Without a Locale, the number is written for the language of the page it
+// is rendered in. The server knows the locales declared here (English,
+// British English, German, French, Spanish, Brazilian Portuguese,
+// Japanese, Indonesian), and other tags fall back to their language or to
+// English; long unit names are English. On a page in a language the
+// server does not know, the browser writes the number again in that
+// language with Intl.NumberFormat once Alpine starts. Refresh formats the number again in the browser with
 // Intl.NumberFormat, which knows every locale, and ReaderLocale formats it
 // in the reader's own language.
 package formatnumber

@@ -9,7 +9,9 @@
 // preset, fills the inputs and closes the popover, which also closes when
 // the user clicks outside it or presses Escape. Forms submit the date
 // (2026-03-05), or the range as an ISO 8601 interval
-// (2026-03-05/2026-03-09), named after the picker.
+// (2026-03-05/2026-03-09), named after the picker. Unless the app sets a
+// Locale or an Order, the inputs and the calendar write the date as the
+// page's language does.
 //
 //	DatePicker("stay").Label("Stay").Range().
 //		Min(time.Now()).

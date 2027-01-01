@@ -9,6 +9,10 @@ import (
 // behaviour exchange them.
 const isoLayout = "2006-01-02"
 
+// monthLayout formats a month as an ISO 8601 year and month, as the
+// behaviour takes the month it shows.
+const monthLayout = "2006-01"
+
 // day drops the time of day and the time zone from t, keeping its
 // calendar date, so dates compare by day.
 func day(t time.Time) time.Time {

@@ -363,6 +363,16 @@ func (templateSet) Day() i18n.Template {
 	return messageCatalog.Template("Day")
 }
 
+// DayPlaceholder says “dd”.
+func (messageSet) DayPlaceholder() i18n.Phrase {
+	return messageCatalog.Phrase("DayPlaceholder")
+}
+
+// DayPlaceholder is the template of “dd”, for a browser to finish.
+func (templateSet) DayPlaceholder() i18n.Template {
+	return messageCatalog.Template("DayPlaceholder")
+}
+
 // DecreasedBy says “Decreased by”.
 func (messageSet) DecreasedBy() i18n.Phrase {
 	return messageCatalog.Phrase("DecreasedBy")
@@ -641,6 +651,16 @@ func (messageSet) Month() i18n.Phrase {
 // Month is the template of “Month”, for a browser to finish.
 func (templateSet) Month() i18n.Template {
 	return messageCatalog.Template("Month")
+}
+
+// MonthPlaceholder says “mm”.
+func (messageSet) MonthPlaceholder() i18n.Phrase {
+	return messageCatalog.Phrase("MonthPlaceholder")
+}
+
+// MonthPlaceholder is the template of “mm”, for a browser to finish.
+func (templateSet) MonthPlaceholder() i18n.Template {
+	return messageCatalog.Template("MonthPlaceholder")
 }
 
 // MoreInformation says “More information”.
@@ -1091,4 +1111,14 @@ func (messageSet) Year() i18n.Phrase {
 // Year is the template of “Year”, for a browser to finish.
 func (templateSet) Year() i18n.Template {
 	return messageCatalog.Template("Year")
+}
+
+// YearPlaceholder says “yyyy”.
+func (messageSet) YearPlaceholder() i18n.Phrase {
+	return messageCatalog.Phrase("YearPlaceholder")
+}
+
+// YearPlaceholder is the template of “yyyy”, for a browser to finish.
+func (templateSet) YearPlaceholder() i18n.Template {
+	return messageCatalog.Template("YearPlaceholder")
 }

@@ -12,8 +12,10 @@ import (
 // phrase's words and each template attribute the template in language,
 // leaving no mark behind. A part of the tree marked with another lang is
 // said in that language, as a script reading the closest lang would.
-// A page does this as it renders.
+// Localizers run first, so what they render is said as well. A page does
+// this as it renders.
 func TranslateNode(root *html.Node, language i18n.Language) {
+	localize(root, language)
 	var spans []*html.Node
 	for node := range selfAndDescendants(root) {
 		if node.Type != html.ElementNode {

@@ -5,6 +5,7 @@ import (
 	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"strconv"
 	"time"
 )
@@ -24,12 +25,22 @@ type RootComponent struct {
 	hiddenInputs *element.HtmlElement
 	name         string
 	identifier   string
+	// locale is the locale Locale chose; without one, the calendar takes
+	// the locale of the language it is rendered in.
 	locale       Locale
-	month        time.Time
-	today        time.Time
-	value        []time.Time
-	monthChosen  bool
-	options      engineOptions
+	localeChosen bool
+	// firstDayOfWeek is the day FirstDayOfWeek chose, over the locale's.
+	firstDayOfWeek time.Weekday
+	firstDayChosen bool
+	// language is the language a page renders the calendar in, once its
+	// localizer runs; until then the calendar reads in English.
+	language    i18n.Language
+	unsubmitted bool
+	month       time.Time
+	today       time.Time
+	value       []time.Time
+	monthChosen bool
+	options     engineOptions
 }
 
 // Root renders a calendar showing the current month. name is the field

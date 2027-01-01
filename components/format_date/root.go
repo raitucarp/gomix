@@ -23,17 +23,18 @@ type RootComponent struct {
 
 // Root renders moment as text in a time element whose datetime attribute
 // keeps the instant. It writes the date in medium style, in moment's own
-// time zone.
+// time zone, for the language of the page it is rendered in.
 func Root(moment time.Time) *RootComponent {
 	element := element.Time(element.Text("")).Element()
 	recipe.Part(element, ui.RootPart)
 	return &RootComponent{
-		element: element, moment: moment, locale: English,
+		element: element, moment: moment,
 		dateStyle: DateStyleMedium, timeStyle: TimeStyleNone, numeric: NumericAuto,
 	}
 }
 
-// Locale formats the date for locale. English is the default.
+// Locale formats the date for locale. Without one, the date is written
+// for the language of the page it is rendered in.
 func (date *RootComponent) Locale(locale Locale) *RootComponent {
 	date.locale = locale
 	return date
@@ -101,7 +102,7 @@ func (date *RootComponent) Element() *element.HtmlElement {
 	if date.relative {
 		date.element.AddAttribute("title", date.absolute(DateStyleFull, TimeStyleShort))
 	}
-	date.refresh.attach(date)
+	date.followLanguage()
 	return date.element
 }
 

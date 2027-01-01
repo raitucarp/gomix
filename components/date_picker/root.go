@@ -32,15 +32,18 @@ type RootComponent struct {
 	max              time.Time
 	disabledWeekdays []time.Weekday
 	disabledDates    []time.Time
-	locale           calendar.Locale
-	order            Order
-	presets          []Preset
-	placement        behavior.Placement
-	variant          Variant
-	size             Size
-	disabled         bool
-	required         bool
-	invalid          bool
+	// locale and order are those the app chose; without them the
+	// calendar and the inputs follow the page's language.
+	locale       calendar.Locale
+	localeChosen bool
+	order        Order
+	presets      []Preset
+	placement    behavior.Placement
+	variant      Variant
+	size         Size
+	disabled     bool
+	required     bool
+	invalid      bool
 }
 
 // Root renders a date picker for one date. name is the field name forms
@@ -51,8 +54,6 @@ func Root(name string) *RootComponent {
 		element:    element.Div().Element(),
 		name:       name,
 		identifier: identifier(name),
-		locale:     calendar.English,
-		order:      MonthDayYear,
 		placement:  behavior.BottomStart,
 		variant:    Outline,
 		size:       SizeMd,
@@ -132,8 +133,11 @@ func (picker *RootComponent) update() {
 // input renders one segmented date input: the date, or a range's start
 // or end.
 func (picker *RootComponent) input(part string, name string, index int) *dateinput.RootComponent {
-	input := dateinput.Root(picker.name + "-" + part).Order(dateinput.Order(picker.order)).Unsubmitted().
+	input := dateinput.Root(picker.name + "-" + part).Segmented().Unsubmitted().
 		Variant(dateinput.Variant(picker.variant)).Size(dateinput.Size(picker.size))
+	if picker.order != "" {
+		input.Order(dateinput.Order(picker.order))
+	}
 	if picker.label != "" {
 		name = picker.label + ", " + strings.ToLower(name[:1]) + name[1:]
 	}
@@ -162,8 +166,10 @@ func (picker *RootComponent) input(part string, name string, index int) *dateinp
 
 // calendar renders the popover's calendar with the picker's options.
 func (picker *RootComponent) calendar() *calendar.RootComponent {
-	calendar := calendar.Root(picker.name + "-calendar").Unsubmitted().Today(picker.today).Locale(picker.locale).
-		Size(picker.calendarSize())
+	calendar := calendar.Root(picker.name + "-calendar").Unsubmitted().Today(picker.today).Size(picker.calendarSize())
+	if picker.localeChosen {
+		calendar.Locale(picker.locale)
+	}
 	switch {
 	case picker.isRange && len(picker.value) == 2:
 		calendar.DefaultRange(picker.value[0], picker.value[1])

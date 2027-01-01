@@ -11,7 +11,7 @@ import (
 // for the first paint, and gives the root its behaviour with the current
 // options.
 func (calendar *RootComponent) update() {
-	locale := calendar.locale
+	locale := calendar.shownLocale()
 	removeChildren(calendar.heading)
 	calendar.heading.Children(element.Text(locale.heading(calendar.month)))
 	for column, weekday := range calendar.weekdays {
@@ -78,12 +78,15 @@ func (calendar *RootComponent) update() {
 		calendar.hiddenInputs.Children(element.Input().Type(element.HiddenInputType).Name(calendar.name).Value(submitted))
 	}
 
-	calendar.options.Month = calendar.month.Format("2006-01")
+	calendar.options.Month = calendar.month.Format(monthLayout)
 	calendar.options.Focused = iso(focused)
 	calendar.options.Today = iso(calendar.today)
 	calendar.options.FirstDay = locale.FirstDayOfWeek
 	calendar.options.Months = locale.Months
+	calendar.options.MonthsInDates = locale.datesMonths()
 	calendar.options.Weekdays = locale.Weekdays
+	calendar.options.MonthPattern = locale.monthPattern()
+	calendar.options.DayPattern = locale.dayPattern()
 	calendar.options.Value = calendar.engineValue()
 	calendar.grid.RemoveAttribute("aria-multiselectable")
 	if calendar.options.Range {
@@ -91,6 +94,7 @@ func (calendar *RootComponent) update() {
 	}
 	calendar.element.AddAttribute("data-mode", map[bool]string{true: "range", false: "single"}[calendar.options.Range])
 	calendarData.Attach(calendar.element, calendar.options)
+	calendar.followLanguage()
 }
 
 // dayStateOf is how a day renders.

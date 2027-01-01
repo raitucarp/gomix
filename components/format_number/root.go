@@ -17,15 +17,17 @@ type RootComponent struct {
 }
 
 // Root renders value as text in a data element whose value attribute
-// keeps the number itself.
+// keeps the number itself, written for the language of the page it is
+// rendered in.
 func Root(value float64) *RootComponent {
 	element := element.Data(element.Text("")).Element()
 	recipe.Part(element, ui.RootPart)
 	element.AddAttribute("value", strconv.FormatFloat(value, 'f', -1, 64))
-	return &RootComponent{element: element, value: value, locale: English}
+	return &RootComponent{element: element, value: value}
 }
 
-// Locale formats the number for locale. English is the default.
+// Locale formats the number for locale. Without one, the number is
+// written for the language of the page it is rendered in.
 func (number *RootComponent) Locale(locale Locale) *RootComponent {
 	number.locale = locale
 	return number
@@ -118,7 +120,7 @@ func (number *RootComponent) String() string {
 // Element returns the number's element, its text formatted.
 func (number *RootComponent) Element() *element.HtmlElement {
 	number.element.GetNode().FirstChild.Data = number.String()
-	number.refresh.attach(number.element, number.locale, number.options)
+	number.followLanguage()
 	return number.element
 }
 

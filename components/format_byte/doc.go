@@ -11,8 +11,11 @@
 //	FormatByte(1_450_000).UnitBit()               // 1.45 Mb
 //	FormatByte(1_450_000).UnitDisplayLong()       // 1.45 megabytes
 //
-// Numbers follow the locale with the server's FormatNumber; Refresh and
-// ReaderLocale format the size again in the browser with Intl.
+// Numbers follow the locale with the server's FormatNumber. Without a
+// Locale, the size is written for the language of the page it is rendered
+// in, and on a page in a language the server does not know, the browser
+// writes it again in that language with Intl once Alpine starts; Refresh
+// and ReaderLocale format the size again in the browser with Intl.
 package formatbyte
 
 //gomix:alias FormatByte

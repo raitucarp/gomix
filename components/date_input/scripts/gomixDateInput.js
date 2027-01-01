@@ -27,7 +27,7 @@ function gomixDateInput(options) {
     segment: {
       "x-text"() { return this.display(this.$el.dataset.segment); },
       ":aria-valuenow"() { return this.segments[this.$el.dataset.segment] ? String(Number(this.segments[this.$el.dataset.segment])) : null; },
-      ":aria-valuetext"() { return this.segments[this.$el.dataset.segment] ? String(Number(this.segments[this.$el.dataset.segment])) : "Empty"; },
+      ":aria-valuetext"() { return this.segments[this.$el.dataset.segment] ? String(Number(this.segments[this.$el.dataset.segment])) : this.$gomixSay("empty"); },
       ":aria-valuemax"() { return String(this.limits(this.$el.dataset.segment)[1]); },
       ":data-placeholder-shown"() { return this.segments[this.$el.dataset.segment] ? null : ""; },
       "@keydown"(event) { this.onKeydown(event, this.$el.dataset.segment); },
