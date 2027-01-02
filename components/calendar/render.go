@@ -27,7 +27,7 @@ func (calendar *RootComponent) update() {
 		date := start.AddDate(0, 0, index)
 		state := calendar.dayState(date)
 		removeChildren(button)
-		button.Children(element.Text(decimal(date.Day())))
+		button.Children(element.Text(locale.decimal(date.Day())))
 		button.AddAttribute("data-date", iso(date))
 		button.AriaLabel(locale.label(date))
 		button.TabIndex(-1)
@@ -87,6 +87,7 @@ func (calendar *RootComponent) update() {
 	calendar.options.Weekdays = locale.Weekdays
 	calendar.options.MonthPattern = locale.monthPattern()
 	calendar.options.DayPattern = locale.dayPattern()
+	calendar.options.Digits = locale.digits()
 	calendar.options.Value = calendar.engineValue()
 	calendar.grid.RemoveAttribute("aria-multiselectable")
 	if calendar.options.Range {

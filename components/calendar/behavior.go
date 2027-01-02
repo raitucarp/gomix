@@ -34,6 +34,7 @@ type engineOptions struct {
 	Weekdays         [7]string      `json:"weekdays"`
 	MonthPattern     string         `json:"monthPattern"`
 	DayPattern       string         `json:"dayPattern"`
+	Digits           string         `json:"digits"`
 	Min              string         `json:"min,omitempty"`
 	Max              string         `json:"max,omitempty"`
 	DisabledDates    []string       `json:"disabledDates,omitempty"`

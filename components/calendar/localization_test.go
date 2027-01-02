@@ -10,7 +10,7 @@ import (
 )
 
 // A calendar without a locale speaks the page's language: its month and
-// weekday names, its patterns and its first day of the week.
+// weekday names, its patterns, its first day of the week and its digits.
 func TestCalendarFollowsThePageLanguage(t *testing.T) {
 	for _, test := range []struct {
 		language i18n.Language
@@ -22,6 +22,10 @@ func TestCalendarFollowsThePageLanguage(t *testing.T) {
 		{i18n.Japanese, "2026-03-01", []string{">2026年3月</div>", `abbr="日曜日">日</th>`, `aria-label="2026年3月5日木曜日"`}},
 		{i18n.Russian, "2026-02-23", []string{">март 2026 г.</div>", `aria-label="четверг, 5 марта 2026 г."`}},
 		{i18n.Arabic, "2026-02-28", []string{">مارس 2026</div>", `abbr="السبت"`}},
+		{i18n.Bengali, "2026-03-01", []string{">মার্চ ২০২৬</div>", `aria-label="বৃহস্পতিবার, ৫ মার্চ, ২০২৬"`, ">৫</button>", "&#34;digits&#34;:&#34;০১২৩৪৫৬৭৮৯&#34;"}},
+		{i18n.Persian, "2026-02-28", []string{">مارس ۲۰۲۶</div>", ">۵</button>"}},
+		{i18n.Marathi, "2026-03-01", []string{">मार्च २०२६</div>", ">५</button>"}},
+		{i18n.Hindi, "2026-03-01", []string{">5</button>"}},
 	} {
 		html := march().DefaultValue(date(time.March, 5)).Element().RenderIn(test.language)
 		if shown := shownDates(html); shown[0] != test.first {
