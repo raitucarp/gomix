@@ -3,6 +3,7 @@ package icons
 import (
 	"embed"
 	"path"
+	"sync"
 
 	"github.com/raitucarp/gomix/element"
 )
@@ -22,7 +23,15 @@ func readSvgIcon(fs embed.FS, svgPaths ...string) (string, error) {
 	return string(f), err
 }
 
+// CreateSvgElementByFs returns the svg element of the icon file at paths
+// in fs, as a copy of its own to change. Each icon is read, parsed and
+// recoloured once: a page may draw the same icon many times, and every
+// page of a site draws the icons of its navigation.
 func CreateSvgElementByFs(fs embed.FS, paths ...string) *element.HtmlElement {
+	file := iconFile{files: fs, path: path.Join(paths...)}
+	if prepared, found := preparedIcons.Load(file); found {
+		return prepared.(*element.HtmlElement).Clone()
+	}
 	f, err := readSvgIcon(fs, paths...)
 	if err != nil {
 		panic(err)
@@ -31,5 +40,16 @@ func CreateSvgElementByFs(fs embed.FS, paths ...string) *element.HtmlElement {
 	icon := svgEl.Element()
 	inlineStylesheet(icon.GetNode())
 	drawInCurrentColor(icon)
-	return icon
+	preparedIcons.Store(file, icon)
+	return icon.Clone()
 }
+
+// iconFile names an icon file: the files it is in and its path there.
+type iconFile struct {
+	files embed.FS
+	path  string
+}
+
+// preparedIcons are the icons read so far, as CreateSvgElementByFs makes
+// them, by file; each caller gets a copy.
+var preparedIcons sync.Map
