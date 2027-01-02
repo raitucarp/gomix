@@ -66,6 +66,12 @@ func streamHandler[Address, Message any](app *Application, route *Route[Address]
 			addressProblem(err).write(writer)
 			return
 		}
+		leave, entered := app.lifecycle.enter()
+		if !entered {
+			NewProblem(StatusServiceUnavailable, "The server is stopping.").write(writer)
+			return
+		}
+		defer leave()
 		controller := http.NewResponseController(writer)
 		// The server's timeouts are for requests that end; a stream lasts
 		// as long as the browser stays.
@@ -94,6 +100,10 @@ func streamHandler[Address, Message any](app *Application, route *Route[Address]
 			rendering:  app.connectionRendering(request),
 			sent:       sentStyles{},
 		}
+		// A server that stops ends the stream, which the browser opens
+		// again, on another server or on this one restarted.
+		stop := context.AfterFunc(app.lifecycle.closing, stream.cancel)
+		defer stop()
 		stream.running.Add(1)
 		go stream.sendPublished()
 		if settings.heartbeatEvery > 0 {

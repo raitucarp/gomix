@@ -62,6 +62,9 @@ func (app *Application) handler() http.Handler {
 			app.skipCSRFCheck(operation.path)
 		}
 	}
+	for _, route := range app.routes {
+		server.Handle(route.method, route.path, route.handler)
+	}
 	languages := app.siteLanguages()
 	for _, live := range app.liveRoutes {
 		for _, language := range languages {

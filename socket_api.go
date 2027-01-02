@@ -73,6 +73,12 @@ func socketHandler[Address, In, Out any](app *Application, route *Route[Address]
 			addressProblem(err).write(writer)
 			return
 		}
+		leave, entered := app.lifecycle.enter()
+		if !entered {
+			NewProblem(StatusServiceUnavailable, "The server is stopping.").write(writer)
+			return
+		}
+		defer leave()
 		connection, err := websocket.Accept(writer, request, &websocket.AcceptOptions{OriginPatterns: settings.origins})
 		if err != nil {
 			return // Accept has answered the request.
@@ -91,6 +97,12 @@ func socketHandler[Address, In, Out any](app *Application, route *Route[Address]
 			outbox:     make(chan *publishedMessage[Out], socketOutbox),
 			rendering:  app.connectionRendering(request),
 		}
+		// A server that stops closes the socket as restarting, which
+		// htmx answers by connecting again.
+		stop := context.AfterFunc(app.lifecycle.closing, func() {
+			socket.Close(CloseServiceRestart, "The server is restarting.")
+		})
+		defer stop()
 		go socket.read()
 		go socket.write()
 		if settings.pingEvery > 0 {
