@@ -15,7 +15,7 @@ func signUpPage(page *Page) IsComponent {
 			_, err := directory.Register(draft.Handle, draft.Name, draft.password)
 			if err == nil {
 				sessions.Start(page.Response(), draft.Handle)
-				return seeOther(page, homePath)
+				return page.Redirect(homePath)
 			}
 			if errors.Is(err, errHandleTaken) {
 				draft.HandleProblem = "Someone has that handle already."
@@ -34,7 +34,7 @@ func signInPage(page *Page) IsComponent {
 		draft.Handle = page.Request().FormValue(handleField)
 		if account, ok := directory.SignIn(draft.Handle, page.Request().FormValue(passwordField)); ok {
 			sessions.Start(page.Response(), account.Handle)
-			return seeOther(page, homePath)
+			return page.Redirect(homePath)
 		}
 		draft.Problem = "That handle and password do not match."
 		page.Response().WriteHeader(http.StatusUnauthorized)
@@ -47,7 +47,7 @@ func signInPage(page *Page) IsComponent {
 func signOutPage(page *Page) IsComponent {
 	if page.Request().Method == http.MethodPost {
 		sessions.End(page.Response(), page.Request())
-		return seeOther(page, homePath)
+		return page.Redirect(homePath)
 	}
 	return Form(Button(Text("Sign out")).TypeSubmit()).Action(signOutPath).MethodPost()
 }
