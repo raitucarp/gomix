@@ -75,6 +75,14 @@ func TestUtilityValues(t *testing.T) {
 		{"EndFull()", EndFull(), []string{"inset-inline-end:100%}"}},
 		{"AutoColsFr()", AutoColsFr(), []string{"grid-auto-columns:minmax(0, 1fr)"}},
 		{"AutoRowsFr()", AutoRowsFr(), []string{"grid-auto-rows:minmax(0, 1fr)"}},
+
+		{"InsetBlockStart(4)", InsetBlockStart(4), []string{"inset-block-start:calc(var(--spacing) * 4)"}},
+		{"NegInsetBlockEndFraction(0.5)", NegInsetBlockEndFraction(0.5), []string{"inset-block-end:calc(0.5 * -100%)"}},
+		{"InsetBlockEndFull()", InsetBlockEndFull(), []string{"inset-block-end:100%}"}},
+		{"PaddingBlockStart(2)", PaddingBlockStart(2), []string{"padding-block-start:calc(var(--spacing) * 2)"}},
+		{"PaddingBlockEndPx()", PaddingBlockEndPx(), []string{"padding-block-end:1px"}},
+		{"MarginBlockStartAuto()", MarginBlockStartAuto(), []string{"margin-block-start:auto"}},
+		{"NegMarginBlockEnd(3)", NegMarginBlockEnd(3), []string{"margin-block-end:calc(var(--spacing) * -3)"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
