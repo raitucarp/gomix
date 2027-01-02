@@ -38,7 +38,7 @@ func TestTracksAndGapsAreUtilityStyles(t *testing.T) {
 			t.Errorf("style %q lacks %q", style, want)
 		}
 	}
-	if style := Root().TemplateColumns(value.Literal("200px 1fr")).Element().GetData("style-default"); style != "grid-template-columns:200px 1fr" {
+	if style := Root().TemplateColumns(value.Px(200), value.FreeSpace(1)).Element().GetData("style-default"); style != "grid-template-columns:200px 1fr" {
 		t.Errorf("template columns: %q", style)
 	}
 }
