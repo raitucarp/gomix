@@ -18,8 +18,8 @@ var closedPopover = styles.Is(styles.SelectorParam("[popover]:not(:popover-open)
 // circle of the colour with a light edge.
 var thumbLook = []styles.ApplyProp{
 	styles.Absolute(), styles.W(4), styles.H(4), styles.MtBy(value.Px(-8.0)), styles.MsBy(value.Px(-8.0)), circle,
-	styles.BgCurrent(), styles.Shadow(thumbEdge), styles.OutlineNone(), styles.CursorPointer(),
-	styles.FocusVisible(styles.Shadow(focusRing)),
+	styles.BgCurrent(), thumbEdge, thumbEdgeColor, styles.OutlineNone(), styles.CursorPointer(),
+	styles.FocusVisible(focusRing, focusRingColor),
 }
 
 // swatchLook is a colour chip: the element's text colour, painted by a
@@ -27,7 +27,7 @@ var thumbLook = []styles.ApplyProp{
 var swatchLook = []styles.ApplyProp{
 	styles.Relative(), styles.InlineBlock(), styles.FlexNone(), styles.OverflowHidden(), styles.RoundedSm(), styles.W(5), styles.H(5),
 	styles.Bg(checkerboard), styles.BgSize(checkerboardTile),
-	styles.After(styles.Content(value.Literal(`""`)), styles.Absolute(), styles.Inset(0), styles.BgCurrent(), styles.Shadow(hairline), styles.RoundedSm()),
+	styles.After(styles.Content(value.Literal(`""`)), styles.Absolute(), styles.Inset(0), styles.BgCurrent(), hairline, hairlineColor, styles.RoundedSm()),
 }
 
 // buttonLook is the look of the small square buttons.
@@ -36,7 +36,7 @@ var buttonLook = []styles.ApplyProp{
 	styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedMd(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk),
 	styles.CursorPointer(), styles.TransitionColors(),
 	styles.Hover(styles.BgColor(ui.TokenSurfaceTint)),
-	styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+	styles.FocusVisible(styles.OutlineNone(), focusRing, focusRingColor),
 	styles.Disabled(styles.CursorNotAllowed(), styles.Opacity(value.Number(0.5))),
 }
 
@@ -44,7 +44,7 @@ var buttonLook = []styles.ApplyProp{
 var fieldLook = []styles.ApplyProp{
 	styles.H(8), styles.MinW(0), styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedSm(), styles.BgColor(ui.TokenSurface),
 	styles.TextColor(ui.TokenInk), styles.TextXs(), styles.OutlineNone(),
-	styles.Focus(styles.BorderColor(ui.TokenPaletteHalo), styles.Shadow(focusRing)),
+	styles.Focus(styles.BorderColor(ui.TokenPaletteHalo), focusRing, focusRingColor),
 }
 
 // recipe is the colour picker's default look.
@@ -70,7 +70,7 @@ var recipe = ui.NewRecipe("color-picker",
 			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.RoundedLg(), styles.BgColor(ui.TokenSurface), styles.TextColor(ui.TokenInk), styles.ShadowLg(),
 			hiddenWhileHidden, closedPopover,
 		),
-		ui.PartStyle(partArea, styles.Relative(), styles.H(40), styles.RoundedMd(), styles.CursorCrosshair(), styles.TouchNone(), styles.Shadow(hairline)),
+		ui.PartStyle(partArea, styles.Relative(), styles.H(40), styles.RoundedMd(), styles.CursorCrosshair(), styles.TouchNone(), hairline, hairlineColor),
 		ui.PartStyle(partAreaThumb, thumbLook...),
 		ui.PartStyle(partControls, styles.Flex(), styles.ItemsCenter(), styles.Gap(2)),
 		ui.PartStyle(partEyeDropper, append(buttonLook, styles.W(8), styles.H(8), hiddenWhileHidden)...),
@@ -80,7 +80,7 @@ var recipe = ui.NewRecipe("color-picker",
 			styles.Is(styles.SelectorParam("[data-channel=alpha]"), styles.Bg(checkerboard), styles.BgSize(checkerboardTile)),
 			hiddenWhileHidden,
 		),
-		ui.PartStyle(partChannelTrack, styles.Absolute(), styles.Inset(0), roundedPill, styles.Shadow(hairline)),
+		ui.PartStyle(partChannelTrack, styles.Absolute(), styles.Inset(0), roundedPill, hairline, hairlineColor),
 		ui.PartStyle(partChannelThumb, append(thumbLook, styles.TopBy(value.Percent(50)))...),
 		ui.PartStyle(partChannels, styles.Flex(), styles.ItemsStart(), styles.Gap(2)),
 		ui.PartStyle(partFormatSelect, append(fieldLook, styles.FlexNone(), styles.Px(1), styles.CursorPointer())...),
@@ -91,8 +91,8 @@ var recipe = ui.NewRecipe("color-picker",
 		ui.PartStyle(partSwatchGroup, styles.Flex(), styles.FlexWrap(), styles.Gap(2)),
 		ui.PartStyle(partSwatchTrigger,
 			styles.Flex(), styles.P(0), styles.Border(value.Number(0)), styles.BgTransparent(), styles.RoundedSm(), styles.CursorPointer(),
-			styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
-			styles.Is(styles.SelectorParam("[aria-pressed=true]"), styles.Shadow(focusRing)),
+			styles.FocusVisible(styles.OutlineNone(), focusRing, focusRingColor),
+			styles.Is(styles.SelectorParam("[aria-pressed=true]"), focusRing, focusRingColor),
 		),
 		ui.PartStyle(partSwatch, append(swatchLook, styles.W(6), styles.H(6))...),
 	),

@@ -17,7 +17,7 @@ var recipe = ui.NewRecipe("color-swatch",
 			styles.Bg(checkerboard), styles.BgSize(checkerboardTile),
 			styles.After(
 				styles.Content(value.Literal(`""`)), styles.Absolute(), styles.Inset(0), styles.BgCurrent(),
-				styles.Shadow(hairline),
+				hairline, hairlineColor,
 			),
 		),
 	),
