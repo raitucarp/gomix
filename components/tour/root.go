@@ -22,7 +22,7 @@ type RootComponent struct {
 func Root(steps ...*StepComponent) *RootComponent {
 	spotlight := element.Div().Element()
 	recipe.Part(spotlight, partSpotlight)
-	spotlight.AddAttribute("popover", "manual")
+	spotlight.PopoverManual()
 	spotlight.AriaHidden(true)
 
 	element := element.Div(spotlight).Element()

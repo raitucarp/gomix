@@ -28,7 +28,7 @@ type StepComponent struct {
 func Step(target string, children ...components.IsComponent) *StepComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partContent)
-	theElement.AddAttribute("popover", "manual")
+	theElement.PopoverManual()
 	theElement.RoleDialog()
 	theElement.AddAttribute("tabindex", "-1")
 	contentBinding.Bind(theElement)

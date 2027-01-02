@@ -64,7 +64,7 @@ func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElemen
 	cell.AddAttribute("pattern", patterns[pin.kind])
 	cell.AddAttribute("autocomplete", "off")
 	if pin.kind == Numeric {
-		cell.AddAttribute("inputmode", "numeric")
+		cell.InputModeNumeric()
 	}
 	if index == 0 && pin.oneTimeCode {
 		cell.AddAttribute("autocomplete", "one-time-code")

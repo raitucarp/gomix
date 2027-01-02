@@ -78,7 +78,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	triggerBinding.Bind(trigger)
 	combobox.control.Children(combobox.input, clear, trigger)
 
-	combobox.content.AddAttribute("popover", "manual")
+	combobox.content.PopoverManual()
 	contentBinding.Bind(combobox.content)
 	combobox.list.Id(id.Part("list"))
 	combobox.list.RoleListBox()

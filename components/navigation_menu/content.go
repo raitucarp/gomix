@@ -17,7 +17,7 @@ type ContentComponent struct {
 func Content(children ...components.IsComponent) *ContentComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partContent)
-	theElement.AddAttribute("popover", "auto")
+	theElement.Popover()
 	theElement.AddAttribute("data-state", "closed")
 	contentBinding.Bind(theElement)
 

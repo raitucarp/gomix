@@ -67,7 +67,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 
 	field.content.Id(field.identifier.Part("content"))
 	field.content.RoleListBox()
-	field.content.AddAttribute("popover", "manual")
+	field.content.PopoverManual()
 	field.content.TabIndex(-1)
 	contentBinding.Bind(field.content)
 

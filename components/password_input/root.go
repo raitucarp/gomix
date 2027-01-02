@@ -27,7 +27,7 @@ func Root() *RootComponent {
 	password.input = element.Input().TypePassword().Element()
 	recipe.Part(password.input, partInput)
 	password.input.AddAttribute("autocomplete", string(CurrentPassword))
-	password.input.AddAttribute("spellcheck", "false")
+	password.input.NoSpellcheck()
 	inputBinding.Bind(password.input)
 
 	password.toggle = toggle()

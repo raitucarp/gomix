@@ -129,7 +129,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segment.AriaLabelTranslation(segmentLabels[name])
 		segment.AriaValueMinimum(1)
 		segment.AriaValueMaximum(float64(segmentMaximums[name]))
-		segment.AddAttribute("inputmode", "numeric")
+		segment.InputModeNumeric()
 		if values[name] != "" {
 			if number, err := strconv.ParseFloat(values[name], 64); err == nil {
 				segment.AriaValueNow(number)

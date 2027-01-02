@@ -105,7 +105,7 @@ func (picker *RootComponent) update() {
 	content := element.Div().Element()
 	recipe.Part(content, partContent)
 	content.Id(element.ElementIdentifier(id + "-content"))
-	content.AddAttribute("popover", "auto")
+	content.Popover()
 	content.RoleDialog()
 	content.AriaLabelTranslation(picker.chooseLabel())
 	contentBinding.Bind(content)

@@ -24,7 +24,7 @@ func TestSinglePickerComposesInputAndCalendar(t *testing.T) {
 		`role="group" aria-labelledby="gomix-date-picker-departure-label"`,
 		`data-scope="date-input"`, `aria-label="Departure, date"`, `data-range-part="date"`,
 		`popovertarget="gomix-date-picker-departure-content" aria-haspopup="dialog" aria-label="Choose a date"`,
-		`id="gomix-date-picker-departure-content" popover="auto" role="dialog"`,
+		`id="gomix-date-picker-departure-content" popover="" role="dialog"`,
 		`data-scope="calendar"`, `>March 2026</div>`, `data-date="2026-03-05"`,
 		`<input type="hidden" name="departure" value="2026-03-05"`, `x-bind="hiddenInput"`, `x-bind="content"`, `x-bind="root"`,
 		`gomixDatePicker({&#34;value&#34;:&#34;2026-03-05&#34;})`,

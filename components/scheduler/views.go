@@ -58,7 +58,7 @@ func (scheduler *RootComponent) monthView(locale calendar.Locale) *element.HtmlE
 	header := element.Tr().Element()
 	for _, day := range days(first, 7) {
 		shown := element.Span(element.Text(locale.ShortWeekdays[day.Weekday()])).Element()
-		shown.AddAttribute("aria-hidden", "true")
+		shown.AriaHidden(true)
 		read := element.Span(element.Text(locale.Weekdays[day.Weekday()])).Element()
 		recipe.Part(read, partHiddenLabel)
 		heading := element.Th(shown, read).Scope(element.ScopeCol).Element()

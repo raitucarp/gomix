@@ -87,7 +87,7 @@ func (picker *RootComponent) render() {
 		return
 	}
 	trigger := picker.trigger(id)
-	content.AddAttribute("popover", "auto")
+	content.Popover()
 	picker.element.Children(trigger, content)
 	behavior.Anchor(trigger, content, element.ElementIdentifier(id+"-trigger"), picker.placement)
 }

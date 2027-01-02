@@ -108,7 +108,7 @@ func (menu *RootComponent) Viewport() *RootComponent {
 	}
 	viewport := element.Div().Element()
 	recipe.Part(viewport, partViewport)
-	viewport.AddAttribute("popover", "auto")
+	viewport.Popover()
 	viewportBinding.Bind(viewport)
 	for _, item := range menu.items {
 		if item.content == nil {

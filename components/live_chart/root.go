@@ -24,7 +24,7 @@ type RootComponent struct {
 func Root(chart components.IsComponent) *RootComponent {
 	pause := button.Root(element.Translation(messages.Messages.PauseLiveUpdates())).Type(button.TypeButton).VariantOutline().SizeXs().Element()
 	recipe.Part(pause, partPause)
-	pause.AddAttribute("aria-pressed", "false")
+	pause.AriaPressed(false)
 	pause.Hidden()
 	toolbar := element.Div(pause).Element()
 	recipe.Part(toolbar, partToolbar)

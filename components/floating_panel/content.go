@@ -19,7 +19,7 @@ func Content(children ...components.IsComponent) *ContentComponent {
 	appendChildren(panel, children)
 	tag := element.Div(panel).Element()
 	recipe.Part(tag, partPositioner)
-	tag.AddAttribute("popover", "manual")
+	tag.PopoverManual()
 	tag.RoleDialog()
 	return &ContentComponent{element: tag, panel: panel}
 }

@@ -11,7 +11,7 @@ import (
 // day view of day when the scheduler has an address for it.
 func (scheduler *RootComponent) dayLabel(day time.Time, visible, full, part string) *element.HtmlElement {
 	shown := element.Span(element.Text(visible)).Element()
-	shown.AddAttribute("aria-hidden", "true")
+	shown.AriaHidden(true)
 	read := element.Span(element.Text(full)).Element()
 	recipe.Part(read, partHiddenLabel)
 
@@ -23,7 +23,7 @@ func (scheduler *RootComponent) dayLabel(day time.Time, visible, full, part stri
 	}
 	recipe.Part(label, part)
 	if day.Equal(scheduler.today) {
-		label.AddAttribute("aria-current", "date")
+		label.AriaCurrentDate()
 	}
 	return label
 }

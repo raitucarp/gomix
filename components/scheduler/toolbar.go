@@ -39,7 +39,7 @@ func (scheduler *RootComponent) toolbar(locale calendar.Locale) *element.HtmlEle
 	}
 
 	switcher := element.Div().Element()
-	switcher.AddAttribute("role", "group")
+	switcher.RoleGroup()
 	switcher.AttributeTranslation("aria-label", messages.Messages.CalendarView())
 	recipe.Part(switcher, partViews)
 	for _, view := range views {
@@ -48,7 +48,7 @@ func (scheduler *RootComponent) toolbar(locale calendar.Locale) *element.HtmlEle
 			continue
 		}
 		if view == scheduler.view {
-			anchor.AddAttribute("aria-current", "page")
+			anchor.AriaCurrentPage()
 		}
 		switcher.Children(anchor)
 	}

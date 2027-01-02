@@ -45,7 +45,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	palette.input.Id(element.ElementIdentifier(id + "-input"))
 	palette.input.RoleCombobox()
 	palette.input.AddAttribute("autocomplete", "off")
-	palette.input.AddAttribute("spellcheck", "false")
+	palette.input.NoSpellcheck()
 	palette.input.AriaAutoCompleteList()
 	palette.input.AriaExpanded(true)
 	palette.input.AriaControls(element.ElementIdentifier(id + "-list"))

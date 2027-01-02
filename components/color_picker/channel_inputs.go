@@ -67,12 +67,12 @@ func (field channelField) render() *element.HtmlElement {
 	if field.maximum == "" {
 		input.AddAttribute("type", "text")
 		input.AddAttribute("maxlength", "9")
-		input.AddAttribute("spellcheck", "false")
+		input.NoSpellcheck()
 	} else {
 		input.AddAttribute("type", "number")
 		input.AddAttribute("min", "0")
 		input.AddAttribute("max", field.maximum)
-		input.AddAttribute("inputmode", "numeric")
+		input.InputModeNumeric()
 	}
 	channelInputBinding.Bind(input)
 
