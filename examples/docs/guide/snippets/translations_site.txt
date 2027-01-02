@@ -4,6 +4,6 @@ App(
 		SiteLanguages(LanguageEnglish, LanguageIndonesian, LanguageArabic),
 		Sitemap(),
 		PageAt("/", PageComponent(home)),
-		PageAt("/rye/", PageComponent(rye)),
+		PageAt("/rye/", PageTitleTranslation(Messages.Rye()), PageComponent(rye)),
 	),
 )

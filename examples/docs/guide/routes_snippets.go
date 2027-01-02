@@ -11,6 +11,8 @@ var (
 	routesQuerySnippet string
 	//go:embed snippets/routes_read.txt
 	routesReadSnippet string
+	//go:embed snippets/routes_redirect.txt
+	routesRedirectSnippet string
 	//go:embed snippets/routes_generate.txt
 	routesGenerateSnippet string
 	//go:embed snippets/routes_fragments.txt
