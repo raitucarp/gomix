@@ -83,6 +83,9 @@ func TestUtilityValues(t *testing.T) {
 		{"PaddingBlockEndPx()", PaddingBlockEndPx(), []string{"padding-block-end:1px"}},
 		{"MarginBlockStartAuto()", MarginBlockStartAuto(), []string{"margin-block-start:auto"}},
 		{"NegMarginBlockEnd(3)", NegMarginBlockEnd(3), []string{"margin-block-end:calc(var(--spacing) * -3)"}},
+
+		{"ScrollMarginBlockStart(4)", ScrollMarginBlockStart(4), []string{"scroll-margin-block-start:calc(var(--spacing) * 4)"}},
+		{"ScrollPaddingBlockEndBy(Rem(2))", ScrollPaddingBlockEndBy(value.Rem(2)), []string{"scroll-padding-block-end:2rem"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
