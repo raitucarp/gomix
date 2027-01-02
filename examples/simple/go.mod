@@ -15,7 +15,7 @@ require (
 	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
 	github.com/klauspost/compress v1.21.0 // indirect
-	github.com/raitucarp/gomix/icons v0.1.2 // indirect
+	github.com/raitucarp/gomix/icons v0.1.3 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect

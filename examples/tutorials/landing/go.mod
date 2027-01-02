@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/raitucarp/gomix v0.1.0
-	github.com/raitucarp/gomix/icons v0.1.2
+	github.com/raitucarp/gomix/icons v0.1.3
 	github.com/raitucarp/gomix/icons/lucide v0.1.1
 )
 
