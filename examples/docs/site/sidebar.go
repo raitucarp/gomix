@@ -1,9 +1,38 @@
 package site
 
+import (
+	"sync"
+
+	"golang.org/x/net/html"
+)
+
 // sidebar lists the pages of the current section, gathered under their
 // groups: beside the page on wide screens, and in the site's menu on small
-// ones.
+// ones. A sidebar is built once for each section and open group, and every
+// page of the group takes a copy with its own page marked.
 func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
+	key := sidebarKey{section: current.Section.Path, group: current.Group}
+	built, found := builtSidebars.Load(key)
+	if !found {
+		built, _ = builtSidebars.LoadOrStore(key, sectionSidebar(pages, current))
+	}
+	aside := built.(*HtmlElement).Clone()
+	markCurrentPage(aside.GetNode(), string(current.Path()))
+	return aside
+}
+
+// sidebarKey names a built sidebar: its section and the group it opens.
+type sidebarKey struct {
+	section LocationPath
+	group   *PageGroup
+}
+
+// builtSidebars are the sidebars built so far, by key.
+var builtSidebars sync.Map
+
+// sectionSidebar is the sidebar of current's section, with current's
+// group open and current marked.
+func sectionSidebar(pages []DocumentationPage, current DocumentationPage) *HtmlElement {
 	return Aside(
 		Div(
 			P(
@@ -13,6 +42,22 @@ func sidebar(pages []DocumentationPage, current DocumentationPage) IsComponent {
 			sectionPages(pages, current.Section, current.Path()),
 		).Element().Style(sidebarScrollStyle...),
 	).Element().AriaLabelTranslation(current.Section.Title).Style(sidebarStyle...)
+}
+
+// markCurrentPage marks the links to currentPath under root as the current
+// page, and only those. pageLinks marks a link last of all its attributes,
+// so moving the mark leaves every link as pageLinks would have made it.
+func markCurrentPage(root *html.Node, currentPath string) {
+	for node := range root.Descendants() {
+		if node.Type != html.ElementNode || node.Data != "a" {
+			continue
+		}
+		link := CreateElementByNode(node)
+		link.RemoveAttribute("aria-current")
+		if link.GetAttribute("href") == currentPath {
+			link.AriaCurrentPage()
+		}
+	}
 }
 
 // sectionPages lists a section's pages, those without a group first and
