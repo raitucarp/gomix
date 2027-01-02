@@ -15,9 +15,10 @@ import (
 // using is found while the code still fails to build for want of its alias.
 //
 // Only names no block of the code declares count; see freeNames. The aliased
-// lookup finds the types the alias file can name, so a keyed literal of an
-// aliased struct type is known to hold field names; nil knows no types.
-func usedNames(dir, output, packageName string, aliased typeLookup) (map[string]bool, error) {
+// lookup finds the types the alias file can name, and imported the types of
+// the packages the files import, so a keyed literal of an aliased or an
+// imported struct type is known to hold field names; nil knows no types.
+func usedNames(dir, output, packageName string, aliased typeLookup, imported *importedTypes) (map[string]bool, error) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil, err
@@ -38,7 +39,11 @@ func usedNames(dir, output, packageName string, aliased typeLookup) (map[string]
 		}
 		files = append(files, file)
 	}
-	walker := &freeNames{used: map[string]bool{}, packageTypes: packageTypes(files), aliased: aliased}
+	var names map[string]string
+	if imported != nil {
+		names = imported.names
+	}
+	walker := &freeNames{used: map[string]bool{}, packageTypes: packageTypes(files, names), aliased: aliased, imported: imported, names: names}
 	for _, file := range files {
 		walker.file(file)
 	}
@@ -46,10 +51,12 @@ func usedNames(dir, output, packageName string, aliased typeLookup) (map[string]
 }
 
 // packageTypes returns the type expression of each type declared at the
-// package level of the files.
-func packageTypes(files []*ast.File) map[string]ast.Expr {
-	types := map[string]ast.Expr{}
+// package level of the files, with the imports of the file declaring it.
+// names holds the name of each package by import path.
+func packageTypes(files []*ast.File, names map[string]string) map[string]importedType {
+	types := map[string]importedType{}
 	for _, file := range files {
+		imports := fileImports(file, names)
 		for _, declaration := range file.Decls {
 			general, isGeneral := declaration.(*ast.GenDecl)
 			if !isGeneral || general.Tok != token.TYPE {
@@ -57,7 +64,7 @@ func packageTypes(files []*ast.File) map[string]ast.Expr {
 			}
 			for _, specification := range general.Specs {
 				if typeSpecification, isType := specification.(*ast.TypeSpec); isType {
-					types[typeSpecification.Name.Name] = typeSpecification.Type
+					types[typeSpecification.Name.Name] = importedType{expression: typeSpecification.Type, imports: imports}
 				}
 			}
 		}

@@ -32,7 +32,7 @@ func (card *Card) Padding(Gap Spacing) *Card {
 	write("outside_test.go", "package app_test\n\nvar _ = Em(3)\n")
 	write("alias.go", "package app\n\nvar Old = 1\n")
 
-	used, err := usedNames(directory, "alias.go", "app", nil)
+	used, err := usedNames(directory, "alias.go", "app", nil, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
