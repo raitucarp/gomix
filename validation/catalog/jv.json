@@ -1,0 +1,15 @@
+{
+  "Required": "Kolom iki kudu diisi.",
+  "Invalid": "Lebokna nilai sing bener.",
+  "MinimumLength": "Dawa minimal: {minimum:number}.",
+  "MaximumLength": "Dawa maksimal: {maximum:number}.",
+  "MinimumCount": "Cacah item minimal: {minimum:number}.",
+  "MaximumCount": "Cacah item maksimal: {maximum:number}.",
+  "Minimum": "Nilai minimal: {minimum}.",
+  "Maximum": "Nilai maksimal: {maximum}.",
+  "Email": "Lebokna alamat email sing bener.",
+  "WebAddress": "Lebokna alamat web sing bener.",
+  "OneOf": "Pilih salah siji saka pilihan sing ana.",
+  "Pattern": "Cocokna karo format sing dijaluk.",
+  "SameAs": "Nilaine ora cocog."
+}

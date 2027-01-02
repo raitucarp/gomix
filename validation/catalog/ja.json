@@ -1,0 +1,15 @@
+{
+  "Required": "この項目は必須です。",
+  "Invalid": "有効な値を入力してください。",
+  "MinimumLength": "最小の長さ：{minimum:number}。",
+  "MaximumLength": "最大の長さ：{maximum:number}。",
+  "MinimumCount": "最小項目数：{minimum:number}。",
+  "MaximumCount": "最大項目数：{maximum:number}。",
+  "Minimum": "最小値：{minimum}。",
+  "Maximum": "最大値：{maximum}。",
+  "Email": "有効なメールアドレスを入力してください。",
+  "WebAddress": "有効なウェブアドレスを入力してください。",
+  "OneOf": "表示された選択肢から選んでください。",
+  "Pattern": "指定された形式に合わせてください。",
+  "SameAs": "値が一致しません。"
+}

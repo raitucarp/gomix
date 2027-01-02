@@ -51,3 +51,30 @@ func GapYBy(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// GapPx sets a one-pixel gap between rows and columns.
+func GapPx() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(gapProp): "1px",
+		}
+	}
+}
+
+// GapXPx sets a one-pixel gap between columns.
+func GapXPx() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(gapXProp): "1px",
+		}
+	}
+}
+
+// GapYPx sets a one-pixel gap between rows.
+func GapYPx() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(gapYProp): "1px",
+		}
+	}
+}

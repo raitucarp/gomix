@@ -45,7 +45,7 @@ function gomixCommand(options) {
       ":data-filtering"() { return this.text ? "" : null; },
       "@gomix-command-reset"() { this.reset(); },
       // Commands htmx loads later are filtered by what is already typed.
-      "@htmx:after-settle"() {
+      "@htmx:after:settle"() {
         this.filter(this.text);
         this.first();
       },

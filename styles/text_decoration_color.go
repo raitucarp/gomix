@@ -936,3 +936,19 @@ func DecorColorBy(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Decor with the Tailwind CSS palettes, steps 50 to 950.
+func DecorEmerald(scale int) ApplyProp {
+	return paletteStep(string(textDecorColorProp), "emerald", scale)
+}
+func DecorFuchsia(scale int) ApplyProp {
+	return paletteStep(string(textDecorColorProp), "fuchsia", scale)
+}
+func DecorRose(scale int) ApplyProp { return paletteStep(string(textDecorColorProp), "rose", scale) }
+func DecorZinc(scale int) ApplyProp { return paletteStep(string(textDecorColorProp), "zinc", scale) }
+func DecorNeutral(scale int) ApplyProp {
+	return paletteStep(string(textDecorColorProp), "neutral", scale)
+}
+func DecorStone(scale int) ApplyProp { return paletteStep(string(textDecorColorProp), "stone", scale) }
+func DecorMist(scale int) ApplyProp  { return paletteStep(string(textDecorColorProp), "mist", scale) }
+func DecorTaupe(scale int) ApplyProp { return paletteStep(string(textDecorColorProp), "taupe", scale) }

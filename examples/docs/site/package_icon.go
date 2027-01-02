@@ -23,33 +23,40 @@ var addonIcons = map[string]func() IsComponent{
 	"state":            func() IsComponent { return LuToggleRight() },
 	"socialcard":       func() IsComponent { return LuImage() },
 	"analytics":        func() IsComponent { return LuChartPie() },
+	"geomap":           func() IsComponent { return LuMap() },
+	"maps":             func() IsComponent { return LuMap() },
+	"geomap/messages":  func() IsComponent { return LuMap() },
 }
 
 // coreIcons draw the packages everything else is built on, by their path
 // in the repository; "" is the gomix package itself.
 var coreIcons = map[string]func() IsComponent{
-	"":                        func() IsComponent { return LuPackage() },
-	"components":              func() IsComponent { return LuBlocks() },
-	"constants":               func() IsComponent { return LuVariable() },
-	"design":                  func() IsComponent { return LuDraftingCompass() },
-	"schema":                  func() IsComponent { return LuBraces() },
-	"i18n":                    func() IsComponent { return LuLanguages() },
-	"openapi":                 func() IsComponent { return LuFileJson() },
-	"element":                 func() IsComponent { return LuCodeXml() },
-	"icons":                   func() IsComponent { return LuShapes() },
-	"styles":                  func() IsComponent { return LuPaintbrush() },
-	"theme":                   func() IsComponent { return LuPalette() },
-	"theme/presets/openprops": func() IsComponent { return LuPaintBucket() },
-	"value":                   func() IsComponent { return LuRuler() },
+	"":                           func() IsComponent { return LuPackage() },
+	"components":                 func() IsComponent { return LuBlocks() },
+	"constants":                  func() IsComponent { return LuVariable() },
+	"design":                     func() IsComponent { return LuDraftingCompass() },
+	"schema":                     func() IsComponent { return LuBraces() },
+	"i18n":                       func() IsComponent { return LuLanguages() },
+	"openapi":                    func() IsComponent { return LuFileJson() },
+	"element":                    func() IsComponent { return LuCodeXml() },
+	"icons":                      func() IsComponent { return LuShapes() },
+	"styles":                     func() IsComponent { return LuPaintbrush() },
+	"theme":                      func() IsComponent { return LuPalette() },
+	"theme/presets/highcontrast": func() IsComponent { return LuContrast() },
+	"theme/presets/openprops":    func() IsComponent { return LuPaintBucket() },
+	"validation":                 func() IsComponent { return LuShieldCheck() },
+	"value":                      func() IsComponent { return LuRuler() },
 }
 
 // componentPackageIcons draw the packages under components/ that are not
 // a component of the catalogue.
 var componentPackageIcons = map[string]func() IsComponent{
-	"hstack":  func() IsComponent { return LuColumns2() },
-	"vstack":  func() IsComponent { return LuRows2() },
-	"ui":      func() IsComponent { return LuLayoutTemplate() },
-	"utility": func() IsComponent { return LuWrench() },
+	"flash_alerts": func() IsComponent { return LuBellRing() },
+	"hstack":       func() IsComponent { return LuColumns2() },
+	"live_chart":   func() IsComponent { return LuChartSpline() },
+	"vstack":       func() IsComponent { return LuRows2() },
+	"ui":           func() IsComponent { return LuLayoutTemplate() },
+	"utility":      func() IsComponent { return LuWrench() },
 }
 
 // AddonIcon is the icon of an addon, by its directory under addons/ or the

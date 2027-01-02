@@ -1,0 +1,9 @@
+type SignUp struct {
+	Name     string `form:"name" validate:"required,maximum-length=60"`
+	Email    string `form:"email" validate:"required,email"`
+	Password string `form:"password" validate:"required,minimum-length=12"`
+	Confirm  string `form:"confirm" validate:"same-as=Password"`
+	Age      int    `form:"age" validate:"minimum=13"`
+	Plan     string `form:"plan" validate:"one-of=free team business"`
+	Handle   string `form:"handle" validate:"pattern=[a-z0-9-]{3,20}"`
+}

@@ -166,7 +166,8 @@ func Generate(o Options) (*Result, error) {
 	if !o.All {
 		// Names are resolved over the whole scope first, so a name's alias
 		// never depends on which other names the package happens to use.
-		used, err := usedNames(o.Dir, o.Output, pkgName, aliasedTypes(symbols))
+		imported := newImportedTypes(listed.everything, names)
+		used, err := usedNames(o.Dir, o.Output, pkgName, aliasedTypes(symbols, imported), imported)
 		if err != nil {
 			return nil, err
 		}

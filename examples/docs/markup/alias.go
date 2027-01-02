@@ -68,10 +68,12 @@ const (
 	DirectionLtr                   = element.DirectionLtr
 	FetchPriorityHigh              = element.FetchPriorityHigh
 	FileInputType                  = element.FileInputType
+	FormEncodingURLEncoded         = element.FormEncodingURLEncoded
 	FormRelExternal                = element.FormRelExternal
 	FormTargetBlank                = element.FormTargetBlank
 	GetFormMethod                  = element.GetFormMethod
 	HtmlButtonTypeButton           = element.ButtonTypeButton
+	IconSizeAny                    = element.IconSizeAny
 	IframeReferrerPolicyNoReferrer = element.IframeReferrerPolicyNoReferrer
 	IframeSandboxAllowForms        = element.IframeSandboxAllowForms
 	ImageInputType                 = element.ImageInputType
@@ -95,6 +97,7 @@ const (
 	ScopeCol                       = element.ScopeCol
 	ScriptTypeModule               = element.ScriptTypeModule
 	ShadowRootOpen                 = element.ShadowRootOpen
+	ShapeRenderingAuto             = element.ShapeRenderingAuto
 	SubmitInputType                = element.SubmitInputType
 	TargetActionHide               = element.TargetActionHide
 	TargetBlank                    = element.TargetBlank
@@ -102,7 +105,6 @@ const (
 	TrackKindSubtitles             = element.TrackKindSubtitles
 	TranslateYes                   = element.TranslateYes
 	VideoPreloadAuto               = element.VideoPreloadAuto
-	XWWWFormUrlEncoded             = element.XWWWFormUrlEncoded
 	DeclarationConstant            = reference.DeclarationConstant
 	DeclarationFunction            = reference.DeclarationFunction
 	DeclarationMethod              = reference.DeclarationMethod
@@ -185,6 +187,7 @@ var (
 	Li                       = element.Li
 	Main                     = element.Main
 	Map                      = element.Map
+	Media                    = element.Media
 	Meta                     = element.Meta
 	Nav                      = element.Nav
 	NoScript                 = element.NoScript
@@ -206,8 +209,10 @@ var (
 	Script                   = element.Script
 	Search                   = element.Search
 	Section                  = element.Section
+	Sizes                    = element.Sizes
 	Small                    = element.Small
 	Source                   = element.Source
+	Sources                  = element.Sources
 	Span                     = element.Span
 	Strong                   = element.Strong
 	Sub                      = element.Sub
@@ -271,7 +276,7 @@ var (
 	FontSemibold             = styles.FontSemibold
 	GridCols                 = styles.GridCols
 	GridColsAutoFit          = styles.GridColsAutoFit
-	GridColsBy               = styles.GridColsBy
+	GridColumnTracks         = styles.GridColumnTracks
 	Hover                    = styles.Hover
 	ItemsCenter              = styles.ItemsCenter
 	ItemsStart               = styles.ItemsStart
@@ -297,7 +302,6 @@ var (
 	TransitionColors         = styles.TransitionColors
 	WFull                    = styles.WFull
 	WrapBreakWord            = styles.WrapBreakWord
-	Literal                  = value.Literal
 )
 
 func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
@@ -360,10 +364,18 @@ func W[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.W[Step](p0)
 }
 
+func FreeSpace[T value.Numeric](p0 T) *value.Unit[T] {
+	return value.FreeSpace[T](p0)
+}
+
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {
 	return value.Rem[T](p0)
 }
 
 func ValuePx[T value.Numeric](p0 T) *value.Unit[T] {
 	return value.Px[T](p0)
+}
+
+func ViewportWidth[T value.Numeric](p0 T) *value.Unit[T] {
+	return value.ViewportWidth[T](p0)
 }

@@ -35,7 +35,7 @@ func (item *ItemComponent) number(index int, last bool) {
 	if !last {
 		separator := element.Div().Element()
 		recipe.Part(separator, partSeparator)
-		separator.AriaHidden(true)
+		separator.AriaHidden()
 		item.element.Children(separator)
 		parts = append(parts, separator)
 	}

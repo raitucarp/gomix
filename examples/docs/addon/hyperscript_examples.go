@@ -8,7 +8,7 @@ func hyperscriptMenu() IsComponent {
 	menu := Card(CardBody(Stack(Span(Text("Timetables")), Span(Text("Fares")), Span(Text("Ferries"))).Gap(2))).VariantOutline()
 	menu.Element().Hidden()
 	toggle := Button(Text("Menu"), Icon(LuChevronDown())).VariantOutline()
-	toggle.Element().AriaExpanded(false)
+	toggle.Element().AriaNotExpanded()
 	HyperScript(toggle).On(HyperScriptEventClick,
 		HyperScriptToggle(HyperScriptAttribute(HyperScriptAttributeHidden)).On(HyperScriptElement(menu)),
 		HyperScriptSet(HyperScriptAttribute(HyperScriptAttributeAriaExpanded), HyperScriptNot(HyperScriptElement(menu).Property(HyperScriptPropertyHidden))),
@@ -59,7 +59,11 @@ func hyperscriptTabs() IsComponent {
 		}
 		tab := Button(Text(period.name)).VariantGhost()
 		tab.Element().RoleTab()
-		tab.Element().AriaSelected(index == 0)
+		if index == 0 {
+			tab.Element().AriaSelected()
+		} else {
+			tab.Element().AriaNotSelected()
+		}
 		tab.Element().Style(AriaSelected(BgColor(TokenPaletteSurfaceSoft), TextColor(TokenPaletteInk)))
 		HyperScript(tab).On(HyperScriptEventClick,
 			HyperScriptTakeAttribute(HyperScriptAttributeAriaSelected).Valued("true").
@@ -168,7 +172,7 @@ func hyperscriptTemplate() IsComponent {
 
 	showingOnlyOpen := HyperScriptDomVariable()
 	filter := Button(Icon(LuListFilter()), Text("Only open stalls")).VariantOutline()
-	filter.Element().AriaPressed(false)
+	filter.Element().AriaNotPressed()
 	filter.Element().Style(AriaPressed(BgColor(TokenPaletteSurfaceSoft)))
 	HyperScript(filter).On(HyperScriptEventClick,
 		HyperScriptSet(showingOnlyOpen, HyperScriptNot(showingOnlyOpen)),

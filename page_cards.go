@@ -80,5 +80,5 @@ func (app *Application) pageCard(page *Page) *socialImage {
 	app.web.files = append(app.web.files, generatedFile{address, settings.Format.mediaType, func() ([]byte, error) {
 		return settings.Draw(card)
 	}})
-	return &socialImage{string(address), settings.Width, settings.Height, page.plainTitle}
+	return &socialImage{address: string(address), width: settings.Width, height: settings.Height, description: page.plainTitle, showsTitle: true}
 }

@@ -4,7 +4,6 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
-	"strconv"
 )
 
 // The defaults of a QR code.
@@ -82,7 +81,7 @@ func (code *RootComponent) Label(text string) *RootComponent {
 func (code *RootComponent) Overlay(children ...components.IsComponent) *RootComponent {
 	overlay := element.Div().Element()
 	recipe.Part(overlay, partOverlay)
-	overlay.AriaHidden(true)
+	overlay.AriaHidden()
 	for _, child := range children {
 		overlay.Children(child.Element())
 	}
@@ -123,7 +122,7 @@ func (code *RootComponent) Element() *element.HtmlElement {
 	}
 	code.element.RemoveAttribute("data-invalid")
 	side := grid.size + 2*code.margin
-	code.frame.AddAttribute("viewBox", "0 0 "+strconv.Itoa(side)+" "+strconv.Itoa(side))
+	element.SvgFrom(code.frame).ViewBox(0, 0, side, side)
 	pattern := modulePath(grid, code.margin)
 	recipe.Part(pattern, partPattern)
 	code.frame.Children(pattern)

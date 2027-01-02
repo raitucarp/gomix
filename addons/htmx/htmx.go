@@ -14,8 +14,9 @@ type htmx struct {
 	request  requestConfiguration
 	sync     synchronization
 	triggers []string
-	// extensions are those hx-ext turns on.
-	extensions []Extension
+	// inherited is whether the attributes written from now on apply to
+	// the element's descendants too.
+	inherited bool
 }
 
 // Htmx returns a builder for the htmx attributes of a component's element.
@@ -29,8 +30,20 @@ func (builder *htmx) Element() *element.HtmlElement { return builder.element }
 // Render renders the element.
 func (builder *htmx) Render() string { return builder.element.Render() }
 
-// attribute writes one attribute and returns the builder, for chaining.
+// attribute writes one attribute, in place of the one of the same name,
+// inherited or not, and returns the builder, for chaining.
 func (builder *htmx) attribute(name string, value string) *htmx {
+	builder.element.RemoveAttribute(name)
+	builder.element.RemoveAttribute(name + inheritedSuffix)
+	if builder.inherited && inheritable[name] {
+		name += inheritedSuffix
+	}
 	builder.element.AddAttribute(name, value)
+	return builder
+}
+
+// flag writes one attribute without a value and returns the builder.
+func (builder *htmx) flag(name string) *htmx {
+	builder.element.AddAttributeBool(name)
 	return builder
 }

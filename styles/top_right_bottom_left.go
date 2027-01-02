@@ -57,7 +57,7 @@ func NegInsetPx() ApplyProp {
 func InsetFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetProp): "100%%",
+			string(insetProp): "100%",
 		}
 	}
 }
@@ -65,7 +65,7 @@ func InsetFull() ApplyProp {
 func NegInsetFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetProp): "-100%%",
+			string(insetProp): "-100%",
 		}
 	}
 }
@@ -139,7 +139,7 @@ func NegInsetXPx() ApplyProp {
 func InsetXFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetInlineProp): "100%%",
+			string(insetInlineProp): "100%",
 		}
 	}
 }
@@ -147,7 +147,7 @@ func InsetXFull() ApplyProp {
 func NegInsetXFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetInlineProp): "-100%%",
+			string(insetInlineProp): "-100%",
 		}
 	}
 }
@@ -221,7 +221,7 @@ func NegInsetYPx() ApplyProp {
 func InsetYFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetBlockProp): "100%%",
+			string(insetBlockProp): "100%",
 		}
 	}
 }
@@ -229,7 +229,7 @@ func InsetYFull() ApplyProp {
 func NegInsetYFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetBlockProp): "-100%%",
+			string(insetBlockProp): "-100%",
 		}
 	}
 }
@@ -303,7 +303,7 @@ func NegStartPx() ApplyProp {
 func StartFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetStartProp): "100%%",
+			string(insetStartProp): "100%",
 		}
 	}
 }
@@ -311,7 +311,7 @@ func StartFull() ApplyProp {
 func NegStartFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetStartProp): "-100%%",
+			string(insetStartProp): "-100%",
 		}
 	}
 }
@@ -385,7 +385,7 @@ func NegEndPx() ApplyProp {
 func EndFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetEndProp): "100%%",
+			string(insetEndProp): "100%",
 		}
 	}
 }
@@ -393,7 +393,7 @@ func EndFull() ApplyProp {
 func NegEndFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(insetEndProp): "-100%%",
+			string(insetEndProp): "-100%",
 		}
 	}
 }
@@ -467,7 +467,7 @@ func NegTopPx() ApplyProp {
 func TopFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(topProp): "100%%",
+			string(topProp): "100%",
 		}
 	}
 }
@@ -475,7 +475,7 @@ func TopFull() ApplyProp {
 func NegTopFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(topProp): "-100%%",
+			string(topProp): "-100%",
 		}
 	}
 }
@@ -549,7 +549,7 @@ func NegRightPx() ApplyProp {
 func RightFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(rightProp): "100%%",
+			string(rightProp): "100%",
 		}
 	}
 }
@@ -557,7 +557,7 @@ func RightFull() ApplyProp {
 func NegRightFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(rightProp): "-100%%",
+			string(rightProp): "-100%",
 		}
 	}
 }
@@ -631,7 +631,7 @@ func NegBottomPx() ApplyProp {
 func BottomFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(bottomProp): "100%%",
+			string(bottomProp): "100%",
 		}
 	}
 }
@@ -639,7 +639,7 @@ func BottomFull() ApplyProp {
 func NegBottomFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(bottomProp): "-100%%",
+			string(bottomProp): "-100%",
 		}
 	}
 }
@@ -713,7 +713,7 @@ func NegLeftPx() ApplyProp {
 func LeftFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(leftProp): "100%%",
+			string(leftProp): "100%",
 		}
 	}
 }
@@ -721,7 +721,7 @@ func LeftFull() ApplyProp {
 func NegLeftFull() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(leftProp): "-100%%",
+			string(leftProp): "-100%",
 		}
 	}
 }

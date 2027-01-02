@@ -936,3 +936,22 @@ func StrokeColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// StrokeNone paints no stroke.
+func StrokeNone() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(strokeProp): "none",
+		}
+	}
+}
+
+// Stroke with the Tailwind CSS palettes, steps 50 to 950.
+func StrokeEmerald(scale int) ApplyProp { return paletteStep(string(strokeProp), "emerald", scale) }
+func StrokeFuchsia(scale int) ApplyProp { return paletteStep(string(strokeProp), "fuchsia", scale) }
+func StrokeRose(scale int) ApplyProp    { return paletteStep(string(strokeProp), "rose", scale) }
+func StrokeZinc(scale int) ApplyProp    { return paletteStep(string(strokeProp), "zinc", scale) }
+func StrokeNeutral(scale int) ApplyProp { return paletteStep(string(strokeProp), "neutral", scale) }
+func StrokeStone(scale int) ApplyProp   { return paletteStep(string(strokeProp), "stone", scale) }
+func StrokeMist(scale int) ApplyProp    { return paletteStep(string(strokeProp), "mist", scale) }
+func StrokeTaupe(scale int) ApplyProp   { return paletteStep(string(strokeProp), "taupe", scale) }

@@ -29,7 +29,7 @@ func DayDivider(children ...components.IsComponent) *DayDividerComponent {
 func dividerLine() *element.HtmlElement {
 	line := element.Span().Element()
 	recipe.Part(line, partDividerLine)
-	line.AriaHidden(true)
+	line.AriaHidden()
 	return line
 }
 

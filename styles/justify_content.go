@@ -51,7 +51,7 @@ func JustifyBetween() ApplyProp {
 func JustifyAround() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(justifyContentProp): "space-aroud",
+			string(justifyContentProp): "space-around",
 		}
 	}
 }

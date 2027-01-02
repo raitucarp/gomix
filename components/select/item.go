@@ -31,7 +31,7 @@ func Item(value string, label string) *ItemComponent {
 	theElement.AddAttribute("data-option", "")
 	theElement.AddAttribute("data-value", value)
 	theElement.AddAttribute("data-label", label)
-	theElement.AriaSelected(false)
+	theElement.AriaNotSelected()
 	optionBinding.Bind(theElement)
 
 	text := element.Span(element.Text(label)).Element()
@@ -57,7 +57,7 @@ func (item *ItemComponent) Description(description string) *ItemComponent {
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
-	holder.AriaHidden(true)
+	holder.AriaHidden()
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
 	item.rich = true
 	return item
@@ -66,7 +66,7 @@ func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 // Disabled shows the option but keeps it from being chosen.
 func (item *ItemComponent) Disabled() *ItemComponent {
 	item.option.AddAttributeBool("disabled")
-	item.element.AriaDisabled(true)
+	item.element.AriaDisabled()
 	item.element.AddAttributeBool("data-disabled")
 	return item
 }
@@ -75,11 +75,11 @@ func (item *ItemComponent) Disabled() *ItemComponent {
 func (item *ItemComponent) render(selected bool) {
 	if selected {
 		item.option.AddAttributeBool("selected")
-		item.element.AriaSelected(true)
+		item.element.AriaSelected()
 		item.element.AddAttributeBool("data-selected")
 	} else {
 		item.option.RemoveAttribute("selected")
-		item.element.AriaSelected(false)
+		item.element.AriaNotSelected()
 		item.element.RemoveAttribute("data-selected")
 	}
 }

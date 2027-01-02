@@ -7,6 +7,9 @@ type languageOrder struct {
 	language  i18n.Language
 	order     Order
 	separator string
+	// ending is the text after the last number, such as the period that
+	// ends a Hungarian or Korean date: 2026. 03. 05.
+	ending string
 }
 
 // orderLanguages are the languages of languageOrders, in order, for

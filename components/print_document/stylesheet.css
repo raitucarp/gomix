@@ -1,0 +1,115 @@
+/* The print layout of a print document. Each margin and orientation is a
+   named page, which the document picks with the page property: page
+   margins can only be set in @page rules. */
+
+@page gomix-print-none-portrait {
+  margin: 0;
+  size: portrait;
+}
+
+@page gomix-print-narrow-portrait {
+  margin: 1cm;
+  size: portrait;
+}
+
+@page gomix-print-normal-portrait {
+  margin: 2cm;
+  size: portrait;
+}
+
+@page gomix-print-wide-portrait {
+  margin: 3cm;
+  size: portrait;
+}
+
+@page gomix-print-none-landscape {
+  margin: 0;
+  size: landscape;
+}
+
+@page gomix-print-narrow-landscape {
+  margin: 1cm;
+  size: landscape;
+}
+
+@page gomix-print-normal-landscape {
+  margin: 2cm;
+  size: landscape;
+}
+
+@page gomix-print-wide-landscape {
+  margin: 3cm;
+  size: landscape;
+}
+
+.gomix-print-document[data-margin="none"][data-orientation="portrait"] {
+  page: gomix-print-none-portrait;
+}
+
+.gomix-print-document[data-margin="narrow"][data-orientation="portrait"] {
+  page: gomix-print-narrow-portrait;
+}
+
+.gomix-print-document[data-margin="normal"][data-orientation="portrait"] {
+  page: gomix-print-normal-portrait;
+}
+
+.gomix-print-document[data-margin="wide"][data-orientation="portrait"] {
+  page: gomix-print-wide-portrait;
+}
+
+.gomix-print-document[data-margin="none"][data-orientation="landscape"] {
+  page: gomix-print-none-landscape;
+}
+
+.gomix-print-document[data-margin="narrow"][data-orientation="landscape"] {
+  page: gomix-print-narrow-landscape;
+}
+
+.gomix-print-document[data-margin="normal"][data-orientation="landscape"] {
+  page: gomix-print-normal-landscape;
+}
+
+.gomix-print-document[data-margin="wide"][data-orientation="landscape"] {
+  page: gomix-print-wide-landscape;
+}
+
+@media print {
+  /* Navigation, search and controls mean nothing on paper. They are hidden
+     over any utility that would show them. */
+  .gomix-print-document :is(nav, [role="navigation"], [role="search"], [role="toolbar"], button, [role="button"], dialog, [popover]) {
+    display: none !important;
+  }
+
+  /* A link's address follows its text, since paper cannot be clicked;
+     links within the page and script links are left as they are. */
+  .gomix-print-document[data-link-addresses="true"] a[href]:not([href^="#"]):not([href^="javascript:"])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Figures, tables, code and quotations stay whole on one page when they
+     fit, and a heading stays with what follows it. */
+  .gomix-print-document :is(figure, tr, pre, blockquote, img, svg, video) {
+    break-inside: avoid;
+  }
+
+  .gomix-print-document :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  .gomix-print-document :is(p, li) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* A table's header and footer repeat on every page it spans. */
+  .gomix-print-document thead {
+    display: table-header-group;
+  }
+
+  .gomix-print-document tfoot {
+    display: table-footer-group;
+  }
+}

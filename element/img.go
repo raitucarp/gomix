@@ -53,8 +53,10 @@ func (i *img) ReferrerPolicy(referrer ImageReferrerPolicy) *img {
 	return i
 }
 
-func (i *img) Sizes(sizes string) *img {
-	i.el.AddAttribute("sizes", sizes)
+// Sizes says how wide the image shows, so the browser can pick from
+// SrcSet: Sizes().Otherwise(value.ViewportWidth(100)).
+func (i *img) Sizes(sizes SourceSizes) *img {
+	i.el.AddAttribute("sizes", sizes.String())
 	return i
 }
 
@@ -63,8 +65,10 @@ func (i *img) Src(url string) *img {
 	return i
 }
 
-func (i *img) SrcSet(srcset string) *img {
-	i.el.AddAttribute("srcset", srcset)
+// SrcSet offers the image at several widths or pixel densities, for the
+// browser to choose from: Sources().Width("/ferry-640.jpg", 640).
+func (i *img) SrcSet(set SourceSet) *img {
+	i.el.AddAttribute("srcset", set.String())
 	return i
 }
 
@@ -80,6 +84,10 @@ func (i *img) Width(width int) *img {
 
 func (i *img) Element() *HtmlElement { return i.el }
 func (i *img) Render() string        { return i.el.Render() }
+
+// ImgFrom gives the builder of an img element made elsewhere, such as a
+// component's picture, so its attributes are set by their methods.
+func ImgFrom(picture *HtmlElement) *img { return &img{el: picture} }
 
 func Img() *img {
 	el := &HtmlElement{

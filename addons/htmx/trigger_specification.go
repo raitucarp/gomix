@@ -57,9 +57,10 @@ func (trigger *TriggerSpecification) Throttle(interval time.Duration) *TriggerSp
 	return trigger.modifier("throttle:" + formatDuration(interval))
 }
 
-// From listens for the event on other elements.
+// From listens for the event on other elements, the first selector
+// picks.
 func (trigger *TriggerSpecification) From(selector Selector) *TriggerSpecification {
-	return trigger.modifier("from:" + string(selector))
+	return trigger.modifier("from:" + quoted(selector))
 }
 
 // FromDocument listens for the event on the document.
@@ -75,7 +76,7 @@ func (trigger *TriggerSpecification) FromWindow() *TriggerSpecification {
 // EventTarget triggers the request only when the event's target matches
 // css, for events that bubble up from children.
 func (trigger *TriggerSpecification) EventTarget(css string) *TriggerSpecification {
-	return trigger.modifier("target:" + css)
+	return trigger.modifier("target:" + quoted(Selector(css)))
 }
 
 // Consume stops the event from reaching htmx requests on parent elements.
@@ -83,15 +84,10 @@ func (trigger *TriggerSpecification) Consume() *TriggerSpecification {
 	return trigger.modifier("consume")
 }
 
-// Queue chooses which events to keep while a request is in flight.
-func (trigger *TriggerSpecification) Queue(policy QueuePolicy) *TriggerSpecification {
-	return trigger.modifier("queue:" + string(policy))
-}
-
 // Root is the element whose visible area Intersect measures against,
 // instead of the viewport.
 func (trigger *TriggerSpecification) Root(css string) *TriggerSpecification {
-	return trigger.modifier("root:" + css)
+	return trigger.modifier("root:" + quoted(Selector(css)))
 }
 
 // Threshold is how much of the element, from 0 to 1, must be visible for

@@ -9,7 +9,7 @@ import (
 // fieldStyle is the look shared by the native select and the scripted
 // picker's button, so the field looks the same whichever is shown.
 var fieldStyle = []styles.ApplyProp{
-	styles.WFull(), styles.RoundedMd(), styles.Px(3), styles.TextColor(ui.TokenInk), styles.BgColor(ui.TokenSurface), styles.TextLeft(),
+	styles.WFull(), styles.RoundedMd(), styles.Px(3), styles.TextColor(ui.TokenInk), styles.BgColor(ui.TokenSurface), styles.TextStart(),
 	styles.CursorPointer(), styles.OutlineNone(), styles.Transition(), styles.Border(), styles.BorderColor(ui.TokenEdge),
 	styles.FocusVisible(styles.OutlineSolid(), styles.OutlineOffset(value.Px(-1)), styles.OutlineColor(ui.TokenPaletteHalo)),
 	ui.StateDisabled(styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),

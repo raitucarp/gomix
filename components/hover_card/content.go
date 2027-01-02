@@ -24,7 +24,7 @@ func Content(children ...components.IsComponent) *ContentComponent {
 	}
 	element := element.Span(panel).Element()
 	recipe.Part(element, partPositioner)
-	element.AddAttribute("popover", "hint")
+	element.PopoverHint()
 	return &ContentComponent{element: element, panel: panel}
 }
 

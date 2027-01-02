@@ -8,10 +8,10 @@ const packageDocumentationAddress = "https://pkg.go.dev/github.com/raitucarp/gom
 // documentation and the issue tracker, then the site's feed.
 func footerProjectLinks() IsComponent {
 	return Div(
-		IconButton("", Icon(LuGithub())).LabelTranslation(SiteMessages.GomixOnGitHub()).VariantOutline().SizeSm().AsLink(sourceAddress),
-		IconButton("", Icon(LuPackage())).LabelTranslation(SiteMessages.GomixOnThePackageSite()).VariantOutline().SizeSm().AsLink(packageDocumentationAddress),
-		IconButton("", Icon(LuBug())).LabelTranslation(SiteMessages.ReportAnIssue()).VariantOutline().SizeSm().AsLink(sourceAddress+"/issues"),
-		IconButton("", Icon(LuRss())).LabelTranslation(SiteMessages.FeedOfGuides()).VariantOutline().SizeSm().AsLink(string(feedAddress)),
+		IconButton("", Icon(LuGithub()).FromStylesheet()).LabelTranslation(SiteMessages.GomixOnGitHub()).VariantOutline().SizeSm().AsLink(sourceAddress),
+		IconButton("", Icon(LuPackage()).FromStylesheet()).LabelTranslation(SiteMessages.GomixOnThePackageSite()).VariantOutline().SizeSm().AsLink(packageDocumentationAddress),
+		IconButton("", Icon(LuBug()).FromStylesheet()).LabelTranslation(SiteMessages.ReportAnIssue()).VariantOutline().SizeSm().AsLink(sourceAddress+"/issues"),
+		IconButton("", Icon(LuRss()).FromStylesheet()).LabelTranslation(SiteMessages.FeedOfGuides()).VariantOutline().SizeSm().AsLink(string(feedAddress)),
 	).Element().Style(footerProjectLinksStyle...)
 }
 

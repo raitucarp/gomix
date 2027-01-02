@@ -64,7 +64,7 @@ func Item(value string, label string, children ...*ItemComponent) *ItemComponent
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
-	holder.AriaHidden(true)
+	holder.AriaHidden()
 	item.row.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
 	return item
 }
@@ -72,7 +72,7 @@ func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 // Disabled shows the item but keeps it from being selected or checked. It
 // can still be focused, and a disabled branch still opens.
 func (item *ItemComponent) Disabled() *ItemComponent {
-	item.element.AriaDisabled(true)
+	item.element.AriaDisabled()
 	item.row.AddAttributeBool("data-disabled")
 	item.disabled = true
 	return item
@@ -87,7 +87,7 @@ func (item *ItemComponent) addCheckbox() {
 		recipe.Part(minus, partItemCheckboxMinus)
 		item.checkbox = element.Span(check, minus).Element()
 		recipe.Part(item.checkbox, partItemCheckbox)
-		item.checkbox.AriaHidden(true)
+		item.checkbox.AriaHidden()
 		checkboxBinding.Bind(item.checkbox)
 		item.row.GetNode().InsertBefore(item.checkbox.GetNode(), item.indicator.GetNode().NextSibling)
 	}

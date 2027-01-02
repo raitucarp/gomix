@@ -115,7 +115,7 @@ func (pagination *RootComponent) control(page int, disabled bool) *element.HtmlE
 	tag := element.A().Element()
 	if disabled {
 		tag.RoleLink()
-		tag.AriaDisabled(true)
+		tag.AriaDisabled()
 	} else {
 		tag.AddAttribute("href", pagination.linkTo(page))
 	}
@@ -138,6 +138,6 @@ func (pagination *RootComponent) pageText(page int, total int) *element.HtmlElem
 func newEllipsis() *element.HtmlElement {
 	tag := element.Span(glyph.Render(ui.GlyphMore)).Element()
 	recipe.Part(tag, partEllipsis)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return tag
 }

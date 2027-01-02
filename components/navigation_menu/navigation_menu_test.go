@@ -42,7 +42,7 @@ func TestPanelsArePopoversOpenedByTheirTrigger(t *testing.T) {
 	menu := site()
 	trigger, content := menu.items[0].trigger.element, menu.items[0].content.element
 	id := content.GetAttribute("id")
-	if content.GetAttribute("popover") != "auto" || trigger.GetAttribute("popovertarget") != id || id == "" {
+	if !strings.Contains(content.Render(), `popover=""`) || trigger.GetAttribute("popovertarget") != id || id == "" {
 		t.Errorf("panel not a popover of its trigger:\n%s", menu.Element().Render())
 	}
 	if content.GetNode().Parent != menu.element.GetNode() {
@@ -71,7 +71,7 @@ func TestBehaviourAttributes(t *testing.T) {
 func TestViewportSharesOnePopover(t *testing.T) {
 	menu := site().Viewport()
 	html := menu.Element().Render()
-	if strings.Count(html, `popover="auto"`) != 1 || !strings.Contains(html, `x-bind="viewport"`) || strings.Contains(html, "popovertarget") {
+	if strings.Count(html, `popover=""`) != 1 || !strings.Contains(html, `x-bind="viewport"`) || strings.Contains(html, "popovertarget") {
 		t.Errorf("viewport is not the only popover:\n%s", html)
 	}
 	if menu.items[0].content.element.GetNode().Parent != menu.viewport.GetNode() {

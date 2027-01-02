@@ -2,10 +2,10 @@ package shortener
 
 import "net/http"
 
-// followPage sends the visitor on to the long link. It sets the Location
-// header and the status 302 Found before the page is written, and the
-// browser goes there at once; the page itself, a link to the same place,
-// is for the rare client that does not follow redirects.
+// followPage sends the visitor on to the long link with a temporary
+// redirect, so the browser goes there at once and asks again next time,
+// when the link may have changed. The redirect's page, a link to the same
+// place, is for the rare client that does not follow redirects.
 func followPage(page *Page) IsComponent {
 	address, err := ShortRoute.Address(page)
 	target, found := links.Follow(address.Code)
@@ -18,7 +18,5 @@ func followPage(page *Page) IsComponent {
 			Link(Text("Shorten a link")).Href(string(homePath)),
 		).Gap(4)
 	}
-	response.Header().Set("Location", target)
-	response.WriteHeader(http.StatusFound)
-	return Link(Text("Continue to " + target)).Href(target)
+	return page.Redirect(target).Temporary()
 }

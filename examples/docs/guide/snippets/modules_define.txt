@@ -1,0 +1,17 @@
+package comments
+
+type Module struct {
+	Store Store
+}
+
+func (Module) ModuleName() string { return "comments" }
+
+func (module Module) Install(installer *gomix.ModuleInstaller) {
+	installer.Require(badges.Module)
+	installer.Use(
+		gomix.RestAPI(gomix.Post(commentsRoute, module.add)),
+		gomix.JavaScripts(commentsScript),
+	)
+	installer.Assets(commentAssets)
+	installer.OnServerShutdown(module.Store.Close)
+}

@@ -6,7 +6,7 @@ func (builder *htmx) Confirm(question string) *htmx {
 }
 
 // Prompt asks the user for a value and sends it in the HX-Prompt header:
-// hx-prompt.
+// hx-prompt. It needs ExtensionPrompt, which ExtensionAddon loads.
 func (builder *htmx) Prompt(question string) *htmx {
 	return builder.attribute("hx-prompt", question)
 }

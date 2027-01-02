@@ -38,16 +38,26 @@ func (f *form) AutoComplete(option AutoComplete) *form {
 	return f
 }
 
-type EncType string
+// FormEncoding is how a form's fields are written into the request that
+// sends them.
+type FormEncoding string
 
 const (
-	XWWWFormUrlEncoded EncType = "application/x-www-form-urlencoded" //	Default. All characters are encoded before sent (spaces are converted to "+" symbols, and special characters are converted to ASCII HEX values)
-	MultiPartFormData  EncType = "multipart/form-data"               //	 This value is necessary if the user will upload a file through the form
-	TextPlainEncoding  EncType = "text/plain"                        //	Sends data without any encoding at all. Not recommended
+	// FormEncodingURLEncoded writes the fields as an address's query, with
+	// spaces as "+" and other characters escaped. It is the default.
+	FormEncodingURLEncoded FormEncoding = "application/x-www-form-urlencoded"
+	// FormEncodingMultipart sends each field as a part of its own, which
+	// a form that uploads files needs.
+	FormEncodingMultipart FormEncoding = "multipart/form-data"
+	// FormEncodingPlainText sends the fields as plain lines, unescaped:
+	// for reading by people, not by servers.
+	FormEncodingPlainText FormEncoding = "text/plain"
 )
 
-func (f *form) EncType(enctype EncType) *form {
-	f.el.AddAttribute("enctype", string(enctype))
+// Encoding says how the form's fields are written into the request:
+// EncodingMultipart() for a form that uploads files.
+func (f *form) Encoding(encoding FormEncoding) *form {
+	f.el.AddAttribute("enctype", string(encoding))
 	return f
 }
 

@@ -1,6 +1,10 @@
 package element
 
-import "golang.org/x/net/html"
+import (
+	"strings"
+
+	"golang.org/x/net/html"
+)
 
 type LinkRelationship string
 
@@ -48,8 +52,10 @@ func (l *link) HrefLang(code LanguageCode) *link {
 	return l
 }
 
-func (l *link) Media(media_query string) *link {
-	l.el.AddAttribute("media", media_query)
+// Media limits the link to readers whose device matches query, as a
+// stylesheet for printing does with Media().Print().
+func (l *link) Media(query MediaQuery) *link {
+	l.el.AddAttribute("media", query.String())
 	return l
 }
 
@@ -63,9 +69,20 @@ func (l *link) Rel(rel LinkRelationship) *link {
 	return l
 }
 
-func (l *link) Sizes(sizes string) *link {
-	l.el.AddAttribute("sizes", sizes)
+// Sizes says how large the linked icon is, in one or more sizes:
+// Sizes(IconSquare(16), IconSquare(32)).
+func (l *link) Sizes(sizes ...IconSize) *link {
+	written := make([]string, len(sizes))
+	for index, size := range sizes {
+		written[index] = string(size)
+	}
+	l.el.AddAttribute("sizes", strings.Join(written, " "))
 	return l
+}
+
+// SizesAny says the linked icon scales to any size, as an SVG does.
+func (l *link) SizesAny() *link {
+	return l.Sizes(IconSizeAny)
 }
 
 // Type says the kind of file the link points at.
@@ -141,20 +158,21 @@ func (l *link) FetchPriority(priority FetchPriority) *link {
 
 // ImageSizes sets the sizes of the image a preload fetches, as for an
 // img's sizes.
-func (l *link) ImageSizes(sizes string) *link {
-	l.el.AddAttribute("imagesizes", sizes)
+func (l *link) ImageSizes(sizes SourceSizes) *link {
+	l.el.AddAttribute("imagesizes", sizes.String())
 	return l
 }
 
 // ImageSrcSet sets the candidates of the image a preload fetches, as for
 // an img's srcset.
-func (l *link) ImageSrcSet(candidates string) *link {
-	l.el.AddAttribute("imagesrcset", candidates)
+func (l *link) ImageSrcSet(set SourceSet) *link {
+	l.el.AddAttribute("imagesrcset", set.String())
 	return l
 }
 
-// Integrity sets a hash the fetched resource must match.
-func (l *link) Integrity(hash string) *link {
-	l.el.AddAttribute("integrity", hash)
+// Integrity sets the hashes the fetched resource must match one of, or
+// the browser refuses it: Integrity(SHA384Integrity(content)).
+func (l *link) Integrity(hashes ...IntegrityHash) *link {
+	l.el.AddAttribute("integrity", integrityList(hashes))
 	return l
 }

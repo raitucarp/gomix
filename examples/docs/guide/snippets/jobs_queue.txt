@@ -1,0 +1,7 @@
+type JobQueue interface {
+	Push(ctx context.Context, job QueuedJob) error
+	Pop(ctx context.Context) (QueuedJob, error)
+	Finish(ctx context.Context, job QueuedJob) error
+}
+
+App(Jobs(sendWelcome), JobsStoredIn(postgresQueue), Web(...))

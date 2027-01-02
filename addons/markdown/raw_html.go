@@ -1,11 +1,11 @@
 package markdown
 
 import (
+	"io"
 	"strings"
 
-	"github.com/yuin/goldmark/ast"
-	"github.com/yuin/goldmark/renderer"
-	"github.com/yuin/goldmark/util"
+	"github.com/yuin/goldmark/v2/ast"
+	"github.com/yuin/goldmark/v2/renderer"
 	"golang.org/x/net/html"
 )
 
@@ -15,40 +15,19 @@ type rawHTMLRenderer struct {
 	settings settings
 }
 
-// RegisterFuncs renders raw HTML blocks and raw inline HTML.
-func (writer *rawHTMLRenderer) RegisterFuncs(registerer renderer.NodeRendererFuncRegisterer) {
-	registerer.Register(ast.KindHTMLBlock, writer.block)
-	registerer.Register(ast.KindRawHTML, writer.inline)
-}
-
 // block writes a raw HTML block, which may span lines.
-func (writer *rawHTMLRenderer) block(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
-	block := node.(*ast.HTMLBlock)
-	var raw strings.Builder
+func (writer rawHTMLRenderer) block(w io.Writer, source []byte, node ast.Node, entering bool, _ renderer.Context) (ast.WalkStatus, error) {
 	if entering {
-		for index := range block.Lines().Len() {
-			line := block.Lines().At(index)
-			raw.Write(line.Value(source))
-		}
-	} else if block.HasClosure() {
-		raw.Write(block.ClosureLine.Value(source))
+		_, _ = io.WriteString(w, writer.filter(node.(*ast.HTMLBlock).Value.Str(source)))
 	}
-	_, _ = w.WriteString(writer.filter(raw.String()))
 	return ast.WalkContinue, nil
 }
 
 // inline writes a tag written inside a paragraph.
-func (writer *rawHTMLRenderer) inline(w util.BufWriter, source []byte, node ast.Node, entering bool) (ast.WalkStatus, error) {
-	if !entering {
-		return ast.WalkSkipChildren, nil
+func (writer rawHTMLRenderer) inline(w io.Writer, source []byte, node ast.Node, entering bool, _ renderer.Context) (ast.WalkStatus, error) {
+	if entering {
+		_, _ = io.WriteString(w, writer.filter(node.(*ast.RawHTML).Value.Str(source)))
 	}
-	segments := node.(*ast.RawHTML).Segments
-	var raw strings.Builder
-	for index := range segments.Len() {
-		segment := segments.At(index)
-		raw.Write(segment.Value(source))
-	}
-	_, _ = w.WriteString(writer.filter(raw.String()))
 	return ast.WalkSkipChildren, nil
 }
 
@@ -60,7 +39,7 @@ var rawTextElements = map[string]bool{"script": true, "style": true, "textarea":
 // parser reads it whole: a self-closing tag gets an end tag, since only
 // void elements close themselves. Other tags, comments and the text of
 // scripts are left out, unless HTML is allowed, when all of it is kept.
-func (writer *rawHTMLRenderer) filter(raw string) string {
+func (writer rawHTMLRenderer) filter(raw string) string {
 	var kept strings.Builder
 	tokenizer := html.NewTokenizer(strings.NewReader(raw))
 	skipping := ""

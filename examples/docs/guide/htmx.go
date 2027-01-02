@@ -13,12 +13,11 @@ func init() {
 
 func htmxGuide() IsComponent {
 	return Content(
-		Script().Src(htmxScript),
 		Headline("htmx fragments"),
 		Lead("Some content is better built on the server: the next page of a list, search results, a panel that refreshes. htmx fetches HTML when something happens and swaps it into the page; gomix serves that HTML as fragments."),
 		Paragraph("Reach for Alpine.js when the browser has all it needs, such as opening a panel; reach for htmx when the answer is on the server."),
 		Subheading("1. Load htmx"),
-		Paragraph("HtmxAddon loads htmx on every page. This guide loads it on its own page only, with a script element in its content."),
+		Paragraph("HtmxAddon loads htmx on every page, with a small extension of gomix's. This site loads it through the router, which uses htmx too."),
 		CodeListing(htmxLoadSnippet),
 		Subheading("2. Serve a fragment"),
 		Paragraph("FragmentAt serves a component on its own, without the layout and page around it. FragmentComponent builds the component from the request, so it can read query parameters and form values."),

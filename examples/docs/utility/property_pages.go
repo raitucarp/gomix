@@ -109,7 +109,7 @@ func colourPalette(property string, colours []colourScale) *HtmlElement {
 		cards = append(cards, card)
 	}
 	return Div(
-		Paragraph("Each scale takes a step: 25 and 50, the lightest, then 100 to 900 in hundreds, then 950, the darkest; 700 is the solid fill. Each also comes as Alpha, Dark and DarkAlpha: "+colours[0].Name+"Alpha(700), "+colours[0].Name+"Dark(700)."),
+		Paragraph("Each scale takes a step: 25 and 50, the lightest, then 100 to 900 in hundreds, then 950, the darkest; 700 is the solid fill. Each also comes as Alpha, Dark and DarkAlpha: "+colours[0].Name+"Alpha(700), "+colours[0].Name+"Dark(700). The last eight, Emerald to Taupe, are the Tailwind CSS palettes: they take 50 to 950 and come in no other form."),
 		Div(cards...).Element().Style(paletteStyle...),
 	).Element()
 }

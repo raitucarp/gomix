@@ -4,6 +4,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"hash/fnv"
 	"strconv"
 	"strings"
@@ -32,9 +33,12 @@ func Root(children ...components.IsComponent) *RootComponent {
 			fieldset.errors = append(fieldset.errors, part)
 		}
 	}
+	// The generated names in the content end the id, for the page to
+	// number, so the id reads the same whatever order pages render in.
+	hashed, names := generatedname.Hashable(fieldset.element.Render())
 	hash := fnv.New32a()
-	hash.Write([]byte(fieldset.element.Render()))
-	fieldset.identifier = "gomix-fieldset-" + strconv.FormatUint(uint64(hash.Sum32()), 36)
+	hash.Write([]byte(hashed))
+	fieldset.identifier = "gomix-fieldset-" + strconv.FormatUint(uint64(hash.Sum32()), 36) + names
 	fieldset.wire()
 	return fieldset
 }

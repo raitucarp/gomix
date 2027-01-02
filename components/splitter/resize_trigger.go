@@ -37,7 +37,7 @@ func (trigger *ResizeTriggerComponent) Label(label string) *ResizeTriggerCompone
 // leaves the focus order and ignores the pointer.
 func (trigger *ResizeTriggerComponent) Disabled() *ResizeTriggerComponent {
 	trigger.element.AddAttributeBool("data-disabled")
-	trigger.element.AriaDisabled(true)
+	trigger.element.AriaDisabled()
 	trigger.element.RemoveAttribute("tabindex")
 	return trigger
 }

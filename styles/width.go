@@ -363,3 +363,13 @@ func SizeBy(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// SizeFull sets the width and the height to the whole containing block.
+func SizeFull() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(widthProp):  "100%",
+			string(heightProp): "100%",
+		}
+	}
+}

@@ -166,7 +166,7 @@ func (tags *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the tags as failing validation.
 func (tags *RootComponent) Invalid() *RootComponent {
-	tags.input.AriaInvalid(true)
+	tags.input.AriaInvalid()
 	tags.element.AddAttributeBool("data-invalid")
 	return tags
 }

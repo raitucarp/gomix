@@ -54,12 +54,15 @@ func searchList(pages []DocumentationPage) IsComponent {
 }
 
 // searchTrigger opens the search: a field-like button with its shortcut.
+// Its label shows on the widest screens alone, so the button is named by
+// the same words for assistive technology on every screen, and the keys of
+// the shortcut stay out of its name.
 func searchTrigger(modal *CommandModalComponent) IsComponent {
 	return CommandModalTrigger(modal,
-		Icon(LuSearch()),
+		Icon(LuSearch()).FromStylesheet(),
 		Span(Translation(SiteMessages.Search())).Element().Style(searchLabelStyle...),
 		KbdGroup(Kbd(Text("Ctrl")), Kbd(Text("K"))).SizeSm().Element().Style(searchKeysStyle...),
-	).Element().Style(searchTriggerStyle...)
+	).Element().AriaLabelTranslation(SiteMessages.Search()).Style(searchTriggerStyle...)
 }
 
 var (

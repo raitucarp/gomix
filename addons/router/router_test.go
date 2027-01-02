@@ -100,22 +100,16 @@ func TestAddonWritesItsSettings(t *testing.T) {
 	}
 }
 
-// The router merges the next page's icon sprite under the id pages give
-// it, so the icons a swapped page shows keep their drawings.
-func TestRouterKnowsTheIconSprite(t *testing.T) {
+// A page's icons refer to their drawings in a sprite file, by its address,
+// so the icons of a page the router swaps in find their drawings with no
+// help from the router.
+func TestIconsOfASwappedPageFindTheirDrawings(t *testing.T) {
 	icon := func() components.IsComponent {
-		drawing := `<svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path><circle cx="12" cy="12" r="10"></circle></svg>`
-		first, _ := element.SvgString(drawing)
-		second, _ := element.SvgString(drawing)
-		return element.Div(first, second)
+		drawing, _ := element.SvgString(`<svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path><circle cx="12" cy="12" r="10"></circle></svg>`)
+		return element.Div(drawing)
 	}
 	page := generate(t, icon, router.Addon())
-	sprite := regexp.MustCompile(`<svg id="?([a-z-]+)"? hidden`).FindStringSubmatch(page)
-	if sprite == nil {
-		t.Fatalf("the page has no icon sprite:\n%s", page)
-	}
-	script := page[strings.Index(page, "gomixRouter"):]
-	if !strings.Contains(script, `"`+sprite[1]+`"`) {
-		t.Errorf("the router does not look for the sprite %q", sprite[1])
+	if !regexp.MustCompile(`<use href="?/public/svg/[0-9a-f]+\.svg#`).MatchString(page) {
+		t.Errorf("the icon does not refer to a sprite file:\n%s", page)
 	}
 }

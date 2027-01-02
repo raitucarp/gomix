@@ -1,0 +1,15 @@
+{
+  "Required": "Dette felt skal udfyldes.",
+  "Invalid": "Angiv en gyldig værdi.",
+  "MinimumLength": "Mindste længde: {minimum:number}.",
+  "MaximumLength": "Største længde: {maximum:number}.",
+  "MinimumCount": "Mindste antal elementer: {minimum:number}.",
+  "MaximumCount": "Største antal elementer: {maximum:number}.",
+  "Minimum": "Mindste værdi: {minimum}.",
+  "Maximum": "Største værdi: {maximum}.",
+  "Email": "Angiv en gyldig e-mailadresse.",
+  "WebAddress": "Angiv en gyldig webadresse.",
+  "OneOf": "Vælg en af de angivne muligheder.",
+  "Pattern": "Følg det ønskede format.",
+  "SameAs": "Værdierne stemmer ikke overens."
+}

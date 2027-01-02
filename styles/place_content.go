@@ -50,7 +50,7 @@ func PlaceContentBetween() ApplyProp {
 func PlaceContentAround() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(placeContentProp): "space-aroud",
+			string(placeContentProp): "space-around",
 		}
 	}
 }

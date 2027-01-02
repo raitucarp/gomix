@@ -97,7 +97,7 @@ func (popover *RootComponent) Palette(palette ui.Palette) *RootComponent {
 // closes it: Escape and clicks outside no longer dismiss it.
 func (popover *RootComponent) Manual() *RootComponent {
 	if popover.content != nil {
-		popover.content.element.AddAttribute("popover", "manual")
+		popover.content.element.PopoverManual()
 	}
 	return popover
 }

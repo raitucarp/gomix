@@ -9,17 +9,6 @@ func (e *HtmlElement) AutoCapitalize(capitalize AutoCapitalize) *HtmlElement {
 	return e
 }
 
-// AutoCorrect sets whether the browser may correct spelling as the reader
-// types.
-func (e *HtmlElement) AutoCorrect(correct bool) *HtmlElement {
-	if correct {
-		e.AddAttribute("autocorrect", "on")
-	} else {
-		e.AddAttribute("autocorrect", "off")
-	}
-	return e
-}
-
 // AutoFocus focuses the element when the page or its dialog opens.
 func (e *HtmlElement) AutoFocus() *HtmlElement {
 	e.AddAttributeBool("autofocus")
@@ -73,16 +62,5 @@ func (e *HtmlElement) Nonce(value string) *HtmlElement {
 // Slot sets the slot of a shadow root the element goes into.
 func (e *HtmlElement) Slot(name string) *HtmlElement {
 	e.AddAttribute("slot", name)
-	return e
-}
-
-// WritingSuggestions sets whether the browser may suggest how to finish
-// what the reader types.
-func (e *HtmlElement) WritingSuggestions(suggest bool) *HtmlElement {
-	if suggest {
-		e.AddAttribute("writingsuggestions", "true")
-	} else {
-		e.AddAttribute("writingsuggestions", "false")
-	}
 	return e
 }

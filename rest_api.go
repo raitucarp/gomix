@@ -58,6 +58,12 @@ func (app *Application) handler() http.Handler {
 	}
 	for _, operation := range app.rest.operations {
 		server.Handle(operation.method, operation.path, operation.handler)
+		if operation.skipsCSRFCheck {
+			app.skipCSRFCheck(operation.path)
+		}
+	}
+	for _, route := range app.routes {
+		server.Handle(route.method, route.path, route.handler)
 	}
 	languages := app.siteLanguages()
 	for _, live := range app.liveRoutes {
@@ -66,5 +72,10 @@ func (app *Application) handler() http.Handler {
 		}
 	}
 	app.routeWeb(server)
-	return server
+	if app.static != "" {
+		// A static build writes files: sessions, forgery tokens and
+		// per-request nonces have no request to belong to.
+		return server
+	}
+	return app.wrapLayers(server)
 }

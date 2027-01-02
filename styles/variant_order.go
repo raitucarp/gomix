@@ -76,6 +76,16 @@ func rankOf(v StyleVariant) int {
 	return len(variantOrder)
 }
 
+// rankOfName returns the rank of the variant named name, as rankOf ranks
+// it. A concrete parameterized variant ranks with its base, found with its
+// name, so its name and template are looked up together.
+func rankOfName(name string) int {
+	if p, ok := paramVariantByName(name); ok {
+		return rankOf(p.base)
+	}
+	return rankOf(VariantNameOfAttr(name))
+}
+
 // compareVariantNames orders variant names ("md", "dark:hover",
 // "has-1a2b3c4d") so that a rule whose conditions apply more narrowly
 // comes later, whatever order its variants were nested in. Like Tailwind
@@ -101,7 +111,7 @@ func descendingRanks(name string) []int {
 	parts := strings.Split(name, ":")
 	ranks := make([]int, len(parts))
 	for i, part := range parts {
-		ranks[i] = rankOf(VariantNameOfAttr(part))
+		ranks[i] = rankOfName(part)
 	}
 	slices.SortFunc(ranks, func(x, y int) int { return cmp.Compare(y, x) })
 	return ranks

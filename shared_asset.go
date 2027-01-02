@@ -13,10 +13,12 @@ import (
 	"github.com/tdewolff/minify/v2"
 	"github.com/tdewolff/minify/v2/css"
 	"github.com/tdewolff/minify/v2/js"
+	"github.com/tdewolff/minify/v2/svg"
 )
 
-// sharedAssetFolder is where a site keeps the stylesheets and scripts its
-// pages share: stylesheets in css/ and scripts in js/.
+// sharedAssetFolder is where a site keeps the stylesheets, scripts and
+// drawings its pages share: stylesheets in css/, scripts in js/ and sprites
+// of drawings in svg/.
 const sharedAssetFolder = "/public/"
 
 // sharedAssetHash is how many hexadecimal digits of a file's hash name it
@@ -39,6 +41,7 @@ type assetKind struct {
 var (
 	stylesheetAsset = assetKind{folder: "css/", extension: ".css", mediaType: "text/css"}
 	scriptAsset     = assetKind{folder: "js/", extension: ".js", mediaType: "text/javascript"}
+	spriteAsset     = assetKind{folder: "svg/", extension: ".svg", mediaType: "image/svg+xml"}
 )
 
 // sharedAsset is a shared file's media type and minified contents.
@@ -53,14 +56,15 @@ var sharedAssets = struct {
 	byAddress map[string]sharedAsset
 }{byAddress: map[string]sharedAsset{}}
 
-// assetMinifier minifies shared stylesheets and scripts. It is safe for
-// concurrent use.
+// assetMinifier minifies shared stylesheets, scripts and sprites. It is
+// safe for concurrent use.
 var assetMinifier = newAssetMinifier()
 
 func newAssetMinifier() *minify.M {
 	minifier := minify.New()
 	minifier.AddFunc(stylesheetAsset.mediaType, css.Minify)
 	minifier.AddFunc(scriptAsset.mediaType, js.Minify)
+	minifier.AddFunc(spriteAsset.mediaType, svg.Minify)
 	return minifier
 }
 
@@ -127,5 +131,5 @@ func writeSharedAssets(directory string) {
 			continue
 		}
 	}
-	log.Printf("Generated: %d shared stylesheets and scripts in %s\n", len(addresses), filepath.Join(directory, filepath.FromSlash(sharedAssetFolder)))
+	log.Printf("Generated: %d shared stylesheets, scripts and sprites in %s\n", len(addresses), filepath.Join(directory, filepath.FromSlash(sharedAssetFolder)))
 }

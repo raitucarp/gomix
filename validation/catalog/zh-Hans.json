@@ -1,0 +1,15 @@
+{
+  "Required": "此字段为必填项。",
+  "Invalid": "请输入有效的值。",
+  "MinimumLength": "最小长度：{minimum:number}。",
+  "MaximumLength": "最大长度：{maximum:number}。",
+  "MinimumCount": "最少项数：{minimum:number}。",
+  "MaximumCount": "最多项数：{maximum:number}。",
+  "Minimum": "最小值：{minimum}。",
+  "Maximum": "最大值：{maximum}。",
+  "Email": "请输入有效的电子邮件地址。",
+  "WebAddress": "请输入有效的网址。",
+  "OneOf": "请从给出的选项中选择一项。",
+  "Pattern": "请符合所要求的格式。",
+  "SameAs": "两个值不一致。"
+}

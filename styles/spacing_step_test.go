@@ -3,6 +3,8 @@ package styles
 import (
 	"strings"
 	"testing"
+
+	"github.com/raitucarp/gomix/value"
 )
 
 func TestSpacingTakesFractionalSteps(t *testing.T) {
@@ -25,6 +27,24 @@ func TestSpacingTakesFractionalSteps(t *testing.T) {
 	for _, c := range cases {
 		if css := renderCSS(t, ".c", c.prop); !strings.Contains(css, c.want) {
 			t.Errorf("%s: want %q in:\n%s", c.name, c.want, css)
+		}
+	}
+}
+
+// TestBasisTakesASpacingStep checks that a plain number given to Basis is a
+// step of the spacing scale, as Tailwind CSS reads basis-4.
+func TestBasisTakesASpacingStep(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		prop ApplyProp
+		want string
+	}{
+		{"Basis(Number(4))", Basis(value.Number(4)), ".c{flex-basis:calc(var(--spacing) * 4)}"},
+		{"Basis(Number(2.5))", Basis(value.Number(2.5)), ".c{flex-basis:calc(var(--spacing) * 2.5)}"},
+		{"Basis(Rem(10))", Basis(value.Rem(10)), ".c{flex-basis:10rem}"},
+	} {
+		if css := renderCSS(t, ".c", c.prop); css != c.want {
+			t.Errorf("%s:\n got %s\nwant %s", c.name, css, c.want)
 		}
 	}
 }

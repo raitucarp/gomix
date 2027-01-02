@@ -13,12 +13,16 @@ var chosenWithoutHighlight = styles.SelectorParam(".gomix-segmented-control:not(
 // recipe is the segmented control's default look.
 var recipe = ui.NewRecipe("segmented-control",
 	ui.RecipeBase(
+		// In forced-colours mode the indicator behind the chosen item takes the
+		// highlight colour, as its tint and shadow would vanish.
+		ui.PartStyle(partIndicator, ui.ForcedColorsKeep(styles.BgColor(value.SystemHighlight))),
 		ui.RootStyle(
 			styles.Relative(), styles.InlineFlex(), styles.P(1), styles.Gap(1),
-			styles.BgColor(ui.TokenSurfaceTint), styles.RoundedMd(), styles.Shadow(insetHairline),
+			styles.BgColor(ui.TokenSurfaceTint), styles.RoundedMd(), insetHairline, insetHairlineColor,
 			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.6))),
 		),
 		ui.PartStyle(partIndicator,
+			// physical: the script moves it by the chosen item's offsetLeft.
 			styles.Absolute(), styles.Top(0), styles.Left(0), styles.Z(0), styles.RoundedSm(),
 			styles.BgColor(ui.TokenSurface), styles.Shadow(raised),
 			styles.TransitionTransform(), styles.Duration(200),
@@ -31,7 +35,7 @@ var recipe = ui.NewRecipe("segmented-control",
 			styles.Hover(styles.TextColor(ui.TokenInk)),
 			styles.Has(styles.SelectorParam(":checked"), styles.TextColor(ui.TokenInk)),
 			styles.Is(chosenWithoutHighlight, styles.BgColor(ui.TokenSurface), styles.Shadow(raised)),
-			styles.Has(styles.SelectorParam(":focus-visible"), styles.Shadow(focusRing)),
+			styles.Has(styles.SelectorParam(":focus-visible"), focusRing, focusRingColor),
 			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed(), styles.Hover(styles.TextColor(ui.TokenInkSoft))),
 		),
 		ui.PartStyle(partInput, styles.SrOnly(), styles.OverflowHidden()), // SrOnly alone emits overflow:overflow

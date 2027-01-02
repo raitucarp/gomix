@@ -27,7 +27,7 @@ func Root(items ...*ItemComponent) *RootComponent {
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
 	indicator.AddAttributeBool("hidden")
-	indicator.AriaHidden(true)
+	indicator.AriaHidden()
 	indicatorBinding.Bind(indicator)
 	control.element.Children(indicator)
 
@@ -83,7 +83,7 @@ func (control *RootComponent) Required() *RootComponent {
 	if len(control.items) > 0 {
 		control.items[0].input.AddAttributeBool("required")
 	}
-	control.element.AriaRequired(true)
+	control.element.AriaRequired()
 	return control
 }
 

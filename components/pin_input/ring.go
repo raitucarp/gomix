@@ -2,24 +2,17 @@ package pin_input
 
 import (
 	"github.com/raitucarp/gomix/components/ui"
+	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/value"
-	"strings"
 )
 
-// ring is a box shadow that draws a line just outside an element's edge,
-// used as the focus ring so it follows the element's rounded corners.
-type ring struct {
-	width value.Value
-	color value.Value
-}
-
-// Value renders the shadow, e.g. "0 0 0 1px var(--gomix-palette-halo)".
-func (line ring) Value() string {
-	return strings.Join([]string{"0", "0", "0", line.width.Value(), line.color.Value()}, " ")
-}
-
-// focusRing is the ring a focused cell shows.
-var focusRing = ring{width: value.Px(1), color: ui.TokenPaletteHalo}
-
-// errorRing is the ring a focused invalid cell shows.
-var errorRing = ring{width: value.Px(1), color: ui.TokenEdgeError}
+// The focus ring is a ring, not a box shadow of its own, so it draws over
+// the cell's shadow instead of replacing it, following its rounded corners.
+var (
+	// focusRing draws the ring a focused cell shows.
+	focusRing = styles.Ring(value.Px(1))
+	// focusRingColor is its colour.
+	focusRingColor = styles.RingColor(ui.TokenPaletteHalo)
+	// errorRingColor is its colour on a focused invalid cell.
+	errorRingColor = styles.RingColor(ui.TokenEdgeError)
+)

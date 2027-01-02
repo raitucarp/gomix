@@ -15,7 +15,7 @@ type IndicatorComponent struct {
 func Indicator(icon components.IsComponent) *IndicatorComponent {
 	tag := element.Div(icon.Element()).Element()
 	recipe.Part(tag, partIndicator)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return &IndicatorComponent{element: tag}
 }
 

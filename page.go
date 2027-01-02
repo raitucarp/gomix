@@ -3,13 +3,13 @@ package gomix
 import (
 	"io"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/schema"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
@@ -33,8 +33,11 @@ const (
 )
 
 type Page struct {
-	path          LocationPath
-	title         string
+	path  LocationPath
+	title string
+	// titlePhrase names the page in each language in place of title; see
+	// PageTitleTranslation.
+	titlePhrase   *i18n.Phrase
 	titleTemplate string
 	component     pageComponent
 	fragment      pageComponent
@@ -80,8 +83,13 @@ type Page struct {
 	request   *http.Request
 	response  http.ResponseWriter
 	params    map[string]any
+	// redirect sends the reader on from this request's page; see
+	// Page.Redirect.
+	redirect *PageRedirect
 
 	staticGenerationPaths []string
+	// middleware wraps the page's requests; see PageMiddleware.
+	middleware []Middleware
 }
 
 func newPage(path LocationPath) *Page {
@@ -171,21 +179,6 @@ func (page *Page) Inherit(path LocationPath, params ...PageParam) *Page {
 
 type Pages []*Page
 
-func (page *Page) applyTitle(defaultTitle string, titleTemplate string) {
-	if page.title == "" {
-		page.title = defaultTitle
-	}
-	page.plainTitle = page.title
-
-	if titleTemplate != "" {
-		t := fasttemplate.New(titleTemplate, "{", "}")
-		page.title = t.ExecuteString(map[string]any{
-			"title": page.title,
-		})
-	}
-	page.titleTemplate = titleTemplate
-}
-
 func (page *Page) Request() *http.Request {
 	return page.request
 }
@@ -199,7 +192,9 @@ func (page *Page) write() {
 	body := page.Render(element.LanguageCode(page.Language()))
 
 	page.response.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if page.kind == pageNotFound {
+	if page.redirect != nil {
+		page.redirect.send(page.response, page.request)
+	} else if page.kind == pageNotFound {
 		page.response.WriteHeader(http.StatusNotFound)
 	}
 	io.WriteString(page.response, body)
@@ -210,7 +205,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 	for _, p := range page.children {
 		p.flattened = true
 
-		p.applyTitle(page.title, page.titleTemplate)
+		p.applyTitle(page.title, page.titlePhrase, page.titleTemplate)
 
 		layouts := []pageComponent{}
 		if page.layout != nil && page.component != nil {
@@ -237,6 +232,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 		if p.spoken == nil {
 			p.spoken = page.spoken
 		}
+		p.middleware = inheritMiddleware(page.middleware, p.middleware)
 
 		pages = append(pages, p)
 		if len(p.children) > 0 {
@@ -255,6 +251,9 @@ func (page *Page) Children(pages Pages) {
 }
 
 func (page *Page) Render(lang element.LanguageCode) string {
+	// The page numbers the names its components declare from here, in the
+	// order they come in its stylesheets, scripts and markup.
+	names := generatedname.StartPage(page.nameAddress())
 	theLayout := components.Component(utility.Slot())
 	for _, pageLayout := range page.layouts {
 		appliedLayout := pageLayout(page)
@@ -262,18 +261,19 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	}
 	language := i18n.Language(lang)
 	translate(theLayout.Element().GetNode(), language, page.languages, page.addressLanguages)
+	title, plainTitle := page.titlesIn(language)
 
 	head := []element.IsHeadElement{
 		element.Meta().CharSetUTF8(),
 		element.Meta().NameViewport().Content("width=device-width, initial-scale=1.0"),
 		element.Title(
-			fasttemplate.New(page.title, "{", "}").ExecuteString(page.params),
+			fasttemplate.New(title, "{", "}").ExecuteString(page.params),
 		),
 	}
 	if page.description != "" {
 		head = append(head, element.Meta().NameDescription().Content(page.description))
 	}
-	head = append(head, page.searchHead(fasttemplate.New(page.plainTitle, "{", "}").ExecuteString(page.params))...)
+	head = append(head, page.searchHead(fasttemplate.New(plainTitle, "{", "}").ExecuteString(page.params))...)
 	for _, entry := range page.headElements {
 		// Pages share the app's head elements: each renders its own copy.
 		head = append(head, headCopy{entry.Element().Clone()})
@@ -283,16 +283,18 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		head = append(head, element.Link().Href(stylesheet).Rel("stylesheet"))
 	}
 
-	for _, address := range page.sharedStylesheets(theLayout) {
+	for _, address := range page.sharedStylesheets(theLayout, names) {
 		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
-	if own := page.ownStylesheet(theLayout); strings.TrimSpace(own) != "" {
-		head = append(head, element.Style(own))
+	for _, address := range page.ownStylesheets(theLayout, names) {
+		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
+	// The drawings move to sprites while their svg elements still say
+	// their width and height, which painting moves into classes.
+	shareDrawings(theLayout.Element().GetNode())
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
-		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
+		head = append(head, element.Link().Href(shareNamed(stylesheetAsset, paint, names)).Rel("stylesheet"))
 	}
-	shareRepeatedIcons(theLayout.Element().GetNode())
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {
@@ -307,34 +309,20 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	// The scripts the app adds are files every page running them shares,
 	// loaded where they were written, so they run as they did inline.
 	for _, contents := range joinScripts(page.scripts) {
-		head = append(head, element.Script().Src(share(scriptAsset, contents)))
+		head = append(head, element.Script().Src(shareNamed(scriptAsset, contents, names)))
 	}
 
 	document := element.Html(
 		element.Head(head...),
-		element.Body(
-			theLayout,
-		),
+		pageBody(theLayout),
 	).Lang(lang)
 	if language.Direction() == i18n.RightToLeft {
 		document.Element().DirRtl()
 	}
+	rewriteDocument(page.request, document.Element().GetNode())
 	layout := components.Component(document)
 
-	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))
-}
-
-func PageTitle(title string) AppParam {
-	return func(app *Application) (scope Scope, fn func(params ...any)) {
-		return PageScope, func(params ...any) {
-			if len(params) > 0 {
-				if page, ok := params[0].(*Page); ok {
-					page.title = title
-				}
-			}
-
-		}
-	}
+	return "<!DOCTYPE html>" + names.Rewrite(minifyPage(components.Render(layout)))
 }
 
 func StaticGenerationPath(paths ...string) AppParam {

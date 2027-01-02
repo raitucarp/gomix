@@ -19,7 +19,7 @@ func TriggerItem(children ...components.IsComponent) *TriggerItemComponent {
 	tag := newItem(partTriggerItem, element.AriaRoleMenuItem, "", children)
 	tag.RemoveAttribute("data-value")
 	tag.AriaHasPopupMenu()
-	tag.AriaExpanded(false)
+	tag.AriaNotExpanded()
 	chevron := glyph.Render(ui.GlyphChevronRight)
 	chevron.Style(styles.MsAuto())
 	tag.Children(chevron)

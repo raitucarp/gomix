@@ -2,7 +2,7 @@
 // is drawn, so every use gets its own element.
 func ToolbarButton(label string, icon func() IconsIsIcon) IsComponent {
 	return Button(
-		icon().Element().AriaHidden(true).Style(W(4), H(4)),
+		icon().Element().AriaHidden().Style(W(4), H(4)),
 		Text(label),
 	)
 }

@@ -46,7 +46,7 @@ func sectionMenuLink(section, current SiteSection, children ...IsComponent) *Nav
 // tagline.
 func sectionMenuEntry(section SiteSection) IsComponent {
 	return Div(
-		Span(Icon(sectionIcon(section)).SizeSm()).Element().AriaHidden(true).Element().Style(panelIconStyle...),
+		Span(Icon(sectionIcon(section)).BeforeParent()).Element().Style(panelIconStyle...),
 		Div(
 			Span(Translation(section.Title)).Element().Style(panelTitleStyle...),
 			Span(Translation(section.Tagline)).Element().Style(panelTaglineStyle...),
@@ -64,7 +64,7 @@ var (
 	panelEntryStyle        = []ApplyProp{CssFlex(), ItemsStart(), Gap(3), Py(0.5)}
 	panelIconStyle         = []ApplyProp{
 		CssFlex(), ItemsCenter(), JustifyCenter(), W(8), H(8), ShrinkBy(Number(0)), RoundedMd(),
-		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft),
+		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), Before(W(4), H(4)),
 	}
 	panelTextStyle    = []ApplyProp{CssFlex(), FlexCol(), Gap(0.5), MinW(0)}
 	panelTitleStyle   = []ApplyProp{TextSm(), FontMedium(), TextColor(TokenInk)}

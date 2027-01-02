@@ -29,9 +29,9 @@ func glyphMaskStyle(name ui.GlyphName) []styles.ApplyProp {
 }
 
 // glyphMask masks an element with a glyph drawn when the recipe's CSS is
-// compiled, for each page, rather than when the package loads, so a glyph
-// an app replaces with ReplaceGlyph shows in the native picker as it does
-// in the scripted one.
+// compiled rather than when the package loads, so a glyph an app replaces
+// with ReplaceGlyph shows in the native picker as it does in the scripted
+// one: the compiled CSS is kept only until a glyph is replaced.
 func glyphMask(name ui.GlyphName) styles.ApplyProp {
 	return func(style *styles.Style) styles.StyleProp {
 		return styles.Mask(value.Url(glyphImage(name)))(style)

@@ -6,10 +6,13 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
+// Basis sets the initial main size of a flex item. A plain number is a
+// step of the spacing scale, as Tailwind CSS reads basis-4: Number(4) is
+// calc(var(--spacing) * 4). Any other value is written as is.
 func Basis(val value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(flexBasisProp): val.Value(),
+			string(flexBasisProp): spacingOrValue(val),
 		}
 	}
 }
@@ -139,6 +142,15 @@ func Basis7xl() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
 			string(flexBasisProp): s.theme.UseVarKey(themeContainer, "7xl"),
+		}
+	}
+}
+
+// BasisPx sets the flex basis to one pixel.
+func BasisPx() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(flexBasisProp): "1px",
 		}
 	}
 }

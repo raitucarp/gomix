@@ -54,7 +54,9 @@ function gomixCombobox(options) {
 
     content: {
       "@mousedown"(event) { event.preventDefault(); },
-      "@htmx:after-swap"() {
+      // htmx tells of a swap's settling on the list it swapped, inside
+      // the content.
+      "@htmx:after:settle"() {
         this.matches = this.options().filter((e) => !e.hasAttribute("data-create")).length;
         this.highlighted = "";
         this.first();

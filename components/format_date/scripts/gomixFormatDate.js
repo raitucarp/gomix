@@ -1,7 +1,9 @@
 // Formats the date of a time element again with Intl.
 //
 // A date is written with Intl.DateTimeFormat and the options' dateStyle,
-// timeStyle and timeZone. A relative time is written with
+// timeStyle and timeZone, in the Gregorian calendar the server writes,
+// even where a language's own default is another, as Thai's and
+// Persian's are. A relative time is written with
 // Intl.RelativeTimeFormat, counted from options.base or from now, and
 // written again every minute so it stays current. options.locale is a
 // language tag, or undefined for the reader's own language.
@@ -31,7 +33,7 @@ function gomixFormatDate(options) {
       const moment = new Date(this.$el.dateTime);
       const locale = options.locale || undefined;
       if (!options.relative) {
-        const format = { dateStyle: options.dateStyle, timeStyle: options.timeStyle, timeZone: options.timeZone };
+        const format = { dateStyle: options.dateStyle, timeStyle: options.timeStyle, timeZone: options.timeZone, calendar: "gregory" };
         this.$el.textContent = new Intl.DateTimeFormat(locale, format).format(moment);
         return;
       }

@@ -22,7 +22,7 @@ func Routes() []AppParam {
 		JavaScripts(colorSchemeScript, tableOfContentsScript, playgroundScript, templatePreviewScript, notFoundScript, lazyStylesheetsScript),
 		WebAddons(
 			HighlightAddon(HighlightLight(HighlightStyleGitHub), HighlightDark(HighlightStyleGitHubDark), HighlightTabSize(2)),
-			MotionAddon(), MathAddon(), ChartAddon(), ThreeAddon(), DiagramAddon(),
+			MotionAddon(), MathAddon(), ChartAddon(), MapAddon(), ThreeAddon(), DiagramAddon(),
 			RouterAddon(RouterViewTransitions()), StateAddon(),
 			HyperScriptAddon(HyperScriptExtensionComponent, HyperScriptExtensionWorker),
 		),

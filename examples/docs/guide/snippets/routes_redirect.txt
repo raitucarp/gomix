@@ -1,0 +1,16 @@
+func newPostPage(page *Page) IsComponent {
+	if page.Request().Method == http.MethodPost {
+		post, problem := publish(page.Request())
+		if problem == "" {
+			// 303 See Other: a reload gets the post, it does not publish again.
+			return page.Redirect(PostRoute.Href(PostAddress{Slug: post.Slug}))
+		}
+		return postForm(problem)
+	}
+	return postForm("")
+}
+
+// The old address of the archive, for good: 308 Permanent Redirect.
+PageAt("/blog/archive", PageComponent(func(page *Page) IsComponent {
+	return page.Redirect(ArchiveRoute.Href(ArchiveAddress{})).Permanent()
+}))

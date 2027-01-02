@@ -22,7 +22,7 @@ func (app *Application) routeWeb(server Server) {
 		case pageNormal:
 			for _, language := range page.SpokenLanguages() {
 				path := languagePath(language, languages, string(page.path))
-				if routes.add(MethodAny, path, http.HandlerFunc(page.handler)) {
+				if routes.add(MethodAny, path, wrapMiddleware(page.middleware, http.HandlerFunc(page.handler))) {
 					pagePaths = append(pagePaths, path)
 				}
 			}
@@ -40,7 +40,7 @@ func (app *Application) routeWeb(server Server) {
 		fragment.languages = languages
 		fragment.addressLanguages = app.web.addressLanguages
 		for _, language := range spokenLanguages(fragment.spoken, languages) {
-			routes.add(MethodAny, languagePath(language, languages, string(fragment.path)), http.HandlerFunc(fragment.handler))
+			routes.add(MethodAny, languagePath(language, languages, string(fragment.path)), wrapMiddleware(fragment.middleware, http.HandlerFunc(fragment.handler)))
 		}
 	}
 

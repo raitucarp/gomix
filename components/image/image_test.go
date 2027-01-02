@@ -6,6 +6,7 @@ import (
 
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
+	"github.com/raitucarp/gomix/value"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -23,7 +24,7 @@ func TestImageLoadsLazily(t *testing.T) {
 }
 
 func TestEagerDimensionsAndSources(t *testing.T) {
-	html := Root("/hero.jpg", "").Eager().Dimensions(1200, 600).Sources("/hero-600.jpg 600w, /hero.jpg 1200w", "100vw").Element().Render()
+	html := Root("/hero.jpg", "").Eager().Dimensions(1200, 600).Sources(element.Sources().Width("/hero-600.jpg", 600).Width("/hero.jpg", 1200), element.Sizes().Otherwise(value.ViewportWidth(100))).Element().Render()
 	for _, want := range []string{`loading="eager"`, `fetchpriority="high"`, `width="1200"`, `height="600"`, `srcset="/hero-600.jpg 600w, /hero.jpg 1200w"`, `sizes="100vw"`, `alt=""`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("image lacks %s:\n%s", want, html)

@@ -3,10 +3,11 @@ module github.com/raitucarp/gomix/examples/docs
 go 1.26.0
 
 require (
-	github.com/raitucarp/gomix v0.1.0
+	github.com/raitucarp/gomix v0.1.1
 	github.com/raitucarp/gomix/addons/alpinejs v0.3.1
 	github.com/raitucarp/gomix/addons/chart v0.0.0
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
+	github.com/raitucarp/gomix/addons/geomap v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
 	github.com/raitucarp/gomix/addons/highlight v0.0.0
 	github.com/raitucarp/gomix/addons/markdown v0.0.0
@@ -73,14 +74,17 @@ require (
 )
 
 require (
-	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
+	github.com/alecthomas/chroma/v3 v3.1.1 // indirect
+	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
-	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
+	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
-	github.com/yuin/goldmark v1.8.8 // indirect
-	github.com/yuin/goldmark-emoji v1.0.6 // indirect
+	github.com/yuin/goldmark-emoji/v2 v2.0.3 // indirect
+	github.com/yuin/goldmark/v2 v2.2.1 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 )
@@ -128,6 +132,8 @@ replace github.com/raitucarp/gomix/addons/motion => ../../addons/motion
 replace github.com/raitucarp/gomix/addons/math => ../../addons/math
 
 replace github.com/raitucarp/gomix/addons/chart => ../../addons/chart
+
+replace github.com/raitucarp/gomix/addons/geomap => ../../addons/geomap
 
 replace github.com/raitucarp/gomix/addons/three => ../../addons/three
 

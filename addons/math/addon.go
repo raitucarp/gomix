@@ -31,7 +31,7 @@ var (
 	loaded     string
 )
 
-// Addon typesets formulas with KaTeX: the release given, such as "0.19.5",
+// Addon typesets formulas with KaTeX: the release given, such as "0.19.8",
 // or Version when none is. Only pages that hold a formula load it.
 func Addon(version ...string) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {

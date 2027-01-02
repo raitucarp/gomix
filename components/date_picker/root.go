@@ -83,13 +83,13 @@ func (picker *RootComponent) update() {
 		control.AriaLabelledBy(element.ElementIdentifier(id + "-label"))
 	}
 	if picker.isRange {
-		control.Children(picker.input("start", "Start date", 0))
+		control.Children(picker.input("start", messages.Messages.StartDate(), messages.Messages.NamedStartDate(picker.label), 0))
 		separator := element.Span(element.Text("–")).Element()
 		recipe.Part(separator, partRangeSeparator)
-		separator.AriaHidden(true)
-		control.Children(separator, picker.input("end", "End date", 1))
+		separator.AriaHidden()
+		control.Children(separator, picker.input("end", messages.Messages.EndDate(), messages.Messages.NamedEndDate(picker.label), 1))
 	} else {
-		control.Children(picker.input("date", "Date", 0))
+		control.Children(picker.input("date", messages.Messages.Date(), messages.Messages.NamedDate(picker.label), 0))
 	}
 
 	trigger := element.Button(glyph.Render(ui.GlyphCalendar)).TypeButton().Element()
@@ -105,7 +105,7 @@ func (picker *RootComponent) update() {
 	content := element.Div().Element()
 	recipe.Part(content, partContent)
 	content.Id(element.ElementIdentifier(id + "-content"))
-	content.AddAttribute("popover", "auto")
+	content.Popover()
 	content.RoleDialog()
 	content.AriaLabelTranslation(picker.chooseLabel())
 	contentBinding.Bind(content)
@@ -131,17 +131,19 @@ func (picker *RootComponent) update() {
 }
 
 // input renders one segmented date input: the date, or a range's start
-// or end.
-func (picker *RootComponent) input(part string, name string, index int) *dateinput.RootComponent {
+// or end. It is named by name, or by labelledName, which takes the
+// picker's label, when the picker has one; either is said in the page's
+// language.
+func (picker *RootComponent) input(part string, name i18n.Phrase, labelledName i18n.Phrase, index int) *dateinput.RootComponent {
 	input := dateinput.Root(picker.name + "-" + part).Segmented().Unsubmitted().
 		Variant(dateinput.Variant(picker.variant)).Size(dateinput.Size(picker.size))
 	if picker.order != "" {
 		input.Order(dateinput.Order(picker.order))
 	}
 	if picker.label != "" {
-		name = picker.label + ", " + strings.ToLower(name[:1]) + name[1:]
+		name = labelledName
 	}
-	input.AccessibleName(name)
+	input.AccessibleNameTranslation(name)
 	if index < len(picker.value) {
 		input.DefaultValue(picker.value[index])
 	}
@@ -205,7 +207,11 @@ func (picker *RootComponent) presetList() *element.HtmlElement {
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
-		button.AriaPressed(value == current)
+		if value == current {
+			button.AriaPressed()
+		} else {
+			button.AriaNotPressed()
+		}
 		presetBinding.Bind(button)
 		list.Children(button)
 	}

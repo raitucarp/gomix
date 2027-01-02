@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"golang.org/x/net/html"
 )
 
@@ -20,6 +21,11 @@ const styleAttributePrefix = "data-style-"
 // The name is 8 hex digits (32 bits) of a SHA-256 hash, which keeps
 // collisions unlikely across the distinct styles of a site; a collision
 // would make two different styles share one rule.
+//
+// Styles that name a generated name, such as a state machine's attribute,
+// hash without its number, and the class ends with the name, which the
+// page numbers: the class then reads the same whatever order pages render
+// in, and styles alike but for their names keep classes apart.
 func (e *HtmlElement) styleClassName() string {
 	var styles []html.Attribute
 	for _, attribute := range e.node.Attr {
@@ -29,17 +35,19 @@ func (e *HtmlElement) styleClassName() string {
 	}
 	slices.SortFunc(styles, func(a, b html.Attribute) int { return strings.Compare(a.Key, b.Key) })
 
-	hasher := sha256.New()
+	var written strings.Builder
 	for _, attribute := range styles {
-		hasher.Write([]byte(attribute.Key))
-		hasher.Write([]byte{'='})
-		hasher.Write([]byte(attribute.Val))
-		hasher.Write([]byte{'\n'})
+		written.WriteString(attribute.Key)
+		written.WriteByte('=')
+		written.WriteString(attribute.Val)
+		written.WriteByte('\n')
 	}
+	hashed, names := generatedname.Hashable(written.String())
+	sum := sha256.Sum256([]byte(hashed))
 
 	prefix := "css"
 	if e.prefixCss != "" {
 		prefix = e.prefixCss
 	}
-	return prefix + "-" + hex.EncodeToString(hasher.Sum(nil))[:8]
+	return prefix + "-" + hex.EncodeToString(sum[:])[:8] + names
 }

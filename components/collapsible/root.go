@@ -33,7 +33,7 @@ func (collapsible *RootComponent) DefaultOpen() *RootComponent {
 func (collapsible *RootComponent) Disabled() *RootComponent {
 	collapsible.element.AddAttributeBool("data-disabled")
 	trigger := collapsible.trigger.element
-	trigger.AriaDisabled(true)
+	trigger.AriaDisabled()
 	trigger.AddAttribute("tabindex", "-1")
 	return collapsible
 }

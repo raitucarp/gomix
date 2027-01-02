@@ -6,15 +6,15 @@ package htmx
 type SyncStrategy string
 
 const (
-	// SyncDrop drops this request while the other is in flight; htmx's
-	// default.
+	// SyncDrop drops this request while the other is in flight.
 	SyncDrop SyncStrategy = "drop"
 	// SyncAbort drops this request while the other is in flight, and
 	// aborts this one when the other is sent.
 	SyncAbort SyncStrategy = "abort"
 	// SyncReplace aborts the request in flight and sends this one.
 	SyncReplace SyncStrategy = "replace"
-	// SyncQueueFirst queues the first request made during one in flight.
+	// SyncQueueFirst queues the first request made during one in flight;
+	// htmx's default.
 	SyncQueueFirst SyncStrategy = "queue first"
 	// SyncQueueLast queues the last request made during one in flight.
 	SyncQueueLast SyncStrategy = "queue last"

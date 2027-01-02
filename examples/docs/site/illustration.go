@@ -13,7 +13,7 @@ import (
 // it is hidden from assistive technology.
 func illustration(tile illustrationTile) *HtmlElement {
 	frame := Div().Element().Style(illustrationFrameStyle...)
-	frame.AriaHidden(true)
+	frame.AriaHidden()
 	if !slices.Contains(illustrations.Dark, tile.Sheet) {
 		return frame.Children(sheetImage(tile.Sheet, tile, In(darkPage(), Brightness(darkBrightness))))
 	}

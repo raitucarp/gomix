@@ -18,19 +18,19 @@ func init() {
 
 // localization is what a segmented date input is rendered again from.
 type localization struct {
-	Name           string `json:"name"`
-	Label          string `json:"label,omitempty"`
-	Value          string `json:"value,omitempty"`
-	Min            string `json:"min,omitempty"`
-	Max            string `json:"max,omitempty"`
-	Order          Order  `json:"order,omitempty"`
-	Separator      string `json:"separator,omitempty"`
-	Unsubmitted    bool   `json:"unsubmitted,omitempty"`
-	AccessibleName string `json:"accessibleName,omitempty"`
-	Disabled       bool   `json:"disabled,omitempty"`
-	ReadOnly       bool   `json:"readOnly,omitempty"`
-	Required       bool   `json:"required,omitempty"`
-	Invalid        bool   `json:"invalid,omitempty"`
+	Name           string        `json:"name"`
+	Label          *savedWording `json:"label,omitempty"`
+	Value          string        `json:"value,omitempty"`
+	Min            string        `json:"min,omitempty"`
+	Max            string        `json:"max,omitempty"`
+	Order          Order         `json:"order,omitempty"`
+	Separator      string        `json:"separator,omitempty"`
+	Unsubmitted    bool          `json:"unsubmitted,omitempty"`
+	AccessibleName *savedWording `json:"accessibleName,omitempty"`
+	Disabled       bool          `json:"disabled,omitempty"`
+	ReadOnly       bool          `json:"readOnly,omitempty"`
+	Required       bool          `json:"required,omitempty"`
+	Invalid        bool          `json:"invalid,omitempty"`
 }
 
 // shownLanguage is the language the input is rendered in: the page's,
@@ -42,16 +42,19 @@ func (input *RootComponent) shownLanguage() i18n.Language {
 	return input.language
 }
 
-// writtenDate is the order of the segments and the separator between
-// them: those chosen, else those of the language the input is rendered
-// in.
+// writtenDate is the order of the segments, the separator between them
+// and the text after the last: those chosen, else those of the language
+// the input is rendered in. A chosen order or separator drops the
+// language's ending, which belongs to its own way of writing a date.
 func (input *RootComponent) writtenDate() languageOrder {
 	written := orderOf(input.shownLanguage())
 	if input.order != "" {
 		written.order = input.order
+		written.ending = ""
 	}
 	if input.separator != "" {
 		written.separator = input.separator
+		written.ending = ""
 	}
 	return written
 }
@@ -65,8 +68,8 @@ func (input *RootComponent) followLanguage() {
 		return
 	}
 	state, _ := json.Marshal(localization{
-		Name: input.name, Label: input.labelText, Value: input.value, Min: input.min, Max: input.max,
-		Order: input.order, Separator: input.separator, Unsubmitted: !input.submitted, AccessibleName: input.accessibleName,
+		Name: input.name, Label: input.labelWording.saved(), Value: input.value, Min: input.min, Max: input.max,
+		Order: input.order, Separator: input.separator, Unsubmitted: !input.submitted, AccessibleName: input.accessibleName.saved(),
 		Disabled: input.disabled, ReadOnly: input.readOnly, Required: input.required, Invalid: input.invalid,
 	})
 	dateInputLocalizer.Attach(input.element, string(state))
@@ -85,10 +88,10 @@ func localize(target *element.HtmlElement, language i18n.Language, state string)
 	input.value, input.min, input.max = saved.Value, saved.Min, saved.Max
 	input.order, input.separator = saved.Order, saved.Separator
 	input.segmented, input.submitted = true, !saved.Unsubmitted
-	input.accessibleName = saved.AccessibleName
+	input.accessibleName = saved.AccessibleName.restored()
 	input.disabled, input.readOnly, input.required, input.invalid = saved.Disabled, saved.ReadOnly, saved.Required, saved.Invalid
-	if saved.Label != "" {
-		input.Label(saved.Label)
+	if label := saved.Label.restored(); !label.empty() {
+		input.labelWith(label)
 	} else {
 		input.update()
 	}

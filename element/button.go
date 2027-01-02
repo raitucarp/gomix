@@ -37,9 +37,9 @@ func (b *button) Form(identifier ElementIdentifier) *button {
 	return b
 }
 
-// FormEncodingType says how the form's fields are encoded when this
-// button sends it, in place of the form's own.
-func (b *button) FormEncodingType(encoding EncType) *button {
+// FormEncoding says how the form's fields are encoded when this button
+// sends it, in place of the form's own.
+func (b *button) FormEncoding(encoding FormEncoding) *button {
 	b.el.AddAttribute("formenctype", string(encoding))
 	return b
 }

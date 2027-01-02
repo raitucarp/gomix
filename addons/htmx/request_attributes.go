@@ -13,8 +13,8 @@ const (
 
 // The attributes that open a connection to an address in the site.
 const (
-	connectSocketAttribute      = "ws-connect"
-	connectEventStreamAttribute = "sse-connect"
+	connectSocketAttribute      = "hx-ws:connect"
+	connectEventStreamAttribute = "hx-sse:connect"
 )
 
 // A page in another language sends its requests to the same addresses in

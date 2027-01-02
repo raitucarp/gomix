@@ -36,15 +36,17 @@ func (grid *RootComponent) Rows(count int) *RootComponent {
 }
 
 // TemplateColumns sets the column tracks, as in
-// TemplateColumns(Literal("200px 1fr")).
-func (grid *RootComponent) TemplateColumns(tracks value.Value) *RootComponent {
-	grid.element.Style(styles.GridColsBy(tracks))
+// TemplateColumns(Px(200), FreeSpace(1)) for a 200px column beside one
+// taking the rest of the width.
+func (grid *RootComponent) TemplateColumns(track value.GridTrackEntry, more ...value.GridTrackEntry) *RootComponent {
+	grid.element.Style(styles.GridColumnTracks(track, more...))
 	return grid
 }
 
-// TemplateRows sets the row tracks.
-func (grid *RootComponent) TemplateRows(tracks value.Value) *RootComponent {
-	grid.element.Style(styles.GridRowsBy(tracks))
+// TemplateRows sets the row tracks, as in TemplateRows(Auto(),
+// FreeSpace(1), Auto()).
+func (grid *RootComponent) TemplateRows(track value.GridTrackEntry, more ...value.GridTrackEntry) *RootComponent {
+	grid.element.Style(styles.GridRowTracks(track, more...))
 	return grid
 }
 

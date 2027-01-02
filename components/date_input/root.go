@@ -12,15 +12,16 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element    *element.HtmlElement
-	label      *element.HtmlElement
-	labelText  string
-	field      *element.HtmlElement
-	name       string
-	identifier string
-	value      string
-	min        string
-	max        string
+	element *element.HtmlElement
+	label   *element.HtmlElement
+	// labelWording is what the label says.
+	labelWording wording
+	field        *element.HtmlElement
+	name         string
+	identifier   string
+	value        string
+	min          string
+	max          string
 	// order and separator are those the app chose, or empty to take the
 	// page's language's.
 	order     Order
@@ -30,7 +31,7 @@ type RootComponent struct {
 	language       i18n.Language
 	segmented      bool
 	submitted      bool
-	accessibleName string
+	accessibleName wording
 	disabled       bool
 	readOnly       bool
 	required       bool
@@ -85,8 +86,8 @@ func (input *RootComponent) native() *element.HtmlElement {
 			field.AddAttribute(attribute, value)
 		}
 	}
-	if input.accessibleName != "" {
-		field.AriaLabel(input.accessibleName)
+	if !input.accessibleName.empty() {
+		input.accessibleName.nameOf(field)
 	}
 	if !input.submitted {
 		field.RemoveAttribute("name")
@@ -105,8 +106,8 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	if input.label != nil {
 		control.AriaLabelledBy(element.ElementIdentifier(input.identifier + "-label"))
 	}
-	if input.accessibleName != "" {
-		control.AriaLabel(input.accessibleName)
+	if !input.accessibleName.empty() {
+		input.accessibleName.nameOf(control)
 	}
 	values := map[string]string{}
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
@@ -119,10 +120,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	}
 	for index, name := range written.order.segments() {
 		if index > 0 {
-			separator := element.Span(element.Text(written.separator)).Element()
-			recipe.Part(separator, partSeparator)
-			separator.AriaHidden(true)
-			control.Children(separator)
+			control.Children(separatorOf(written.separator))
 		}
 		segment := element.Span().Element()
 		recipe.Part(segment, partSegment)
@@ -131,7 +129,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segment.AriaLabelTranslation(segmentLabels[name])
 		segment.AriaValueMinimum(1)
 		segment.AriaValueMaximum(float64(segmentMaximums[name]))
-		segment.AddAttribute("inputmode", "numeric")
+		segment.InputModeNumeric()
 		if values[name] != "" {
 			if number, err := strconv.ParseFloat(values[name], 64); err == nil {
 				segment.AriaValueNow(number)
@@ -150,6 +148,9 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
+	if written.ending != "" {
+		control.Children(separatorOf(written.ending))
+	}
 	hidden := element.Input().TypeHidden().Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
 	if !input.submitted {
@@ -166,6 +167,15 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	return control
 }
 
+// separatorOf renders text written between segments, or after the last,
+// hidden from assistive technology, which reads each segment by name.
+func separatorOf(text string) *element.HtmlElement {
+	separator := element.Span(element.Text(text)).Element()
+	recipe.Part(separator, partSeparator)
+	separator.AriaHidden()
+	return separator
+}
+
 // states marks an input element, or a segment, disabled, read-only,
 // required or invalid.
 func (input *RootComponent) states(target *element.HtmlElement) {
@@ -174,25 +184,25 @@ func (input *RootComponent) states(target *element.HtmlElement) {
 		if native {
 			target.AddAttributeBool("disabled")
 		} else {
-			target.AriaDisabled(true)
+			target.AriaDisabled()
 		}
 	}
 	if input.readOnly {
 		if native {
 			target.AddAttributeBool("readonly")
 		} else {
-			target.AriaReadOnly(true)
+			target.AriaReadOnly()
 		}
 	}
 	if input.required {
 		if native {
 			target.AddAttributeBool("required")
 		} else {
-			target.AriaRequired(true)
+			target.AriaRequired()
 		}
 	}
 	if input.invalid {
-		target.AriaInvalid(true)
+		target.AriaInvalid()
 	}
 }
 

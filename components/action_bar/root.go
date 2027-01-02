@@ -28,7 +28,7 @@ func Root(identifier string, children ...components.IsComponent) *RootComponent 
 	positioner := element.Div(panel).Element()
 	recipe.Part(positioner, partPositioner)
 	positioner.Id(element.ElementIdentifier(identifier))
-	positioner.AddAttribute("popover", "manual")
+	positioner.PopoverManual()
 	positioner.RoleToolbar()
 	positioner.AriaLabelTranslation(messages.Messages.Actions())
 	element := element.Div(positioner).Element()

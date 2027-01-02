@@ -67,18 +67,18 @@ func (field channelField) render() *element.HtmlElement {
 	if field.maximum == "" {
 		input.AddAttribute("type", "text")
 		input.AddAttribute("maxlength", "9")
-		input.AddAttribute("spellcheck", "false")
+		input.NoSpellcheck()
 	} else {
 		input.AddAttribute("type", "number")
 		input.AddAttribute("min", "0")
 		input.AddAttribute("max", field.maximum)
-		input.AddAttribute("inputmode", "numeric")
+		input.InputModeNumeric()
 	}
 	channelInputBinding.Bind(input)
 
 	letter := element.Span(element.Text(field.letter)).Element()
 	recipe.Part(letter, partChannelLabel)
-	letter.AriaHidden(true)
+	letter.AriaHidden()
 
 	element := element.Span(letter).Element()
 	element.ChangeTagName("label")

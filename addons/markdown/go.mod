@@ -4,8 +4,8 @@ go 1.26.0
 
 require (
 	github.com/raitucarp/gomix v0.1.0
-	github.com/yuin/goldmark v1.8.8
-	github.com/yuin/goldmark-emoji v1.0.6
+	github.com/yuin/goldmark-emoji/v2 v2.0.3
+	github.com/yuin/goldmark/v2 v2.2.1
 	golang.org/x/net v0.65.0
 )
 

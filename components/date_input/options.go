@@ -4,6 +4,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"time"
 )
 
@@ -12,11 +13,22 @@ const isoLayout = "2006-01-02"
 
 // Label shows a label above the field and names the field with it.
 func (input *RootComponent) Label(text string) *RootComponent {
+	return input.labelWith(textWording(text))
+}
+
+// LabelTranslation shows a label above the field and names the field
+// with it, said in the page's language.
+func (input *RootComponent) LabelTranslation(phrase i18n.Phrase) *RootComponent {
+	return input.labelWith(phraseWording(phrase))
+}
+
+// labelWith shows words as the field's label.
+func (input *RootComponent) labelWith(words wording) *RootComponent {
 	if input.label != nil {
 		input.element.GetNode().RemoveChild(input.label.GetNode())
 	}
-	input.labelText = text
-	input.label = element.Label(element.Text(text)).Element()
+	input.labelWording = words
+	input.label = element.Label(words.content()).Element()
 	recipe.Part(input.label, partLabel)
 	input.label.Id(element.ElementIdentifier(input.identifier + "-label"))
 	if !input.segmented {

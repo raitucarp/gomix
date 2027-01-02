@@ -87,7 +87,7 @@ func htmxFeedback() IsComponent {
 		Target("#" + htmxFeedbackId).
 		Confirm("Load the greeting?").
 		Indicator("#" + htmxSpinnerId).
-		DisabledElementThis().
+		DisableThis().
 		SwapDelay(time.Second).
 		IgnoreTitle()
 	spinner := readout("Loading…").Class("htmx-indicator")

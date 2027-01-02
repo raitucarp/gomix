@@ -31,9 +31,9 @@ func RadioItemGroup(children ...components.IsComponent) *RadioItemGroupComponent
 func (group *RadioItemGroupComponent) Value(value string) *RadioItemGroupComponent {
 	for _, item := range group.items {
 		if item.value == value {
-			item.element.AriaChecked(true)
+			item.element.AriaChecked()
 		} else {
-			item.element.AriaChecked(false)
+			item.element.AriaNotChecked()
 		}
 	}
 	return group

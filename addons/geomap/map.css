@@ -1,0 +1,60 @@
+@layer gomix.recipes {
+  [data-map] {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--gomix-edge, #e8e8e8);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  [data-map] > [data-map-canvas] {
+    block-size: var(--gomix-map-height, 360px);
+    inline-size: 100%;
+  }
+
+  /* The list of places shows until the map is drawn, then stays for
+     screen readers only. */
+  [data-map]:not([data-map-drawn]) > [data-map-canvas] {
+    display: none;
+  }
+
+  [data-map][data-map-drawn] > [data-map-places] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-map-places] {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 1rem;
+    list-style: none;
+  }
+
+  [data-map-places] > li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  [data-map] .maplibregl-marker:focus-visible {
+    outline: 2px solid var(--gomix-palette-halo, #0891b2);
+    outline-offset: 2px;
+    border-radius: 50%;
+  }
+
+  [data-map] .maplibregl-popup-content {
+    background: var(--gomix-surface, #ffffff);
+    color: var(--gomix-ink, #202020);
+  }
+
+  @media (forced-colors: active) {
+    [data-map] {
+      border-color: CanvasText;
+    }
+  }
+}

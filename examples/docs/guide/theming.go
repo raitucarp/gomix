@@ -6,7 +6,7 @@ func init() {
 		Order:      5,
 		Slug:       "theming",
 		Title:      "Theming and presets",
-		Summary:    "Themes, the Open Props preset, dark mode and palettes.",
+		Summary:    "Themes, the Open Props and high-contrast presets, dark mode and palettes.",
 		Content:    theming,
 		Parameters: []AppParam{pageTheme(themingGuideTheme()...)},
 	})
@@ -36,6 +36,11 @@ func theming() IsComponent {
 		Paragraph("Each Open Props variable is also a typed token, such as OpenPropsGray5, OpenPropsRadius2 or OpenPropsShadow3. A token renders var(--name), so it goes wherever a style takes a value: Rounded(OpenPropsRadius3), Shadow(OpenPropsShadow2), BgColor(OpenPropsIndigo6). This page has a theme of its own with the Open Props tokens in it, so the examples below are live."),
 		Example("Open Props tokens as style values", openPropsCard),
 		Example("The Open Props radius scale", openPropsRadii),
+
+		Subheading("The high-contrast preset"),
+		Paragraph("The highcontrast package, theme/presets/highcontrast, is the default theme with every colour scale pushed to its ends, so text, borders and solid fills stand out as strongly as they can on the page's surfaces. Its names are prefixed HighContrast. HighContrastTheme is the whole preset as a theme. HighContrastParams are its colours as params, to layer onto another theme built on the Radix colour scales. HighContrastWhenPreferred are the same colours inside @media (prefers-contrast: more), so only readers who ask their system for more contrast get them."),
+		CodeListing(themingHighContrastSnippet),
+		Paragraph("Forced-colours mode, such as Windows High Contrast, needs no preset. The browser replaces the page's colours with the reader's few system colours and drops every shadow, so every recipe a page uses brings rules for that mode: focus draws an outline in the system's highlight colour, selected, checked, pressed and current parts take the highlight colours, controls keep a visible edge and disabled parts take the system's grey."),
 
 		Subheading("Dark mode"),
 		Paragraph("Dark mode follows the reader's operating system through prefers-color-scheme. A theme's dark values are emitted inside @media (prefers-color-scheme: dark), so a variable with a dark value switches by itself, and the Open Props preset carries its own dark values."),

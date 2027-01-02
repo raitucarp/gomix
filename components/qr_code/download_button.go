@@ -4,7 +4,6 @@ import (
 	"encoding/base64"
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
-	"strconv"
 )
 
 // DownloadButtonComponent is a link that downloads a QR code as an SVG
@@ -28,7 +27,7 @@ func DownloadButton(code *RootComponent, fileName string, children ...components
 		file := standaloneImage(grid, code.margin).Render()
 		tag.AddAttribute("href", "data:image/svg+xml;base64,"+base64.StdEncoding.EncodeToString([]byte(file)))
 	} else {
-		tag.AriaDisabled(true)
+		tag.AriaDisabled()
 	}
 	return &DownloadButtonComponent{element: tag}
 }
@@ -39,13 +38,8 @@ func (button *DownloadButtonComponent) Element() *element.HtmlElement { return b
 // standaloneImage returns an SVG document of grid: black modules on a
 // white ground, with a quiet zone of margin modules.
 func standaloneImage(grid *matrix, margin int) *element.HtmlElement {
-	side := strconv.Itoa(grid.size + 2*margin)
-	image := element.Svg().Element()
-	image.AddAttribute("xmlns", "http://www.w3.org/2000/svg")
-	image.AddAttribute("viewBox", "0 0 "+side+" "+side)
-	image.AddAttribute("width", side+"0")
-	image.AddAttribute("height", side+"0")
-	image.AddAttribute("shape-rendering", "crispEdges")
+	side := grid.size + 2*margin
+	image := element.Svg().Standalone().ViewBox(0, 0, side, side).Width(side * 10).Height(side * 10).ShapeRenderingCrispEdges().Element()
 
 	ground := element.Span().Element()
 	ground.ChangeTagName("rect")

@@ -16,7 +16,7 @@ type TextComponent struct {
 func Text(lines int) *TextComponent {
 	theElement := element.Div().Element()
 	recipe.Part(theElement, partText)
-	theElement.AriaHidden(true)
+	theElement.AriaHidden()
 	text := &TextComponent{element: theElement}
 	for range max(lines, 1) {
 		line := element.Div().Element()

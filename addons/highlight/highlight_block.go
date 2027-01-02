@@ -4,14 +4,15 @@ import (
 	"iter"
 	"strings"
 
-	"github.com/alecthomas/chroma/v2"
+	"github.com/alecthomas/chroma/v3"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )
 
 // highlightBlock replaces the text of a block with a span per line and a
-// span per token, and yields the token types it used.
-func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
+// span per token, and yields the token types it used. A token that looks
+// like plain text in both styles stays plain text in its line, with no span.
+func highlightBlock(b block, chosen settings, plain *plainTokens) iter.Seq[chroma.TokenType] {
 	lines := tokenize(textOf(b.code), b.language)
 	marked := parseLineRanges(attribute(b.pre, highlightLinesAttribute) + "," + attribute(b.code, highlightLinesAttribute))
 
@@ -50,7 +51,7 @@ func highlightBlock(b block, chosen settings) iter.Seq[chroma.TokenType] {
 				delete(emphasized, s.text)
 				text = emphasis(text)
 			}
-			if s.tokenType == chroma.Text || s.tokenType == chroma.TextWhitespace {
+			if plain.plain(s.tokenType) {
 				lineSpan.AppendChild(text)
 				continue
 			}

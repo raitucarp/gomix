@@ -151,3 +151,25 @@ func TestEndMarksLineUpWithTheEnds(t *testing.T) {
 		}
 	}
 }
+
+// TestFocusRingDrawsOverTheThumbShadow checks that a focused thumb keeps
+// its shadow and draws the focus ring over it: the ring is a ring, not a
+// shadow that would replace the thumb's.
+func TestFocusRingDrawsOverTheThumbShadow(t *testing.T) {
+	halo := ui.TokenPaletteHalo.Value()
+	var focused, shadowed bool
+	for _, rule := range recipe.CSS(theme.Default) {
+		if strings.Contains(rule, ":focus-visible") && strings.Contains(rule, "--ring-shadow:0 0 0 calc(2px") && strings.Contains(rule, "--ring-color:"+halo) {
+			focused = true
+		}
+		if strings.Contains(rule, "--shadow:") && !strings.Contains(rule, ":focus") {
+			shadowed = true
+		}
+		if strings.Contains(rule, "--shadow:") && strings.Contains(rule, halo) {
+			t.Errorf("a shadow, not a ring, draws the focus ring: %s", rule)
+		}
+	}
+	if !focused || !shadowed {
+		t.Errorf("focused thumb rings %v, thumb has a shadow %v:\n%s", focused, shadowed, strings.Join(recipe.CSS(theme.Default), "\n"))
+	}
+}

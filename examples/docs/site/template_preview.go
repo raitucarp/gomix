@@ -84,9 +84,9 @@ func templatePreview(template TemplatePage) *HtmlElement {
 		button := Button(Icon(size.icon), Translation(size.label)).VariantOutline().SizeSm()
 		button.Element().AddAttribute(templateWidthAttribute, size.width)
 		if size.width == "" {
-			button.Element().AriaPressed(true)
+			button.Element().AriaPressed()
 		} else {
-			button.Element().AriaPressed(false)
+			button.Element().AriaNotPressed()
 		}
 		buttons = append(buttons, button)
 	}

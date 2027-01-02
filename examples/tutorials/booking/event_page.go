@@ -21,7 +21,7 @@ func eventPage(page *Page) IsComponent {
 		if draft.Valid() {
 			booking, err := office.Book(event.Slug, draft)
 			if err == nil {
-				return seeOther(page, BookingRoute.Href(BookingAddress{Reference: booking.Reference}))
+				return page.Redirect(BookingRoute.Href(BookingAddress{Reference: booking.Reference}))
 			}
 			refusal = refusalOf(err)
 		}

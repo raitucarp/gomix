@@ -9,7 +9,7 @@ Htmx(quote).SwapOnServerEvent(PriceChanged)
 
 // Or an element sends its own request each time the event comes.
 chart := Div()
-Htmx(chart).Get("/charts/GO").Trigger(HtmxServerEventOf(PriceChanged))
+Htmx(chart).Get("/charts/GO").TriggerWith(HtmxServerEventOf(PriceChanged))
 
 board := Div(quote, chart)
 Htmx(board).ConnectEventStream(PricesRoute.Href(MarketAddress{Market: "GO"}))

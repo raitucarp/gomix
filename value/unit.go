@@ -27,6 +27,17 @@ func Px[T Numeric](value T) *Unit[T] {
 	return &Unit[T]{value: value, suffix: "px"}
 }
 
+// ViewportWidth is a length in hundredths of the viewport's width:
+// ViewportWidth(50) is half of it.
+func ViewportWidth[T Numeric](value T) *Unit[T] {
+	return &Unit[T]{value: value, suffix: "vw"}
+}
+
+// ViewportHeight is a length in hundredths of the viewport's height.
+func ViewportHeight[T Numeric](value T) *Unit[T] {
+	return &Unit[T]{value: value, suffix: "vh"}
+}
+
 type PercentageValue struct {
 	value float64
 }

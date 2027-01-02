@@ -69,5 +69,5 @@ func TestDeferredWithNothingElse(t *testing.T) {
 // The addon brings the script that settles deferred parts.
 func TestAddonSettlesDeferredParts(t *testing.T) {
 	page := generate(t, func() components.IsComponent { return router.Deferred("/a/") }, router.Addon())
-	mustContain(t, page, "htmx:afterSwap", "data-router-failed", "hx-get=/a/")
+	mustContain(t, page, "htmx:after:swap", "data-router-failed", "hx-get=/a/")
 }

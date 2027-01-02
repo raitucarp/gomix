@@ -1,0 +1,3 @@
+var Shortcuts = NewModule("shortcuts", func(installer *ModuleInstaller) {
+	installer.Use(JavaScripts(shortcutsScript))
+})

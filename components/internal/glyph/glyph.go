@@ -5,9 +5,11 @@ package glyph
 
 import (
 	"sync"
+	"sync/atomic"
 
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/icons"
+	"github.com/raitucarp/gomix/value"
 )
 
 // Name names a glyph.
@@ -21,6 +23,9 @@ var replacements struct {
 	icons map[Name]Icon
 }
 
+// revision counts the glyphs replaced so far.
+var revision atomic.Uint64
+
 // Replace makes components draw icon wherever they draw the glyph name.
 func Replace(name Name, icon Icon) {
 	replacements.Lock()
@@ -29,6 +34,14 @@ func Replace(name Name, icon Icon) {
 		replacements.icons = map[Name]Icon{}
 	}
 	replacements.icons[name] = icon
+	revision.Add(1)
+}
+
+// Revision changes whenever a glyph is replaced, so what is made from
+// glyphs, such as the CSS of a recipe whose styles draw one, can be kept
+// until then.
+func Revision() uint64 {
+	return revision.Load()
 }
 
 // Render returns the glyph as an SVG element sized to the surrounding text
@@ -46,9 +59,8 @@ func Render(name Name) *element.HtmlElement {
 	}
 
 	el := icon().Element()
-	el.AddAttribute("width", "1em")
-	el.AddAttribute("height", "1em")
-	el.AriaHidden(true)
+	element.SvgFrom(el).Size(value.Em(1))
+	el.AriaHidden()
 	el.AddAttribute("data-glyph", string(name))
 	return el
 }

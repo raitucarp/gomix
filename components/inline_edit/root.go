@@ -143,7 +143,7 @@ func (inlineEdit *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the text as failing validation.
 func (inlineEdit *RootComponent) Invalid() *RootComponent {
-	inlineEdit.field.field().AriaInvalid(true)
+	inlineEdit.field.field().AriaInvalid()
 	inlineEdit.element.AddAttributeBool("data-invalid")
 	return inlineEdit
 }

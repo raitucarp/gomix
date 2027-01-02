@@ -11,6 +11,9 @@ import (
 // valid CSS.
 var recipe = ui.NewRecipe("radio-indicator",
 	ui.RecipeBase(
+		// The dot is painted in the text colour, which forced-colours mode
+		// would turn into the background: keep it in the system's text colour.
+		ui.PartStyle(partDot, ui.ForcedColorsKeep(styles.BgColor(value.SystemCanvasText))),
 		ui.RootStyle(
 			styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone(),
 			styles.Border(), styles.BorderColor(ui.TokenEdge), styles.Rounded(value.Percent(50)),

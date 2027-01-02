@@ -1,0 +1,23 @@
+func signUpPage(page *Page) IsComponent {
+	var form SignUp
+	var failures validation.Errors
+	if page.Request().Method == http.MethodPost {
+		form, failures = BindForm[SignUp](page)
+		if failures == nil {
+			createAccount(form)
+			Flash(page).Success("Welcome aboard.")
+			...
+		}
+	}
+	return Form(
+		Field(
+			FieldLabel(Text("Email")),
+			Input().TypeEmail().Name("email").Value(form.Email),
+		).Required().ValidationErrors(failures),
+		Field(
+			FieldLabel(Text("Password")),
+			Input().TypePassword().Name("password"),
+		).Required().ValidationErrors(failures),
+		Button(Text("Sign up")).TypeSubmit(),
+	).MethodPost()
+}

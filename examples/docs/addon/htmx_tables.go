@@ -40,11 +40,11 @@ func htmxTargetTable() *HtmlElement {
 func htmxSocketTable() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "Attribute", "What it does"},
-		[]string{"ConnectSocket", "ws-connect, hx-ext", "open a web socket and swap in the HTML it sends"},
-		[]string{"SendToSocket", "ws-send", "send the form over the socket, as JSON, when it is triggered"},
-		[]string{"ConnectEventStream", "sse-connect, sse-close, hx-ext", "open a stream of server-sent events, closing it on an event when given one"},
-		[]string{"SwapOnServerEvent", "sse-swap", "swap in the data of the events named"},
-		[]string{"HtmxServerEventOf", "hx-trigger", "send the element's request each time an event comes"},
+		[]string{"ConnectSocket", "hx-ws:connect", "open a web socket and swap in the HTML it sends"},
+		[]string{"SendToSocket", "hx-ws:send", "send the form over the socket, as JSON, when it is triggered"},
+		[]string{"ConnectEventStream", "hx-sse:connect, hx-sse:close", "open a stream of server-sent events, swap in its unnamed messages, and close it on an event when given one"},
+		[]string{"SwapOnServerEvent", "data-sse-swap", "swap in the data of the events named, with gomix's extension"},
+		[]string{"HtmxServerEventOf", "hx-trigger", "a trigger, for TriggerWith: send the element's request each time an event comes"},
 	)
 }
 
@@ -70,9 +70,9 @@ func htmxSwapModifierTable() *HtmlElement {
 		[]string{"SwapDelay", "swap:500ms", "wait before swapping"},
 		[]string{"SettleDelay", "settle:1s", "wait between the swap and the settle step"},
 		[]string{"IgnoreTitle", "ignoreTitle:true", "keep the response's title out of the page"},
-		[]string{"Scroll, ScrollTop, ScrollBottom, ScrollOf", "scroll:top", "scroll the target, or another element, to an edge"},
-		[]string{"Show, ShowTop, ShowBottom, ShowOf, ShowNone", "show:top", "scroll the page to show an edge, or not at all"},
-		[]string{"FocusScroll, NoFocusScroll", "focus-scroll:true", "scroll to a focused input in the new content, or not"},
+		[]string{"Scroll, ScrollTop, ScrollBottom, ScrollOf", "scroll:top scrollTarget:#log", "scroll the target, or another element, to an edge"},
+		[]string{"Show, ShowTop, ShowBottom, ShowOf, ShowNone", "show:top showTarget:#log", "scroll the page to show an edge, or not at all"},
+		[]string{"FocusScroll, NoFocusScroll", "focusScroll:true", "scroll to a focused input in the new content, or not"},
 	)
 }
 
@@ -89,7 +89,7 @@ func htmxEventTable() *HtmlElement {
 		[]string{"HtmxLoad", "TriggerLoad", "when the element is loaded into the page"},
 		[]string{"HtmxRevealed", "TriggerRevealed", "when the element scrolls into view"},
 		[]string{"HtmxIntersect", "TriggerIntersect", "when the element starts to intersect the viewport"},
-		[]string{"HtmxEventOf(name)", "", "any other event, such as htmx:afterSwap or your own"},
+		[]string{"HtmxEventOf(name)", "", "any other event, such as htmx:after:swap or your own"},
 	)
 }
 
@@ -101,11 +101,10 @@ func htmxTriggerModifierTable() *HtmlElement {
 		[]string{"Changed", "changed", "send only when the value has changed"},
 		[]string{"Delay", "delay:500ms", "wait until the events pause, then send once"},
 		[]string{"Throttle", "throttle:1s", "send at most once per interval"},
-		[]string{"From, FromThis, FromNext, FromPrevious", "from:body", "listen on other elements"},
+		[]string{"From, FromThis, FromNext, FromPrevious", "from:'closest form'", "listen on other elements"},
 		[]string{"FromDocument, FromWindow", "from:document", "listen on the document or the window"},
 		[]string{"EventTarget", "target:li", "send only for events whose target matches a CSS selector"},
 		[]string{"Consume", "consume", "keep the event from requests on parent elements"},
-		[]string{"Queue, QueueFirst, QueueLast, QueueAll, QueueNone", "queue:last", "which events to keep while a request runs"},
 		[]string{"Root, Threshold", "root:#list threshold:0.5", "the area and the share of the element Intersect measures"},
 	)
 }
@@ -116,20 +115,18 @@ func htmxParameterTable() *HtmlElement {
 		[]string{"Vals", "hx-vals", "add values, written as JSON"},
 		[]string{"Headers", "hx-headers", "add headers, written as JSON"},
 		[]string{"Include, IncludeThis, IncludeNext, IncludePrevious", "hx-include", "add the values of other elements"},
-		[]string{"ParamsAll, ParamsNone, ParamsOnly, ParamsExcept", "hx-params", "choose which parameters to send"},
 		[]string{"MultipartEncoding", "hx-encoding", "send multipart/form-data, for file uploads"},
-		[]string{"RequestTimeout, RequestWithCredentials, RequestWithoutHeaders", "hx-request", "a timeout, cookies for other origins, no HX- headers"},
+		[]string{"RequestTimeout, RequestWithCredentials", "hx-config", "a timeout, in place of a minute, and cookies for other origins"},
 	)
 }
 
 func htmxHistoryTable() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "Attribute", "What it does"},
-		[]string{"Boost, NoBoost", "hx-boost", "turn links and forms inside into htmx requests, or stop that"},
+		[]string{"Boost, NoBoost", "hx-boost", "turn the link or form into an htmx request, or, after Inherited, those inside; or stop that"},
 		[]string{"PushURL, PushURLTo, NoPushURL", "hx-push-url", "push the address, or another, into the history, or not"},
 		[]string{"ReplaceURL, ReplaceURLTo, NoReplaceURL", "hx-replace-url", "replace the current history entry, or not"},
-		[]string{"NoHistory", "hx-history", "keep the page out of the history cache"},
-		[]string{"HistoryElement", "hx-history-elt", "save and restore this element for history, not the body"},
+		[]string{"HistoryElement", "hx-history-elt", "swap the page into this element on back and forward, not into the body"},
 	)
 }
 
@@ -137,9 +134,9 @@ func htmxFeedbackTable() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "Attribute", "What it does"},
 		[]string{"Indicator, IndicatorThis, IndicatorNext, IndicatorPrevious", "hx-indicator", "the element that gets the htmx-request class during a request"},
-		[]string{"DisabledElement, DisabledElementThis, …Next, …Previous", "hx-disabled-elt", "disable elements during a request"},
+		[]string{"Disable, DisableThis, DisableNext, DisablePrevious", "hx-disable", "disable elements during a request"},
 		[]string{"Confirm", "hx-confirm", "ask the user before sending"},
-		[]string{"Prompt", "hx-prompt", "ask for a value, sent in the HX-Prompt header"},
+		[]string{"Prompt", "hx-prompt", "ask for a value, sent in the HX-Prompt header, with HtmxExtensionPrompt"},
 		[]string{"Validate", "hx-validate", "check the form's fields before sending"},
 	)
 }
@@ -148,20 +145,18 @@ func htmxSyncTable() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "Writes", "When requests overlap"},
 		[]string{"SyncWith, SyncWithThis, SyncWithNext, SyncWithPrevious", "closest form", "the element whose requests this one is ordered with (itself by default)"},
-		[]string{"SyncDrop", "drop", "drop this request (the default)"},
+		[]string{"SyncDrop", "drop", "drop this request"},
 		[]string{"SyncAbort", "abort", "drop this one, and abort it when the other is sent"},
 		[]string{"SyncReplace", "replace", "abort the running request and send this one"},
-		[]string{"SyncQueueFirst, SyncQueueLast, SyncQueueAll", "queue last", "queue the first, the last or every request"},
+		[]string{"SyncQueueFirst, SyncQueueLast, SyncQueueAll", "queue last", "queue the first (the default), the last or every request"},
 	)
 }
 
 func htmxProcessingTable() *HtmlElement {
 	return DataTable(
 		[]string{"Method", "Attribute", "What it does"},
-		[]string{"Disable", "hx-disable", "htmx ignores the element and its children"},
+		[]string{"Inherited", "hx-target:inherited", "the attributes written after it apply to the element's descendants too"},
+		[]string{"Ignore", "hx-ignore", "htmx ignores the element and its children"},
 		[]string{"Preserve", "hx-preserve", "keep the element, by id, when a swap replaces its parent"},
-		[]string{"Extensions", "hx-ext", "turn on htmx extensions, such as HtmxExtensionWebSocket"},
-		[]string{"Inherit, InheritAll", "hx-inherit", "let children inherit attributes, when inheritance is off"},
-		[]string{"Disinherit, DisinheritAll", "hx-disinherit", "stop children inheriting attributes"},
 	)
 }

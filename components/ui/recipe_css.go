@@ -32,7 +32,15 @@ func (r *Recipe) CSS(t *theme.Theme) []string {
 // CSSWithin compiles the recipe like CSS, with every selector inside
 // scope, such as [data-design="harbour"], so the rules style only the
 // components below an element. An empty scope gives the rules CSS gives.
+//
+// The rules are compiled once for each theme and scope and kept until a
+// glyph is replaced, so the pages using a recipe share the work.
 func (r *Recipe) CSSWithin(t *theme.Theme, scope string) []string {
+	return r.compiledRules(t, scope)
+}
+
+// compile compiles the recipe's rules for the theme inside scope.
+func (r *Recipe) compile(t *theme.Theme, scope string) []string {
 	if scope != "" {
 		scope += " "
 	}
@@ -50,7 +58,12 @@ func (r *Recipe) CSSWithin(t *theme.Theme, scope string) []string {
 
 	add(r.base, "")
 	for _, v := range r.variants {
-		add(v.parts, attributeSelector(v.key, v.value))
+		condition := attributeSelector(v.key, v.value)
+		if r.unwritten(v.key) && r.defaults[v.key] == v.value {
+			// A root without the attribute has the default.
+			condition = ":is(" + condition + ",:not([data-" + string(v.key) + "]))"
+		}
+		add(v.parts, condition)
 	}
 	for _, c := range r.compounds {
 		condition := ""

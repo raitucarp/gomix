@@ -11,10 +11,10 @@ import "strconv"
 func pageGroup(heading *PageGroup, pages []DocumentationPage, currentPath LocationPath) IsComponent {
 	group := Details(
 		Summary(
-			Span(Icon(heading.Icon()).SizeSm()).Element().Style(pageGroupIconStyle...),
+			Span(Icon(heading.Icon()).BeforeParent()).Element().Style(pageGroupIconStyle...),
 			Span(Translation(heading.Title)).Element().Style(pageGroupTitleStyle...),
 			Span(Text(strconv.Itoa(len(pages)))).Element().Style(pageGroupCountStyle...),
-			Span(Icon(LuChevronDown()).SizeSm()).Element().Style(pageGroupChevronStyle...),
+			Span(Icon(LuChevronDown()).BeforeParent()).Element().Style(pageGroupChevronStyle...),
 		).Element().Style(pageGroupSummaryStyle...),
 		pageLinks(pages, currentPath).Style(pageGroupLinksStyle...),
 	)
@@ -48,10 +48,10 @@ var (
 	}
 	pageGroupIconStyle = []ApplyProp{
 		CssFlex(), ItemsCenter(), JustifyCenter(), W(6), H(6), RoundedMd(), FlexNone(),
-		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft),
+		TextColor(TokenPaletteInk), BgColor(TokenPaletteSurfaceSoft), Before(W(4), H(4)),
 	}
 	pageGroupTitleStyle   = []ApplyProp{Grow(), MinW(0), Truncate()}
 	pageGroupCountStyle   = []ApplyProp{TextXs(), TextColor(TokenInkFaint), FontNormal(), TabularNums()}
-	pageGroupChevronStyle = []ApplyProp{CssFlex(), TextColor(TokenInkFaint), TransitionTransform(), Duration(200), In(openGroup, ScaleY(-100))}
+	pageGroupChevronStyle = []ApplyProp{CssFlex(), TextColor(TokenInkFaint), TransitionTransform(), Duration(200), In(openGroup, ScaleY(-100)), Before(W(4), H(4))}
 	pageGroupLinksStyle   = []ApplyProp{Mt(1), Mb(2), Ml(5), Pl(2), BorderL(), BorderColor(TokenEdgeFaint)}
 )

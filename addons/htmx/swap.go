@@ -7,14 +7,16 @@ import (
 
 // swapSpecification is the value of hx-swap: a style and its modifiers.
 type swapSpecification struct {
-	style       SwapStyle
-	transition  bool
-	swapDelay   string
-	settleDelay string
-	ignoreTitle bool
-	scroll      string
-	show        string
-	focusScroll string
+	style        SwapStyle
+	transition   bool
+	swapDelay    string
+	settleDelay  string
+	ignoreTitle  bool
+	scroll       string
+	scrollTarget Selector
+	show         string
+	showTarget   Selector
+	focusScroll  string
 }
 
 // String writes the specification as hx-swap reads it.
@@ -38,11 +40,17 @@ func (swap swapSpecification) String() string {
 	if swap.scroll != "" {
 		words = append(words, "scroll:"+swap.scroll)
 	}
+	if swap.scrollTarget != "" {
+		words = append(words, "scrollTarget:"+quoted(swap.scrollTarget))
+	}
 	if swap.show != "" {
 		words = append(words, "show:"+swap.show)
 	}
+	if swap.showTarget != "" {
+		words = append(words, "showTarget:"+quoted(swap.showTarget))
+	}
 	if swap.focusScroll != "" {
-		words = append(words, "focus-scroll:"+swap.focusScroll)
+		words = append(words, "focusScroll:"+swap.focusScroll)
 	}
 	return strings.Join(words, " ")
 }
@@ -87,34 +95,34 @@ func (builder *htmx) IgnoreTitle() *htmx {
 
 // Scroll scrolls the target to an edge after the swap.
 func (builder *htmx) Scroll(position ScrollPosition) *htmx {
-	builder.swap.scroll = string(position)
+	builder.swap.scroll, builder.swap.scrollTarget = string(position), ""
 	return builder.writeSwap()
 }
 
 // ScrollOf scrolls another element, or "window", to an edge after the
 // swap.
 func (builder *htmx) ScrollOf(selector Selector, position ScrollPosition) *htmx {
-	builder.swap.scroll = string(selector) + ":" + string(position)
+	builder.swap.scroll, builder.swap.scrollTarget = string(position), selector
 	return builder.writeSwap()
 }
 
 // Show scrolls the page so the target's edge is in view after the swap.
 func (builder *htmx) Show(position ScrollPosition) *htmx {
-	builder.swap.show = string(position)
+	builder.swap.show, builder.swap.showTarget = string(position), ""
 	return builder.writeSwap()
 }
 
 // ShowOf scrolls the page so another element's edge, or the window's, is
 // in view after the swap.
 func (builder *htmx) ShowOf(selector Selector, position ScrollPosition) *htmx {
-	builder.swap.show = string(selector) + ":" + string(position)
+	builder.swap.show, builder.swap.showTarget = string(position), selector
 	return builder.writeSwap()
 }
 
 // ShowNone keeps the page where it is after the swap, where htmx would
 // otherwise scroll, as boosted links do.
 func (builder *htmx) ShowNone() *htmx {
-	builder.swap.show = "none"
+	builder.swap.show, builder.swap.showTarget = "none", ""
 	return builder.writeSwap()
 }
 

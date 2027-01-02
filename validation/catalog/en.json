@@ -1,0 +1,15 @@
+{
+  "Required": "This field is required.",
+  "Invalid": "Enter a valid value.",
+  "MinimumLength": "Minimum length: {minimum:number}.",
+  "MaximumLength": "Maximum length: {maximum:number}.",
+  "MinimumCount": "Minimum number of items: {minimum:number}.",
+  "MaximumCount": "Maximum number of items: {maximum:number}.",
+  "Minimum": "Minimum value: {minimum}.",
+  "Maximum": "Maximum value: {maximum}.",
+  "Email": "Enter a valid email address.",
+  "WebAddress": "Enter a valid web address.",
+  "OneOf": "Choose one of the options given.",
+  "Pattern": "Match the format asked for.",
+  "SameAs": "The values do not match."
+}

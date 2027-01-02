@@ -9,7 +9,6 @@ import (
 // page writes templates, a component and definitions into one piece of
 // HTML, with buttons that use them.
 func page() string {
-	declared.Store(100)
 	people := GlobalVariable()
 	list := NewTemplate()
 	everyone := list.Parameter()

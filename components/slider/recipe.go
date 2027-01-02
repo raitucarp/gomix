@@ -51,6 +51,12 @@ func sized(size Size, thumb float64, track float64) []ui.RecipeOption {
 // recipe is the slider's default look.
 var recipe = ui.NewRecipe("slider", append([]ui.RecipeOption{
 	ui.RecipeBase(
+		// In forced-colours mode the range keeps the highlight colour, and the
+		// thumb of a focused input draws an outline, as its shadow ring is dropped.
+		ui.PartStyle(partRange, ui.ForcedColorsKeep(styles.BgColor(value.SystemHighlight))),
+		ui.PartStyle(partThumb, styles.In(inputFocused, styles.ForcedColors(
+			styles.OutlineSolid(), ui.OutlineWidth(2), styles.OutlineColor(value.SystemHighlight), styles.OutlineOffset(value.Px(2)),
+		))),
 		ui.RootStyle(styles.Grid(), styles.Gap(2), styles.WFull(), styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.6)))),
 		ui.PartStyle(partHeader, styles.Flex(), styles.ItemsCenter(), styles.JustifyBetween(), styles.Gap(2), styles.TextSm()),
 		ui.PartStyle(partLabel, styles.FontMedium(), styles.TextColor(ui.TokenInk)),
@@ -67,8 +73,8 @@ var recipe = ui.NewRecipe("slider", append([]ui.RecipeOption{
 		ui.PartStyle(partRange, styles.Absolute(), roundedPill, styles.BgColor(ui.TokenPaletteFill)),
 		ui.PartStyle(partThumb,
 			styles.Absolute(), circle, styles.Border(value.Px(2.0)), styles.ShadowSm(),
-			styles.In(inputFocused, styles.Shadow(focusRing)),
-			styles.FocusVisible(styles.OutlineNone(), styles.Shadow(focusRing)),
+			styles.In(inputFocused, focusRing, focusRingColor),
+			styles.FocusVisible(styles.OutlineNone(), focusRing, focusRingColor),
 		),
 		ui.PartStyle(partMarkerGroup, styles.Absolute(), styles.PointerEventsNone()),
 		ui.PartStyle(partMarker,

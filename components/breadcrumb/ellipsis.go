@@ -13,6 +13,6 @@ func Ellipsis() *ItemComponent {
 	dots := element.Span(glyph.Render(ui.GlyphMore)).Element()
 	recipe.Part(dots, partEllipsis)
 	item := Item(dots)
-	item.element.AriaHidden(true)
+	item.element.AriaHidden()
 	return item
 }

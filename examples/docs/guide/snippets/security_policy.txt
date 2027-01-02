@@ -1,0 +1,6 @@
+App(
+	ContentSecurity(NewContentSecurityPolicy().
+		ImageSource(PolicySources().Self().Data().Host("https://images.example.com")).
+		ConnectSource(PolicySources().Self().Host("wss://live.example.com"))),
+	Web(...),
+)

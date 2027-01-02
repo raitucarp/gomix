@@ -10,8 +10,12 @@ const (
 	LayerReset   = "gomix.reset"
 	LayerTokens  = "gomix.tokens"
 	LayerRecipes = "gomix.recipes"
+	// LayerAccessibility holds what keeps components usable whatever the
+	// reader's settings, such as forced-colours mode, so no recipe rule
+	// can override it.
+	LayerAccessibility = "gomix.accessibility"
 )
 
 // LayerOrder declares the order of the layers. A page emits it before any
 // other rule whenever it uses layers.
-const LayerOrder = "@layer " + LayerPaint + "," + LayerReset + "," + LayerTokens + "," + LayerRecipes + ";"
+const LayerOrder = "@layer " + LayerPaint + "," + LayerReset + "," + LayerTokens + "," + LayerRecipes + "," + LayerAccessibility + ";"

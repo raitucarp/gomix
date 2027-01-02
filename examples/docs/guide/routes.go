@@ -34,6 +34,15 @@ func typedRoutes() IsComponent {
 		CodeListing(routesReadSnippet),
 		Paragraph("Fragments have a request too, so Address reads theirs the same way."),
 
+		Subheading("Send the reader on"),
+		Paragraph("A page's component can return page.Redirect in place of its content, with an address that Href writes. It answers with 303 See Other, the way to answer a form: the browser gets the new address rather than posting again, so a reload or the back button does not send the form twice. Temporary and Permanent answer with 307 and 308 instead, for a page that has moved, and SeeOther names the default."),
+		CodeListing(routesRedirectSnippet),
+		Bullets(
+			"On a page in another language than the default, a path in the site leads to the same language, as the page's links do.",
+			"htmx would follow a redirect itself and swap the page it lands on in, so a request from htmx is told where to go with the HX-Redirect header, and the whole browser goes there. WithoutReload answers it with HX-Location instead, and htmx swaps the new page in as a boosted link does.",
+			"The page shows a link to the address, for a client that does not follow redirects.",
+		),
+
 		Subheading("Static pages"),
 		Paragraph("A static build has to know which addresses exist. Generate lists them from addresses, as StaticGenerationPath does from paths, and writes a page for each. A file has no query string, so only the path of each address counts."),
 		CodeListing(routesGenerateSnippet),

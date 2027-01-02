@@ -1,0 +1,6 @@
+App(UploadProgress(), Web(PageAt("/album", uploadPage)))
+
+Form(
+	FileUpload().Name("photos").MaximumFiles(20).Accept("image/*").Progress(),
+	Button(Text("Upload")).TypeSubmit(),
+).MethodPost().EncodingMultipart()

@@ -66,7 +66,7 @@
   const redraw = () => drawMermaid([...document.querySelectorAll('[data-diagram="mermaid"][data-diagram-drawn]')]);
 
   drawWithin(document);
-  document.addEventListener("htmx:afterSettle", (event) => {
+  document.addEventListener("htmx:after:settle", (event) => {
     drawWithin(event.target instanceof Element ? event.target : document);
   });
   // So does a page the router swapped in.

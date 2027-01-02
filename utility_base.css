@@ -44,18 +44,6 @@
   initial-value: 0;
 }
 
-@property --ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-
-@property --inset-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-
 @property --rotate-x {
   syntax: "*";
   inherits: false;
@@ -111,8 +99,450 @@
   initial-value: 0;
 }
 
+@property --divide-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --scroll-snap-strictness {
   syntax: "*";
   inherits: false;
   initial-value: proximity;
+}
+
+/*
+ * The box shadows the shadow, inset shadow, ring, inset ring and ring
+ * offset utilities draw together, and their colours. A colour not set is
+ * the one written where it is read.
+ */
+@property --shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+
+@property --ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --ring-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --ring-offset-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --text-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+
+/*
+ * The colour stops of the gradient utilities. Registered as colours and
+ * lengths, the colours also transition, as TransitionColors asks.
+ */
+@property --gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+
+/*
+ * The stops and angles of the mask gradients, with their defaults written
+ * where they are read, and the gradients, each a layer of the mask.
+ */
+@property --mask-linear {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-position {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-position {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-shape {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-size {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-position {
+  syntax: "*";
+  inherits: false;
+}
+
+/*
+ * The filter functions the filter and backdrop filter utilities compose,
+ * each in its own property. A function not set has no value, and the
+ * filter leaves it out.
+ */
+@property --blur {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --brightness {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --contrast {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --grayscale {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --invert {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --saturate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --sepia {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --backdrop-sepia {
+  syntax: "*";
+  inherits: false;
 }

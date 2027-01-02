@@ -1,0 +1,15 @@
+{
+  "Required": "Toto pole je povinné.",
+  "Invalid": "Zadejte platnou hodnotu.",
+  "MinimumLength": "Minimální délka: {minimum:number}.",
+  "MaximumLength": "Maximální délka: {maximum:number}.",
+  "MinimumCount": "Minimální počet položek: {minimum:number}.",
+  "MaximumCount": "Maximální počet položek: {maximum:number}.",
+  "Minimum": "Minimální hodnota: {minimum}.",
+  "Maximum": "Maximální hodnota: {maximum}.",
+  "Email": "Zadejte platnou e-mailovou adresu.",
+  "WebAddress": "Zadejte platnou webovou adresu.",
+  "OneOf": "Vyberte jednu z nabízených možností.",
+  "Pattern": "Dodržte požadovaný formát.",
+  "SameAs": "Hodnoty se neshodují."
+}

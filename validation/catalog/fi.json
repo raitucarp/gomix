@@ -1,0 +1,15 @@
+{
+  "Required": "Tämä kenttä on pakollinen.",
+  "Invalid": "Anna kelvollinen arvo.",
+  "MinimumLength": "Vähimmäispituus: {minimum:number}.",
+  "MaximumLength": "Enimmäispituus: {maximum:number}.",
+  "MinimumCount": "Kohteiden vähimmäismäärä: {minimum:number}.",
+  "MaximumCount": "Kohteiden enimmäismäärä: {maximum:number}.",
+  "Minimum": "Vähimmäisarvo: {minimum}.",
+  "Maximum": "Enimmäisarvo: {maximum}.",
+  "Email": "Anna kelvollinen sähköpostiosoite.",
+  "WebAddress": "Anna kelvollinen verkko-osoite.",
+  "OneOf": "Valitse yksi annetuista vaihtoehdoista.",
+  "Pattern": "Noudata pyydettyä muotoa.",
+  "SameAs": "Arvot eivät täsmää."
+}

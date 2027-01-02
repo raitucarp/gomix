@@ -6,6 +6,7 @@ import (
 	gomix "github.com/raitucarp/gomix"
 	chart "github.com/raitucarp/gomix/addons/chart"
 	diagram "github.com/raitucarp/gomix/addons/diagram"
+	geomap "github.com/raitucarp/gomix/addons/geomap"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
 	highlight "github.com/raitucarp/gomix/addons/highlight"
 	htmx "github.com/raitucarp/gomix/addons/htmx"
@@ -193,6 +194,7 @@ var (
 	WebAddons                         = gomix.WebAddons
 	ChartAddon                        = chart.Addon
 	DiagramAddon                      = diagram.Addon
+	MapAddon                          = geomap.Addon
 	UseGoogleFontInter                = googlefonts.UseGoogleFontInter
 	UseGoogleFontJetBrainsMono        = googlefonts.UseGoogleFontJetBrainsMono
 	HighlightAddon                    = highlight.Addon
@@ -287,7 +289,6 @@ var (
 	Article                           = element.Article
 	Aside                             = element.Aside
 	CreateElementByNode               = element.CreateElementByNode
-	Data                              = element.Data
 	Details                           = element.Details
 	Div                               = element.Div
 	Footer                            = element.Footer
@@ -341,6 +342,7 @@ var (
 	LuArrowLeftRight                  = lu.LuArrowLeftRight
 	LuArrowRight                      = lu.LuArrowRight
 	LuArrowRightLeft                  = lu.LuArrowRightLeft
+	LuArrowRightToLine                = lu.LuArrowRightToLine
 	LuArrowUp                         = lu.LuArrowUp
 	LuArrowUpDown                     = lu.LuArrowUpDown
 	LuArrowUpToLine                   = lu.LuArrowUpToLine
@@ -355,6 +357,7 @@ var (
 	LuBell                            = lu.LuBell
 	LuBellDot                         = lu.LuBellDot
 	LuBellRing                        = lu.LuBellRing
+	LuBetweenHorizontalStart          = lu.LuBetweenHorizontalStart
 	LuBinary                          = lu.LuBinary
 	LuBlend                           = lu.LuBlend
 	LuBlocks                          = lu.LuBlocks
@@ -373,12 +376,14 @@ var (
 	LuCalendar                        = lu.LuCalendar
 	LuCalendarClock                   = lu.LuCalendarClock
 	LuCalendarDays                    = lu.LuCalendarDays
+	LuCalendarRange                   = lu.LuCalendarRange
 	LuCalendarSearch                  = lu.LuCalendarSearch
 	LuCaptions                        = lu.LuCaptions
 	LuCaseUpper                       = lu.LuCaseUpper
 	LuChartLine                       = lu.LuChartLine
 	LuChartNoAxesGantt                = lu.LuChartNoAxesGantt
 	LuChartPie                        = lu.LuChartPie
+	LuChartSpline                     = lu.LuChartSpline
 	LuCheck                           = lu.LuCheck
 	LuChefHat                         = lu.LuChefHat
 	LuChevronDown                     = lu.LuChevronDown
@@ -404,6 +409,7 @@ var (
 	LuCombine                         = lu.LuCombine
 	LuCommand                         = lu.LuCommand
 	LuCompass                         = lu.LuCompass
+	LuContrast                        = lu.LuContrast
 	LuCornerDownLeft                  = lu.LuCornerDownLeft
 	LuCreditCard                      = lu.LuCreditCard
 	LuCrop                            = lu.LuCrop
@@ -475,6 +481,7 @@ var (
 	LuLayoutPanelTop                  = lu.LuLayoutPanelTop
 	LuLayoutTemplate                  = lu.LuLayoutTemplate
 	LuLibrary                         = lu.LuLibrary
+	LuLigature                        = lu.LuLigature
 	LuLineSquiggle                    = lu.LuLineSquiggle
 	LuLink                            = lu.LuLink
 	LuLink2                           = lu.LuLink2
@@ -484,6 +491,7 @@ var (
 	LuListFilter                      = lu.LuListFilter
 	LuListIndentIncrease              = lu.LuListIndentIncrease
 	LuListOrdered                     = lu.LuListOrdered
+	LuListPlus                        = lu.LuListPlus
 	LuListTodo                        = lu.LuListTodo
 	LuListTree                        = lu.LuListTree
 	LuLoaderCircle                    = lu.LuLoaderCircle
@@ -539,6 +547,7 @@ var (
 	LuPlaneLanding                    = lu.LuPlaneLanding
 	LuPlay                            = lu.LuPlay
 	LuPointerOff                      = lu.LuPointerOff
+	LuPrinter                         = lu.LuPrinter
 	LuPuzzle                          = lu.LuPuzzle
 	LuQrCode                          = lu.LuQrCode
 	LuQuote                           = lu.LuQuote
@@ -570,9 +579,11 @@ var (
 	LuSearch                          = lu.LuSearch
 	LuSeparatorHorizontal             = lu.LuSeparatorHorizontal
 	LuServer                          = lu.LuServer
+	LuServerCog                       = lu.LuServerCog
 	LuSettings                        = lu.LuSettings
 	LuShapes                          = lu.LuShapes
 	LuSheet                           = lu.LuSheet
+	LuShieldCheck                     = lu.LuShieldCheck
 	LuShrink                          = lu.LuShrink
 	LuSigma                           = lu.LuSigma
 	LuSignpost                        = lu.LuSignpost
@@ -596,6 +607,7 @@ var (
 	LuSquareDashedMousePointer        = lu.LuSquareDashedMousePointer
 	LuSquareDot                       = lu.LuSquareDot
 	LuSquareEqual                     = lu.LuSquareEqual
+	LuSquareKanban                    = lu.LuSquareKanban
 	LuSquareRoundCorner               = lu.LuSquareRoundCorner
 	LuSquareSplitHorizontal           = lu.LuSquareSplitHorizontal
 	LuSquareSplitVertical             = lu.LuSquareSplitVertical
@@ -643,13 +655,17 @@ var (
 	LuWrench                          = lu.LuWrench
 	LuX                               = lu.LuX
 	LuZap                             = lu.LuZap
+	LuZoomIn                          = lu.LuZoomIn
 	SchemaBreadcrumbs                 = schema.Breadcrumbs
 	SchemaStep                        = schema.Step
 	Absolute                          = styles.Absolute
+	AlignMiddle                       = styles.AlignMiddle
 	AlignTop                          = styles.AlignTop
+	AllDescendants                    = styles.AllDescendants
 	ApplyStyle                        = styles.ApplyStyle
 	Aria                              = styles.Aria
 	AspectVideo                       = styles.AspectVideo
+	Before                            = styles.Before
 	Bg                                = styles.Bg
 	BgColor                           = styles.BgColor
 	BgFixed                           = styles.BgFixed
@@ -694,7 +710,9 @@ var (
 	Hover                             = styles.Hover
 	In                                = styles.In
 	Inline                            = styles.Inline
+	InlineBlock                       = styles.InlineBlock
 	InlineFlex                        = styles.InlineFlex
+	Is                                = styles.Is
 	ItemsBaseline                     = styles.ItemsBaseline
 	ItemsCenter                       = styles.ItemsCenter
 	ItemsEnd                          = styles.ItemsEnd
@@ -785,7 +803,6 @@ var (
 	ThemeExtend                       = theme.Extend
 	ThemeFontMono                     = theme.FontMono
 	ThemeFontSans                     = theme.FontSans
-	Attr                              = value.Attr
 	ColorStop                         = value.ColorStop
 	Layers                            = value.Layers
 	LightDarkColor                    = value.LightDarkColor
@@ -825,6 +842,10 @@ func MaxW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Mb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Mb[Step](p0)
+}
+
+func Me[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Me[Step](p0)
 }
 
 func MinH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {

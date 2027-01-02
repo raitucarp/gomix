@@ -82,7 +82,7 @@ func (textarea *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the text as wrong: the border turns red and assistive
 // technology announces it.
 func (textarea *RootComponent) Invalid() *RootComponent {
-	textarea.element.AriaInvalid(true)
+	textarea.element.AriaInvalid()
 	textarea.element.AddAttributeBool("data-invalid")
 	return textarea
 }

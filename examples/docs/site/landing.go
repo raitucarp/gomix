@@ -25,7 +25,10 @@ func landing(page *Page) IsComponent {
 }
 
 // landingHero is the top of the home page: the promise and the way in on
-// one side, a component and what it renders on the other.
+// one side, a component and what it renders on the other. The component
+// and its card are laid out left to right on every page and the card is
+// written in English, while the code window's copy button speaks the
+// page's language.
 func landingHero() IsComponent {
 	return Section(
 		Div(
@@ -46,8 +49,8 @@ func landingHero() IsComponent {
 			).Element().Style(heroWordsStyle...),
 			Div(
 				codeWindow("bread.go", landingCard, HighlightLanguageGo).Style(Mb(0)),
-				Div(showcaseCard()).Element().Style(heroResultStyle...),
-			).Element().InLanguage(LanguageEnglish).Style(heroProofStyle...),
+				Div(showcaseCard()).Element().InLanguage(LanguageEnglish).Style(heroResultStyle...),
+			).Element().DirLtr().Style(heroProofStyle...),
 		).Element().Style(heroInnerStyle...),
 	).Element().Style(heroStyle...)
 }
@@ -76,7 +79,9 @@ func showcaseCard() *CardRootComponent {
 }
 
 // landingProofs backs the hero's promise up: each proof is a claim, the
-// code behind it and what that code does.
+// code behind it and what that code does. The proofs are laid out left
+// to right on every page; their words are English, and the copy buttons
+// of their code windows speak the page's language.
 func landingProofs() IsComponent {
 	return Section(
 		landingProof(
@@ -102,7 +107,7 @@ func landingProofs() IsComponent {
 			codeWindow("order.go", landingOrder, HighlightLanguageGo).Style(Mb(0)),
 			landingResult(landingOrderForm()),
 		),
-	).Element().InLanguage(LanguageEnglish).Style(proofsStyle...)
+	).Element().DirLtr().Style(proofsStyle...)
 }
 
 // landingOrderForm is what landingOrder renders.
@@ -124,19 +129,19 @@ func landingOrderForm() IsComponent {
 // beside what it does.
 func landingProof(claim string, lead string, code IsComponent, outcome IsComponent) IsComponent {
 	return Div(
-		H2(Text(claim)).Element().Style(proofTitleStyle...),
-		P(Text(lead)).Element().Style(proofLeadStyle...),
+		H2(Text(claim)).Element().InLanguage(LanguageEnglish).Style(proofTitleStyle...),
+		P(Text(lead)).Element().InLanguage(LanguageEnglish).Style(proofLeadStyle...),
 		Div(code, outcome).Element().Style(proofPairStyle...),
 	).Element().Style(proofStyle...)
 }
 
 // landingResult frames what a proof's code renders, the way a browser
-// would.
+// would, in English, as the code writes it.
 func landingResult(content IsComponent) IsComponent {
 	return Div(
 		P(Text("localhost:3000")).Element().Style(resultBarStyle...),
 		Div(content).Element().Style(resultBodyStyle...),
-	).Element().Style(resultStyle...)
+	).Element().InLanguage(LanguageEnglish).Style(resultStyle...)
 }
 
 // landingStarts are the three ways in: learn, browse or look something up.

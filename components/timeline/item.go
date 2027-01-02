@@ -14,7 +14,7 @@ func Item(indicator *IndicatorComponent, content *ContentComponent) *ItemCompone
 	recipe.Part(separator, partSeparator)
 	connector := element.Div(separator, indicator.element).Element()
 	recipe.Part(connector, partConnector)
-	connector.AriaHidden(true)
+	connector.AriaHidden()
 
 	element := element.Li(connector, content.element).Element()
 	recipe.Part(element, partItem)

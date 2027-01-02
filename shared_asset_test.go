@@ -7,6 +7,10 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/raitucarp/gomix/components"
+	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/styles"
 )
 
 // linkedAddresses lists the shared files a page links, in its order.
@@ -18,8 +22,7 @@ func linkedAddresses(body string) []string {
 	return addresses
 }
 
-// Pages share the files of the CSS and scripts they have in common, and
-// keep only their own utility classes inline.
+// Pages share the files of the CSS and scripts they have in common.
 func TestPagesShareTheirStylesheetsAndScripts(t *testing.T) {
 	app := newApplication(Web(
 		JavaScripts("// Greets the reader.\nconsole.log( 'hello' );"),
@@ -85,5 +88,56 @@ func TestStaticBuildWritesSharedFiles(t *testing.T) {
 	}
 	if string(contents) != "let written=!0" {
 		t.Errorf("%s holds %q", address, contents)
+	}
+}
+
+// framedPage is a page whose frame, a header, is styled alike on every
+// page, and whose main content is styled with colour.
+func framedPage(colour string) AppParam {
+	return PageComponent(func(page *Page) components.IsComponent {
+		return element.Div(
+			element.Header(element.P(element.Text("gomix")).Element().Style(styles.CSSProperty("font-weight", "700"))),
+			element.Main(element.P(element.Text("Hello")).Element().Style(styles.CSSProperty("color", colour))),
+		)
+	})
+}
+
+// A page links its own utility classes rather than writing them inline:
+// the frame's in one file, which pages with the same frame share, and the
+// main content's in another.
+func TestPagesLinkTheirOwnStylesheets(t *testing.T) {
+	app := newApplication(Web(
+		PageAt("/", framedPage("teal")),
+		PageAt("/about", framedPage("navy")),
+	))
+	router := app.handler()
+	home := get(t, router, "/").Body.String()
+	about := get(t, router, "/about").Body.String()
+	if strings.Contains(home, "<style") {
+		t.Errorf("a page writes its CSS inline:\n%s", home)
+	}
+
+	contentsOf := func(address string) string {
+		sharedAssets.RLock()
+		defer sharedAssets.RUnlock()
+		return string(sharedAssets.byAddress[address].contents)
+	}
+	find := func(addresses []string, declaration string) string {
+		for _, address := range addresses {
+			if strings.Contains(contentsOf(address), declaration) {
+				return address
+			}
+		}
+		t.Fatalf("no file of %v holds %s", addresses, declaration)
+		return ""
+	}
+	homeFiles, aboutFiles := linkedAddresses(home), linkedAddresses(about)
+	homeFrame, aboutFrame := find(homeFiles, "font-weight:700"), find(aboutFiles, "font-weight:700")
+	if homeFrame != aboutFrame {
+		t.Errorf("the pages link the frame's classes from %s and %s, want one file", homeFrame, aboutFrame)
+	}
+	homeContent, aboutContent := find(homeFiles, "color:teal"), find(aboutFiles, "color:navy")
+	if homeContent == homeFrame || homeContent == aboutContent || strings.Contains(contentsOf(homeFrame), "color:") {
+		t.Errorf("the main content's classes are not in a file of their own: %v, %v", homeFiles, aboutFiles)
 	}
 }

@@ -27,12 +27,30 @@ func TestUtilityBaseResetsBoxSizingAndHidden(t *testing.T) {
 func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
 	style := pageStyle(t, get(t, app.handler(), "/").Body.String())
-	for _, name := range []string{
-		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
+	names := []string{
+		"--translate-x", "--translate-y", "--translate-z",
+		"--shadow", "--inset-shadow", "--ring-shadow", "--inset-ring-shadow", "--ring-offset-shadow", "--ring-offset-width",
+		"--shadow-color", "--inset-shadow-color", "--ring-color", "--inset-ring-color", "--ring-offset-color",
+		"--text-shadow-color", "--drop-shadow-color",
 		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",
 		"--scale-x", "--scale-y", "--scale-z", "--border-spacing-x", "--border-spacing-y",
-		"--scroll-snap-strictness",
-	} {
+		"--divide-x-reverse", "--divide-y-reverse", "--scroll-snap-strictness",
+		"--gradient-from", "--gradient-via", "--gradient-to",
+		"--gradient-from-position", "--gradient-via-position", "--gradient-to-position",
+		"--gradient-stops", "--gradient-via-stops", "--gradient-position",
+		"--mask-linear-position", "--mask-conic-position",
+		"--mask-radial-shape", "--mask-radial-size", "--mask-radial-position",
+		"--blur", "--brightness", "--contrast", "--grayscale", "--hue-rotate", "--invert", "--saturate", "--sepia", "--drop-shadow",
+		"--backdrop-blur", "--backdrop-brightness", "--backdrop-contrast", "--backdrop-grayscale", "--backdrop-hue-rotate",
+		"--backdrop-invert", "--backdrop-opacity", "--backdrop-saturate", "--backdrop-sepia",
+	}
+	for _, gradient := range []string{"linear", "top", "right", "bottom", "left", "radial", "conic"} {
+		names = append(names, "--mask-"+gradient)
+		for _, stop := range []string{"from", "to", "from-color", "to-color"} {
+			names = append(names, "--mask-"+gradient+"-"+stop)
+		}
+	}
+	for _, name := range names {
 		if !strings.Contains(style, "@property "+name+"{") {
 			t.Errorf("page does not register %s:\n%.400s", name, style)
 		}

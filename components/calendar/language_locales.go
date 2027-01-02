@@ -12,8 +12,9 @@ const britishEnglish i18n.Language = "en-GB"
 // languageLocales are the locales of the languages gomix speaks, English
 // first, as the Unicode CLDR writes a Gregorian calendar in each: the
 // month names of a month's title and of a full date, the weekday names,
-// the abbreviations heading the grid, the first day of the week, and the
-// patterns of a month's title and of a day's name.
+// the abbreviations heading the grid, the first day of the week, the
+// patterns of a month's title and of a day's name, and the digits of the
+// languages whose default numbering system is not Latin.
 var languageLocales = []languageLocale{
 	{i18n.English, English},
 	{britishEnglish, Locale{
@@ -132,6 +133,7 @@ var languageLocales = []languageLocale{
 		FirstDayOfWeek: time.Sunday,
 		MonthPattern:   "{month} {year}",
 		DayPattern:     "{weekday}, {day} {month}, {year}",
+		Digits:         "০১২৩৪৫৬৭৮৯",
 	}},
 	{i18n.Urdu, Locale{
 		Months:         [12]string{"جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"},
@@ -168,6 +170,7 @@ var languageLocales = []languageLocale{
 		FirstDayOfWeek: time.Sunday,
 		MonthPattern:   "{month} {year}",
 		DayPattern:     "{weekday}, {day} {month}, {year}",
+		Digits:         "०१२३४५६७८९",
 	}},
 	{i18n.Arabic, Locale{
 		Months:         [12]string{"يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"},
@@ -195,6 +198,7 @@ var languageLocales = []languageLocale{
 		FirstDayOfWeek: time.Saturday,
 		MonthPattern:   "{month} {year}",
 		DayPattern:     "{weekday} {day} {month} {year}",
+		Digits:         "۰۱۲۳۴۵۶۷۸۹",
 	}},
 	{i18n.Turkish, Locale{
 		Months:         [12]string{"Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"},

@@ -15,9 +15,9 @@ import (
 var variableUsePattern = regexp.MustCompile(`var\((--[a-zA-Z0-9-]+)\)`)
 
 // variablesSetElsewhere are variables utilities read that only other
-// utilities set, so a single utility cannot define them. The mask and
-// gradient utilities compose these; nothing sets most of them yet.
-var variablesSetElsewhere = regexp.MustCompile(`^--(mask-|gradient-)`)
+// utilities set, so a single utility cannot define them: the gradient
+// images read the stops From, Via and To set.
+var variablesSetElsewhere = regexp.MustCompile(`^--gradient-stops$`)
 
 // TestUtilityVariablesAreDefined renders every utility and checks that each
 // variable it reads without a fallback is a theme token or set by the same

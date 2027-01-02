@@ -1,0 +1,9 @@
+Web(
+	PageAt("/account", accountPage, PageMiddleware(RequireUser("/sign-in"))),
+	PageAt("/admin", adminPage, PageMiddleware(RequireUserWhere(isAdministrator, "/sign-in"))),
+)
+
+func accountPage(page *Page) IsComponent {
+	user, _ := SignedInUser(page)
+	...
+}

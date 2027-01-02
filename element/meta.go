@@ -20,9 +20,9 @@ func (m *meta) Content(content string) *meta {
 }
 
 // Media limits the tag to readers whose device matches a media query, as
-// a theme-color tag for dark mode does with "(prefers-color-scheme: dark)".
-func (m *meta) Media(query string) *meta {
-	m.el.AddAttribute("media", query)
+// a theme-color tag for dark mode does with Media().PrefersDark().
+func (m *meta) Media(query MediaQuery) *meta {
+	m.el.AddAttribute("media", query.String())
 	return m
 }
 

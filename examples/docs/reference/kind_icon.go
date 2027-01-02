@@ -24,11 +24,11 @@ func packageIcon(documented ReferencePackage) IsComponent {
 // packageTile is a package's icon on a tinted square, beside its name on
 // its card.
 func packageTile(documented ReferencePackage, style []ApplyProp) *HtmlElement {
-	return Span(Icon(packageIcon(documented))).Element().AriaHidden(true).Element().Style(style...)
+	return Span(Icon(packageIcon(documented))).Element().AriaHidden().Element().Style(style...)
 }
 
 // largePackageTile is a package's icon on a larger square, beside the
 // title of its page.
 func largePackageTile(documented ReferencePackage, style []ApplyProp) *HtmlElement {
-	return Span(Icon(packageIcon(documented)).SizeLg()).Element().AriaHidden(true).Element().Style(style...)
+	return Span(Icon(packageIcon(documented)).SizeLg()).Element().AriaHidden().Element().Style(style...)
 }

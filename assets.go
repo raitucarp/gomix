@@ -56,13 +56,18 @@ func (app *Application) routeAssets(route func(method Method, path string, handl
 }
 
 // assetHandler serves the file name of files, with the content type of its
-// extension and support for conditional and range requests.
+// extension and support for conditional and range requests. A client that
+// accepts a compressed variant files holds beside it, such as name.br, as
+// a static build under Compression writes, gets that variant.
 func assetHandler(files fs.FS, name string) http.HandlerFunc {
 	return func(w http.ResponseWriter, req *http.Request) {
-		file, err := files.Open(name)
-		if err != nil {
-			http.NotFound(w, req)
-			return
+		file := precompressedAsset(w, files, name, req)
+		if file == nil {
+			var err error
+			if file, err = files.Open(name); err != nil {
+				http.NotFound(w, req)
+				return
+			}
 		}
 		defer file.Close()
 

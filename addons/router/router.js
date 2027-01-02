@@ -104,28 +104,6 @@
         }),
     );
 
-  // adoptIcons adds the icons the next page draws once, in its hidden
-  // sprite, to this page's sprite, so every icon it shows finds its
-  // drawing. An icon's id names its drawing, so one already here is kept.
-  const iconSpriteId = "gomix-icons";
-  const adoptIcons = (next) => {
-    const incoming = next.getElementById(iconSpriteId);
-    if (!incoming) {
-      return;
-    }
-    const sprite = document.getElementById(iconSpriteId);
-    if (!sprite) {
-      document.body.append(document.importNode(incoming, true));
-      return;
-    }
-    const drawings = sprite.querySelector("defs");
-    for (const icon of incoming.querySelectorAll("defs > [id]")) {
-      if (!document.getElementById(icon.id)) {
-        drawings.append(document.importNode(icon, true));
-      }
-    }
-  };
-
   // adoptHead takes the next page's title, description and styles. Class
   // names are hashes of their rules, so the next page's stylesheet styles
   // everything that stays as well as everything that comes in.
@@ -455,7 +433,6 @@
     const update = () => {
       closeOverlays();
       adoptHead(next);
-      adoptIcons(next);
       swap(swaps);
       markCurrent();
       nameTransitions(document);

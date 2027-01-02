@@ -14,15 +14,22 @@
 //	FormatDate(comment.Posted).Relative()             // 3 hours ago
 //
 // Without a Locale, the date is written for the language of the page it
-// is rendered in. The server knows the locales declared here, and other
-// tags fall back to their language or to English; on a page in a language
-// the server does not know, the browser writes the date again in that
-// language with Intl once Alpine starts. Refresh formats the date again
-// in the browser with Intl, which knows every locale, and keeps relative
-// times current as time passes; ReaderLocale formats it in the reader's
-// own language and time zone.
+// is rendered in. The server writes dates, times and relative times in
+// every language gomix speaks, with the Unicode CLDR's month and weekday
+// names, patterns and words: Dienstag, 29. Dezember 2026 in German,
+// 2026년 12월 29일 화요일 in Korean, 3 nappal ezelőtt in Hungarian. Dates are
+// Gregorian and written in the digits of the language's default numbering
+// system, as Intl writes them: ২৯ ডিসেম্বর, ২০২৬ in Bengali. Other tags
+// fall back to the closest of those languages, or to English; only on a
+// page in a language gomix does not speak does the browser write the
+// date, and a relative time's title, again in that language with Intl
+// once Alpine starts. Refresh formats the date again in the browser with
+// Intl, which knows every locale, and keeps relative times current as
+// time passes; ReaderLocale formats it in the reader's own language and
+// time zone.
 package formatdate
 
 //gomix:alias FormatDate
 
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts
+//go:generate go run ./internal/cldrgenerator

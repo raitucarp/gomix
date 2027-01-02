@@ -7,7 +7,7 @@ import (
 
 // absolute writes the date and time in the given styles.
 func (date *RootComponent) absolute(dateStyle DateStyle, timeStyle TimeStyle) string {
-	words := calendars[resolve(date.locale)]
+	words := calendarOf(date.writtenLocale()).calendar
 	moment := date.localMoment()
 	datePart, timePart := "", ""
 	if pattern, found := words.dates[dateStyle]; found {
@@ -22,11 +22,7 @@ func (date *RootComponent) absolute(dateStyle DateStyle, timeStyle TimeStyle) st
 	case timePart == "":
 		return datePart
 	}
-	join := words.joinShort
-	if dateStyle == DateStyleFull || dateStyle == DateStyleLong {
-		join = words.joinLong
-	}
-	return strings.NewReplacer("{1}", datePart, "{0}", timePart).Replace(join)
+	return strings.NewReplacer("{1}", datePart, "{0}", timePart).Replace(words.joins[dateStyle])
 }
 
 // localMoment is the moment in the chosen time zone.
@@ -53,4 +49,13 @@ func (date *RootComponent) machineValue() string {
 		return moment.Format(time.DateOnly)
 	}
 	return moment.Format(time.RFC3339)
+}
+
+// writtenLocale is the locale the date is written in: the one chosen,
+// else English until a page names its language.
+func (date *RootComponent) writtenLocale() Locale {
+	if date.locale == "" {
+		return English
+	}
+	return date.locale
 }

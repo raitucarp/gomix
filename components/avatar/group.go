@@ -84,7 +84,7 @@ func (group *GroupComponent) build() {
 // moreAvatar is the avatar that stands for count hidden ones.
 func moreAvatar(count int) *RootComponent {
 	more := Root("").Variant(Subtle).Palette(ui.PaletteGray)
-	more.element.RemoveAttribute("aria-hidden")
+	more.element.AriaHiddenUndefined()
 	more.element.RoleImage()
 	more.element.AriaLabel(strconv.Itoa(count) + " more")
 	fallback := more.fallback.GetNode()

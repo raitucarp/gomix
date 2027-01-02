@@ -30,7 +30,7 @@ func Root(items ...components.IsComponent) *RootComponent {
 	}
 	clone := behavior.DetachedCopy(group)
 	clone.AddAttribute("data-clone", "")
-	clone.AriaHidden(true)
+	clone.AriaHidden()
 	clone.AddAttributeBool("inert")
 
 	content := element.Div(group, clone).Element()

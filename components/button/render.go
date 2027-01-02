@@ -23,7 +23,7 @@ func (button *RootComponent) renderAttributes() {
 	if button.link {
 		tag.ChangeTagName("a")
 		if inactive {
-			tag.AriaDisabled(true)
+			tag.AriaDisabled()
 		} else {
 			tag.AddAttribute("href", button.href)
 		}
@@ -37,7 +37,7 @@ func (button *RootComponent) renderAttributes() {
 
 	if button.loading {
 		tag.AddAttributeBool("data-loading")
-		tag.AriaBusy(true)
+		tag.AriaBusy()
 	}
 }
 
@@ -99,6 +99,6 @@ func (button *RootComponent) spinner() *element.HtmlElement {
 	spinner := spinner.Root().SizeInherit().Element()
 	spinner.RemoveAttribute("role")
 	spinner.RemoveAttribute("aria-label")
-	spinner.AriaHidden(true)
+	spinner.AriaHidden()
 	return spinner
 }

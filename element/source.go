@@ -2,7 +2,6 @@ package element
 
 import (
 	"strconv"
-	"strings"
 
 	"golang.org/x/net/html"
 )
@@ -11,13 +10,17 @@ type source struct {
 	el *HtmlElement
 }
 
-func (s *source) Media(media string) *source {
-	s.el.AddAttribute("media", media)
+// Media makes the picture choose this source only for readers whose
+// device matches query: Media().PrefersDark().
+func (s *source) Media(query MediaQuery) *source {
+	s.el.AddAttribute("media", query.String())
 	return s
 }
 
-func (s *source) Sizes(size ...string) *source {
-	s.el.AddAttribute("sizes", strings.Join(size, ", "))
+// Sizes says how wide the source's image shows, so the browser can pick
+// from SrcSet.
+func (s *source) Sizes(sizes SourceSizes) *source {
+	s.el.AddAttribute("sizes", sizes.String())
 	return s
 }
 
@@ -26,8 +29,9 @@ func (s *source) Src(url string) *source {
 	return s
 }
 
-func (s *source) SrcSet(sources ...string) *source {
-	s.el.AddAttribute("srcset", strings.Join(sources, ","))
+// SrcSet offers the source's image at several widths or pixel densities.
+func (s *source) SrcSet(set SourceSet) *source {
+	s.el.AddAttribute("srcset", set.String())
 	return s
 }
 

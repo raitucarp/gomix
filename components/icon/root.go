@@ -29,14 +29,16 @@ func Glyph(name ui.GlyphName) *RootComponent {
 // decorate makes element an icon.
 func decorate(tag *element.HtmlElement) *RootComponent {
 	recipe.Part(tag, ui.RootPart)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return &RootComponent{element: tag}
 }
 
 // Label makes the icon meaningful on its own, such as a warning sign with
-// no text next to it: it is announced as an image named text.
+// no text next to it: it is announced as an image named text. A labelled
+// icon keeps its svg, even when FromStylesheet asked otherwise.
 func (icon *RootComponent) Label(text string) *RootComponent {
-	icon.element.RemoveAttribute("aria-hidden")
+	icon.element.RemoveAttribute(components.StylesheetDrawingAttribute)
+	icon.element.AriaHiddenUndefined()
 	icon.element.RoleImage()
 	icon.element.AriaLabel(text)
 	return icon

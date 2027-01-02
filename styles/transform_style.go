@@ -8,6 +8,19 @@ func Transform3d() ApplyProp {
 	}
 }
 
+// TransformFlat draws the element's 3D-transformed children flat in its
+// own plane.
+func TransformFlat() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(transformStyleProp): "flat",
+		}
+	}
+}
+
+// TransformFkat draws 3D-transformed children flat.
+//
+// Deprecated: misspelt; use TransformFlat.
 func TransformFkat() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{

@@ -51,8 +51,11 @@ func goCmd(dir string, args ...string) ([]byte, error) {
 type listing struct {
 	packages []*pkgInfo        // the packages the patterns match
 	names    map[string]string // import path -> package name, for every package and dependency
-	module   string            // the target's module, "" outside one
-	target   bool              // whether the target package was listed
+	// everything holds every package and dependency go list reported, by
+	// import path.
+	everything map[string]*pkgInfo
+	module     string // the target's module, "" outside one
+	target     bool   // whether the target package was listed
 }
 
 // listPackages lists the packages that patterns match, from the target in
@@ -68,7 +71,7 @@ func listPackages(dir string, patterns []string) (*listing, error) {
 	if err != nil {
 		return nil, err
 	}
-	result := &listing{names: map[string]string{}}
+	result := &listing{names: map[string]string{}, everything: map[string]*pkgInfo{}}
 	decoder := json.NewDecoder(bytes.NewReader(out))
 	for {
 		var p pkgInfo
@@ -80,6 +83,7 @@ func listPackages(dir string, patterns []string) (*listing, error) {
 		if p.Name != "" {
 			result.names[p.ImportPath] = p.Name
 		}
+		result.everything[p.ImportPath] = &p
 		if p.DepOnly {
 			continue
 		}

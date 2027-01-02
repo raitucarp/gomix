@@ -7,75 +7,43 @@ import (
 )
 
 func Shadow2xs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xs"),
-		}
-	}
+	return shadowOfTheme("2xs")
 }
 
 func ShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xs"),
-		}
-	}
+	return shadowOfTheme("xs")
 }
 
 func ShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "sm"),
-		}
-	}
+	return shadowOfTheme("sm")
 }
 
 func ShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "md"),
-		}
-	}
+	return shadowOfTheme("md")
 }
 
 func ShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "lg"),
-		}
-	}
+	return shadowOfTheme("lg")
 }
 
 func ShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xl"),
-		}
-	}
+	return shadowOfTheme("xl")
 }
 
 func Shadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xl"),
-		}
-	}
+	return shadowOfTheme("2xl")
 }
 
 func ShadowNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): "0 0 #0000",
-		}
-	}
+	return setBoxShadow(shadowLayerProp, noShadow)
 }
 
+// Shadow sets the shadow to val, one shadow or a list of them. The shadow
+// colour, when set, replaces the colour of each, as in Tailwind CSS.
 func Shadow(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): val.Value(),
-		}
-	}
+	return setBoxShadowOf(shadowLayerProp, func(*Style) string {
+		return shadowsColoredBy(val.Value(), shadowColorProp)
+	})
 }
 
 func ShadowInherit() ApplyProp {
@@ -1012,75 +980,44 @@ func ShadowColor(val value.Value) ApplyProp {
 //--
 
 func InsetShadow2xs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xs"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "2xs")
 }
 
 func InsetShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xs"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "xs")
 }
 
 func InsetShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "sm"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "sm")
 }
 
 func InsetShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "md"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "md")
 }
 
 func InsetShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "lg"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "lg")
 }
 
 func InsetShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xl"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "xl")
 }
 
 func InsetShadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xl"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "2xl")
 }
 
 func InsetShadowNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): "inset 0 0 #0000",
-		}
-	}
+	return setBoxShadow(insetShadowLayerProp, noShadow)
 }
 
+// InsetShadow sets the inset shadow to val, one shadow or a list of them,
+// each drawn inside the edge. The inset shadow colour, when set, replaces
+// the colour of each, as in Tailwind CSS.
 func InsetShadow(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): val.Value(),
-		}
-	}
+	return setBoxShadowOf(insetShadowLayerProp, func(*Style) string {
+		return insetShadowsColoredBy(val.Value(), insetShadowColorProp)
+	})
 }
 
 func InsetShadowInherit() ApplyProp {
@@ -3879,4 +3816,82 @@ func InsetRingColor(val value.Value) ApplyProp {
 			string(insetRingColorProp): val.Value(),
 		}
 	}
+}
+
+// Shadow with the Tailwind CSS palettes, steps 50 to 950.
+func ShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "emerald", scale)
+}
+func ShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "fuchsia", scale)
+}
+func ShadowRose(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "rose", scale) }
+func ShadowZinc(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "zinc", scale) }
+func ShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "neutral", scale)
+}
+func ShadowStone(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "stone", scale) }
+func ShadowMist(scale int) ApplyProp  { return paletteStep(string(shadowColorProp), "mist", scale) }
+func ShadowTaupe(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "taupe", scale) }
+
+// InsetShadow with the Tailwind CSS palettes, steps 50 to 950.
+func InsetShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "emerald", scale)
+}
+func InsetShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "fuchsia", scale)
+}
+func InsetShadowRose(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "rose", scale)
+}
+func InsetShadowZinc(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "zinc", scale)
+}
+func InsetShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "neutral", scale)
+}
+func InsetShadowStone(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "stone", scale)
+}
+func InsetShadowMist(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "mist", scale)
+}
+func InsetShadowTaupe(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "taupe", scale)
+}
+
+// Ring with the Tailwind CSS palettes, steps 50 to 950.
+func RingEmerald(scale int) ApplyProp { return paletteStep(string(ringColorProp), "emerald", scale) }
+func RingFuchsia(scale int) ApplyProp { return paletteStep(string(ringColorProp), "fuchsia", scale) }
+func RingRose(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "rose", scale) }
+func RingZinc(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "zinc", scale) }
+func RingNeutral(scale int) ApplyProp { return paletteStep(string(ringColorProp), "neutral", scale) }
+func RingStone(scale int) ApplyProp   { return paletteStep(string(ringColorProp), "stone", scale) }
+func RingMist(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "mist", scale) }
+func RingTaupe(scale int) ApplyProp   { return paletteStep(string(ringColorProp), "taupe", scale) }
+
+// InsetRing with the Tailwind CSS palettes, steps 50 to 950.
+func InsetRingEmerald(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "emerald", scale)
+}
+func InsetRingFuchsia(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "fuchsia", scale)
+}
+func InsetRingRose(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "rose", scale)
+}
+func InsetRingZinc(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "zinc", scale)
+}
+func InsetRingNeutral(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "neutral", scale)
+}
+func InsetRingStone(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "stone", scale)
+}
+func InsetRingMist(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "mist", scale)
+}
+func InsetRingTaupe(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "taupe", scale)
 }

@@ -8,6 +8,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/theme"
 )
 
@@ -86,16 +87,17 @@ func (rendering messageRendering) encode(message any) (encodedMessage, error) {
 // in the rendering's language, with the styles it needs kept apart: htmx
 // swaps each element of a message into the page by its id, and a style
 // element has none. The component itself is left as it was, so it can be
-// rendered again in another language.
+// rendered again in another language. Its names keep the numbers they were
+// declared with, as a fragment's do.
 func (rendering messageRendering) encodeComponent(component components.IsComponent) encodedMessage {
 	copied := component.Element().Clone()
 	root := copied.GetNode()
 	translate(root, rendering.language, rendering.languages, rendering.addressLanguages)
-	stylesheet := joinNonBlank([]string{
+	stylesheet := generatedname.Lasting(joinNonBlank([]string{
 		components.PageStyles(rendering.theme, root),
 		components.ExtractCSS(copied),
-	})
-	encoded := encodedMessage{data: []byte(minifyPage(components.Render(copied)))}
+	}))
+	encoded := encodedMessage{data: []byte(generatedname.Lasting(minifyPage(components.Render(copied))))}
 	if stylesheet == "" {
 		return encoded
 	}

@@ -1,0 +1,10 @@
+App(
+	Port(8080),
+	HealthAt("/health"),
+	ReadinessAt("/ready", NewReadinessCheck("database", database.PingContext)),
+	ShutdownTimeout(20 * time.Second),
+	ShutdownDrainDelay(5 * time.Second),
+	OnServerStart(connectDatabase),
+	OnServerShutdown(closeDatabase),
+	Web(...),
+)

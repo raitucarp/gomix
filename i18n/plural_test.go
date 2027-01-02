@@ -5,7 +5,8 @@ import (
 	"testing"
 )
 
-// Each rule gives the CLDR category for the counts that tell rules apart.
+// Each rule gives the CLDR category for the counts that tell rules apart;
+// a language the CLDR has no rules for takes other.
 func TestPluralRules(t *testing.T) {
 	cases := []struct {
 		language Language
@@ -13,7 +14,9 @@ func TestPluralRules(t *testing.T) {
 	}{
 		{English, map[int]PluralCategory{0: PluralOther, 1: PluralOne, 2: PluralOther, 11: PluralOther}},
 		{Indonesian, map[int]PluralCategory{0: PluralOther, 1: PluralOther, 7: PluralOther}},
-		{French, map[int]PluralCategory{0: PluralOne, 1: PluralOne, 2: PluralOther}},
+		{French, map[int]PluralCategory{0: PluralOne, 1: PluralOne, 2: PluralOther, 1000000: PluralMany, 2000000: PluralMany, 1000001: PluralOther}},
+		{Marathi, map[int]PluralCategory{0: PluralOther, 1: PluralOne, 2: PluralOther}},
+		{Hindi, map[int]PluralCategory{0: PluralOne, 1: PluralOne, 2: PluralOther}},
 		{PortugueseBrazil, map[int]PluralCategory{0: PluralOne, 1: PluralOne, 2: PluralOther}},
 		{PortuguesePortugal, map[int]PluralCategory{0: PluralOther, 1: PluralOne, 2: PluralOther}},
 		{Russian, map[int]PluralCategory{1: PluralOne, 2: PluralFew, 5: PluralMany, 11: PluralMany, 12: PluralMany, 21: PluralOne, 22: PluralFew, 111: PluralMany}},
@@ -24,7 +27,9 @@ func TestPluralRules(t *testing.T) {
 		{Hebrew, map[int]PluralCategory{1: PluralOne, 2: PluralTwo, 3: PluralOther}},
 		{Filipino, map[int]PluralCategory{1: PluralOne, 4: PluralOther, 10: PluralOne, 16: PluralOther}},
 		{Japanese, map[int]PluralCategory{1: PluralOther, 2: PluralOther}},
-		{Language("es-MX"), map[int]PluralCategory{1: PluralOne, 2: PluralOther}},
+		{Language("es-MX"), map[int]PluralCategory{1: PluralOne, 2: PluralOther, 1000000: PluralMany}},
+		{Language("pt-AO"), map[int]PluralCategory{0: PluralOther, 1: PluralOne}},
+		{Language("zh-TW"), map[int]PluralCategory{1: PluralOther}},
 		{Language("xx"), map[int]PluralCategory{1: PluralOther}},
 	}
 	for _, test := range cases {

@@ -42,13 +42,18 @@
   "ChooseDate": "בחירת תאריך",
   "ChooseDates": "בחירת תאריכים",
   "Presets": "הגדרות מוכנות",
+  "Date": "תאריך",
+  "StartDate": "תאריך התחלה",
+  "EndDate": "תאריך סיום",
+  "NamedDate": "{label}, תאריך",
+  "NamedStartDate": "{label}, תאריך התחלה",
+  "NamedEndDate": "{label}, תאריך סיום",
   "DropFilesHere": "גררו ושחררו קבצים לכאן",
   "OrClickToBrowse": "או לחצו לעיון",
   "ChooseFiles": "בחירת קבצים",
   "FilesChosen": {
     "one": "נבחר קובץ אחד",
     "two": "נבחרו שני קבצים",
-    "many": "נבחרו {count:number} קבצים",
     "other": "נבחרו {count:number} קבצים"
   },
   "AllFilesRemoved": "כל הקבצים הוסרו",
@@ -58,7 +63,6 @@
   "AtMostFiles": {
     "one": "קובץ אחד לכל היותר",
     "two": "שני קבצים לכל היותר",
-    "many": "{count:number} קבצים לכל היותר",
     "other": "{count:number} קבצים לכל היותר"
   },
   "TypeNotAccepted": "הסוג אינו נתמך",
@@ -96,7 +100,6 @@
   "AtMostTags": {
     "one": "תגית אחת לכל היותר",
     "two": "שתי תגיות לכל היותר",
-    "many": "{count:number} תגיות לכל היותר",
     "other": "{count:number} תגיות לכל היותר"
   },
   "NotValid": "{name} אינו תקין",
@@ -104,6 +107,67 @@
   "GoToSlide": "מעבר לשקופית {slide:number}",
   "SlideOf": "{slide:number} מתוך {total:number}",
   "StepOf": "שלב {step:number} מתוך {total:number}",
+  "SortBy": "מיון לפי {column}",
+  "FilterBy": "סינון לפי {column}",
+  "ApplyFilters": "החלת מסננים",
+  "ShowingRange": "מוצגים {from:number} עד {to:number} מתוך {total:number}",
+  "LoadMore": "טעינת פריטים נוספים",
+  "LoadingMore": "פריטים נוספים בטעינה",
+  "NothingMoreToLoad": "אין עוד פריטים לטעינה",
+  "RowsLoaded": {
+    "one": "נטענה שורה אחת",
+    "two": "נטענו שתי שורות",
+    "other": "נטענו {count:number} שורות"
+  },
+  "MoveCard": "העברת {card}",
+  "MoveTo": "העברה אל {column}",
+  "CardPickedUp": "{card} נבחר להעברה. אפשר להזיז בעזרת מקשי החצים, להניח עם Enter או רווח ולבטל עם Escape.",
+  "CardMoved": "{card} הועבר אל {column}, מיקום {position:number} מתוך {total:number}",
+  "MoveCancelled": "העברת {card} בוטלה",
+  "UnreadNotifications": {
+    "one": "התראה אחת שלא נקראה",
+    "two": "שתי התראות שלא נקראו",
+    "other": "{count:number} התראות שלא נקראו"
+  },
+  "MarkAllAsRead": "סימון הכול כנקרא",
+  "NoNotifications": "אין התראות",
+  "NewNotification": "התראה חדשה: {title}",
+  "Today": "היום",
+  "Week": "שבוע",
+  "PreviousDay": "היום הקודם",
+  "NextDay": "היום הבא",
+  "PreviousWeek": "השבוע הקודם",
+  "NextWeek": "השבוע הבא",
+  "CalendarView": "תצוגת לוח שנה",
+  "AllDay": "כל היום",
+  "MoreEvents": {
+    "one": "אירוע נוסף אחד",
+    "two": "שני אירועים נוספים",
+    "other": "{count:number} אירועים נוספים"
+  },
+  "Review": "סקירה",
+  "Submit": "שליחה",
+  "EditStep": "עריכת {step}",
+  "FieldRequired": "{label}: שדה חובה",
+  "AtLeastCharacters": {
+    "one": "{label}: נדרש לפחות תו אחד",
+    "two": "{label}: נדרשים לפחות שני תווים",
+    "other": "{label}: נדרשים לפחות {count:number} תווים"
+  },
+  "AtMostCharacters": {
+    "one": "{label}: תו אחד לכל היותר",
+    "two": "{label}: שני תווים לכל היותר",
+    "other": "{label}: {count:number} תווים לכל היותר"
+  },
+  "AtLeastValue": "{label}: לפחות {minimum}",
+  "AtMostValue": "{label}: {maximum} לכל היותר",
+  "Yes": "כן",
+  "No": "לא",
+  "NotProvided": "לא צוין",
+  "MarkAsRead": "סימון כנקרא",
+  "DragInstructions": "יש להקיש על רווח או Enter כדי להרים כרטיס, על מקשי החצים כדי להזיז אותו, שוב על רווח או Enter כדי להניח אותו ועל Escape כדי לבטל.",
+  "PauseLiveUpdates": "השהיית עדכונים חיים",
+  "NoEvents": "אין אירועים",
   "Conversation": "שיחה",
   "Message": "הודעה",
   "SendMessage": "שליחת הודעה",

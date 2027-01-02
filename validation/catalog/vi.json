@@ -1,0 +1,15 @@
+{
+  "Required": "Trường này là bắt buộc.",
+  "Invalid": "Hãy nhập một giá trị hợp lệ.",
+  "MinimumLength": "Độ dài tối thiểu: {minimum:number}.",
+  "MaximumLength": "Độ dài tối đa: {maximum:number}.",
+  "MinimumCount": "Số mục tối thiểu: {minimum:number}.",
+  "MaximumCount": "Số mục tối đa: {maximum:number}.",
+  "Minimum": "Giá trị tối thiểu: {minimum}.",
+  "Maximum": "Giá trị tối đa: {maximum}.",
+  "Email": "Hãy nhập địa chỉ email hợp lệ.",
+  "WebAddress": "Hãy nhập địa chỉ web hợp lệ.",
+  "OneOf": "Hãy chọn một trong các tùy chọn được đưa ra.",
+  "Pattern": "Hãy nhập đúng định dạng yêu cầu.",
+  "SameAs": "Các giá trị không khớp."
+}

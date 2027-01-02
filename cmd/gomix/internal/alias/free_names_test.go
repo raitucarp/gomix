@@ -5,6 +5,7 @@ import (
 	"go/parser"
 	"go/token"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"testing"
@@ -39,7 +40,54 @@ func aliasedLibrary(t *testing.T) typeLookup {
 			symbols = append(symbols, &symbol{kind: kindType, name: name, alias: name, pkg: library, spec: typeSpecification})
 		}
 	}
-	return aliasedTypes(symbols)
+	return aliasedTypes(symbols, nil)
+}
+
+// importedPackages stands for packages the target imports without aliasing
+// them: shapes declares struct and map types, one defined through paint,
+// whose files import it under another name.
+var importedPackages = map[string]string{
+	"example.com/shapes": `package shapes
+
+import colors "example.com/paint"
+
+type Box struct {
+	Width int
+	Fill  colors.Fill
+}
+
+type Frame = Box
+
+type Panel colors.Swatch
+
+type Boxes map[string]Box
+`,
+	"example.com/paint": `package paint
+
+type Fill struct{ Shade int }
+
+type Swatch struct{ Tone int }
+`,
+}
+
+// importedLibrary writes importedPackages to disk, as go list would report
+// them, and finds their types.
+func importedLibrary(t *testing.T) *importedTypes {
+	packages := map[string]*pkgInfo{}
+	names := map[string]string{}
+	for importPath, source := range importedPackages {
+		name := path.Base(importPath)
+		directory := filepath.Join(t.TempDir(), name)
+		if err := os.MkdirAll(directory, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(directory, name+".go"), []byte(source), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		packages[importPath] = &pkgInfo{ImportPath: importPath, Name: name, Dir: directory, GoFiles: []string{name + ".go"}}
+		names[importPath] = name
+	}
+	return newImportedTypes(packages, names)
 }
 
 // TestUsedNamesCountOnlyPackageLevelNames checks, source by source, that
@@ -79,6 +127,34 @@ var _ = [][]Props{{{Label: "d"}}}
 `,
 			used:   []string{"Props"},
 			unused: []string{"Label"},
+		},
+		{
+			name: "field names in literals of imported struct types",
+			source: `import (
+	"example.com/shapes"
+	drawing "example.com/shapes"
+)
+
+var _ = shapes.Box{Width: Size, Fill: Paint()}
+var _ = &drawing.Box{Width: 1}
+var _ = []shapes.Box{{Width: 2}}
+var _ = shapes.Frame{Width: 3}
+var _ = shapes.Panel{Tone: 4}
+var _ = shapes.Boxes{Primary: {Width: 5}}
+`,
+			used:   []string{"Size", "Paint", "Primary"},
+			unused: []string{"Width", "Fill", "Tone", "Box", "Frame", "Panel", "Boxes"},
+		},
+		{
+			name: "field names of struct type declarations",
+			source: `type Link struct {
+	Created Moment
+	Problem
+	Visits, Shares int
+}
+`,
+			used:   []string{"Moment", "Problem"},
+			unused: []string{"Created", "Visits", "Shares"},
 		},
 		{
 			name: "keys of maps and arrays",
@@ -185,7 +261,7 @@ func (list *List[Element]) First() Element {
 			if err := os.WriteFile(filepath.Join(directory, "app.go"), []byte(source), 0o644); err != nil {
 				t.Fatal(err)
 			}
-			used, err := usedNames(directory, "alias.go", "app", aliasedLibrary(t))
+			used, err := usedNames(directory, "alias.go", "app", aliasedLibrary(t), importedLibrary(t))
 			if err != nil {
 				t.Fatal(err)
 			}

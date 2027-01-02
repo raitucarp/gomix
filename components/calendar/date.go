@@ -1,7 +1,6 @@
 package calendar
 
 import (
-	"strconv"
 	"time"
 )
 
@@ -21,9 +20,6 @@ func day(t time.Time) time.Time {
 
 // iso formats a date as an ISO 8601 calendar date.
 func iso(t time.Time) string { return t.Format(isoLayout) }
-
-// decimal formats a number in decimal.
-func decimal(number int) string { return strconv.Itoa(number) }
 
 // gridStart is the first day of the six weeks shown for month: the last
 // firstDay on or before the month's first day.

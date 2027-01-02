@@ -38,7 +38,7 @@ func TestPopoverFormOpensFromATrigger(t *testing.T) {
 	markup := render(Root().Name("brand").Label("Brand colour"))
 	id := Root().Name("brand").baseId()
 	for _, want := range []string{
-		`popovertarget="` + id + `-content"`, `id="` + id + `-content"`, `popover="auto"`, `id="` + id + `-trigger"`,
+		`popovertarget="` + id + `-content"`, `id="` + id + `-content"`, `popover=""`, `id="` + id + `-trigger"`,
 		`aria-labelledby="` + id + `-label ` + id + `-value"`, `x-bind="trigger"`, `x-bind="valueText"`, `data-placement="bottom-start"`,
 	} {
 		if !strings.Contains(markup, want) {

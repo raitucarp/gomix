@@ -18,10 +18,17 @@ type freeNames struct {
 	used  map[string]bool
 	scope *lexicalScope
 	// packageTypes holds the type expression of each type the package
-	// declares at the package level.
-	packageTypes map[string]ast.Expr
+	// declares at the package level, with the imports of its file.
+	packageTypes map[string]importedType
 	// aliased finds the types the alias file can name; nil knows none.
 	aliased typeLookup
+	// imported finds the types of imported packages; nil knows none.
+	imported *importedTypes
+	// names holds the name of each package by import path.
+	names map[string]string
+	// imports maps the import names of the file being walked to their
+	// import paths.
+	imports map[string]string
 }
 
 func (walker *freeNames) open() { walker.scope = &lexicalScope{outer: walker.scope} }
@@ -43,31 +50,43 @@ func (walker *freeNames) declareNames(identifiers []*ast.Ident) {
 }
 
 // lookup resolves type names as seen from the current block.
-func (walker *freeNames) lookup() typeLookup { return walker.lookupFrom(walker.scope) }
+func (walker *freeNames) lookup() typeLookup { return walker.lookupFrom(walker.scope, walker.imports) }
 
 // lookupFrom resolves type names as seen from a block, nil being the package
-// level: local types first, then the package's types, then the aliased ones.
-func (walker *freeNames) lookupFrom(scope *lexicalScope) typeLookup {
-	return func(name string) (ast.Expr, typeLookup) {
+// level, of a file with those imports: a qualified name in the package its
+// import names, unless a block declares the qualifier; any other name among
+// the local types first, then the package's types, then the aliased ones.
+func (walker *freeNames) lookupFrom(scope *lexicalScope, imports map[string]string) typeLookup {
+	return func(qualifier, name string) (ast.Expr, typeLookup) {
+		if qualifier != "" {
+			if _, shadowed := scope.find(qualifier); shadowed {
+				return nil, nil
+			}
+			if importPath, known := imports[qualifier]; known {
+				return walker.imported.find(importPath, name)
+			}
+			return nil, nil
+		}
 		if typeExpression, declared := scope.find(name); declared {
 			if typeExpression == nil {
 				return nil, nil // a local variable or constant, not a type
 			}
-			return typeExpression, walker.lookupFrom(scope)
+			return typeExpression, walker.lookupFrom(scope, imports)
 		}
-		if typeExpression, declared := walker.packageTypes[name]; declared {
-			return typeExpression, walker.lookupFrom(nil)
+		if declared, found := walker.packageTypes[name]; found {
+			return declared.expression, walker.lookupFrom(nil, declared.imports)
 		}
 		if walker.aliased == nil {
 			return nil, nil
 		}
-		return walker.aliased(name)
+		return walker.aliased("", name)
 	}
 }
 
 // file walks the declarations of one file. Imports declare nothing the
 // alias file could provide.
 func (walker *freeNames) file(file *ast.File) {
+	walker.imports = fileImports(file, walker.names)
 	for _, declaration := range file.Decls {
 		switch declaration := declaration.(type) {
 		case *ast.FuncDecl:

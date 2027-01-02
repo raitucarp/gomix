@@ -2,29 +2,27 @@ package htmx
 
 import "time"
 
-// requestConfiguration is the value of hx-request.
+// requestConfiguration is the value of hx-config: settings of the
+// request htmx sends.
 type requestConfiguration struct {
-	Timeout     int64 `json:"timeout,omitempty"`
-	Credentials bool  `json:"credentials,omitempty"`
-	NoHeaders   bool  `json:"noHeaders,omitempty"`
+	Timeout     int64  `json:"timeout,omitempty"`
+	Credentials string `json:"credentials,omitempty"`
 }
 
-// RequestTimeout aborts the request after timeout: hx-request.
+// credentialsIncluded sends cookies and authorization headers to every
+// origin, as fetch's credentials option has it.
+const credentialsIncluded = "include"
+
+// RequestTimeout aborts the request after timeout, where htmx waits a
+// minute otherwise: hx-config.
 func (builder *htmx) RequestTimeout(timeout time.Duration) *htmx {
 	builder.request.Timeout = timeout.Milliseconds()
-	return builder.json("hx-request", builder.request)
+	return builder.json("hx-config", builder.request)
 }
 
 // RequestWithCredentials sends cookies and authorization headers with a
-// request to another origin: hx-request.
+// request to another origin: hx-config.
 func (builder *htmx) RequestWithCredentials() *htmx {
-	builder.request.Credentials = true
-	return builder.json("hx-request", builder.request)
-}
-
-// RequestWithoutHeaders sends the request without htmx's HX- headers:
-// hx-request.
-func (builder *htmx) RequestWithoutHeaders() *htmx {
-	builder.request.NoHeaders = true
-	return builder.json("hx-request", builder.request)
+	builder.request.Credentials = credentialsIncluded
+	return builder.json("hx-config", builder.request)
 }

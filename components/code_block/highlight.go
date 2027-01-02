@@ -3,25 +3,33 @@ package code_block
 import (
 	"strings"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/lexers"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/lexers"
 )
 
 // tokenize splits source into lines of segments with Chroma's lexer for
-// language, or into plain lines when no lexer knows the language.
-func tokenize(source string, language Language) [][]segment {
+// language, or into plain lines when no lexer knows the language or the
+// lexer fails.
+func tokenize(source string, language Language) (lines [][]segment) {
 	source = strings.TrimRight(strings.ReplaceAll(source, "\r\n", "\n"), "\n")
 	lexer := lexers.Get(string(language))
 	if lexer == nil {
 		lexer = lexers.Fallback
 	}
-	tokens, err := chroma.Coalesce(lexer).Tokenise(nil, source)
+	tokens, err := chroma.Coalesce(lexer).Tokenise(source)
 	if err != nil {
 		return plainLines(source)
 	}
+	// The tokens panic when the lexer fails partway through, such as when
+	// a regular expression times out: the code then shows plain.
+	defer func() {
+		if recover() != nil {
+			lines = plainLines(source)
+		}
+	}()
 
-	lines := [][]segment{nil}
-	for token := tokens(); token != chroma.EOF; token = tokens() {
+	lines = [][]segment{nil}
+	for token := range tokens {
 		kind := kindOf(token.Type)
 		for index, text := range strings.Split(token.Value, "\n") {
 			if index > 0 {

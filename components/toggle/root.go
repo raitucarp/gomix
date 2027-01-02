@@ -22,7 +22,7 @@ func Root(children ...components.IsComponent) *RootComponent {
 		childElement := child.Element()
 		if childElement.GetNode().Data == "svg" {
 			recipe.Part(childElement, partIcon)
-			childElement.AriaHidden(true)
+			childElement.AriaHidden()
 		}
 		tag.Children(childElement)
 	}
@@ -41,7 +41,11 @@ func (toggle *RootComponent) DefaultPressed() *RootComponent {
 
 // press sets the pressed state the page renders with.
 func (toggle *RootComponent) press(pressed bool) {
-	toggle.element.AriaPressed(pressed)
+	if pressed {
+		toggle.element.AriaPressed()
+	} else {
+		toggle.element.AriaNotPressed()
+	}
 	toggleData.Attach(toggle.element, toggleOptions{Pressed: pressed})
 }
 

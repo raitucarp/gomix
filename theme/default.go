@@ -20,6 +20,7 @@ func defaultTheme() *Theme {
 		FontMono("ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", `"Liberation Mono"`, `"Courier New"`, "monospace"),
 
 		RadixColors(),
+		TailwindColors(),
 
 		SpacingVar(rem(0.25)),
 

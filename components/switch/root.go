@@ -90,7 +90,7 @@ func (control *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the switch as wrong: its track turns red and assistive
 // technology announces it.
 func (control *RootComponent) Invalid() *RootComponent {
-	control.input.AriaInvalid(true)
+	control.input.AriaInvalid()
 	control.element.AddAttributeBool("data-invalid")
 	return control
 }

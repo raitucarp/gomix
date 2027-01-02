@@ -78,7 +78,7 @@ func TestAnchor(t *testing.T) {
 		"x-init":         `$gomixAnchor("bottom-start", "menu-1")`,
 	})
 	style := content.GetData("style-default")
-	for _, want := range []string{"position:absolute", "position-anchor:--gomix-anchor-menu-1", "position-area:bottom span-right", "position-try-fallbacks:flip-block, flip-inline"} {
+	for _, want := range []string{"position:absolute", "position-anchor:--gomix-anchor-menu-1", "position-area:bottom span-x-end", "position-try-fallbacks:flip-block, flip-inline"} {
 		if !strings.Contains(style, want) {
 			t.Errorf("content style %q lacks %q", style, want)
 		}

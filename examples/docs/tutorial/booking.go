@@ -53,8 +53,7 @@ func bookingTutorial() IsComponent {
 		preview(BookingSampleForm()),
 
 		Subheading("6. Redirect after booking"),
-		Paragraph("If the booking page were the answer to the post itself, a reload would post again and book twice. So a good booking is answered with 303 See Other and the booking's own address: the browser gets that page, which it can load as often as it likes."),
-		CodeListing(SourceFile(BookingSource, "see_other.go")),
+		Paragraph("If the booking page were the answer to the post itself, a reload would post again and book twice. So a good booking returns page.Redirect with the booking's own address, which answers with 303 See Other: the browser gets that page, which it can load as often as it likes. Had htmx sent the form, it would be told where to go in its own HX-Redirect header instead."),
 		Paragraph("The event's page books on a post. A refused form, or too few seats, comes back with the status 422 and the form as it was sent."),
 		CodeListing(SourceExcerpt(BookingSource, "event_page.go", "eventPage")),
 

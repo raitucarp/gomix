@@ -13,8 +13,12 @@
 // the clear button. The root gets data-enhanced once the script runs, and
 // dispatches "files-change" with the files and "files-reject" with the
 // rejected ones.
+//
+// With a progress address, the upload names itself in its progress-name
+// field as its form submits, follows the server's report at that address
+// as an event stream, and fills its progress bar.
 function gomixFileUpload(options) {
-  const o = Object.assign({ accept: [], maxFiles: 1, maxFileSize: 0, minFileSize: 0 }, options || {});
+  const o = Object.assign({ accept: [], maxFiles: 1, maxFileSize: 0, minFileSize: 0, progress: "" }, options || {});
 
   // root is the component's root element. Alpine finds $root from the
   // element a handler runs on, so once a delete button has removed its own
@@ -31,6 +35,35 @@ function gomixFileUpload(options) {
       root.setAttribute("data-enhanced", "");
       this.files = [...this.inputElement().files];
       this.render();
+      const form = root.closest("form");
+      if (o.progress && form) form.addEventListener("submit", () => this.follow());
+    },
+
+    // follow names the upload and fills the progress bar as the server
+    // reports what has arrived, until the upload ends.
+    follow() {
+      const bar = root.querySelector("[data-part=progress]");
+      const field = root.querySelector("[data-part=progress-name]");
+      if (!this.files.length || !bar || !field) return;
+      field.value = this.uploadName();
+      bar.value = 0;
+      bar.hidden = false;
+      const source = new EventSource(o.progress + "?upload=" + encodeURIComponent(field.value));
+      source.onmessage = (event) => {
+        const report = JSON.parse(event.data);
+        if (report.total) {
+          bar.max = report.total;
+          bar.value = report.received;
+        }
+        if (report.done) source.close();
+      };
+      source.onerror = () => source.close();
+    },
+
+    // uploadName is a name no other upload has.
+    uploadName() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      return [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     },
 
     inputElement() {

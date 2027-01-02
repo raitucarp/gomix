@@ -1,0 +1,15 @@
+{
+  "Required": "필수 입력 항목입니다.",
+  "Invalid": "올바른 값을 입력하세요.",
+  "MinimumLength": "최소 길이: {minimum:number}.",
+  "MaximumLength": "최대 길이: {maximum:number}.",
+  "MinimumCount": "최소 항목 수: {minimum:number}.",
+  "MaximumCount": "최대 항목 수: {maximum:number}.",
+  "Minimum": "최솟값: {minimum}.",
+  "Maximum": "최댓값: {maximum}.",
+  "Email": "올바른 이메일 주소를 입력하세요.",
+  "WebAddress": "올바른 웹 주소를 입력하세요.",
+  "OneOf": "제시된 옵션 중 하나를 선택하세요.",
+  "Pattern": "요청된 형식에 맞게 입력하세요.",
+  "SameAs": "값이 일치하지 않습니다."
+}

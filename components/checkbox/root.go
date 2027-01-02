@@ -103,7 +103,7 @@ func (checkbox *RootComponent) ReadOnly() *RootComponent {
 // Invalid marks the checkbox as wrong: its box turns red and assistive
 // technology announces it.
 func (checkbox *RootComponent) Invalid() *RootComponent {
-	checkbox.input.AriaInvalid(true)
+	checkbox.input.AriaInvalid()
 	checkbox.element.AddAttributeBool("data-invalid")
 	return checkbox
 }

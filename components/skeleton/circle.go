@@ -15,7 +15,7 @@ func Circle() *CircleComponent {
 	tag := element.Div().Element()
 	recipe.Part(tag, partCircle)
 	tag.AddAttributeBool("data-loading")
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	recipe.Set(tag, ui.KeyVariant, recipe.Default(ui.KeyVariant))
 	recipe.Set(tag, ui.KeySize, string(SizeMd))
 	return &CircleComponent{element: tag}

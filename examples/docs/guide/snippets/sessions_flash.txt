@@ -1,0 +1,5 @@
+// After the form is saved, before leaving the page.
+Flash(page).Success("Your settings are saved.")
+
+// On the next page, in its layout.
+FlashAlerts(page)

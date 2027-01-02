@@ -83,7 +83,7 @@ func (play playground) control(axis playgroundAxis) IsComponent {
 // paletteSamples shows a dot of every palette, which also gives the page
 // the colours of each, so a palette picked in the playground is styled.
 func paletteSamples() *HtmlElement {
-	row := Div().Element().AriaHidden(true).Element().Style(paletteSamplesStyle...)
+	row := Div().Element().AriaHidden().Element().Style(paletteSamplesStyle...)
 	for _, palette := range palettes {
 		dot := Span().Element().Style(paletteSampleStyle...)
 		SetPalette(dot, palette)

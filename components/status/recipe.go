@@ -9,6 +9,9 @@ import (
 // recipe is the status's default look. Apps can extend it.
 var recipe = ui.NewRecipe("status",
 	ui.RecipeBase(
+		// The indicator's colour tells the status: forced-colours mode keeps it,
+		// framed so it shows on any background.
+		ui.PartStyle(partIndicator, ui.ForcedColorsKeep(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(value.SystemCanvasText))),
 		ui.RootStyle(styles.InlineFlex(), styles.ItemsCenter(), styles.TextColor(ui.TokenInk)),
 		ui.PartStyle(partIndicator, styles.FlexNone(), styles.Rounded(value.Literal("9999px")), styles.BgColor(ui.TokenPaletteFill)),
 	),

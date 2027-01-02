@@ -18,7 +18,7 @@ func CheckboxItem(value string, children ...components.IsComponent) *CheckboxIte
 	tag := newItem(partItem, element.AriaRoleMenuItemCheckbox, value, nil)
 	tag.Children(indicator(ui.GlyphCheck))
 	appendChildren(tag, children)
-	tag.AriaChecked(false)
+	tag.AriaNotChecked()
 	return &CheckboxItemComponent{element: tag}
 }
 
@@ -31,7 +31,7 @@ func indicator(theGlyph ui.GlyphName) *element.HtmlElement {
 
 // Checked turns the option on when the page loads.
 func (item *CheckboxItemComponent) Checked() *CheckboxItemComponent {
-	item.element.AriaChecked(true)
+	item.element.AriaChecked()
 	return item
 }
 

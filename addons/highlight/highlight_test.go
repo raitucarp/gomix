@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3/styles"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )
@@ -45,7 +45,7 @@ func main() { println("a < b") }</code></pre>`), defaults())
 
 	for _, want := range []string{
 		`<pre class="gomix-syntax"><code class="language-go">`,
-		`<span class="gomix-syntax__line"><span class="gomix-syntax__keyword-namespace">package</span> <span class="gomix-syntax__name-other">main</span>` + "\n</span>",
+		`<span class="gomix-syntax__line"><span class="gomix-syntax__keyword-namespace">package</span> main` + "\n</span>",
 		`<span class="gomix-syntax__literal-string">&#34;a &lt; b&#34;</span>`,
 	} {
 		if !strings.Contains(page, want) {
@@ -78,7 +78,7 @@ func TestCodeNumbersAndMarksLines(t *testing.T) {
 	if got := strings.Count(page, "data-highlighted"); got != 1 {
 		t.Errorf("%d lines marked, want 1:\n%s", got, page)
 	}
-	if !strings.Contains(page, `<span class="gomix-syntax__line" data-highlighted=""><span class="gomix-syntax__name-other">b</span>`) {
+	if !strings.Contains(page, `<span class="gomix-syntax__line" data-highlighted="">b `) {
 		t.Errorf("line 2 not marked:\n%s", page)
 	}
 }
@@ -109,7 +109,7 @@ func TestOneStyleForBothModesWritesNoDarkRules(t *testing.T) {
 
 func TestEveryStyleNameIsRegistered(t *testing.T) {
 	for _, name := range styleNames {
-		if _, ok := styles.Registry[string(name)]; !ok {
+		if _, ok := styles.Lookup(string(name)); !ok {
 			t.Errorf("Chroma has no style %q", name)
 		}
 	}

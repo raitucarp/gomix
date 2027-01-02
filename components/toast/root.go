@@ -22,7 +22,7 @@ type RootComponent struct {
 func Root(title string) *RootComponent {
 	tag := element.Div().Element()
 	recipe.Part(tag, ui.RootPart)
-	tag.AriaAtomic(true)
+	tag.AriaAtomic()
 	toast := &RootComponent{
 		element: tag,
 		options: options{Title: title, Type: TypeInfo, Duration: defaultDuration.Milliseconds()},
@@ -97,7 +97,7 @@ func (toast *RootComponent) render() {
 func fill(theElement *element.HtmlElement, glyphTypes []Type, toastOptions options) {
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	indicator.AriaHidden(true)
+	indicator.AriaHidden()
 	for _, glyphType := range glyphTypes {
 		indicator.Children(glyphType.indicator())
 	}

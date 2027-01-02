@@ -17,7 +17,7 @@
 function gomixCalendar(options) {
   const o = Object.assign({
     range: false, firstDay: 0, months: [], monthsInDates: [], weekdays: [],
-    monthPattern: "{month} {year}", dayPattern: "{weekday}, {day} {month} {year}",
+    monthPattern: "{month} {year}", dayPattern: "{weekday}, {day} {month} {year}", digits: "0123456789",
     min: "", max: "", disabledDates: [], disabledWeekdays: [],
   }, options || {});
 
@@ -26,6 +26,10 @@ function gomixCalendar(options) {
     return new Date(Date.UTC(y, m - 1, d));
   };
   const format = (date) => date.toISOString().slice(0, 10);
+  // numeral writes a number in the locale's digits, such as ২০২৬ in
+  // Bengali.
+  const digits = [...o.digits];
+  const numeral = (number) => String(number).replace(/[0-9]/g, (digit) => digits[digit]);
   // fill writes a pattern of the locale, such as "{month} {year}", with
   // the values of its placeholders.
   const fill = (pattern, values) => pattern.replace(/\{(weekday|day|month|year)\}/g, (_, name) => values[name]);
@@ -74,7 +78,7 @@ function gomixCalendar(options) {
     heading: {
       "x-text"() {
         const date = parse(this.month + "-01");
-        return fill(o.monthPattern, { month: o.months[date.getUTCMonth()], year: date.getUTCFullYear() });
+        return fill(o.monthPattern, { month: o.months[date.getUTCMonth()], year: numeral(date.getUTCFullYear()) });
       },
     },
 
@@ -83,7 +87,7 @@ function gomixCalendar(options) {
     },
 
     day: {
-      "x-text"() { return String(Number(this.dateAt(this.$el.dataset.index).slice(8))); },
+      "x-text"() { return numeral(Number(this.dateAt(this.$el.dataset.index).slice(8))); },
       ":data-date"() { return this.dateAt(this.$el.dataset.index); },
       ":aria-label"() { return this.labelOf(this.dateAt(this.$el.dataset.index)); },
       ":tabindex"() { return this.dateAt(this.$el.dataset.index) === this.focused ? "0" : "-1"; },
@@ -116,8 +120,8 @@ function gomixCalendar(options) {
     labelOf(iso) {
       const date = parse(iso);
       return fill(o.dayPattern, {
-        weekday: o.weekdays[date.getUTCDay()], day: date.getUTCDate(),
-        month: (o.monthsInDates[0] ? o.monthsInDates : o.months)[date.getUTCMonth()], year: date.getUTCFullYear(),
+        weekday: o.weekdays[date.getUTCDay()], day: numeral(date.getUTCDate()),
+        month: (o.monthsInDates[0] ? o.monthsInDates : o.months)[date.getUTCMonth()], year: numeral(date.getUTCFullYear()),
       });
     },
 

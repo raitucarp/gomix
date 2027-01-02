@@ -53,7 +53,7 @@ func (panel *RootComponent) wire() {
 		handle := element.Div().Element()
 		recipe.Part(handle, partResizeTrigger)
 		handle.AddAttribute("data-axis", string(axis))
-		handle.AriaHidden(true)
+		handle.AriaHidden()
 		panel.content.panel.Children(handle)
 	}
 	behavior.EachPart(panel.element, recipe.Name(), func(part behavior.WiredPart) {

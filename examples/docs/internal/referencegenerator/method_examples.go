@@ -135,8 +135,8 @@ func deprecated(method *ast.FuncDecl) bool {
 	return method.Doc != nil && strings.Contains(method.Doc.Text(), "Deprecated:")
 }
 
-// optionOf is the method a shortcut calls, such as FormEncType for
-// FormEncTypeMultiPartFormData, whose body says what the attribute needs;
+// optionOf is the method a shortcut calls, such as FormEncoding for
+// FormEncodingMultipart, whose body says what the attribute needs;
 // any other method is its own.
 func optionOf(method *ast.FuncDecl, methods []*ast.FuncDecl) *ast.FuncDecl {
 	if method.Body == nil || len(method.Body.List) != 1 {
@@ -247,15 +247,13 @@ var stringSamples = map[string]string{
 	"Placeholder": `"you@example.com"`, "Download": `"timetable.pdf"`, "Id": `"timetable"`, "Title": `"Updated daily"`,
 	"Class": `"timetable"`, "Role": `"note"`, "Action": `"/subscribe"`, "Form": `"signup"`, "For": `"email"`, "List": `"ports"`,
 	"Pattern": `"[0-9]{5}"`, "Cite": `"https://example.com/report"`, "DateTime": `"2026-12-30T12:00"`, "Label": `"English"`,
-	"Media": `"(min-width: 48rem)"`, "Sizes": `"(min-width: 48rem) 50vw, 100vw"`, "SrcSet": `"/images/ferry-640.png 640w, /images/ferry-1280.png 1280w"`,
-	"ImageSrcSet": `"/images/ferry-640.png 640w, /images/ferry-1280.png 1280w"`, "ImageSizes": `"100vw"`,
 	"Integrity": `"sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"`, "Nonce": `"r4nd0m"`,
 	"Content": `"width=device-width, initial-scale=1"`, "CharSet": `"utf-8"`, "Coords": `"0,0,120,80"`, "Poster": `"/images/poster.png"`,
 	"SrcDoc": `"<p>Hello</p>"`, "Allow": `"fullscreen"`, "Data": `"/files/map.pdf"`, "Type": `"text/html"`, "UseMap": `"#harbour"`,
-	"PopoverTarget": `"help"`, "CommandFor": `"settings"`, "AccessKey": `"s"`, "Slot": `"footer"`, "Is": `"fancy-button"`,
+	"PopoverTarget": `"help"`, "CommandFor": `"settings"`, "Slot": `"footer"`, "Is": `"fancy-button"`,
 	"ItemId": `"urn:isbn:0-330-34032-8"`, "ItemType": `"https://schema.org/Event"`, "ItemProp": `"name"`, "ItemRef": `"organiser"`,
 	"Ping": `"/analytics"`, "Headers": `"price"`, "FormAction": `"/save"`, "Min": `"1"`, "Max": `"8"`,
-	"PreserveAspectRatio": `"xMidYMid meet"`, "Abbr": `"Cost"`, "Dirname": `"comment.dir"`, "FormEncodingType": `"multipart/form-data"`,
+	"PreserveAspectRatio": `"xMidYMid meet"`, "Abbr": `"Cost"`, "Dirname": `"comment.dir"`,
 	"FormMethod": `"post"`, "Rel": `"stylesheet"`, "HttpEquivalent": `"refresh"`, "SrcLang": `"en"`, "Kind": `"subtitles"`,
 }
 
@@ -264,6 +262,17 @@ var intSamples = map[string]string{
 	"Width": "320", "Height": "180", "ColSpan": "2", "RowSpan": "2", "Span": "2", "Start": "3", "Rows": "4", "Cols": "40",
 	"Maxlength": "80", "MaxLength": "80", "MinLength": "8", "Size": "20", "TabIndex": "0", "Value": "3", "Max": "8", "Min": "0",
 	"High": "7", "Low": "2", "Optimum": "5",
+}
+
+// builderSamples are values of the builder types the attribute methods
+// take, written with the names the docs alias them to.
+func (source elementSource) builderSamples() map[string]string {
+	media := source.alias("Media")
+	return map[string]string{
+		"MediaQuery":  media + "().MinimumWidth(Rem(48))",
+		"SourceSet":   source.alias("Sources") + `().Width("/images/ferry-640.png", 640).Width("/images/ferry-1280.png", 1280)`,
+		"SourceSizes": source.alias("Sizes") + "().When(" + media + "().MinimumWidth(Rem(48)), ViewportWidth(50)).Otherwise(ViewportWidth(100))",
+	}
 }
 
 // sampleArguments writes arguments for a method, or reports that its
@@ -324,10 +333,15 @@ func (source elementSource) sampleOf(method string, parameter ast.Expr, several 
 			return "80", true
 		case "bool":
 			return "true", true
+		case "rune":
+			return "'s'", true
 		case "IsElement":
 			return `P(Text("Hello"))`, true
 		case "isInputAccept":
 			return source.alias("InputImage"), true
+		}
+		if sample, found := source.builderSamples()[typed.Name]; found {
+			return sample, true
 		}
 		if constants := source.constants[typed.Name]; len(constants) > 0 {
 			return source.alias(constants[0]), true
@@ -342,6 +356,9 @@ func (source elementSource) sampleOf(method string, parameter ast.Expr, several 
 	case *ast.SelectorExpr:
 		if qualifier, isIdentifier := typed.X.(*ast.Ident); isIdentifier && qualifier.Name == "time" && typed.Sel.Name == "Time" {
 			return "time.Date(2027, time.January, 4, 12, 0, 0, 0, time.UTC)", true
+		}
+		if qualifier, isIdentifier := typed.X.(*ast.Ident); isIdentifier && qualifier.Name == "value" && typed.Sel.Name == "Value" {
+			return "Rem(1.5)", true
 		}
 	case *ast.StarExpr:
 		if receiverName(typed) == "HtmlElement" {

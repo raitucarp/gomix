@@ -71,7 +71,7 @@ func (slider *RootComponent) render() {
 	if len(slider.marks) > 0 {
 		group := element.Div().Element()
 		recipe.Part(group, partMarkerGroup)
-		group.AriaHidden(true)
+		group.AriaHidden()
 		for _, point := range slider.marks {
 			group.Children(slider.marker(point))
 		}

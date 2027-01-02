@@ -1,14 +1,15 @@
 package gomix
 
 import (
-	"fmt"
+	"context"
+	"errors"
 	"log"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"slices"
-	"time"
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/utility"
@@ -39,18 +40,28 @@ type Application struct {
 	// declaring the scopes of the routes it takes; see OperationGroup.
 	group     routeGroup
 	declaring []Scope
+	// layers wrap every request the app serves; see addLayer.
+	layers []serverLayer
+	// lifecycle is what the app does as it starts and stops, and routes
+	// the routes it adds of its own, such as HealthAt's.
+	lifecycle *lifecycle
+	routes    []appRoute
+	// csrfExempt are the routes that skip CSRFProtection's check.
+	csrfExempt []LocationPath
+	// compression is what Compression is told, nil without it.
+	compression *compressionSettings
+	// logger is RequestLog's, and telemetry WithTelemetry's; see
+	// logOf.
+	logger    *slog.Logger
+	telemetry Telemetry
+	// jobs runs the app's jobs and scheduled tasks, nil without them.
+	jobs *jobRunner
 
 	enableLogger bool
 }
 
 type LocationPath string
 type AppParam func(app *Application) (scope Scope, fn func(params ...any))
-
-// App configures the application from params and runs it: it generates a
-// static site when Static is set, otherwise it starts the HTTP server.
-func App(params ...AppParam) {
-	newApplication(params...).run()
-}
 
 func newApplication(params ...AppParam) *Application {
 	app := &Application{
@@ -68,6 +79,7 @@ func newApplication(params ...AppParam) *Application {
 	}
 
 	app.web.pages = append(app.web.pages, app.notFoundPage())
+	app.lifecycle = newLifecycle()
 
 	for _, param := range params {
 		scope, runFn := param(app)
@@ -79,9 +91,10 @@ func newApplication(params ...AppParam) *Application {
 	return app
 }
 
-func (app *Application) run() {
+// run generates the static site, or serves until ctx ends.
+func (app *Application) run(ctx context.Context) error {
 	if app.static != "" && app.portSetByUser {
-		log.Fatal("Conflict: Cannot use both Static generation and Port (Server) simultaneously. Please configure either Static() or Port().")
+		return errors.New("gomix: Static and Port cannot both be set: configure either Static() or Port()")
 	}
 
 	if app.static != "" {
@@ -93,8 +106,9 @@ func (app *Application) run() {
 		}
 		app.generateSSG()
 	} else if app.port > 0 {
-		app.serve()
+		return app.serve(ctx)
 	}
+	return nil
 }
 
 func Name(name string) AppParam {
@@ -169,6 +183,15 @@ func Logger() AppParam {
 	}
 }
 
+// logOf is where the app writes what happens beside requests, such as a
+// shutdown or a job that failed: RequestLog's logger, or slog's default.
+func (app *Application) logOf() *slog.Logger {
+	if app.logger != nil {
+		return app.logger
+	}
+	return slog.Default()
+}
+
 func (app *Application) Apply(scope Scope, param AppParam) {
 	paramScope, runFn := param(app)
 	if scope == paramScope {
@@ -203,7 +226,7 @@ func (app *Application) resolvePages() (pages []*Page) {
 	for _, p := range app.web.pages {
 		p.flattened = true
 
-		p.applyTitle(app.web.title, app.web.titleTemplate)
+		p.applyTitle(app.web.title, nil, app.web.titleTemplate)
 
 		layouts := []pageComponent{}
 		layouts = append(layouts, app.defaultLayout())
@@ -269,27 +292,19 @@ func (app *Application) generateSSG() {
 	r := app.handler()
 	allPages := app.flattenPages()
 
+	var pages []staticRequest
 	for _, page := range allPages {
 		if page.kind == pageNormal {
 			pathsToGenerate := []string{string(page.path)}
 			if len(page.staticGenerationPaths) > 0 {
 				pathsToGenerate = page.staticGenerationPaths
 			}
-
-			for _, pathStr := range app.pageAddresses(page, pathsToGenerate) {
-				req := httptest.NewRequest("GET", pathStr, nil)
-				w := httptest.NewRecorder()
-
-				r.ServeHTTP(w, req)
-
-				if w.Result().StatusCode == http.StatusOK {
-					app.writeGenerated(pathStr, w.Body.Bytes())
-				} else {
-					log.Printf("Failed to generate path: %s, Status Code: %d\n", pathStr, w.Result().StatusCode)
-				}
+			for _, address := range app.pageAddresses(page, pathsToGenerate) {
+				pages = append(pages, staticRequest{address: address})
 			}
 		}
 	}
+	app.writeStatic(r, pages)
 
 	app.generateFragments(r)
 	app.writeFiles()
@@ -315,22 +330,9 @@ func (app *Application) generateSSG() {
 	}
 
 	writeSharedAssets(app.static)
-
-	log.Println("Static site generation completed.")
-}
-
-func (app *Application) serve() {
-	handler := app.handler()
-
-	logString := fmt.Sprintf("Server %s listening on %d", app.name, app.port)
-
-	srv := &http.Server{
-		Handler:      handler,
-		Addr:         fmt.Sprintf("%s:%d", app.host, app.port),
-		WriteTimeout: 15 * time.Second,
-		ReadTimeout:  15 * time.Second,
+	if app.compression != nil {
+		precompressStatic(app.static, *app.compression)
 	}
 
-	log.Println(logString)
-	log.Fatal(srv.ListenAndServe())
+	log.Println("Static site generation completed.")
 }

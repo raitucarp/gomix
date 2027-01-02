@@ -1,0 +1,7 @@
+func (booking Booking) Validate() error {
+	var failures validation.Errors
+	if booking.Leaving.Before(booking.Arriving) {
+		failures = append(failures, validation.Fail("leaving", Messages.LeavingBeforeArriving()))
+	}
+	return failures.Err()
+}

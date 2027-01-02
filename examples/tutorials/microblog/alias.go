@@ -29,7 +29,6 @@ import (
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
 	element "github.com/raitucarp/gomix/element"
 	lu "github.com/raitucarp/gomix/icons/lucide"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
@@ -39,14 +38,12 @@ type (
 	HtmxSelector = htmx.Selector
 	IsComponent  = components.IsComponent
 	IsElement    = element.IsElement
-	Value        = value.Value
 )
 
 var (
 	FragmentAt            = gomix.FragmentAt
 	FragmentComponent     = gomix.FragmentComponent
 	Layout                = gomix.Layout
-	Name                  = gomix.Name
 	PageAt                = gomix.PageAt
 	PageComponent         = gomix.PageComponent
 	PageTitle             = gomix.PageTitle

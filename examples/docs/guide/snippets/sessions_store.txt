@@ -1,0 +1,7 @@
+type SessionStore interface {
+	Load(ctx context.Context, token string) (SessionValues, error)
+	Save(ctx context.Context, token string, values SessionValues, expires time.Time) (string, error)
+	Delete(ctx context.Context, token string) error
+}
+
+Sessions(SessionStoredIn(NewMemorySessionStore()))

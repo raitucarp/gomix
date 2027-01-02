@@ -52,12 +52,12 @@
   {
     "name": "lambda",
     "kind": "expression",
-    "written": "[1].map(\\ gomixParameter16 -\u003e gomixParameter16 * 2)"
+    "written": "[1].map(\\ gomixParameter1 -\u003e gomixParameter1 * 2)"
   },
   {
     "name": "lambda of two",
     "kind": "expression",
-    "written": "\\ gomixParameter17, gomixParameter18 -\u003e gomixParameter17 + gomixParameter18"
+    "written": "\\ gomixParameter2, gomixParameter3 -\u003e gomixParameter2 + gomixParameter3"
   },
   {
     "name": "magic",
@@ -72,7 +72,7 @@
   {
     "name": "variables",
     "kind": "expression",
-    "written": "[gomixLocal4, :gomixElement5, ^gomixDom2, $gomixGlobal3]"
+    "written": "[gomixLocal4, :gomixElement5, ^gomixDom6, $gomixGlobal7]"
   },
   {
     "name": "element",
@@ -82,17 +82,17 @@
   {
     "name": "generated id",
     "kind": "expression",
-    "written": "#{\"gomixElement19\"}"
+    "written": "#{\"gomixElement8\"}"
   },
   {
     "name": "class",
     "kind": "expression",
-    "written": ".gomixClass1"
+    "written": ".gomixClass9"
   },
   {
     "name": "query",
     "kind": "expression",
-    "written": "\u003cnav button.gomixClass1:focus/\u003e"
+    "written": "\u003cnav button.gomixClass9:focus/\u003e"
   },
   {
     "name": "query child",
@@ -157,7 +157,7 @@
   {
     "name": "first last random",
     "kind": "expression",
-    "written": "[first of \u003cli/\u003e, last of $gomixGlobal7, random of $gomixGlobal7]"
+    "written": "[first of \u003cli/\u003e, last of $gomixGlobal10, random of $gomixGlobal10]"
   },
   {
     "name": "property",
@@ -167,7 +167,7 @@
   {
     "name": "at",
     "kind": "expression",
-    "written": "$gomixGlobal7[0].name"
+    "written": "$gomixGlobal10[0].name"
   },
   {
     "name": "method",
@@ -182,22 +182,22 @@
   {
     "name": "comparison",
     "kind": "expression",
-    "written": "((^gomixDom2 is 1) or (^gomixDom2 is not 2)) and (^gomixDom2 \u003e= 0)"
+    "written": "((^gomixDom6 is 1) or (^gomixDom6 is not 2)) and (^gomixDom6 \u003e= 0)"
   },
   {
     "name": "strict",
     "kind": "expression",
-    "written": "(^gomixDom2 is really 1) and (^gomixDom2 is not really null)"
+    "written": "(^gomixDom6 is really 1) and (^gomixDom6 is not really null)"
   },
   {
     "name": "ordering",
     "kind": "expression",
-    "written": "((^gomixDom2 \u003c 1) or (^gomixDom2 \u003c= 2)) or (^gomixDom2 \u003e 3)"
+    "written": "((^gomixDom6 \u003c 1) or (^gomixDom6 \u003c= 2)) or (^gomixDom6 \u003e 3)"
   },
   {
     "name": "matches",
     "kind": "expression",
-    "written": "(me matches \u003cbutton:disabled/\u003e) or (me does not match \u003c*.gomixClass1/\u003e)"
+    "written": "(me matches \u003cbutton:disabled/\u003e) or (me does not match \u003c*.gomixClass9/\u003e)"
   },
   {
     "name": "pattern",
@@ -207,12 +207,12 @@
   {
     "name": "contains",
     "kind": "expression",
-    "written": "($gomixGlobal7 contains 1) or ($gomixGlobal7 does not contain 2)"
+    "written": "($gomixGlobal10 contains 1) or ($gomixGlobal10 does not contain 2)"
   },
   {
     "name": "in",
     "kind": "expression",
-    "written": "(1 is in $gomixGlobal7) or (2 is not in $gomixGlobal7)"
+    "written": "(1 is in $gomixGlobal10) or (2 is not in $gomixGlobal10)"
   },
   {
     "name": "found in",
@@ -227,7 +227,7 @@
   {
     "name": "between",
     "kind": "expression",
-    "written": "^gomixDom2 is between 1 and 10"
+    "written": "^gomixDom6 is between 1 and 10"
   },
   {
     "name": "order of elements",
@@ -237,12 +237,12 @@
   {
     "name": "presence",
     "kind": "expression",
-    "written": "(me exists) and (($gomixGlobal7 is empty) or ($gomixGlobal7 is not empty))"
+    "written": "(me exists) and (($gomixGlobal10 is empty) or ($gomixGlobal10 is not empty))"
   },
   {
     "name": "not no some",
     "kind": "expression",
-    "written": "((not ^gomixDom2) or (no $gomixGlobal7)) or (some $gomixGlobal7)"
+    "written": "((not ^gomixDom6) or (no $gomixGlobal10)) or (some $gomixGlobal10)"
   },
   {
     "name": "as",
@@ -257,17 +257,17 @@
   {
     "name": "asserts",
     "kind": "expression",
-    "written": "^gomixDom2:Number + $gomixGlobal3:Number!"
+    "written": "^gomixDom6:Number + $gomixGlobal7:Number!"
   },
   {
     "name": "where",
     "kind": "expression",
-    "written": "($gomixGlobal7 where it.checked) sorted by it.name descending"
+    "written": "($gomixGlobal10 where it.checked) sorted by it.name descending"
   },
   {
     "name": "mapped",
     "kind": "expression",
-    "written": "($gomixGlobal7 mapped to it.name) joined by \", \""
+    "written": "($gomixGlobal10 mapped to it.name) joined by \", \""
   },
   {
     "name": "split",
@@ -277,17 +277,17 @@
   {
     "name": "beeping",
     "kind": "expression",
-    "written": "beep! ^gomixDom2"
+    "written": "beep! ^gomixDom6"
   },
   {
     "name": "function call",
     "kind": "expression",
-    "written": "gomixFunction8(2)"
+    "written": "gomixFunction11(2)"
   },
   {
     "name": "worker call",
     "kind": "expression",
-    "written": "gomixWorker12.gomixFunction8(2)"
+    "written": "gomixWorker12.gomixFunction11(2)"
   },
   {
     "name": "socket call",
@@ -297,7 +297,7 @@
   {
     "name": "component input",
     "kind": "expression",
-    "written": "attrs[\"gomix-input-21\"]"
+    "written": "attrs[\"gomix-input-14\"]"
   },
   {
     "name": "field name",
@@ -317,7 +317,7 @@
   {
     "name": "add classes",
     "kind": "command",
-    "written": "add .gomixClass1 .gomixClass22 to #{\"panel\"} when it matches \u003c*/\u003e"
+    "written": "add .gomixClass9 .gomixClass15 to #{\"panel\"} when it matches \u003c*/\u003e"
   },
   {
     "name": "add attribute",
@@ -342,7 +342,7 @@
   {
     "name": "remove",
     "kind": "command",
-    "written": "remove .gomixClass1 from \u003cbutton/\u003e when it is not in [me]"
+    "written": "remove .gomixClass9 from \u003cbutton/\u003e when it is not in [me]"
   },
   {
     "name": "remove element",
@@ -357,7 +357,7 @@
   {
     "name": "toggle",
     "kind": "command",
-    "written": "toggle .gomixClass1 on #{\"panel\"} for 1s"
+    "written": "toggle .gomixClass9 on #{\"panel\"} for 1s"
   },
   {
     "name": "toggle until",
@@ -367,7 +367,7 @@
   {
     "name": "toggle between",
     "kind": "command",
-    "written": "toggle between .gomixClass1 and .gomixClass23"
+    "written": "toggle between .gomixClass9 and .gomixClass16"
   },
   {
     "name": "toggle style",
@@ -382,12 +382,12 @@
   {
     "name": "toggle value",
     "kind": "command",
-    "written": "toggle $gomixGlobal3 between \"edit\" and \"preview\""
+    "written": "toggle $gomixGlobal7 between \"edit\" and \"preview\""
   },
   {
     "name": "take",
     "kind": "command",
-    "written": "take .gomixClass1 from \u003cbutton/\u003e for me"
+    "written": "take .gomixClass9 from \u003cbutton/\u003e for me"
   },
   {
     "name": "take attribute",
@@ -397,7 +397,7 @@
   {
     "name": "take leaving class",
     "kind": "command",
-    "written": "take .gomixClass1 with .gomixClass24 from \u003cbutton/\u003e"
+    "written": "take .gomixClass9 with .gomixClass17 from \u003cbutton/\u003e"
   },
   {
     "name": "put into",
@@ -427,7 +427,7 @@
   {
     "name": "set",
     "kind": "command",
-    "written": "set ^gomixDom2 to 1"
+    "written": "set ^gomixDom6 to 1"
   },
   {
     "name": "set property",
@@ -452,17 +452,17 @@
   {
     "name": "default",
     "kind": "command",
-    "written": "default $gomixGlobal3 to 0"
+    "written": "default $gomixGlobal7 to 0"
   },
   {
     "name": "swap",
     "kind": "command",
-    "written": "swap ^gomixDom2 with $gomixGlobal3"
+    "written": "swap ^gomixDom6 with $gomixGlobal7"
   },
   {
     "name": "increment",
     "kind": "command",
-    "written": "increment ^gomixDom2 by 2"
+    "written": "increment ^gomixDom6 by 2"
   },
   {
     "name": "decrement",
@@ -472,27 +472,27 @@
   {
     "name": "if",
     "kind": "command",
-    "written": "if ^gomixDom2 \u003e 2 then log \"many\" else if ^gomixDom2 is 1 then log \"one\" else log \"none\" end"
+    "written": "if ^gomixDom6 \u003e 2 then log \"many\" else if ^gomixDom6 is 1 then log \"one\" else log \"none\" end"
   },
   {
     "name": "for each",
     "kind": "command",
-    "written": "repeat for gomixItem25 in $gomixGlobal7 index gomixIndex26 put gomixItem25.name at the end of me then if gomixIndex26 \u003e 3 then break end else put \"empty\" into me end"
+    "written": "repeat for gomixItem18 in $gomixGlobal10 index gomixIndex19 put gomixItem18.name at the end of me then if gomixIndex19 \u003e 3 then break end else put \"empty\" into me end"
   },
   {
     "name": "repeat each",
     "kind": "command",
-    "written": "repeat in $gomixGlobal7 log it then continue end"
+    "written": "repeat in $gomixGlobal10 log it then continue end"
   },
   {
     "name": "repeat while",
     "kind": "command",
-    "written": "repeat while ^gomixDom2 \u003c 3 increment ^gomixDom2 end"
+    "written": "repeat while ^gomixDom6 \u003c 3 increment ^gomixDom6 end"
   },
   {
     "name": "repeat until",
     "kind": "command",
-    "written": "repeat until ^gomixDom2 \u003e= 3 increment ^gomixDom2 end"
+    "written": "repeat until ^gomixDom6 \u003e= 3 increment ^gomixDom6 end"
   },
   {
     "name": "repeat until event",
@@ -502,27 +502,27 @@
   {
     "name": "repeat times",
     "kind": "command",
-    "written": "repeat 3 times increment ^gomixDom2 end"
+    "written": "repeat 3 times increment ^gomixDom6 end"
   },
   {
     "name": "repeat forever",
     "kind": "command",
-    "written": "repeat forever wait 1s then if ^gomixDom2 \u003e 3 then exit end end"
+    "written": "repeat forever wait 1s then if ^gomixDom6 \u003e 3 then exit end end"
   },
   {
     "name": "repeat then while",
     "kind": "command",
-    "written": "repeat increment ^gomixDom2 while ^gomixDom2 \u003c 3 end"
+    "written": "repeat increment ^gomixDom6 while ^gomixDom6 \u003c 3 end"
   },
   {
     "name": "repeat then until",
     "kind": "command",
-    "written": "repeat increment ^gomixDom2 until ^gomixDom2 \u003e= 3 end"
+    "written": "repeat increment ^gomixDom6 until ^gomixDom6 \u003e= 3 end"
   },
   {
     "name": "return",
     "kind": "command",
-    "written": "return ^gomixDom2"
+    "written": "return ^gomixDom6"
   },
   {
     "name": "throw",
@@ -572,7 +572,7 @@
   {
     "name": "wait for",
     "kind": "command",
-    "written": "wait for transitionend or gomixEvent6 from body or 2s"
+    "written": "wait for transitionend or gomixEvent20 from body or 2s"
   },
   {
     "name": "wait taking",
@@ -592,22 +592,22 @@
   {
     "name": "get",
     "kind": "command",
-    "written": "get ^gomixDom2 + 1"
+    "written": "get ^gomixDom6 + 1"
   },
   {
     "name": "log",
     "kind": "command",
-    "written": "log ^gomixDom2, $gomixGlobal3 with console.error"
+    "written": "log ^gomixDom6, $gomixGlobal7 with console.error"
   },
   {
     "name": "beep",
     "kind": "command",
-    "written": "beep! ^gomixDom2"
+    "written": "beep! ^gomixDom6"
   },
   {
     "name": "send",
     "kind": "command",
-    "written": "send gomixEvent6(value: 1) to #{\"panel\"}"
+    "written": "send gomixEvent20(value: 1) to #{\"panel\"}"
   },
   {
     "name": "send event",
@@ -622,7 +622,7 @@
   {
     "name": "fetch template",
     "kind": "command",
-    "written": "fetch (\"/api/\" + ^gomixDom2) as HTML"
+    "written": "fetch (\"/api/\" + ^gomixDom6) as HTML"
   },
   {
     "name": "go to",
@@ -652,7 +652,7 @@
   {
     "name": "show",
     "kind": "command",
-    "written": "show #{\"panel\"} with *display: flex when ^gomixDom2 \u003e 0"
+    "written": "show #{\"panel\"} with *display: flex when ^gomixDom6 \u003e 0"
   },
   {
     "name": "hide",
@@ -667,7 +667,7 @@
   {
     "name": "make element",
     "kind": "command",
-    "written": "make a \u003cp.gomixClass1/\u003e"
+    "written": "make a \u003cp.gomixClass9/\u003e"
   },
   {
     "name": "measure",
@@ -692,32 +692,32 @@
   {
     "name": "pick first",
     "kind": "command",
-    "written": "pick first 2 of $gomixGlobal7"
+    "written": "pick first 2 of $gomixGlobal10"
   },
   {
     "name": "pick last",
     "kind": "command",
-    "written": "pick last 2 of $gomixGlobal7"
+    "written": "pick last 2 of $gomixGlobal10"
   },
   {
     "name": "pick random",
     "kind": "command",
-    "written": "pick random of $gomixGlobal7"
+    "written": "pick random of $gomixGlobal10"
   },
   {
     "name": "pick random count",
     "kind": "command",
-    "written": "pick random 2 of $gomixGlobal7"
+    "written": "pick random 2 of $gomixGlobal10"
   },
   {
     "name": "pick item",
     "kind": "command",
-    "written": "pick item 1 of $gomixGlobal7"
+    "written": "pick item 1 of $gomixGlobal10"
   },
   {
     "name": "pick items",
     "kind": "command",
-    "written": "pick items 1 to end inclusive of $gomixGlobal7"
+    "written": "pick items 1 to end inclusive of $gomixGlobal10"
   },
   {
     "name": "pick characters",
@@ -737,7 +737,7 @@
   {
     "name": "tell",
     "kind": "command",
-    "written": "tell \u003cbutton/\u003e add .gomixClass1 to you end"
+    "written": "tell \u003cbutton/\u003e add .gomixClass9 to you end"
   },
   {
     "name": "transition",
@@ -752,7 +752,7 @@
   {
     "name": "view transition",
     "kind": "command",
-    "written": "start a view transition using \"gomixTransition15\" put \"next\" into me end"
+    "written": "start a view transition using \"gomixTransition21\" put \"next\" into me end"
   },
   {
     "name": "empty",
@@ -827,12 +827,12 @@
   {
     "name": "render",
     "kind": "command",
-    "written": "render #{\"gomixTemplate27\"} with name: \"Ada\""
+    "written": "render #{\"gomixTemplate22\"} with name: \"Ada\""
   },
   {
     "name": "on",
     "kind": "feature",
-    "written": "on click add .gomixClass1 end"
+    "written": "on click add .gomixClass9 end"
   },
   {
     "name": "on options",
@@ -847,17 +847,17 @@
   {
     "name": "on elsewhere",
     "kind": "feature",
-    "written": "on click 2 and on from elsewhere throttled at 1s remove .gomixClass1 end"
+    "written": "on click 2 and on from elsewhere throttled at 1s remove .gomixClass9 end"
   },
   {
     "name": "on or queue",
     "kind": "feature",
-    "written": "on keydown 1 or gomixEvent6 queue all log it end"
+    "written": "on keydown 1 or gomixEvent20 queue all log it end"
   },
   {
     "name": "on catch",
     "kind": "feature",
-    "written": "on click call gomixFunction8(1) catch gomixError28 log gomixError28 finally log \"done\" end"
+    "written": "on click call gomixFunction11(1) catch gomixError23 log gomixError23 finally log \"done\" end"
   },
   {
     "name": "on mutation",
@@ -872,7 +872,7 @@
   {
     "name": "on intersection",
     "kind": "feature",
-    "written": "on intersection(intersecting) having margin \"10px\" and threshold 0.5 if intersecting then add .gomixClass1 end end"
+    "written": "on intersection(intersecting) having margin \"10px\" and threshold 0.5 if intersecting then add .gomixClass9 end end"
   },
   {
     "name": "on resize",
@@ -887,7 +887,7 @@
   {
     "name": "init",
     "kind": "feature",
-    "written": "init set ^gomixDom2 to 0 end"
+    "written": "init set ^gomixDom6 to 0 end"
   },
   {
     "name": "init immediately",
@@ -897,22 +897,22 @@
   {
     "name": "live",
     "kind": "feature",
-    "written": "live set me.textContent to ^gomixDom2 end"
+    "written": "live set me.textContent to ^gomixDom6 end"
   },
   {
     "name": "when",
     "kind": "feature",
-    "written": "when ^gomixDom2 or $gomixGlobal3 changes log it end"
+    "written": "when ^gomixDom6 or $gomixGlobal7 changes log it end"
   },
   {
     "name": "bind",
     "kind": "feature",
-    "written": "bind ^gomixDom2 to me"
+    "written": "bind ^gomixDom6 to me"
   },
   {
     "name": "bind control",
     "kind": "feature",
-    "written": "bind me to ^gomixDom2"
+    "written": "bind me to ^gomixDom6"
   },
   {
     "name": "declare",
@@ -927,22 +927,22 @@
   {
     "name": "def",
     "kind": "feature",
-    "written": "def gomixFunction8(gomixParameter9) return gomixParameter9 * 2 catch gomixError29 log gomixError29 finally log \"done\" end"
+    "written": "def gomixFunction11(gomixParameter24) return gomixParameter24 * 2 catch gomixError25 log gomixError25 finally log \"done\" end"
   },
   {
     "name": "behavior",
     "kind": "feature",
-    "written": "behavior gomixBehavior10(gomixParameter11)\non click log gomixParameter11 end\nend"
+    "written": "behavior gomixBehavior26(gomixParameter27)\non click log gomixParameter27 end\nend"
   },
   {
     "name": "install",
     "kind": "feature",
-    "written": "install gomixBehavior10(gomixParameter11: \"handle\")"
+    "written": "install gomixBehavior26(gomixParameter27: \"handle\")"
   },
   {
     "name": "worker",
     "kind": "feature",
-    "written": "worker gomixWorker12(\"/scripts/heavy.js\")\ndef gomixFunction8(gomixParameter9) return gomixParameter9 end\nend"
+    "written": "worker gomixWorker12(\"/scripts/heavy.js\")\ndef gomixFunction11(gomixParameter24) return gomixParameter24 end\nend"
   },
   {
     "name": "socket",
@@ -952,6 +952,6 @@
   {
     "name": "event source",
     "kind": "feature",
-    "written": "eventsource gomixEventSource14 from /events with credentials\non price as JSON log it end\nend"
+    "written": "eventsource gomixEventSource28 from /events with credentials\non price as JSON log it end\nend"
   }
 ]

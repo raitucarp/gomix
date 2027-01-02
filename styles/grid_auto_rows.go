@@ -29,7 +29,7 @@ func AutoRowsMax() ApplyProp {
 func AutoRowsFr() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(gridAutoRowsProp): "min-max(0,1fr)",
+			string(gridAutoRowsProp): "minmax(0, 1fr)",
 		}
 	}
 }
@@ -39,5 +39,13 @@ func AutoRowsBy(val value.Value) ApplyProp {
 		return &Properties{
 			string(gridAutoRowsProp): val.Value(),
 		}
+	}
+}
+
+// AutoRows sizes the grid's implicit rows to a step of the spacing scale:
+// AutoRows(16) is calc(var(--spacing) * 16).
+func AutoRows[Step SpacingStep](step Step) ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{string(gridAutoRowsProp): spacing(step)}
 	}
 }

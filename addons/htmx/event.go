@@ -45,5 +45,5 @@ const (
 )
 
 // EventOf is any other event, such as a custom event or one of htmx's
-// events like "htmx:afterSwap".
+// events like "htmx:after:swap".
 func EventOf(name string) Event { return Event(name) }

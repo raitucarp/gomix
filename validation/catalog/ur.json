@@ -1,0 +1,15 @@
+{
+  "Required": "یہ خانہ ضروری ہے۔",
+  "Invalid": "درست قدر درج کریں۔",
+  "MinimumLength": "کم از کم لمبائی: {minimum:number}۔",
+  "MaximumLength": "زیادہ سے زیادہ لمبائی: {maximum:number}۔",
+  "MinimumCount": "آئٹمز کی کم از کم تعداد: {minimum:number}۔",
+  "MaximumCount": "آئٹمز کی زیادہ سے زیادہ تعداد: {maximum:number}۔",
+  "Minimum": "کم از کم قدر: {minimum}۔",
+  "Maximum": "زیادہ سے زیادہ قدر: {maximum}۔",
+  "Email": "درست ای میل پتہ درج کریں۔",
+  "WebAddress": "درست ویب پتہ درج کریں۔",
+  "OneOf": "دیے گئے اختیارات میں سے ایک منتخب کریں۔",
+  "Pattern": "مطلوبہ فارمیٹ کے مطابق درج کریں۔",
+  "SameAs": "قدریں مماثل نہیں ہیں۔"
+}

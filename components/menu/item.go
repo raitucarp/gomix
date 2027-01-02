@@ -67,7 +67,7 @@ func disable(tag *element.HtmlElement) {
 	} else {
 		tag.AddAttributeBool("disabled")
 	}
-	tag.AriaDisabled(true)
+	tag.AriaDisabled()
 }
 
 // Element returns the item's element.

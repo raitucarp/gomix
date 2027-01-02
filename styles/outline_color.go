@@ -936,3 +936,19 @@ func OutlineColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Outline with the Tailwind CSS palettes, steps 50 to 950.
+func OutlineEmerald(scale int) ApplyProp {
+	return paletteStep(string(outlineColorProp), "emerald", scale)
+}
+func OutlineFuchsia(scale int) ApplyProp {
+	return paletteStep(string(outlineColorProp), "fuchsia", scale)
+}
+func OutlineRose(scale int) ApplyProp { return paletteStep(string(outlineColorProp), "rose", scale) }
+func OutlineZinc(scale int) ApplyProp { return paletteStep(string(outlineColorProp), "zinc", scale) }
+func OutlineNeutral(scale int) ApplyProp {
+	return paletteStep(string(outlineColorProp), "neutral", scale)
+}
+func OutlineStone(scale int) ApplyProp { return paletteStep(string(outlineColorProp), "stone", scale) }
+func OutlineMist(scale int) ApplyProp  { return paletteStep(string(outlineColorProp), "mist", scale) }
+func OutlineTaupe(scale int) ApplyProp { return paletteStep(string(outlineColorProp), "taupe", scale) }

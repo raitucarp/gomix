@@ -39,7 +39,7 @@ func serverSentEvents() IsComponent {
 		),
 
 		Subheading("HTML for htmx"),
-		Paragraph("htmx's sse extension opens the stream from an element with ConnectEventStream. An element inside swaps in the data of the events SwapOnServerEvent names, with its own hx-target and hx-swap, or sends its own request when HtmxServerEventOf triggers it. Given an event, ConnectEventStream closes the stream for good when the server sends it."),
+		Paragraph("htmx's hx-sse extension opens the stream from an element with ConnectEventStream, and swaps its unnamed messages, those Send sends, into that element. An element inside swaps in the data of the named events SwapOnServerEvent lists, with its own target and swap, or sends its own request each time an event comes, with TriggerWith and HtmxServerEventOf. Given an event, ConnectEventStream closes the stream for good when the server sends it."),
 		CodeListing(serverEventsHtmxSnippet),
 
 		Subheading("JSON for hyperscript"),

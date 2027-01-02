@@ -30,6 +30,6 @@ func (separator *RootComponent) Label(children ...components.IsComponent) *RootC
 func line() *element.HtmlElement {
 	tag := element.Span().Element()
 	recipe.Part(tag, partLine)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return tag
 }

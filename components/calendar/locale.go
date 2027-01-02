@@ -29,6 +29,10 @@ type Locale struct {
 	// DayPattern writes a day's accessible name from {weekday}, {day},
 	// {month} and {year}; "{weekday}, {day} {month} {year}" when empty.
 	DayPattern string
+	// Digits write the days and years, zero first, where the language's
+	// default numbering system, as the Unicode CLDR has it, is not Latin:
+	// ০১২৩৪৫৬৭৮৯ in Bengali. 0123456789 when empty.
+	Digits string
 }
 
 // The placeholders of a locale's patterns.
@@ -86,9 +90,9 @@ var (
 func (locale Locale) label(day time.Time) string {
 	return strings.NewReplacer(
 		weekdayPlaceholder, locale.Weekdays[day.Weekday()],
-		dayPlaceholder, decimal(day.Day()),
+		dayPlaceholder, locale.decimal(day.Day()),
 		monthPlaceholder, locale.datesMonths()[day.Month()-1],
-		yearPlaceholder, decimal(day.Year()),
+		yearPlaceholder, locale.decimal(day.Year()),
 	).Replace(locale.dayPattern())
 }
 
@@ -96,7 +100,7 @@ func (locale Locale) label(day time.Time) string {
 func (locale Locale) heading(month time.Time) string {
 	return strings.NewReplacer(
 		monthPlaceholder, locale.Months[month.Month()-1],
-		yearPlaceholder, decimal(month.Year()),
+		yearPlaceholder, locale.decimal(month.Year()),
 	).Replace(locale.monthPattern())
 }
 

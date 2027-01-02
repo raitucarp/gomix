@@ -53,6 +53,7 @@ func translations() IsComponent {
 			"Each page says its phrases in its language, and sets lang on <html>, with dir=rtl for a language written right to left, such as Arabic, Hebrew, Persian or Urdu.",
 			"Links to pages in the site point at the same language: /rye/ becomes /id/rye/ on an Indonesian page. Files such as /feed.xml are left alone, and so are fragments' and the router's addresses, which follow the language too.",
 			"Web sockets and event streams are served under each language's tag too, and htmx opens them there from a page in another language, so the components they send are in the page's language.",
+			"PageTitleTranslation names a page with a phrase, said in the page's language in its title, inside the title template, and in its link previews.",
 			"A page's Language says which it is in, for anything you choose yourself.",
 		),
 		Paragraph("A page that translating would barely change, such as a list of icons or an API reference, can keep to some languages: PageLanguages names them, and the default is always one. Links to it from a page in another language go to its default address, and search engines and the sitemap hear only of the languages it has. FragmentLanguages does the same for a fragment."),
@@ -70,7 +71,7 @@ func translations() IsComponent {
 		CodeListing(translationsTestSnippet),
 
 		Subheading("Every language"),
-		Paragraph("What gomix knows of languages comes from the Unicode CLDR, through the golang.org/x/text module, so any BCP 47 tag works: its plural rules, its writing direction, taken from its script, and its Name, its name in itself for a language picker. Parse writes a tag the standard way, so zh-tw becomes zh-TW and the old tag in becomes id, and Match takes the CLDR's view of which languages are close, so a reader asking for zh-TW gets zh-Hant."),
+		Paragraph("What gomix knows of languages comes from the Unicode CLDR, so any BCP 47 tag works: its plural rules, generated from the CLDR's own release, and, through the golang.org/x/text module, its writing direction, taken from its script, and its Name, its name in itself for a language picker. Parse writes a tag the standard way, so zh-tw becomes zh-TW and the old tag in becomes id, and Match takes the CLDR's view of which languages are close, so a reader asking for zh-TW gets zh-Hant."),
 		Paragraph("Forty languages have constants, the ones gomix's own components speak: English, Indonesian, Malay, Javanese, Chinese in simplified and traditional script, Japanese, Korean, Vietnamese, Thai, Filipino, Hindi, Bengali, Urdu, Tamil, Telugu, Marathi, Arabic, Hebrew, Persian, Turkish, Russian, Ukrainian, Polish, Czech, German, Dutch, French, Spanish, Portuguese for Brazil and Portugal, Italian, Swedish, Danish, Norwegian, Finnish, Greek, Romanian, Hungarian and Swahili."),
 
 		Subheading("Code samples from files"),

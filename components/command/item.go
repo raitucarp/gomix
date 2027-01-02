@@ -21,7 +21,7 @@ func Item(value string, label string) *ItemComponent {
 	theElement.AddAttribute("data-option", "")
 	theElement.AddAttribute("data-value", value)
 	theElement.AddAttribute("data-label", label)
-	theElement.AriaSelected(false)
+	theElement.AriaNotSelected()
 	optionBinding.Bind(theElement)
 
 	text := element.Span(element.Text(label)).Element()
@@ -40,7 +40,7 @@ func (item *ItemComponent) Href(address string) *ItemComponent {
 func (item *ItemComponent) Icon(icon components.IsComponent) *ItemComponent {
 	holder := element.Span(icon.Element()).Element()
 	recipe.Part(holder, partItemIcon)
-	holder.AriaHidden(true)
+	holder.AriaHidden()
 	item.element.GetNode().InsertBefore(holder.GetNode(), item.text.GetNode())
 	return item
 }
@@ -67,7 +67,7 @@ func (item *ItemComponent) Keywords(keywords ...string) *ItemComponent {
 
 // Disabled shows the command but keeps it from being highlighted or run.
 func (item *ItemComponent) Disabled() *ItemComponent {
-	item.element.AriaDisabled(true)
+	item.element.AriaDisabled()
 	item.element.AddAttributeBool("data-disabled")
 	return item
 }

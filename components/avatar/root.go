@@ -21,7 +21,7 @@ func Root(name string) *RootComponent {
 	avatar := &RootComponent{element: element.Span().Element(), fallback: element.Span().Element(), name: name}
 	recipe.Part(avatar.element, ui.RootPart)
 	recipe.Part(avatar.fallback, partFallback)
-	avatar.fallback.AriaHidden(true)
+	avatar.fallback.AriaHidden()
 	avatar.element.Children(avatar.fallback)
 
 	if initials := Initials(name); initials != "" {
@@ -29,7 +29,7 @@ func Root(name string) *RootComponent {
 		avatar.element.AriaLabel(name)
 		avatar.fallback.Children(element.Text(initials))
 	} else {
-		avatar.element.AriaHidden(true)
+		avatar.element.AriaHidden()
 		avatar.fallback.Children(glyph.Render(glyph.User))
 	}
 	return avatar
@@ -50,7 +50,7 @@ func (avatar *RootComponent) Image(source string) *RootComponent {
 // organisation.
 func (avatar *RootComponent) Icon(icon components.IsComponent) *RootComponent {
 	tag := icon.Element()
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	fallback := avatar.fallback.GetNode()
 	for fallback.FirstChild != nil {
 		fallback.RemoveChild(fallback.FirstChild)

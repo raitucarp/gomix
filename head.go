@@ -54,8 +54,8 @@ func AppleTouchIcon(address string) AppParam {
 // dark.
 func BrowserColor(light string, dark string) AppParam {
 	return Head(
-		element.Meta().NameThemeColor().Content(light).Media("(prefers-color-scheme: light)"),
-		element.Meta().NameThemeColor().Content(dark).Media("(prefers-color-scheme: dark)"),
+		element.Meta().NameThemeColor().Content(light).Media(element.Media().PrefersLight()),
+		element.Meta().NameThemeColor().Content(dark).Media(element.Media().PrefersDark()),
 	)
 }
 

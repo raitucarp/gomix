@@ -1,0 +1,11 @@
+App(
+	Sessions(SessionSecrets(secret)),
+	CSRFProtection(CSRFExemptPaths("/webhooks/payments")),
+	Web(
+		PageAt("/contact", contactPage),             // its forms get the token
+		PageAt("/search", searchPage, PageSkipsCSRFCheck()),
+	),
+	RestAPI(
+		Post(importRoute, importBooks, OperationSkipsCSRFCheck()),
+	),
+)

@@ -1,9 +1,19 @@
 package dateinput
 
+import "github.com/raitucarp/gomix/i18n"
+
 // AccessibleName names the field for assistive technology when no Label
 // is shown, such as "Start date" in a range.
 func (input *RootComponent) AccessibleName(text string) *RootComponent {
-	input.accessibleName = text
+	input.accessibleName = textWording(text)
+	input.update()
+	return input
+}
+
+// AccessibleNameTranslation names the field for assistive technology when
+// no Label is shown, said in the page's language.
+func (input *RootComponent) AccessibleNameTranslation(phrase i18n.Phrase) *RootComponent {
+	input.accessibleName = phraseWording(phrase)
 	input.update()
 	return input
 }

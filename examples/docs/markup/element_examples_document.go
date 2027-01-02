@@ -43,7 +43,7 @@ func linkElement() IsComponent {
 }
 
 func styleElement() IsComponent {
-	return HtmlHead(HtmlStyle("body { margin: 0 }").Media("screen"))
+	return HtmlHead(HtmlStyle("body { margin: 0 }").Media(Media().Screen()))
 }
 
 func scriptElement() IsComponent {

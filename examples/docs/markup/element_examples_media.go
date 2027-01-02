@@ -9,14 +9,14 @@ func imgElement() IsComponent {
 
 func pictureElement() IsComponent {
 	return Picture(
-		Source().Media("(prefers-color-scheme: dark)").SrcSet(harbourNightImage),
+		Source().Media(Media().PrefersDark()).SrcSet(Sources().Density(harbourNightImage, 1)),
 		Img().Src(harbourDayImage).Alt("The harbour, by night when the page is dark").Width(320).Height(180),
 	)
 }
 
 func sourceElement() IsComponent {
 	return Picture(
-		Source().Media("(min-width: 48rem)").SrcSet(harbourNightImage).Width(320).Height(180),
+		Source().Media(Media().MinimumWidth(Rem(48))).SrcSet(Sources().Density(harbourNightImage, 1)).Width(320).Height(180),
 		Img().Src(harbourDayImage).Alt("The harbour; at night on wide screens").Width(320).Height(180),
 	)
 }

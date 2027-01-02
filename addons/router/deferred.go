@@ -91,7 +91,7 @@ func (deferred *DeferredContent) Element() *element.HtmlElement {
 	}
 	region := element.Div().Element()
 	region.AriaLivePolite()
-	region.AriaBusy(true)
+	region.AriaBusy()
 	region.AddAttributeBool(deferredAttribute)
 	if deferred.failed != nil {
 		kept := element.Template(deferred.failed.Element())

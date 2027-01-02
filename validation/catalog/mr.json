@@ -1,0 +1,15 @@
+{
+  "Required": "हे फील्ड आवश्यक आहे.",
+  "Invalid": "वैध मूल्य प्रविष्ट करा.",
+  "MinimumLength": "किमान लांबी: {minimum:number}.",
+  "MaximumLength": "कमाल लांबी: {maximum:number}.",
+  "MinimumCount": "किमान आयटम संख्या: {minimum:number}.",
+  "MaximumCount": "कमाल आयटम संख्या: {maximum:number}.",
+  "Minimum": "किमान मूल्य: {minimum}.",
+  "Maximum": "कमाल मूल्य: {maximum}.",
+  "Email": "वैध ईमेल पत्ता प्रविष्ट करा.",
+  "WebAddress": "वैध वेब पत्ता प्रविष्ट करा.",
+  "OneOf": "दिलेल्या पर्यायांपैकी एक निवडा.",
+  "Pattern": "मागितलेल्या स्वरूपात प्रविष्ट करा.",
+  "SameAs": "मूल्ये जुळत नाहीत."
+}

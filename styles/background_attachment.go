@@ -11,7 +11,7 @@ func BgFixed() ApplyProp {
 func BgLocal() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(backgroundAttachmentProp): "fixed",
+			string(backgroundAttachmentProp): "local",
 		}
 	}
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/theme"
 )
 
@@ -35,6 +36,8 @@ type Fragment struct {
 	request  *http.Request
 	response http.ResponseWriter
 	handler  func(w http.ResponseWriter, req *http.Request)
+	// middleware wraps the fragment's requests; see FragmentMiddleware.
+	middleware []Middleware
 }
 
 type FragmentParam func(fragment *Fragment)
@@ -46,8 +49,9 @@ type fragmentComponent func(fragment *Fragment) components.IsComponent
 
 // Render writes the fragment's markup, led by a style element with the
 // styles it needs: those of the components it renders, in the page's cascade
-// layers, and its utility styles. The page it is swapped into has the layer
-// order and the theme's variables already.
+// layers, the drawings it draws from the stylesheet, and its utility styles. The page it is swapped into has the layer
+// order and the theme's variables already. Its names keep the numbers
+// they were declared with, which the page's own names never take.
 func (fragment *Fragment) Render() {
 	io.WriteString(fragment.response, fragment.markup())
 }
@@ -57,12 +61,16 @@ func (fragment *Fragment) markup() string {
 	translate(root.Element().GetNode(), fragment.Language(), fragment.languages, fragment.addressLanguages)
 	stylesheet := joinNonBlank([]string{
 		components.PageStyles(fragment.theme, root.Element().GetNode()),
+		drawFromStylesheet(root.Element().GetNode()),
 		components.ExtractCSS(root),
 	})
 	if stylesheet == "" {
-		return minifyPage(components.Render(root))
+		rewriteDocument(fragment.request, root.Element().GetNode())
+		return generatedname.Lasting(minifyPage(components.Render(root)))
 	}
-	return minifyPage(components.Render(element.Fragment(element.Style(stylesheet), root.Element())))
+	written := element.Fragment(element.Style(stylesheet), root.Element())
+	rewriteDocument(fragment.request, written.Element().GetNode())
+	return generatedname.Lasting(minifyPage(components.Render(written)))
 }
 
 func (fragment *Fragment) Request() *http.Request {
@@ -72,7 +80,7 @@ func (fragment *Fragment) Request() *http.Request {
 func newFragment(path FragmentPath) *Fragment {
 	fragment := &Fragment{path: path}
 	fragment.handler = func(w http.ResponseWriter, req *http.Request) {
-		if req.Header.Get("HX-Request") != "true" {
+		if !fromHtmx(req) {
 			w.WriteHeader(http.StatusNotFound)
 			io.WriteString(w, "fragment can only requested by hx-request")
 			return
@@ -80,7 +88,7 @@ func newFragment(path FragmentPath) *Fragment {
 
 		log.Println(
 			fmt.Sprintf("Fragment [%s]:", fragment.path),
-			fmt.Sprintf("by %s#%s", req.Header.Get("HX-Trigger-Name"), req.Header.Get("HX-Trigger-Id")),
+			fmt.Sprintf("by %s", req.Header.Get("HX-Source")),
 			fmt.Sprintf("for %s", req.Header.Get("Hx-Target")),
 			fmt.Sprintf("from %s", req.Header.Get("Referer")),
 		)

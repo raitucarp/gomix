@@ -90,7 +90,7 @@ func (date *RootComponent) Tabular() *RootComponent {
 // String returns the formatted date.
 func (date *RootComponent) String() string {
 	if date.relative {
-		return writeRelative(spanBetween(date.moment, date.relativeBase()), date.numeric, resolve(date.locale), calendars[resolve(date.locale)])
+		return writeRelative(spanBetween(date.moment, date.relativeBase()), date.numeric, date.writtenLocale())
 	}
 	return date.absolute(date.dateStyle, date.timeStyle)
 }

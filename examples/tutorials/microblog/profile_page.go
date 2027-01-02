@@ -15,7 +15,7 @@ func profilePage(page *Page) IsComponent {
 	}
 	if page.Request().Method == http.MethodPost && reader != "" && reader != account.Handle {
 		feed.ToggleFollow(reader, account.Handle)
-		return seeOther(page, ProfileRoute.Href(address))
+		return page.Redirect(ProfileRoute.Href(address))
 	}
 	own := func(author string) bool { return author == account.Handle }
 	posts, more := feed.Page(reader, own, 0, pageSize)

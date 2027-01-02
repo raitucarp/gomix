@@ -32,8 +32,10 @@ func (s *script) Defer() *script {
 	return s
 }
 
-func (s *script) Integrity(filehash string) *script {
-	s.el.AddAttribute("integrity", filehash)
+// Integrity sets the hashes the fetched script must match one of, or the
+// browser refuses it: Integrity(SHA384Integrity(content)).
+func (s *script) Integrity(hashes ...IntegrityHash) *script {
+	s.el.AddAttribute("integrity", integrityList(hashes))
 	return s
 }
 
