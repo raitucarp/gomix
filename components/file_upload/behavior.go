@@ -62,4 +62,5 @@ type options struct {
 	MaximumFiles    int      `json:"maxFiles"`
 	MaximumFileSize int64    `json:"maxFileSize,omitempty"`
 	MinimumFileSize int64    `json:"minFileSize,omitempty"`
+	Progress        string   `json:"progress,omitempty"`
 }

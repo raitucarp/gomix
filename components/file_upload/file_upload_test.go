@@ -133,3 +133,20 @@ func assertValidCSS(t *testing.T, rules []string) {
 		}
 	}
 }
+
+func TestProgressNamesTheUploadBeforeItsFiles(t *testing.T) {
+	html := Root().Name("photos").Progress().Progress().Element().Render()
+	name := strings.Index(html, `name="gomix-upload-progress"`)
+	input := strings.Index(html, `type="file"`)
+	if name < 0 || input < 0 || name > input {
+		t.Errorf("the upload's name does not come before its files:\n%s", html)
+	}
+	for _, want := range []string{`data-part="progress"`, "<progress", `&#34;progress&#34;:&#34;/gomix/upload-progress&#34;`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("missing %s:\n%s", want, html)
+		}
+	}
+	if strings.Count(html, "<progress") != 1 {
+		t.Errorf("Progress twice drew two bars:\n%s", html)
+	}
+}

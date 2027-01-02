@@ -19,6 +19,7 @@ const (
 	layerSessions
 	layerForgeryProtection
 	layerJobs
+	layerUploadProgress
 	layerOwnMiddleware
 )
 

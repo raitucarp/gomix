@@ -6,7 +6,9 @@
 // JavaScript. The behaviour script hides the native input behind the drop
 // zone, accepts dropped files, checks them against the accepted types, the
 // maximum count and the maximum size, lists them with a remove button, and
-// keeps the native input's files in step.
+// keeps the native input's files in step. With Progress, it shows a
+// progress bar while the form submits, filled as the server reports what
+// has arrived (gomix.UploadProgress and gomix.ReceiveUploads).
 //
 //	FileUpload().Name("attachments").MaximumFiles(5).Accept("image/*", ".pdf")
 //	FileUpload(

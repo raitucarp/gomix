@@ -21,4 +21,6 @@ const (
 	partItemTemplate      = "item-template"
 	partClearTrigger      = "clear-trigger"
 	partLiveRegion        = "live-region"
+	partProgress          = "progress"
+	partProgressName      = "progress-name"
 )

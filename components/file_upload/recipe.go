@@ -83,5 +83,6 @@ var recipe = ui.NewRecipe("file-upload",
 		),
 		ui.PartStyle(partItemTemplate, styles.Hidden()),
 		ui.PartStyle(partLiveRegion, styles.SrOnly(), styles.OverflowHidden()),
+		ui.PartStyle(partProgress, styles.WFull(), hiddenWhileHidden),
 	),
 )
