@@ -31,7 +31,7 @@ func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
 		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",
 		"--scale-x", "--scale-y", "--scale-z", "--border-spacing-x", "--border-spacing-y",
-		"--scroll-snap-strictness",
+		"--divide-x-reverse", "--divide-y-reverse", "--scroll-snap-strictness",
 		"--gradient-from", "--gradient-via", "--gradient-to",
 		"--gradient-from-position", "--gradient-via-position", "--gradient-to-position",
 		"--gradient-stops", "--gradient-via-stops",

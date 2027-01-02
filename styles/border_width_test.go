@@ -26,3 +26,25 @@ func TestWidthsKeepTheirOwnUnit(t *testing.T) {
 		}
 	}
 }
+
+// TestDividersSwapSidesWhenReversed checks that DivideX and DivideY read
+// the reverse flag their Reverse utilities set on the children, as in
+// Tailwind CSS, and take a plain number as pixels.
+func TestDividersSwapSidesWhenReversed(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		prop ApplyProp
+		want string
+	}{
+		{"DivideX()", DivideX(),
+			":where(.c > :not(:last-child)){border-inline-end-width:calc(1px * calc(1 - var(--divide-x-reverse, 0)));border-inline-start-width:calc(1px * var(--divide-x-reverse, 0))}"},
+		{"DivideY(Number(2))", DivideY(value.Number(2)),
+			":where(.c > :not(:last-child)){border-bottom-width:calc(2px * calc(1 - var(--divide-y-reverse, 0)));border-top-width:calc(2px * var(--divide-y-reverse, 0))}"},
+		{"DivideXReverse()", DivideXReverse(), ":where(.c > :not(:last-child)){--divide-x-reverse:1}"},
+		{"DivideYReverse()", DivideYReverse(), ":where(.c > :not(:last-child)){--divide-y-reverse:1}"},
+	} {
+		if css := renderCSS(t, ".c", c.prop); css != c.want {
+			t.Errorf("%s:\n got %s\nwant %s", c.name, css, c.want)
+		}
+	}
+}

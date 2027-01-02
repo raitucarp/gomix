@@ -1,6 +1,10 @@
 package styles
 
-import "github.com/raitucarp/gomix/value"
+import (
+	"fmt"
+
+	"github.com/raitucarp/gomix/value"
+)
 
 // propWidthValue is a border or outline width: 1px by default, or the
 // value given. A plain number is taken as pixels, as Tailwind CSS reads
@@ -85,36 +89,61 @@ func BorderL(val ...value.Value) ApplyProp {
 	}
 }
 
+// DivideX draws a border between children laid out in a row, 1px wide by
+// default, on the end side of each child but the last, or on the start
+// side after DivideXReverse, as in Tailwind CSS.
 func DivideX(val ...value.Value) ApplyProp {
+	width := propWidthValue(val...)
 	return func(s *Style) StyleProp {
 		return &Properties{
-			notLastChildProp(borderInlineStartWidthProp): "0px",
-			notLastChildProp(borderInlineEndWidthProp):   propWidthValue(val...),
+			notLastChildProp(borderInlineStartWidthProp): reversedWidth(width, divideXReverseProp),
+			notLastChildProp(borderInlineEndWidthProp):   unreversedWidth(width, divideXReverseProp),
 		}
 	}
 }
 
+// DivideY draws a border between children laid out in a column, 1px wide
+// by default, below each child but the last, or above it after
+// DivideYReverse, as in Tailwind CSS.
 func DivideY(val ...value.Value) ApplyProp {
+	width := propWidthValue(val...)
 	return func(s *Style) StyleProp {
 		return &Properties{
-			notLastChildProp(borderTopWidthProp):    "0px",
-			notLastChildProp(borderBottomWidthProp): propWidthValue(val...),
+			notLastChildProp(borderTopWidthProp):    reversedWidth(width, divideYReverseProp),
+			notLastChildProp(borderBottomWidthProp): unreversedWidth(width, divideYReverseProp),
 		}
 	}
 }
 
+// DivideXReverse moves the borders of DivideX to the start side of each
+// child, for children laid out in reverse order.
 func DivideXReverse(val ...value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(divideXReverseProp): "1",
+			notLastChildProp(divideXReverseProp): "1",
 		}
 	}
 }
 
+// DivideYReverse moves the borders of DivideY above each child, for
+// children laid out in reverse order.
 func DivideYReverse(val ...value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(divideYReverseProp): "1",
+			notLastChildProp(divideYReverseProp): "1",
 		}
 	}
+}
+
+// reversedWidth is the width of the border on the side a divider takes
+// when its children are reversed: width once reverse is set to 1, none
+// while it is unset or 0.
+func reversedWidth(width string, reverse Prop) string {
+	return fmt.Sprintf("calc(%s * var(%s, 0))", width, reverse)
+}
+
+// unreversedWidth is the width of the border on the side a divider takes
+// in the usual order: width while reverse is unset or 0, none once it is 1.
+func unreversedWidth(width string, reverse Prop) string {
+	return fmt.Sprintf("calc(%s * calc(1 - var(%s, 0)))", width, reverse)
 }
