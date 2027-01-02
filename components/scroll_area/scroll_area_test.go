@@ -60,7 +60,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
-	for _, want := range []string{"scrollbar-gutter:stable", "scrollbar-width:thin", "scrollbar-color:var(--gomix-edge-strong) transparent", "scrollbar-color:transparent transparent", "overflow-y:auto", ":hover"} {
+	for _, want := range []string{"scrollbar-gutter:stable", "scrollbar-width:thin", "--scrollbar-thumb:var(--gomix-edge-strong)", "scrollbar-color:var(--scrollbar-thumb, currentColor) var(--scrollbar-track, transparent)", "scrollbar-color:transparent transparent", "overflow-y:auto", ":hover"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}

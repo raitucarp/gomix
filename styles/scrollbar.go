@@ -65,14 +65,6 @@ func ScrollbarColor(thumb value.Value, track value.Value) ApplyProp {
 	}
 }
 
-// ScrollbarThumbColor colours the scrollbar's thumb over a transparent
-// track.
-func ScrollbarThumbColor(thumb value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{string(scrollbarColorProp): thumb.Value() + " transparent"}
-	}
-}
-
 // ScrollbarColorTransparent makes the scrollbar invisible while keeping its
 // space, e.g. until the pointer is over the scroller.
 func ScrollbarColorTransparent() ApplyProp {
