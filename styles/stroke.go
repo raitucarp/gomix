@@ -936,3 +936,12 @@ func StrokeColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// StrokeNone paints no stroke.
+func StrokeNone() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(strokeProp): "none",
+		}
+	}
+}

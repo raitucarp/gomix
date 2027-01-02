@@ -936,3 +936,12 @@ func Fill(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// FillNone paints no fill.
+func FillNone() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(fillProp): "none",
+		}
+	}
+}
