@@ -8,6 +8,8 @@ github.com/raitucarp/gomix/addons/alpinejs v0.3.1 h1:i3r8ami374+ZZmV3VMRhv+yWHkT
 github.com/raitucarp/gomix/addons/alpinejs v0.3.1/go.mod h1:WSrJvm+Y220kI0ih1EnIIJpg4l0i1eqlOBayst2BecA=
 github.com/raitucarp/gomix/icons v0.1.2 h1:4Yh5ZNgNyUQVqYf4eyrGYNTxeKAWdMaLJxVdstB8/4A=
 github.com/raitucarp/gomix/icons v0.1.2/go.mod h1:R/S+5AcVrmOZh/6IWdtTqzLGowyCphdqknWHGLVqxeA=
+github.com/raitucarp/gomix/icons v0.1.3 h1:68kEsdNlOtrAr/NTS6W2hzD6fL3ZOcnomjLGiBFhiVM=
+github.com/raitucarp/gomix/icons v0.1.3/go.mod h1:5afXlVemjFtd6D3RQ7kJlfwlLURx+mtugJqEylKxC88=
 github.com/raitucarp/gomix/icons/lucide v0.1.1 h1:6tQyWLeX+8sHnjJayJ1UFDj9nlYzZRbP2aoFqjJqF4U=
 github.com/raitucarp/gomix/icons/lucide v0.1.1/go.mod h1:Ey0y+5iMoP+sFmCHWaBT3f6gcldX7x0K3MMBvZmi/0s=
 github.com/tdewolff/minify/v2 v2.25.1 h1:RNAGP60yR1gOwpE+Yi6p2LFQ6FCalo4yBijlmlfpL1c=

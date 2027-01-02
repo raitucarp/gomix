@@ -33,7 +33,7 @@ require (
 	github.com/raitucarp/gomix/examples/tutorials/shortener v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/theming v0.0.0
 	github.com/raitucarp/gomix/examples/tutorials/todo v0.0.0
-	github.com/raitucarp/gomix/icons v0.1.2
+	github.com/raitucarp/gomix/icons v0.1.3
 	github.com/raitucarp/gomix/icons/ant-design-icons v0.1.1
 	github.com/raitucarp/gomix/icons/bootstrap-icons v0.1.1
 	github.com/raitucarp/gomix/icons/box-icons v0.1.1

@@ -10,6 +10,8 @@ github.com/raitucarp/gomix/addons/google-fonts v0.0.0-20251016084232-d0e88ae6cb5
 github.com/raitucarp/gomix/addons/google-fonts v0.0.0-20251016084232-d0e88ae6cb53/go.mod h1:zRtohR3xWRjvF/uwvYfwA0gm8GaUOA4ieoskMCZC5Lo=
 github.com/raitucarp/gomix/icons v0.1.2 h1:4Yh5ZNgNyUQVqYf4eyrGYNTxeKAWdMaLJxVdstB8/4A=
 github.com/raitucarp/gomix/icons v0.1.2/go.mod h1:R/S+5AcVrmOZh/6IWdtTqzLGowyCphdqknWHGLVqxeA=
+github.com/raitucarp/gomix/icons v0.1.3 h1:68kEsdNlOtrAr/NTS6W2hzD6fL3ZOcnomjLGiBFhiVM=
+github.com/raitucarp/gomix/icons v0.1.3/go.mod h1:5afXlVemjFtd6D3RQ7kJlfwlLURx+mtugJqEylKxC88=
 github.com/raitucarp/gomix/icons/ant-design-icons v0.0.0-20251016063651-b6909058c740 h1:rFd/7QAL+/XtuP/spnt7IJlj9eHSDmkhtLuD6bQo8xk=
 github.com/raitucarp/gomix/icons/ant-design-icons v0.0.0-20251016063651-b6909058c740/go.mod h1:p4Gpx4SagEwoo+doEDlU1Tr6y2bqdbZ1mJJ6L/C+s58=
 github.com/raitucarp/gomix/icons/fontawesome-5 v0.1.1 h1:KtHOoQ5fwfs5WAW/AlPw1Sn3VmnwGVV6HCK1juYzy54=
