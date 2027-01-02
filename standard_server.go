@@ -19,12 +19,19 @@ type standardServer struct {
 	paths *http.ServeMux
 	// routes are what is routed at each ServeMux path.
 	routes map[string]*standardRoute
+	// literals are the routes of the literal folder paths, by path, which
+	// the ServeMuxes do not hold; see literalFolderPath. A server with no
+	// map routes them in the ServeMuxes too.
+	literals map[string]*standardRoute
 	// otherwise answers the requests no pattern matches.
 	otherwise http.Handler
 }
 
 // standardRoute is what is routed at one path.
 type standardRoute struct {
+	// path is the path routed, and pattern the ServeMux pattern of the
+	// path.
+	path, pattern string
 	// named are the handlers of the methods routed by name.
 	named map[Method]http.Handler
 	// anyMethod answers the methods MethodAny stands for that are not
@@ -48,19 +55,32 @@ var anyMethods = []Method{MethodGet, MethodPost, MethodPut, MethodPatch, MethodD
 // rest of the path, slashes and all; such a variable cannot stand before
 // other parts of the path.
 func StandardServer() Server {
+	server := newStandardServer()
+	server.literals = map[string]*standardRoute{}
+	return server
+}
+
+// newStandardServer is a standard server that routes every path in its
+// ServeMuxes.
+func newStandardServer() *standardServer {
 	return &standardServer{methods: http.NewServeMux(), paths: http.NewServeMux(), routes: map[string]*standardRoute{}}
 }
 
 func (server *standardServer) Handle(method Method, pattern LocationPath, handler http.Handler) {
 	path, constraints := standardPattern(pattern)
 	handler = server.constrained(constraints, handler)
+	literal := server.literals != nil && len(constraints) == 0 && literalFolderPath(string(pattern))
 	route := server.routes[path]
 	if route == nil {
-		route = &standardRoute{named: map[Method]http.Handler{}}
+		route = &standardRoute{path: string(pattern), pattern: path, named: map[Method]http.Handler{}}
 		server.routes[path] = route
-		server.paths.Handle(path, http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
-			route.refuse(writer)
-		}))
+		if literal {
+			server.literals[string(pattern)] = route
+		} else {
+			server.paths.Handle(path, http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
+				route.refuse(writer)
+			}))
+		}
 	}
 	methods := []Method{method}
 	if method == MethodAny {
@@ -80,6 +100,9 @@ func (server *standardServer) Handle(method Method, pattern LocationPath, handle
 			continue
 		}
 		route.routed = append(route.routed, routed)
+		if literal {
+			continue
+		}
 		server.methods.Handle(string(routed)+" "+path, http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			route.handlerOf(routed).ServeHTTP(writer, request)
 		}))
@@ -91,6 +114,9 @@ func (server *standardServer) Otherwise(handler http.Handler) {
 }
 
 func (server *standardServer) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
+	if server.serveLiteral(writer, request) {
+		return
+	}
 	if _, pattern := server.methods.Handler(request); pattern != "" {
 		server.methods.ServeHTTP(writer, request)
 		return
