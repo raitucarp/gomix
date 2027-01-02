@@ -2884,6 +2884,8 @@ var utilities = map[string]ApplyProp{
 	"FontExtraLight()":                       FontExtraLight(),
 	"FontFamilyBy(value.Number(2))":          FontFamilyBy(value.Number(2)),
 	"FontFamilyBy(value.Px(3))":              FontFamilyBy(value.Px(3)),
+	"FontFeatureSettingsBy(value.Number(2))": FontFeatureSettingsBy(value.Number(2)),
+	"FontFeatureSettingsBy(value.Px(3))":     FontFeatureSettingsBy(value.Px(3)),
 	"FontLight()":                            FontLight(),
 	"FontMedium()":                           FontMedium(),
 	"FontMono()":                             FontMono(),
