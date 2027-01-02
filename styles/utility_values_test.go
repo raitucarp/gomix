@@ -60,6 +60,9 @@ func TestUtilityValues(t *testing.T) {
 
 		{"Zoom(125)", Zoom(125), []string{"zoom:125%"}},
 		{"ZoomBy(Number(1.1))", ZoomBy(value.Number(1.1)), []string{"zoom:1.1"}},
+
+		{"ForcedColorAdjustAuto()", ForcedColorAdjustAuto(), []string{"forced-color-adjust:auto"}},
+		{"ForcedColorAdjustNone()", ForcedColorAdjustNone(), []string{"forced-color-adjust:none"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)

@@ -2622,6 +2622,8 @@ var utilities = map[string]ApplyProp{
 	"FontThin()":                                       FontThin(),
 	"FontWeightBy(value.Number(2))":                    FontWeightBy(value.Number(2)),
 	"FontWeightBy(value.Px(3))":                        FontWeightBy(value.Px(3)),
+	"ForcedColorAdjustAuto()":                          ForcedColorAdjustAuto(),
+	"ForcedColorAdjustNone()":                          ForcedColorAdjustNone(),
 	"From(value.Number(2))":                            From(value.Number(2)),
 	"From(value.Px(3))":                                From(value.Px(3)),
 	"Gap(1.5)":                                         Gap(1.5),
