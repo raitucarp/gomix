@@ -29,7 +29,7 @@ func AutoRowsMax() ApplyProp {
 func AutoRowsFr() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(gridAutoRowsProp): "min-max(0,1fr)",
+			string(gridAutoRowsProp): "minmax(0, 1fr)",
 		}
 	}
 }

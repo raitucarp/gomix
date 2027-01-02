@@ -73,6 +73,8 @@ func TestUtilityValues(t *testing.T) {
 		{"InsetFull()", InsetFull(), []string{"inset:100%}"}},
 		{"NegTopFull()", NegTopFull(), []string{"top:-100%}"}},
 		{"EndFull()", EndFull(), []string{"inset-inline-end:100%}"}},
+		{"AutoColsFr()", AutoColsFr(), []string{"grid-auto-columns:minmax(0, 1fr)"}},
+		{"AutoRowsFr()", AutoRowsFr(), []string{"grid-auto-rows:minmax(0, 1fr)"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
