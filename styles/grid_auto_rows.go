@@ -41,3 +41,11 @@ func AutoRowsBy(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// AutoRows sizes the grid's implicit rows to a step of the spacing scale:
+// AutoRows(16) is calc(var(--spacing) * 16).
+func AutoRows[Step SpacingStep](step Step) ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{string(gridAutoRowsProp): spacing(step)}
+	}
+}
