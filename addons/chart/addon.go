@@ -31,7 +31,7 @@ var (
 	loaded     string
 )
 
-// Addon draws charts with Chart.js: the release given, such as "4.6.4",
+// Addon draws charts with Chart.js: the release given, such as "4.6.5",
 // or Version when none is. Only pages that hold a chart load it.
 func Addon(version ...string) gomix.AppParam {
 	return func(app *gomix.Application) (scope gomix.Scope, fn func(params ...any)) {
