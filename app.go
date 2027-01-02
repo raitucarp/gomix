@@ -41,6 +41,8 @@ type Application struct {
 	declaring []Scope
 	// layers wrap every request the app serves; see addLayer.
 	layers []serverLayer
+	// csrfExempt are the routes that skip CSRFProtection's check.
+	csrfExempt []LocationPath
 
 	enableLogger bool
 }

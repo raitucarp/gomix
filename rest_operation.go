@@ -31,6 +31,8 @@ type operation struct {
 	deprecated  bool
 	answers     StatusCode
 	problems    []StatusCode
+	// skipsCSRFCheck leaves the operation out of CSRFProtection's check.
+	skipsCSRFCheck bool
 }
 
 // Get answers GET requests at route with handle, which reads what is at the
