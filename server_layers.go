@@ -18,7 +18,6 @@ const (
 	layerSecurityPolicy
 	layerSessions
 	layerForgeryProtection
-	layerRateLimit
 	layerOwnMiddleware
 )
 
