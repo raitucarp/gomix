@@ -271,7 +271,7 @@ const recolourAll = () => {
 };
 
 startAll(document);
-document.addEventListener("htmx:afterSettle", (event) => {
+document.addEventListener("htmx:after:settle", (event) => {
   startAll(event.target instanceof Element ? event.target : document);
 });
 // So does a page the router swapped in.

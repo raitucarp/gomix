@@ -61,7 +61,7 @@
   };
 
   drawAll(document);
-  document.addEventListener("htmx:afterSettle", (event) => {
+  document.addEventListener("htmx:after:settle", (event) => {
     drawAll(event.target instanceof Element ? event.target : document);
   });
   // So does a page the router swapped in.

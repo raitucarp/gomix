@@ -40,15 +40,15 @@
 
   // Focus is checked before the swap, while the pending content is there.
   const focusedParts = new WeakSet();
-  document.addEventListener("htmx:beforeSwap", (event) => {
-    const part = event.detail.target;
+  document.addEventListener("htmx:before:swap", (event) => {
+    const part = event.detail.ctx.target;
     if (isDeferred(part) && part.contains(document.activeElement)) {
       focusedParts.add(part);
     }
   });
 
-  document.addEventListener("htmx:afterSwap", (event) => {
-    const part = event.detail.target;
+  document.addEventListener("htmx:after:swap", (event) => {
+    const part = event.detail.ctx.target;
     if (!isDeferred(part)) {
       return;
     }
@@ -59,12 +59,15 @@
     }
   });
 
-  // fail shows a part's failed content in place of what it holds.
+  // fail shows a part's failed content in place of what it holds, where
+  // htmx would swap in the error's answer.
   const fail = (event) => {
-    const part = event.detail.elt;
-    if (!isDeferred(part)) {
+    const request = event.detail.ctx;
+    if (!request || !isDeferred(request.sourceElement)) {
       return;
     }
+    const part = request.sourceElement;
+    request.swap = "none";
     const failed = part.querySelector(failedSelector);
     if (failed) {
       keepFocus(part, () => part.replaceChildren(failed.content.cloneNode(true)));
@@ -74,7 +77,7 @@
     }
     part.removeAttribute("aria-busy");
   };
-  for (const name of ["htmx:responseError", "htmx:sendError", "htmx:timeout"]) {
+  for (const name of ["htmx:response:error", "htmx:error"]) {
     document.addEventListener(name, fail);
   }
 })();
