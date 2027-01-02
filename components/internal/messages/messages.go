@@ -493,6 +493,16 @@ func (templateSet) DigitOf() i18n.Template {
 	return messageCatalog.Template("DigitOf")
 }
 
+// DragInstructions says “Press Space or Enter to pick up a card, the arrow keys to move it, Space or Enter again to drop it, and Escape to cancel.”.
+func (messageSet) DragInstructions() i18n.Phrase {
+	return messageCatalog.Phrase("DragInstructions")
+}
+
+// DragInstructions is the template of “Press Space or Enter to pick up a card, the arrow keys to move it, Space or Enter again to drop it, and Escape to cancel.”, for a browser to finish.
+func (templateSet) DragInstructions() i18n.Template {
+	return messageCatalog.Template("DragInstructions")
+}
+
 // DropFilesHere says “Drag and drop files here”.
 func (messageSet) DropFilesHere() i18n.Phrase {
 	return messageCatalog.Phrase("DropFilesHere")
@@ -711,6 +721,16 @@ func (messageSet) MarkAllAsRead() i18n.Phrase {
 // MarkAllAsRead is the template of “Mark all as read”, for a browser to finish.
 func (templateSet) MarkAllAsRead() i18n.Template {
 	return messageCatalog.Template("MarkAllAsRead")
+}
+
+// MarkAsRead says “Mark as read”.
+func (messageSet) MarkAsRead() i18n.Phrase {
+	return messageCatalog.Phrase("MarkAsRead")
+}
+
+// MarkAsRead is the template of “Mark as read”, for a browser to finish.
+func (templateSet) MarkAsRead() i18n.Template {
+	return messageCatalog.Template("MarkAsRead")
 }
 
 // Maximize says “Maximize”.
@@ -1003,6 +1023,16 @@ func (templateSet) NextWeek() i18n.Template {
 	return messageCatalog.Template("NextWeek")
 }
 
+// No says “No”.
+func (messageSet) No() i18n.Phrase {
+	return messageCatalog.Phrase("No")
+}
+
+// No is the template of “No”, for a browser to finish.
+func (templateSet) No() i18n.Template {
+	return messageCatalog.Template("No")
+}
+
 // NoNotifications says “No notifications”.
 func (messageSet) NoNotifications() i18n.Phrase {
 	return messageCatalog.Phrase("NoNotifications")
@@ -1021,6 +1051,16 @@ func (messageSet) NoResults() i18n.Phrase {
 // NoResults is the template of “No results found”, for a browser to finish.
 func (templateSet) NoResults() i18n.Template {
 	return messageCatalog.Template("NoResults")
+}
+
+// NotProvided says “Not provided”.
+func (messageSet) NotProvided() i18n.Phrase {
+	return messageCatalog.Phrase("NotProvided")
+}
+
+// NotProvided is the template of “Not provided”, for a browser to finish.
+func (templateSet) NotProvided() i18n.Template {
+	return messageCatalog.Template("NotProvided")
 }
 
 // NotValid says “{name} is not valid”.
@@ -1521,4 +1561,14 @@ func (messageSet) YearPlaceholder() i18n.Phrase {
 // YearPlaceholder is the template of “yyyy”, for a browser to finish.
 func (templateSet) YearPlaceholder() i18n.Template {
 	return messageCatalog.Template("YearPlaceholder")
+}
+
+// Yes says “Yes”.
+func (messageSet) Yes() i18n.Phrase {
+	return messageCatalog.Phrase("Yes")
+}
+
+// Yes is the template of “Yes”, for a browser to finish.
+func (templateSet) Yes() i18n.Template {
+	return messageCatalog.Template("Yes")
 }
