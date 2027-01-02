@@ -29,3 +29,4 @@ package formatdate
 //gomix:alias FormatDate
 
 //go:generate go run github.com/raitucarp/gomix/cmd/gomix shortcuts
+//go:generate go run ./internal/cldrgenerator

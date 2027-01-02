@@ -38,7 +38,8 @@ func TestEveryLanguageWritesEveryUnit(t *testing.T) {
 }
 
 // A relative time is written on the server in the page's language, in the
-// form its plural rules choose, with its words for nearby times.
+// form its plural rules choose, with its words for nearby times: the day
+// before yesterday and the day after tomorrow too, where it has them.
 func TestRelativeTimeIsWrittenInEveryLanguage(t *testing.T) {
 	for _, test := range []struct {
 		language i18n.Language
@@ -58,6 +59,10 @@ func TestRelativeTimeIsWrittenInEveryLanguage(t *testing.T) {
 		{i18n.Swahili, -3 * 24 * time.Hour, "siku 3 zilizopita"},
 		{"pt-PT", -3 * time.Hour, "há 3 horas"},
 		{"es-MX", 24 * time.Hour, "mañana"},
+		{i18n.German, 2 * 24 * time.Hour, "übermorgen"},
+		{i18n.Japanese, -2 * 24 * time.Hour, "一昨日"},
+		{i18n.Hindi, 2 * 24 * time.Hour, "परसों"},
+		{i18n.English, 2 * 24 * time.Hour, "in 2 days"},
 	} {
 		html := Root(launch.Add(test.offset)).RelativeTo(launch).Element().RenderIn(test.language)
 		if !strings.Contains(html, ">"+test.want+"</time>") {

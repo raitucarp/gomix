@@ -16,16 +16,18 @@ const (
 )
 
 // relativeUnit is how a language writes a time some units away. The
-// patterns hold the count as {0}; previous, current and next are the
-// words for one unit ago, this unit and one unit ahead, where the
-// language has them.
+// patterns hold the count as {0}; words are the words for a few units
+// away, where the language has them.
 type relativeUnit struct {
-	future   pluralForms
-	past     pluralForms
-	previous string
-	current  string
-	next     string
+	future pluralForms
+	past   pluralForms
+	words  offsetWords
 }
+
+// offsetWords are a language's words for times a few units away, by how
+// many: yesterday at -1, today at 0 and tomorrow at 1 day in English, and
+// vorgestern at -2 and übermorgen at 2 days in German.
+type offsetWords map[int64]string
 
 // pluralForms are a pattern for each plural category a language takes:
 // in 1 day and in 3 days in English; через 1 день, через 3 дня and через

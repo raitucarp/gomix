@@ -59,8 +59,7 @@ func writeRelative(span relativeSpan, numeric Numeric, locale Locale) string {
 	relative := relativeOf(locale)
 	unit := relative.units[span.unit]
 	if numeric != NumericAlways {
-		word := map[int64]string{-1: unit.previous, 0: unit.current, 1: unit.next}[span.count]
-		if word != "" {
+		if word, found := unit.words[span.count]; found {
 			return word
 		}
 	}
