@@ -3,7 +3,6 @@ package gomix
 import (
 	"io"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/raitucarp/gomix/components"
@@ -280,8 +279,8 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	for _, address := range page.sharedStylesheets(theLayout) {
 		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
-	if own := page.ownStylesheet(theLayout); strings.TrimSpace(own) != "" {
-		head = append(head, element.Style(own))
+	for _, address := range page.ownStylesheets(theLayout) {
+		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
 		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
