@@ -101,10 +101,18 @@ func (response *Response[Answer]) Location(address string) *Response[Answer] {
 	return response.Header(HeaderLocation, address)
 }
 
-// Cookie sets a cookie with the response.
+// Cookie sets a cookie with the response, as Go's net/http holds it;
+// SetCookie takes one built with Cookie.
 func (response *Response[Answer]) Cookie(cookie *http.Cookie) *Response[Answer] {
 	response.cookies = append(response.cookies, cookie)
 	return response
+}
+
+// SetCookie sets a cookie built with Cookie with the response:
+//
+//	return NoContent().SetCookie(Cookie("theme").Value("dark").MaximumAge(year)), nil
+func (response *Response[Answer]) SetCookie(cookie *ResponseCookie) *Response[Answer] {
+	return response.Cookie(cookie.HTTPCookie())
 }
 
 // write sends the response, its answer in the format the request accepts
