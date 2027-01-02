@@ -144,7 +144,11 @@ func (schedule *CalendarSchedule) In(location *time.Location) *CalendarSchedule 
 // February.
 func (schedule *CalendarSchedule) Next(after time.Time) time.Time {
 	moment := after.In(schedule.location)
-	moment = time.Date(moment.Year(), moment.Month(), moment.Day(), moment.Hour(), moment.Minute(), 0, 0, schedule.location)
+	// The seconds are taken off the moment itself rather than by building
+	// it again from its clock reading: in the hour a clock turned back
+	// repeats, that reading names the first of the two times, and the
+	// search would come back to a time already run.
+	moment = moment.Add(-time.Duration(moment.Second())*time.Second - time.Duration(moment.Nanosecond()))
 	moment = moment.Add(time.Minute)
 	limit := after.AddDate(5, 0, 0)
 	for !moment.After(limit) {
