@@ -103,10 +103,16 @@ func ApplyStyle(styleTheme *theme.Theme, props ...ApplyProp) map[StyleVariant]Pr
 
 	allStyles := map[StyleVariant]Props{}
 
-	for _, p := range props {
-		if p(defaultStyle).Kind() == kindProps {
-			props := p(defaultStyle).GetProps()
-			for key, value := range props {
+	// Each style is made once: making one builds its properties, and its
+	// variant's, afresh, and depends on the theme alone.
+	applied := make([]StyleProp, len(props))
+	for index, p := range props {
+		applied[index] = p(defaultStyle)
+	}
+
+	for _, prop := range applied {
+		if prop.Kind() == kindProps {
+			for key, value := range prop.GetProps() {
 				defaultStyle.addProp(Prop(key), value)
 			}
 		}
@@ -114,8 +120,7 @@ func ApplyStyle(styleTheme *theme.Theme, props ...ApplyProp) map[StyleVariant]Pr
 
 	allStyles[defaultVar] = defaultStyle.props
 
-	for _, p := range props {
-		prop := p(defaultStyle)
+	for _, prop := range applied {
 		if prop.Kind() != kindVariant {
 			continue
 		}
