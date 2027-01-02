@@ -86,6 +86,11 @@ func TestUtilityValues(t *testing.T) {
 
 		{"ScrollMarginBlockStart(4)", ScrollMarginBlockStart(4), []string{"scroll-margin-block-start:calc(var(--spacing) * 4)"}},
 		{"ScrollPaddingBlockEndBy(Rem(2))", ScrollPaddingBlockEndBy(value.Rem(2)), []string{"scroll-padding-block-end:2rem"}},
+
+		{"BorderBlockStart()", BorderBlockStart(), []string{"border-block-start-width:1px"}},
+		{"BorderBlockEnd(Px(2))", BorderBlockEnd(value.Px(2)), []string{"border-block-end-width:2px"}},
+		{"BorderBlockStartBlue(500)", BorderBlockStartBlue(500), []string{"border-block-start-color:var(--color-blue-500)"}},
+		{"BorderBlockEndCurrent()", BorderBlockEndCurrent(), []string{"border-block-end-color:currentColor"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
