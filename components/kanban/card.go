@@ -28,8 +28,7 @@ func Card(identifier, title string, children ...components.IsComponent) *CardCom
 	}
 	card.AddAttribute("data-card", identifier)
 	card.TabIndex(0)
-	// draggable takes true or false; an empty value would leave it auto.
-	card.AddAttribute("draggable", "true")
+	card.Draggable()
 	cardBinding.Bind(card)
 	return &CardComponent{element: card, identifier: identifier, title: title}
 }

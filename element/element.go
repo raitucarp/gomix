@@ -58,7 +58,8 @@ type globalAttributes interface {
 	ContentEditable(editable bool) *HtmlElement
 	Data(name string, value string) *HtmlElement
 	Dir(dir Direction) *HtmlElement
-	Draggable(draggable bool) *HtmlElement
+	Draggable() *HtmlElement
+	NotDraggable() *HtmlElement
 	EnterKeyHint(hint KeyHint) *HtmlElement
 	Hidden() *HtmlElement
 	Id(id string) *HtmlElement
@@ -204,10 +205,6 @@ func (e *HtmlElement) Data(name string, value string) *HtmlElement {
 
 func (e *HtmlElement) Dir(dir Direction) *HtmlElement {
 	e.AddAttribute("dir", string(dir))
-	return e
-}
-func (e *HtmlElement) Draggable(draggable bool) *HtmlElement {
-	e.AddAttributeBool("draggable")
 	return e
 }
 func (e *HtmlElement) EnterKeyHint(hint KeyHint) *HtmlElement {
