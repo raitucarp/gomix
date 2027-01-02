@@ -29,7 +29,8 @@ func init() {
 			Keystroke("Backspace, Delete", "Empties the focused segment."),
 		},
 		Accessibility: []string{
-			"The native input brings the platform's own picker, keyboard, validation and localisation, and needs no script.",
+			"The native input brings the platform's own picker, keyboard, validation and localisation, and needs no script. Its date format, popup and messages follow the reader's browser, not the page's language; only its label and accessible name, which LabelTranslation and AccessibleNameTranslation say in the page's language, are gomix's.",
+			"Segmented, every word follows the page's language: the segments' names and placeholders, their order and the separators, such as éééé. hh. nn. in Hungarian.",
 			"Segments are spin buttons named Day, Month and Year, with aria-valuenow, aria-valuetext and limits; empty segments announce Empty.",
 			"The segments form a group named by the label; forms receive an ISO 8601 date only once every segment is filled and the day exists.",
 		},
