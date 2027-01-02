@@ -26,8 +26,8 @@ func familyWithForms(property string, otherForms string, utilities ...string) ut
 }
 
 // The colour forms of a family: one utility for each colour scale and the
-// named colours.
-const colourForms = "one per colour scale (Blue, BlueAlpha, BlueDark, BlueDarkAlpha, ..., and the Tailwind CSS palettes Emerald, Fuchsia, Rose, Zinc, Neutral, Stone, Mist and Taupe), each taking a step"
+// named colours, each of which Opacity fades.
+const colourForms = "one per colour scale (Blue, BlueAlpha, BlueDark, BlueDarkAlpha, ..., and the Tailwind CSS palettes Emerald, Fuchsia, Rose, Zinc, Neutral, Stone, Mist and Taupe), each taking a step; and any colour utility fades with a chained Opacity, as BgBlue(500).Opacity(50)"
 
 // utilityCategories is every utility of the styles package, by category.
 // Its test checks that each name exists, so a renamed utility fails the
