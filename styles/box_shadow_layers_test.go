@@ -113,3 +113,20 @@ func TestTextAndDropShadowColorsInAnyOrder(t *testing.T) {
 		}
 	}
 }
+
+// TestShadowsWithoutATheme checks that an element styled before it has a
+// theme, as element.Div(...).Style does, reads the shadow sizes through
+// their variables instead of failing.
+func TestShadowsWithoutATheme(t *testing.T) {
+	declarations := ApplyStyle(nil, ShadowMd(), InsetShadowSm(), TextShadowMd(), DropShadowMd())[defaultVar]
+	for property, want := range map[Prop]string{
+		shadowLayerProp:      "var(--shadow-md)",
+		insetShadowLayerProp: "var(--inset-shadow-sm)",
+		textShadowProp:       "var(--text-shadow-md)",
+		dropShadowFilterProp: "drop-shadow(var(--drop-shadow-md))",
+	} {
+		if got := declarations[property]; got != want {
+			t.Errorf("%s without a theme = %q, want %q", property, got, want)
+		}
+	}
+}
