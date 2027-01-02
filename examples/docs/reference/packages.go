@@ -23748,10 +23748,10 @@ var packages = []ReferencePackage{
 	},
 	{Path: "icons", Name: "icons", Synopsis: "", Documentation: nil,
 		Functions: []ReferenceItem{
-			ReferenceItem{Kind: DeclarationFunction, Name: "CreateSvgElementByFs", Declaration: "func CreateSvgElementByFs(fs embed.FS, paths ...string) *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CreateSvgElementByFs returns the svg element of the icon file at paths in fs, as a copy of its own to change. Each icon is read, parsed and recoloured once: a page may draw the same icon many times, and every page of a site draws the icons of its navigation."}}, File: "icons.go", Line: 30},
+			ReferenceItem{Kind: DeclarationFunction, Name: "CreateSvgElementByFs", Declaration: "func CreateSvgElementByFs(fs embed.FS, paths ...string) *element.HtmlElement", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "CreateSvgElementByFs returns the svg element of the icon file at paths in fs, as a copy of its own to change. Each icon is read, parsed and recoloured once: a page may draw the same icon many times, and every page of a site draws the icons of its navigation."}}, File: "icons.go", Line: 31},
 		},
 		Types: []ReferenceType{
-			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "IsIcon", Declaration: "type IsIcon interface {\n\tIsIcon()\n\tElement() *element.HtmlElement\n\tName() string\n}", Documentation: nil, File: "icons.go", Line: 11}},
+			{ReferenceItem: ReferenceItem{Kind: DeclarationType, Name: "IsIcon", Declaration: "type IsIcon interface {\n\tIsIcon()\n\tElement() *element.HtmlElement\n\tName() string\n}", Documentation: nil, File: "icons.go", Line: 12}},
 		},
 	},
 	{Path: "openapi", Name: "openapi", Synopsis: "Package openapi is the typed model of an OpenAPI 3.1 document: an API's operations, what each takes and what each answers, with its schemas in JSON Schema 2020-12.", Documentation: []CommentBlock{{Kind: BlockParagraph, Text: "Package openapi is the typed model of an OpenAPI 3.1 document: an API's operations, what each takes and what each answers, with its schemas in JSON Schema 2020-12. gomix builds one from an app's RestAPI, and the api_reference component draws one as a page."}},
