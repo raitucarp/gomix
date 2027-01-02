@@ -177,7 +177,7 @@ func SrOnly() ApplyProp {
 			string(paddingProp):     "0",
 			string(marginProp):      "-1px",
 			string(overflowProp):    "hidden",
-			string(clipProp):        "rect(0, 0, 0, 0)",
+			string(clipPathProp):    "inset(50%)",
 			string(whiteSpaceProp):  "nowrap",
 			string(borderWidthProp): "0",
 		}
@@ -193,7 +193,7 @@ func NotSrOnly() ApplyProp {
 			string(paddingProp):    "0",
 			string(marginProp):     "0",
 			string(overflowProp):   "visible",
-			string(clipProp):       "auto",
+			string(clipPathProp):   "none",
 			string(whiteSpaceProp): "normal",
 		}
 	}

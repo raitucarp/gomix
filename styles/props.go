@@ -63,7 +63,7 @@ const (
 	captionSideProp              Prop = "caption-side"
 	caretColorProp               Prop = "caret-color"
 	clearProp                    Prop = "clear"
-	clipProp                     Prop = "clip"
+	clipPathProp                 Prop = "clip-path"
 	colorProp                    Prop = "color"
 	colorSchemeProp              Prop = "color-scheme"
 	columnsProp                  Prop = "columns"

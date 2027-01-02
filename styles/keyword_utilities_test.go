@@ -18,6 +18,8 @@ func TestKeywordUtilitiesMatchTailwind(t *testing.T) {
 		{"HyphensAuto()", HyphensAuto(), ".c{hyphens:auto}"},
 		{"BgLocal()", BgLocal(), ".c{background-attachment:local}"},
 		{"OutlineHidden()", OutlineHidden(), ".c{outline:2px solid transparent;outline-offset:2px}"},
+		{"SrOnly()", SrOnly(), ".c{clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px;border-width:0}"},
+		{"NotSrOnly()", NotSrOnly(), ".c{clip-path:none;height:auto;margin:0;overflow:visible;padding:0;position:static;white-space:normal;width:auto}"},
 	}
 	for _, c := range cases {
 		if css := renderCSS(t, ".c", c.prop); css != c.want {
