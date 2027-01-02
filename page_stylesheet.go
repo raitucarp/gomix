@@ -5,6 +5,7 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/internal/generatedname"
 )
 
 // sharedStylesheets returns the addresses of the stylesheets the page
@@ -13,8 +14,9 @@ import (
 // the components the page renders; and the global CSS the app adds. Each is
 // a minified file named for its contents, so a browser loads it once for
 // every page that needs it. It runs the page stylers, which may adjust
-// root, so it comes before ownStylesheets.
-func (page *Page) sharedStylesheets(root components.IsComponent) []string {
+// root, so it comes before ownStylesheets. names numbers the names in
+// them before they are hashed.
+func (page *Page) sharedStylesheets(root components.IsComponent, names *generatedname.PageNumbering) []string {
 	base := joinNonBlank([]string{layerPrelude(page.resetStylesheets), utilityBaseLayer(), page.theme.RawCSS()})
 	stylesheets := append([]string{base}, components.PageStylesheetsOf(page.theme, root.Element().GetNode())...)
 	stylesheets = append(stylesheets, page.css)
@@ -22,7 +24,7 @@ func (page *Page) sharedStylesheets(root components.IsComponent) []string {
 	var addresses []string
 	for _, stylesheet := range stylesheets {
 		if strings.TrimSpace(stylesheet) != "" {
-			addresses = append(addresses, share(stylesheetAsset, stylesheet))
+			addresses = append(addresses, share(stylesheetAsset, names.Rewrite(stylesheet)))
 		}
 	}
 	return addresses
@@ -35,8 +37,9 @@ func (page *Page) sharedStylesheets(root components.IsComponent) []string {
 // page with the same frame shares, and one for the main content, which the
 // page shares with its copies in other languages. A page with no main
 // element has one file. It turns those styles into classes, and those
-// drawings into classes too.
-func (page *Page) ownStylesheets(root components.IsComponent) []string {
+// drawings into classes too. names numbers the names in them before they
+// are hashed.
+func (page *Page) ownStylesheets(root components.IsComponent, names *generatedname.PageNumbering) []string {
 	node := root.Element().GetNode()
 	var stylesheets []string
 	if content := mainContent(node); content != nil {
@@ -55,7 +58,7 @@ func (page *Page) ownStylesheets(root components.IsComponent) []string {
 	var addresses []string
 	for _, stylesheet := range stylesheets {
 		if strings.TrimSpace(stylesheet) != "" {
-			addresses = append(addresses, share(stylesheetAsset, stylesheet))
+			addresses = append(addresses, share(stylesheetAsset, names.Rewrite(stylesheet)))
 		}
 	}
 	return addresses

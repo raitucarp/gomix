@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"strings"
 
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )
@@ -87,8 +88,9 @@ type sharedDrawing struct {
 // A drawing whose parts carry an id, a class or data attributes stays where
 // it is: the page's CSS and scripts may style or find those parts, and
 // cannot reach into a sprite. So does one with a style, a script, a link,
-// an image or a reference to another drawing, and a small drawing, which
-// a reference would barely shorten.
+// an image or a reference to another drawing, a small drawing, which a
+// reference would barely shorten, and one holding a generated name, which
+// the page numbers and a sprite shared by pages could not.
 func shareDrawings(root *html.Node) {
 	content := mainContent(root)
 	var frame, page []sharedDrawing
@@ -140,7 +142,7 @@ func sharedDrawingOf(place *html.Node) (sharedDrawing, bool) {
 		drawing.parts = append(drawing.parts, child)
 	}
 	drawing.markup = markupOf(drawing.parts)
-	if len(drawing.markup) < smallestSharedDrawing || strings.Contains(drawing.markup, paintServerReference) {
+	if len(drawing.markup) < smallestSharedDrawing || strings.Contains(drawing.markup, paintServerReference) || generatedname.Contains(drawing.markup) {
 		return drawing, false
 	}
 	// Without its width and height, the svg could take its proportions

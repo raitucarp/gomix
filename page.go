@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components/utility"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/schema"
 	"github.com/raitucarp/gomix/styles"
 	"github.com/raitucarp/gomix/theme"
@@ -250,6 +251,9 @@ func (page *Page) Children(pages Pages) {
 }
 
 func (page *Page) Render(lang element.LanguageCode) string {
+	// The page numbers the names its components declare from here, in the
+	// order they come in its stylesheets, scripts and markup.
+	names := generatedname.StartPage()
 	theLayout := components.Component(utility.Slot())
 	for _, pageLayout := range page.layouts {
 		appliedLayout := pageLayout(page)
@@ -279,17 +283,17 @@ func (page *Page) Render(lang element.LanguageCode) string {
 		head = append(head, element.Link().Href(stylesheet).Rel("stylesheet"))
 	}
 
-	for _, address := range page.sharedStylesheets(theLayout) {
+	for _, address := range page.sharedStylesheets(theLayout, names) {
 		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
-	for _, address := range page.ownStylesheets(theLayout) {
+	for _, address := range page.ownStylesheets(theLayout, names) {
 		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
 	// The drawings move to sprites while their svg elements still say
 	// their width and height, which painting moves into classes.
 	shareDrawings(theLayout.Element().GetNode())
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
-		head = append(head, element.Link().Href(shareOnce(stylesheetAsset, paint)).Rel("stylesheet"))
+		head = append(head, element.Link().Href(shareNamed(stylesheetAsset, paint, names)).Rel("stylesheet"))
 	}
 
 	for _, s := range page.scripts {
@@ -305,7 +309,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	// The scripts the app adds are files every page running them shares,
 	// loaded where they were written, so they run as they did inline.
 	for _, contents := range joinScripts(page.scripts) {
-		head = append(head, element.Script().Src(shareOnce(scriptAsset, contents)))
+		head = append(head, element.Script().Src(shareNamed(scriptAsset, contents, names)))
 	}
 
 	document := element.Html(
@@ -320,7 +324,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	rewriteDocument(page.request, document.Element().GetNode())
 	layout := components.Component(document)
 
-	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))
+	return "<!DOCTYPE html>" + names.Rewrite(minifyPage(components.Render(layout)))
 }
 
 func StaticGenerationPath(paths ...string) AppParam {

@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/theme"
 )
 
@@ -49,7 +50,8 @@ type fragmentComponent func(fragment *Fragment) components.IsComponent
 // Render writes the fragment's markup, led by a style element with the
 // styles it needs: those of the components it renders, in the page's cascade
 // layers, the drawings it draws from the stylesheet, and its utility styles. The page it is swapped into has the layer
-// order and the theme's variables already.
+// order and the theme's variables already. Its names keep the numbers
+// they were declared with, which the page's own names never take.
 func (fragment *Fragment) Render() {
 	io.WriteString(fragment.response, fragment.markup())
 }
@@ -64,11 +66,11 @@ func (fragment *Fragment) markup() string {
 	})
 	if stylesheet == "" {
 		rewriteDocument(fragment.request, root.Element().GetNode())
-		return minifyPage(components.Render(root))
+		return generatedname.Lasting(minifyPage(components.Render(root)))
 	}
 	written := element.Fragment(element.Style(stylesheet), root.Element())
 	rewriteDocument(fragment.request, written.Element().GetNode())
-	return minifyPage(components.Render(written))
+	return generatedname.Lasting(minifyPage(components.Render(written)))
 }
 
 func (fragment *Fragment) Request() *http.Request {
