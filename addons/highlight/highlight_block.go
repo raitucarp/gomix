@@ -4,7 +4,7 @@ import (
 	"iter"
 	"strings"
 
-	"github.com/alecthomas/chroma/v2"
+	"github.com/alecthomas/chroma/v3"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )

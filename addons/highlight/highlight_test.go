@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3/styles"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )
@@ -109,7 +109,7 @@ func TestOneStyleForBothModesWritesNoDarkRules(t *testing.T) {
 
 func TestEveryStyleNameIsRegistered(t *testing.T) {
 	for _, name := range styleNames {
-		if _, ok := styles.Registry[string(name)]; !ok {
+		if _, ok := styles.Lookup(string(name)); !ok {
 			t.Errorf("Chroma has no style %q", name)
 		}
 	}

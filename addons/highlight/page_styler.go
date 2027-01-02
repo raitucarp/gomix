@@ -1,7 +1,7 @@
 package highlight
 
 import (
-	"github.com/alecthomas/chroma/v2"
+	"github.com/alecthomas/chroma/v3"
 	"github.com/raitucarp/gomix/theme"
 	"golang.org/x/net/html"
 )
