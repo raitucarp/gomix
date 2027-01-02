@@ -1,8 +1,9 @@
 // Package i18n holds what an app says in each language it speaks: its
 // languages, with their names, writing direction and plural rules, and
 // catalogs of messages read from one JSON file per language. What it knows
-// of languages comes from the Unicode CLDR, through golang.org/x/text, so
-// any BCP 47 tag works.
+// of languages comes from the Unicode CLDR, so any BCP 47 tag works: names
+// and writing directions through golang.org/x/text, and plural rules
+// generated from the CLDR's own release into plural_rules.go.
 //
 // A catalog's messages are typed Go: the gomix messages command reads the
 // source language's file and writes one method per message, so a page
@@ -27,5 +28,7 @@
 // The package knows nothing of the web; the element and page layers turn
 // phrases into text in the language of the page.
 package i18n
+
+//go:generate go run ./internal/pluralgenerator
 
 //gomix:alias Language
