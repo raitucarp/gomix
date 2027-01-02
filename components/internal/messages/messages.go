@@ -353,6 +353,16 @@ func (templateSet) CopyToClipboard() i18n.Template {
 	return messageCatalog.Template("CopyToClipboard")
 }
 
+// Date says “Date”.
+func (messageSet) Date() i18n.Phrase {
+	return messageCatalog.Phrase("Date")
+}
+
+// Date is the template of “Date”, for a browser to finish.
+func (templateSet) Date() i18n.Template {
+	return messageCatalog.Template("Date")
+}
+
 // Day says “Day”.
 func (messageSet) Day() i18n.Phrase {
 	return messageCatalog.Phrase("Day")
@@ -411,6 +421,16 @@ func (messageSet) Empty() i18n.Phrase {
 // Empty is the template of “Empty”, for a browser to finish.
 func (templateSet) Empty() i18n.Template {
 	return messageCatalog.Template("Empty")
+}
+
+// EndDate says “End date”.
+func (messageSet) EndDate() i18n.Phrase {
+	return messageCatalog.Phrase("EndDate")
+}
+
+// EndDate is the template of “End date”, for a browser to finish.
+func (templateSet) EndDate() i18n.Template {
+	return messageCatalog.Template("EndDate")
 }
 
 // Fair says “Fair”.
@@ -673,6 +693,26 @@ func (templateSet) MoreInformation() i18n.Template {
 	return messageCatalog.Template("MoreInformation")
 }
 
+// NamedDate says “{label}, date”.
+func (messageSet) NamedDate(label string) i18n.Phrase {
+	return messageCatalog.Phrase("NamedDate", i18n.Text("label", label))
+}
+
+// NamedDate is the template of “{label}, date”, for a browser to finish.
+func (templateSet) NamedDate() i18n.Template {
+	return messageCatalog.Template("NamedDate")
+}
+
+// NamedEndDate says “{label}, end date”.
+func (messageSet) NamedEndDate(label string) i18n.Phrase {
+	return messageCatalog.Phrase("NamedEndDate", i18n.Text("label", label))
+}
+
+// NamedEndDate is the template of “{label}, end date”, for a browser to finish.
+func (templateSet) NamedEndDate() i18n.Template {
+	return messageCatalog.Template("NamedEndDate")
+}
+
 // NamedMaximum says “{label} maximum”.
 func (messageSet) NamedMaximum(label string) i18n.Phrase {
 	return messageCatalog.Phrase("NamedMaximum", i18n.Text("label", label))
@@ -691,6 +731,16 @@ func (messageSet) NamedMinimum(label string) i18n.Phrase {
 // NamedMinimum is the template of “{label} minimum”, for a browser to finish.
 func (templateSet) NamedMinimum() i18n.Template {
 	return messageCatalog.Template("NamedMinimum")
+}
+
+// NamedStartDate says “{label}, start date”.
+func (messageSet) NamedStartDate(label string) i18n.Phrase {
+	return messageCatalog.Phrase("NamedStartDate", i18n.Text("label", label))
+}
+
+// NamedStartDate is the template of “{label}, start date”, for a browser to finish.
+func (templateSet) NamedStartDate() i18n.Template {
+	return messageCatalog.Template("NamedStartDate")
 }
 
 // Next says “Next”.
@@ -1021,6 +1071,16 @@ func (messageSet) SomeoneIsTyping() i18n.Phrase {
 // SomeoneIsTyping is the template of “Someone is typing”, for a browser to finish.
 func (templateSet) SomeoneIsTyping() i18n.Template {
 	return messageCatalog.Template("SomeoneIsTyping")
+}
+
+// StartDate says “Start date”.
+func (messageSet) StartDate() i18n.Phrase {
+	return messageCatalog.Phrase("StartDate")
+}
+
+// StartDate is the template of “Start date”, for a browser to finish.
+func (templateSet) StartDate() i18n.Template {
+	return messageCatalog.Template("StartDate")
 }
 
 // StartSlideRotation says “Start slide rotation”.
