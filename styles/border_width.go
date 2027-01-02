@@ -3,12 +3,13 @@ package styles
 import "github.com/raitucarp/gomix/value"
 
 // propWidthValue is a border or outline width: 1px by default, or the
-// value given, which carries its own unit.
+// value given. A plain number is taken as pixels, as Tailwind CSS reads
+// border-2: Number(2) and Px(2) both give 2px.
 func propWidthValue(val ...value.Value) string {
 	if len(val) == 0 {
 		return "1px"
 	}
-	return val[0].Value()
+	return pixelsOf(val[0])
 }
 
 func Border(val ...value.Value) ApplyProp {

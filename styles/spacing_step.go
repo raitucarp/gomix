@@ -1,6 +1,10 @@
 package styles
 
-import "strconv"
+import (
+	"strconv"
+
+	"github.com/raitucarp/gomix/value"
+)
 
 // SpacingStep is a step of the spacing scale: a whole number such as 4 or a
 // fractional one such as 0.5 or 2.5, as in Tailwind CSS (p-4, p-0.5, p-2.5).
@@ -43,4 +47,15 @@ func stepOf(val any) (step string, isNumber bool) {
 		return formatNumber(number), true
 	}
 	return "", false
+}
+
+// spacingOrValue writes a plain number as a step of the spacing scale, as
+// Tailwind CSS reads basis-4: Number(4) is "calc(var(--spacing) * 4)". Any
+// other value is written as is.
+func spacingOrValue(val value.Value) string {
+	switch val.(type) {
+	case *value.NumberValue[int], *value.NumberValue[float32], *value.NumberValue[float64]:
+		return "calc(var(--spacing) * " + val.Value() + ")"
+	}
+	return val.Value()
 }

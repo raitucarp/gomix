@@ -125,7 +125,7 @@ func TestRecipeCSSIsValid(t *testing.T) {
 	for _, rule := range recipe.CSS(theme.Default) {
 		assertValidCSS(t, rule)
 	}
-	for _, want := range []string{"cursor:col-resize", "cursor:row-resize", "flex-basis:0", "[data-dragging]"} {
+	for _, want := range []string{"cursor:col-resize", "cursor:row-resize", "flex-basis:calc(var(--spacing) * 0)", "[data-dragging]"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("recipe CSS lacks %s:\n%s", want, all)
 		}
