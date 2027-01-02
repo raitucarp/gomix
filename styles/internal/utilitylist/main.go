@@ -153,6 +153,9 @@ func sampleArguments(functionName string, parameterName string, parameterType as
 		if isValueType(t) {
 			return []string{"value.Px(3)", "value.Number(2)"}, true
 		}
+		if isGridTrackEntryType(t) {
+			return []string{"value.FreeSpace(1)", "value.AutoFitTracks(value.Between(value.Rem(12), value.FreeSpace(1)))"}, true
+		}
 	case *ast.Ellipsis:
 		switch element := t.Elt.(type) {
 		case *ast.Ident:
@@ -163,6 +166,9 @@ func sampleArguments(functionName string, parameterName string, parameterType as
 			if isValueType(element) {
 				return []string{"", "value.Px(3)", "value.Number(2)"}, true
 			}
+			if isGridTrackEntryType(element) {
+				return []string{"", "value.Rem(12)", "value.RepeatTracks(2, value.Auto(), value.Percent(25))"}, true
+			}
 		}
 	}
 	return nil, false
@@ -172,4 +178,10 @@ func sampleArguments(functionName string, parameterName string, parameterType as
 func isValueType(t *ast.SelectorExpr) bool {
 	packageName, ok := t.X.(*ast.Ident)
 	return ok && packageName.Name == "value" && t.Sel.Name == "Value"
+}
+
+// isGridTrackEntryType reports whether t is value.GridTrackEntry.
+func isGridTrackEntryType(t *ast.SelectorExpr) bool {
+	packageName, ok := t.X.(*ast.Ident)
+	return ok && packageName.Name == "value" && t.Sel.Name == "GridTrackEntry"
 }

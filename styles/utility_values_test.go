@@ -66,6 +66,10 @@ func TestUtilityValues(t *testing.T) {
 
 		{"BackdropOpacity(60)", BackdropOpacity(60), []string{"backdrop-filter:opacity(60%)"}},
 		{"BackdropOpacityBy(Property)", BackdropOpacityBy(value.Property("fade")), []string{"backdrop-filter:opacity(var(--fade))"}},
+		{"GridColumnTracks(Rem(12), FreeSpace(1))", GridColumnTracks(value.Rem(12), value.FreeSpace(1)), []string{"grid-template-columns:12rem 1fr"}},
+		{"GridColumnTracks(AutoFitTracks(Between))", GridColumnTracks(value.AutoFitTracks(value.Between(value.Rem(12), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr))"}},
+		{"GridColumnTracks(RepeatTracks(3, Between))", GridColumnTracks(value.RepeatTracks(3, value.Between(value.Px(0), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(3, minmax(0px, 1fr))"}},
+		{"GridRowTracks(Auto(), FreeSpace(1), Auto())", GridRowTracks(value.Auto(), value.FreeSpace(1), value.Auto()), []string{"grid-template-rows:auto 1fr auto"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
