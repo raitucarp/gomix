@@ -2125,3 +2125,55 @@ func BorderBlockEndColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// BorderBlockStart with the Tailwind CSS palettes, steps 50 to 950.
+func BorderBlockStartEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "emerald", scale)
+}
+func BorderBlockStartFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "fuchsia", scale)
+}
+func BorderBlockStartRose(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "rose", scale)
+}
+func BorderBlockStartZinc(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "zinc", scale)
+}
+func BorderBlockStartNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "neutral", scale)
+}
+func BorderBlockStartStone(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "stone", scale)
+}
+func BorderBlockStartMist(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "mist", scale)
+}
+func BorderBlockStartTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderBlockStartColorProp), "taupe", scale)
+}
+
+// BorderBlockEnd with the Tailwind CSS palettes, steps 50 to 950.
+func BorderBlockEndEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "emerald", scale)
+}
+func BorderBlockEndFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "fuchsia", scale)
+}
+func BorderBlockEndRose(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "rose", scale)
+}
+func BorderBlockEndZinc(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "zinc", scale)
+}
+func BorderBlockEndNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "neutral", scale)
+}
+func BorderBlockEndStone(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "stone", scale)
+}
+func BorderBlockEndMist(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "mist", scale)
+}
+func BorderBlockEndTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderBlockEndColorProp), "taupe", scale)
+}

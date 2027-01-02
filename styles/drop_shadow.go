@@ -1009,3 +1009,23 @@ func DropShadowColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// DropShadow with the Tailwind CSS palettes, steps 50 to 950.
+func DropShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(dropShadowColor), "emerald", scale)
+}
+func DropShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(dropShadowColor), "fuchsia", scale)
+}
+func DropShadowRose(scale int) ApplyProp { return paletteStep(string(dropShadowColor), "rose", scale) }
+func DropShadowZinc(scale int) ApplyProp { return paletteStep(string(dropShadowColor), "zinc", scale) }
+func DropShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(dropShadowColor), "neutral", scale)
+}
+func DropShadowStone(scale int) ApplyProp {
+	return paletteStep(string(dropShadowColor), "stone", scale)
+}
+func DropShadowMist(scale int) ApplyProp { return paletteStep(string(dropShadowColor), "mist", scale) }
+func DropShadowTaupe(scale int) ApplyProp {
+	return paletteStep(string(dropShadowColor), "taupe", scale)
+}

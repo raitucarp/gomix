@@ -936,3 +936,13 @@ func TextColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Text with the Tailwind CSS palettes, steps 50 to 950.
+func TextEmerald(scale int) ApplyProp { return paletteStep(string(colorProp), "emerald", scale) }
+func TextFuchsia(scale int) ApplyProp { return paletteStep(string(colorProp), "fuchsia", scale) }
+func TextRose(scale int) ApplyProp    { return paletteStep(string(colorProp), "rose", scale) }
+func TextZinc(scale int) ApplyProp    { return paletteStep(string(colorProp), "zinc", scale) }
+func TextNeutral(scale int) ApplyProp { return paletteStep(string(colorProp), "neutral", scale) }
+func TextStone(scale int) ApplyProp   { return paletteStep(string(colorProp), "stone", scale) }
+func TextMist(scale int) ApplyProp    { return paletteStep(string(colorProp), "mist", scale) }
+func TextTaupe(scale int) ApplyProp   { return paletteStep(string(colorProp), "taupe", scale) }

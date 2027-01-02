@@ -9326,3 +9326,253 @@ func DivideColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Border with the Tailwind CSS palettes, steps 50 to 950.
+func BorderEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderColorProp), "emerald", scale)
+}
+func BorderFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderColorProp), "fuchsia", scale)
+}
+func BorderRose(scale int) ApplyProp { return paletteStep(string(borderColorProp), "rose", scale) }
+func BorderZinc(scale int) ApplyProp { return paletteStep(string(borderColorProp), "zinc", scale) }
+func BorderNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderColorProp), "neutral", scale)
+}
+func BorderStone(scale int) ApplyProp { return paletteStep(string(borderColorProp), "stone", scale) }
+func BorderMist(scale int) ApplyProp  { return paletteStep(string(borderColorProp), "mist", scale) }
+func BorderTaupe(scale int) ApplyProp { return paletteStep(string(borderColorProp), "taupe", scale) }
+
+// BorderX with the Tailwind CSS palettes, steps 50 to 950.
+func BorderXEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "emerald", scale)
+}
+func BorderXFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "fuchsia", scale)
+}
+func BorderXRose(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "rose", scale)
+}
+func BorderXZinc(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "zinc", scale)
+}
+func BorderXNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "neutral", scale)
+}
+func BorderXStone(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "stone", scale)
+}
+func BorderXMist(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "mist", scale)
+}
+func BorderXTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderInlineColorProp), "taupe", scale)
+}
+
+// BorderY with the Tailwind CSS palettes, steps 50 to 950.
+func BorderYEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "emerald", scale)
+}
+func BorderYFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "fuchsia", scale)
+}
+func BorderYRose(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "rose", scale)
+}
+func BorderYZinc(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "zinc", scale)
+}
+func BorderYNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "neutral", scale)
+}
+func BorderYStone(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "stone", scale)
+}
+func BorderYMist(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "mist", scale)
+}
+func BorderYTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderBlockColorProp), "taupe", scale)
+}
+
+// BorderStart with the Tailwind CSS palettes, steps 50 to 950.
+func BorderStartEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "emerald", scale)
+}
+func BorderStartFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "fuchsia", scale)
+}
+func BorderStartRose(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "rose", scale)
+}
+func BorderStartZinc(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "zinc", scale)
+}
+func BorderStartNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "neutral", scale)
+}
+func BorderStartStone(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "stone", scale)
+}
+func BorderStartMist(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "mist", scale)
+}
+func BorderStartTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderInlineStartColorProp), "taupe", scale)
+}
+
+// BorderEnd with the Tailwind CSS palettes, steps 50 to 950.
+func BorderEndEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "emerald", scale)
+}
+func BorderEndFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "fuchsia", scale)
+}
+func BorderEndRose(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "rose", scale)
+}
+func BorderEndZinc(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "zinc", scale)
+}
+func BorderEndNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "neutral", scale)
+}
+func BorderEndStone(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "stone", scale)
+}
+func BorderEndMist(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "mist", scale)
+}
+func BorderEndTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderInlineEndColorProp), "taupe", scale)
+}
+
+// BorderTop with the Tailwind CSS palettes, steps 50 to 950.
+func BorderTopEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "emerald", scale)
+}
+func BorderTopFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "fuchsia", scale)
+}
+func BorderTopRose(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "rose", scale)
+}
+func BorderTopZinc(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "zinc", scale)
+}
+func BorderTopNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "neutral", scale)
+}
+func BorderTopStone(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "stone", scale)
+}
+func BorderTopMist(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "mist", scale)
+}
+func BorderTopTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderTopColorProp), "taupe", scale)
+}
+
+// BorderRight with the Tailwind CSS palettes, steps 50 to 950.
+func BorderRightEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "emerald", scale)
+}
+func BorderRightFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "fuchsia", scale)
+}
+func BorderRightRose(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "rose", scale)
+}
+func BorderRightZinc(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "zinc", scale)
+}
+func BorderRightNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "neutral", scale)
+}
+func BorderRightStone(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "stone", scale)
+}
+func BorderRightMist(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "mist", scale)
+}
+func BorderRightTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderRightColorProp), "taupe", scale)
+}
+
+// BorderBottom with the Tailwind CSS palettes, steps 50 to 950.
+func BorderBottomEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "emerald", scale)
+}
+func BorderBottomFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "fuchsia", scale)
+}
+func BorderBottomRose(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "rose", scale)
+}
+func BorderBottomZinc(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "zinc", scale)
+}
+func BorderBottomNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "neutral", scale)
+}
+func BorderBottomStone(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "stone", scale)
+}
+func BorderBottomMist(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "mist", scale)
+}
+func BorderBottomTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderBottomColorProp), "taupe", scale)
+}
+
+// BorderLeft with the Tailwind CSS palettes, steps 50 to 950.
+func BorderLeftEmerald(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "emerald", scale)
+}
+func BorderLeftFuchsia(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "fuchsia", scale)
+}
+func BorderLeftRose(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "rose", scale)
+}
+func BorderLeftZinc(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "zinc", scale)
+}
+func BorderLeftNeutral(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "neutral", scale)
+}
+func BorderLeftStone(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "stone", scale)
+}
+func BorderLeftMist(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "mist", scale)
+}
+func BorderLeftTaupe(scale int) ApplyProp {
+	return paletteStep(string(borderLeftColorProp), "taupe", scale)
+}
+
+// Divide with the Tailwind CSS palettes, steps 50 to 950.
+func DivideEmerald(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "emerald", scale)
+}
+func DivideFuchsia(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "fuchsia", scale)
+}
+func DivideRose(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "rose", scale)
+}
+func DivideZinc(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "zinc", scale)
+}
+func DivideNeutral(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "neutral", scale)
+}
+func DivideStone(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "stone", scale)
+}
+func DivideMist(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "mist", scale)
+}
+func DivideTaupe(scale int) ApplyProp {
+	return paletteStep(notLastChildProp(borderColorProp), "taupe", scale)
+}

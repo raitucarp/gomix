@@ -935,3 +935,19 @@ func Accent(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Accent with the Tailwind CSS palettes, steps 50 to 950.
+func AccentEmerald(scale int) ApplyProp {
+	return paletteStep(string(accentColorProp), "emerald", scale)
+}
+func AccentFuchsia(scale int) ApplyProp {
+	return paletteStep(string(accentColorProp), "fuchsia", scale)
+}
+func AccentRose(scale int) ApplyProp { return paletteStep(string(accentColorProp), "rose", scale) }
+func AccentZinc(scale int) ApplyProp { return paletteStep(string(accentColorProp), "zinc", scale) }
+func AccentNeutral(scale int) ApplyProp {
+	return paletteStep(string(accentColorProp), "neutral", scale)
+}
+func AccentStone(scale int) ApplyProp { return paletteStep(string(accentColorProp), "stone", scale) }
+func AccentMist(scale int) ApplyProp  { return paletteStep(string(accentColorProp), "mist", scale) }
+func AccentTaupe(scale int) ApplyProp { return paletteStep(string(accentColorProp), "taupe", scale) }

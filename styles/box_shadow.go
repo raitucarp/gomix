@@ -3880,3 +3880,81 @@ func InsetRingColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Shadow with the Tailwind CSS palettes, steps 50 to 950.
+func ShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "emerald", scale)
+}
+func ShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "fuchsia", scale)
+}
+func ShadowRose(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "rose", scale) }
+func ShadowZinc(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "zinc", scale) }
+func ShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(shadowColorProp), "neutral", scale)
+}
+func ShadowStone(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "stone", scale) }
+func ShadowMist(scale int) ApplyProp  { return paletteStep(string(shadowColorProp), "mist", scale) }
+func ShadowTaupe(scale int) ApplyProp { return paletteStep(string(shadowColorProp), "taupe", scale) }
+
+// InsetShadow with the Tailwind CSS palettes, steps 50 to 950.
+func InsetShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "emerald", scale)
+}
+func InsetShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "fuchsia", scale)
+}
+func InsetShadowRose(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "rose", scale)
+}
+func InsetShadowZinc(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "zinc", scale)
+}
+func InsetShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "neutral", scale)
+}
+func InsetShadowStone(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "stone", scale)
+}
+func InsetShadowMist(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "mist", scale)
+}
+func InsetShadowTaupe(scale int) ApplyProp {
+	return paletteStep(string(insetShadowColorProp), "taupe", scale)
+}
+
+// Ring with the Tailwind CSS palettes, steps 50 to 950.
+func RingEmerald(scale int) ApplyProp { return paletteStep(string(ringColorProp), "emerald", scale) }
+func RingFuchsia(scale int) ApplyProp { return paletteStep(string(ringColorProp), "fuchsia", scale) }
+func RingRose(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "rose", scale) }
+func RingZinc(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "zinc", scale) }
+func RingNeutral(scale int) ApplyProp { return paletteStep(string(ringColorProp), "neutral", scale) }
+func RingStone(scale int) ApplyProp   { return paletteStep(string(ringColorProp), "stone", scale) }
+func RingMist(scale int) ApplyProp    { return paletteStep(string(ringColorProp), "mist", scale) }
+func RingTaupe(scale int) ApplyProp   { return paletteStep(string(ringColorProp), "taupe", scale) }
+
+// InsetRing with the Tailwind CSS palettes, steps 50 to 950.
+func InsetRingEmerald(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "emerald", scale)
+}
+func InsetRingFuchsia(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "fuchsia", scale)
+}
+func InsetRingRose(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "rose", scale)
+}
+func InsetRingZinc(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "zinc", scale)
+}
+func InsetRingNeutral(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "neutral", scale)
+}
+func InsetRingStone(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "stone", scale)
+}
+func InsetRingMist(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "mist", scale)
+}
+func InsetRingTaupe(scale int) ApplyProp {
+	return paletteStep(string(insetRingColorProp), "taupe", scale)
+}

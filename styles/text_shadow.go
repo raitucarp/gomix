@@ -1008,3 +1008,29 @@ func TextShadowColor(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// TextShadow with the Tailwind CSS palettes, steps 50 to 950.
+func TextShadowEmerald(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "emerald", scale)
+}
+func TextShadowFuchsia(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "fuchsia", scale)
+}
+func TextShadowRose(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "rose", scale)
+}
+func TextShadowZinc(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "zinc", scale)
+}
+func TextShadowNeutral(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "neutral", scale)
+}
+func TextShadowStone(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "stone", scale)
+}
+func TextShadowMist(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "mist", scale)
+}
+func TextShadowTaupe(scale int) ApplyProp {
+	return paletteStep(string(textShadowColorProp), "taupe", scale)
+}

@@ -945,3 +945,13 @@ func FillNone() ApplyProp {
 		}
 	}
 }
+
+// Fill with the Tailwind CSS palettes, steps 50 to 950.
+func FillEmerald(scale int) ApplyProp { return paletteStep(string(fillProp), "emerald", scale) }
+func FillFuchsia(scale int) ApplyProp { return paletteStep(string(fillProp), "fuchsia", scale) }
+func FillRose(scale int) ApplyProp    { return paletteStep(string(fillProp), "rose", scale) }
+func FillZinc(scale int) ApplyProp    { return paletteStep(string(fillProp), "zinc", scale) }
+func FillNeutral(scale int) ApplyProp { return paletteStep(string(fillProp), "neutral", scale) }
+func FillStone(scale int) ApplyProp   { return paletteStep(string(fillProp), "stone", scale) }
+func FillMist(scale int) ApplyProp    { return paletteStep(string(fillProp), "mist", scale) }
+func FillTaupe(scale int) ApplyProp   { return paletteStep(string(fillProp), "taupe", scale) }

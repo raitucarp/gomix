@@ -935,3 +935,19 @@ func BgColor(color value.Value) ApplyProp {
 		}
 	}
 }
+
+// Bg with the Tailwind CSS palettes, steps 50 to 950.
+func BgEmerald(scale int) ApplyProp {
+	return paletteStep(string(backgroundColorProp), "emerald", scale)
+}
+func BgFuchsia(scale int) ApplyProp {
+	return paletteStep(string(backgroundColorProp), "fuchsia", scale)
+}
+func BgRose(scale int) ApplyProp { return paletteStep(string(backgroundColorProp), "rose", scale) }
+func BgZinc(scale int) ApplyProp { return paletteStep(string(backgroundColorProp), "zinc", scale) }
+func BgNeutral(scale int) ApplyProp {
+	return paletteStep(string(backgroundColorProp), "neutral", scale)
+}
+func BgStone(scale int) ApplyProp { return paletteStep(string(backgroundColorProp), "stone", scale) }
+func BgMist(scale int) ApplyProp  { return paletteStep(string(backgroundColorProp), "mist", scale) }
+func BgTaupe(scale int) ApplyProp { return paletteStep(string(backgroundColorProp), "taupe", scale) }

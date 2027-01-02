@@ -936,3 +936,13 @@ func Caret(val value.Value) ApplyProp {
 		}
 	}
 }
+
+// Caret with the Tailwind CSS palettes, steps 50 to 950.
+func CaretEmerald(scale int) ApplyProp { return paletteStep(string(caretColorProp), "emerald", scale) }
+func CaretFuchsia(scale int) ApplyProp { return paletteStep(string(caretColorProp), "fuchsia", scale) }
+func CaretRose(scale int) ApplyProp    { return paletteStep(string(caretColorProp), "rose", scale) }
+func CaretZinc(scale int) ApplyProp    { return paletteStep(string(caretColorProp), "zinc", scale) }
+func CaretNeutral(scale int) ApplyProp { return paletteStep(string(caretColorProp), "neutral", scale) }
+func CaretStone(scale int) ApplyProp   { return paletteStep(string(caretColorProp), "stone", scale) }
+func CaretMist(scale int) ApplyProp    { return paletteStep(string(caretColorProp), "mist", scale) }
+func CaretTaupe(scale int) ApplyProp   { return paletteStep(string(caretColorProp), "taupe", scale) }
