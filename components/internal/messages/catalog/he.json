@@ -54,7 +54,6 @@
   "FilesChosen": {
     "one": "נבחר קובץ אחד",
     "two": "נבחרו שני קבצים",
-    "many": "נבחרו {count:number} קבצים",
     "other": "נבחרו {count:number} קבצים"
   },
   "AllFilesRemoved": "כל הקבצים הוסרו",
@@ -64,7 +63,6 @@
   "AtMostFiles": {
     "one": "קובץ אחד לכל היותר",
     "two": "שני קבצים לכל היותר",
-    "many": "{count:number} קבצים לכל היותר",
     "other": "{count:number} קבצים לכל היותר"
   },
   "TypeNotAccepted": "הסוג אינו נתמך",
@@ -102,7 +100,6 @@
   "AtMostTags": {
     "one": "תגית אחת לכל היותר",
     "two": "שתי תגיות לכל היותר",
-    "many": "{count:number} תגיות לכל היותר",
     "other": "{count:number} תגיות לכל היותר"
   },
   "NotValid": "{name} אינו תקין",
@@ -120,7 +117,6 @@
   "RowsLoaded": {
     "one": "נטענה שורה אחת",
     "two": "נטענו שתי שורות",
-    "many": "נטענו {count:number} שורות",
     "other": "נטענו {count:number} שורות"
   },
   "MoveCard": "העברת {card}",
@@ -131,7 +127,6 @@
   "UnreadNotifications": {
     "one": "התראה אחת שלא נקראה",
     "two": "שתי התראות שלא נקראו",
-    "many": "{count:number} התראות שלא נקראו",
     "other": "{count:number} התראות שלא נקראו"
   },
   "MarkAllAsRead": "סימון הכול כנקרא",
@@ -148,7 +143,6 @@
   "MoreEvents": {
     "one": "אירוע נוסף אחד",
     "two": "שני אירועים נוספים",
-    "many": "{count:number} אירועים נוספים",
     "other": "{count:number} אירועים נוספים"
   },
   "Review": "סקירה",
@@ -158,13 +152,11 @@
   "AtLeastCharacters": {
     "one": "{label}: נדרש לפחות תו אחד",
     "two": "{label}: נדרשים לפחות שני תווים",
-    "many": "{label}: נדרשים לפחות {count:number} תווים",
     "other": "{label}: נדרשים לפחות {count:number} תווים"
   },
   "AtMostCharacters": {
     "one": "{label}: תו אחד לכל היותר",
     "two": "{label}: שני תווים לכל היותר",
-    "many": "{label}: {count:number} תווים לכל היותר",
     "other": "{label}: {count:number} תווים לכל היותר"
   },
   "AtLeastValue": "{label}: לפחות {minimum}",
