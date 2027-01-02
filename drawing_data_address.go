@@ -44,12 +44,7 @@ func drawingAddress(drawing *html.Node) (string, bool) {
 	for child := drawing.FirstChild; child != nil; child = child.NextSibling {
 		document.AppendChild(cloneTree(child))
 	}
-	markup := markupOf([]*html.Node{document})
-	minified, err := assetMinifier.String(spriteAsset.mediaType, markup)
-	if err != nil {
-		minified = markup
-	}
-	return drawingDataPrefix + escapeDrawingData(minified), true
+	return drawingDataOnce(markupOf([]*html.Node{document})), true
 }
 
 // escapeDrawingData writes an SVG document so it can stand in a quoted
