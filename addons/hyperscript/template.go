@@ -2,7 +2,6 @@ package hyperscript
 
 import (
 	"strings"
-	"sync"
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
@@ -148,27 +147,6 @@ func Interpolate(expression Expression) string {
 // written as it is.
 func InterpolateUnescaped(expression Expression) string {
 	return interpolation("${unescaped " + expression.HyperscriptExpression() + "}")
-}
-
-// interpolations holds the expression each interpolation stands for.
-var interpolations sync.Map
-
-// interpolation gives source a name of its own that rendering HTML leaves
-// as it is, to swap back after.
-func interpolation(source string) string {
-	name := GeneratedName("Interpolation") + "x"
-	interpolations.Store(name, source)
-	return name
-}
-
-// fillInterpolations swaps every interpolation's name in rendered for its
-// expression.
-func fillInterpolations(rendered string) string {
-	interpolations.Range(func(name, source any) bool {
-		rendered = strings.ReplaceAll(rendered, name.(string), source.(string))
-		return true
-	})
-	return rendered
 }
 
 // TemplateIf writes parts only when condition holds.
