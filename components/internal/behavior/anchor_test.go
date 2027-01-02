@@ -28,7 +28,7 @@ func TestAnchoringAgainReplacesThePosition(t *testing.T) {
 			t.Errorf("content declares %s %d times: %q", property, count, style)
 		}
 	}
-	if !strings.Contains(style, "position-area:top span-left") || strings.Contains(style, "bottom span-right") {
+	if !strings.Contains(style, "position-area:top span-x-start") || strings.Contains(style, "bottom span-x-end") {
 		t.Errorf("content keeps the old placement: %q", style)
 	}
 	if !strings.Contains(style, "font-size:") {

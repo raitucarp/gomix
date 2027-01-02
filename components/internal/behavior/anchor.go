@@ -24,14 +24,16 @@ const (
 	RightEnd    Placement = "right-end"
 )
 
-// positionAreas maps each placement to its CSS position-area.
+// positionAreas maps each placement to its CSS position-area. A start or
+// end alignment along the top or bottom follows the writing direction
+// (x-start is the right edge in Arabic), as the arrow does.
 var positionAreas = map[Placement]string{
 	Top:         "top",
-	TopStart:    "top span-right",
-	TopEnd:      "top span-left",
+	TopStart:    "top span-x-end",
+	TopEnd:      "top span-x-start",
 	Bottom:      "bottom",
-	BottomStart: "bottom span-right",
-	BottomEnd:   "bottom span-left",
+	BottomStart: "bottom span-x-end",
+	BottomEnd:   "bottom span-x-start",
 	Left:        "left",
 	LeftStart:   "left span-bottom",
 	LeftEnd:     "left span-top",

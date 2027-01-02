@@ -48,7 +48,7 @@ func TestContentIsAnchoredToTheTrigger(t *testing.T) {
 
 func TestPlacementReplacesThePreviousOne(t *testing.T) {
 	html := share().PlacementTopEnd().Element().Render()
-	if strings.Count(html, "position-area:") != 1 || !strings.Contains(html, "position-area:top span-left") {
+	if strings.Count(html, "position-area:") != 1 || !strings.Contains(html, "position-area:top span-x-start") {
 		t.Errorf("placement not replaced:\n%s", html)
 	}
 	if !strings.Contains(html, `data-placement="top-end"`) {
