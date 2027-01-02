@@ -38,6 +38,22 @@ func TestUtilityValues(t *testing.T) {
 		{"Transition()", Transition(), []string{"stroke, --gradient-from, --gradient-via, --gradient-to, opacity"}},
 		{"EaseInitial()", EaseInitial(), []string{"transition-timing-function:initial"}},
 		{"EaseOut()", EaseOut(), []string{"transition-timing-function:var(--ease-out)"}},
+
+		{"InlineSize(4)", InlineSize(4), []string{"inline-size:calc(var(--spacing) * 4)"}},
+		{"InlineSizeFraction(0.5)", InlineSizeFraction(0.5), []string{"inline-size:calc(0.5 * 100%)"}},
+		{"InlineSizeMd()", InlineSizeMd(), []string{"inline-size:var(--container-md)"}},
+		{"InlineSizeScreen()", InlineSizeScreen(), []string{"inline-size:100vw"}},
+		{"InlineSizeBy(Rem(20))", InlineSizeBy(value.Rem(20)), []string{"inline-size:20rem"}},
+		{"MinInlineSize(2.5)", MinInlineSize(2.5), []string{"min-inline-size:calc(var(--spacing) * 2.5)"}},
+		{"MinInlineSizeAuto()", MinInlineSizeAuto(), []string{"min-inline-size:auto"}},
+		{"MaxInlineSize7xl()", MaxInlineSize7xl(), []string{"max-inline-size:var(--container-7xl)"}},
+		{"MaxInlineSizeNone()", MaxInlineSizeNone(), []string{"max-inline-size:none"}},
+		{"BlockSize(4)", BlockSize(4), []string{"block-size:calc(var(--spacing) * 4)"}},
+		{"BlockSizeScreen()", BlockSizeScreen(), []string{"block-size:100vh"}},
+		{"BlockSizeLh()", BlockSizeLh(), []string{"block-size:1lh"}},
+		{"MinBlockSizeDvh()", MinBlockSizeDvh(), []string{"min-block-size:100dvh"}},
+		{"MaxBlockSizeFit()", MaxBlockSizeFit(), []string{"max-block-size:fit-content"}},
+		{"MaxBlockSizeNone()", MaxBlockSizeNone(), []string{"max-block-size:none"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
