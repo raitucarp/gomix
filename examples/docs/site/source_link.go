@@ -5,5 +5,5 @@ const sourceAddress = "https://github.com/raitucarp/gomix"
 
 // sourceLink links to gomix's source.
 func sourceLink() IsComponent {
-	return IconButton("gomix on GitHub", Icon(LuGithub())).VariantGhost().AsLink(sourceAddress)
+	return IconButton("", Icon(LuGithub())).LabelTranslation(SiteMessages.GomixOnGitHub()).VariantGhost().AsLink(sourceAddress)
 }

@@ -333,6 +333,16 @@ func (templateSet) GetStarted() i18n.Template {
 	return messageCatalog.Template("GetStarted")
 }
 
+// GomixHome says “gomix home”.
+func (messageSet) GomixHome() i18n.Phrase {
+	return messageCatalog.Phrase("GomixHome")
+}
+
+// GomixHome is the template of “gomix home”, for a browser to finish.
+func (templateSet) GomixHome() i18n.Template {
+	return messageCatalog.Template("GomixHome")
+}
+
 // GomixOnGitHub says “gomix on GitHub”.
 func (messageSet) GomixOnGitHub() i18n.Phrase {
 	return messageCatalog.Phrase("GomixOnGitHub")
