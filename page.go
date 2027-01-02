@@ -289,7 +289,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	// their width and height, which painting moves into classes.
 	shareDrawings(theLayout.Element().GetNode())
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
-		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
+		head = append(head, element.Link().Href(shareOnce(stylesheetAsset, paint)).Rel("stylesheet"))
 	}
 
 	for _, s := range page.scripts {
@@ -305,7 +305,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	// The scripts the app adds are files every page running them shares,
 	// loaded where they were written, so they run as they did inline.
 	for _, contents := range joinScripts(page.scripts) {
-		head = append(head, element.Script().Src(share(scriptAsset, contents)))
+		head = append(head, element.Script().Src(shareOnce(scriptAsset, contents)))
 	}
 
 	document := element.Html(
