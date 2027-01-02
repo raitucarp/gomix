@@ -35,8 +35,8 @@ func OutlineDouble() ApplyProp {
 func OutlineHidden() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(outlineProp):      "2px solid transparent",
-			string(outlineStyleProp): "2px",
+			string(outlineProp):       "2px solid transparent",
+			string(outlineOffsetProp): "2px",
 		}
 	}
 }

@@ -111,6 +111,7 @@ const (
 	gridTemplateColumnsProp      Prop = "grid-template-columns"
 	gridTemplateRowsProp         Prop = "grid-template-rows"
 	heightProp                   Prop = "height"
+	hyphensProp                  Prop = "hyphens"
 	insetBlockProp               Prop = "inset-block"
 	insetEndProp                 Prop = "inset-inline-end"
 	insetInlineProp              Prop = "inset-inline"

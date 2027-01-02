@@ -3,7 +3,7 @@ package styles
 func HyphensNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(fontStyleProp): "none",
+			string(hyphensProp): "none",
 		}
 	}
 }
@@ -11,7 +11,7 @@ func HyphensNone() ApplyProp {
 func HyphensManual() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(fontStyleProp): "manual",
+			string(hyphensProp): "manual",
 		}
 	}
 }
@@ -19,7 +19,7 @@ func HyphensManual() ApplyProp {
 func HyphensAuto() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(fontStyleProp): "auto",
+			string(hyphensProp): "auto",
 		}
 	}
 }
