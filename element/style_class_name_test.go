@@ -1,8 +1,10 @@
 package element
 
 import (
+	"strings"
 	"testing"
 
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/styles"
 )
 
@@ -42,5 +44,25 @@ func TestClassPrefixIsPartOfTheClass(t *testing.T) {
 
 	if prefixed.ClassName()[:5] != "card-" || prefixed.ClassName()[5:] != plain.ClassName()[4:] {
 		t.Errorf("prefixed class %q, plain class %q", prefixed.ClassName(), plain.ClassName())
+	}
+}
+
+// A class for styles that select a generated name hashes without the
+// name's number and ends with the name, which the page numbers: it reads
+// the same whenever the name was declared, and tells apart styles alike
+// but for their names.
+func TestStylesNamingAGeneratedNameEndWithIt(t *testing.T) {
+	styledFor := func(name string) *HtmlElement {
+		return Div().Element().Style(styles.Data(styles.SelectorParam(strings.ToLower(name)+`="open"`), styles.CSSProperty("color", "red")))
+	}
+	first, second := styledFor(generatedname.New("Machine")), styledFor(generatedname.New("Machine"))
+	if first.ClassName() == second.ClassName() {
+		t.Errorf("styles for two names share the class %q", first.ClassName())
+	}
+	numbered := func(element *HtmlElement) string {
+		return generatedname.StartDocument().Rewrite(element.ClassName())
+	}
+	if numbered(first) != numbered(second) || !strings.HasSuffix(numbered(first), "-1") {
+		t.Errorf("the classes read %q and %q once numbered", numbered(first), numbered(second))
 	}
 }
