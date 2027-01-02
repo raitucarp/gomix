@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/raitucarp/gomix/components/internal/behavior"
+	"github.com/raitucarp/gomix/components/internal/messages"
 	"github.com/raitucarp/gomix/i18n"
 )
 
@@ -107,6 +108,30 @@ func TestChosenOrderAndStatesStayInThePageLanguage(t *testing.T) {
 func TestNativeInputTakesNoLocalizer(t *testing.T) {
 	if html := Root("start").Element().Render(); strings.Contains(html, "data-gomix-localize") {
 		t.Errorf("native input waits for a localizer:\n%s", html)
+	}
+}
+
+// A translated label and accessible name are said in the page's
+// language, on the browser's own input and on the segments alike.
+func TestTranslatedNamesFollowThePageLanguage(t *testing.T) {
+	for _, test := range []struct {
+		input *RootComponent
+		want  []string
+	}{
+		{Root("start").LabelTranslation(messages.Messages.ChooseDate()), []string{`for="gomix-date-input-start">Datum wählen</label>`, `type="date"`}},
+		{Root("start").AccessibleNameTranslation(messages.Messages.ChooseDate()), []string{`type="date"`, `aria-label="Datum wählen"`}},
+		{Root("start").LabelTranslation(messages.Messages.ChooseDate()).Segmented(), []string{`>Datum wählen</label>`, `aria-labelledby="gomix-date-input-start-label"`, `aria-label="Tag"`}},
+		{Root("start").Segmented().AccessibleNameTranslation(messages.Messages.ChooseDate()), []string{`role="group" aria-label="Datum wählen"`, ">TT</span>"}},
+	} {
+		html := test.input.Element().RenderIn(i18n.German)
+		for _, want := range test.want {
+			if !strings.Contains(html, want) {
+				t.Errorf("German date input lacks %s:\n%s", want, html)
+			}
+		}
+		if strings.Contains(html, "Choose a date") {
+			t.Errorf("German date input keeps English words:\n%s", html)
+		}
 	}
 }
 

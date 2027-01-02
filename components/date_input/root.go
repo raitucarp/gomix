@@ -12,15 +12,16 @@ import (
 // RootComponent is a date input: an optional label and either the
 // browser's date input or the segments with their hidden input.
 type RootComponent struct {
-	element    *element.HtmlElement
-	label      *element.HtmlElement
-	labelText  string
-	field      *element.HtmlElement
-	name       string
-	identifier string
-	value      string
-	min        string
-	max        string
+	element *element.HtmlElement
+	label   *element.HtmlElement
+	// labelWording is what the label says.
+	labelWording wording
+	field        *element.HtmlElement
+	name         string
+	identifier   string
+	value        string
+	min          string
+	max          string
 	// order and separator are those the app chose, or empty to take the
 	// page's language's.
 	order     Order
@@ -30,7 +31,7 @@ type RootComponent struct {
 	language       i18n.Language
 	segmented      bool
 	submitted      bool
-	accessibleName string
+	accessibleName wording
 	disabled       bool
 	readOnly       bool
 	required       bool
@@ -85,8 +86,8 @@ func (input *RootComponent) native() *element.HtmlElement {
 			field.AddAttribute(attribute, value)
 		}
 	}
-	if input.accessibleName != "" {
-		field.AriaLabel(input.accessibleName)
+	if !input.accessibleName.empty() {
+		input.accessibleName.nameOf(field)
 	}
 	if !input.submitted {
 		field.RemoveAttribute("name")
@@ -105,8 +106,8 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	if input.label != nil {
 		control.AriaLabelledBy(element.ElementIdentifier(input.identifier + "-label"))
 	}
-	if input.accessibleName != "" {
-		control.AriaLabel(input.accessibleName)
+	if !input.accessibleName.empty() {
+		input.accessibleName.nameOf(control)
 	}
 	values := map[string]string{}
 	if parsed, err := time.Parse(isoLayout, input.value); err == nil {
