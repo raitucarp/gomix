@@ -314,9 +314,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 
 	document := element.Html(
 		element.Head(head...),
-		element.Body(
-			theLayout,
-		),
+		pageBody(theLayout),
 	).Lang(lang)
 	if language.Direction() == i18n.RightToLeft {
 		document.Element().DirRtl()
