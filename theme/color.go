@@ -624,6 +624,46 @@ func ColorSkyDarkAlpha(scale int, value string) ThemeParam {
 		t.AddVariable(Color, fmt.Sprintf("sky-dark-alpha-%d", scale), value)
 	}
 }
+func ColorEmerald(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("emerald-%d", scale), value)
+	}
+}
+func ColorFuchsia(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("fuchsia-%d", scale), value)
+	}
+}
+func ColorRose(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("rose-%d", scale), value)
+	}
+}
+func ColorZinc(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("zinc-%d", scale), value)
+	}
+}
+func ColorNeutral(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("neutral-%d", scale), value)
+	}
+}
+func ColorStone(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("stone-%d", scale), value)
+	}
+}
+func ColorMist(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("mist-%d", scale), value)
+	}
+}
+func ColorTaupe(scale int, value string) ThemeParam {
+	return func(t *Theme) {
+		t.AddVariable(Color, fmt.Sprintf("taupe-%d", scale), value)
+	}
+}
 func ColorBlackAlpha(scale int, value string) ThemeParam {
 	return func(t *Theme) {
 		t.AddVariable(Color, fmt.Sprintf("black-alpha-%d", scale), value)
