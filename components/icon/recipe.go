@@ -40,6 +40,9 @@ var recipe = ui.NewRecipe("icon",
 	ui.RecipeVariant(keyFlip, string(FlipVertical), ui.RootStyle(styles.Scale(value.Literal("1 -1")))),
 	ui.RecipeVariant(keyFlip, string(FlipBoth), ui.RootStyle(styles.Scale(value.Literal("-1 -1")))),
 
-	ui.RecipeDefault(ui.KeySize, string(SizeInherit)),
-	ui.RecipeDefault(keyColor, string(ColorInherit)),
+	// A page shows many icons, so the defaults are not written on each,
+	// and the icon, which no script looks for, is found by its class.
+	ui.RecipeImplicitDefault(ui.KeySize, string(SizeInherit)),
+	ui.RecipeImplicitDefault(keyColor, string(ColorInherit)),
+	ui.RecipeClassesOnly(),
 )
