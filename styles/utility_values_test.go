@@ -63,6 +63,9 @@ func TestUtilityValues(t *testing.T) {
 
 		{"ForcedColorAdjustAuto()", ForcedColorAdjustAuto(), []string{"forced-color-adjust:auto"}},
 		{"ForcedColorAdjustNone()", ForcedColorAdjustNone(), []string{"forced-color-adjust:none"}},
+
+		{"BackdropOpacity(60)", BackdropOpacity(60), []string{"backdrop-filter:opacity(60%)"}},
+		{"BackdropOpacityBy(Property)", BackdropOpacityBy(value.Property("fade")), []string{"backdrop-filter:opacity(var(--fade))"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
