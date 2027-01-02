@@ -17,7 +17,8 @@ func renderCSS(t *testing.T, selector string, props ...ApplyProp) string {
 func color(c string) ApplyProp { return CSSProperty("color", c) }
 
 // computedValue styles an element with props, in that order, and resolves
-// property the way a browser substitutes its variables. It reports false
+// property the way a browser substitutes its variables, with the spaces
+// between its parts collapsed, as a browser serializes it. It reports false
 // when the declaration is invalid, a variable being neither set nor given
 // a fallback.
 func computedValue(props []ApplyProp, property string) (string, bool) {
@@ -26,7 +27,8 @@ func computedValue(props []ApplyProp, property string) (string, bool) {
 	for name, propertyValue := range declarations {
 		computed[string(name)] = propertyValue
 	}
-	return substituteVariables(computed, computed[property])
+	resolved, valid := substituteVariables(computed, computed[property])
+	return strings.Join(strings.Fields(resolved), " "), valid
 }
 
 // everyOrder returns every order of props.

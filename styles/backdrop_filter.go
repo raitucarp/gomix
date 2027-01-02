@@ -1,11 +1,10 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
+// BackdropFilterNone removes every backdrop filter of the element.
 func BackdropFilterNone() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
@@ -14,6 +13,8 @@ func BackdropFilterNone() ApplyProp {
 	}
 }
 
+// BackdropFilter sets the whole backdrop filter of the element to val, in
+// the place of the backdrop filters the other utilities compose.
 func BackdropFilter(val value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
@@ -23,186 +24,61 @@ func BackdropFilter(val value.Value) ApplyProp {
 }
 
 func BackdropBlurXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "xs")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("xs"))
 }
 func BackdropBlurSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "sm")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("sm"))
 }
 func BackdropBlurMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "md")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("md"))
 }
 func BackdropBlurLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "lg")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("lg"))
 }
 func BackdropBlurXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "xl")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("xl"))
 }
 func BackdropBlur2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "2xl")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("2xl"))
 }
 func BackdropBlur3xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", s.theme.UseVarKey(themeBlur, "3xl")),
-		}
-	}
+	return setBackdropFilterOf(backdropBlurFilterProp, themeBlurOf("3xl"))
 }
 
+// BackdropBlurNone removes the backdrop blur, and keeps the other backdrop
+// filters.
 func BackdropBlurNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): "none",
-		}
-	}
+	return setBackdropFilter(backdropBlurFilterProp, filterFunctionNotSet)
 }
 
 func BackdropBlur(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): fmt.Sprintf("blur(%s)", val.Value()),
-		}
-	}
+	return setBackdropFilter(backdropBlurFilterProp, "blur("+val.Value()+")")
 }
 
 func BackdropBrightness(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-		switch v := val.(type) {
-		case int, float32, float64:
-			prop = fmt.Sprintf("brightness(%v%%)", v)
-		case value.Value:
-			prop = fmt.Sprintf("brightness(%s)", v.Value())
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropBrightnessFilterProp, amountFilter("brightness", val))
 }
 
 func BackdropContrast(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-		switch v := val.(type) {
-		case int, float32, float64:
-			prop = fmt.Sprintf("contrast(%v%%)", v)
-		case value.Value:
-			prop = fmt.Sprintf("contrast(%s)", v.Value())
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropContrastFilterProp, amountFilter("contrast", val))
 }
 
 func BackdropGrayscale(val ...any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-
-		if len(val) <= 0 {
-			prop = "grayscale(100%)"
-		} else {
-			switch v := val[0].(type) {
-			case int, float32, float64:
-				prop = fmt.Sprintf("grayscale(%v%%)", v)
-			case value.Value:
-				prop = fmt.Sprintf("grayscale(%s)", v.Value())
-			}
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropGrayscaleFilterProp, fullAmountFilter("grayscale", val))
 }
 
 func BackdropHueRotate(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backdropFilterProp): "hue-rotate(" + degreesOf(val) + ")",
-		}
-	}
+	return setBackdropFilter(backdropHueRotateFilterProp, "hue-rotate("+degreesOf(val)+")")
 }
 
 func BackdropInvert(val ...any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-
-		if len(val) <= 0 {
-			prop = "invert(100%)"
-		} else {
-			switch v := val[0].(type) {
-			case int, float32, float64:
-				prop = fmt.Sprintf("invert(%v%%)", v)
-			case value.Value:
-				prop = fmt.Sprintf("invert(%s)", v.Value())
-			}
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropInvertFilterProp, fullAmountFilter("invert", val))
 }
 
 func BackdropSaturate(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-		switch v := val.(type) {
-		case int, float32, float64:
-			prop = fmt.Sprintf("saturate(%v%%)", v)
-		case value.Value:
-			prop = fmt.Sprintf("saturate(%s)", v.Value())
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropSaturateFilterProp, amountFilter("saturate", val))
 }
 
 func BackdropSepia(val ...any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-
-		if len(val) <= 0 {
-			prop = "sepia(100%)"
-		} else {
-			switch v := val[0].(type) {
-			case int, float32, float64:
-				prop = fmt.Sprintf("sepia(%v%%)", v)
-			case value.Value:
-				prop = fmt.Sprintf("sepia(%s)", v.Value())
-			}
-		}
-
-		return &Properties{
-			string(backdropFilterProp): prop,
-		}
-	}
+	return setBackdropFilter(backdropSepiaFilterProp, fullAmountFilter("sepia", val))
 }

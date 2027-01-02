@@ -7,17 +7,14 @@ import (
 )
 
 // BackdropOpacity fades what shows through behind the element to percent
-// of its opacity: BackdropOpacity(60) is backdrop-filter: opacity(60%).
+// of its opacity: BackdropOpacity(60) is opacity(60%) among the backdrop
+// filters.
 func BackdropOpacity(percent int) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{string(backdropFilterProp): "opacity(" + strconv.Itoa(percent) + "%)"}
-	}
+	return setBackdropFilter(backdropOpacityFilterProp, "opacity("+strconv.Itoa(percent)+"%)")
 }
 
 // BackdropOpacityBy fades what shows through behind the element by any
 // amount, as in BackdropOpacityBy(value.Number(0.6)).
 func BackdropOpacityBy(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{string(backdropFilterProp): "opacity(" + val.Value() + ")"}
-	}
+	return setBackdropFilter(backdropOpacityFilterProp, "opacity("+val.Value()+")")
 }

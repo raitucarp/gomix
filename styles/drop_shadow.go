@@ -8,17 +8,17 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-// dropShadowOfTheme sets the filter to a drop shadow of a size of the
-// theme, with each of its colours replaced by the drop shadow colour when
-// one is set, as Tailwind CSS writes drop-shadow-md.
+// dropShadowOfTheme sets the drop shadow among the filters to a size of
+// the theme, with each of its colours replaced by the drop shadow colour
+// when one is set, as Tailwind CSS writes drop-shadow-md.
 func dropShadowOfTheme(namespace constants.ThemeNamespace, size string) ApplyProp {
-	return func(s *Style) StyleProp {
+	return setFilterOf(dropShadowFilterProp, func(s *Style) string {
 		shadows := s.theme.UseVarKey(namespace, size)
 		if shadow, found := s.theme.FixedValue(namespace, size); found {
 			shadows = shadow
 		}
-		return &Properties{string(filterProp): dropShadowsOf(shadows)}
-	}
+		return dropShadowsOf(shadows)
+	})
 }
 
 // dropShadowsOf writes a list of shadows as drop-shadow() filters, one for
@@ -61,23 +61,16 @@ func DropShadow2xl() ApplyProp {
 	return dropShadowOfTheme(themeDropShadow, "2xl")
 }
 
+// DropShadowNone removes the drop shadow, and keeps the other filters.
 func DropShadowNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): "drop-shadow(0 0 #0000)",
-		}
-	}
+	return setFilter(dropShadowFilterProp, filterFunctionNotSet)
 }
 
-// DropShadow sets the filter to a drop shadow of val, one shadow or a list
-// of them, each drawn by its own drop-shadow(). The drop shadow colour,
-// when set, replaces the colour of each, as in Tailwind CSS.
+// DropShadow sets the drop shadow among the filters to val, one shadow or a
+// list of them, each drawn by its own drop-shadow(). The drop shadow
+// colour, when set, replaces the colour of each, as in Tailwind CSS.
 func DropShadow(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): dropShadowsOf(val.Value()),
-		}
-	}
+	return setFilter(dropShadowFilterProp, dropShadowsOf(val.Value()))
 }
 
 func DropShadowInherit() ApplyProp {

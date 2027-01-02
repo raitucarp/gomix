@@ -118,8 +118,10 @@ func TestGradientStopsCombineInAnyOrder(t *testing.T) {
 
 // substituteVariables replaces each var() in text by the value of its
 // variable in declarations, or by its fallback when the variable is not
-// set, as a browser does. It reports false when a variable is neither set
-// nor given a fallback, which makes the declaration invalid.
+// set, as a browser does. A variable set to initial counts as not set, as
+// the properties registered without an initial value are. It reports false
+// when a variable is neither set nor given a fallback, which makes the
+// declaration invalid.
 func substituteVariables(declarations map[string]string, text string) (string, bool) {
 	start := strings.Index(text, "var(")
 	if start < 0 {
@@ -140,7 +142,7 @@ func substituteVariables(declarations map[string]string, text string) (string, b
 	}
 	name, fallback, hasFallback := strings.Cut(text[start+len("var("):end], ",")
 	replacement, isSet := declarations[strings.TrimSpace(name)]
-	if !isSet {
+	if !isSet || replacement == "initial" {
 		if !hasFallback {
 			return "", false
 		}

@@ -30,8 +30,8 @@ func TestShadowUtilityValues(t *testing.T) {
 		{"InsetShadowRed(500)", InsetShadowRed(500), ".c{--inset-shadow-color:var(--color-red-500)}"},
 		{"TextShadow(Literal)", TextShadow(value.Literal("0 1px 2px red, 0 0 1px blue")), ".c{text-shadow:0 1px 2px var(--text-shadow-color, red), 0 0 1px var(--text-shadow-color, blue)}"},
 		{"TextShadowSky(500)", TextShadowSky(500), ".c{--text-shadow-color:var(--color-sky-500)}"},
-		{"DropShadow(Literal)", DropShadow(value.Literal("0 1px 2px red, 0 0 1px blue")), ".c{filter:drop-shadow(0 1px 2px var(--drop-shadow-color, red)) drop-shadow(0 0 1px var(--drop-shadow-color, blue))}"},
-		{"DropShadow(Property)", DropShadow(value.Property("glow")), ".c{filter:drop-shadow(var(--glow))}"},
+		{"DropShadow(Literal)", DropShadow(value.Literal("0 1px 2px red, 0 0 1px blue")), ".c{--drop-shadow:drop-shadow(0 1px 2px var(--drop-shadow-color, red)) drop-shadow(0 0 1px var(--drop-shadow-color, blue));" + wantFilters + "}"},
+		{"DropShadow(Property)", DropShadow(value.Property("glow")), ".c{--drop-shadow:drop-shadow(var(--glow));" + wantFilters + "}"},
 		{"DropShadowSky(500)", DropShadowSky(500), ".c{--drop-shadow-color:var(--color-sky-500)}"},
 	}
 	for _, c := range cases {

@@ -282,3 +282,26 @@ const (
 	positionAreaProp             Prop = "position-area"
 	positionTryFallbacksProp     Prop = "position-try-fallbacks"
 )
+
+// The filter functions the filter and backdrop filter utilities compose,
+// each kept in its own custom property.
+const (
+	blurFilterProp               Prop = "--blur"
+	brightnessFilterProp         Prop = "--brightness"
+	contrastFilterProp           Prop = "--contrast"
+	grayscaleFilterProp          Prop = "--grayscale"
+	hueRotateFilterProp          Prop = "--hue-rotate"
+	invertFilterProp             Prop = "--invert"
+	saturateFilterProp           Prop = "--saturate"
+	sepiaFilterProp              Prop = "--sepia"
+	dropShadowFilterProp         Prop = "--drop-shadow"
+	backdropBlurFilterProp       Prop = "--backdrop-blur"
+	backdropBrightnessFilterProp Prop = "--backdrop-brightness"
+	backdropContrastFilterProp   Prop = "--backdrop-contrast"
+	backdropGrayscaleFilterProp  Prop = "--backdrop-grayscale"
+	backdropHueRotateFilterProp  Prop = "--backdrop-hue-rotate"
+	backdropInvertFilterProp     Prop = "--backdrop-invert"
+	backdropOpacityFilterProp    Prop = "--backdrop-opacity"
+	backdropSaturateFilterProp   Prop = "--backdrop-saturate"
+	backdropSepiaFilterProp      Prop = "--backdrop-sepia"
+)

@@ -40,6 +40,9 @@ func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 		"--gradient-stops", "--gradient-via-stops", "--gradient-position",
 		"--mask-linear-position", "--mask-conic-position",
 		"--mask-radial-shape", "--mask-radial-size", "--mask-radial-position",
+		"--blur", "--brightness", "--contrast", "--grayscale", "--hue-rotate", "--invert", "--saturate", "--sepia", "--drop-shadow",
+		"--backdrop-blur", "--backdrop-brightness", "--backdrop-contrast", "--backdrop-grayscale", "--backdrop-hue-rotate",
+		"--backdrop-invert", "--backdrop-opacity", "--backdrop-saturate", "--backdrop-sepia",
 	}
 	for _, gradient := range []string{"linear", "top", "right", "bottom", "left", "radial", "conic"} {
 		names = append(names, "--mask-"+gradient)

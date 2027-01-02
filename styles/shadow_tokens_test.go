@@ -27,12 +27,12 @@ func TestShadowsReadTheirOwnTokens(t *testing.T) {
 		{"TextShadowSm()", TextShadowSm(), ".c{text-shadow:0px 1px 0px var(--text-shadow-color, rgb(0 0 0 / 0.075)), 0px 1px 1px var(--text-shadow-color, rgb(0 0 0 / 0.075)), 0px 2px 2px var(--text-shadow-color, rgb(0 0 0 / 0.075))}"},
 		{"TextShadowMd()", TextShadowMd(), ".c{text-shadow:0px 1px 1px var(--text-shadow-color, rgb(0 0 0 / 0.1)), 0px 1px 2px var(--text-shadow-color, rgb(0 0 0 / 0.1)), 0px 2px 4px var(--text-shadow-color, rgb(0 0 0 / 0.1))}"},
 		{"TextShadowLg()", TextShadowLg(), ".c{text-shadow:0px 1px 2px var(--text-shadow-color, rgb(0 0 0 / 0.1)), 0px 3px 2px var(--text-shadow-color, rgb(0 0 0 / 0.1)), 0px 4px 8px var(--text-shadow-color, rgb(0 0 0 / 0.1))}"},
-		{"DropShadowXs()", DropShadowXs(), ".c{filter:drop-shadow(0 1px 1px var(--drop-shadow-color, rgb(0 0 0 / 0.05)))}"},
-		{"DropShadowSm()", DropShadowSm(), ".c{filter:drop-shadow(0 1px 2px var(--drop-shadow-color, rgb(0 0 0 / 0.15)))}"},
-		{"DropShadowMd()", DropShadowMd(), ".c{filter:drop-shadow(0 3px 3px var(--drop-shadow-color, rgb(0 0 0 / 0.12)))}"},
-		{"DropShadowLg()", DropShadowLg(), ".c{filter:drop-shadow(0 4px 4px var(--drop-shadow-color, rgb(0 0 0 / 0.15)))}"},
-		{"DropShadowXl()", DropShadowXl(), ".c{filter:drop-shadow(0 9px 7px var(--drop-shadow-color, rgb(0 0 0 / 0.1)))}"},
-		{"DropShadow2xl()", DropShadow2xl(), ".c{filter:drop-shadow(0 25px 25px var(--drop-shadow-color, rgb(0 0 0 / 0.15)))}"},
+		{"DropShadowXs()", DropShadowXs(), ".c{--drop-shadow:drop-shadow(0 1px 1px var(--drop-shadow-color, rgb(0 0 0 / 0.05)));" + wantFilters + "}"},
+		{"DropShadowSm()", DropShadowSm(), ".c{--drop-shadow:drop-shadow(0 1px 2px var(--drop-shadow-color, rgb(0 0 0 / 0.15)));" + wantFilters + "}"},
+		{"DropShadowMd()", DropShadowMd(), ".c{--drop-shadow:drop-shadow(0 3px 3px var(--drop-shadow-color, rgb(0 0 0 / 0.12)));" + wantFilters + "}"},
+		{"DropShadowLg()", DropShadowLg(), ".c{--drop-shadow:drop-shadow(0 4px 4px var(--drop-shadow-color, rgb(0 0 0 / 0.15)));" + wantFilters + "}"},
+		{"DropShadowXl()", DropShadowXl(), ".c{--drop-shadow:drop-shadow(0 9px 7px var(--drop-shadow-color, rgb(0 0 0 / 0.1)));" + wantFilters + "}"},
+		{"DropShadow2xl()", DropShadow2xl(), ".c{--drop-shadow:drop-shadow(0 25px 25px var(--drop-shadow-color, rgb(0 0 0 / 0.15)));" + wantFilters + "}"},
 	}
 	for _, c := range cases {
 		if css := renderCSS(t, ".c", c.prop); css != c.want {

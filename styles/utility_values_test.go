@@ -64,8 +64,8 @@ func TestUtilityValues(t *testing.T) {
 		{"ForcedColorAdjustAuto()", ForcedColorAdjustAuto(), []string{"forced-color-adjust:auto"}},
 		{"ForcedColorAdjustNone()", ForcedColorAdjustNone(), []string{"forced-color-adjust:none"}},
 
-		{"BackdropOpacity(60)", BackdropOpacity(60), []string{"backdrop-filter:opacity(60%)"}},
-		{"BackdropOpacityBy(Property)", BackdropOpacityBy(value.Property("fade")), []string{"backdrop-filter:opacity(var(--fade))"}},
+		{"BackdropOpacity(60)", BackdropOpacity(60), []string{"--backdrop-opacity:opacity(60%)", wantBackdropFilters}},
+		{"BackdropOpacityBy(Property)", BackdropOpacityBy(value.Property("fade")), []string{"--backdrop-opacity:opacity(var(--fade))", wantBackdropFilters}},
 		{"GridColumnTracks(Rem(12), FreeSpace(1))", GridColumnTracks(value.Rem(12), value.FreeSpace(1)), []string{"grid-template-columns:12rem 1fr"}},
 		{"GridColumnTracks(AutoFitTracks(Between))", GridColumnTracks(value.AutoFitTracks(value.Between(value.Rem(12), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr))"}},
 		{"GridColumnTracks(RepeatTracks(3, Between))", GridColumnTracks(value.RepeatTracks(3, value.Between(value.Px(0), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(3, minmax(0px, 1fr))"}},
