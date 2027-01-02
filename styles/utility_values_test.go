@@ -54,6 +54,9 @@ func TestUtilityValues(t *testing.T) {
 		{"MinBlockSizeDvh()", MinBlockSizeDvh(), []string{"min-block-size:100dvh"}},
 		{"MaxBlockSizeFit()", MaxBlockSizeFit(), []string{"max-block-size:fit-content"}},
 		{"MaxBlockSizeNone()", MaxBlockSizeNone(), []string{"max-block-size:none"}},
+
+		{"TabSize(2)", TabSize(2), []string{"tab-size:2"}},
+		{"TabSizeBy(Px(12))", TabSizeBy(value.Px(12)), []string{"tab-size:12px"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
