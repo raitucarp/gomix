@@ -5150,6 +5150,7 @@ var utilities = map[string]ApplyProp{
 	"Transform3d()":                                    Transform3d(),
 	"TransformCpu()":                                   TransformCpu(),
 	"TransformFkat()":                                  TransformFkat(),
+	"TransformFlat()":                                  TransformFlat(),
 	"TransformGpu()":                                   TransformGpu(),
 	"TransformNone()":                                  TransformNone(),
 	"Transition()":                                     Transition(),
