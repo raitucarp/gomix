@@ -7,75 +7,43 @@ import (
 )
 
 func Shadow2xs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xs"),
-		}
-	}
+	return shadowOfTheme("2xs")
 }
 
 func ShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xs"),
-		}
-	}
+	return shadowOfTheme("xs")
 }
 
 func ShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "sm"),
-		}
-	}
+	return shadowOfTheme("sm")
 }
 
 func ShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "md"),
-		}
-	}
+	return shadowOfTheme("md")
 }
 
 func ShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "lg"),
-		}
-	}
+	return shadowOfTheme("lg")
 }
 
 func ShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xl"),
-		}
-	}
+	return shadowOfTheme("xl")
 }
 
 func Shadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xl"),
-		}
-	}
+	return shadowOfTheme("2xl")
 }
 
 func ShadowNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): "0 0 #0000",
-		}
-	}
+	return setBoxShadow(shadowLayerProp, noShadow)
 }
 
+// Shadow sets the shadow to val, one shadow or a list of them. The shadow
+// colour, when set, replaces the colour of each, as in Tailwind CSS.
 func Shadow(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): val.Value(),
-		}
-	}
+	return setBoxShadowOf(shadowLayerProp, func(*Style) string {
+		return shadowsColoredBy(val.Value(), shadowColorProp)
+	})
 }
 
 func ShadowInherit() ApplyProp {
@@ -1012,75 +980,44 @@ func ShadowColor(val value.Value) ApplyProp {
 //--
 
 func InsetShadow2xs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "2xs"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "2xs")
 }
 
 func InsetShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "xs"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "xs")
 }
 
 func InsetShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "sm"),
-		}
-	}
+	return insetShadowOfTheme(themeInsetShadow, "sm")
 }
 
 func InsetShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "md"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "md")
 }
 
 func InsetShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "lg"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "lg")
 }
 
 func InsetShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xl"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "xl")
 }
 
 func InsetShadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xl"),
-		}
-	}
+	return insetShadowOfTheme(themeShadow, "2xl")
 }
 
 func InsetShadowNone() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): "inset 0 0 #0000",
-		}
-	}
+	return setBoxShadow(insetShadowLayerProp, noShadow)
 }
 
+// InsetShadow sets the inset shadow to val, one shadow or a list of them,
+// each drawn inside the edge. The inset shadow colour, when set, replaces
+// the colour of each, as in Tailwind CSS.
 func InsetShadow(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(boxShadowProp): val.Value(),
-		}
-	}
+	return setBoxShadowOf(insetShadowLayerProp, func(*Style) string {
+		return insetShadowsColoredBy(val.Value(), insetShadowColorProp)
+	})
 }
 
 func InsetShadowInherit() ApplyProp {

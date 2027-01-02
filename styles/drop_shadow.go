@@ -2,64 +2,63 @@ package styles
 
 import (
 	"fmt"
+	"strings"
 
+	"github.com/raitucarp/gomix/constants"
 	"github.com/raitucarp/gomix/value"
 )
 
-func DropShadow2xs() ApplyProp {
+// dropShadowOfTheme sets the filter to a drop shadow of a size of the
+// theme, with each of its colours replaced by the drop shadow colour when
+// one is set, as Tailwind CSS writes drop-shadow-md.
+func dropShadowOfTheme(namespace constants.ThemeNamespace, size string) ApplyProp {
 	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "2xs")),
+		shadows := s.theme.UseVarKey(namespace, size)
+		if shadow, found := s.theme.FixedValue(namespace, size); found {
+			shadows = shadow
 		}
+		return &Properties{string(filterProp): dropShadowsOf(shadows)}
 	}
+}
+
+// dropShadowsOf writes a list of shadows as drop-shadow() filters, one for
+// each, since a drop-shadow() draws only one, with the colour of each
+// replaced by the drop shadow colour when one is set.
+func dropShadowsOf(shadows string) string {
+	list := splitOutsideParentheses(shadows, func(character rune) bool { return character == ',' })
+	filters := make([]string, len(list))
+	for index, shadow := range list {
+		filters[index] = "drop-shadow(" + shadowsColoredBy(shadow, dropShadowColor) + ")"
+	}
+	return strings.Join(filters, " ")
+}
+
+func DropShadow2xs() ApplyProp {
+	return dropShadowOfTheme(themeShadow, "2xs")
 }
 
 func DropShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "xs")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "xs")
 }
 
 func DropShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "sm")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "sm")
 }
 
 func DropShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "md")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "md")
 }
 
 func DropShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "lg")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "lg")
 }
 
 func DropShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "xl")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "xl")
 }
 
 func DropShadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "2xl")),
-		}
-	}
+	return dropShadowOfTheme(themeDropShadow, "2xl")
 }
 
 func DropShadowNone() ApplyProp {
@@ -70,10 +69,13 @@ func DropShadowNone() ApplyProp {
 	}
 }
 
+// DropShadow sets the filter to a drop shadow of val, one shadow or a list
+// of them, each drawn by its own drop-shadow(). The drop shadow colour,
+// when set, replaces the colour of each, as in Tailwind CSS.
 func DropShadow(val value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", val.Value()),
+			string(filterProp): dropShadowsOf(val.Value()),
 		}
 	}
 }

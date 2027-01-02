@@ -28,7 +28,10 @@ func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
 	style := pageStyle(t, get(t, app.handler(), "/").Body.String())
 	names := []string{
-		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
+		"--translate-x", "--translate-y", "--translate-z",
+		"--shadow", "--inset-shadow", "--ring-shadow", "--inset-ring-shadow", "--ring-offset-shadow", "--ring-offset-width",
+		"--shadow-color", "--inset-shadow-color", "--ring-color", "--inset-ring-color", "--ring-offset-color",
+		"--text-shadow-color", "--drop-shadow-color",
 		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",
 		"--scale-x", "--scale-y", "--scale-z", "--border-spacing-x", "--border-spacing-y",
 		"--divide-x-reverse", "--divide-y-reverse", "--scroll-snap-strictness",

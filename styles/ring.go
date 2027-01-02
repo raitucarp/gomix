@@ -6,43 +6,27 @@ import (
 	"github.com/raitucarp/gomix/value"
 )
 
-// The ring and the inset ring are box shadows kept in their own custom
-// properties and drawn together, as in Tailwind CSS, so an element can have
-// both. Their colors default to the text color.
-var (
-	noShadow    = "0 0 #0000"
-	ringShadows = fmt.Sprintf("var(%s, %s), var(%s, %s)",
-		insetRingShadowProp, noShadow, ringShadowProp, noShadow)
-)
-
-// Ring draws a solid ring around the element, 1px wide by default. A plain
-// number is taken as pixels: Ring(Number(2)) is ring-2.
+// Ring draws a solid ring around the element, 1px wide by default, in the
+// ring colour, which defaults to the text colour. A plain number is taken
+// as pixels: Ring(Number(2)) is ring-2. The ring is one of the box shadows,
+// drawn over the shadow, and it widens by the ring offset, as in Tailwind
+// CSS, so the offset shows as a gap between the element and the ring.
 func Ring(val ...value.Value) ApplyProp {
 	width := "1px"
 	if len(val) > 0 {
 		width = pixelsOf(val[0])
 	}
-	shadow := fmt.Sprintf("0 0 0 %s var(%s, currentcolor)", width, ringColorProp)
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(ringShadowProp): shadow,
-			string(boxShadowProp):  ringShadows,
-		}
-	}
+	return setBoxShadow(ringShadowProp, fmt.Sprintf("0 0 0 calc(%s + var(%s, 0px)) var(%s, currentcolor)",
+		width, ringOffsetWidthProp, ringColorProp))
 }
 
-// InsetRing draws a solid ring inside the element, 1px wide by default. A
-// plain number is taken as pixels: InsetRing(Number(2)) is inset-ring-2.
+// InsetRing draws a solid ring inside the element, 1px wide by default, in
+// the inset ring colour, which defaults to the text colour. A plain number
+// is taken as pixels: InsetRing(Number(2)) is inset-ring-2.
 func InsetRing(val ...value.Value) ApplyProp {
 	width := "1px"
 	if len(val) > 0 {
 		width = pixelsOf(val[0])
 	}
-	shadow := fmt.Sprintf("inset 0 0 0 %s var(%s, currentcolor)", width, insetRingColorProp)
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(insetRingShadowProp): shadow,
-			string(boxShadowProp):       ringShadows,
-		}
-	}
+	return setBoxShadow(insetRingShadowProp, fmt.Sprintf("inset 0 0 0 %s var(%s, currentcolor)", width, insetRingColorProp))
 }

@@ -3,63 +3,47 @@ package styles
 import (
 	"fmt"
 
+	"github.com/raitucarp/gomix/constants"
 	"github.com/raitucarp/gomix/value"
 )
 
-func TextShadow2xs() ApplyProp {
+// textShadowOfTheme sets the text shadow to a size of the theme, with each
+// of its colours replaced by the text shadow colour when one is set, as
+// Tailwind CSS writes text-shadow-sm.
+func textShadowOfTheme(namespace constants.ThemeNamespace, size string) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "2xs"),
+			string(textShadowProp): themeShadowOf(s, namespace, size, textShadowColorProp, shadowsColoredBy),
 		}
 	}
+}
+
+func TextShadow2xs() ApplyProp {
+	return textShadowOfTheme(themeTextShadow, "2xs")
 }
 
 func TextShadowXs() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "xs"),
-		}
-	}
+	return textShadowOfTheme(themeTextShadow, "xs")
 }
 
 func TextShadowSm() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "sm"),
-		}
-	}
+	return textShadowOfTheme(themeTextShadow, "sm")
 }
 
 func TextShadowMd() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "md"),
-		}
-	}
+	return textShadowOfTheme(themeTextShadow, "md")
 }
 
 func TextShadowLg() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "lg"),
-		}
-	}
+	return textShadowOfTheme(themeTextShadow, "lg")
 }
 
 func TextShadowXl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "xl"),
-		}
-	}
+	return textShadowOfTheme(themeShadow, "xl")
 }
 
 func TextShadow2xl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "2xl"),
-		}
-	}
+	return textShadowOfTheme(themeShadow, "2xl")
 }
 
 func TextShadowNone() ApplyProp {
@@ -70,10 +54,13 @@ func TextShadowNone() ApplyProp {
 	}
 }
 
+// TextShadow sets the text shadow to val, one shadow or a list of them.
+// The text shadow colour, when set, replaces the colour of each, as in
+// Tailwind CSS.
 func TextShadow(val value.Value) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): val.Value(),
+			string(textShadowProp): shadowsColoredBy(val.Value(), textShadowColorProp),
 		}
 	}
 }
