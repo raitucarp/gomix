@@ -2,7 +2,6 @@ package styles
 
 import (
 	"fmt"
-	"maps"
 
 	"github.com/raitucarp/gomix/value"
 )
@@ -36,45 +35,76 @@ func gradientStop(color Prop, position Prop, defaultPosition string) string {
 	return fmt.Sprintf("var(%s, %s) var(%s, %s)", color, transparentColor, position, defaultPosition)
 }
 
+// gradientColorStop is one of the colour stops: the properties holding its
+// colour and position, and the stops its colour composes.
+type gradientColorStop struct {
+	color    Prop
+	position Prop
+	stops    map[Prop]string
+}
+
+var (
+	fromColorStop = gradientColorStop{gradientFrom, gradientFromPosition, map[Prop]string{
+		gradientStops: twoStops,
+	}}
+	viaColorStop = gradientColorStop{gradientVia, gradientViaPosition, map[Prop]string{
+		gradientViaStops: threeStops,
+		gradientStops:    middleStops,
+	}}
+	toColorStop = gradientColorStop{gradientTo, gradientToPosition, map[Prop]string{
+		gradientStops: twoStops,
+	}}
+)
+
 // From sets the colour a gradient starts with, or given a percentage,
 // where that colour stops: From(Percent(10)) is from-10%.
 func From(val value.Value) ApplyProp {
-	return setGradientStop(val, gradientFrom, gradientFromPosition, map[Prop]string{
-		gradientStops: twoStops,
-	})
+	return fromColorStop.set(val)
 }
 
 // Via sets a colour in the middle of a gradient, or given a percentage,
 // where that colour is.
 func Via(val value.Value) ApplyProp {
-	return setGradientStop(val, gradientVia, gradientViaPosition, map[Prop]string{
-		gradientViaStops: threeStops,
-		gradientStops:    middleStops,
-	})
+	return viaColorStop.set(val)
 }
 
 // To sets the colour a gradient ends with, or given a percentage, where
 // that colour starts.
 func To(val value.Value) ApplyProp {
-	return setGradientStop(val, gradientTo, gradientToPosition, map[Prop]string{
-		gradientStops: twoStops,
-	})
+	return toColorStop.set(val)
 }
 
-// setGradientStop sets a percentage as the position of a stop, and any
-// other value as its colour, together with the stops the colour composes.
-func setGradientStop(val value.Value, color Prop, position Prop, stops map[Prop]string) ApplyProp {
-	declarations := map[Prop]string{}
+// set sets a percentage as the position of the stop, and any other value
+// as its colour.
+func (stop gradientColorStop) set(val value.Value) ApplyProp {
 	if percentage, isPercentage := val.(*value.PercentageValue); isPercentage {
-		declarations[position] = percentage.Value()
-	} else {
-		declarations[color] = val.Value()
-		maps.Copy(declarations, stops)
+		position := percentage.Value()
+		return func(s *Style) StyleProp {
+			return &Properties{string(stop.position): position}
+		}
 	}
+	return stop.setColor(val.Value())
+}
+
+// setColor sets the colour of the stop, together with the stops it
+// composes.
+func (stop gradientColorStop) setColor(color string) ApplyProp {
+	return stop.setColorOf(func(*Style) string { return color })
+}
+
+// setThemeColor sets the colour of the stop to a colour of the theme, such
+// as sky-500.
+func (stop gradientColorStop) setThemeColor(key string) ApplyProp {
+	return stop.setColorOf(func(s *Style) string { return s.theme.UseVarKey(themeColor, key) })
+}
+
+// setColorOf sets the colour of the stop to what color writes with the
+// style's theme, together with the stops it composes.
+func (stop gradientColorStop) setColorOf(color func(s *Style) string) ApplyProp {
 	return func(s *Style) StyleProp {
-		properties := Properties{}
-		for property, propertyValue := range declarations {
-			properties[string(property)] = propertyValue
+		properties := Properties{string(stop.color): color(s)}
+		for property, stops := range stop.stops {
+			properties[string(property)] = stops
 		}
 		return &properties
 	}

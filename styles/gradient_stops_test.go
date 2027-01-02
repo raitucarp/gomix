@@ -35,6 +35,16 @@ func TestGradientUtilityValues(t *testing.T) {
 		{"Via(Percent(30))", Via(value.Percent(30)), []string{"--gradient-via-position:30%"}},
 		{"To(Hex)", To(value.Hex("#10b981")), []string{"--gradient-to:#10b981", "--gradient-stops:" + wantTwoStops}},
 		{"To(Percent(90))", To(value.Percent(90)), []string{"--gradient-to-position:90%"}},
+		{"FromSky(500)", FromSky(500), []string{"--gradient-from:var(--color-sky-500)", "--gradient-stops:" + wantTwoStops}},
+		{"FromBlack()", FromBlack(), []string{"--gradient-from:var(--color-black)"}},
+		{"FromCurrent()", FromCurrent(), []string{"--gradient-from:currentColor"}},
+		{"ViaTealDarkAlpha(300)", ViaTealDarkAlpha(300), []string{
+			"--gradient-via:var(--color-teal-dark-alpha-300)",
+			"--gradient-via-stops:" + wantThreeStops,
+			"--gradient-stops:var(--gradient-via-stops)",
+		}},
+		{"ToWhiteAlpha(200)", ToWhiteAlpha(200), []string{"--gradient-to:var(--color-white-alpha-200)", "--gradient-stops:" + wantTwoStops}},
+		{"ToTransparent()", ToTransparent(), []string{"--gradient-to:transparent"}},
 
 		{"BgLinearToT()", BgLinearToT(), []string{"background-image:linear-gradient(to top in oklab, var(--gradient-stops))"}},
 		{"BgLinearToTr()", BgLinearToTr(), []string{"background-image:linear-gradient(to top right in oklab, var(--gradient-stops))"}},
