@@ -150,6 +150,8 @@
   "NotProvided": "Tidak diberikan",
   "MarkAsRead": "Tandai sebagai dibaca",
   "DragInstructions": "Tekan Space atau Enter untuk mengangkat kad, kekunci anak panah untuk mengalihkannya, Space atau Enter sekali lagi untuk melepaskannya dan Escape untuk membatalkan.",
+  "PauseLiveUpdates": "Jeda kemas kini langsung",
+  "NoEvents": "Tiada acara",
   "Conversation": "Perbualan",
   "Message": "Mesej",
   "SendMessage": "Hantar mesej",

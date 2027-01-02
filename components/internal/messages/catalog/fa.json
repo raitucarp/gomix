@@ -158,6 +158,8 @@
   "NotProvided": "ارائه نشده",
   "MarkAsRead": "علامت‌گذاری به‌عنوان خوانده‌شده",
   "DragInstructions": "برای برداشتن کارت Space یا Enter، برای جابه‌جایی آن کلیدهای جهت‌نما، برای رها کردن دوباره Space یا Enter و برای لغو Escape را فشار دهید.",
+  "PauseLiveUpdates": "توقف موقت به‌روزرسانی‌های زنده",
+  "NoEvents": "رویدادی وجود ندارد",
   "Conversation": "گفتگو",
   "Message": "پیام",
   "SendMessage": "ارسال پیام",

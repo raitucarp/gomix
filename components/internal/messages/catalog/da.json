@@ -158,6 +158,8 @@
   "NotProvided": "Ikke angivet",
   "MarkAsRead": "Markér som læst",
   "DragInstructions": "Tryk på mellemrum eller Enter for at samle et kort op, piletasterne for at flytte det, mellemrum eller Enter igen for at slippe det og Escape for at annullere.",
+  "PauseLiveUpdates": "Sæt liveopdateringer på pause",
+  "NoEvents": "Ingen begivenheder",
   "Conversation": "Samtale",
   "Message": "Besked",
   "SendMessage": "Send besked",

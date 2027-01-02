@@ -150,6 +150,8 @@
   "NotProvided": "입력하지 않음",
   "MarkAsRead": "읽음으로 표시",
   "DragInstructions": "Space 또는 Enter 키를 눌러 카드를 들어 올리고, 화살표 키로 이동한 다음, Space 또는 Enter 키를 다시 눌러 놓으세요. 취소하려면 Escape 키를 누르세요.",
+  "PauseLiveUpdates": "실시간 업데이트 일시 중지",
+  "NoEvents": "일정 없음",
   "Conversation": "대화",
   "Message": "메시지",
   "SendMessage": "메시지 보내기",

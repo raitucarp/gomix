@@ -158,6 +158,8 @@
   "NotProvided": "Hindi ibinigay",
   "MarkAsRead": "Markahan bilang nabasa na",
   "DragInstructions": "Pindutin ang Space o Enter para hawakan ang isang card, ang mga arrow key para ilipat ito, ang Space o Enter ulit para ibaba ito, at ang Escape para kanselahin.",
+  "PauseLiveUpdates": "I-pause ang mga live na update",
+  "NoEvents": "Walang event",
   "Conversation": "Usapan",
   "Message": "Mensahe",
   "SendMessage": "Ipadala ang mensahe",

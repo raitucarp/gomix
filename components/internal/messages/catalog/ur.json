@@ -158,6 +158,8 @@
   "NotProvided": "فراہم نہیں کیا گیا",
   "MarkAsRead": "پڑھا ہوا نشان زد کریں",
   "DragInstructions": "کارڈ اٹھانے کے لیے Space یا Enter، اسے منتقل کرنے کے لیے تیر والی کلیدیں، چھوڑنے کے لیے دوبارہ Space یا Enter، اور منسوخ کرنے کے لیے Escape دبائیں۔",
+  "PauseLiveUpdates": "لائیو اپ ڈیٹس روکیں",
+  "NoEvents": "کوئی ایونٹ نہیں",
   "Conversation": "گفتگو",
   "Message": "پیغام",
   "SendMessage": "پیغام بھیجیں",

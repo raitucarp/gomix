@@ -150,6 +150,8 @@
   "NotProvided": "未填写",
   "MarkAsRead": "标记为已读",
   "DragInstructions": "按空格键或 Enter 拿起卡片，使用方向键移动，再次按空格键或 Enter 放下，按 Esc 取消。",
+  "PauseLiveUpdates": "暂停实时更新",
+  "NoEvents": "没有日程",
   "Conversation": "对话",
   "Message": "消息",
   "SendMessage": "发送消息",

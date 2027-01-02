@@ -158,6 +158,8 @@
   "NotProvided": "Haijatolewa",
   "MarkAsRead": "Weka kuwa imesomwa",
   "DragInstructions": "Bonyeza Space au Enter kushika kadi, vitufe vya mishale kuihamisha, Space au Enter tena kuiachia, na Escape kughairi.",
+  "PauseLiveUpdates": "Sitisha masasisho ya moja kwa moja",
+  "NoEvents": "Hakuna matukio",
   "Conversation": "Mazungumzo",
   "Message": "Ujumbe",
   "SendMessage": "Tuma ujumbe",

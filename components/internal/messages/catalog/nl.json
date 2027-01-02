@@ -158,6 +158,8 @@
   "NotProvided": "Niet ingevuld",
   "MarkAsRead": "Als gelezen markeren",
   "DragInstructions": "Druk op spatie of Enter om een kaart op te pakken, op de pijltoetsen om hem te verplaatsen, nogmaals op spatie of Enter om hem neer te zetten en op Escape om te annuleren.",
+  "PauseLiveUpdates": "Live-updates pauzeren",
+  "NoEvents": "Geen afspraken",
   "Conversation": "Gesprek",
   "Message": "Bericht",
   "SendMessage": "Bericht versturen",

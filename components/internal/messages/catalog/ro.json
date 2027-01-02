@@ -166,6 +166,8 @@
   "NotProvided": "Necompletat",
   "MarkAsRead": "Marchează ca citită",
   "DragInstructions": "Apasă Spațiu sau Enter pentru a ridica un card, tastele săgeți pentru a-l muta, din nou Spațiu sau Enter pentru a-l plasa și Escape pentru a anula.",
+  "PauseLiveUpdates": "Întrerupe actualizările în timp real",
+  "NoEvents": "Niciun eveniment",
   "Conversation": "Conversație",
   "Message": "Mesaj",
   "SendMessage": "Trimite mesajul",

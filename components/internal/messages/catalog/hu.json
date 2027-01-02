@@ -158,6 +158,8 @@
   "NotProvided": "Nincs megadva",
   "MarkAsRead": "Megjelölés olvasottként",
   "DragInstructions": "Egy kártya felvételéhez nyomja meg a Szóköz vagy az Enter billentyűt, mozgatásához a nyílbillentyűket, letételéhez ismét a Szóköz vagy az Enter billentyűt, megszakításához pedig az Escape billentyűt.",
+  "PauseLiveUpdates": "Élő frissítések szüneteltetése",
+  "NoEvents": "Nincsenek események",
   "Conversation": "Beszélgetés",
   "Message": "Üzenet",
   "SendMessage": "Üzenet küldése",

@@ -1033,6 +1033,16 @@ func (templateSet) No() i18n.Template {
 	return messageCatalog.Template("No")
 }
 
+// NoEvents says “No events”.
+func (messageSet) NoEvents() i18n.Phrase {
+	return messageCatalog.Phrase("NoEvents")
+}
+
+// NoEvents is the template of “No events”, for a browser to finish.
+func (templateSet) NoEvents() i18n.Template {
+	return messageCatalog.Template("NoEvents")
+}
+
 // NoNotifications says “No notifications”.
 func (messageSet) NoNotifications() i18n.Phrase {
 	return messageCatalog.Phrase("NoNotifications")
@@ -1141,6 +1151,16 @@ func (messageSet) PasswordStrength() i18n.Phrase {
 // PasswordStrength is the template of “Password strength”, for a browser to finish.
 func (templateSet) PasswordStrength() i18n.Template {
 	return messageCatalog.Template("PasswordStrength")
+}
+
+// PauseLiveUpdates says “Pause live updates”.
+func (messageSet) PauseLiveUpdates() i18n.Phrase {
+	return messageCatalog.Phrase("PauseLiveUpdates")
+}
+
+// PauseLiveUpdates is the template of “Pause live updates”, for a browser to finish.
+func (templateSet) PauseLiveUpdates() i18n.Template {
+	return messageCatalog.Template("PauseLiveUpdates")
 }
 
 // PickColourFromScreen says “Pick a colour from the screen”.

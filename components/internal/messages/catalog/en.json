@@ -158,6 +158,8 @@
   "NotProvided": "Not provided",
   "MarkAsRead": "Mark as read",
   "DragInstructions": "Press Space or Enter to pick up a card, the arrow keys to move it, Space or Enter again to drop it, and Escape to cancel.",
+  "PauseLiveUpdates": "Pause live updates",
+  "NoEvents": "No events",
   "Conversation": "Conversation",
   "Message": "Message",
   "SendMessage": "Send message",

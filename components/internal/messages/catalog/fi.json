@@ -158,6 +158,8 @@
   "NotProvided": "Ei annettu",
   "MarkAsRead": "Merkitse luetuksi",
   "DragInstructions": "Nosta kortti painamalla välilyöntiä tai Enteriä, siirrä sitä nuolinäppäimillä, pudota se painamalla uudelleen välilyöntiä tai Enteriä ja peruuta painamalla Esc.",
+  "PauseLiveUpdates": "Keskeytä reaaliaikaiset päivitykset",
+  "NoEvents": "Ei tapahtumia",
   "Conversation": "Keskustelu",
   "Message": "Viesti",
   "SendMessage": "Lähetä viesti",

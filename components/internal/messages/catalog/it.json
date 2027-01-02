@@ -158,6 +158,8 @@
   "NotProvided": "Non indicato",
   "MarkAsRead": "Segna come letta",
   "DragInstructions": "Premi Spazio o Invio per selezionare una scheda, i tasti freccia per spostarla, di nuovo Spazio o Invio per rilasciarla ed Esc per annullare.",
+  "PauseLiveUpdates": "Sospendi gli aggiornamenti in tempo reale",
+  "NoEvents": "Nessun evento",
   "Conversation": "Conversazione",
   "Message": "Messaggio",
   "SendMessage": "Invia messaggio",

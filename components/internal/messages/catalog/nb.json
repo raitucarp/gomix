@@ -158,6 +158,8 @@
   "NotProvided": "Ikke oppgitt",
   "MarkAsRead": "Merk som lest",
   "DragInstructions": "Trykk på mellomrom eller Enter for å plukke opp et kort, piltastene for å flytte det, mellomrom eller Enter igjen for å slippe det og Escape for å avbryte.",
+  "PauseLiveUpdates": "Sett direkteoppdateringer på pause",
+  "NoEvents": "Ingen hendelser",
   "Conversation": "Samtale",
   "Message": "Melding",
   "SendMessage": "Send melding",

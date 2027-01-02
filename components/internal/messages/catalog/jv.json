@@ -150,6 +150,8 @@
   "NotProvided": "Ora diisi",
   "MarkAsRead": "Tandhani wis diwaca",
   "DragInstructions": "Pencet Spasi utawa Enter kanggo njupuk kertu, tombol panah kanggo mindhahaké, Spasi utawa Enter manèh kanggo nyelehaké, lan Escape kanggo mbatalaké.",
+  "PauseLiveUpdates": "Mandhegaké sedhela pembaruan langsung",
+  "NoEvents": "Ora ana acara",
   "Conversation": "Obrolan",
   "Message": "Pesen",
   "SendMessage": "Kirim pesen",

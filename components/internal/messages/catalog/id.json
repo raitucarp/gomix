@@ -150,6 +150,8 @@
   "NotProvided": "Tidak diisi",
   "MarkAsRead": "Tandai sudah dibaca",
   "DragInstructions": "Tekan Spasi atau Enter untuk mengangkat kartu, tombol panah untuk memindahkannya, Spasi atau Enter lagi untuk meletakkannya, dan Escape untuk membatalkan.",
+  "PauseLiveUpdates": "Jeda pembaruan langsung",
+  "NoEvents": "Tidak ada acara",
   "Conversation": "Percakapan",
   "Message": "Pesan",
   "SendMessage": "Kirim pesan",

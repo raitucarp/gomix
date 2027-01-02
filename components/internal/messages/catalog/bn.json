@@ -158,6 +158,8 @@
   "NotProvided": "দেওয়া হয়নি",
   "MarkAsRead": "পঠিত হিসেবে চিহ্নিত করুন",
   "DragInstructions": "একটি কার্ড তুলতে Space বা Enter, সরাতে তীর কী, নামাতে আবার Space বা Enter এবং বাতিল করতে Escape চাপুন।",
+  "PauseLiveUpdates": "লাইভ আপডেট সাময়িকভাবে থামান",
+  "NoEvents": "কোনো ইভেন্ট নেই",
   "Conversation": "কথোপকথন",
   "Message": "বার্তা",
   "SendMessage": "বার্তা পাঠান",

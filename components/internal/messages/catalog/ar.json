@@ -190,6 +190,8 @@
   "NotProvided": "غير مُقدَّم",
   "MarkAsRead": "تعليم كمقروء",
   "DragInstructions": "اضغط مفتاح المسافة أو Enter لالتقاط بطاقة، ومفاتيح الأسهم لنقلها، ومفتاح المسافة أو Enter مرة أخرى لإفلاتها، وEscape للإلغاء.",
+  "PauseLiveUpdates": "إيقاف التحديثات المباشرة مؤقتًا",
+  "NoEvents": "لا توجد أحداث",
   "Conversation": "المحادثة",
   "Message": "الرسالة",
   "SendMessage": "إرسال الرسالة",

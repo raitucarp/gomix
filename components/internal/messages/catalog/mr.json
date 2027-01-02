@@ -158,6 +158,8 @@
   "NotProvided": "दिलेले नाही",
   "MarkAsRead": "वाचले म्हणून चिन्हांकित करा",
   "DragInstructions": "कार्ड उचलण्यासाठी Space किंवा Enter, ते हलवण्यासाठी बाण की, ठेवण्यासाठी पुन्हा Space किंवा Enter आणि रद्द करण्यासाठी Escape दाबा.",
+  "PauseLiveUpdates": "थेट अपडेट्स थांबवा",
+  "NoEvents": "कोणतेही कार्यक्रम नाहीत",
   "Conversation": "संभाषण",
   "Message": "संदेश",
   "SendMessage": "संदेश पाठवा",

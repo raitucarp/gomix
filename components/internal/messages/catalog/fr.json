@@ -158,6 +158,8 @@
   "NotProvided": "Non renseigné",
   "MarkAsRead": "Marquer comme lue",
   "DragInstructions": "Appuyez sur Espace ou Entrée pour saisir une carte, sur les flèches pour la déplacer, de nouveau sur Espace ou Entrée pour la déposer et sur Échap pour annuler.",
+  "PauseLiveUpdates": "Suspendre les mises à jour en direct",
+  "NoEvents": "Aucun événement",
   "Conversation": "Conversation",
   "Message": "Message",
   "SendMessage": "Envoyer le message",

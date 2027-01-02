@@ -158,6 +158,8 @@
   "NotProvided": "नहीं दिया गया",
   "MarkAsRead": "पढ़ा हुआ चिह्नित करें",
   "DragInstructions": "कार्ड उठाने के लिए Space या Enter, उसे ले जाने के लिए तीर कुंजियाँ, छोड़ने के लिए फिर से Space या Enter और रद्द करने के लिए Escape दबाएँ।",
+  "PauseLiveUpdates": "लाइव अपडेट रोकें",
+  "NoEvents": "कोई इवेंट नहीं",
   "Conversation": "बातचीत",
   "Message": "संदेश",
   "SendMessage": "संदेश भेजें",

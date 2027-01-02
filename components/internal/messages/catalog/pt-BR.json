@@ -158,6 +158,8 @@
   "NotProvided": "Não informado",
   "MarkAsRead": "Marcar como lida",
   "DragInstructions": "Pressione Espaço ou Enter para selecionar um cartão, as setas para movê-lo, Espaço ou Enter novamente para soltá-lo e Esc para cancelar.",
+  "PauseLiveUpdates": "Pausar as atualizações ao vivo",
+  "NoEvents": "Nenhum evento",
   "Conversation": "Conversa",
   "Message": "Mensagem",
   "SendMessage": "Enviar mensagem",

@@ -150,6 +150,8 @@
   "NotProvided": "未入力",
   "MarkAsRead": "既読にする",
   "DragInstructions": "SpaceキーまたはEnterキーでカードを持ち上げ、矢印キーで移動し、もう一度SpaceキーまたはEnterキーでドロップします。Escapeキーでキャンセルします。",
+  "PauseLiveUpdates": "ライブ更新を一時停止",
+  "NoEvents": "予定はありません",
   "Conversation": "会話",
   "Message": "メッセージ",
   "SendMessage": "メッセージを送信",

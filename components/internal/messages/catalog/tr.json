@@ -158,6 +158,8 @@
   "NotProvided": "Belirtilmedi",
   "MarkAsRead": "Okundu olarak işaretle",
   "DragInstructions": "Bir kartı tutmak için Boşluk veya Enter tuşuna, taşımak için ok tuşlarına, bırakmak için yeniden Boşluk veya Enter tuşuna, iptal etmek için Escape tuşuna basın.",
+  "PauseLiveUpdates": "Canlı güncellemeleri duraklat",
+  "NoEvents": "Etkinlik yok",
   "Conversation": "Sohbet",
   "Message": "Mesaj",
   "SendMessage": "Mesaj gönder",

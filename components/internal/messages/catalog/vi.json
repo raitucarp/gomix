@@ -150,6 +150,8 @@
   "NotProvided": "Chưa cung cấp",
   "MarkAsRead": "Đánh dấu là đã đọc",
   "DragInstructions": "Nhấn phím cách hoặc Enter để nhấc thẻ, phím mũi tên để di chuyển, nhấn lại phím cách hoặc Enter để thả và Escape để hủy.",
+  "PauseLiveUpdates": "Tạm dừng cập nhật trực tiếp",
+  "NoEvents": "Không có sự kiện",
   "Conversation": "Cuộc trò chuyện",
   "Message": "Tin nhắn",
   "SendMessage": "Gửi tin nhắn",
