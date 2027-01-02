@@ -43,7 +43,7 @@ func stylesheet(chosen settings, used map[chroma.TokenType]bool) string {
 // per token type, each selector placed in scope.
 func colours(style *chroma.Style, types []chroma.TokenType, scope theme.DarkModeScope) string {
 	background := style.Get(chroma.Background)
-	text := style.Get(chroma.Text)
+	ink := inkOf(style)
 	marked := style.Get(chroma.LineHighlight)
 	numbers := style.Get(chroma.LineNumbers)
 
@@ -51,9 +51,9 @@ func colours(style *chroma.Style, types []chroma.TokenType, scope theme.DarkMode
 	css.WriteString(scope("." + containerClass))
 	css.WriteString("{")
 	variable(&css, "surface", background.Background, "transparent")
-	variable(&css, "ink", text.Colour, "inherit")
+	variable(&css, "ink", ink, "inherit")
 	variable(&css, "marked", marked.Background, "rgb(127 127 127 / 0.15)")
-	variable(&css, "marker", firstSet(text.Colour, numbers.Colour), "currentColor")
+	variable(&css, "marker", firstSet(ink, numbers.Colour), "currentColor")
 	variable(&css, "line-number", numbers.Colour, "inherit")
 	css.WriteString("}")
 
@@ -61,7 +61,7 @@ func colours(style *chroma.Style, types []chroma.TokenType, scope theme.DarkMode
 		entry := style.Get(tokenType)
 		css.WriteString(scope("." + containerClass + " ." + tokenClass(tokenType)))
 		css.WriteString("{color:")
-		if entry.Colour.IsSet() && entry.Colour != text.Colour {
+		if entry.Colour.IsSet() && entry.Colour != ink {
 			css.WriteString(entry.Colour.String())
 		} else {
 			css.WriteString("inherit")
