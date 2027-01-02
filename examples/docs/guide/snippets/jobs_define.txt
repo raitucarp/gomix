@@ -1,0 +1,11 @@
+type Welcome struct {
+	Address string
+	Name    string
+}
+
+var sendWelcome = NewJob("send welcome", func(ctx context.Context, mail Welcome) error {
+	if unsubscribed(mail.Address) {
+		return StopRetrying(errUnsubscribed)
+	}
+	return mailer.Send(ctx, mail.Address, welcomeText(mail.Name))
+}).Retries(5).Backoff(10 * time.Second).Timeout(time.Minute)

@@ -1,0 +1,7 @@
+App(
+	Compression(
+		CompressionEncodings(EncodingBrotli, EncodingGzip),
+		CompressionMinimum(2048),
+	),
+	Web(...),
+)

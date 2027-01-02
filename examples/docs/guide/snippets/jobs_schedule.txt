@@ -1,0 +1,10 @@
+App(
+	Scheduled("sweep uploads", ScheduleEvery(10*time.Minute), sweepUploads),
+	Scheduled("clean sessions", Daily().At(3, 30), cleanSessions),
+	Scheduled("send digest", Weekly(time.Monday).At(8, 0).In(jakarta), func(ctx context.Context) error {
+		return sendDigest.Enqueue(ctx, Digest{Week: thisWeek()})
+	}),
+	Scheduled("close the month", Monthly(1).At(0, 5), closeMonth),
+	Scheduled("half-hourly report", Hourly().AtMinutes(0, 30).InMonths(time.December), report),
+	Web(...),
+)

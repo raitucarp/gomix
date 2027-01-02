@@ -1,0 +1,7 @@
+Web(
+	PageAt("/sign-in", signInPage, PageMiddleware(RateLimit(PerMinute(10).Burst(3)))),
+)
+RestAPI(
+	Post(searchRoute, search, OperationRateLimit(PerSecond(5), RateLimitKeyedBy(SignedInUserKey()))),
+)
+ServerMiddleware(RateLimit(PerMinute(600), RateLimitKeyedBy(ForwardedClientAddress(1))))

@@ -1,0 +1,7 @@
+var basketKey = NewSessionKey[[]ProductID]("basket")
+
+func addToBasket(page *Page) IsComponent {
+	basket, _ := basketKey.Get(page)
+	basketKey.Put(page, append(basket, productOf(page)))
+	...
+}

@@ -570,9 +570,11 @@ var (
 	LuSearch                          = lu.LuSearch
 	LuSeparatorHorizontal             = lu.LuSeparatorHorizontal
 	LuServer                          = lu.LuServer
+	LuServerCog                       = lu.LuServerCog
 	LuSettings                        = lu.LuSettings
 	LuShapes                          = lu.LuShapes
 	LuSheet                           = lu.LuSheet
+	LuShieldCheck                     = lu.LuShieldCheck
 	LuShrink                          = lu.LuShrink
 	LuSigma                           = lu.LuSigma
 	LuSignpost                        = lu.LuSignpost

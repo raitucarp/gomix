@@ -1,0 +1,18 @@
+var photos = NewUploadPolicy().
+	MaximumFiles(20).
+	MaximumFileSize(8 << 20).
+	Accept(MediaTypeJPEG, MediaTypePNG, MediaTypeWebP)
+
+func uploadPage(page *Page) IsComponent {
+	if page.Request().Method == http.MethodPost {
+		received, err := ReceiveUploads(page, photos)
+		if err != nil {
+			return uploadForm(err)
+		}
+		for _, photo := range received.FilesOf("photos") {
+			photo.MoveTo(filepath.Join(albumFolder, newPhotoName()))
+		}
+		...
+	}
+	return uploadForm(nil)
+}

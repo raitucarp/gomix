@@ -1,0 +1,9 @@
+App(
+	RequestLog(slog.New(slog.NewJSONHandler(os.Stdout, nil)), RequestLogSkips("/health", "/ready")),
+	Web(...),
+)
+
+func checkoutPage(page *Page) IsComponent {
+	LoggerOf(page).Info("checkout", slog.Int("items", len(basket)))
+	...
+}

@@ -74,13 +74,16 @@ require (
 
 require (
 	github.com/alecthomas/chroma/v3 v3.1.1 // indirect
+	github.com/andybalholm/brotli v1.3.0 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
 	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
+	github.com/klauspost/compress v1.21.0 // indirect
 	github.com/tdewolff/minify/v2 v2.25.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
 	github.com/yuin/goldmark-emoji/v2 v2.0.3 // indirect
 	github.com/yuin/goldmark/v2 v2.2.1 // indirect
+	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 )

@@ -1,0 +1,7 @@
+func main() {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	if err := RunApp(ctx, Port(8080), Web(...)); err != nil {
+		log.Fatal(err)
+	}
+}

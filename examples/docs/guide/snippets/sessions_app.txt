@@ -1,0 +1,9 @@
+App(
+	Sessions(
+		SessionSecrets([]byte(os.Getenv("SESSION_SECRET"))),
+		SessionEncrypted(),
+		SessionLifetime(30 * 24 * time.Hour),
+	),
+	CSRFProtection(),
+	Web(...),
+)

@@ -1,0 +1,9 @@
+App(
+	Jobs(sendWelcome, resizePhoto),
+	JobWorkers(8),
+	Web(...),
+)
+
+// In a handler, or in another job.
+err := sendWelcome.Enqueue(page.Request().Context(), Welcome{Address: address, Name: name})
+err = remindLater.EnqueueAfter(ctx, 24*time.Hour, Reminder{Account: id})

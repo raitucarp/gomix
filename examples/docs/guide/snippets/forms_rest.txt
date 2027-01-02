@@ -1,0 +1,11 @@
+HTTP/1.1 422 Unprocessable Content
+Content-Type: application/problem+json
+
+{
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "Some fields do not hold what they should.",
+  "errors": [
+    {"field": "email", "detail": "Masukkan alamat email yang valid."}
+  ]
+}

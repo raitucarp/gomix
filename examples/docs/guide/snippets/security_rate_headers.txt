@@ -1,0 +1,5 @@
+HTTP/1.1 429 Too Many Requests
+Retry-After: 4
+RateLimit-Policy: "default";q=10;w=60
+RateLimit: "default";r=0;t=4
+Content-Type: application/problem+json

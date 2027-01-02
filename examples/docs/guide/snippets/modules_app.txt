@@ -1,0 +1,4 @@
+App(
+	Modules(comments.Module{Store: store}, reactions.Module{}),
+	Web(...),
+)

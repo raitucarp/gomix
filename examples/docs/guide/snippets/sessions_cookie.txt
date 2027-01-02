@@ -1,0 +1,10 @@
+Cookie("theme").
+	Value("dark").
+	MaximumAge(365 * 24 * time.Hour).
+	SameSiteLax().
+	Secure().
+	HttpOnly().
+	Write(writer)
+
+// A REST answer takes one too.
+return JSON(settings).SetCookie(Cookie("theme").Value("dark").HttpOnly()), nil

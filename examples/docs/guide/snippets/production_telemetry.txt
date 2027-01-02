@@ -1,0 +1,10 @@
+type Telemetry interface {
+	StartRequest(request *http.Request) (context.Context, TelemetrySpan)
+	StartSpan(ctx context.Context, name string, attributes ...slog.Attr) (context.Context, TelemetrySpan)
+	Record(ctx context.Context, measurement Measurement)
+}
+
+App(WithTelemetry(openTelemetryAdapter), Web(...))
+
+ctx, span := StartSpan(page.Request().Context(), "load basket")
+defer span.End()

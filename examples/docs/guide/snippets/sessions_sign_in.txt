@@ -1,0 +1,15 @@
+// Sign up: keep the hash, never the password.
+account.Password = HashPassword(form.Password)
+
+// Sign in.
+if !account.Password.Matches(form.Password) {
+	return signInForm(Flash(page).Error("The email or the password is wrong."))
+}
+if account.Password.NeedsRehash(DefaultPasswordCost) {
+	account.Password = HashPassword(form.Password)
+}
+SignIn(page, UserID(account.ID))
+return SeeOther(NextAddress(page, "/"))
+
+// Sign out.
+SignOut(page)
