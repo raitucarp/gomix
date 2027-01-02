@@ -13,34 +13,14 @@ func (component *TriggerSpecification) FromPrevious() *TriggerSpecification {
 	return component.From(Previous)
 }
 
-// QueueFirst is Queue(QueueFirst).
-func (component *TriggerSpecification) QueueFirst() *TriggerSpecification {
-	return component.Queue(QueueFirst)
-}
+// DisableThis is Disable(This).
+func (component *htmx) DisableThis() *htmx { return component.Disable(This) }
 
-// QueueLast is Queue(QueueLast).
-func (component *TriggerSpecification) QueueLast() *TriggerSpecification {
-	return component.Queue(QueueLast)
-}
+// DisableNext is Disable(Next).
+func (component *htmx) DisableNext() *htmx { return component.Disable(Next) }
 
-// QueueAll is Queue(QueueAll).
-func (component *TriggerSpecification) QueueAll() *TriggerSpecification {
-	return component.Queue(QueueAll)
-}
-
-// QueueNone is Queue(QueueNone).
-func (component *TriggerSpecification) QueueNone() *TriggerSpecification {
-	return component.Queue(QueueNone)
-}
-
-// DisabledElementThis is DisabledElement(This).
-func (component *htmx) DisabledElementThis() *htmx { return component.DisabledElement(This) }
-
-// DisabledElementNext is DisabledElement(Next).
-func (component *htmx) DisabledElementNext() *htmx { return component.DisabledElement(Next) }
-
-// DisabledElementPrevious is DisabledElement(Previous).
-func (component *htmx) DisabledElementPrevious() *htmx { return component.DisabledElement(Previous) }
+// DisablePrevious is Disable(Previous).
+func (component *htmx) DisablePrevious() *htmx { return component.Disable(Previous) }
 
 // IncludeThis is Include(This).
 func (component *htmx) IncludeThis() *htmx { return component.Include(This) }

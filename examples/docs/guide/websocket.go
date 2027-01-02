@@ -36,9 +36,9 @@ func webSockets() IsComponent {
 		Paragraph("Topics live in the app's memory, so they reach the sockets of one server, until ShareTopics shares them."),
 
 		Subheading("HTML for htmx"),
-		Paragraph("A socket whose messages are components sends each as its markup, and htmx's ws extension swaps every element of it into the element of the page with its id, as an out-of-band swap. ConnectSocket opens the socket from an element of the page, and SendToSocket sends a form over it. HtmxExtensionAddon loads the extension after htmx."),
+		Paragraph("A socket whose messages are components sends each as its markup, and htmx's hx-ws extension swaps it into the element that opened the socket, or its target, with its swap. ConnectSocket opens the socket from an element of the page, and SendToSocket sends a form over it. HtmxExtensionAddon loads the extension after htmx."),
 		CodeListing(webSocketHtmxPageSnippet),
-		Paragraph("The handler reads the form into a struct that embeds HtmxSocketRequest, and sends components. An element replaces the one with its id, unless SwapOutOfBand or SwapOutOfBandInto says otherwise: here each message goes to the end of the list, on every page open in the room."),
+		Paragraph("The handler reads the form into a struct that embeds HtmxSocketRequest, and sends components. An element marked SwapOutOfBand replaces the one with its id instead, and one marked SwapOutOfBandInto goes where its selector says: here each message goes to the end of the list, on every page open in the room."),
 		CodeListing(webSocketHtmxHandlerSnippet),
 		Bullets(
 			"A component brings its styles, as a fragment does. The first time a socket sends a stylesheet, it goes ahead of the markup, into the page's head, so the same message sent again brings no more.",

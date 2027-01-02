@@ -88,7 +88,6 @@ const (
 	HtmxKeyUp                        = htmx.KeyUp
 	HtmxMouseEnter                   = htmx.MouseEnter
 	HtmxSearch                       = htmx.Search
-	HtmxVersion                      = htmx.Version
 	HyperScriptAttributeAriaExpanded = hyperscript.AttributeAriaExpanded
 	HyperScriptAttributeAriaPressed  = hyperscript.AttributeAriaPressed
 	HyperScriptAttributeAriaSelected = hyperscript.AttributeAriaSelected

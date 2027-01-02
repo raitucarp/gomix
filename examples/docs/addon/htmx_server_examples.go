@@ -18,7 +18,7 @@ func subscribeForm() IsComponent {
 		Post("/subscribe").
 		SwapOuterHTML().
 		Indicator("#saving").
-		DisabledElement(HtmxFind("button"))
+		Disable(HtmxFind("button"))
 }
 
 // contactRow deletes its contact after asking, and removes itself.
@@ -30,6 +30,19 @@ func contactRow() IsComponent {
 		SwapOuterHTML().
 		SwapDelay(300 * time.Millisecond)
 	return Tr(Td(Text("Ada Lovelace")), Td(remove))
+}
+
+// contactList gives each of its Delete buttons one target, the button's
+// list item, and one swap, which the buttons inherit, and asks before
+// each request.
+func contactList() IsComponent {
+	remove := func(address string) *HtmlElement {
+		return Htmx(HtmlButton(Text("Delete"))).Delete(address).Element()
+	}
+	return Htmx(Ul(
+		Li(Text("Ada Lovelace "), remove("/contacts/1")),
+		Li(Text("Grace Hopper "), remove("/contacts/2")),
+	)).Inherited().Target(HtmxClosest("li")).SwapOuterHTML().Confirm("Delete this contact?")
 }
 
 // activeSearch searches as the user types, sending the last search only
@@ -66,14 +79,13 @@ func nextPage() IsComponent {
 		SwapAfterEnd()
 }
 
-// voteButton sends a fixed value and a header with its request, and only
-// the choice parameter.
+// voteButton sends fixed values and a header with its request, and gives
+// up after five seconds.
 func voteButton() IsComponent {
 	return Htmx(HtmlButton(Text("Yes"))).
 		Post("/vote").
 		Vals(map[string]any{"choice": "yes", "ballot": 7}).
 		Headers(map[string]string{"X-Source": "documentation"}).
-		ParamsOnly("choice").
 		RequestTimeout(5 * time.Second)
 }
 
@@ -91,13 +103,13 @@ func uploadForm() IsComponent {
 		Validate()
 }
 
-// boostedNavigation turns its links into htmx requests that swap the
-// body and push the address into the history.
+// boostedNavigation turns the links inside into htmx requests that swap
+// the body and push the address into the history.
 func boostedNavigation() IsComponent {
 	return Htmx(Nav(
 		A(Text("Home")).Href("/"),
 		A(Text("Contacts")).Href("/contacts"),
-	)).Boost()
+	)).Inherited().Boost()
 }
 
 // tabLink swaps the tab's panel in and pushes its address, so the back

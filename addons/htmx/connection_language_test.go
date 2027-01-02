@@ -26,8 +26,8 @@ func TestAPageInAnotherLanguageConnectsInItsLanguage(t *testing.T) {
 		})),
 	))
 	cases := map[string][]string{
-		"/":    {"ws-connect=/ws/rooms/1", "sse-connect=/events/prices"},
-		"/id/": {"ws-connect=/id/ws/rooms/1", "sse-connect=/id/events/prices"},
+		"/":    {"hx-ws:connect=/ws/rooms/1", "hx-sse:connect=/events/prices"},
+		"/id/": {"hx-ws:connect=/id/ws/rooms/1", "hx-sse:connect=/id/events/prices"},
 	}
 	for path, wants := range cases {
 		recorder := httptest.NewRecorder()

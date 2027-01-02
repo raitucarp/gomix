@@ -51,7 +51,7 @@ func TestUnreadCountIsSeenAndSaid(t *testing.T) {
 func TestStreamPutsNewNotificationsOnTop(t *testing.T) {
 	html := inbox().Stream("/notifications/stream").MarkAllReadAt("/notifications/read").Element().RenderIn(i18n.English)
 	assertHas(t, html,
-		`sse-connect="/notifications/stream"`, `hx-ext="sse"`, `sse-swap="notification"`, `hx-swap="afterbegin"`,
+		`hx-sse:connect="/notifications/stream"`, `data-sse-swap="notification"`, `hx-swap="afterbegin"`,
 		`action="/notifications/read"`, "Mark all as read",
 	)
 }

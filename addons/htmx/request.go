@@ -12,5 +12,7 @@ func (builder *htmx) Put(address string) *htmx { return builder.attribute(putAtt
 // Patch sends a PATCH request to address: hx-patch.
 func (builder *htmx) Patch(address string) *htmx { return builder.attribute(patchAttribute, address) }
 
-// Delete sends a DELETE request to address: hx-delete.
+// Delete sends a DELETE request to address: hx-delete. Like Get, it sends
+// the element's own value in the address, and the fields of a form only
+// when Include names it.
 func (builder *htmx) Delete(address string) *htmx { return builder.attribute(deleteAttribute, address) }

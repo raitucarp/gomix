@@ -55,7 +55,6 @@ const (
 	PageScope                 = gomix.PageScope
 	AlpineKeyEnter            = alpinejs.KeyEnter
 	AlpineKeyEscape           = alpinejs.KeyEscape
-	HtmxVersion               = htmx.Version
 	GlyphSearch               = ui.GlyphSearch
 	KeySize                   = ui.KeySize
 	KeyVariant                = ui.KeyVariant
@@ -170,7 +169,6 @@ var (
 	HtmlLink                     = element.Link
 	Li                           = element.Li
 	P                            = element.P
-	Script                       = element.Script
 	Small                        = element.Small
 	Span                         = element.Span
 	Strong                       = element.Strong

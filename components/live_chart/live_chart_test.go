@@ -42,7 +42,7 @@ func TestPollAsksTheRouteForTheChart(t *testing.T) {
 
 func TestStreamSwapsTheChartEachEventSends(t *testing.T) {
 	html := Root(chart()).Stream("/sales/stream", salesChanged).Element().Render()
-	assertHas(t, html, `sse-connect="/sales/stream"`, `hx-ext="sse"`, `sse-swap="sales-changed"`, `hx-swap="innerHTML"`)
+	assertHas(t, html, `hx-sse:connect="/sales/stream"`, `data-sse-swap="sales-changed"`, `hx-swap="innerHTML"`)
 	if strings.Contains(html, "hx-get") {
 		t.Error("a streamed chart also polls")
 	}
