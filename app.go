@@ -43,6 +43,8 @@ type Application struct {
 	layers []serverLayer
 	// csrfExempt are the routes that skip CSRFProtection's check.
 	csrfExempt []LocationPath
+	// compression is what Compression is told, nil without it.
+	compression *compressionSettings
 
 	enableLogger bool
 }
@@ -319,6 +321,9 @@ func (app *Application) generateSSG() {
 	}
 
 	writeSharedAssets(app.static)
+	if app.compression != nil {
+		precompressStatic(app.static, *app.compression)
+	}
 
 	log.Println("Static site generation completed.")
 }
