@@ -11,6 +11,7 @@ import (
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/i18n"
 	"github.com/raitucarp/gomix/internal/generatedname"
 	"github.com/raitucarp/gomix/styles"
 )
@@ -87,8 +88,8 @@ func TestAPageNumbersItsNamesWhateverRenderedBefore(t *testing.T) {
 	if generatedname.Contains(first) {
 		t.Errorf("a placeholder is left in the page:\n%s", first)
 	}
-	for _, numbered := range []string{`[data-gomixmachine1=open]`, `data-gomixmachine1=open`, `id=gomixElement`, `class="gomixClass`} {
-		if !strings.Contains(first, numbered) {
+	for _, numbered := range []string{`\[data-gomixmachine[a-z]{6}1=open\]`, ` data-gomixmachine[a-z]{6}1=open`, `id=gomixElement[a-z]{6}[0-9]`, `class="gomixClass[a-z]{6}[0-9]`} {
+		if !regexp.MustCompile(numbered).MatchString(first) {
 			t.Errorf("the page has no %s:\n%s", numbered, first)
 		}
 	}
@@ -130,12 +131,35 @@ func TestAFragmentKeepsItsNamesApartFromThePage(t *testing.T) {
 	if generatedname.Contains(fragment) {
 		t.Errorf("a placeholder is left in the fragment:\n%s", fragment)
 	}
-	if pageOwn := regexp.MustCompile(`gomix(Class|Element|Machine|machine)[1-9]`); pageOwn.MatchString(fragment) {
+	if pageOwn := regexp.MustCompile(`gomix(Class|Element|Machine|machine)[a-z]`); pageOwn.MatchString(fragment) {
 		t.Errorf("the fragment takes a name of a page's own, %s:\n%s", pageOwn.FindString(fragment), fragment)
 	}
 	shared := generatedname.Lasting(sharedEvent)
 	if !strings.Contains(page, "on "+shared+" ") || !strings.Contains(fragment, "on "+shared+" ") {
 		t.Errorf("%s reads differently in the page and the fragment:\n%s\n\n%s", shared, page, fragment)
+	}
+}
+
+// Pages at other addresses share no name, while the copies of a page in
+// other languages share theirs, and the stylesheet of its main content.
+func TestOnlyCopiesOfAPageShareItsNames(t *testing.T) {
+	router := newApplication(Web(
+		SiteLanguages(i18n.English, i18n.Language("id")),
+		namedPage("/first", 2),
+		namedPage("/second", 2),
+	)).handler()
+	names := regexp.MustCompile(`gomixElement[a-z]+[0-9]+`)
+	first, second := renderedPage(t, router, "/first"), renderedPage(t, router, "/second")
+	if shared := names.FindString(first); strings.Contains(second, shared) {
+		t.Errorf("both pages name %s", shared)
+	}
+	english, indonesian := get(t, router, "/first").Body.String(), get(t, router, "/id/first").Body.String()
+	if names.FindString(english) != names.FindString(indonesian) {
+		t.Errorf("the copies name %s and %s", names.FindString(english), names.FindString(indonesian))
+	}
+	englishFiles, indonesianFiles := linkedAddresses(english), linkedAddresses(indonesian)
+	if englishFiles[len(englishFiles)-1] != indonesianFiles[len(indonesianFiles)-1] {
+		t.Errorf("the copies link the main content's stylesheets %v and %v", englishFiles, indonesianFiles)
 	}
 }
 

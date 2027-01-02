@@ -4,10 +4,11 @@
 //
 // A name is declared as a placeholder that nothing else writes, and the
 // page that renders it gives it its number: the first name on the page is
-// 1, the next 2, in the order they come in the page. Pages render at once,
-// on a server and in a static build, so a number from one counter for the
-// whole program would depend on the order pages happen to render in, and a
-// page would read differently from build to build.
+// 1, the next 2, in the order they come in the page, after letters of the
+// page's address. Pages render at once, on a server and in a static build,
+// so a number from one counter for the whole program would depend on the
+// order pages happen to render in, and a page would read differently from
+// build to build.
 package generatedname
 
 import (

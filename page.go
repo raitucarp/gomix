@@ -253,7 +253,7 @@ func (page *Page) Children(pages Pages) {
 func (page *Page) Render(lang element.LanguageCode) string {
 	// The page numbers the names its components declare from here, in the
 	// order they come in its stylesheets, scripts and markup.
-	names := generatedname.StartPage()
+	names := generatedname.StartPage(page.nameAddress())
 	theLayout := components.Component(utility.Slot())
 	for _, pageLayout := range page.layouts {
 		appliedLayout := pageLayout(page)

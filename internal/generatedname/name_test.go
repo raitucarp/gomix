@@ -12,15 +12,16 @@ func TestPageNumbersItsNamesInTheOrderTheyCome(t *testing.T) {
 	for range 3 {
 		New("Warmup")
 	}
-	numbering := StartPage()
+	numbering := StartPage("/tickets")
+	letters := addressLetters("/tickets")
 	class, event := New("Class"), New("Event")
 	stylesheet := numbering.Rewrite("." + class + "{color:red}")
 	markup := numbering.Rewrite(`<div class="` + class + `" _="on ` + event + ` add .` + class + `"></div>`)
-	if stylesheet != ".gomixClass1{color:red}" {
-		t.Errorf("stylesheet: %s", stylesheet)
+	if want := ".gomixClass" + letters + "1{color:red}"; stylesheet != want {
+		t.Errorf("stylesheet: %s, want %s", stylesheet, want)
 	}
-	if markup != `<div class="gomixClass1" _="on gomixEvent2 add .gomixClass1"></div>` {
-		t.Errorf("markup: %s", markup)
+	if want := `<div class="gomixClass` + letters + `1" _="on gomixEvent` + letters + `2 add .gomixClass` + letters + `1"></div>`; markup != want {
+		t.Errorf("markup: %s, want %s", markup, want)
 	}
 }
 
@@ -29,10 +30,10 @@ func TestPageNumbersItsNamesInTheOrderTheyCome(t *testing.T) {
 func TestNamesDeclaredBeforeThePageKeepTheirNumber(t *testing.T) {
 	shared := New("Event")
 	number := strings.TrimPrefix(Lasting(shared), "gomixEvent")
-	numbering := StartPage()
+	numbering := StartPage("/")
 	own := New("Event")
 	got := numbering.Rewrite(own + " " + shared)
-	if want := "gomixEvent1 gomixEvent" + number; got != want {
+	if want := "gomixEvent" + addressLetters("/") + "1 gomixEvent" + number; got != want {
 		t.Errorf("got %s, want %s", got, want)
 	}
 	if !strings.HasPrefix(number, "0") {
@@ -42,7 +43,7 @@ func TestNamesDeclaredBeforeThePageKeepTheirNumber(t *testing.T) {
 
 // A name put in lower case is numbered all the same.
 func TestLowerCaseNamesAreNumbered(t *testing.T) {
-	numbering := StartPage()
+	numbering := StartDocument()
 	name := New("Machine")
 	got := numbering.Rewrite("[data-" + strings.ToLower(name) + "] " + name)
 	if got != "[data-gomixmachine1] gomixMachine1" {
@@ -50,10 +51,25 @@ func TestLowerCaseNamesAreNumbered(t *testing.T) {
 	}
 }
 
+// Each page's own names start with letters of its address, the same for
+// the same address and seldom for two.
+func TestPagesOfOtherAddressesShareNoName(t *testing.T) {
+	numbered := func(address string) string {
+		numbering := StartPage(address)
+		return numbering.Rewrite(New("Element"))
+	}
+	if numbered("/tickets") != numbered("/tickets") {
+		t.Errorf("one address numbers a name as %s and %s", numbered("/tickets"), numbered("/tickets"))
+	}
+	if numbered("/tickets") == numbered("/timetable") {
+		t.Errorf("two addresses both number a name as %s", numbered("/tickets"))
+	}
+}
+
 // Text holding the marker without a number is left as it is.
 func TestTheMarkerAloneIsNoName(t *testing.T) {
 	for _, text := range []string{marker, marker + "12", marker + "-" + strings.Repeat("1", digits)} {
-		if got := StartPage().Rewrite(text); got != text {
+		if got := StartPage("/").Rewrite(text); got != text {
 			t.Errorf("%q became %q", text, got)
 		}
 	}
@@ -85,7 +101,7 @@ func TestHashableTextsAreAlikeButForTheirNames(t *testing.T) {
 		t.Errorf("both name %s", namesFirst)
 	}
 	want := "-" + strings.TrimPrefix(Lasting(first), "gomixClass")
-	if got := StartPage().Rewrite(namesFirst); got != want {
+	if got := StartPage("/").Rewrite(namesFirst); got != want {
 		t.Errorf("the names are numbered %s, not %s", got, want)
 	}
 	if hashed, names := Hashable("plain text"); hashed != "plain text" || names != "" {
@@ -104,7 +120,7 @@ func BenchmarkRewriteLargePage(b *testing.B) {
 	markup := page.String()
 	b.SetBytes(int64(len(markup)))
 	for b.Loop() {
-		numbering := &PageNumbering{since: since, numbers: map[int64]int64{}}
+		numbering := &PageNumbering{since: since, letters: addressLetters("/"), numbers: map[int64]int64{}}
 		numbering.Rewrite(markup)
 	}
 }
@@ -114,6 +130,6 @@ func BenchmarkRewriteLargePageWithoutNames(b *testing.B) {
 	markup := strings.Repeat(`<section class="css-1a2b3c4d"><p>Paragraph of a long page of documentation, with words enough to fill a line or two.</p></section>`, 4000)
 	b.SetBytes(int64(len(markup)))
 	for b.Loop() {
-		StartPage().Rewrite(markup)
+		StartPage("/").Rewrite(markup)
 	}
 }
