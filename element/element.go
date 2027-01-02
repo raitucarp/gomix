@@ -23,20 +23,20 @@ const (
 type KeyHint string
 
 const (
-	KeyHintDone     KeyHint = "Done"
-	KeyHintEnter    KeyHint = "Enter"
-	KeyHintGo       KeyHint = "Go"
-	KeyHintNext     KeyHint = "Next"
-	KeyHintPrevious KeyHint = "Previous"
-	KeyHintSearch   KeyHint = "Search"
-	KeyHintSend     KeyHint = "Send"
+	KeyHintDone     KeyHint = "done"
+	KeyHintEnter    KeyHint = "enter"
+	KeyHintGo       KeyHint = "go"
+	KeyHintNext     KeyHint = "next"
+	KeyHintPrevious KeyHint = "previous"
+	KeyHintSearch   KeyHint = "search"
+	KeyHintSend     KeyHint = "send"
 )
 
 type InputMode string
 
 const (
 	InputModeDecimal InputMode = "decimal"
-	InputModeEmail   InputMode = "text"
+	InputModeEmail   InputMode = "email"
 	InputModeNone    InputMode = "none"
 	InputModeNumeric InputMode = "numeric"
 	InputModeSearch  InputMode = "search"
@@ -55,19 +55,27 @@ const (
 type globalAttributes interface {
 	AccessKey(keys ...rune) *HtmlElement
 	Class(classnames ...string) *HtmlElement
-	ContentEditable(editable bool) *HtmlElement
+	ContentEditable() *HtmlElement
+	ContentEditablePlainTextOnly() *HtmlElement
+	NotContentEditable() *HtmlElement
+	InheritContentEditable() *HtmlElement
 	Data(name string, value string) *HtmlElement
 	Dir(dir Direction) *HtmlElement
 	Draggable() *HtmlElement
 	NotDraggable() *HtmlElement
 	EnterKeyHint(hint KeyHint) *HtmlElement
 	Hidden() *HtmlElement
+	HiddenUntilFound() *HtmlElement
 	Id(id string) *HtmlElement
 	Inert() *HtmlElement
 	InputMode(mode InputMode) *HtmlElement
 	Lang(langcode LanguageCode) *HtmlElement
 	Popover() *HtmlElement
-	Spellcheck(check bool) *HtmlElement
+	PopoverManual() *HtmlElement
+	PopoverHint() *HtmlElement
+	Spellcheck() *HtmlElement
+	NoSpellcheck() *HtmlElement
+	InheritSpellcheck() *HtmlElement
 	Style(styles map[string]any) *HtmlElement
 	TabIndex(number int) *HtmlElement
 	Title(text string) *HtmlElement
@@ -184,19 +192,6 @@ func (e *HtmlElement) Class(classnames ...string) *HtmlElement {
 	return e
 }
 
-func (e *HtmlElement) ContentEditable(editable bool) *HtmlElement {
-	if editable {
-		e.AddAttributeBool("contenteditable")
-	} else {
-		for i, attr := range e.node.Attr {
-			if attr.Key == "contenteditable" {
-				e.node.Attr = slices.Delete(e.node.Attr, i, i+1)
-			}
-		}
-	}
-	return e
-}
-
 func (e *HtmlElement) Data(name string, value string) *HtmlElement {
 	e.AddAttribute(strings.Join([]string{"data", name}, "-"), value)
 
@@ -209,10 +204,6 @@ func (e *HtmlElement) Dir(dir Direction) *HtmlElement {
 }
 func (e *HtmlElement) EnterKeyHint(hint KeyHint) *HtmlElement {
 	e.AddAttribute("enterkeyhint", string(hint))
-	return e
-}
-func (e *HtmlElement) Hidden() *HtmlElement {
-	e.AddAttributeBool("hidden")
 	return e
 }
 func (e *HtmlElement) Id(identifier ElementIdentifier) *HtmlElement {
@@ -233,14 +224,6 @@ func (e *HtmlElement) InputMode(mode InputMode) *HtmlElement {
 //gomix:noshortcuts
 func (e *HtmlElement) Lang(langcode LanguageCode) *HtmlElement {
 	e.AddAttribute("lang", string(langcode))
-	return e
-}
-func (e *HtmlElement) Popover() *HtmlElement {
-	e.AddAttributeBool("popover")
-	return e
-}
-func (e *HtmlElement) Spellcheck(check bool) *HtmlElement {
-	e.AddAttribute("spellcheck", strconv.FormatBool(check))
 	return e
 }
 
