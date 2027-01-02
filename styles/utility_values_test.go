@@ -57,6 +57,9 @@ func TestUtilityValues(t *testing.T) {
 
 		{"TabSize(2)", TabSize(2), []string{"tab-size:2"}},
 		{"TabSizeBy(Px(12))", TabSizeBy(value.Px(12)), []string{"tab-size:12px"}},
+
+		{"Zoom(125)", Zoom(125), []string{"zoom:125%"}},
+		{"ZoomBy(Number(1.1))", ZoomBy(value.Number(1.1)), []string{"zoom:1.1"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)

@@ -5189,4 +5189,7 @@ var utilities = map[string]ApplyProp{
 	"ZAuto()":                                          ZAuto(),
 	"ZBy(value.Number(2))":                             ZBy(value.Number(2)),
 	"ZBy(value.Px(3))":                                 ZBy(value.Px(3)),
+	"Zoom(4)":                                          Zoom(4),
+	"ZoomBy(value.Number(2))":                          ZoomBy(value.Number(2)),
+	"ZoomBy(value.Px(3))":                              ZoomBy(value.Px(3)),
 }
