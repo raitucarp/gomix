@@ -2,18 +2,17 @@ package markdown
 
 import (
 	"bytes"
+	"io"
 	"strings"
 
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/components/prose"
 	"github.com/raitucarp/gomix/element"
-	"github.com/yuin/goldmark"
-	emoji "github.com/yuin/goldmark-emoji"
-	"github.com/yuin/goldmark/extension"
-	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/renderer"
-	goldmarkhtml "github.com/yuin/goldmark/renderer/html"
-	"github.com/yuin/goldmark/util"
+	emoji "github.com/yuin/goldmark-emoji/v2"
+	"github.com/yuin/goldmark/v2/ast"
+	"github.com/yuin/goldmark/v2/extension"
+	"github.com/yuin/goldmark/v2/parser"
+	goldmarkhtml "github.com/yuin/goldmark/v2/renderer/html"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
 )
@@ -23,7 +22,7 @@ import (
 func render(source string, chosen settings) *element.HtmlElement {
 	chosen = chosen.extensions()
 	var written bytes.Buffer
-	if err := converter(chosen).Convert([]byte(source), &written); err != nil {
+	if err := newConverter(chosen).convert([]byte(source), &written); err != nil {
 		written.Reset()
 		written.WriteString(html.EscapeString(source))
 	}
@@ -46,39 +45,59 @@ func render(source string, chosen settings) *element.HtmlElement {
 	return prose.Root(children...).Element()
 }
 
-// converter is goldmark set up for the settings. Raw HTML always goes
-// through rawHTMLRenderer, which keeps registered tags and, if allowed,
-// everything else.
-func converter(chosen settings) goldmark.Markdown {
-	var extensions []goldmark.Extender
+// converter is goldmark's parser and HTML renderer, set up for the
+// settings. Raw HTML always goes through rawHTMLRenderer, which keeps
+// registered tags and, if allowed, everything else.
+type converter struct {
+	parser   parser.Parser
+	renderer goldmarkhtml.Renderer
+}
+
+// newConverter sets goldmark up for the settings.
+func newConverter(chosen settings) converter {
+	var parserExtensions []parser.Extension
+	var rendererExtensions []goldmarkhtml.Extension
 	if chosen.flavour != FlavourCommonMark {
-		extensions = append(extensions, extension.GFM)
+		parserExtensions = append(parserExtensions, extension.NewGFMParser())
+		rendererExtensions = append(rendererExtensions, extension.NewGFMHTMLRenderer())
 	}
 	if chosen.footnotes {
-		extensions = append(extensions, extension.Footnote)
+		parserExtensions = append(parserExtensions, extension.NewFootnoteParser())
+		rendererExtensions = append(rendererExtensions, extension.NewFootnoteHTMLRenderer())
 	}
 	if chosen.definitionLists {
-		extensions = append(extensions, extension.DefinitionList)
+		parserExtensions = append(parserExtensions, extension.NewDefinitionListParser())
+		rendererExtensions = append(rendererExtensions, extension.NewDefinitionListHTMLRenderer())
 	}
 	if chosen.typographer {
-		extensions = append(extensions, extension.Typographer)
+		parserExtensions = append(parserExtensions, extension.NewTypographerParser())
 	}
 	if chosen.emoji {
-		extensions = append(extensions, emoji.Emoji)
+		parserExtensions = append(parserExtensions, emoji.NewParser())
+		rendererExtensions = append(rendererExtensions, emoji.NewHTMLRenderer())
 	}
-	var parserOptions []parser.Option
+	parserOptions := []parser.Option{parser.WithExtensions(parserExtensions...)}
 	if chosen.headingIds {
 		parserOptions = append(parserOptions, parser.WithAutoHeadingID())
 	}
-	rendererOptions := []renderer.Option{
-		renderer.WithNodeRenderers(util.Prioritized(&rawHTMLRenderer{settings: chosen}, 100)),
+	raw := rawHTMLRenderer{settings: chosen}
+	rendererOptions := []goldmarkhtml.Option{
+		goldmarkhtml.WithExtensions(rendererExtensions...),
+		goldmarkhtml.WithNodeRenderers(map[ast.NodeKind]goldmarkhtml.NodeRenderer{
+			ast.KindHTMLBlock: goldmarkhtml.NodeRendererFunc(raw.block),
+			ast.KindRawHTML:   goldmarkhtml.NodeRendererFunc(raw.inline),
+		}),
 	}
 	if chosen.hardWraps {
 		rendererOptions = append(rendererOptions, goldmarkhtml.WithHardWraps())
 	}
-	return goldmark.New(
-		goldmark.WithExtensions(extensions...),
-		goldmark.WithParserOptions(parserOptions...),
-		goldmark.WithRendererOptions(rendererOptions...),
-	)
+	return converter{
+		parser:   parser.New(parserOptions...),
+		renderer: goldmarkhtml.New(rendererOptions...),
+	}
+}
+
+// convert writes the HTML of Markdown source.
+func (goldmark converter) convert(source []byte, written io.Writer) error {
+	return goldmark.renderer.Render(written, source, goldmark.parser.Parse(source))
 }
