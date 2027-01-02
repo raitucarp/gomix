@@ -66,5 +66,10 @@ func (app *Application) handler() http.Handler {
 		}
 	}
 	app.routeWeb(server)
-	return server
+	if app.static != "" {
+		// A static build writes files: sessions, forgery tokens and
+		// per-request nonces have no request to belong to.
+		return server
+	}
+	return app.wrapLayers(server)
 }

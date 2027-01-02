@@ -39,6 +39,8 @@ type Application struct {
 	// declaring the scopes of the routes it takes; see OperationGroup.
 	group     routeGroup
 	declaring []Scope
+	// layers wrap every request the app serves; see addLayer.
+	layers []serverLayer
 
 	enableLogger bool
 }

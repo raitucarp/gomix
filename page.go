@@ -87,6 +87,8 @@ type Page struct {
 	redirect *PageRedirect
 
 	staticGenerationPaths []string
+	// middleware wraps the page's requests; see PageMiddleware.
+	middleware []Middleware
 }
 
 func newPage(path LocationPath) *Page {
@@ -229,6 +231,7 @@ func (page *Page) flattenPages() (pages []*Page) {
 		if p.spoken == nil {
 			p.spoken = page.spoken
 		}
+		p.middleware = inheritMiddleware(page.middleware, p.middleware)
 
 		pages = append(pages, p)
 		if len(p.children) > 0 {
@@ -312,6 +315,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	if language.Direction() == i18n.RightToLeft {
 		document.Element().DirRtl()
 	}
+	rewriteDocument(page.request, document.Element().GetNode())
 	layout := components.Component(document)
 
 	return "<!DOCTYPE html>" + minifyPage(components.Render(layout))

@@ -35,6 +35,8 @@ type Fragment struct {
 	request  *http.Request
 	response http.ResponseWriter
 	handler  func(w http.ResponseWriter, req *http.Request)
+	// middleware wraps the fragment's requests; see FragmentMiddleware.
+	middleware []Middleware
 }
 
 type FragmentParam func(fragment *Fragment)
@@ -60,9 +62,12 @@ func (fragment *Fragment) markup() string {
 		components.ExtractCSS(root),
 	})
 	if stylesheet == "" {
+		rewriteDocument(fragment.request, root.Element().GetNode())
 		return minifyPage(components.Render(root))
 	}
-	return minifyPage(components.Render(element.Fragment(element.Style(stylesheet), root.Element())))
+	written := element.Fragment(element.Style(stylesheet), root.Element())
+	rewriteDocument(fragment.request, written.Element().GetNode())
+	return minifyPage(components.Render(written))
 }
 
 func (fragment *Fragment) Request() *http.Request {
