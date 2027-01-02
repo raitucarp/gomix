@@ -44,17 +44,19 @@ var coreIcons = map[string]func() IsComponent{
 	"theme":                      func() IsComponent { return LuPalette() },
 	"theme/presets/highcontrast": func() IsComponent { return LuContrast() },
 	"theme/presets/openprops":    func() IsComponent { return LuPaintBucket() },
+	"validation":                 func() IsComponent { return LuShieldCheck() },
 	"value":                      func() IsComponent { return LuRuler() },
 }
 
 // componentPackageIcons draw the packages under components/ that are not
 // a component of the catalogue.
 var componentPackageIcons = map[string]func() IsComponent{
-	"hstack":     func() IsComponent { return LuColumns2() },
-	"live_chart": func() IsComponent { return LuChartSpline() },
-	"vstack":     func() IsComponent { return LuRows2() },
-	"ui":         func() IsComponent { return LuLayoutTemplate() },
-	"utility":    func() IsComponent { return LuWrench() },
+	"flash_alerts": func() IsComponent { return LuBellRing() },
+	"hstack":       func() IsComponent { return LuColumns2() },
+	"live_chart":   func() IsComponent { return LuChartSpline() },
+	"vstack":       func() IsComponent { return LuRows2() },
+	"ui":           func() IsComponent { return LuLayoutTemplate() },
+	"utility":      func() IsComponent { return LuWrench() },
 }
 
 // AddonIcon is the icon of an addon, by its directory under addons/ or the
