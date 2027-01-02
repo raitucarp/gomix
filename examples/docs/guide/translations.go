@@ -71,7 +71,7 @@ func translations() IsComponent {
 		CodeListing(translationsTestSnippet),
 
 		Subheading("Every language"),
-		Paragraph("What gomix knows of languages comes from the Unicode CLDR, through the golang.org/x/text module, so any BCP 47 tag works: its plural rules, its writing direction, taken from its script, and its Name, its name in itself for a language picker. Parse writes a tag the standard way, so zh-tw becomes zh-TW and the old tag in becomes id, and Match takes the CLDR's view of which languages are close, so a reader asking for zh-TW gets zh-Hant."),
+		Paragraph("What gomix knows of languages comes from the Unicode CLDR, so any BCP 47 tag works: its plural rules, generated from the CLDR's own release, and, through the golang.org/x/text module, its writing direction, taken from its script, and its Name, its name in itself for a language picker. Parse writes a tag the standard way, so zh-tw becomes zh-TW and the old tag in becomes id, and Match takes the CLDR's view of which languages are close, so a reader asking for zh-TW gets zh-Hant."),
 		Paragraph("Forty languages have constants, the ones gomix's own components speak: English, Indonesian, Malay, Javanese, Chinese in simplified and traditional script, Japanese, Korean, Vietnamese, Thai, Filipino, Hindi, Bengali, Urdu, Tamil, Telugu, Marathi, Arabic, Hebrew, Persian, Turkish, Russian, Ukrainian, Polish, Czech, German, Dutch, French, Spanish, Portuguese for Brazil and Portugal, Italian, Swedish, Danish, Norwegian, Finnish, Greek, Romanian, Hungarian and Swahili."),
 
 		Subheading("Code samples from files"),
