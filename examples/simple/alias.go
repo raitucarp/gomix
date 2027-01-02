@@ -23,7 +23,6 @@ type (
 	LocationPath = gomix.LocationPath
 	Page         = gomix.Page
 	IsComponent  = components.IsComponent
-	Value        = value.Value
 )
 
 var (

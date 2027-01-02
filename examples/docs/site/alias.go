@@ -289,7 +289,6 @@ var (
 	Article                           = element.Article
 	Aside                             = element.Aside
 	CreateElementByNode               = element.CreateElementByNode
-	Data                              = element.Data
 	Details                           = element.Details
 	Div                               = element.Div
 	Footer                            = element.Footer
@@ -804,7 +803,6 @@ var (
 	ThemeExtend                       = theme.Extend
 	ThemeFontMono                     = theme.FontMono
 	ThemeFontSans                     = theme.FontSans
-	Attr                              = value.Attr
 	ColorStop                         = value.ColorStop
 	Layers                            = value.Layers
 	LightDarkColor                    = value.LightDarkColor

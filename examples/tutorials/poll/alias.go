@@ -20,7 +20,6 @@ import (
 	ui "github.com/raitucarp/gomix/components/ui"
 	utility "github.com/raitucarp/gomix/components/utility"
 	element "github.com/raitucarp/gomix/element"
-	value "github.com/raitucarp/gomix/value"
 )
 
 type (
@@ -29,13 +28,11 @@ type (
 	Page                   = gomix.Page
 	IsComponent            = components.IsComponent
 	RadioCardRootComponent = radio_card.RootComponent
-	Value                  = value.Value
 )
 
 var (
 	App                  = gomix.App
 	Layout               = gomix.Layout
-	Name                 = gomix.Name
 	PageAt               = gomix.PageAt
 	PageComponent        = gomix.PageComponent
 	PageTitle            = gomix.PageTitle
