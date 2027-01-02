@@ -10,7 +10,7 @@ import (
 var recipe = ui.NewRecipe("timeline",
 	ui.RecipeBase(
 		ui.RootStyle(styles.Flex(), styles.FlexCol(), styles.WFull(), styles.ListNone(), styles.P(0), styles.M(0)),
-		ui.PartStyle(partItem, styles.Grid(), styles.Relative(), styles.ItemsStart(), styles.Gap(4), styles.GridColsBy(value.Literal("auto 1fr"))),
+		ui.PartStyle(partItem, styles.Grid(), styles.Relative(), styles.ItemsStart(), styles.Gap(4), styles.GridColumnTracks(value.Auto(), value.FreeSpace(1))),
 		ui.PartStyle(partConnector, styles.Relative(), styles.Flex(), styles.FlexCol(), styles.ItemsCenter(), styles.SelfStretch(), styles.ColStart(1), styles.RowStart(1)),
 		ui.PartStyle(partSeparator,
 			styles.Absolute(), styles.Top(0), styles.Bottom(0), styles.WPx(), styles.BgColor(ui.TokenEdge),
@@ -66,7 +66,7 @@ var recipe = ui.NewRecipe("timeline",
 	// An item with content before the line, and every item of an
 	// alternating timeline, uses three columns: before, line, after.
 	ui.RecipeBase(
-		ui.PartStyle(partItem, styles.Data(styles.SelectorParam("before"), styles.GridColsBy(value.Literal("1fr auto 1fr")))),
+		ui.PartStyle(partItem, styles.Data(styles.SelectorParam("before"), styles.GridColumnTracks(value.FreeSpace(1), value.Auto(), value.FreeSpace(1)))),
 		ui.PartStyle(partConnector, styles.In(styles.SelectorParam(".gomix-timeline__item[data-before]"), styles.ColStart(2))),
 		ui.PartStyle(partContent,
 			styles.In(styles.SelectorParam(".gomix-timeline__item[data-before]"), styles.ColStart(3)),
@@ -74,7 +74,7 @@ var recipe = ui.NewRecipe("timeline",
 		),
 	),
 	ui.RecipeVariant(keyAlternating, on,
-		ui.PartStyle(partItem, styles.GridColsBy(value.Literal("1fr auto 1fr"))),
+		ui.PartStyle(partItem, styles.GridColumnTracks(value.FreeSpace(1), value.Auto(), value.FreeSpace(1))),
 		ui.PartStyle(partConnector, styles.ColStart(2)),
 		ui.PartStyle(partContent, styles.ColStart(3)),
 		ui.PartStyle(partContent,
