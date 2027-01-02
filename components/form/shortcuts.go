@@ -2,6 +2,25 @@
 
 package form
 
+import (
+	"github.com/raitucarp/gomix/element"
+)
+
+// EncodingMultipart is Encoding(element.FormEncodingMultipart).
+func (component *RootComponent) EncodingMultipart() *RootComponent {
+	return component.Encoding(element.FormEncodingMultipart)
+}
+
+// EncodingPlainText is Encoding(element.FormEncodingPlainText).
+func (component *RootComponent) EncodingPlainText() *RootComponent {
+	return component.Encoding(element.FormEncodingPlainText)
+}
+
+// EncodingURLEncoded is Encoding(element.FormEncodingURLEncoded).
+func (component *RootComponent) EncodingURLEncoded() *RootComponent {
+	return component.Encoding(element.FormEncodingURLEncoded)
+}
+
 // MethodGet is Method(Get).
 func (component *RootComponent) MethodGet() *RootComponent { return component.Method(Get) }
 

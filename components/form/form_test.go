@@ -20,3 +20,10 @@ func TestMethodShortcutsMatchTheOption(t *testing.T) {
 		t.Error("MethodPost differs from Method(Post)")
 	}
 }
+
+func TestAFormThatUploadsSendsItsFieldsAsParts(t *testing.T) {
+	html := Root().MethodPost().EncodingMultipart().Element().Render()
+	if !strings.Contains(html, `enctype="multipart/form-data"`) {
+		t.Errorf("the form does not send parts:\n%s", html)
+	}
+}

@@ -34,6 +34,13 @@ func (form *RootComponent) Method(method Method) *RootComponent {
 	return form
 }
 
+// Encoding says how the fields are written into the request:
+// EncodingMultipart() for a form that uploads files.
+func (form *RootComponent) Encoding(encoding element.FormEncoding) *RootComponent {
+	form.element.AddAttribute("enctype", string(encoding))
+	return form
+}
+
 // Name names the form among the page's forms.
 func (form *RootComponent) Name(name string) *RootComponent {
 	form.element.AddAttribute("name", name)
