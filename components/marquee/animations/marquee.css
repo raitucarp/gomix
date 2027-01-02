@@ -15,34 +15,39 @@
   }
 }
 
+/*
+ * The marquee's options are attributes of its root, which the rules below
+ * read there: each reaches the root's own viewport and content, not those
+ * of a marquee inside it.
+ */
 .gomix-marquee__content {
   animation: gomix-marquee-horizontal var(--gomix-marquee-duration, 20s) linear infinite;
 }
 
-.gomix-marquee__content[data-orientation="vertical"] {
+.gomix-marquee[data-orientation="vertical"] > .gomix-marquee__viewport > .gomix-marquee__content {
   animation-name: gomix-marquee-vertical;
 }
 
-.gomix-marquee__content[data-reverse="true"] {
+.gomix-marquee[data-reverse="true"] > .gomix-marquee__viewport > .gomix-marquee__content {
   animation-direction: reverse;
 }
 
 /* The track runs left to right in every writing direction. */
-.gomix-marquee__content[data-orientation="horizontal"] {
+.gomix-marquee[data-orientation="horizontal"] > .gomix-marquee__viewport > .gomix-marquee__content {
   direction: ltr;
 }
 
 .gomix-marquee:hover .gomix-marquee__content,
 .gomix-marquee:focus-within .gomix-marquee__content,
-.gomix-marquee__content[data-paused="true"] {
+.gomix-marquee[data-paused="true"] > .gomix-marquee__viewport > .gomix-marquee__content {
   animation-play-state: paused;
 }
 
-.gomix-marquee__viewport[data-edges="true"][data-orientation="horizontal"] {
+.gomix-marquee[data-edges="true"][data-orientation="horizontal"] > .gomix-marquee__viewport {
   mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
 
-.gomix-marquee__viewport[data-edges="true"][data-orientation="vertical"] {
+.gomix-marquee[data-edges="true"][data-orientation="vertical"] > .gomix-marquee__viewport {
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
 }
 

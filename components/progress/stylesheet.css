@@ -26,21 +26,21 @@
   border-radius: inherit;
 }
 
-.gomix-progress__track[data-striped="true"]::-webkit-progress-value {
+.gomix-progress[data-striped="true"] .gomix-progress__track::-webkit-progress-value {
   background-image: var(--gomix-progress-stripes);
   background-size: 1rem 1rem;
 }
 
-.gomix-progress__track[data-striped="true"]::-moz-progress-bar {
+.gomix-progress[data-striped="true"] .gomix-progress__track::-moz-progress-bar {
   background-image: var(--gomix-progress-stripes);
   background-size: 1rem 1rem;
 }
 
-.gomix-progress__track[data-animated="true"]::-webkit-progress-value {
+.gomix-progress[data-animated="true"] .gomix-progress__track::-webkit-progress-value {
   animation: gomix-progress-stripes 1s linear infinite;
 }
 
-.gomix-progress__track[data-animated="true"]::-moz-progress-bar {
+.gomix-progress[data-animated="true"] .gomix-progress__track::-moz-progress-bar {
   animation: gomix-progress-stripes 1s linear infinite;
 }
 

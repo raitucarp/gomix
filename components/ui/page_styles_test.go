@@ -42,17 +42,18 @@ func TestPartMarksClassAndDefaults(t *testing.T) {
 	}
 }
 
-func TestPageStylesPropagatesVariants(t *testing.T) {
-	innerRoot, innerItem := instance("")
-	outerRoot, outerItem := instance("enclosed", innerRoot)
+// The variant attributes stay on the root: the rules reach each part from
+// its root, so a part repeats none of them.
+func TestPageStylesLeavesVariantsOnTheRoot(t *testing.T) {
+	_, item := instance("enclosed")
+	root := item.GetNode().Parent
+	css := pageStyles(theme.Default, root)
 
-	pageStyles(theme.Default, outerRoot.GetNode())
-
-	if got := outerItem.GetData("variant"); got != "enclosed" {
-		t.Errorf("outer item variant = %q, want enclosed", got)
+	if got := item.GetData("variant"); got != "" {
+		t.Errorf("item variant = %q, want none copied from the root", got)
 	}
-	if got := innerItem.GetData("variant"); got != "outline" {
-		t.Errorf("nested item variant = %q, want its own root's outline", got)
+	if !strings.Contains(css, `:is(.gomix-test-accordion[data-variant="enclosed"] .gomix-test-accordion__item,.gomix-test-accordion__item[data-variant="enclosed"])`) {
+		t.Errorf("the variant rule does not reach the part from the root:\n%s", css)
 	}
 }
 
@@ -101,31 +102,6 @@ func TestPageStylesEmitsTokensUsedByElementStyles(t *testing.T) {
 	css := pageStyles(theme.Default, themed.GetNode())
 	if !strings.Contains(css, TokenSurface.Property()+":") {
 		t.Errorf("token used by an element style was not defined: %s", css)
-	}
-}
-
-// sizedAccordion has several variant keys, so propagation order shows.
-var sizedAccordion = NewRecipe("test-sized-accordion",
-	RecipeVariant(KeyVariant, "enclosed"),
-	RecipeVariant(KeySize, "lg"),
-	RecipeVariant(KeyOrientation, "vertical"),
-)
-
-func TestPropagatedVariantsFollowTheRecipeKeyOrder(t *testing.T) {
-	want := `<div class="gomix-test-sized-accordion__item" data-scope="test-sized-accordion" data-part="item" data-variant="enclosed" data-size="lg" data-orientation="vertical"></div>`
-	for range 50 {
-		root := sizedAccordion.Part(element.Div().Element(), RootPart)
-		sizedAccordion.Set(root, KeyOrientation, "vertical")
-		sizedAccordion.Set(root, KeySize, "lg")
-		sizedAccordion.Set(root, KeyVariant, "enclosed")
-		item := sizedAccordion.Part(element.Div().Element(), "item")
-		root.Children(item)
-
-		propagateVariants(root.GetNode())
-
-		if got := item.Render(); got != want {
-			t.Fatalf("item = %s\nwant   %s", got, want)
-		}
 	}
 }
 

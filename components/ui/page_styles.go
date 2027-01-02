@@ -18,10 +18,9 @@ func init() {
 // stylesheets for what it uses: the semantic tokens and the palettes it
 // selects, then one for each recipe of the parts it contains, holding the
 // recipe's rules and its extra stylesheets, followed by its forced-colours
-// rules in the accessibility layer. Pages using the same recipe
-// share its stylesheet. Variant attributes are copied from each
-// component's root to its parts. Then the parts of a recipe found by class
-// alone lose the attributes that named their recipe. It returns none for a page that uses no
+// rules in the accessibility layer. Pages using the same recipe share its
+// stylesheet. Then the parts of a recipe found by class alone lose the
+// attributes that named their recipe. It returns none for a page that uses no
 // recipe, palette or token, which then renders exactly as before.
 //
 // The stylesheets use the layers declared by components.LayerOrder.
@@ -31,7 +30,6 @@ func pageStylesheets(t *theme.Theme, root *html.Node) []string {
 	if len(recipes) == 0 && len(palettes) == 0 && !tokens {
 		return nil
 	}
-	propagateVariants(root)
 	dropPartAttributes(root)
 
 	stylesheets := []string{layer(components.LayerTokens, tokensCSS(palettes))}

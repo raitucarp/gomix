@@ -17,7 +17,8 @@ const RootPart = "root"
 // for combinations of them, and default variant values.
 //
 // Variant attributes set on the root (data-variant, data-size, ...) apply
-// to every part of the same component instance; see PageStyles.
+// to every part inside it: a variant's rule for a part selects the part
+// inside a root with the value, or carrying the value itself.
 type Recipe struct {
 	name      string
 	base      []PartProps
