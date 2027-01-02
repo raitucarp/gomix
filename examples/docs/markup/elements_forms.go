@@ -24,7 +24,7 @@ func signUpForm() IsComponent {
 		Label(Text("Plan")).For("signup-plan"), plan,
 		Label(Text("Message")).For("signup-message"), message,
 		Span(), send,
-	).Style(CssGrid(), Gap(3), ItemsCenter(), Md(GridColsBy(Literal("8rem 1fr"))))
+	).Style(CssGrid(), Gap(3), ItemsCenter(), Md(GridColumnTracks(Rem(8), FreeSpace(1))))
 }
 
 func choicesAndRanges() IsComponent {

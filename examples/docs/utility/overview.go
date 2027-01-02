@@ -29,7 +29,7 @@ func overviewPage() IsComponent {
 			[]string{"Px for one pixel", "PxPx(), MtPx()", "padding-inline: 1px"},
 			[]string{"Neg for a negative value", "NegMt(2)", "margin-top: calc(var(--spacing) * -2)"},
 			[]string{"Fraction for a share", "WFraction(0.5)", "width: calc(0.5 * 100%)"},
-			[]string{"By for any CSS value", "PxBy(Rem(1.5)), GridColsBy(Literal(\"8rem 1fr\"))", "padding-inline: 1.5rem"},
+			[]string{"By for any CSS value", "PxBy(Rem(1.5)), WBy(Percent(40))", "padding-inline: 1.5rem"},
 			[]string{"A colour and a scale step", "BgBlue(100), TextGray(900)", "background-color: var(--color-blue-100)"},
 			[]string{"A colour by role", "BgColor(TokenSurfaceTint)", "background-color: var(--gomix-surface-tint)"},
 		),
