@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/raitucarp/gomix/addons/htmx"
 	"github.com/raitucarp/gomix/i18n"
 )
 
@@ -90,15 +91,11 @@ func (grid *Grid[Row]) State(request *http.Request) State {
 // does through htmx when it sorts, filters or pages, so a route can answer
 // with the grid alone instead of the whole page.
 func (grid *Grid[Row]) Refreshing(request *http.Request) bool {
-	return request.Header.Get(requestHeader) == "true" && request.Header.Get(targetHeader) == grid.name
+	return request.Header.Get(requestHeader) == "true" && htmx.TargetID(request) == grid.name
 }
 
-// The headers htmx sends with a request: that it made it, and the id of
-// the element it will swap.
-const (
-	requestHeader = "HX-Request"
-	targetHeader  = "HX-Target"
-)
+// requestHeader is the header htmx sends with every request it makes.
+const requestHeader = "HX-Request"
 
 // column is the column with key, or nil.
 func (grid *Grid[Row]) column(key string) *Column[Row] {

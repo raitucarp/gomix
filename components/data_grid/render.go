@@ -15,7 +15,8 @@ import (
 // total rows that pass the filters. Sorting, filtering and paging are
 // links and a GET form to the grid's address, so they work without
 // JavaScript; with htmx on the page each swaps the grid in place and
-// pushes the new address onto the history.
+// pushes the new address onto the history, as the links and the form
+// inherit the grid's boosting, target, selection, swap and indicator.
 func (grid *Grid[Row]) Render(state State, rows []Row, total int) *RootComponent {
 	tag := element.Div().Element()
 	recipe.Part(tag, ui.RootPart)
@@ -23,7 +24,7 @@ func (grid *Grid[Row]) Render(state State, rows []Row, total int) *RootComponent
 	rendered := &RootComponent{element: tag, table: grid.table(state, rows)}
 
 	itself := htmx.Selector("#" + grid.name)
-	htmx.Htmx(rendered).Boost().Target(itself).Select("#" + grid.name).SwapOuterHTML().Indicator(itself)
+	htmx.Htmx(rendered).Inherited().Boost().Target(itself).Select("#" + grid.name).SwapOuterHTML().Indicator(itself)
 
 	if filters := grid.filters(state); filters != nil {
 		tag.Children(filters.Element())

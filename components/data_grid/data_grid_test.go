@@ -135,7 +135,7 @@ func TestFiltersAreASearchFormThatWorksWithoutJavaScript(t *testing.T) {
 func TestGridSwapsItselfAndAnnouncesTheRowsShown(t *testing.T) {
 	html := render("")
 	for _, want := range []string{
-		`id="orders"`, `hx-boost="true"`, `hx-target="#orders"`, `hx-select="#orders"`, `hx-swap="outerHTML"`, `hx-indicator="#orders"`,
+		`id="orders"`, `hx-boost:inherited="true"`, `hx-target:inherited="#orders"`, `hx-select:inherited="#orders"`, `hx-swap:inherited="outerHTML"`, `hx-indicator:inherited="#orders"`,
 		`role="status"`, `aria-live="polite"`,
 		`role="region"`, `aria-label="Orders"`, "<caption",
 		"<nav", `href="/orders?orders-page=2&amp;orders-size=2"`,
@@ -162,9 +162,13 @@ func TestRefreshingRecognisesTheGridsOwnRequests(t *testing.T) {
 		t.Error("a plain request counts as a refresh")
 	}
 	request.Header.Set(requestHeader, "true")
-	request.Header.Set(targetHeader, "orders")
+	request.Header.Set("HX-Target", "div#orders")
 	if !orders().Refreshing(request) {
 		t.Error("the grid's own request does not count as a refresh")
+	}
+	request.Header.Set("HX-Target", "div#other")
+	if orders().Refreshing(request) {
+		t.Error("another element's request counts as a refresh")
 	}
 }
 
