@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/raitucarp/gomix/internal/generatedname"
 )
 
 // update rewrites the golden files from what the package writes now.
@@ -23,8 +25,9 @@ type goldenCase struct {
 // browser: that it parses, and that it does what its Go name says.
 func TestCasesWriteTheCheckedHyperscript(t *testing.T) {
 	var got []goldenCase
+	names := generatedname.StartDocument()
 	for _, each := range cases() {
-		got = append(got, goldenCase{Name: each.name, Kind: each.kind, Written: each.written})
+		got = append(got, goldenCase{Name: each.name, Kind: each.kind, Written: names.Rewrite(each.written)})
 	}
 	path := filepath.Join("testdata", "cases.json")
 	if *update {
@@ -59,7 +62,7 @@ func TestCasesWriteTheCheckedHyperscript(t *testing.T) {
 // extension.
 func TestPageRendersTheCheckedHtml(t *testing.T) {
 	path := filepath.Join("testdata", "page.html")
-	got := page()
+	got := generatedname.StartDocument().Rewrite(page())
 	if *update {
 		if err := os.WriteFile(path, []byte(got+"\n"), 0o644); err != nil {
 			t.Fatal(err)

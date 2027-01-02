@@ -1,17 +1,17 @@
 <script type="text/hyperscript">
-def gomixFunction114(gomixParameter115) return gomixParameter115 * 2 end
-behavior gomixBehavior116(gomixParameter117)
-on click put gomixParameter117 into me end
+def gomixFunction1(gomixParameter2) return gomixParameter2 * 2 end
+behavior gomixBehavior3(gomixParameter4)
+on click put gomixParameter4 into me end
 end
 </script>
-<script type="text/hyperscript-template" id="gomixTemplate102">
+<script type="text/hyperscript-template" id="gomixTemplate5">
 <ul>
-#for gomixItem104 in gomixParameter103
-#if gomixItem104.hidden
+#for gomixItem6 in gomixParameter7
+#if gomixItem6.hidden
 #continue
 #end
-<li>${gomixItem104.name} &lt;${gomixItem104.value}&gt;</li>
-#if gomixItem104.value > 2
+<li>${gomixItem6.name} &lt;${gomixItem6.value}&gt;</li>
+#if gomixItem6.value > 2
 <strong>big</strong>
 #else
 <span>small</span>
@@ -21,17 +21,17 @@ end
 #end
 </ul>
 </script>
-<script type="text/hyperscript-template" component="gomix-component-109" _="init set ^gomixDom111 to attrs[&#34;gomix-input-110&#34;] end">
-<slot name="gomixSlot112"></slot>
-<button _="on click increment ^gomixDom111 end">+</button>
-<span>Count: ${^gomixDom111}</span>
+<script type="text/hyperscript-template" component="gomix-component-8" _="init set ^gomixDom9 to attrs[&#34;gomix-input-10&#34;] end">
+<slot name="gomixSlot11"></slot>
+<button _="on click increment ^gomixDom9 end">+</button>
+<span>Count: ${^gomixDom9}</span>
 <slot></slot>
 </script>
-<button _="on click set $gomixGlobal101 to [{&#34;name&#34;: &#34;Ada &amp; co&#34;, &#34;value&#34;: 3}, {&#34;name&#34;: &#34;hidden&#34;, &#34;hidden&#34;: true}, {&#34;name&#34;: &#34;Grace&#34;, &#34;value&#34;: 1}] then render #{&#34;gomixTemplate102&#34;} with gomixParameter103: $gomixGlobal101 then put it into #{&#34;gomixElement108&#34;} end">render</button>
-<button _="on click render #{&#34;gomixTemplate102&#34;} with gomixParameter103: [] then put it into #{&#34;gomixElement108&#34;} end">render empty</button>
-<div id="gomixElement108"></div>
-<gomix-component-109 gomix-input-110="5"><strong slot="gomixSlot112">First</strong>slotted</gomix-component-109>
-<gomix-component-109 gomix-input-110="10"></gomix-component-109>
-<div _="install gomixBehavior116(gomixParameter117: &#34;installed&#34;)">behaves</div>
-<button _="on click put gomixFunction114(21) into me end">double</button>
-<button _="on click start a view transition using &#34;gomixTransition118&#34; put &#34;moved&#34; into me end end">transition</button>
+<button _="on click set $gomixGlobal12 to [{&#34;name&#34;: &#34;Ada &amp; co&#34;, &#34;value&#34;: 3}, {&#34;name&#34;: &#34;hidden&#34;, &#34;hidden&#34;: true}, {&#34;name&#34;: &#34;Grace&#34;, &#34;value&#34;: 1}] then render #{&#34;gomixTemplate5&#34;} with gomixParameter7: $gomixGlobal12 then put it into #{&#34;gomixElement13&#34;} end">render</button>
+<button _="on click render #{&#34;gomixTemplate5&#34;} with gomixParameter7: [] then put it into #{&#34;gomixElement13&#34;} end">render empty</button>
+<div id="gomixElement13"></div>
+<gomix-component-8 gomix-input-10="5"><strong slot="gomixSlot11">First</strong>slotted</gomix-component-8>
+<gomix-component-8 gomix-input-10="10"></gomix-component-8>
+<div _="install gomixBehavior3(gomixParameter4: &#34;installed&#34;)">behaves</div>
+<button _="on click put gomixFunction1(21) into me end">double</button>
+<button _="on click start a view transition using &#34;gomixTransition14&#34; put &#34;moved&#34; into me end end">transition</button>

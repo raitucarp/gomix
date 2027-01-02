@@ -17,10 +17,10 @@ type writtenCase struct {
 	written string
 }
 
-// cases writes every command, feature and expression the package offers,
-// with names fixed so the expected text is stable.
+// cases writes every command, feature and expression the package offers.
+// The test numbers their names in the order they come, as a page does, so
+// the expected text is stable.
 func cases() []writtenCase {
-	declared.Store(0)
 	button := &fixedComponent{element.Button().Element()}
 	panel := &fixedComponent{element.Div().Element()}
 	panel.Element().Id("panel")

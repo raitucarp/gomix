@@ -1,10 +1,9 @@
 package hyperscript
 
 import (
-	"strconv"
-
 	"github.com/raitucarp/gomix/components"
 	"github.com/raitucarp/gomix/element"
+	"github.com/raitucarp/gomix/internal/generatedname"
 	"golang.org/x/net/html"
 )
 
@@ -13,7 +12,7 @@ import (
 // the values it reads change. It needs ExtensionComponent.
 func NewComponent() *ComponentTemplate {
 	tag := element.Script().Type(templateType)
-	name := "gomix-component-" + strconv.FormatInt(declared.Add(1), 10)
+	name := "gomix-component-" + generatedname.Number()
 	tag.Element().AddAttribute("component", name)
 	return &ComponentTemplate{element: tag.Element(), name: name}
 }
@@ -40,7 +39,7 @@ func (template *ComponentTemplate) Content(parts ...TemplatePart) *ComponentTemp
 // Input declares a value a copy is given through an attribute, read inside
 // the component as the value.
 func (template *ComponentTemplate) Input() ComponentInput {
-	return ComponentInput{name: "gomix-input-" + strconv.FormatInt(declared.Add(1), 10)}
+	return ComponentInput{name: "gomix-input-" + generatedname.Number()}
 }
 
 // ComponentInput is a value given to each copy of a component.
