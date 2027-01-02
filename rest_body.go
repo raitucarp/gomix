@@ -7,21 +7,26 @@ import (
 	"mime"
 	"net/http"
 	"reflect"
+
+	"github.com/raitucarp/gomix/i18n"
+	"github.com/raitucarp/gomix/validation"
 )
 
 // bodyLimit is the most a request body may hold, 1 MiB; a larger one is
 // answered with StatusContentTooLarge.
 const bodyLimit = 1 << 20
 
-// validated is a body that checks itself once read: a non-nil error turns
-// the request down with StatusUnprocessableContent, or with the status of
-// a Problem it returns.
+// validated is a body that checks itself once read, after its validate
+// tags pass: a non-nil error turns the request down with
+// StatusUnprocessableContent, with a field for each of validation.Errors
+// it returns, or with the status of a Problem it returns.
 type validated interface {
 	Validate() error
 }
 
 // readBody reads the request's body into Body, in one of formats or from a
-// form, then checks it. A Nothing body is not read.
+// form, then checks it by its validate tags and its Validate method. A
+// Nothing body is not read.
 func readBody[Body any](writer http.ResponseWriter, request *http.Request, formats []BodyFormat) (Body, *Problem) {
 	var body Body
 	if _, isNothing := any(body).(Nothing); isNothing {
@@ -36,10 +41,11 @@ func readBody[Body any](writer http.ResponseWriter, request *http.Request, forma
 		mediaType = ""
 	}
 	var problem *Problem
+	var unreadable validation.Errors
 	if format, found := formatReading(formats, MediaType(mediaType)); found {
 		problem = readFormatted(request.Body, format, &body)
 	} else if MediaType(mediaType) == MediaTypeForm || MediaType(mediaType) == MediaTypeMultipartForm {
-		problem = readForm(request, &body)
+		unreadable, problem = readForm(request, &body)
 	} else {
 		problem = NewProblem(StatusUnsupportedMediaType,
 			fmt.Sprintf("Send the body as %s or %s.", mediaTypes(formats), MediaTypeForm))
@@ -47,15 +53,56 @@ func readBody[Body any](writer http.ResponseWriter, request *http.Request, forma
 	if problem != nil {
 		return body, problem
 	}
-	if check, checks := any(&body).(validated); checks {
-		if err := check.Validate(); err != nil {
-			if problem, isProblem := errors.AsType[*Problem](err); isProblem {
-				return body, problem
-			}
-			return body, Unprocessable(err.Error()).Because(err)
+	failures, err := checkBody(&body, unreadable)
+	if len(failures) > 0 {
+		return body, fieldsProblem(request, failures)
+	}
+	if err != nil {
+		if problem, isProblem := errors.AsType[*Problem](err); isProblem {
+			return body, problem
 		}
+		return body, Unprocessable(err.Error()).Because(err)
 	}
 	return body, nil
+}
+
+// checkBody checks body, a pointer, once read: its fields that could not
+// be read, then its validate tags, then its Validate method, if the rest
+// pass. It gives the fields that failed, or the error Validate returned
+// that names no field.
+func checkBody(body any, unreadable validation.Errors) (validation.Errors, error) {
+	failures := unreadable
+	for _, failure := range validation.Check(body) {
+		if _, failed := failures.For(failure.Field); !failed {
+			failures = append(failures, failure)
+		}
+	}
+	if len(failures) > 0 {
+		return failures, nil
+	}
+	check, checks := body.(validated)
+	if !checks {
+		return nil, nil
+	}
+	err := check.Validate()
+	if fields, named := errors.AsType[validation.Errors](err); named {
+		return fields, nil
+	}
+	if field, named := errors.AsType[validation.FieldError](err); named {
+		return validation.Errors{field}, nil
+	}
+	return nil, err
+}
+
+// fieldsProblem turns a request down for failures, each said in the
+// language the request accepts.
+func fieldsProblem(request *http.Request, failures validation.Errors) *Problem {
+	language := i18n.Match(request.Header.Get(string(HeaderAcceptLanguage)), validation.Messages.Catalog().Languages())
+	problem := Unprocessable("Some fields do not hold what they should.").Because(failures)
+	for _, failure := range failures {
+		problem.Field(failure.Field, failure.Message.In(language))
+	}
+	return problem
 }
 
 // formatReading is the format of formats that reads a body sent as
@@ -85,23 +132,32 @@ func readFormatted(from io.Reader, format BodyFormat, body any) *Problem {
 }
 
 // readForm decodes a form body into body, whose fields say which form
-// field they hold with a form tag:
+// field they hold with a form tag, and gives the fields whose text could
+// not be read:
 //
 //	type NewBook struct {
 //		Title string `form:"title" json:"title"`
 //	}
-func readForm(request *http.Request, body any) *Problem {
-	if err := request.ParseMultipartForm(bodyLimit); err != nil && !errors.Is(err, http.ErrNotMultipart) {
+func readForm(request *http.Request, body any) (validation.Errors, *Problem) {
+	// ParseMultipartForm hides why a form that is not multipart failed,
+	// such as being too large, so such a form is parsed on its own.
+	var err error
+	if requestMediaType(request) == MediaTypeMultipartForm {
+		err = request.ParseMultipartForm(bodyLimit)
+	} else {
+		err = request.ParseForm()
+	}
+	if err != nil {
 		if _, tooLarge := errors.AsType[*http.MaxBytesError](err); tooLarge {
-			return NewProblem(StatusContentTooLarge, "The body is larger than the API takes.")
+			return nil, NewProblem(StatusContentTooLarge, "The body is larger than the API takes.")
 		}
-		return BadRequest("The form could not be read.").Because(err)
+		return nil, BadRequest("The form could not be read.").Because(err)
 	}
 	value := reflect.ValueOf(body).Elem()
 	if value.Kind() != reflect.Struct {
-		return NewProblem(StatusUnsupportedMediaType, fmt.Sprintf("Send the body as %s.", MediaTypeJSON))
+		return nil, NewProblem(StatusUnsupportedMediaType, fmt.Sprintf("Send the body as %s.", MediaTypeJSON))
 	}
-	problem := Unprocessable("Some fields of the form do not hold what they should.")
+	var unreadable validation.Errors
 	for _, field := range reflect.VisibleFields(value.Type()) {
 		name, tagged := field.Tag.Lookup("form")
 		if !field.IsExported() || !tagged || name == "" || name == "-" {
@@ -116,13 +172,10 @@ func readForm(request *http.Request, body any) *Problem {
 			continue
 		}
 		if err := readFormField(texts, item); err != nil {
-			problem.Field(name, err.Error())
+			unreadable = append(unreadable, validation.Unreadable(name))
 		}
 	}
-	if len(problem.Fields) > 0 {
-		return problem
-	}
-	return nil
+	return unreadable, nil
 }
 
 // readFormField reads the texts of a form field into item: each text for a

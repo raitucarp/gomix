@@ -9,6 +9,7 @@ import (
 	"github.com/raitucarp/gomix/components/ui"
 	"github.com/raitucarp/gomix/element"
 	"github.com/raitucarp/gomix/theme"
+	"github.com/raitucarp/gomix/validation"
 	"github.com/tdewolff/parse/v2"
 	"github.com/tdewolff/parse/v2/css"
 )
@@ -191,4 +192,29 @@ func recipeCSS(t *testing.T) string {
 		}
 	}
 	return strings.Join(rules, "\n")
+}
+
+func TestValidationErrorsDrawTheFieldsFailure(t *testing.T) {
+	failures := validation.Errors{{Field: "email", Rule: validation.RuleEmail, Message: validation.Messages.Email()}}
+	control := element.Input().Element()
+	control.AddAttribute("name", "email")
+	html := Root(Label(element.Text("Email")), control).Id("email").ValidationErrors(failures).Element().Render()
+	for _, want := range []string{`aria-invalid="true"`, `id="email-error"`, "Enter a valid email address.", "data-gomix-phrase"} {
+		if !strings.Contains(html, want) {
+			t.Errorf("missing %s:\n%s", want, html)
+		}
+	}
+	if strings.Contains(html, `id="email-error" hidden`) {
+		t.Errorf("the error text is hidden:\n%s", html)
+	}
+
+	own := email().ValidationErrors(failures).Element().Render()
+	if strings.Count(own, "Enter a valid email address.") != 1 || strings.Contains(own, "data-gomix-phrase") {
+		t.Errorf("the field's own error text gave way:\n%s", own)
+	}
+
+	other := validation.Errors{{Field: "name", Rule: validation.RuleRequired, Message: validation.Messages.Required()}}
+	if html := email().ValidationErrors(other).Element().Render(); strings.Contains(html, `aria-invalid`) {
+		t.Errorf("another field's failure marked this one:\n%s", html)
+	}
 }
