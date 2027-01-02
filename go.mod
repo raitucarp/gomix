@@ -3,7 +3,7 @@ module github.com/raitucarp/gomix
 go 1.26.0
 
 require (
-	github.com/alecthomas/chroma/v2 v2.27.0
+	github.com/alecthomas/chroma/v3 v3.1.1
 	github.com/coder/websocket v1.8.17
 	github.com/raitucarp/gomix/addons/alpinejs v0.3.1
 	github.com/raitucarp/gomix/icons v0.1.2
@@ -16,6 +16,6 @@ require (
 )
 
 require (
-	github.com/dlclark/regexp2/v2 v2.2.1 // indirect
+	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 )

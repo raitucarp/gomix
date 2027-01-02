@@ -73,7 +73,6 @@ require (
 )
 
 require (
-	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
 	github.com/alecthomas/chroma/v3 v3.1.1 // indirect
 	github.com/coder/websocket v1.8.17 // indirect
 	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
