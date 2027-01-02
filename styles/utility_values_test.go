@@ -70,6 +70,9 @@ func TestUtilityValues(t *testing.T) {
 		{"GridColumnTracks(AutoFitTracks(Between))", GridColumnTracks(value.AutoFitTracks(value.Between(value.Rem(12), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr))"}},
 		{"GridColumnTracks(RepeatTracks(3, Between))", GridColumnTracks(value.RepeatTracks(3, value.Between(value.Px(0), value.FreeSpace(1)))), []string{"grid-template-columns:repeat(3, minmax(0px, 1fr))"}},
 		{"GridRowTracks(Auto(), FreeSpace(1), Auto())", GridRowTracks(value.Auto(), value.FreeSpace(1), value.Auto()), []string{"grid-template-rows:auto 1fr auto"}},
+		{"InsetFull()", InsetFull(), []string{"inset:100%}"}},
+		{"NegTopFull()", NegTopFull(), []string{"top:-100%}"}},
+		{"EndFull()", EndFull(), []string{"inset-inline-end:100%}"}},
 	}
 	for _, c := range cases {
 		css := renderCSS(t, ".c", c.prop)
