@@ -27,7 +27,7 @@ func DownloadButton(code *RootComponent, fileName string, children ...components
 		file := standaloneImage(grid, code.margin).Render()
 		tag.AddAttribute("href", "data:image/svg+xml;base64,"+base64.StdEncoding.EncodeToString([]byte(file)))
 	} else {
-		tag.AriaDisabled(true)
+		tag.AriaDisabled()
 	}
 	return &DownloadButtonComponent{element: tag}
 }

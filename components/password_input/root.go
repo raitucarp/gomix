@@ -52,7 +52,7 @@ func toggle() *element.HtmlElement {
 	button := element.Button(showGlyph, hideGlyph).TypeButton().Element()
 	recipe.Part(button, partToggle)
 	button.AriaLabelTranslation(messages.Messages.ShowPassword())
-	button.AriaPressed(false)
+	button.AriaNotPressed()
 	button.AddAttributeBool("hidden") // shown once the script runs
 	toggleBinding.Bind(button)
 	return button
@@ -106,7 +106,7 @@ func (password *RootComponent) ToggleLabel(label string) *RootComponent {
 func (password *RootComponent) DefaultVisible() *RootComponent {
 	password.options.Visible = true
 	password.input.AddAttribute("type", "text")
-	password.toggle.AriaPressed(true)
+	password.toggle.AriaPressed()
 	password.attach()
 	return password
 }
@@ -172,7 +172,7 @@ func (password *RootComponent) ReadOnly() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (password *RootComponent) Invalid() *RootComponent {
-	password.input.AriaInvalid(true)
+	password.input.AriaInvalid()
 	password.element.AddAttributeBool("data-invalid")
 	return password
 }

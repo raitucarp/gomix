@@ -172,7 +172,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 func separatorOf(text string) *element.HtmlElement {
 	separator := element.Span(element.Text(text)).Element()
 	recipe.Part(separator, partSeparator)
-	separator.AriaHidden(true)
+	separator.AriaHidden()
 	return separator
 }
 
@@ -184,25 +184,25 @@ func (input *RootComponent) states(target *element.HtmlElement) {
 		if native {
 			target.AddAttributeBool("disabled")
 		} else {
-			target.AriaDisabled(true)
+			target.AriaDisabled()
 		}
 	}
 	if input.readOnly {
 		if native {
 			target.AddAttributeBool("readonly")
 		} else {
-			target.AriaReadOnly(true)
+			target.AriaReadOnly()
 		}
 	}
 	if input.required {
 		if native {
 			target.AddAttributeBool("required")
 		} else {
-			target.AriaRequired(true)
+			target.AriaRequired()
 		}
 	}
 	if input.invalid {
-		target.AriaInvalid(true)
+		target.AriaInvalid()
 	}
 }
 

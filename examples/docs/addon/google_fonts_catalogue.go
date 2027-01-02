@@ -93,7 +93,7 @@ func catalogueCards(fonts []CatalogueFont) *HtmlElement {
 	grid := catalogueRecipe.Part(Div().Element(), RootPart)
 	for _, font := range fonts {
 		sample := Span(Text(catalogueSampleText)).Element().Style(font.Apply)
-		sample.AriaHidden(true)
+		sample.AriaHidden()
 		card := catalogueRecipe.Part(Div(
 			catalogueRecipe.Part(Span(Text(font.Family)).Element(), catalogueFamily),
 			catalogueRecipe.Part(sample, catalogueSample),

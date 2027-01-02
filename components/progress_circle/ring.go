@@ -13,7 +13,7 @@ const (
 func ring() (svg *element.HtmlElement, rangeCircle *element.HtmlElement) {
 	svg = element.Svg().ViewBox(0, 0, 100, 100).Element()
 	recipe.Part(svg, partSvg)
-	svg.AriaHidden(true)
+	svg.AriaHidden()
 
 	track := circle()
 	recipe.Part(track, partTrack)

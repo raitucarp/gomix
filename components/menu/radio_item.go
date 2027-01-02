@@ -19,7 +19,7 @@ func RadioItem(value string, children ...components.IsComponent) *RadioItemCompo
 	tag := newItem(partItem, element.AriaRoleMenuItemRadio, value, nil)
 	tag.Children(indicator(ui.GlyphDot))
 	appendChildren(tag, children)
-	tag.AriaChecked(false)
+	tag.AriaNotChecked()
 	return &RadioItemComponent{value: value, element: tag}
 }
 

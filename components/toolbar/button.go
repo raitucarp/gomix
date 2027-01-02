@@ -37,7 +37,7 @@ func (button *ButtonComponent) Label(label string) *ButtonComponent {
 // Pressed shows the button as switched on, as a formatting toggle that
 // applies to the current selection.
 func (button *ButtonComponent) Pressed() *ButtonComponent {
-	button.element.AriaPressed(true)
+	button.element.AriaPressed()
 	return button
 }
 

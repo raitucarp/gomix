@@ -118,7 +118,7 @@ func (rating *RootComponent) AllowHalf() *RootComponent {
 func (rating *RootComponent) ReadOnly() *RootComponent {
 	rating.readOnly = true
 	rating.element.AddAttributeBool("data-readonly")
-	rating.element.AriaReadOnly(true)
+	rating.element.AriaReadOnly()
 	rating.render()
 	return rating
 }
@@ -127,7 +127,7 @@ func (rating *RootComponent) ReadOnly() *RootComponent {
 func (rating *RootComponent) Disabled() *RootComponent {
 	rating.disabled = true
 	rating.element.AddAttributeBool("data-disabled")
-	rating.element.AriaDisabled(true)
+	rating.element.AriaDisabled()
 	rating.render()
 	return rating
 }
@@ -135,7 +135,7 @@ func (rating *RootComponent) Disabled() *RootComponent {
 // Required requires a score before the form submits.
 func (rating *RootComponent) Required() *RootComponent {
 	rating.required = true
-	rating.element.AriaRequired(true)
+	rating.element.AriaRequired()
 	rating.render()
 	return rating
 }

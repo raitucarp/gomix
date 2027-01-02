@@ -310,7 +310,7 @@ func (e *HtmlElement) aria(property ariaProperty, value string) *HtmlElement {
 // Aria sets a WAI-ARIA state or property by its name.
 //
 // Deprecated: use the method named after the property, such as
-// AriaHidden(true) or AriaLabel(text), whose name cannot be misspelled.
+// AriaHidden() or AriaLabel(text), whose name cannot be misspelled.
 func (e *HtmlElement) Aria(property ariaProperty, value string) *HtmlElement {
 	return e.aria(property, value)
 }

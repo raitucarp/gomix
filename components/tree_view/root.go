@@ -80,14 +80,19 @@ func (view *RootComponent) update() {
 		item.row.RemoveAttribute("data-selected")
 		if view.options.Checkboxes {
 			state := checkState(item, checked)
-			if state == statePartlyChecked {
+			switch state {
+			case statePartlyChecked:
 				item.element.AriaCheckedMixed()
-			} else {
-				item.element.AriaChecked(state == stateChecked)
+			case stateChecked:
+				item.element.AriaChecked()
+			default:
+				item.element.AriaNotChecked()
 			}
 			item.checkbox.AddAttribute("data-state", string(state))
+		} else if selected {
+			item.element.AriaSelected()
 		} else {
-			item.element.AriaSelected(selected)
+			item.element.AriaNotSelected()
 		}
 		if selected {
 			item.row.AddAttributeBool("data-selected")
@@ -98,7 +103,11 @@ func (view *RootComponent) update() {
 		if item.group != nil {
 			open := slices.Contains(view.options.Expanded, item.value)
 			state := map[bool]string{true: "open", false: "closed"}[open]
-			item.element.AriaExpanded(open)
+			if open {
+				item.element.AriaExpanded()
+			} else {
+				item.element.AriaNotExpanded()
+			}
 			item.row.AddAttribute("data-state", state)
 			item.indicator.AddAttribute("data-state", state)
 			item.group.RemoveAttribute("hidden")
@@ -163,7 +172,7 @@ func (view *RootComponent) DefaultValue(values ...string) *RootComponent {
 // selection.
 func (view *RootComponent) Multiple() *RootComponent {
 	view.options.Multiple = true
-	view.tree.AriaMultiselectable(true)
+	view.tree.AriaMultiselectable()
 	view.update()
 	return view
 }

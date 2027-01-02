@@ -23,7 +23,7 @@ func Label(children ...components.IsComponent) *LabelComponent {
 	}
 	indicator := element.Span(element.Text("*")).Element()
 	recipe.Part(indicator, partRequiredIndicator)
-	indicator.AriaHidden(true)
+	indicator.AriaHidden()
 	indicator.AddAttributeBool("hidden")
 	theElement.Children(indicator)
 	return &LabelComponent{element: theElement, indicator: indicator}

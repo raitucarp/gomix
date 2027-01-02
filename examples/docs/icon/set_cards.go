@@ -28,7 +28,7 @@ func setCard(entry IconSetPage) IsComponent {
 	for _, sample := range samplesOf(icons, entry.Prefix) {
 		picture := sample.Icon().Element()
 		SvgFrom(picture).Width(sampleIconSize).Height(sampleIconSize)
-		picture.AriaHidden(true)
+		picture.AriaHidden()
 		strip.Children(picture)
 	}
 	facts := Div(

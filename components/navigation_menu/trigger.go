@@ -19,7 +19,7 @@ func Trigger(children ...components.IsComponent) *TriggerComponent {
 	tag := element.Button().Element()
 	recipe.Part(tag, partTrigger)
 	tag.AddAttribute("type", "button")
-	tag.AriaExpanded(false)
+	tag.AriaNotExpanded()
 	tag.AddAttribute("data-state", "closed")
 	behavior.RovingItem(tag)
 	triggerBinding.Bind(tag)

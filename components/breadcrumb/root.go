@@ -64,7 +64,7 @@ func (breadcrumb *RootComponent) newSeparator() *element.HtmlElement {
 	theElement := element.Li().Element()
 	recipe.Part(theElement, partSeparator)
 	theElement.RolePresentation()
-	theElement.AriaHidden(true)
+	theElement.AriaHidden()
 	if len(breadcrumb.separator) == 0 {
 		theElement.Children(glyph.Render(ui.GlyphChevronRight))
 		return theElement

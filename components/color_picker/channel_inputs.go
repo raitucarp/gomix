@@ -78,7 +78,7 @@ func (field channelField) render() *element.HtmlElement {
 
 	letter := element.Span(element.Text(field.letter)).Element()
 	recipe.Part(letter, partChannelLabel)
-	letter.AriaHidden(true)
+	letter.AriaHidden()
 
 	element := element.Span(letter).Element()
 	element.ChangeTagName("label")

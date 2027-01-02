@@ -18,7 +18,7 @@ func Trigger(children ...components.IsComponent) *TriggerComponent {
 	recipe.Part(tag, partTrigger)
 	appendChildren(tag, children)
 	tag.AriaHasPopupMenu()
-	tag.AriaExpanded(false)
+	tag.AriaNotExpanded()
 	return &TriggerComponent{element: tag}
 }
 

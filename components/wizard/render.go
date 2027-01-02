@@ -102,7 +102,7 @@ func (wizard *RootComponent[Value]) forward(hidden bool) *button.RootComponent {
 	if hidden {
 		recipe.Part(forward.Element(), partDefault)
 		forward.Element().AddAttribute("tabindex", "-1")
-		forward.Element().AriaHidden(true)
+		forward.Element().AriaHidden()
 	}
 	return forward
 }

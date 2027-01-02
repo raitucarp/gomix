@@ -32,7 +32,7 @@ func List(triggers ...*TriggerComponent) *ListComponent {
 func (list *ListComponent) Indicator() *ListComponent {
 	indicator := element.Span().Element()
 	recipe.Part(indicator, partIndicator)
-	indicator.AriaHidden(true)
+	indicator.AriaHidden()
 	list.element.Children(indicator)
 	return list
 }

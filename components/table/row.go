@@ -23,7 +23,7 @@ func Row(cells ...components.IsComponent) *RowComponent {
 // Selected tints the row and marks it selected, as in a table of rows
 // someone has checked.
 func (row *RowComponent) Selected() *RowComponent {
-	row.element.AriaSelected(true)
+	row.element.AriaSelected()
 	return row
 }
 

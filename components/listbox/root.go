@@ -118,7 +118,7 @@ func (listbox *RootComponent) DefaultValue(values ...string) *RootComponent {
 // Multiple lets the user select several options.
 func (listbox *RootComponent) Multiple() *RootComponent {
 	listbox.options.Multiple = true
-	listbox.content.AriaMultiselectable(true)
+	listbox.content.AriaMultiselectable()
 	listbox.update()
 	return listbox
 }
@@ -161,7 +161,7 @@ func (listbox *RootComponent) Loop() *RootComponent {
 // Disabled dims the listbox and keeps it out of the focus order.
 func (listbox *RootComponent) Disabled() *RootComponent {
 	listbox.element.AddAttributeBool("data-disabled")
-	listbox.content.AriaDisabled(true)
+	listbox.content.AriaDisabled()
 	listbox.content.TabIndex(-1)
 	for _, item := range listbox.items {
 		item.Disabled()

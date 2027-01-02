@@ -19,7 +19,7 @@ func Root() *RootComponent {
 	tag := element.Span(dot).Element()
 	recipe.Part(tag, ui.RootPart)
 	tag.AddAttribute("data-state", stateUnchecked)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return &RootComponent{element: tag}
 }
 

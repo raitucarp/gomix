@@ -41,7 +41,7 @@ func fillCount(count *element.HtmlElement, unread int) {
 	}
 	number := element.Span(element.Text(strconv.Itoa(unread))).Element()
 	recipe.Part(number, partCountNumber)
-	number.AriaHidden(true)
+	number.AriaHidden()
 	said := element.Span(element.Translation(messages.Messages.UnreadNotifications(unread))).Element()
 	recipe.Part(said, partCountPhrase)
 	count.Children(number, said)

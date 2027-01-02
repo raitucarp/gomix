@@ -109,7 +109,7 @@ func (plan *PlanComponent) featureList() *element.HtmlElement {
 	recipe.Part(list, partFeatures)
 	for _, feature := range plan.features {
 		check := ui.RenderGlyph(ui.GlyphCheck)
-		check.AriaHidden(true)
+		check.AriaHidden()
 		recipe.Part(check, partCheck)
 		item := element.Li(check, feature.Element()).Element()
 		recipe.Part(item, partFeature)

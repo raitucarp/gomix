@@ -84,7 +84,7 @@ func (image *RootComponent) Fallback(children ...components.IsComponent) *RootCo
 	if image.fallback == nil {
 		image.fallback = element.Span().Element()
 		recipe.Part(image.fallback, partFallback)
-		image.fallback.AriaHidden(true)
+		image.fallback.AriaHidden()
 		image.element.Children(image.fallback)
 	}
 	if len(children) == 0 {

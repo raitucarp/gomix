@@ -65,7 +65,7 @@ func (alert *RootComponent) setIcon(icon *element.HtmlElement) {
 	for child := node.FirstChild; child != nil; child = node.FirstChild {
 		node.RemoveChild(child)
 	}
-	icon.AriaHidden(true)
+	icon.AriaHidden()
 	alert.indicator.Children(icon)
 }
 

@@ -71,7 +71,7 @@ func packageFacts(documented ReferencePackage) []packageFact {
 // factChip shows one count with the icon of its kind.
 func factChip(fact packageFact, style []ApplyProp) *HtmlElement {
 	return Span(
-		Span(Icon(kindIcons[fact.kind]()).SizeXs()).Element().AriaHidden(true).Element().Style(factIconStyle...),
+		Span(Icon(kindIcons[fact.kind]()).SizeXs()).Element().AriaHidden().Element().Style(factIconStyle...),
 		Text(fact.text),
 	).Element().Style(style...)
 }

@@ -58,7 +58,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	combobox.input.RoleCombobox()
 	combobox.input.AddAttribute("autocomplete", "off")
 	combobox.input.AriaAutoCompleteList()
-	combobox.input.AriaExpanded(false)
+	combobox.input.AriaNotExpanded()
 	combobox.input.AriaControls(id + "-list")
 	inputBinding.Bind(combobox.input)
 
@@ -72,7 +72,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	trigger := element.Button(glyph.Render(ui.GlyphChevronDown)).TypeButton().Element()
 	recipe.Part(trigger, partTrigger)
 	trigger.AriaLabelTranslation(messages.Messages.ShowSuggestions())
-	trigger.AriaExpanded(false)
+	trigger.AriaNotExpanded()
 	trigger.AriaControls(id + "-list")
 	trigger.TabIndex(-1)
 	triggerBinding.Bind(trigger)
@@ -189,7 +189,7 @@ func (combobox *RootComponent) Creatable(prompt string) *RootComponent {
 	create.AddAttribute("data-option", "")
 	create.AddAttribute("data-create", "")
 	create.AddAttribute("data-value", "")
-	create.AriaSelected(false)
+	create.AriaNotSelected()
 	create.AddAttributeBool("hidden")
 	optionBinding.Bind(create)
 	createBinding.Bind(create)
@@ -249,7 +249,7 @@ func (combobox *RootComponent) Disabled() *RootComponent {
 // technology.
 func (combobox *RootComponent) Invalid() *RootComponent {
 	combobox.element.AddAttributeBool("data-invalid")
-	combobox.input.AriaInvalid(true)
+	combobox.input.AriaInvalid()
 	return combobox
 }
 

@@ -57,7 +57,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	field.trigger.Id(field.identifier.Part("trigger"))
 	field.trigger.RoleCombobox()
 	field.trigger.AriaHasPopupListBox()
-	field.trigger.AriaExpanded(false)
+	field.trigger.AriaNotExpanded()
 	field.trigger.AriaControls(field.identifier + "-content")
 	triggerBinding.Bind(field.trigger)
 	valueTextBinding.Bind(field.valueText)
@@ -190,7 +190,7 @@ func (field *RootComponent) DefaultValue(values ...string) *RootComponent {
 func (field *RootComponent) Multiple() *RootComponent {
 	field.options.Multiple = true
 	field.native.AddAttributeBool("multiple")
-	field.content.AriaMultiselectable(true)
+	field.content.AriaMultiselectable()
 	field.update()
 	return field
 }
@@ -235,8 +235,8 @@ func (field *RootComponent) Disabled() *RootComponent {
 // technology.
 func (field *RootComponent) Invalid() *RootComponent {
 	field.element.AddAttributeBool("data-invalid")
-	field.native.AriaInvalid(true)
-	field.trigger.AriaInvalid(true)
+	field.native.AriaInvalid()
+	field.trigger.AriaInvalid()
 	return field
 }
 
@@ -244,7 +244,7 @@ func (field *RootComponent) Invalid() *RootComponent {
 func (field *RootComponent) Required() *RootComponent {
 	field.element.AddAttributeBool("data-required")
 	field.native.AddAttributeBool("required")
-	field.trigger.AriaRequired(true)
+	field.trigger.AriaRequired()
 	return field
 }
 

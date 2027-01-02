@@ -30,7 +30,7 @@ type RootComponent struct {
 // popover, list, count and live region start with it.
 func Root(identifier string, items ...*ItemComponent) *RootComponent {
 	bell := glyph.Render(ui.GlyphBell)
-	bell.AriaHidden(true)
+	bell.AriaHidden()
 	name := element.Span(element.Translation(messages.Messages.Notifications())).Element()
 	recipe.Part(name, partTriggerLabel)
 	count := element.Span().Element()

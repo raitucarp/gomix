@@ -26,7 +26,7 @@ func TypingIndicator(name string) *TypingIndicatorComponent {
 
 	bubble := element.Span().Element()
 	typingRecipe.Part(bubble, partBubble)
-	bubble.AriaHidden(true)
+	bubble.AriaHidden()
 	for range 3 {
 		dot := element.Span().Element()
 		typingRecipe.Part(dot, partDot)
@@ -52,7 +52,7 @@ func TypingIndicator(name string) *TypingIndicatorComponent {
 func (indicator *TypingIndicatorComponent) Avatar(avatar components.IsComponent) *TypingIndicatorComponent {
 	holder := element.Div().Element()
 	typingRecipe.Part(holder, partAvatar)
-	holder.AriaHidden(true)
+	holder.AriaHidden()
 	holder.Children(avatar.Element())
 	node := indicator.element.GetNode()
 	node.InsertBefore(holder.GetNode(), node.FirstChild)

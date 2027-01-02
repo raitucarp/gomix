@@ -47,7 +47,7 @@ func Root(name string, entries ...Entry) *RootComponent {
 	palette.input.AddAttribute("autocomplete", "off")
 	palette.input.NoSpellcheck()
 	palette.input.AriaAutoCompleteList()
-	palette.input.AriaExpanded(true)
+	palette.input.AriaExpanded()
 	palette.input.AriaControls(element.ElementIdentifier(id + "-list"))
 	palette.input.AriaLabelTranslation(messages.Messages.SearchCommands())
 	inputBinding.Bind(palette.input)

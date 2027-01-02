@@ -164,7 +164,7 @@ func (upload *RootComponent) Disabled() *RootComponent {
 
 // Invalid marks the field as failing validation.
 func (upload *RootComponent) Invalid() *RootComponent {
-	upload.input.AriaInvalid(true)
+	upload.input.AriaInvalid()
 	upload.element.AddAttributeBool("data-invalid")
 	return upload
 }

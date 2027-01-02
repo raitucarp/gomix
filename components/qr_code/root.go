@@ -81,7 +81,7 @@ func (code *RootComponent) Label(text string) *RootComponent {
 func (code *RootComponent) Overlay(children ...components.IsComponent) *RootComponent {
 	overlay := element.Div().Element()
 	recipe.Part(overlay, partOverlay)
-	overlay.AriaHidden(true)
+	overlay.AriaHidden()
 	for _, child := range children {
 		overlay.Children(child.Element())
 	}

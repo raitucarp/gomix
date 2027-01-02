@@ -17,7 +17,7 @@ func MessageAvatar(avatar components.IsComponent) *MessageAvatarComponent {
 	part := element.Div().Element()
 	messageRecipe.Part(part, partAvatar)
 	part.Children(avatar.Element())
-	part.AriaHidden(true)
+	part.AriaHidden()
 	return &MessageAvatarComponent{element: part}
 }
 

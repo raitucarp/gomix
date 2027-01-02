@@ -11,7 +11,7 @@ import (
 // day view of day when the scheduler has an address for it.
 func (scheduler *RootComponent) dayLabel(day time.Time, visible, full, part string) *element.HtmlElement {
 	shown := element.Span(element.Text(visible)).Element()
-	shown.AriaHidden(true)
+	shown.AriaHidden()
 	read := element.Span(element.Text(full)).Element()
 	recipe.Part(read, partHiddenLabel)
 

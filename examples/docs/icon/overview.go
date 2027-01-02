@@ -80,7 +80,7 @@ func iconColours() IsComponent {
 
 func decorativeIcon() IsComponent {
 	return Button(
-		LuDownload().Element().AriaHidden(true).Style(W(4), H(4)),
+		LuDownload().Element().AriaHidden().Style(W(4), H(4)),
 		Text("Download the report"),
 	).Element().Style(
 		InlineFlex(), ItemsCenter(), Gap(2), Px(4), Py(2), RoundedMd(),

@@ -16,7 +16,7 @@ func declaration(documented ReferencePackage, item ReferenceItem) *HtmlElement {
 		head.Children(nameHeading(item, A(Text(displayName(item))).Href("#"+id).Element().Style(declarationNameStyle...)).Id(ElementIdentifier(id)))
 	}
 	head.Children(
-		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().AriaHidden(true).Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
+		Span(Span(Icon(kindIcons[item.Kind]()).SizeXs()).Element().AriaHidden().Element().Style(kindIconStyle...), Text(kindLabels[item.Kind])).Element().Style(kindStyle...),
 		A(Text(item.File)).Href(itemSource(documented, item)).Element().
 			Title("Read the source").Style(sourceStyle...),
 	)

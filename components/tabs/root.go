@@ -70,11 +70,12 @@ func (tabs *RootComponent) identify(base string) {
 func (tabs *RootComponent) update() {
 	for _, trigger := range tabs.list.triggers {
 		selected := trigger.value == tabs.options.Value
-		trigger.element.AriaSelected(selected)
 		if selected {
+			trigger.element.AriaSelected()
 			trigger.element.AddAttributeBool("data-selected")
 			trigger.element.AddAttribute("tabindex", "0")
 		} else {
+			trigger.element.AriaNotSelected()
 			trigger.element.RemoveAttribute("data-selected")
 			trigger.element.AddAttribute("tabindex", "-1")
 		}

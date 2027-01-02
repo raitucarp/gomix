@@ -1,100 +1,100 @@
 package element
 
-import "strconv"
+// The WAI-ARIA states and properties of the true/false type. Each has a
+// method for true and an AriaNot method for false; leaving the attribute
+// out means false.
 
-// AriaAtomic says whether a live region is read out whole when part of it changes.
-func (e *HtmlElement) AriaAtomic(state bool) *HtmlElement {
-	return e.aria(ariaPropertyAtomic, strconv.FormatBool(state))
+// AriaAtomic has a live region read out whole when part of it changes,
+// writing aria-atomic="true".
+func (e *HtmlElement) AriaAtomic() *HtmlElement {
+	return e.aria(ariaPropertyAtomic, ariaTrue)
 }
 
-// AriaBusy says whether the element is being changed, so assistive technology waits for it.
-func (e *HtmlElement) AriaBusy(state bool) *HtmlElement {
-	return e.aria(ariaPropertyBusy, strconv.FormatBool(state))
+// AriaNotAtomic has a live region read out only the part that changed,
+// writing aria-atomic="false".
+func (e *HtmlElement) AriaNotAtomic() *HtmlElement {
+	return e.aria(ariaPropertyAtomic, ariaFalse)
 }
 
-// AriaDisabled says whether the element can be used.
-func (e *HtmlElement) AriaDisabled(state bool) *HtmlElement {
-	return e.aria(ariaPropertyDisabled, strconv.FormatBool(state))
+// AriaBusy says the element is being changed, so assistive technology
+// waits for it, writing aria-busy="true".
+func (e *HtmlElement) AriaBusy() *HtmlElement {
+	return e.aria(ariaPropertyBusy, ariaTrue)
 }
 
-// AriaExpanded says whether what the element controls is shown.
-func (e *HtmlElement) AriaExpanded(state bool) *HtmlElement {
-	return e.aria(ariaPropertyExpanded, strconv.FormatBool(state))
+// AriaNotBusy says the element is not being changed, writing
+// aria-busy="false".
+func (e *HtmlElement) AriaNotBusy() *HtmlElement {
+	return e.aria(ariaPropertyBusy, ariaFalse)
 }
 
-// AriaHidden hides the element from assistive technology, or shows it again.
-func (e *HtmlElement) AriaHidden(state bool) *HtmlElement {
-	return e.aria(ariaPropertyHidden, strconv.FormatBool(state))
+// AriaDisabled says the element cannot be used, writing
+// aria-disabled="true".
+func (e *HtmlElement) AriaDisabled() *HtmlElement {
+	return e.aria(ariaPropertyDisabled, ariaTrue)
 }
 
-// AriaModal says whether a dialog keeps the rest of the page out of reach.
-func (e *HtmlElement) AriaModal(state bool) *HtmlElement {
-	return e.aria(ariaPropertyModal, strconv.FormatBool(state))
+// AriaNotDisabled says the element can be used, writing
+// aria-disabled="false".
+func (e *HtmlElement) AriaNotDisabled() *HtmlElement {
+	return e.aria(ariaPropertyDisabled, ariaFalse)
 }
 
-// AriaMultiline says whether a text box takes more than one line.
-func (e *HtmlElement) AriaMultiline(state bool) *HtmlElement {
-	return e.aria(ariaPropertyMultiline, strconv.FormatBool(state))
+// AriaModal says a dialog keeps the rest of the page out of reach,
+// writing aria-modal="true".
+func (e *HtmlElement) AriaModal() *HtmlElement {
+	return e.aria(ariaPropertyModal, ariaTrue)
 }
 
-// AriaMultiselectable says whether more than one item can be chosen.
-func (e *HtmlElement) AriaMultiselectable(state bool) *HtmlElement {
-	return e.aria(ariaPropertyMultiselectable, strconv.FormatBool(state))
+// AriaNotModal says a dialog leaves the rest of the page in reach,
+// writing aria-modal="false".
+func (e *HtmlElement) AriaNotModal() *HtmlElement {
+	return e.aria(ariaPropertyModal, ariaFalse)
 }
 
-// AriaReadOnly says whether the value can be read but not changed.
-func (e *HtmlElement) AriaReadOnly(state bool) *HtmlElement {
-	return e.aria(ariaPropertyReadOnly, strconv.FormatBool(state))
+// AriaMultiline says a text box takes more than one line, writing
+// aria-multiline="true".
+func (e *HtmlElement) AriaMultiline() *HtmlElement {
+	return e.aria(ariaPropertyMultiline, ariaTrue)
 }
 
-// AriaRequired says whether a value must be given.
-func (e *HtmlElement) AriaRequired(state bool) *HtmlElement {
-	return e.aria(ariaPropertyRequired, strconv.FormatBool(state))
+// AriaNotMultiline says a text box takes one line, writing
+// aria-multiline="false".
+func (e *HtmlElement) AriaNotMultiline() *HtmlElement {
+	return e.aria(ariaPropertyMultiline, ariaFalse)
 }
 
-// AriaSelected says whether an option, tab or cell is chosen.
-func (e *HtmlElement) AriaSelected(state bool) *HtmlElement {
-	return e.aria(ariaPropertySelected, strconv.FormatBool(state))
+// AriaMultiselectable says more than one item can be chosen, writing
+// aria-multiselectable="true".
+func (e *HtmlElement) AriaMultiselectable() *HtmlElement {
+	return e.aria(ariaPropertyMultiselectable, ariaTrue)
 }
 
-// AriaChecked says whether a checkbox, radio or switch is checked.
-func (e *HtmlElement) AriaChecked(state bool) *HtmlElement {
-	return e.aria(ariaPropertyChecked, strconv.FormatBool(state))
+// AriaNotMultiselectable says one item at most can be chosen, writing
+// aria-multiselectable="false".
+func (e *HtmlElement) AriaNotMultiselectable() *HtmlElement {
+	return e.aria(ariaPropertyMultiselectable, ariaFalse)
 }
 
-// AriaCheckedMixed says that some of the items it stands for are checked, and some are not.
-func (e *HtmlElement) AriaCheckedMixed() *HtmlElement {
-	return e.aria(ariaPropertyChecked, ariaMixed)
+// AriaReadOnly says the value can be read but not changed, writing
+// aria-readonly="true".
+func (e *HtmlElement) AriaReadOnly() *HtmlElement {
+	return e.aria(ariaPropertyReadOnly, ariaTrue)
 }
 
-// AriaPressed says whether a toggle button is pressed.
-func (e *HtmlElement) AriaPressed(state bool) *HtmlElement {
-	return e.aria(ariaPropertyPressed, strconv.FormatBool(state))
+// AriaNotReadOnly says the value can be changed, writing
+// aria-readonly="false".
+func (e *HtmlElement) AriaNotReadOnly() *HtmlElement {
+	return e.aria(ariaPropertyReadOnly, ariaFalse)
 }
 
-// AriaPressedMixed says that some of the buttons it stands for are pressed, and some are not.
-func (e *HtmlElement) AriaPressedMixed() *HtmlElement {
-	return e.aria(ariaPropertyPressed, ariaMixed)
+// AriaRequired says a value must be given, writing aria-required="true".
+func (e *HtmlElement) AriaRequired() *HtmlElement {
+	return e.aria(ariaPropertyRequired, ariaTrue)
 }
 
-// AriaInvalid says whether the value is wrong.
-func (e *HtmlElement) AriaInvalid(state bool) *HtmlElement {
-	return e.aria(ariaPropertyInvalid, strconv.FormatBool(state))
+// AriaNotRequired says a value may be left out, writing
+// aria-required="false".
+func (e *HtmlElement) AriaNotRequired() *HtmlElement {
+	return e.aria(ariaPropertyRequired, ariaFalse)
 }
-
-// AriaInvalidGrammar says the value has a grammatical error.
-func (e *HtmlElement) AriaInvalidGrammar() *HtmlElement {
-	return e.aria(ariaPropertyInvalid, ariaInvalidGrammar)
-}
-
-// AriaInvalidSpelling says the value has a spelling mistake.
-func (e *HtmlElement) AriaInvalidSpelling() *HtmlElement {
-	return e.aria(ariaPropertyInvalid, ariaInvalidSpelling)
-}
-
-// The values of states that are more than true or false.
-const (
-	ariaMixed           = "mixed"
-	ariaInvalidGrammar  = "grammar"
-	ariaInvalidSpelling = "spelling"
-)

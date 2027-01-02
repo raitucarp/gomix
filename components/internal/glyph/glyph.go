@@ -60,7 +60,7 @@ func Render(name Name) *element.HtmlElement {
 
 	el := icon().Element()
 	element.SvgFrom(el).Size(value.Em(1))
-	el.AriaHidden(true)
+	el.AriaHidden()
 	el.AddAttribute("data-glyph", string(name))
 	return el
 }

@@ -149,7 +149,7 @@ func (block *RootComponent) content() *element.HtmlElement {
 		}
 		if block.lineNumbers {
 			label := element.Span(element.Text(strconv.Itoa(number))).Element().Class(recipe.ClassOf(partLineNumber))
-			label.AriaHidden(true)
+			label.AriaHidden()
 			line.Children(label)
 		}
 		for _, piece := range segments {

@@ -10,8 +10,8 @@ func TestAriaMethodsWriteTheirAttributes(t *testing.T) {
 		element *HtmlElement
 		want    string
 	}{
-		{Div().Element().AriaHidden(true), `aria-hidden="true"`},
-		{Div().Element().AriaExpanded(false), `aria-expanded="false"`},
+		{Div().Element().AriaHidden(), `aria-hidden="true"`},
+		{Div().Element().AriaNotExpanded(), `aria-expanded="false"`},
 		{Div().Element().AriaCheckedMixed(), `aria-checked="mixed"`},
 		{Div().Element().AriaInvalidSpelling(), `aria-invalid="spelling"`},
 		{Div().Element().AriaLivePolite(), `aria-live="polite"`},

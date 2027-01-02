@@ -93,7 +93,7 @@ func (pin *RootComponent) cell(index int, characters []rune) *element.HtmlElemen
 		cell.AddAttributeBool("required")
 	}
 	if pin.invalid {
-		cell.AriaInvalid(true)
+		cell.AriaInvalid()
 	}
 	cellBinding.Bind(cell)
 	return cell

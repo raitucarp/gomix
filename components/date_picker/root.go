@@ -86,7 +86,7 @@ func (picker *RootComponent) update() {
 		control.Children(picker.input("start", messages.Messages.StartDate(), messages.Messages.NamedStartDate(picker.label), 0))
 		separator := element.Span(element.Text("–")).Element()
 		recipe.Part(separator, partRangeSeparator)
-		separator.AriaHidden(true)
+		separator.AriaHidden()
 		control.Children(separator, picker.input("end", messages.Messages.EndDate(), messages.Messages.NamedEndDate(picker.label), 1))
 	} else {
 		control.Children(picker.input("date", messages.Messages.Date(), messages.Messages.NamedDate(picker.label), 0))
@@ -207,7 +207,11 @@ func (picker *RootComponent) presetList() *element.HtmlElement {
 		recipe.Part(button, partPreset)
 		value := preset.value(picker.isRange)
 		button.AddAttribute("data-value", value)
-		button.AriaPressed(value == current)
+		if value == current {
+			button.AriaPressed()
+		} else {
+			button.AriaNotPressed()
+		}
 		presetBinding.Bind(button)
 		list.Children(button)
 	}

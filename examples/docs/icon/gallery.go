@@ -8,7 +8,7 @@ func gallery(icons []GalleryIcon) *HtmlElement {
 	for _, entry := range icons {
 		picture := entry.Icon().Element()
 		SvgFrom(picture).Width(galleryIconSize).Height(galleryIconSize)
-		picture.AriaHidden(true)
+		picture.AriaHidden()
 		grid.Children(galleryRecipe.Part(Li(picture, Small(Text(entry.Name))).Element(), galleryCell))
 	}
 	return grid

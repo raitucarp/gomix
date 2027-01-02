@@ -12,7 +12,7 @@ type ArrowComponent struct {
 func Arrow() *ArrowComponent {
 	tag := element.Div().Element()
 	recipe.Part(tag, partArrow)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return &ArrowComponent{element: tag}
 }
 

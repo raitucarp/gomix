@@ -29,7 +29,7 @@ func Glyph(name ui.GlyphName) *RootComponent {
 // decorate makes element an icon.
 func decorate(tag *element.HtmlElement) *RootComponent {
 	recipe.Part(tag, ui.RootPart)
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return &RootComponent{element: tag}
 }
 

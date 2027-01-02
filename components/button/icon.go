@@ -27,6 +27,6 @@ func decorative(icon components.IsComponent) components.IsComponent {
 	if tag.GetAttribute("data-scope") == "" {
 		recipe.Part(tag, partIcon)
 	}
-	tag.AriaHidden(true)
+	tag.AriaHidden()
 	return icon
 }
