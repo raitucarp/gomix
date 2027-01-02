@@ -286,7 +286,7 @@ func VariantNameOfAttr(attr string) StyleVariant {
 		return v
 	}
 	if v, ok := paramVariantByName(attr); ok {
-		return v
+		return v.template
 	}
 	return StyleVariant(attr)
 }
