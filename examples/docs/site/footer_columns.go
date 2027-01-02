@@ -49,9 +49,9 @@ func footerLinkColumns() IsComponent {
 		list := Ul().Element().Style(footerListStyle...)
 		for _, entry := range column.links {
 			list.Children(Li(A(
-				Span(Icon(entry.icon()).SizeInherit()).Element().Style(footerLinkIconStyle...),
+				Icon(entry.icon()).BeforeParent(),
 				Translation(entry.text),
-			).Href(entry.address).Element().Style(footerLinkStyle...)))
+			).Href(entry.address)))
 		}
 		columns.Children(Div(P(Translation(column.title)).Element().Style(footerHeadingStyle...), list))
 	}
@@ -59,9 +59,12 @@ func footerLinkColumns() IsComponent {
 }
 
 var (
-	footerColumnsStyle  = []ApplyProp{CssGrid(), GridCols(2), Gap(8), Sm(GridCols(3))}
-	footerHeadingStyle  = []ApplyProp{M(0), Mb(3), TextSm(), FontSemibold()}
-	footerListStyle     = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(2.5)}
-	footerLinkStyle     = []ApplyProp{CssFlex(), ItemsCenter(), Gap(2), TextSm(), TextColor(TokenInkSoft), NoUnderline(), Hover(TextColor(TokenPaletteInk))}
-	footerLinkIconStyle = []ApplyProp{CssFlex(), W(4), H(4), ShrinkBy(Number(0)), TextColor(TokenPaletteInk)}
+	footerColumnsStyle = []ApplyProp{CssGrid(), GridCols(2), Gap(8), Sm(GridCols(3))}
+	footerHeadingStyle = []ApplyProp{M(0), Mb(3), TextSm(), FontSemibold()}
+	footerListStyle    = []ApplyProp{ListNone(), M(0), CssP(0), CssFlex(), FlexCol(), Gap(2.5), listLinks(footerLinkStyle...)}
+	// A link's icon is its ::before, drawn from the stylesheet.
+	footerLinkStyle = []ApplyProp{
+		CssFlex(), ItemsCenter(), Gap(2), TextSm(), TextColor(TokenInkSoft), NoUnderline(), Hover(TextColor(TokenPaletteInk)),
+		Before(W(4), H(4), TextColor(TokenPaletteInk)),
+	}
 )

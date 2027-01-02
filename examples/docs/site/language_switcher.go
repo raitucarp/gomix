@@ -30,7 +30,7 @@ func languageSwitcher(page *Page) IsComponent {
 		}
 		items = append(items, item)
 	}
-	trigger := MenuTrigger(Icon(LuLanguages()), Span(Text(page.Language().Name())).Element().Style(languageNameStyle...))
+	trigger := MenuTrigger(Icon(LuLanguages()).FromStylesheet(), Span(Text(page.Language().Name())).Element().Style(languageNameStyle...))
 	trigger.Element().AriaLabelTranslation(SiteMessages.Language()).Style(languageTriggerStyle...)
 	return Menu("site-languages", trigger, MenuContent(items...))
 }

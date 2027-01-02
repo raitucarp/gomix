@@ -11,13 +11,13 @@ const pageTop = "top"
 func footerBase() IsComponent {
 	return Div(
 		Span(
-			Span(Icon(LuScale()).SizeInherit()).Element().Style(footerBaseIconStyle...),
+			Span(Icon(LuScale()).BeforeParent()).Element().Style(footerBaseIconStyle...),
 			Translation(SiteMessages.Licence()),
 		).Element().Style(footerBaseItemStyle...),
 		Div(
 			colorSchemeToggle(),
 			A(
-				Span(Icon(LuArrowUp()).SizeInherit()).Element().Style(footerBaseIconStyle...),
+				Span(Icon(LuArrowUp()).BeforeParent()).Element().Style(footerBaseIconStyle...),
 				Translation(SiteMessages.BackToTop()),
 			).Href("#"+pageTop).Element().Style(append(append([]ApplyProp{}, footerBaseItemStyle...), footerBaseLinkStyle...)...),
 		).Element().Style(footerBaseEndStyle...),
@@ -30,7 +30,7 @@ var (
 		BorderT(), BorderColor(TokenEdgeFaint), TextXs(), TextColor(TokenInkFaint), Md(Px(8)),
 	}
 	footerBaseItemStyle = []ApplyProp{CssFlex(), ItemsCenter(), Gap(1.5)}
-	footerBaseIconStyle = []ApplyProp{CssFlex(), W(3.5), H(3.5), ShrinkBy(Number(0))}
+	footerBaseIconStyle = []ApplyProp{CssFlex(), W(3.5), H(3.5), ShrinkBy(Number(0)), Before(W(3.5), H(3.5))}
 	footerBaseEndStyle  = []ApplyProp{CssFlex(), ItemsCenter(), Gap(3)}
 	footerBaseLinkStyle = []ApplyProp{TextColor(TokenInkSoft), NoUnderline(), Hover(TextColor(TokenPaletteInk))}
 )

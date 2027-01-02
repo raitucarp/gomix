@@ -28,7 +28,7 @@ const siteMenuId = "site-menu"
 
 // menuButton opens the site's navigation on small screens.
 func menuButton(menu *DrawerRootComponent) IsComponent {
-	return DrawerTrigger(Icon(LuMenu())).Opens(menu).Element().AriaLabelTranslation(SiteMessages.Menu()).Style(menuButtonStyle...)
+	return DrawerTrigger(Icon(LuMenu()).FromStylesheet()).Opens(menu).Element().AriaLabelTranslation(SiteMessages.Menu()).Style(menuButtonStyle...)
 }
 
 // sectionLinks are the sections, each with its icon, under the headings of
@@ -42,7 +42,7 @@ func sectionLinks(current DocumentationPage) IsComponent {
 		}
 		for _, section := range group.Sections {
 			link := A(
-				Span(Icon(sectionIcon(section)).SizeSm()).Element().Style(drawerSectionIconStyle...),
+				Span(Icon(sectionIcon(section)).BeforeParent()).Element().Style(drawerSectionIconStyle...),
 				Translation(section.Title),
 			).Href(string(section.Path)).Element().Style(drawerSectionLinkStyle...)
 			if lone {
@@ -64,7 +64,7 @@ var (
 	// docks, so the bar's button only sets its size.
 	menuButtonStyle        = []ApplyProp{W(9), H(9), RoundedMd(), Hover(BgColor(TokenSurfaceTint))}
 	drawerSectionsStyle    = []ApplyProp{CssGrid(), GridCols(2), Gap(1), Mb(6), Pb(6), BorderB(), BorderColor(TokenEdgeFaint), Lg(Hidden())}
-	drawerSectionIconStyle = []ApplyProp{CssFlex(), TextColor(TokenPaletteInk)}
+	drawerSectionIconStyle = []ApplyProp{CssFlex(), TextColor(TokenPaletteInk), Before(W(4), H(4))}
 	drawerLoneSectionStyle = []ApplyProp{Mt(3)}
 	// A group's title spans both columns, over its sections.
 	drawerGroupTitleStyle = []ApplyProp{
