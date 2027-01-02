@@ -6,7 +6,7 @@ import (
 	"github.com/raitucarp/gomix/element"
 )
 
-// PolicySourceList holds the places a directive of a ContentSecurityPolicy lets
+// PolicySourceList holds the places a directive of a SecurityPolicy lets
 // a page load from, or run, built from PolicySources():
 //
 //	PolicySources().Self().Host("https://images.example.com").Data()

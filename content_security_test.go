@@ -35,7 +35,7 @@ func TestTheDefaultPolicyKeepsToTheSite(t *testing.T) {
 
 // policedPage writes an inline script and a style through the page's own
 // stylesheet.
-func policedApp(policy *ContentSecurityPolicy) http.Handler {
+func policedApp(policy *SecurityPolicy) http.Handler {
 	return AppHandler(
 		ContentSecurity(policy),
 		Web(

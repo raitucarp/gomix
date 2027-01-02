@@ -12,7 +12,7 @@ import (
 	"golang.org/x/net/html"
 )
 
-// HeaderContentSecurityPolicy carries a page's ContentSecurityPolicy, and
+// HeaderContentSecurityPolicy carries a page's SecurityPolicy, and
 // HeaderContentSecurityPolicyReportOnly one that only reports.
 const (
 	HeaderContentSecurityPolicy           HeaderName = "Content-Security-Policy"
@@ -39,7 +39,7 @@ const (
 // too, for the styles htmx adds itself.
 //
 //	App(ContentSecurity(NewContentSecurityPolicy()), Web(...))
-func ContentSecurity(policy *ContentSecurityPolicy) AppParam {
+func ContentSecurity(policy *SecurityPolicy) AppParam {
 	return func(app *Application) (Scope, func(params ...any)) {
 		return AppScope, func(...any) {
 			app.addLayer(layerSecurityPolicy, contentSecurityLayer(app, policy))
@@ -49,9 +49,9 @@ func ContentSecurity(policy *ContentSecurityPolicy) AppParam {
 
 // contentSecurityLayer sends the policy with a fresh nonce each request,
 // and gives the request's page that nonce.
-func contentSecurityLayer(app *Application, policy *ContentSecurityPolicy) Middleware {
+func contentSecurityLayer(app *Application, policy *SecurityPolicy) Middleware {
 	var learning sync.Once
-	var known *ContentSecurityPolicy
+	var known *SecurityPolicy
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
 			learning.Do(func() { known = policy.withWhatTheAppLoads(app) })
@@ -74,7 +74,7 @@ func contentSecurityLayer(app *Application, policy *ContentSecurityPolicy) Middl
 // withWhatTheAppLoads is the policy with the hosts of the app's own
 // scripts and stylesheets, and what its addons need, when it knows the
 // app.
-func (policy *ContentSecurityPolicy) withWhatTheAppLoads(app *Application) *ContentSecurityPolicy {
+func (policy *SecurityPolicy) withWhatTheAppLoads(app *Application) *SecurityPolicy {
 	known := policy.clone()
 	if !policy.knowsApp {
 		return known
