@@ -19,17 +19,4 @@ var englishCalendar = calendar{
 	},
 	joinLong:  "{1} at {0}",
 	joinShort: "{1}, {0}",
-	relative:  englishRelative,
-	one:       exactlyOne,
-}
-
-// englishRelative is how English writes relative times.
-var englishRelative = map[timeUnit]relativeUnit{
-	unitSecond: {"in {0} second", "in {0} seconds", "{0} second ago", "{0} seconds ago", "", "now", ""},
-	unitMinute: {"in {0} minute", "in {0} minutes", "{0} minute ago", "{0} minutes ago", "", "this minute", ""},
-	unitHour:   {"in {0} hour", "in {0} hours", "{0} hour ago", "{0} hours ago", "", "this hour", ""},
-	unitDay:    {"in {0} day", "in {0} days", "{0} day ago", "{0} days ago", "yesterday", "today", "tomorrow"},
-	unitWeek:   {"in {0} week", "in {0} weeks", "{0} week ago", "{0} weeks ago", "last week", "this week", "next week"},
-	unitMonth:  {"in {0} month", "in {0} months", "{0} month ago", "{0} months ago", "last month", "this month", "next month"},
-	unitYear:   {"in {0} year", "in {0} years", "{0} year ago", "{0} years ago", "last year", "this year", "next year"},
 }

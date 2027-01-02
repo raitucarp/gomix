@@ -54,3 +54,12 @@ func (date *RootComponent) machineValue() string {
 	}
 	return moment.Format(time.RFC3339)
 }
+
+// writtenLocale is the locale the date is written in: the one chosen,
+// else English until a page names its language.
+func (date *RootComponent) writtenLocale() Locale {
+	if date.locale == "" {
+		return English
+	}
+	return date.locale
+}

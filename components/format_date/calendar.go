@@ -15,9 +15,6 @@ type calendar struct {
 	// or short one; {1} is the date and {0} the time.
 	joinLong  string
 	joinShort string
-	relative  map[timeUnit]relativeUnit
-	// one reports whether a count takes the singular.
-	one func(count int64) bool
 }
 
 // calendars are the calendars of the known locales.
@@ -31,10 +28,3 @@ var calendars = map[Locale]calendar{
 	Japanese:            japaneseCalendar,
 	Indonesian:          indonesianCalendar,
 }
-
-// The plural rules of the known locales.
-var (
-	exactlyOne = func(count int64) bool { return count == 1 }
-	belowTwo   = func(count int64) bool { return count == 0 || count == 1 }
-	noPlural   = func(count int64) bool { return false }
-)

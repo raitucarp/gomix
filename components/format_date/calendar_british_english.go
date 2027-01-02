@@ -20,6 +20,4 @@ var britishEnglishCalendar = calendar{
 	},
 	joinLong:  "{1} at {0}",
 	joinShort: "{1}, {0}",
-	relative:  englishRelative,
-	one:       exactlyOne,
 }

@@ -14,10 +14,13 @@
 //	FormatDate(comment.Posted).Relative()             // 3 hours ago
 //
 // Without a Locale, the date is written for the language of the page it
-// is rendered in. The server knows the locales declared here, and other
-// tags fall back to their language or to English; on a page in a language
-// the server does not know, the browser writes the date again in that
-// language with Intl once Alpine starts. Refresh formats the date again
+// is rendered in. The server writes relative times in every language
+// gomix speaks, with the words and plural forms of the Unicode CLDR:
+// 3 nappal ezelőtt in Hungarian, 5 дней назад in Russian. It writes dates
+// and times in the locales declared here, and other tags fall back to
+// their language or to English; on a page in a language the server does
+// not know, the browser writes the date, and a relative time's title,
+// again in that language with Intl once Alpine starts. Refresh formats the date again
 // in the browser with Intl, which knows every locale, and keeps relative
 // times current as time passes; ReaderLocale formats it in the reader's
 // own language and time zone.

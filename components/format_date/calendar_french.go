@@ -19,14 +19,4 @@ var frenchCalendar = calendar{
 	},
 	joinLong:  "{1} à {0}",
 	joinShort: "{1} {0}",
-	relative: map[timeUnit]relativeUnit{
-		unitSecond: {"dans {0} seconde", "dans {0} secondes", "il y a {0} seconde", "il y a {0} secondes", "", "maintenant", ""},
-		unitMinute: {"dans {0} minute", "dans {0} minutes", "il y a {0} minute", "il y a {0} minutes", "", "cette minute-ci", ""},
-		unitHour:   {"dans {0} heure", "dans {0} heures", "il y a {0} heure", "il y a {0} heures", "", "cette heure-ci", ""},
-		unitDay:    {"dans {0} jour", "dans {0} jours", "il y a {0} jour", "il y a {0} jours", "hier", "aujourd’hui", "demain"},
-		unitWeek:   {"dans {0} semaine", "dans {0} semaines", "il y a {0} semaine", "il y a {0} semaines", "la semaine dernière", "cette semaine", "la semaine prochaine"},
-		unitMonth:  {"dans {0} mois", "dans {0} mois", "il y a {0} mois", "il y a {0} mois", "le mois dernier", "ce mois-ci", "le mois prochain"},
-		unitYear:   {"dans {0} an", "dans {0} ans", "il y a {0} an", "il y a {0} ans", "l’année dernière", "cette année", "l’année prochaine"},
-	},
-	one: belowTwo,
 }
