@@ -3,6 +3,7 @@ package gomix
 import (
 	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -45,6 +46,10 @@ type Application struct {
 	csrfExempt []LocationPath
 	// compression is what Compression is told, nil without it.
 	compression *compressionSettings
+	// logger is RequestLog's, and telemetry WithTelemetry's; see
+	// logOf.
+	logger    *slog.Logger
+	telemetry Telemetry
 
 	enableLogger bool
 }
@@ -173,6 +178,15 @@ func Logger() AppParam {
 			app.features = append(app.features, "logger")
 		}
 	}
+}
+
+// logOf is where the app writes what happens beside requests, such as a
+// shutdown or a job that failed: RequestLog's logger, or slog's default.
+func (app *Application) logOf() *slog.Logger {
+	if app.logger != nil {
+		return app.logger
+	}
+	return slog.Default()
 }
 
 func (app *Application) Apply(scope Scope, param AppParam) {
