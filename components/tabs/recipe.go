@@ -9,6 +9,9 @@ import (
 // recipe is the tabs' default look. Apps can extend it.
 var recipe = ui.NewRecipe("tabs",
 	ui.RecipeBase(
+		// In forced-colours mode the indicator under the selected tab takes the
+		// highlight colour, as its tint would vanish.
+		ui.PartStyle(partIndicator, ui.ForcedColorsKeep(styles.BgColor(value.SystemHighlight))),
 		ui.RootStyle(styles.Flex(), styles.FlexCol(), styles.WFull()),
 		ui.PartStyle(partList, styles.Relative(), styles.Flex(), styles.Isolate()),
 		ui.PartStyle(partTrigger,

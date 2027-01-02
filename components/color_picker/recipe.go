@@ -50,6 +50,10 @@ var fieldLook = []styles.ApplyProp{
 // recipe is the colour picker's default look.
 var recipe = ui.NewRecipe("color-picker",
 	ui.RecipeBase(
+		// The area and the channel tracks show colours: forced-colours mode keeps
+		// them, framed.
+		ui.PartStyle(partArea, ui.ForcedColorsKeep(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(value.SystemCanvasText))),
+		ui.PartStyle(partChannelTrack, ui.ForcedColorsKeep(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(value.SystemCanvasText))),
 		ui.RootStyle(
 			styles.InlineGrid(), styles.Gap(2), styles.JustifyItemsStart(), styles.TextSm(),
 			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.6))),

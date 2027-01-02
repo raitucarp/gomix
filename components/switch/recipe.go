@@ -9,6 +9,15 @@ import (
 // recipe is the switch's default look. Apps can extend it.
 var recipe = ui.NewRecipe("switch",
 	ui.RecipeBase(
+		// In forced-colours mode an on switch fills its track with the highlight
+		// colour, and the thumb keeps a colour of its own on either track.
+		ui.PartStyle(partControl, styles.Has(styles.SelectorParam(":checked"), ui.ForcedColorsKeep(
+			styles.BgColor(value.SystemHighlight), styles.BorderColor(value.SystemHighlight),
+		))),
+		ui.PartStyle(partThumb, ui.ForcedColorsKeep(styles.BgColor(value.SystemCanvasText))),
+		ui.PartStyle(partThumb, styles.In(styles.SelectorParam(".gomix-switch__control:has(> :checked)"), ui.ForcedColorsKeep(
+			styles.BgColor(value.SystemHighlightText),
+		))),
 		ui.RootStyle(
 			styles.Relative(), styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(2), styles.CursorPointer(), styles.SelectNone(), styles.AlignMiddle(),
 			styles.Has(styles.SelectorParam(":disabled"), styles.Opacity(value.Number(0.5)), styles.CursorNotAllowed()),

@@ -13,6 +13,9 @@ var chosenWithoutHighlight = styles.SelectorParam(".gomix-segmented-control:not(
 // recipe is the segmented control's default look.
 var recipe = ui.NewRecipe("segmented-control",
 	ui.RecipeBase(
+		// In forced-colours mode the indicator behind the chosen item takes the
+		// highlight colour, as its tint and shadow would vanish.
+		ui.PartStyle(partIndicator, ui.ForcedColorsKeep(styles.BgColor(value.SystemHighlight))),
 		ui.RootStyle(
 			styles.Relative(), styles.InlineFlex(), styles.P(1), styles.Gap(1),
 			styles.BgColor(ui.TokenSurfaceTint), styles.RoundedMd(), styles.Shadow(insetHairline),

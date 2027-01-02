@@ -9,6 +9,14 @@ import (
 // recipe is the meter's default look. Apps can extend it.
 var recipe = ui.NewRecipe("meter",
 	ui.RecipeBase(
+		// In forced-colours mode every level of the value takes the highlight
+		// colour on a framed track, so the value stays visible.
+		ui.PartStyle(partTrack, ui.ForcedColorsKeep(
+			styles.BgColor(value.SystemCanvas), styles.Border(), styles.BorderColor(value.SystemCanvasText),
+			styles.CSSProperty(tokenOptimum.Property(), value.SystemHighlight.Value()),
+			styles.CSSProperty(tokenSuboptimum.Property(), value.SystemHighlight.Value()),
+			styles.CSSProperty(tokenCritical.Property(), value.SystemHighlight.Value()),
+		)),
 		ui.RootStyle(styles.Flex(), styles.FlexWrap(), styles.ItemsCenter(), styles.JustifyBetween(), styles.GapX(2), styles.GapY(1), styles.WFull()),
 		ui.PartStyle(partLabel, styles.FontMedium(), styles.TextColor(ui.TokenInk)),
 		ui.PartStyle(partValueText, styles.TextColor(ui.TokenInkSoft), styles.TabularNums()),

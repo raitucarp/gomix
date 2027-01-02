@@ -9,6 +9,10 @@ import (
 // recipe is the progress circle's default look. Apps can extend it.
 var recipe = ui.NewRecipe("progress-circle",
 	ui.RecipeBase(
+		// In forced-colours mode the range keeps the highlight colour on a grey
+		// track, so the value stays visible.
+		ui.PartStyle(partTrack, ui.ForcedColorsKeep(styles.StrokeColor(value.SystemGrayText))),
+		ui.PartStyle(partRange, ui.ForcedColorsKeep(styles.StrokeColor(value.SystemHighlight))),
 		ui.RootStyle(styles.InlineFlex(), styles.ItemsCenter(), styles.Gap(2)),
 		ui.PartStyle(partCircle, styles.Relative(), styles.InlineFlex(), styles.ItemsCenter(), styles.JustifyCenter(), styles.FlexNone()),
 		ui.PartStyle(partSvg,

@@ -10,6 +10,8 @@ import (
 // the swatch colour, which a pseudo-element paints over the checkerboard.
 var recipe = ui.NewRecipe("color-swatch",
 	ui.RecipeBase(
+		// A swatch's colour is its meaning: forced-colours mode keeps it, framed.
+		ui.RootStyle(ui.ForcedColorsKeep(styles.OutlineSolid(), ui.OutlineWidth(1), styles.OutlineColor(value.SystemCanvasText))),
 		ui.RootStyle(
 			styles.Relative(), styles.InlineBlock(), styles.FlexNone(), styles.OverflowHidden(), styles.AlignMiddle(),
 			styles.Bg(checkerboard), styles.BgSize(checkerboardTile),
