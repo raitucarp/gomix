@@ -5,6 +5,8 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
+	"sync"
 )
 
 // generatedFile is a file the app makes rather than reads from disk.
@@ -36,25 +38,55 @@ func (file generatedFile) handler(w http.ResponseWriter, r *http.Request) {
 	w.Write(data)
 }
 
-// writeFiles writes every generated file into the static site.
+// writeFiles writes every generated file into the static site, as many at
+// once as the machine runs goroutines in parallel, since drawing a card for
+// every page takes a while. Files at the same address are written one
+// after another in the order they were added, so the last one stays.
 func (app *Application) writeFiles() {
 	// Resolving the pages adds their preview pictures.
 	app.flattenPages()
+	var addresses []LocationPath
+	byAddress := map[LocationPath][]generatedFile{}
 	for _, file := range app.web.files {
-		data, err := file.contents()
-		if err != nil {
-			log.Printf("Failed to make %s: %v\n", file.address, err)
-			continue
+		if _, seen := byAddress[file.address]; !seen {
+			addresses = append(addresses, file.address)
 		}
-		destination := filepath.Join(app.static, filepath.FromSlash(string(file.address)))
-		if err := os.MkdirAll(filepath.Dir(destination), 0755); err != nil {
-			log.Printf("Failed to create directory %s: %v\n", filepath.Dir(destination), err)
-			continue
-		}
-		if err := os.WriteFile(destination, data, 0644); err != nil {
-			log.Printf("Failed to write file %s: %v\n", destination, err)
-			continue
-		}
-		log.Printf("Generated: %s\n", destination)
+		byAddress[file.address] = append(byAddress[file.address], file)
 	}
+	pending := make(chan []generatedFile)
+	var workers sync.WaitGroup
+	for range min(runtime.GOMAXPROCS(0), max(len(addresses), 1)) {
+		workers.Go(func() {
+			for files := range pending {
+				for _, file := range files {
+					app.writeFile(file)
+				}
+			}
+		})
+	}
+	for _, address := range addresses {
+		pending <- byAddress[address]
+	}
+	close(pending)
+	workers.Wait()
+}
+
+// writeFile writes a generated file into the static site, or logs why it
+// cannot.
+func (app *Application) writeFile(file generatedFile) {
+	data, err := file.contents()
+	if err != nil {
+		log.Printf("Failed to make %s: %v\n", file.address, err)
+		return
+	}
+	destination := filepath.Join(app.static, filepath.FromSlash(string(file.address)))
+	if err := os.MkdirAll(filepath.Dir(destination), 0755); err != nil {
+		log.Printf("Failed to create directory %s: %v\n", filepath.Dir(destination), err)
+		return
+	}
+	if err := os.WriteFile(destination, data, 0644); err != nil {
+		log.Printf("Failed to write file %s: %v\n", destination, err)
+		return
+	}
+	log.Printf("Generated: %s\n", destination)
 }
