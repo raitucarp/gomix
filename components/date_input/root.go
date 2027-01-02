@@ -119,10 +119,7 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	}
 	for index, name := range written.order.segments() {
 		if index > 0 {
-			separator := element.Span(element.Text(written.separator)).Element()
-			recipe.Part(separator, partSeparator)
-			separator.AriaHidden(true)
-			control.Children(separator)
+			control.Children(separatorOf(written.separator))
 		}
 		segment := element.Span().Element()
 		recipe.Part(segment, partSegment)
@@ -150,6 +147,9 @@ func (input *RootComponent) segments() *element.HtmlElement {
 		segmentBinding.Bind(segment)
 		control.Children(segment)
 	}
+	if written.ending != "" {
+		control.Children(separatorOf(written.ending))
+	}
 	hidden := element.Input().TypeHidden().Name(input.name).Value(input.value).Element()
 	recipe.Part(hidden, partHiddenInput)
 	if !input.submitted {
@@ -164,6 +164,15 @@ func (input *RootComponent) segments() *element.HtmlElement {
 	emptyMessage.Attach(input.element, messages.Messages.Templates().Empty())
 	dateInputData.Attach(input.element, engineOptions{Value: input.value, Min: input.min, Max: input.max, Placeholders: placeholders})
 	return control
+}
+
+// separatorOf renders text written between segments, or after the last,
+// hidden from assistive technology, which reads each segment by name.
+func separatorOf(text string) *element.HtmlElement {
+	separator := element.Span(element.Text(text)).Element()
+	recipe.Part(separator, partSeparator)
+	separator.AriaHidden(true)
+	return separator
 }
 
 // states marks an input element, or a segment, disabled, read-only,

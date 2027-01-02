@@ -42,16 +42,19 @@ func (input *RootComponent) shownLanguage() i18n.Language {
 	return input.language
 }
 
-// writtenDate is the order of the segments and the separator between
-// them: those chosen, else those of the language the input is rendered
-// in.
+// writtenDate is the order of the segments, the separator between them
+// and the text after the last: those chosen, else those of the language
+// the input is rendered in. A chosen order or separator drops the
+// language's ending, which belongs to its own way of writing a date.
 func (input *RootComponent) writtenDate() languageOrder {
 	written := orderOf(input.shownLanguage())
 	if input.order != "" {
 		written.order = input.order
+		written.ending = ""
 	}
 	if input.separator != "" {
 		written.separator = input.separator
+		written.ending = ""
 	}
 	return written
 }

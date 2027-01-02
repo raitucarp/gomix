@@ -50,6 +50,38 @@ func TestSegmentsFollowThePageLanguage(t *testing.T) {
 	}
 }
 
+// shownText is what an input shows, its segments and the text between
+// and after them.
+func shownText(html string) string {
+	var shown strings.Builder
+	for _, match := range regexp.MustCompile(`data-part="(?:segment|separator)"[^>]*>([^<]*)<`).FindAllStringSubmatch(html, -1) {
+		shown.WriteString(match[1])
+	}
+	return shown.String()
+}
+
+// An empty input reads as the language writes a date, in its own letters,
+// as the Unicode CLDR names the date's fields: év, hónap, nap in
+// Hungarian, an, lună, zi in Romanian, vuosi, kuukausi, päivä in Finnish.
+func TestEmptyInputReadsAsTheLanguageWritesADate(t *testing.T) {
+	for language, want := range map[i18n.Language]string{
+		i18n.English:   "mm/dd/yyyy",
+		i18n.German:    "TT.MM.JJJJ",
+		i18n.Hungarian: "éééé. hh. nn.",
+		i18n.Romanian:  "zz.ll.aaaa",
+		i18n.Finnish:   "pp.kk.vvvv",
+		i18n.Korean:    "연도. 월. 일.",
+		i18n.Czech:     "dd. mm. rrrr",
+	} {
+		if got := shownText(Root("start").Segmented().Element().RenderIn(language)); got != want {
+			t.Errorf("empty %s input reads %q, want %q", language, got, want)
+		}
+	}
+	if got := shownText(Root("start").Segmented().Separator("/").Element().RenderIn(i18n.Hungarian)); got != "éééé/hh/nn" {
+		t.Errorf("Hungarian input with a chosen separator reads %q, want no ending", got)
+	}
+}
+
 // A chosen order and separator, the value and the states stay in the
 // page's language.
 func TestChosenOrderAndStatesStayInThePageLanguage(t *testing.T) {
