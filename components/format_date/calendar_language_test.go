@@ -92,3 +92,29 @@ func TestTraditionalChineseNamesThePeriodOfTheDay(t *testing.T) {
 		}
 	}
 }
+
+// Korean writes the period of the day in Korean, as the CLDR has it since
+// 48.2 and as browsers write it.
+func TestKoreanWritesThePeriodOfTheDayInKorean(t *testing.T) {
+	for _, test := range []struct {
+		hour int
+		want string
+	}{
+		{9, "오전 9:13"},
+		{21, "오후 9:13"},
+	} {
+		moment := time.Date(2027, time.January, 6, test.hour, 13, 0, 0, time.UTC)
+		if got := Root(moment).DateStyleNone().TimeStyleShort().TimeZone(time.UTC).Locale(Locale(i18n.Korean)).String(); got != test.want {
+			t.Errorf("at %02d:13 got %q, want %q", test.hour, got, test.want)
+		}
+	}
+}
+
+// Traditional Chinese puts a space between a date and its time.
+func TestTraditionalChineseSpacesADateFromItsTime(t *testing.T) {
+	moment := time.Date(2027, time.January, 6, 9, 13, 0, 0, time.UTC)
+	want := "2027年1月6日 星期三 上午9:13"
+	if got := Root(moment).DateStyleFull().TimeStyleShort().TimeZone(time.UTC).Locale(Locale(i18n.ChineseTraditional)).String(); got != want {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}

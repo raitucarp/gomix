@@ -17,7 +17,7 @@ import (
 )
 
 // cldrRelease is the CLDR release the data comes from.
-const cldrRelease = "48.0.0"
+const cldrRelease = "48.2.0"
 
 func main() {
 	source := flag.String("source", "https://raw.githubusercontent.com/unicode-org/cldr-json/"+cldrRelease+"/cldr-json", "the cldr-json folder: a URL or a path on disk")
