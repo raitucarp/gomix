@@ -166,3 +166,172 @@
   syntax: "*";
   inherits: false;
 }
+
+/*
+ * The stops and angles of the mask gradients, with their defaults written
+ * where they are read.
+ */
+@property --mask-linear-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-from {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-to {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-from-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-to-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-linear-position {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic-position {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-shape {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-size {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial-position {
+  syntax: "*";
+  inherits: false;
+}

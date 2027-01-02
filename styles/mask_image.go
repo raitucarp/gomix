@@ -1,8 +1,6 @@
 package styles
 
 import (
-	"fmt"
-
 	"github.com/raitucarp/gomix/value"
 )
 
@@ -22,591 +20,94 @@ func MaskNone() ApplyProp {
 	}
 }
 
+// MaskLinear masks the element with a linear gradient at an angle in
+// degrees: MaskLinear(-45) is -mask-linear-45.
 func MaskLinear(degree int) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-		if degree >= 0 {
-			propValue = fmt.Sprintf("linear-gradient(%ddeg, black %s, transparent %s)", degree,
-				s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-				s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-			)
-		} else {
-			propValue = fmt.Sprintf("linear-gradient(calc(%ddeg * -1), black %s, transparent %s)", degree,
-				s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-				s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-			)
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskAngle(maskLinearGradient, maskLinearPositionProp, degreesOf(degree))
 }
 
+// MaskLinearFrom sets where the linear mask gradient starts to fade, or
+// given a colour, the colour it fades from.
 func MaskLinearFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(%s, black calc(var(--spacing) * %v), transparent %s)",
-				s.theme.UseVarKey(themeCustom, "mask-linear-position"), v,
-				s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"), vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(%s, %s %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"), vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-					s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"), vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskLinearGradient)
 }
 
+// MaskLinearTo sets where the linear mask gradient ends its fade, or given
+// a colour, the colour it fades to.
 func MaskLinearTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-linear-position"),
-				s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"),
-					s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(%s, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"),
-					s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-linear-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(%s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-linear-position"),
-					s.theme.UseVarKey(themeCustom, "mask-linear-from"),
-					v.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskLinearGradient)
 }
 
+// MaskTopFrom sets where the mask fading towards the top starts, or given a
+// colour, the colour it fades from.
 func MaskTopFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-top-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to top, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskTopGradient)
 }
 
+// MaskTopTo sets where the mask fading towards the top ends, or given a
+// colour, the colour it fades to.
 func MaskTopTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-top-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskTopGradient)
 }
 
+// MaskRightFrom sets where the mask fading towards the right starts, or
+// given a colour, the colour it fades from.
 func MaskRightFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-right-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to right, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskRightGradient)
 }
 
+// MaskRightTo sets where the mask fading towards the right ends, or given a
+// colour, the colour it fades to.
 func MaskRightTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-right-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskRightGradient)
 }
 
+// MaskBottomFrom sets where the mask fading towards the bottom starts, or
+// given a colour, the colour it fades from.
 func MaskBottomFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to bottom, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskBottomGradient)
 }
 
+// MaskBottomTo sets where the mask fading towards the bottom ends, or given
+// a colour, the colour it fades to.
 func MaskBottomTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskBottomGradient)
 }
 
+// MaskLeftFrom sets where the mask fading towards the left starts, or given
+// a colour, the colour it fades from.
 func MaskLeftFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to left, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-left-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to left, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskLeftGradient)
 }
 
+// MaskLeftTo sets where the mask fading towards the left ends, or given a
+// colour, the colour it fades to.
 func MaskLeftTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-left-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskLeftGradient)
 }
 
+// MaskYFrom sets where the masks fading towards the top and the bottom
+// start, or given a colour, the colour they fade from.
 func MaskYFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black calc(var(--spacing) * %v), transparent %s), linear-gradient(to bottom, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-top-to"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s), linear-gradient(to bottom, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to top, %s %s, transparent %s), linear-gradient(to bottom, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s), linear-gradient(to bottom, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp):     propValue,
-			string(maskCompositeProp): "intersect",
-		}
-	}
+	return setMaskStop(maskFrom, val, maskTopGradient, maskBottomGradient)
 }
 
+// MaskYTo sets where the masks fading towards the top and the bottom end,
+// or given a colour, the colour they fade to.
 func MaskYTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent calc(var(--spacing) * %v)), linear-gradient(to bottom, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-top-from"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, transparent %s), linear-gradient(to bottom, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-
-				propValue = fmt.Sprintf("linear-gradient(to bottom, black %s, %s %s), linear-gradient(to bottom, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-top-to"),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to top, black %s, transparent %s),linear-gradient(to bottom, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-top-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-bottom-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp):     propValue,
-			string(maskCompositeProp): "intersect",
-		}
-	}
+	return setMaskStop(maskTo, val, maskTopGradient, maskBottomGradient)
 }
 
+// MaskXFrom sets where the masks fading towards the right and the left
+// start, or given a colour, the colour they fade from.
 func MaskXFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black calc(var(--spacing) * %v), transparent %s), linear-gradient(to left, black calc(var(--spacing) * %v), transparent %s)",
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-right-to"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-left-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s), linear-gradient(to left, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to right, %s %s, transparent %s), linear-gradient(to left, %s %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s), linear-gradient(to left, black %s, transparent %s)",
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp):     propValue,
-			string(maskCompositeProp): "intersect",
-		}
-	}
+	return setMaskStop(maskFrom, val, maskRightGradient, maskLeftGradient)
 }
 
+// MaskXTo sets where the masks fading towards the right and the left end,
+// or given a colour, the colour they fade to.
 func MaskXTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent calc(var(--spacing) * %v)), linear-gradient(to left, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-right-from"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-left-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, transparent %s), linear-gradient(to left, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("linear-gradient(to left, black %s, %s %s), linear-gradient(to left, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-right-to"),
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("linear-gradient(to right, black %s, transparent %s),linear-gradient(to left, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-right-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-left-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp):     propValue,
-			string(maskCompositeProp): "intersect",
-		}
-	}
+	return setMaskStop(maskTo, val, maskRightGradient, maskLeftGradient)
 }
 
 // MaskRadial without a value masks the element with a radial gradient
@@ -618,14 +119,7 @@ func MaskRadial(val ...any) ApplyProp {
 	return func(s *Style) StyleProp {
 		switch {
 		case len(val) == 0:
-			return &Properties{string(maskImageProp): fmt.Sprintf(
-				"radial-gradient(var(%s, ellipse) var(%s, farthest-corner) at var(%s, center), black var(%s, 0%%), transparent var(%s, 100%%))",
-				s.theme.VarKey(themeCustom, "mask-radial-shape"),
-				s.theme.VarKey(themeCustom, "mask-radial-size"),
-				s.theme.VarKey(themeCustom, "mask-radial-position"),
-				s.theme.VarKey(themeCustom, "mask-radial-from"),
-				s.theme.VarKey(themeCustom, "mask-radial-to"),
-			)}
+			return &Properties{string(maskImageProp): maskRadialGradient.image(s)}
 		case len(val) >= 2:
 			return &Properties{
 				string(maskRadialSizeProp): spacingOf(val[0]) + " " + spacingOf(val[1]),
@@ -641,102 +135,16 @@ func MaskRadial(val ...any) ApplyProp {
 	}
 }
 
+// MaskRadialFrom sets where the radial mask gradient starts to fade, or
+// given a colour, the colour it fades from.
 func MaskRadialFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black calc(var(--spacing) * %v), transparent %s)",
-				s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-				s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-				s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-radial-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-radial-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, %s %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-radial-from"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-radial-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskRadialGradient)
 }
 
+// MaskRadialTo sets where the radial mask gradient ends its fade, or given
+// a colour, the colour it fades to.
 func MaskRadialTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-				s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-				s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-				s.theme.UseVarKey(themeCustom, "mask-radial-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, %s %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-radial-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("radial-gradient(%s %s at %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-radial-shape"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-size"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-position"),
-					s.theme.UseVarKey(themeCustom, "mask-radial-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskRadialGradient)
 }
 
 func MaskCircle() ApplyProp {
@@ -845,109 +253,20 @@ func MaskRadialAtBottomRight() ApplyProp {
 	}
 }
 
+// MaskConic masks the element with a conic gradient starting at an angle
+// in degrees: MaskConic(-45) is -mask-conic-45.
 func MaskConic(number float64) ApplyProp {
-	return func(s *Style) StyleProp {
-		var prop string
-		if number < 0 {
-			prop = fmt.Sprintf("conic-gradient(from calc(%#vdeg * -1), black %s, transparent %s)",
-				number,
-				s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-				s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-			)
-		} else {
-			prop = fmt.Sprintf("conic-gradient(from %#vdeg, black %s, transparent %s)",
-				number,
-				s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-				s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-			)
-
-		}
-		return &Properties{
-			string(maskImageProp): prop,
-		}
-	}
+	return setMaskAngle(maskConicGradient, maskConicPositionProp, degreesOf(number))
 }
 
-//--
-
+// MaskConicFrom sets where the conic mask gradient starts to fade, or given
+// a colour, the colour it fades from.
 func MaskConicFrom(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("conic-gradient(from %s, black calc(var(--spacing) * %v), transparent %s)",
-				s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-				v,
-				s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("conic-gradient(from %s, %s %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-					s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskFrom, val, maskConicGradient)
 }
 
+// MaskConicTo sets where the conic mask gradient ends its fade, or given a
+// colour, the colour it fades to.
 func MaskConicTo(val any) ApplyProp {
-	return func(s *Style) StyleProp {
-		var propValue string
-
-		switch v := val.(type) {
-		case int, float32, float64:
-			propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent calc(var(--spacing) * %v))",
-				s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-				s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-				v,
-			)
-
-		case value.Value:
-			switch vv := v.(type) {
-			case *value.PercentageValue:
-				propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-					vv.Value(),
-				)
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
-				propValue = fmt.Sprintf("conic-gradient(from %s, black %s, %s %s",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-					vv.Value(),
-					s.theme.UseVarKey(themeCustom, "mask-conic-to"),
-				)
-			default:
-				propValue = fmt.Sprintf("conic-gradient(from %s, black %s, transparent %s)",
-					s.theme.UseVarKey(themeCustom, "mask-conic-position"),
-					s.theme.UseVarKey(themeCustom, "mask-conic-from"),
-					vv.Value(),
-				)
-			}
-		}
-		return &Properties{
-			string(maskImageProp): propValue,
-		}
-	}
+	return setMaskStop(maskTo, val, maskConicGradient)
 }
