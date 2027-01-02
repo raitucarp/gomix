@@ -10,24 +10,35 @@ import (
 // and To each set a colour, or with a percentage its position, and the
 // stops are composed from all of them, so the three combine in any order
 // and across variants. A colour not set is transparent, and a position not
-// set is 0%, 50% or 100%. The properties are registered in the utility base
-// so that they do not inherit: an element never takes its parent's stops.
+// set is 0%, 50% or 100%. The stops start with the gradient position,
+// which the gradient utilities set, such as "to right in oklab", so the
+// shape and position of the gradient stay whatever order the utilities come
+// in. The properties are registered in the utility base so that they do
+// not inherit: an element never takes its parent's stops.
 var (
 	fromStop = gradientStop(gradientFrom, gradientFromPosition, "0%")
 	viaStop  = gradientStop(gradientVia, gradientViaPosition, "50%")
 	toStop   = gradientStop(gradientTo, gradientToPosition, "100%")
 
+	// positionStop is the position of the gradient, interpolated in oklab
+	// when no gradient utility sets it.
+	positionStop = fmt.Sprintf("var(%s, %s)", gradientPositionProp, oklabInterpolation)
+
 	// threeStops are the stops with a middle colour, which Via sets.
-	threeStops = fromStop + ", " + viaStop + ", " + toStop
+	threeStops = positionStop + ", " + fromStop + ", " + viaStop + ", " + toStop
 	// twoStops are the stops From and To set: the three stops when Via
 	// has set them on the element, else the two ends.
-	twoStops = fmt.Sprintf("var(%s, %s, %s)", gradientViaStops, fromStop, toStop)
+	twoStops = fmt.Sprintf("var(%s, %s, %s, %s)", gradientViaStops, positionStop, fromStop, toStop)
 	// middleStops are the stops Via sets: the three stops.
 	middleStops = fmt.Sprintf("var(%s)", gradientViaStops)
 )
 
 // transparentColor is the colour of a stop not set.
 const transparentColor = "#0000"
+
+// oklabInterpolation is how the gradients mix their colours, as in
+// Tailwind CSS.
+const oklabInterpolation = "in oklab"
 
 // gradientStop reads a colour stop: its colour at its position, each with
 // its default.

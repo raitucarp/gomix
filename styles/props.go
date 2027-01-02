@@ -94,6 +94,7 @@ const (
 	gapYProp                     Prop = "row-gap"
 	gradientFrom                 Prop = "--gradient-from"
 	gradientFromPosition         Prop = "--gradient-from-position"
+	gradientPositionProp         Prop = "--gradient-position"
 	gradientStops                Prop = "--gradient-stops"
 	gradientTo                   Prop = "--gradient-to"
 	gradientToPosition           Prop = "--gradient-to-position"

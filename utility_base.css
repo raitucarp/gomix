@@ -243,6 +243,11 @@
   inherits: false;
 }
 
+@property --gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+
 /*
  * The stops and angles of the mask gradients, with their defaults written
  * where they are read, and the gradients, each a layer of the mask.
