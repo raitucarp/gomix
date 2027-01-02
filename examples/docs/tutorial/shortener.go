@@ -60,7 +60,7 @@ func shortenerTutorial() IsComponent {
 		CodeListing(SourceExcerpt(ShortenerSource, "home_page.go", "homePage")),
 
 		Subheading("7. Follow a short link"),
-		Paragraph("The page of the route looks the code up. For a code it knows, it sets the Location header and the status 302 Found before the page is written, and the browser goes straight on; the link it returns is for a client that does not follow redirects. For any other code it answers 404 with a way back."),
+		Paragraph("The page of the route looks the code up. For a code it knows, it returns page.Redirect(target).Temporary(): the status 307 and the Location header go out before the page is written, and the browser goes straight on, asking again next time in case the link has changed. The link the redirect shows is for a client that does not follow redirects. For any other code it answers 404 with a way back."),
 		CodeListing(SourceExcerpt(ShortenerSource, "follow_page.go", "followPage")),
 
 		Subheading("8. Run it"),
