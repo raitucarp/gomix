@@ -142,3 +142,12 @@ func Basis7xl() ApplyProp {
 		}
 	}
 }
+
+// BasisPx sets the flex basis to one pixel.
+func BasisPx() ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(flexBasisProp): "1px",
+		}
+	}
+}
