@@ -25,6 +25,12 @@ type Recipe struct {
 	compounds []compoundStyle
 	defaults  map[VariantKey]string
 	keys      []VariantKey
+	// implicit holds the keys whose default is not written on a
+	// component; see RecipeImplicitDefault.
+	implicit map[VariantKey]bool
+	// classesOnly drops the data-scope and data-part attributes of the
+	// recipe's parts; see RecipeClassesOnly.
+	classesOnly bool
 }
 
 // VariantKey names a variant axis of a recipe, rendered as data-<key> on
@@ -104,7 +110,7 @@ func RecipeDefault(key VariantKey, value string) RecipeOption {
 // NewRecipe creates a recipe and registers it under name, replacing any
 // recipe registered under that name before.
 func NewRecipe(name string, opts ...RecipeOption) *Recipe {
-	r := &Recipe{name: name, defaults: map[VariantKey]string{}}
+	r := &Recipe{name: name, defaults: map[VariantKey]string{}, implicit: map[VariantKey]bool{}}
 	for _, opt := range opts {
 		opt(r)
 	}
@@ -132,6 +138,9 @@ func (r *Recipe) Derive(opts ...RecipeOption) *Recipe {
 		compounds: slices.Clone(r.compounds),
 		defaults:  maps.Clone(r.defaults),
 		keys:      slices.Clone(r.keys),
+		implicit:  maps.Clone(r.implicit),
+
+		classesOnly: r.classesOnly,
 	}
 	for _, opt := range opts {
 		opt(derived)

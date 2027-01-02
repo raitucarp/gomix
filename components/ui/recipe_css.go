@@ -50,7 +50,12 @@ func (r *Recipe) CSSWithin(t *theme.Theme, scope string) []string {
 
 	add(r.base, "")
 	for _, v := range r.variants {
-		add(v.parts, attributeSelector(v.key, v.value))
+		condition := attributeSelector(v.key, v.value)
+		if r.unwritten(v.key) && r.defaults[v.key] == v.value {
+			// A root without the attribute has the default.
+			condition = ":is(" + condition + ",:not([data-" + string(v.key) + "]))"
+		}
+		add(v.parts, condition)
 	}
 	for _, c := range r.compounds {
 		condition := ""
