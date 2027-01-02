@@ -80,9 +80,13 @@ func (settings *csrfSettings) exempts(app *Application, request *http.Request) b
 	return pattern != ""
 }
 
-// inheritedHtmxHeaders is the attribute of the headers htmx sends with
-// the requests of an element and of every element inside it.
-const inheritedHtmxHeaders = "hx-headers:inherited"
+// htmxHeaders is the attribute of the headers htmx sends with the
+// requests of an element alone, and inheritedHtmxHeaders of an element
+// and of every element inside it.
+const (
+	htmxHeaders          = "hx-headers"
+	inheritedHtmxHeaders = "hx-headers:inherited"
+)
 
 // addCSRFTokens gives every form under root that posts a hidden field
 // with a token, and tells htmx, on a page's body, to send one with every
@@ -106,17 +110,30 @@ func addCSRFTokens(root *html.Node, visitor *csrfVisitor) {
 				node.InsertBefore(csrfField(tokenOnce()), node.FirstChild)
 			}
 		case "body":
-			headers := map[string]string{}
-			if written, found := nodeValue(node, inheritedHtmxHeaders); found {
-				if json.Unmarshal([]byte(written), &headers) != nil {
-					continue
-				}
-			}
-			headers[string(HeaderCSRFToken)] = tokenOnce()
-			encoded, _ := json.Marshal(headers)
-			setNodeAttribute(node, inheritedHtmxHeaders, string(encoded))
+			addCSRFHeader(node, tokenOnce)
 		}
 	}
+}
+
+// addCSRFHeader tells htmx, on a page's body, to send the token with
+// every request, in one hx-headers:inherited holding the headers the body
+// gave htmx already. A body's headers are the page's, so headers written
+// without :inherited join them, and the body is left with one attribute
+// of headers. Headers that are not JSON are left as they are, without the
+// token.
+func addCSRFHeader(body *html.Node, token func() string) {
+	headers := map[string]string{}
+	for _, name := range []string{htmxHeaders, inheritedHtmxHeaders} {
+		if written, found := nodeValue(body, name); found {
+			if json.Unmarshal([]byte(written), &headers) != nil {
+				return
+			}
+		}
+	}
+	headers[string(HeaderCSRFToken)] = token()
+	encoded, _ := json.Marshal(headers)
+	removeNodeAttribute(body, htmxHeaders)
+	setNodeAttribute(body, inheritedHtmxHeaders, string(encoded))
 }
 
 // holdsCSRFField is whether form has a token field already, written by

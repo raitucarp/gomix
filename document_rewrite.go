@@ -3,6 +3,7 @@ package gomix
 import (
 	"context"
 	"net/http"
+	"slices"
 
 	"golang.org/x/net/html"
 )
@@ -45,4 +46,11 @@ func setNodeAttribute(node *html.Node, key string, value string) {
 		}
 	}
 	node.Attr = append(node.Attr, html.Attribute{Key: key, Val: value})
+}
+
+// removeNodeAttribute takes node's attribute key away, if it has one.
+func removeNodeAttribute(node *html.Node, key string) {
+	node.Attr = slices.DeleteFunc(node.Attr, func(attribute html.Attribute) bool {
+		return attribute.Key == key
+	})
 }
