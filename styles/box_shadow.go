@@ -1014,7 +1014,7 @@ func ShadowColor(val value.Value) ApplyProp {
 func InsetShadow2xs() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "2xs"),
+			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "2xs"),
 		}
 	}
 }
@@ -1022,7 +1022,7 @@ func InsetShadow2xs() ApplyProp {
 func InsetShadowXs() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "xs"),
+			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "xs"),
 		}
 	}
 }
@@ -1030,7 +1030,7 @@ func InsetShadowXs() ApplyProp {
 func InsetShadowSm() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(boxShadowProp): s.theme.UseVarKey(themeShadow, "sm"),
+			string(boxShadowProp): s.theme.UseVarKey(themeInsetShadow, "sm"),
 		}
 	}
 }

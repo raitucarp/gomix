@@ -17,7 +17,7 @@ func DropShadow2xs() ApplyProp {
 func DropShadowXs() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "xs")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "xs")),
 		}
 	}
 }
@@ -25,7 +25,7 @@ func DropShadowXs() ApplyProp {
 func DropShadowSm() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "sm")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "sm")),
 		}
 	}
 }
@@ -33,7 +33,7 @@ func DropShadowSm() ApplyProp {
 func DropShadowMd() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "md")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "md")),
 		}
 	}
 }
@@ -41,7 +41,7 @@ func DropShadowMd() ApplyProp {
 func DropShadowLg() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "lg")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "lg")),
 		}
 	}
 }
@@ -49,7 +49,7 @@ func DropShadowLg() ApplyProp {
 func DropShadowXl() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "xl")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "xl")),
 		}
 	}
 }
@@ -57,7 +57,7 @@ func DropShadowXl() ApplyProp {
 func DropShadow2xl() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeShadow, "2xl")),
+			string(filterProp): fmt.Sprintf("drop-shadow(%s)", s.theme.UseVarKey(themeDropShadow, "2xl")),
 		}
 	}
 }

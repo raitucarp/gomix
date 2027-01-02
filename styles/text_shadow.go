@@ -9,7 +9,7 @@ import (
 func TextShadow2xs() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "2xs"),
+			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "2xs"),
 		}
 	}
 }
@@ -17,7 +17,7 @@ func TextShadow2xs() ApplyProp {
 func TextShadowXs() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "xs"),
+			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "xs"),
 		}
 	}
 }
@@ -25,7 +25,7 @@ func TextShadowXs() ApplyProp {
 func TextShadowSm() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "sm"),
+			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "sm"),
 		}
 	}
 }
@@ -33,7 +33,7 @@ func TextShadowSm() ApplyProp {
 func TextShadowMd() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "md"),
+			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "md"),
 		}
 	}
 }
@@ -41,7 +41,7 @@ func TextShadowMd() ApplyProp {
 func TextShadowLg() ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(textShadowProp): s.theme.UseVarKey(themeShadow, "lg"),
+			string(textShadowProp): s.theme.UseVarKey(themeTextShadow, "lg"),
 		}
 	}
 }
