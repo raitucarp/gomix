@@ -1057,7 +1057,7 @@ var propertyCalls = map[string][]utilityCall{
 	},
 	"gradient colour stops": {
 		{Source: "From(Literal(\"#0ea5e9\"))", Make: func() ApplyProp { return From(Literal("#0ea5e9")) }},
-		{Source: "Via(Literal(\"#8b5cf6\"))", Make: func() ApplyProp { return Via(Literal("#8b5cf6")) }},
+		{Source: "Via(Literal(\"#14b8a6\"))", Make: func() ApplyProp { return Via(Literal("#14b8a6")) }},
 		{Source: "To(Literal(\"#ec4899\"))", Make: func() ApplyProp { return To(Literal("#ec4899")) }},
 	},
 	"background-origin": {
@@ -2356,7 +2356,7 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 		return P(Text("The first ferry of the day leaves Portsmouth at twenty past six and reaches Ryde forty minutes later, weather allowing, with a café on the upper deck.")).Element().Style(MaxW(64), utility)
 	},
 	"background-clip": func(utility ApplyProp) *HtmlElement {
-		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), utility)
+		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), utility)
 	},
 	"background-color": func(utility ApplyProp) *HtmlElement {
 		return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), utility)
@@ -2368,16 +2368,16 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 		return Div().Element().Style(W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), utility)
 	},
 	"background-origin": func(utility ApplyProp) *HtmlElement {
-		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), utility)
+		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), utility)
 	},
 	"background-position": func(utility ApplyProp) *HtmlElement {
-		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), utility)
+		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), utility)
 	},
 	"background-repeat": func(utility ApplyProp) *HtmlElement {
-		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), utility)
+		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), utility)
 	},
 	"background-size": func(utility ApplyProp) *HtmlElement {
-		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), utility)
+		return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), utility)
 	},
 	"border-radius": func(utility ApplyProp) *HtmlElement {
 		return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), utility)
@@ -3881,20 +3881,20 @@ var propertyExamples = map[string][]propertyExample{
 		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tBgFixed(),\n\tMd(BgLocal()),\n)", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(BgFixed(), Md(BgLocal())) }, Styles: func() []ApplyProp { return []ApplyProp{BgFixed(), Md(BgLocal())} }},
 	},
 	"background-clip": {
-		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder())
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder())
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder()}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder()}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n\tHover(BgClipPadding()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder(), Hover(BgClipPadding()))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n\tHover(BgClipPadding()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder(), Hover(BgClipPadding()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder(), Hover(BgClipPadding())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder(), Hover(BgClipPadding())}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n\tMd(BgClipPadding()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder(), Md(BgClipPadding()))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgClipBorder(),\n\tMd(BgClipPadding()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder(), Md(BgClipPadding()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgClipBorder(), Md(BgClipPadding())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgClipBorder(), Md(BgClipPadding())}
 		}},
 	},
 	"background-color": {
@@ -3937,83 +3937,83 @@ var propertyExamples = map[string][]propertyExample{
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9"))}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tRoundedMd(),\n\tBgLinear(Number(90)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#ec4899\")),\n\tFrom(Literal(\"#0ea5e9\")),\n\tHover(Via(Literal(\"#8b5cf6\"))),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Hover(Via(Literal("#8b5cf6"))))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tRoundedMd(),\n\tBgLinear(Number(90)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#ec4899\")),\n\tFrom(Literal(\"#0ea5e9\")),\n\tHover(Via(Literal(\"#14b8a6\"))),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Hover(Via(Literal("#14b8a6"))))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Hover(Via(Literal("#8b5cf6")))}
+			return []ApplyProp{W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Hover(Via(Literal("#14b8a6")))}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tRoundedMd(),\n\tBgLinear(Number(90)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#ec4899\")),\n\tFrom(Literal(\"#0ea5e9\")),\n\tMd(Via(Literal(\"#8b5cf6\"))),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Md(Via(Literal("#8b5cf6"))))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tRoundedMd(),\n\tBgLinear(Number(90)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#ec4899\")),\n\tFrom(Literal(\"#0ea5e9\")),\n\tMd(Via(Literal(\"#14b8a6\"))),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Md(Via(Literal("#14b8a6"))))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Md(Via(Literal("#8b5cf6")))}
+			return []ApplyProp{W(32), H(16), RoundedMd(), BgLinear(Number(90)), From(Literal("#0ea5e9")), To(Literal("#ec4899")), From(Literal("#0ea5e9")), Md(Via(Literal("#14b8a6")))}
 		}},
 	},
 	"background-origin": {
-		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder())
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder())
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder()}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder()}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n\tHover(BgOriginPadding()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder(), Hover(BgOriginPadding()))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n\tHover(BgOriginPadding()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder(), Hover(BgOriginPadding()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder(), Hover(BgOriginPadding())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder(), Hover(BgOriginPadding())}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n\tMd(BgOriginPadding()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder(), Md(BgOriginPadding()))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgOriginBorder(),\n\tMd(BgOriginPadding()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder(), Md(BgOriginPadding()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgOriginBorder(), Md(BgOriginPadding())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgOriginBorder(), Md(BgOriginPadding())}
 		}},
 	},
 	"background-position": {
-		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft())
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft())
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft()}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft()}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n\tHover(BgTop()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft(), Hover(BgTop()))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n\tHover(BgTop()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft(), Hover(BgTop()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft(), Hover(BgTop())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft(), Hover(BgTop())}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n\tMd(BgTop()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft(), Md(BgTop()))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgTopLeft(),\n\tMd(BgTop()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft(), Md(BgTop()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgTopLeft(), Md(BgTop())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgTopLeft(), Md(BgTop())}
 		}},
 	},
 	"background-repeat": {
-		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat())
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat())
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat()}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat()}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n\tHover(BgRepeatX()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat(), Hover(BgRepeatX()))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n\tHover(BgRepeatX()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat(), Hover(BgRepeatX()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat(), Hover(BgRepeatX())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat(), Hover(BgRepeatX())}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n\tMd(BgRepeatX()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat(), Md(BgRepeatX()))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgRepeat(),\n\tMd(BgRepeatX()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat(), Md(BgRepeatX()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgRepeat(), Md(BgRepeatX())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgRepeat(), Md(BgRepeatX())}
 		}},
 	},
 	"background-size": {
-		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto())
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto())
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto()}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto()}
 		}},
-		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n\tHover(BgCover()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto(), Hover(BgCover()))
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n\tHover(BgCover()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto(), Hover(BgCover()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto(), Hover(BgCover())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto(), Hover(BgCover())}
 		}},
-		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#8b5cf6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n\tMd(BgCover()),\n)", Make: func() *HtmlElement {
-			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto(), Md(BgCover()))
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(32),\n\tH(16),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tBgLinear(Number(135)),\n\tFrom(Literal(\"#0ea5e9\")),\n\tTo(Literal(\"#14b8a6\")),\n\tBgNoRepeat(),\n\tBgAuto(),\n\tMd(BgCover()),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto(), Md(BgCover()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#8b5cf6")), BgNoRepeat(), BgAuto(), Md(BgCover())}
+			return []ApplyProp{W(32), H(16), Border(), BorderColor(TokenEdge), BgLinear(Number(135)), From(Literal("#0ea5e9")), To(Literal("#14b8a6")), BgNoRepeat(), BgAuto(), Md(BgCover())}
 		}},
 	},
 	"border-radius": {
