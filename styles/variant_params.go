@@ -5,6 +5,8 @@ import (
 	"encoding/hex"
 	"strings"
 	"sync"
+
+	"github.com/raitucarp/gomix/internal/generatedname"
 )
 
 // Parameterized variants such as Has, Not, Group, Nth, Data, Aria, Min and
@@ -17,7 +19,9 @@ import (
 // Each distinct argument makes a concrete variant. Its name, used in the
 // element's data-style-<name> attribute, is the base name plus a short hash
 // of the argument, and the registry maps it back to the full template when
-// the CSS is extracted.
+// the CSS is extracted. An argument naming a generated name, such as a
+// state machine's attribute, hashes without the name's number and the name
+// ends the variant's, so the page numbers it in the class it styles.
 
 var paramVariants = struct {
 	sync.RWMutex
@@ -49,8 +53,9 @@ func withParams(base StyleVariant, params []selectorParam) StyleVariant {
 	arg := strings.Join(values, ", ")
 	template := StyleVariant(strings.Replace(string(base), placeholder, arg, 1))
 
-	sum := sha256.Sum256([]byte(arg))
-	name := base.Name() + "-" + hex.EncodeToString(sum[:])[:8]
+	hashed, names := generatedname.Hashable(arg)
+	sum := sha256.Sum256([]byte(hashed))
+	name := base.Name() + "-" + hex.EncodeToString(sum[:])[:8] + names
 
 	paramVariants.Lock()
 	paramVariants.byName[name] = template
