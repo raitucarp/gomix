@@ -72,7 +72,7 @@ func (fragment *Fragment) Request() *http.Request {
 func newFragment(path FragmentPath) *Fragment {
 	fragment := &Fragment{path: path}
 	fragment.handler = func(w http.ResponseWriter, req *http.Request) {
-		if req.Header.Get("HX-Request") != "true" {
+		if !fromHtmx(req) {
 			w.WriteHeader(http.StatusNotFound)
 			io.WriteString(w, "fragment can only requested by hx-request")
 			return

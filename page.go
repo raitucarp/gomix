@@ -83,6 +83,9 @@ type Page struct {
 	request   *http.Request
 	response  http.ResponseWriter
 	params    map[string]any
+	// redirect sends the reader on from this request's page; see
+	// Page.Redirect.
+	redirect *PageRedirect
 
 	staticGenerationPaths []string
 }
@@ -187,7 +190,9 @@ func (page *Page) write() {
 	body := page.Render(element.LanguageCode(page.Language()))
 
 	page.response.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if page.kind == pageNotFound {
+	if page.redirect != nil {
+		page.redirect.send(page.response, page.request)
+	} else if page.kind == pageNotFound {
 		page.response.WriteHeader(http.StatusNotFound)
 	}
 	io.WriteString(page.response, body)
