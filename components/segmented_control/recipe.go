@@ -22,6 +22,7 @@ var recipe = ui.NewRecipe("segmented-control",
 			styles.Data(styles.SelectorParam("disabled"), styles.Opacity(value.Number(0.6))),
 		),
 		ui.PartStyle(partIndicator,
+			// physical: the script moves it by the chosen item's offsetLeft.
 			styles.Absolute(), styles.Top(0), styles.Left(0), styles.Z(0), styles.RoundedSm(),
 			styles.BgColor(ui.TokenSurface), styles.Shadow(raised),
 			styles.TransitionTransform(), styles.Duration(200),

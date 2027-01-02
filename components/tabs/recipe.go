@@ -25,6 +25,7 @@ var recipe = ui.NewRecipe("tabs",
 			ui.StateDisabled(styles.CursorNotAllowed(), styles.Opacity(value.Number(0.5))),
 		),
 		ui.PartStyle(partIndicator,
+			// physical: the script moves it by the selected tab's offsetLeft.
 			styles.Absolute(), styles.Top(0), styles.Left(0), styles.Z(0), styles.RoundedMd(), styles.BgColor(ui.TokenSurfaceTint),
 			styles.Opacity(value.Number(0)), styles.PointerEventsNone(),
 			styles.TransitionAll(), styles.Duration(200),
