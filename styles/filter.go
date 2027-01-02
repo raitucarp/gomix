@@ -125,7 +125,7 @@ func Grayscale(val ...any) ApplyProp {
 		var prop string
 
 		if len(val) <= 0 {
-			prop = "100%"
+			prop = "grayscale(100%)"
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
@@ -143,32 +143,8 @@ func Grayscale(val ...any) ApplyProp {
 
 func HueRotate(val any) ApplyProp {
 	return func(s *Style) StyleProp {
-		var prop string
-		switch v := val.(type) {
-		case int:
-			if v < 0 {
-				prop = fmt.Sprintf("hue-rotate(calc(%ddeg * -1))", v)
-			} else {
-				prop = fmt.Sprintf("hue-rotate(%ddeg)", v)
-			}
-		case float32:
-			if v < 0 {
-				prop = fmt.Sprintf("hue-rotate(calc(%fdeg * -1))", v)
-			} else {
-				prop = fmt.Sprintf("hue-rotate(%fdeg)", v)
-			}
-		case float64:
-			if v < 0 {
-				prop = fmt.Sprintf("hue-rotate(calc(%fdeg * -1))", v)
-			} else {
-				prop = fmt.Sprintf("hue-rotate(%fdeg)", v)
-			}
-		case value.Value:
-			prop = fmt.Sprintf("hue-rotate(%s)", v.Value())
-		}
-
 		return &Properties{
-			string(filterProp): prop,
+			string(filterProp): "hue-rotate(" + degreesOf(val) + ")",
 		}
 	}
 }
@@ -178,7 +154,7 @@ func Invert(val ...any) ApplyProp {
 		var prop string
 
 		if len(val) <= 0 {
-			prop = "100%"
+			prop = "invert(100%)"
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
@@ -215,7 +191,7 @@ func Sepia(val ...any) ApplyProp {
 		var prop string
 
 		if len(val) <= 0 {
-			prop = "100%"
+			prop = "sepia(100%)"
 		} else {
 			switch v := val[0].(type) {
 			case int, float32, float64:
