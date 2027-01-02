@@ -80,6 +80,10 @@ func (settings *csrfSettings) exempts(app *Application, request *http.Request) b
 	return pattern != ""
 }
 
+// inheritedHtmxHeaders is the attribute of the headers htmx sends with
+// the requests of an element and of every element inside it.
+const inheritedHtmxHeaders = "hx-headers:inherited"
+
 // addCSRFTokens gives every form under root that posts a hidden field
 // with a token, and tells htmx, on a page's body, to send one with every
 // request.
@@ -103,14 +107,14 @@ func addCSRFTokens(root *html.Node, visitor *csrfVisitor) {
 			}
 		case "body":
 			headers := map[string]string{}
-			if written, found := nodeValue(node, "hx-headers"); found {
+			if written, found := nodeValue(node, inheritedHtmxHeaders); found {
 				if json.Unmarshal([]byte(written), &headers) != nil {
 					continue
 				}
 			}
 			headers[string(HeaderCSRFToken)] = tokenOnce()
 			encoded, _ := json.Marshal(headers)
-			setNodeAttribute(node, "hx-headers", string(encoded))
+			setNodeAttribute(node, inheritedHtmxHeaders, string(encoded))
 		}
 	}
 }

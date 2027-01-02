@@ -88,7 +88,7 @@ func newFragment(path FragmentPath) *Fragment {
 
 		log.Println(
 			fmt.Sprintf("Fragment [%s]:", fragment.path),
-			fmt.Sprintf("by %s#%s", req.Header.Get("HX-Trigger-Name"), req.Header.Get("HX-Trigger-Id")),
+			fmt.Sprintf("by %s", req.Header.Get("HX-Source")),
 			fmt.Sprintf("for %s", req.Header.Get("Hx-Target")),
 			fmt.Sprintf("from %s", req.Header.Get("Referer")),
 		)

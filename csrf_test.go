@@ -118,7 +118,7 @@ func TestHtmxSendsTheTokenInAHeader(t *testing.T) {
 	_, cookies := csrfTokenFromPage(t, handler)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/", nil))
-	headers := regexp.MustCompile(`hx-headers='([^']+)'`).FindStringSubmatch(recorder.Body.String())
+	headers := regexp.MustCompile(`hx-headers:inherited='([^']+)'`).FindStringSubmatch(recorder.Body.String())
 	if headers == nil || !strings.Contains(headers[1], string(HeaderCSRFToken)) {
 		t.Fatalf("the body tells htmx no token: %s", recorder.Body.String())
 	}
