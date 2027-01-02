@@ -17,6 +17,9 @@ type LifecycleHook func(ctx context.Context) error
 type lifecycle struct {
 	starting []LifecycleHook
 	stopping []LifecycleHook
+	// services run while the server does, such as the job runner: they
+	// start after the starting hooks and stop before the stopping ones.
+	services []lifecycleService
 	// timeout is how long stopping may take, and drainDelay how long the
 	// app says it is not ready before it stops taking requests.
 	timeout    time.Duration
@@ -35,6 +38,14 @@ type lifecycle struct {
 	live   int
 	idle   chan struct{}
 	closed bool
+}
+
+// lifecycleService is work that runs while the server does.
+type lifecycleService interface {
+	start(ctx context.Context) error
+	// stop ends the work, waiting for what is under way until deadline;
+	// it does nothing when the service has not started.
+	stop(deadline context.Context) error
 }
 
 // defaultShutdownTimeout is how long stopping may take unless

@@ -59,11 +59,9 @@ func (app *Application) serveOn(ctx context.Context, listener net.Listener) erro
 		WriteTimeout: 15 * time.Second,
 		ReadTimeout:  15 * time.Second,
 	}
-	for _, hook := range app.lifecycle.starting {
-		if err := hook(ctx); err != nil {
-			listener.Close()
-			return errors.Join(fmt.Errorf("gomix: start: %w", err), app.runStopping())
-		}
+	if err := app.runStarting(ctx); err != nil {
+		listener.Close()
+		return errors.Join(err, app.runStopping())
 	}
 	served := make(chan error, 1)
 	go func() { served <- server.Serve(listener) }()
@@ -108,6 +106,32 @@ func (app *Application) shutdown(server *http.Server) error {
 	return err
 }
 
+// runStarting runs the OnServerStart hooks in order, then starts the
+// services, such as the job runner.
+func (app *Application) runStarting(ctx context.Context) error {
+	ctx = app.hookContext(ctx)
+	for _, hook := range app.lifecycle.starting {
+		if err := hook(ctx); err != nil {
+			return fmt.Errorf("gomix: start: %w", err)
+		}
+	}
+	for _, service := range app.lifecycle.services {
+		if err := service.start(ctx); err != nil {
+			return fmt.Errorf("gomix: start: %w", err)
+		}
+	}
+	return nil
+}
+
+// hookContext is ctx as lifecycle hooks get it: carrying the job runner,
+// so a hook may enqueue jobs.
+func (app *Application) hookContext(ctx context.Context) context.Context {
+	if app.jobs != nil {
+		return app.jobs.within(ctx)
+	}
+	return ctx
+}
+
 // runStopping runs the OnServerShutdown hooks within the app's timeout.
 func (app *Application) runStopping() error {
 	deadline, cancel := context.WithTimeout(context.Background(), app.lifecycle.timeout)
@@ -115,10 +139,16 @@ func (app *Application) runStopping() error {
 	return app.runStoppingWithin(deadline)
 }
 
-// runStoppingWithin runs the OnServerShutdown hooks, the last added
-// first, under deadline.
+// runStoppingWithin stops the services, then runs the OnServerShutdown
+// hooks, the last added first, under deadline.
 func (app *Application) runStoppingWithin(deadline context.Context) error {
 	var failures []error
+	for _, service := range slices.Backward(app.lifecycle.services) {
+		if err := service.stop(deadline); err != nil {
+			failures = append(failures, fmt.Errorf("gomix: stop: %w", err))
+		}
+	}
+	deadline = app.hookContext(deadline)
 	for _, hook := range slices.Backward(app.lifecycle.stopping) {
 		if err := hook(deadline); err != nil {
 			failures = append(failures, fmt.Errorf("gomix: stop: %w", err))

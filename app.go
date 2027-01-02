@@ -54,6 +54,8 @@ type Application struct {
 	// logOf.
 	logger    *slog.Logger
 	telemetry Telemetry
+	// jobs runs the app's jobs and scheduled tasks, nil without them.
+	jobs *jobRunner
 
 	enableLogger bool
 }

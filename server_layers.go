@@ -18,6 +18,7 @@ const (
 	layerSecurityPolicy
 	layerSessions
 	layerForgeryProtection
+	layerJobs
 	layerOwnMiddleware
 )
 
