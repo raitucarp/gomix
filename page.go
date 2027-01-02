@@ -286,7 +286,7 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
 		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
 	}
-	shareRepeatedIcons(theLayout.Element().GetNode())
+	shareDrawings(theLayout.Element().GetNode())
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {
