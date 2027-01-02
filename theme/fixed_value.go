@@ -8,8 +8,12 @@ import "strings"
 // RawCSS, a Custom variable of the same name wins over the namespaced one.
 // It reports false when the theme does not set the variable, or when a
 // condition such as dark mode gives it another value, since the value then
-// depends on where the page is read.
+// depends on where the page is read. A nil theme, which a style an
+// element applies outside a recipe has, sets nothing.
 func (t *Theme) FixedValue(namespace Namespace, class string) (string, bool) {
+	if t == nil {
+		return "", false
+	}
 	name := strings.TrimPrefix(t.VarKey(namespace, class), "--")
 	for _, tokens := range t.conditions {
 		if _, found := tokens.variables[Custom][name]; found {

@@ -30,3 +30,12 @@ func TestFixedValue(t *testing.T) {
 		}
 	}
 }
+
+// A nil theme, as an element's style outside a recipe has, gives no fixed
+// value, so the style reads the variable.
+func TestFixedValueOfNoTheme(t *testing.T) {
+	var none *Theme
+	if got, found := none.FixedValue(Shadow, "sm"); found || got != "" {
+		t.Errorf("a nil theme gives %q, %v", got, found)
+	}
+}
