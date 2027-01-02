@@ -42,6 +42,7 @@ func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 		"--mask-radial-shape", "--mask-radial-size", "--mask-radial-position",
 	}
 	for _, gradient := range []string{"linear", "top", "right", "bottom", "left", "radial", "conic"} {
+		names = append(names, "--mask-"+gradient)
 		for _, stop := range []string{"from", "to", "from-color", "to-color"} {
 			names = append(names, "--mask-"+gradient+"-"+stop)
 		}

@@ -119,7 +119,7 @@ func MaskRadial(val ...any) ApplyProp {
 	return func(s *Style) StyleProp {
 		switch {
 		case len(val) == 0:
-			return &Properties{string(maskImageProp): maskRadialGradient.image(s)}
+			return drawMask(s, Properties{}, maskRadialGradient)
 		case len(val) >= 2:
 			return &Properties{
 				string(maskRadialSizeProp): spacingOf(val[0]) + " " + spacingOf(val[1]),

@@ -245,8 +245,43 @@
 
 /*
  * The stops and angles of the mask gradients, with their defaults written
- * where they are read.
+ * where they are read, and the gradients, each a layer of the mask.
  */
+@property --mask-linear {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-top {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-right {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-bottom {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-left {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-radial {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --mask-conic {
+  syntax: "*";
+  inherits: false;
+}
+
 @property --mask-linear-from {
   syntax: "*";
   inherits: false;

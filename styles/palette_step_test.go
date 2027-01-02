@@ -71,17 +71,17 @@ func TestMaskStopsTakeAPaletteStep(t *testing.T) {
 		want string
 	}{
 		{"MaskLinearFromBlue(500)", MaskLinearFromBlue(500),
-			".c{--mask-linear-from-color:var(--color-blue-500);mask-image:linear-gradient(var(--mask-linear-position, 0deg), var(--mask-linear-from-color, black) var(--mask-linear-from, 0%), var(--mask-linear-to-color, transparent) var(--mask-linear-to, 100%))}"},
+			".c{--mask-linear:" + wantMaskLinear + ";--mask-linear-from-color:var(--color-blue-500);" + wantMaskImage + "}"},
 		{"MaskLinearToEmerald(300)", MaskLinearToEmerald(300),
-			".c{--mask-linear-to-color:var(--color-emerald-300);mask-image:linear-gradient(var(--mask-linear-position, 0deg), var(--mask-linear-from-color, black) var(--mask-linear-from, 0%), var(--mask-linear-to-color, transparent) var(--mask-linear-to, 100%))}"},
+			".c{--mask-linear:" + wantMaskLinear + ";--mask-linear-to-color:var(--color-emerald-300);" + wantMaskImage + "}"},
 		{"MaskTopFromSkyAlpha(700)", MaskTopFromSkyAlpha(700),
-			".c{--mask-top-from-color:var(--color-sky-alpha-700);mask-image:linear-gradient(to top, var(--mask-top-from-color, black) var(--mask-top-from, 0%), var(--mask-top-to-color, transparent) var(--mask-top-to, 100%))}"},
+			".c{--mask-top:" + wantMaskTop + ";--mask-top-from-color:var(--color-sky-alpha-700);" + wantMaskImage + "}"},
 		{"MaskYToBlackAlpha(500)", MaskYToBlackAlpha(500),
-			".c{--mask-bottom-to-color:var(--color-black-alpha-500);--mask-top-to-color:var(--color-black-alpha-500);mask-composite:intersect;mask-image:linear-gradient(to top, var(--mask-top-from-color, black) var(--mask-top-from, 0%), var(--mask-top-to-color, transparent) var(--mask-top-to, 100%)), linear-gradient(to bottom, var(--mask-bottom-from-color, black) var(--mask-bottom-from, 0%), var(--mask-bottom-to-color, transparent) var(--mask-bottom-to, 100%))}"},
+			".c{--mask-bottom:" + wantMaskBottom + ";--mask-bottom-to-color:var(--color-black-alpha-500);--mask-top:" + wantMaskTop + ";--mask-top-to-color:var(--color-black-alpha-500);" + wantMaskImage + "}"},
 		{"MaskRadialFromZinc(900)", MaskRadialFromZinc(900),
-			".c{--mask-radial-from-color:var(--color-zinc-900);mask-image:radial-gradient(var(--mask-radial-shape, ellipse) var(--mask-radial-size, farthest-corner) at var(--mask-radial-position, center), var(--mask-radial-from-color, black) var(--mask-radial-from, 0%), var(--mask-radial-to-color, transparent) var(--mask-radial-to, 100%))}"},
+			".c{--mask-radial:" + wantMaskRadial + ";--mask-radial-from-color:var(--color-zinc-900);" + wantMaskImage + "}"},
 		{"MaskConicToWhiteAlpha(200)", MaskConicToWhiteAlpha(200),
-			".c{--mask-conic-to-color:var(--color-white-alpha-200);mask-image:conic-gradient(from var(--mask-conic-position, 0deg), var(--mask-conic-from-color, black) var(--mask-conic-from, 0%), var(--mask-conic-to-color, transparent) var(--mask-conic-to, 100%))}"},
+			".c{--mask-conic:" + wantMaskConic + ";--mask-conic-to-color:var(--color-white-alpha-200);" + wantMaskImage + "}"},
 	}
 	for _, c := range cases {
 		if css := renderCSS(t, ".c", c.prop); css != c.want {

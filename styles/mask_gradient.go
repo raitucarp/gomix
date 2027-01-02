@@ -9,11 +9,14 @@ import (
 
 // maskGradient is a gradient of the mask utilities, named as its custom
 // properties are: the stops of mask-top are read from --mask-top-from,
-// --mask-top-to and their colours. Its From and To utilities each set one
-// stop and write the whole gradient, so the two combine in any order. A stop
-// not set is black at 0% or transparent at 100%, as in Tailwind CSS. The
-// properties are registered in the utility base, so an element never takes
-// its parent's stops.
+// --mask-top-to and their colours, and the gradient is kept in --mask-top.
+// Its From and To utilities each set one stop and the gradient, so the two
+// combine in any order. A stop not set is black at 0% or transparent at
+// 100%, as in Tailwind CSS. Every mask utility draws all the gradients as
+// layers of the mask, intersected, so several sides, and a linear, a radial
+// and a conic gradient, combine in any order too; a gradient not set is a
+// layer that hides nothing. The properties are registered in the utility
+// base, so an element never takes its parent's stops or gradients.
 type maskGradient string
 
 const (
@@ -25,6 +28,16 @@ const (
 	maskRadialGradient maskGradient = "mask-radial"
 	maskConicGradient  maskGradient = "mask-conic"
 )
+
+// maskGradients are the gradients of the mask, in the order of its layers.
+var maskGradients = []maskGradient{
+	maskLinearGradient, maskTopGradient, maskRightGradient, maskBottomGradient,
+	maskLeftGradient, maskRadialGradient, maskConicGradient,
+}
+
+// maskLayerNotSet is the layer of a gradient not set: opaque everywhere,
+// so intersecting it hides nothing.
+const maskLayerNotSet = "linear-gradient(#fff, #fff)"
 
 // maskStop is the end of a mask gradient a utility sets.
 type maskStop string
@@ -74,14 +87,38 @@ func (gradient maskGradient) image(s *Style) string {
 	return ""
 }
 
-// setMaskStop sets val as the stop of each gradient, and the mask image to
-// the gradients, intersected when there are two. A colour is the colour of
-// the stop, a number a step of the spacing scale where it is, and any other
-// value, such as a percentage, where it is.
+// layer names the variable holding the gradient.
+func (gradient maskGradient) layer(s *Style) string {
+	return s.theme.VarKey(themeCustom, string(gradient))
+}
+
+// maskLayers reads every gradient of the mask, each a layer of the mask
+// image.
+func maskLayers(s *Style) string {
+	layers := make([]string, len(maskGradients))
+	for index, gradient := range maskGradients {
+		layers[index] = fmt.Sprintf("var(%s, %s)", gradient.layer(s), maskLayerNotSet)
+	}
+	return strings.Join(layers, ", ")
+}
+
+// drawMask sets each gradient to its image, and the mask to the layers of
+// every gradient, intersected.
+func drawMask(s *Style, properties Properties, gradients ...maskGradient) *Properties {
+	for _, gradient := range gradients {
+		properties[gradient.layer(s)] = gradient.image(s)
+	}
+	properties[string(maskImageProp)] = maskLayers(s)
+	properties[string(maskCompositeProp)] = "intersect"
+	return &properties
+}
+
+// setMaskStop sets val as the stop of each gradient, and draws the mask.
+// A colour is the colour of the stop, a number a step of the spacing scale
+// where it is, and any other value, such as a percentage, where it is.
 func setMaskStop(stop maskStop, val any, gradients ...maskGradient) ApplyProp {
 	return func(s *Style) StyleProp {
 		properties := Properties{}
-		images := make([]string, 0, len(gradients))
 		for _, gradient := range gradients {
 			switch color := val.(type) {
 			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor, *paletteColor:
@@ -89,23 +126,15 @@ func setMaskStop(stop maskStop, val any, gradients ...maskGradient) ApplyProp {
 			default:
 				properties[gradient.position(s, stop)] = spacingOf(val)
 			}
-			images = append(images, gradient.image(s))
 		}
-		properties[string(maskImageProp)] = strings.Join(images, ", ")
-		if len(gradients) > 1 {
-			properties[string(maskCompositeProp)] = "intersect"
-		}
-		return &properties
+		return drawMask(s, properties, gradients...)
 	}
 }
 
-// setMaskAngle sets the angle of a linear or conic mask gradient, and the
-// mask image to that gradient.
+// setMaskAngle sets the angle of a linear or conic mask gradient, and
+// draws the mask.
 func setMaskAngle(gradient maskGradient, angleProp Prop, angle string) ApplyProp {
 	return func(s *Style) StyleProp {
-		return &Properties{
-			string(angleProp):     angle,
-			string(maskImageProp): gradient.image(s),
-		}
+		return drawMask(s, Properties{string(angleProp): angle}, gradient)
 	}
 }
