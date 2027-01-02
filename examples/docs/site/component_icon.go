@@ -46,6 +46,8 @@ var componentIcons = map[string]func() IsComponent{
 
 	// Forms.
 	"Form":             func() IsComponent { return LuClipboardList() },
+	"StructForm":       func() IsComponent { return LuTextCursorInput() },
+	"Wizard":           func() IsComponent { return LuListChecks() },
 	"Field":            func() IsComponent { return LuTextCursor() },
 	"Fieldset":         func() IsComponent { return LuFrame() },
 	"Input":            func() IsComponent { return LuTextCursorInput() },
@@ -76,6 +78,7 @@ var componentIcons = map[string]func() IsComponent{
 	"Listbox":  func() IsComponent { return LuListTodo() },
 	"Command":  func() IsComponent { return LuCommand() },
 	"TreeView": func() IsComponent { return LuListTree() },
+	"Kanban":   func() IsComponent { return LuSquareKanban() },
 
 	// Overlays.
 	"Dialog":        func() IsComponent { return LuAppWindow() },
@@ -94,21 +97,23 @@ var componentIcons = map[string]func() IsComponent{
 	"Tabs":           func() IsComponent { return LuPanelsTopLeft() },
 	"Breadcrumb":     func() IsComponent { return LuChevronsRight() },
 	"Pagination":     func() IsComponent { return LuEllipsis() },
+	"LoadMore":       func() IsComponent { return LuListPlus() },
 	"Steps":          func() IsComponent { return LuListOrdered() },
 	"Carousel":       func() IsComponent { return LuGalleryHorizontal() },
 	"NavigationMenu": func() IsComponent { return LuCompass() },
 	"Tour":           func() IsComponent { return LuFootprints() },
 
 	// Feedback.
-	"Alert":          func() IsComponent { return LuTriangleAlert() },
-	"Spinner":        func() IsComponent { return LuLoaderCircle() },
-	"Progress":       func() IsComponent { return LuChartNoAxesGantt() },
-	"ProgressCircle": func() IsComponent { return LuCircleDashed() },
-	"Meter":          func() IsComponent { return LuGauge() },
-	"Skeleton":       func() IsComponent { return LuScanLine() },
-	"Status":         func() IsComponent { return LuActivity() },
-	"EmptyState":     func() IsComponent { return LuInbox() },
-	"Toast":          func() IsComponent { return LuBellRing() },
+	"Alert":              func() IsComponent { return LuTriangleAlert() },
+	"Spinner":            func() IsComponent { return LuLoaderCircle() },
+	"Progress":           func() IsComponent { return LuChartNoAxesGantt() },
+	"ProgressCircle":     func() IsComponent { return LuCircleDashed() },
+	"Meter":              func() IsComponent { return LuGauge() },
+	"Skeleton":           func() IsComponent { return LuScanLine() },
+	"Status":             func() IsComponent { return LuActivity() },
+	"EmptyState":         func() IsComponent { return LuInbox() },
+	"Toast":              func() IsComponent { return LuBellRing() },
+	"NotificationCenter": func() IsComponent { return LuBell() },
 
 	// Data display.
 	"Badge":        func() IsComponent { return LuBadge() },
@@ -124,6 +129,8 @@ var componentIcons = map[string]func() IsComponent{
 	"QRCode":       func() IsComponent { return LuQrCode() },
 	"Statistic":    func() IsComponent { return LuTrendingUp() },
 	"Table":        func() IsComponent { return LuTable() },
+	"DataGrid":     func() IsComponent { return LuTableProperties() },
+	"VirtualList":  func() IsComponent { return LuRows4() },
 	"Timeline":     func() IsComponent { return LuGitCommitVertical() },
 	"ApiReference": func() IsComponent { return LuFileJson() },
 
@@ -131,6 +138,7 @@ var componentIcons = map[string]func() IsComponent{
 	"DateInput":  func() IsComponent { return LuCalendarDays() },
 	"DatePicker": func() IsComponent { return LuCalendarSearch() },
 	"Calendar":   func() IsComponent { return LuCalendar() },
+	"Scheduler":  func() IsComponent { return LuCalendarRange() },
 
 	// Formatting.
 	"FormatNumber": func() IsComponent { return LuHash() },
@@ -147,6 +155,7 @@ var componentIcons = map[string]func() IsComponent{
 	"SkipNav":           func() IsComponent { return LuSkipForward() },
 	"VisuallyHidden":    func() IsComponent { return LuEyeOff() },
 	"ThemeScope":        func() IsComponent { return LuSwatchBook() },
+	"PrintDocument":     func() IsComponent { return LuPrinter() },
 
 	// Marketing.
 	"Hero":         func() IsComponent { return LuPanelTop() },

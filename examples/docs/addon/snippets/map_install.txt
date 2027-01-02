@@ -1,0 +1,8 @@
+Web(
+	MapAddon(), // MapLibre GL JS MapVersion
+	PageAt("/", Page(
+		MapView(MapAt(-6.1754, 106.8272), MapZoomCity,
+			MapMarker(MapAt(-6.1754, 106.8272), "National Monument"),
+		),
+	)),
+)

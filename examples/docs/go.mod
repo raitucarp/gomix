@@ -3,10 +3,11 @@ module github.com/raitucarp/gomix/examples/docs
 go 1.26.0
 
 require (
-	github.com/raitucarp/gomix v0.1.0
+	github.com/raitucarp/gomix v0.1.1
 	github.com/raitucarp/gomix/addons/alpinejs v0.3.1
 	github.com/raitucarp/gomix/addons/chart v0.0.0
 	github.com/raitucarp/gomix/addons/diagram v0.0.0
+	github.com/raitucarp/gomix/addons/geomap v0.0.0
 	github.com/raitucarp/gomix/addons/google-fonts v0.2.1
 	github.com/raitucarp/gomix/addons/highlight v0.0.0
 	github.com/raitucarp/gomix/addons/markdown v0.0.0
@@ -131,6 +132,8 @@ replace github.com/raitucarp/gomix/addons/motion => ../../addons/motion
 replace github.com/raitucarp/gomix/addons/math => ../../addons/math
 
 replace github.com/raitucarp/gomix/addons/chart => ../../addons/chart
+
+replace github.com/raitucarp/gomix/addons/geomap => ../../addons/geomap
 
 replace github.com/raitucarp/gomix/addons/three => ../../addons/three
 

@@ -38,6 +38,7 @@ import (
 	combobox "github.com/raitucarp/gomix/components/combobox"
 	command "github.com/raitucarp/gomix/components/command"
 	container "github.com/raitucarp/gomix/components/container"
+	data_grid "github.com/raitucarp/gomix/components/data_grid"
 	data_list "github.com/raitucarp/gomix/components/data_list"
 	dateinput "github.com/raitucarp/gomix/components/date_input"
 	datepicker "github.com/raitucarp/gomix/components/date_picker"
@@ -68,10 +69,12 @@ import (
 	indicator "github.com/raitucarp/gomix/components/indicator"
 	inline_edit "github.com/raitucarp/gomix/components/inline_edit"
 	input "github.com/raitucarp/gomix/components/input"
+	kanban "github.com/raitucarp/gomix/components/kanban"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
 	list "github.com/raitucarp/gomix/components/list"
 	listbox "github.com/raitucarp/gomix/components/listbox"
+	load_more "github.com/raitucarp/gomix/components/load_more"
 	mark "github.com/raitucarp/gomix/components/mark"
 	marquee "github.com/raitucarp/gomix/components/marquee"
 	menu "github.com/raitucarp/gomix/components/menu"
@@ -80,6 +83,7 @@ import (
 	native_radio "github.com/raitucarp/gomix/components/native_radio"
 	native_select "github.com/raitucarp/gomix/components/native_select"
 	navigationmenu "github.com/raitucarp/gomix/components/navigation_menu"
+	notification_center "github.com/raitucarp/gomix/components/notification_center"
 	number_input "github.com/raitucarp/gomix/components/number_input"
 	pagination "github.com/raitucarp/gomix/components/pagination"
 	password_input "github.com/raitucarp/gomix/components/password_input"
@@ -88,6 +92,7 @@ import (
 	portal "github.com/raitucarp/gomix/components/portal"
 	presence "github.com/raitucarp/gomix/components/presence"
 	pricing "github.com/raitucarp/gomix/components/pricing"
+	print_document "github.com/raitucarp/gomix/components/print_document"
 	progress "github.com/raitucarp/gomix/components/progress"
 	progress_circle "github.com/raitucarp/gomix/components/progress_circle"
 	prose "github.com/raitucarp/gomix/components/prose"
@@ -96,6 +101,7 @@ import (
 	radio_card "github.com/raitucarp/gomix/components/radio_card"
 	radio_indicator "github.com/raitucarp/gomix/components/radio_indicator"
 	rating "github.com/raitucarp/gomix/components/rating"
+	scheduler "github.com/raitucarp/gomix/components/scheduler"
 	scroll_area "github.com/raitucarp/gomix/components/scroll_area"
 	segmented_control "github.com/raitucarp/gomix/components/segmented_control"
 	selectbox "github.com/raitucarp/gomix/components/select"
@@ -112,6 +118,7 @@ import (
 	status "github.com/raitucarp/gomix/components/status"
 	steps "github.com/raitucarp/gomix/components/steps"
 	stretched_link "github.com/raitucarp/gomix/components/stretched_link"
+	struct_form "github.com/raitucarp/gomix/components/struct_form"
 	switchcontrol "github.com/raitucarp/gomix/components/switch"
 	table "github.com/raitucarp/gomix/components/table"
 	tabs "github.com/raitucarp/gomix/components/tabs"
@@ -130,14 +137,18 @@ import (
 	tour "github.com/raitucarp/gomix/components/tour"
 	treeview "github.com/raitucarp/gomix/components/tree_view"
 	ui "github.com/raitucarp/gomix/components/ui"
+	virtual_list "github.com/raitucarp/gomix/components/virtual_list"
 	visuallyhidden "github.com/raitucarp/gomix/components/visually_hidden"
 	vstack "github.com/raitucarp/gomix/components/vstack"
+	wizard "github.com/raitucarp/gomix/components/wizard"
 	wrap "github.com/raitucarp/gomix/components/wrap"
 	element "github.com/raitucarp/gomix/element"
 	site "github.com/raitucarp/gomix/examples/docs/site"
+	i18n "github.com/raitucarp/gomix/i18n"
 	lu "github.com/raitucarp/gomix/icons/lucide"
 	styles "github.com/raitucarp/gomix/styles"
 	value "github.com/raitucarp/gomix/value"
+	time "time"
 )
 
 type (
@@ -163,6 +174,8 @@ type (
 	ComboboxRemoteOptions         = combobox.RemoteOptions
 	ComboboxRootComponent         = combobox.RootComponent
 	CommandRootComponent          = command.RootComponent
+	DataGridGrid[Row any]         = data_grid.Grid[Row]
+	DataGridState                 = data_grid.State
 	DataListRootComponent         = data_list.RootComponent
 	DatePickerPreset              = datepicker.Preset
 	DialogRootComponent           = dialog.RootComponent
@@ -185,6 +198,8 @@ type (
 	PresenceRootComponent         = presence.RootComponent
 	RadioGroupComponent           = radio.GroupComponent
 	RadioCardGroupComponent       = radio_card.GroupComponent
+	SchedulerEventComponent       = scheduler.EventComponent
+	SchedulerView                 = scheduler.View
 	SegmentedControlRootComponent = segmented_control.RootComponent
 	SelectRootComponent           = selectbox.RootComponent
 	SimpleGridRootComponent       = simple_grid.RootComponent
@@ -200,6 +215,7 @@ type (
 	TourRootComponent             = tour.RootComponent
 	TreeViewRootComponent         = treeview.RootComponent
 	Palette                       = ui.Palette
+	VirtualListRowComponent       = virtual_list.RowComponent
 	VisuallyHiddenRootComponent   = visuallyhidden.RootComponent
 	ElementIdentifier             = element.ElementIdentifier
 	AnatomyPart                   = site.AnatomyPart
@@ -217,6 +233,8 @@ const (
 	ChatStatusRead                 = chat.StatusRead
 	ChatStatusSending              = chat.StatusSending
 	ChatStatusSent                 = chat.StatusSent
+	DataGridAscending              = data_grid.Ascending
+	DataGridDescending             = data_grid.Descending
 	FloatingPanelStageDefault      = floating_panel.StageDefault
 	FloatingPanelStageMaximized    = floating_panel.StageMaximized
 	FloatingPanelStageMinimized    = floating_panel.StageMinimized
@@ -265,6 +283,7 @@ const (
 	TokenSurfaceSoft               = ui.TokenSurfaceSoft
 	TokenSurfaceStrong             = ui.TokenSurfaceStrong
 	TokenSurfaceTint               = ui.TokenSurfaceTint
+	LanguageEnglish                = i18n.English
 )
 
 var (
@@ -473,6 +492,9 @@ var (
 	InputEndElement           = input.EndElement
 	InputGroup                = input.Group
 	InputStartElement         = input.StartElement
+	Kanban                    = kanban.Root
+	KanbanCard                = kanban.Card
+	KanbanColumn              = kanban.Column
 	Kbd                       = kbd.Root
 	KbdGroup                  = kbd.Group
 	Link                      = link.Root
@@ -481,6 +503,8 @@ var (
 	Listbox                   = listbox.Root
 	ListboxItem               = listbox.Item
 	ListboxItemGroup          = listbox.ItemGroup
+	LoadMore                  = load_more.Root
+	LoadMoreEnd               = load_more.End
 	Mark                      = mark.Root
 	Marquee                   = marquee.Root
 	Menu                      = menu.Root
@@ -509,6 +533,8 @@ var (
 	NavigationMenuItem        = navigationmenu.Item
 	NavigationMenuLink        = navigationmenu.Link
 	NavigationMenuTrigger     = navigationmenu.Trigger
+	NotificationCenter        = notification_center.Root
+	NotificationCenterItem    = notification_center.Item
 	NumberInput               = number_input.Root
 	Pagination                = pagination.Root
 	PasswordInput             = password_input.Root
@@ -527,6 +553,11 @@ var (
 	Pricing                   = pricing.Root
 	PricingPeriodOption       = pricing.PeriodOption
 	PricingPlan               = pricing.Plan
+	PrintDocument             = print_document.Root
+	PrintDocumentKeepTogether = print_document.KeepTogether
+	PrintDocumentPageBreak    = print_document.PageBreak
+	PrintDocumentPrintOnly    = print_document.PrintOnly
+	PrintDocumentScreenOnly   = print_document.ScreenOnly
 	Progress                  = progress.Root
 	ProgressLabel             = progress.Label
 	ProgressValueText         = progress.ValueText
@@ -545,6 +576,8 @@ var (
 	RadioCardLabel            = radio_card.Label
 	RadioIndicator            = radio_indicator.Root
 	Rating                    = rating.Root
+	Scheduler                 = scheduler.Root
+	SchedulerEvent            = scheduler.Event
 	ScrollArea                = scroll_area.Root
 	SegmentedControl          = segmented_control.Root
 	SegmentedControlItem      = segmented_control.Item
@@ -586,6 +619,8 @@ var (
 	StepsTitle                = steps.Title
 	StretchedLink             = stretched_link.Root
 	StretchedLinkBox          = stretched_link.Box
+	Actions                   = struct_form.Actions
+	ChoiceText                = struct_form.ChoiceText
 	Switch                    = switchcontrol.Root
 	Table                     = table.Root
 	TableBody                 = table.Body
@@ -643,9 +678,12 @@ var (
 	TreeView                  = treeview.Root
 	TreeViewItem              = treeview.Item
 	RenderGlyph               = ui.RenderGlyph
+	VirtualList               = virtual_list.Root
+	VirtualListRow            = virtual_list.Row
 	VisuallyHidden            = visuallyhidden.Root
 	VisuallyHiddenOf          = visuallyhidden.Of
 	VStack                    = vstack.Root
+	WizardStepText            = wizard.StepText
 	Wrap                      = wrap.Root
 	A                         = element.A
 	Div                       = element.Div
@@ -753,6 +791,34 @@ func OK[Answer any](p0 Answer) *gomix.Response[Answer] {
 
 func Post[Address, Body, Answer any](p0 *gomix.Route[Address], p1 func(gomix.Request[Address, Body]) (*gomix.Response[Answer], error), p2 ...gomix.OperationOption) gomix.AppParam {
 	return gomix.Post[Address, Body, Answer](p0, p1, p2...)
+}
+
+func DataGrid[Row any](p0 string, p1 ...*data_grid.Column[Row]) *data_grid.Grid[Row] {
+	return data_grid.New[Row](p0, p1...)
+}
+
+func DataGridBadgeColumn[Row any](p0 string, p1 string, p2 func(row Row) string) *data_grid.Column[Row] {
+	return data_grid.BadgeColumn[Row](p0, p1, p2)
+}
+
+func DataGridDateColumn[Row any](p0 string, p1 string, p2 func(row Row) time.Time, p3 ...func(date *formatdate.RootComponent) *formatdate.RootComponent) *data_grid.Column[Row] {
+	return data_grid.DateColumn[Row](p0, p1, p2, p3...)
+}
+
+func DataGridNumberColumn[Row any](p0 string, p1 string, p2 func(row Row) float64, p3 ...func(number *formatnumber.RootComponent) *formatnumber.RootComponent) *data_grid.Column[Row] {
+	return data_grid.NumberColumn[Row](p0, p1, p2, p3...)
+}
+
+func DataGridTextColumn[Row any](p0 string, p1 string, p2 func(row Row) string) *data_grid.Column[Row] {
+	return data_grid.TextColumn[Row](p0, p1, p2)
+}
+
+func For[Value any](p0 *Value) *struct_form.Form[Value] {
+	return struct_form.For[Value](p0)
+}
+
+func Wizard[Value any](p0 *struct_form.Form[Value], p1 ...wizard.Step) *wizard.RootComponent[Value] {
+	return wizard.New[Value](p0, p1...)
 }
 
 func Choose[Component site.IsComponent](p0 string, p1 func(Component, int) Component, p2 ...int) site.PlaygroundNumbers[Component] {

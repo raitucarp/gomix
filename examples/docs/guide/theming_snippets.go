@@ -8,6 +8,8 @@ var (
 	themingAppSnippet string
 	//go:embed snippets/theming_layered.txt
 	themingLayeredSnippet string
+	//go:embed snippets/theming_high_contrast.txt
+	themingHighContrastSnippet string
 	//go:embed snippets/theming_variables.txt
 	themingVariablesSnippet string
 )

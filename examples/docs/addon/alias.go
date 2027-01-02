@@ -8,6 +8,7 @@ import (
 	analytics "github.com/raitucarp/gomix/addons/analytics"
 	chart "github.com/raitucarp/gomix/addons/chart"
 	diagram "github.com/raitucarp/gomix/addons/diagram"
+	geomap "github.com/raitucarp/gomix/addons/geomap"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
 	highlight "github.com/raitucarp/gomix/addons/highlight"
 	htmx "github.com/raitucarp/gomix/addons/htmx"
@@ -32,6 +33,7 @@ import (
 	input "github.com/raitucarp/gomix/components/input"
 	kbd "github.com/raitucarp/gomix/components/kbd"
 	link "github.com/raitucarp/gomix/components/link"
+	live_chart "github.com/raitucarp/gomix/components/live_chart"
 	simple_grid "github.com/raitucarp/gomix/components/simple_grid"
 	skeleton "github.com/raitucarp/gomix/components/skeleton"
 	stack "github.com/raitucarp/gomix/components/stack"
@@ -50,6 +52,7 @@ import (
 
 type (
 	Fragment                             = gomix.Fragment
+	ServerEvent                          = gomix.ServerEvent
 	AlpineEvent                          = alpinejs.Event
 	AnalyticsCampaign                    = analytics.Campaign
 	AnalyticsEventName                   = analytics.EventName
@@ -78,6 +81,9 @@ const (
 	AlpineKeyEscape                  = alpinejs.KeyEscape
 	AlpineVersion                    = alpinejs.Version
 	AnalyticsMediumEmail             = analytics.MediumEmail
+	MapZoomContinent                 = geomap.ZoomContinent
+	MapZoomRegion                    = geomap.ZoomRegion
+	MapZoomWorld                     = geomap.ZoomWorld
 	HtmxInput                        = htmx.Input
 	HtmxKeyUp                        = htmx.KeyUp
 	HtmxMouseEnter                   = htmx.MouseEnter
@@ -155,6 +161,9 @@ var (
 	DiagramGraph                               = diagram.Graph
 	DiagramLink                                = diagram.Link
 	DiagramNode                                = diagram.Node
+	MapAt                                      = geomap.At
+	MapMarker                                  = geomap.Marker
+	MapView                                    = geomap.View
 	GoogleFontABeeZee                          = googlefonts.FontABeeZee
 	GoogleFontAbel                             = googlefonts.FontAbel
 	GoogleFontAbhayaLibre                      = googlefonts.FontAbhayaLibre
@@ -4074,6 +4083,7 @@ var (
 	Input                                      = input.Root
 	Kbd                                        = kbd.Root
 	Link                                       = link.Root
+	LiveChart                                  = live_chart.Root
 	SimpleGrid                                 = simple_grid.Root
 	Skeleton                                   = skeleton.Root
 	Stack                                      = stack.Root

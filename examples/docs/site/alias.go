@@ -6,6 +6,7 @@ import (
 	gomix "github.com/raitucarp/gomix"
 	chart "github.com/raitucarp/gomix/addons/chart"
 	diagram "github.com/raitucarp/gomix/addons/diagram"
+	geomap "github.com/raitucarp/gomix/addons/geomap"
 	googlefonts "github.com/raitucarp/gomix/addons/google-fonts"
 	highlight "github.com/raitucarp/gomix/addons/highlight"
 	htmx "github.com/raitucarp/gomix/addons/htmx"
@@ -193,6 +194,7 @@ var (
 	WebAddons                         = gomix.WebAddons
 	ChartAddon                        = chart.Addon
 	DiagramAddon                      = diagram.Addon
+	MapAddon                          = geomap.Addon
 	UseGoogleFontInter                = googlefonts.UseGoogleFontInter
 	UseGoogleFontJetBrainsMono        = googlefonts.UseGoogleFontJetBrainsMono
 	HighlightAddon                    = highlight.Addon
@@ -373,12 +375,14 @@ var (
 	LuCalendar                        = lu.LuCalendar
 	LuCalendarClock                   = lu.LuCalendarClock
 	LuCalendarDays                    = lu.LuCalendarDays
+	LuCalendarRange                   = lu.LuCalendarRange
 	LuCalendarSearch                  = lu.LuCalendarSearch
 	LuCaptions                        = lu.LuCaptions
 	LuCaseUpper                       = lu.LuCaseUpper
 	LuChartLine                       = lu.LuChartLine
 	LuChartNoAxesGantt                = lu.LuChartNoAxesGantt
 	LuChartPie                        = lu.LuChartPie
+	LuChartSpline                     = lu.LuChartSpline
 	LuCheck                           = lu.LuCheck
 	LuChefHat                         = lu.LuChefHat
 	LuChevronDown                     = lu.LuChevronDown
@@ -404,6 +408,7 @@ var (
 	LuCombine                         = lu.LuCombine
 	LuCommand                         = lu.LuCommand
 	LuCompass                         = lu.LuCompass
+	LuContrast                        = lu.LuContrast
 	LuCornerDownLeft                  = lu.LuCornerDownLeft
 	LuCreditCard                      = lu.LuCreditCard
 	LuCrop                            = lu.LuCrop
@@ -484,6 +489,7 @@ var (
 	LuListFilter                      = lu.LuListFilter
 	LuListIndentIncrease              = lu.LuListIndentIncrease
 	LuListOrdered                     = lu.LuListOrdered
+	LuListPlus                        = lu.LuListPlus
 	LuListTodo                        = lu.LuListTodo
 	LuListTree                        = lu.LuListTree
 	LuLoaderCircle                    = lu.LuLoaderCircle
@@ -539,6 +545,7 @@ var (
 	LuPlaneLanding                    = lu.LuPlaneLanding
 	LuPlay                            = lu.LuPlay
 	LuPointerOff                      = lu.LuPointerOff
+	LuPrinter                         = lu.LuPrinter
 	LuPuzzle                          = lu.LuPuzzle
 	LuQrCode                          = lu.LuQrCode
 	LuQuote                           = lu.LuQuote
@@ -598,6 +605,7 @@ var (
 	LuSquareDashedMousePointer        = lu.LuSquareDashedMousePointer
 	LuSquareDot                       = lu.LuSquareDot
 	LuSquareEqual                     = lu.LuSquareEqual
+	LuSquareKanban                    = lu.LuSquareKanban
 	LuSquareRoundCorner               = lu.LuSquareRoundCorner
 	LuSquareSplitHorizontal           = lu.LuSquareSplitHorizontal
 	LuSquareSplitVertical             = lu.LuSquareSplitVertical

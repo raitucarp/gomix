@@ -40,6 +40,14 @@ func chartsPage() IsComponent {
 		Paragraph("ChartScatter plots points made with ChartAt, in series made with ChartPoints."),
 		Example("Scatter", chartScatter),
 
+		Subheading("Live updates"),
+		Paragraph("LiveChart keeps a chart up to date from the server. It wraps the chart's first state, and puts each chart the server renders in its place: the addon draws every chart htmx swaps in, and the chart's data table stays in step. Poll asks a route for the chart at an interval; the route renders the chart alone."),
+		CodeListing(SourceExcerpt(addonQuotedSources, "chart_live_examples.go", "visitorsChart")),
+		CodeListing(SourceExcerpt(addonQuotedSources, "chart_live_examples.go", "polledVisitors")),
+		Paragraph("Stream listens to a server-sent event stream instead, and puts in place the chart each event of the named ServerEvent sends."),
+		CodeListing(SourceExcerpt(addonQuotedSources, "chart_live_examples.go", "streamedVisitors")),
+		Paragraph("Once the page's scripts run, a pause button stops the updates, so no one has to watch a chart that never stands still. Label names the chart's region. Poll needs htmx on the page, from HtmxAddon, and Stream its sse extension too, from HtmxExtensionAddon. Both need a server to answer, so this site shows them as code."),
+
 		Subheading("Colours"),
 		Paragraph("A series takes a hue of the theme's palette, by default in turn from cyan. HueCyan, HueViolet, HuePink, HueAmber, HueGrass and the rest choose one. Charts read the hue's light or dark scale for the reader's colour scheme and redraw when it changes; try the theme toggle in the header."),
 

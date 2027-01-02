@@ -1,0 +1,7 @@
+//go:generate go run github.com/raitucarp/gomix/cmd/gomix alias -include=theme,theme/presets/highcontrast
+
+// High contrast for every reader.
+Theme(HighContrastTheme())
+
+// High contrast only for readers whose system asks for more contrast.
+Theme(ThemeExtend(ThemeDefault, HighContrastWhenPreferred()...))
