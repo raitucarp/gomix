@@ -292,27 +292,19 @@ func (app *Application) generateSSG() {
 	r := app.handler()
 	allPages := app.flattenPages()
 
+	var pages []staticRequest
 	for _, page := range allPages {
 		if page.kind == pageNormal {
 			pathsToGenerate := []string{string(page.path)}
 			if len(page.staticGenerationPaths) > 0 {
 				pathsToGenerate = page.staticGenerationPaths
 			}
-
-			for _, pathStr := range app.pageAddresses(page, pathsToGenerate) {
-				req := httptest.NewRequest("GET", pathStr, nil)
-				w := httptest.NewRecorder()
-
-				r.ServeHTTP(w, req)
-
-				if w.Result().StatusCode == http.StatusOK {
-					app.writeGenerated(pathStr, w.Body.Bytes())
-				} else {
-					log.Printf("Failed to generate path: %s, Status Code: %d\n", pathStr, w.Result().StatusCode)
-				}
+			for _, address := range app.pageAddresses(page, pathsToGenerate) {
+				pages = append(pages, staticRequest{address: address})
 			}
 		}
 	}
+	app.writeStatic(r, pages)
 
 	app.generateFragments(r)
 	app.writeFiles()

@@ -3,7 +3,6 @@ package gomix
 import (
 	"log"
 	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -16,19 +15,13 @@ import (
 // left out. Each is requested the way htmx requests it, since a fragment
 // answers nothing else.
 func (app *Application) generateFragments(router http.Handler) {
+	var fragments []staticRequest
 	for _, fragment := range app.web.fragments {
 		for _, address := range app.addressesIn(spokenLanguages(fragment.spoken, app.siteLanguages()), fragment.generatedPaths()) {
-			request := httptest.NewRequest(http.MethodGet, address, nil)
-			request.Header.Set("HX-Request", "true")
-			response := httptest.NewRecorder()
-			router.ServeHTTP(response, request)
-			if response.Result().StatusCode != http.StatusOK {
-				log.Printf("Failed to generate fragment: %s, Status Code: %d\n", address, response.Result().StatusCode)
-				continue
-			}
-			app.writeGenerated(address, response.Body.Bytes())
+			fragments = append(fragments, staticRequest{address: address, fragment: true})
 		}
 	}
+	app.writeStatic(router, fragments)
 }
 
 // generatedPaths are the addresses the static site holds the fragment at.
