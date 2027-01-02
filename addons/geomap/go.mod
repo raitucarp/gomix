@@ -1,0 +1,17 @@
+module github.com/raitucarp/gomix/addons/geomap
+
+go 1.26.0
+
+require (
+	github.com/raitucarp/gomix v0.1.1
+	golang.org/x/net v0.65.0
+)
+
+require (
+	github.com/coder/websocket v1.8.17 // indirect
+	github.com/tdewolff/minify/v2 v2.25.1 // indirect
+	github.com/tdewolff/parse/v2 v2.25.0 // indirect
+	github.com/valyala/bytebufferpool v1.0.0 // indirect
+	github.com/valyala/fasttemplate v1.2.2 // indirect
+	golang.org/x/text v0.45.0 // indirect
+)
