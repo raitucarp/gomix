@@ -317,7 +317,7 @@ var utilitySamples = map[string]string{
 	"Rotate": "45", "RotateX": "45", "RotateY": "45", "RotateZ": "45", "Scale": "110", "ScaleX": "125", "ScaleY": "75", "ScaleZ": "110",
 	"Skew": "12", "SkewX": "12", "SkewY": "6", "Transform": `Literal("rotate(10deg) scale(1.1)")`, "Origin": `Literal("top left")`,
 	"Translate": "4", "TranslateX": "4", "TranslateY": "2", "TranslateZ": "4", "TranslateXY": "Rem(1), Rem(0.5)",
-	"Cursor": `Literal("crosshair")`, "ScrollbarColor": `Literal("#0ea5e9"), Literal("transparent")`, "ScrollbarThumbColor": `Literal("#0ea5e9")`,
+	"Cursor": `Literal("crosshair")`, "ScrollbarColor": `Literal("#0ea5e9"), Literal("transparent")`, "ScrollbarThumbColor": `Literal("#0ea5e9")`, "ScrollbarTrackColor": `Literal("#e0f2fe")`,
 	"WillChange": `Literal("transform")`, "AnchorName": `"--menu"`, "PositionAnchor": `"--menu"`, "PositionArea": `"bottom"`,
 	"PositionTryFallbacks": `"flip-block"`, "Stroke": "2", "CSSProperty": `"clip-path", "circle(50%)"`,
 	"TextColor": "TokenPaletteInk", "BgColor": "TokenPaletteFill", "BorderColor": "TokenPaletteFill", "Accent": "TokenPaletteFill",
@@ -456,10 +456,11 @@ func loadPropertyPages(root string, site string) ([]propertyPage, error) {
 }
 
 // colourScales are the colour scales of the theme, in the order the pages
-// show them.
+// show them: the Radix scales, then the Tailwind CSS palettes.
 var colourScales = []string{
 	"Gray", "Mauve", "Slate", "Sage", "Olive", "Sand", "Tomato", "Red", "Ruby", "Crimson", "Pink", "Plum", "Purple", "Violet", "Iris", "Indigo",
 	"Blue", "Cyan", "Teal", "Jade", "Green", "Grass", "Bronze", "Gold", "Brown", "Orange", "Amber", "Yellow", "Lime", "Mint", "Sky",
+	"Emerald", "Fuchsia", "Rose", "Zinc", "Neutral", "Stone", "Mist", "Taupe",
 }
 
 // examplesOf writes a page's examples: the first utility on its own, and,

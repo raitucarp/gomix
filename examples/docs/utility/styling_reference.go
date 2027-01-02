@@ -27,7 +27,7 @@ func familyWithForms(property string, otherForms string, utilities ...string) ut
 
 // The colour forms of a family: one utility for each colour scale and the
 // named colours.
-const colourForms = "one per colour scale (Blue, BlueAlpha, BlueDark, BlueDarkAlpha, ...), each taking a step"
+const colourForms = "one per colour scale (Blue, BlueAlpha, BlueDark, BlueDarkAlpha, ..., and the Tailwind CSS palettes Emerald, Fuchsia, Rose, Zinc, Neutral, Stone, Mist and Taupe), each taking a step"
 
 // utilityCategories is every utility of the styles package, by category.
 // Its test checks that each name exists, so a renamed utility fails the
@@ -167,7 +167,7 @@ var utilityCategories = []utilityCategory{
 		family("opacity", "Opacity"),
 		family("mix-blend-mode", "MixBlendNormal", "MixBlendMultiply", "MixBlendScreen", "MixBlendOverlay", "MixBlendDarken", "MixBlendLighten", "MixBlendColorDodge", "MixBlendColorBurn", "MixBlendHardLight", "MixBlendSoftLight", "MixBlendDifference", "MixBlendExclusion", "MixBlendHue", "MixBlendSaturation", "MixBlendColor", "MixBlendLuminosity", "MixBlendPlusDarker", "MixBlendPlusLighter"),
 		family("background-blend-mode", "BgBlendNormal", "BgBlendMultiply", "BgBlendScreen", "BgBlendOverlay", "BgBlendDarken", "BgBlendLighten", "BgBlendColorDodge", "BgBlendColorBurn", "BgBlendHardLight", "BgBlendSoftLight", "BgBlendDifference", "BgBlendExclusion", "BgBlendHue", "BgBlendSaturation", "BgBlendColor", "BgBlendLuminosity"),
-		family("mask-image", "Mask", "MaskNone", "MaskLinear", "MaskLinearFrom", "MaskLinearTo", "MaskTopFrom", "MaskTopTo", "MaskRightFrom", "MaskRightTo", "MaskBottomFrom", "MaskBottomTo", "MaskLeftFrom", "MaskLeftTo", "MaskXFrom", "MaskXTo", "MaskYFrom", "MaskYTo", "MaskRadial", "MaskRadialFrom", "MaskRadialTo", "MaskCircle", "MaskEllipse", "MaskRadialClosestCorner", "MaskRadialClosestSide", "MaskRadialFarthestCorner", "MaskRadialFarthestSide", "MaskRadialAtTopLeft", "MaskRadialAtTop", "MaskRadialAtTopRight", "MaskRadialAtLeft", "MaskRadialAtCenter", "MaskRadialAtRight", "MaskRadialAtBottomLeft", "MaskRadialAtBottom", "MaskRadialAtBottomRight", "MaskConic", "MaskConicFrom", "MaskConicTo"),
+		familyWithForms("mask-image", "the From and To utilities also come one per colour scale, as the colour stop (MaskLinearFromBlue, MaskLinearFromBlueAlpha, MaskLinearToEmerald, ...), each taking a step", "Mask", "MaskNone", "MaskLinear", "MaskLinearFrom", "MaskLinearTo", "MaskTopFrom", "MaskTopTo", "MaskRightFrom", "MaskRightTo", "MaskBottomFrom", "MaskBottomTo", "MaskLeftFrom", "MaskLeftTo", "MaskXFrom", "MaskXTo", "MaskYFrom", "MaskYTo", "MaskRadial", "MaskRadialFrom", "MaskRadialTo", "MaskCircle", "MaskEllipse", "MaskRadialClosestCorner", "MaskRadialClosestSide", "MaskRadialFarthestCorner", "MaskRadialFarthestSide", "MaskRadialAtTopLeft", "MaskRadialAtTop", "MaskRadialAtTopRight", "MaskRadialAtLeft", "MaskRadialAtCenter", "MaskRadialAtRight", "MaskRadialAtBottomLeft", "MaskRadialAtBottom", "MaskRadialAtBottomRight", "MaskConic", "MaskConicFrom", "MaskConicTo"),
 		family("mask-clip", "MaskClipBorder", "MaskClipPadding", "MaskClipContent", "MaskClipFill", "MaskClipStroke", "MaskClipView", "MaskNoClip"),
 		family("mask-composite", "MaskAdd", "MaskSubtract", "MaskIntersect", "MaskExclude"),
 		family("mask-mode", "MaskAlpha", "MaskLuminance", "MaskMatch"),
@@ -226,7 +226,7 @@ var utilityCategories = []utilityCategory{
 		family("scroll-snap-align", "SnapStart", "SnapEnd", "SnapCenter", "SnapAlignNone"),
 		family("scroll-snap-stop", "SnapNormal", "SnapAlways"),
 		family("scroll-snap-type", "SnapNone", "SnapX", "SnapY", "SnapBoth", "SnapMandatory", "SnapProximity"),
-		family("scrollbar", "ScrollbarAuto", "ScrollbarThin", "ScrollbarNone", "ScrollbarGutterAuto", "ScrollbarGutterStable", "ScrollbarGutterStableBothEdges", "ScrollbarColor", "ScrollbarThumbColor", "ScrollbarColorTransparent"),
+		familyWithForms("scrollbar", "ScrollbarThumb and ScrollbarTrack also come "+colourForms, "ScrollbarAuto", "ScrollbarThin", "ScrollbarNone", "ScrollbarGutterAuto", "ScrollbarGutterStable", "ScrollbarGutterStableBothEdges", "ScrollbarColor", "ScrollbarThumbColor", "ScrollbarTrackColor", "ScrollbarThumbInherit", "ScrollbarThumbCurrent", "ScrollbarThumbTransparent", "ScrollbarThumbBlack", "ScrollbarThumbWhite", "ScrollbarTrackInherit", "ScrollbarTrackCurrent", "ScrollbarTrackTransparent", "ScrollbarTrackBlack", "ScrollbarTrackWhite", "ScrollbarColorTransparent"),
 		family("touch-action", "TouchAuto", "TouchNone", "TouchPanX", "TouchPanLeft", "TouchPanRight", "TouchPanY", "TouchPanUp", "TouchPanDown", "TouchPinchZoom", "TouchManipulation"),
 		family("user-select", "SelectNone", "SelectText", "SelectAll", "SelectAuto"),
 		family("will-change", "WillChangeAuto", "WillChangeScroll", "WillChangeContents", "WillChangeTransform", "WillChange"),

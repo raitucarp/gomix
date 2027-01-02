@@ -8,7 +8,8 @@ type utilityCall struct {
 }
 
 // colourScale is a colour utility for one colour scale, such as BgBlue,
-// which takes a step of the scale, from 25 to 950.
+// which takes a step of the scale, from 25 to 950 (50 to 950 for the
+// Tailwind CSS palettes).
 type colourScale struct {
 	Name string
 	Make func(step int) ApplyProp
