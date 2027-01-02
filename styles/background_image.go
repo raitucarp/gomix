@@ -2,6 +2,7 @@ package styles
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/raitucarp/gomix/value"
 )
@@ -22,171 +23,114 @@ func BgNone() ApplyProp {
 	}
 }
 
-func BgLinearToT() ApplyProp {
+// gradientImage sets the background to a gradient of the colour stops From,
+// Via and To set, interpolated in oklab, as in Tailwind CSS. The position is
+// what comes before the stops, such as a direction or an angle, and may be
+// empty.
+func gradientImage(function string, position string) ApplyProp {
 	return func(s *Style) StyleProp {
 		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to top, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
+			string(backgroundImageProp): fmt.Sprintf("%s(%s, %s)",
+				function,
+				strings.TrimSpace(position+" in oklab"),
+				s.theme.UseVarKey(themeCustom, "gradient-stops"),
+			),
 		}
 	}
+}
+
+// gradientWithFallback sets the background to a gradient of the colour
+// stops, or to the gradient written by val when no stop is set, as in
+// Tailwind CSS: BgLinear(Literal("red, blue")) is bg-linear-[red,blue].
+func gradientWithFallback(function string, val value.Value) ApplyProp {
+	return func(s *Style) StyleProp {
+		return &Properties{
+			string(backgroundImageProp): fmt.Sprintf("%s(var(%s, %s))",
+				function,
+				s.theme.VarKey(themeCustom, "gradient-stops"),
+				val.Value(),
+			),
+		}
+	}
+}
+
+// gradientAngleOf writes val as the angle of a gradient: an angle as is,
+// and a number as degrees, with -45 as calc(45deg * -1), as in Tailwind
+// CSS. It reports false for any other value.
+func gradientAngleOf(val value.Value) (angle string, isAngle bool) {
+	switch val.(type) {
+	case *value.Angle:
+		return val.Value(), true
+	case *value.NumberValue[int], *value.NumberValue[float32], *value.NumberValue[float64]:
+		number := val.Value()
+		if magnitude, negative := strings.CutPrefix(number, "-"); negative {
+			return "calc(" + magnitude + "deg * -1)", true
+		}
+		return number + "deg", true
+	}
+	return "", false
+}
+
+func BgLinearToT() ApplyProp {
+	return gradientImage("linear-gradient", "to top")
 }
 
 func BgLinearToTr() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to top right, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to top right")
 }
 
 func BgLinearToR() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to right, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to right")
 }
 
 func BgLinearToBr() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to bottom right, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to bottom right")
 }
 
 func BgLinearToB() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to bottom, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to bottom")
 }
 
 func BgLinearToBl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to bottom left, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to bottom left")
 }
 
 func BgLinearToL() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to left, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to left")
 }
 
 func BgLinearToTl() ApplyProp {
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(backgroundImageProp): fmt.Sprintf("linear-gradient(to top left, %s)", s.theme.UseVarKey(themeCustom, "gradient-stops")),
-		}
-	}
+	return gradientImage("linear-gradient", "to top left")
 }
 
+// BgLinear sets a linear gradient at an angle: an angle, or a number of
+// degrees, so BgLinear(Number(45)) is bg-linear-45. Any other value is the
+// gradient used when no colour stop is set.
 func BgLinear(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		gradient := ""
-		switch v := val.(type) {
-		case *value.Angle:
-			gradient = fmt.Sprintf("linear-gradient(%s in oklab, %s)", v.Value(), s.theme.UseVarKey(themeCustom, "gradient-stops"))
-		case value.Value, *value.CustomProperty:
-			gradient = fmt.Sprintf("linear-gradient(var(%s, %s))", s.theme.VarKey(themeCustom, "gradient-stops"), val.Value())
-		}
-		return &Properties{
-			string(backgroundImageProp): gradient,
-		}
+	if angle, isAngle := gradientAngleOf(val); isAngle {
+		return gradientImage("linear-gradient", angle)
 	}
+	return gradientWithFallback("linear-gradient", val)
 }
 
-func BgRadial(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		gradient := ""
-		switch v := val.(type) {
-		case *value.Angle:
-			gradient = fmt.Sprintf("radial-gradient(%s in oklab, %s)", v.Value(), s.theme.UseVarKey(themeCustom, "gradient-stops"))
-		case value.Value, *value.CustomProperty:
-			gradient = fmt.Sprintf("radial-gradient(var(%s, %s))", s.theme.VarKey(themeCustom, "gradient-stops"), val.Value())
-		}
-		return &Properties{
-			string(backgroundImageProp): gradient,
-		}
+// BgRadial sets a radial gradient of the colour stops. Given a value, it is
+// the gradient used when no colour stop is set.
+func BgRadial(val ...value.Value) ApplyProp {
+	if len(val) == 0 {
+		return gradientImage("radial-gradient", "")
 	}
+	return gradientWithFallback("radial-gradient", val[0])
 }
 
-func BgConic(val value.Value) ApplyProp {
-	return func(s *Style) StyleProp {
-		gradient := ""
-		switch v := val.(type) {
-		case *value.Angle:
-			gradient = fmt.Sprintf("conic-gradient(from %s in oklab, %s)", v.Value(), s.theme.UseVarKey(themeCustom, "gradient-stops"))
-		case value.Value, *value.CustomProperty:
-			gradient = v.Value()
-		}
-		return &Properties{
-			string(backgroundImageProp): gradient,
-		}
+// BgConic sets a conic gradient of the colour stops, starting at an angle
+// when given one, or a number of degrees: BgConic(Number(180)) is
+// bg-conic-180. Any other value is written as the background image.
+func BgConic(val ...value.Value) ApplyProp {
+	if len(val) == 0 {
+		return gradientImage("conic-gradient", "")
 	}
-}
-
-func From(val value.Value) ApplyProp {
-	propValue := ""
-	propName := gradientFrom
-	switch v := val.(type) {
-	case *value.RgbaColor, *value.Hexcolor, *value.HslaColor:
-		propValue = v.Value()
-	case *value.PercentageValue:
-		propValue = v.Value()
-		propName = gradientFromPosition
-	case value.Value, *value.CustomProperty:
-		propValue = v.Value()
+	if angle, isAngle := gradientAngleOf(val[0]); isAngle {
+		return gradientImage("conic-gradient", "from "+angle)
 	}
-
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(propName): propValue,
-		}
-	}
-}
-
-func Via(val value.Value) ApplyProp {
-	propValue := ""
-	propName := gradientVia
-	switch v := val.(type) {
-	case *value.RgbaColor, *value.Hexcolor, *value.HslaColor:
-		propValue = v.Value()
-	case *value.PercentageValue:
-		propValue = v.Value()
-		propName = gradientViaPosition
-	case value.Value, *value.CustomProperty:
-		propValue = v.Value()
-	}
-
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(propName): propValue,
-		}
-	}
-}
-
-func To(val value.Value) ApplyProp {
-	propValue := ""
-	propName := gradientTo
-	switch v := val.(type) {
-	case *value.RgbaColor, *value.Hexcolor, *value.HslaColor:
-		propValue = v.Value()
-	case *value.PercentageValue:
-		propValue = v.Value()
-		propName = gradientToPosition
-	case value.Value, *value.CustomProperty:
-		propValue = v.Value()
-	}
-
-	return func(s *Style) StyleProp {
-		return &Properties{
-			string(propName): propValue,
-		}
-	}
+	return Bg(val[0])
 }

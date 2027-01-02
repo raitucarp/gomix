@@ -27,12 +27,16 @@ func TestUtilityBaseResetsBoxSizingAndHidden(t *testing.T) {
 func TestUtilityBaseRegistersComposedProperties(t *testing.T) {
 	app := newApplication(Web(PageAt("/")))
 	style := pageStyle(t, get(t, app.handler(), "/").Body.String())
-	for _, name := range []string{
+	names := []string{
 		"--translate-x", "--translate-y", "--translate-z", "--ring-shadow", "--inset-ring-shadow",
 		"--rotate-x", "--rotate-y", "--rotate-z", "--skew-x", "--skew-y",
 		"--scale-x", "--scale-y", "--scale-z", "--border-spacing-x", "--border-spacing-y",
 		"--scroll-snap-strictness",
-	} {
+		"--gradient-from", "--gradient-via", "--gradient-to",
+		"--gradient-from-position", "--gradient-via-position", "--gradient-to-position",
+		"--gradient-stops", "--gradient-via-stops",
+	}
+	for _, name := range names {
 		if !strings.Contains(style, "@property "+name+"{") {
 			t.Errorf("page does not register %s:\n%.400s", name, style)
 		}

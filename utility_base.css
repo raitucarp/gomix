@@ -116,3 +116,53 @@
   inherits: false;
   initial-value: proximity;
 }
+
+/*
+ * The colour stops of the gradient utilities. Registered as colours and
+ * lengths, the colours also transition, as TransitionColors asks.
+ */
+@property --gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+
+@property --gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
