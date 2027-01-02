@@ -32,6 +32,7 @@ func TestTailwindPalettesInEveryColourFamily(t *testing.T) {
 		{"InsetShadowRose(950)", InsetShadowRose(950), ".c{--inset-shadow-color:var(--color-rose-950)}"},
 		{"RingZinc(700)", RingZinc(700), ".c{--ring-color:var(--color-zinc-700)}"},
 		{"InsetRingStone(700)", InsetRingStone(700), ".c{--inset-ring-color:var(--color-stone-700)}"},
+		{"RingOffsetNeutral(100)", RingOffsetNeutral(100), ".c{--ring-offset-color:var(--color-neutral-100)}"},
 		{"TextShadowMist(900)", TextShadowMist(900), ".c{--text-shadow-color:var(--color-mist-900)}"},
 		{"DropShadowTaupe(900)", DropShadowTaupe(900), ".c{--drop-shadow-color:var(--color-taupe-900)}"},
 		{"AccentEmerald(600)", AccentEmerald(600), ".c{accent-color:var(--color-emerald-600)}"},
