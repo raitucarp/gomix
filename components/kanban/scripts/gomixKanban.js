@@ -31,12 +31,18 @@ function gomixKanban() {
       root = this.$root;
       const form = root.querySelector("[data-part=save]");
       if (form) {
-        form.addEventListener("htmx:afterRequest", (event) => {
-          if (event.detail.successful || !saved) return;
+        // A move the server refuses, or never hears of, is put back.
+        const cancel = () => {
+          if (!saved) return;
           putBack(saved.card, saved.origin);
           this.announce(this.$gomixSay("move-cancelled", { card: nameOf(saved.card) }));
           saved = null;
+        };
+        form.addEventListener("htmx:after:request", (event) => {
+          const response = event.detail.ctx.response;
+          if (!response || response.status < 200 || response.status >= 300) cancel();
         });
+        form.addEventListener("htmx:error", cancel);
       }
     },
 

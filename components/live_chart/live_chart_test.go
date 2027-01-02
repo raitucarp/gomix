@@ -53,9 +53,9 @@ func TestScriptHoldsUpdatesWhilePaused(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertHas(t, string(source), "htmx:beforeRequest", "htmx:sseBeforeMessage", "aria-pressed", `data-part="pause"`, "data-paused")
+	assertHas(t, string(source), "htmx:before:request", "htmx:sse:before:message", "aria-pressed", `data-part="pause"`, "data-paused")
 	bundle, err := behavior.Script()
-	if err != nil || !strings.Contains(bundle, "htmx:sseBeforeMessage") {
+	if err != nil || !strings.Contains(bundle, "htmx:sse:before:message") {
 		t.Errorf("bundle lacks the live chart script: %v", err)
 	}
 }

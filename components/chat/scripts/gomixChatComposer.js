@@ -14,9 +14,13 @@
     if (field.value.trim() !== "") composer.requestSubmit();
   });
 
-  document.addEventListener("htmx:afterRequest", (event) => {
+  // succeeded is whether the request htmx tells of was answered with
+  // success.
+  const succeeded = (request) => Boolean(request && request.response) && request.response.status >= 200 && request.response.status < 300;
+
+  document.addEventListener("htmx:after:request", (event) => {
     const composer = composerOf(event.target);
-    if (!composer || composer !== event.target || !event.detail.successful) return;
+    if (!composer || composer !== event.target || !succeeded(event.detail.ctx)) return;
     composer.reset();
     const field = composer.querySelector("textarea[data-submit-on-enter]");
     if (!field) return;

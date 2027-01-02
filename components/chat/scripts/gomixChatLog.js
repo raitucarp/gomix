@@ -34,5 +34,5 @@
   }
   // Logs a router or htmx swapped in are watched too.
   document.addEventListener("gomix:navigated", watchAll);
-  document.addEventListener("htmx:load", watchAll);
+  document.addEventListener("htmx:after:process", watchAll);
 })();

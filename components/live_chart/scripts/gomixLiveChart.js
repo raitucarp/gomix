@@ -19,8 +19,8 @@
     root.toggleAttribute("data-paused", pause);
     toggle.setAttribute("aria-pressed", String(pause));
   });
-  document.addEventListener("htmx:beforeRequest", hold);
-  document.addEventListener("htmx:sseBeforeMessage", hold);
+  document.addEventListener("htmx:before:request", hold);
+  document.addEventListener("htmx:sse:before:message", hold);
 
   const reveal = (root) => root.querySelectorAll(pauseButton).forEach((toggle) => toggle.removeAttribute("hidden"));
   const revealAll = () => reveal(document);
@@ -31,5 +31,5 @@
   }
   // Charts a router or htmx swapped in get theirs too.
   document.addEventListener("gomix:navigated", revealAll);
-  document.addEventListener("htmx:load", (event) => reveal(event.target instanceof Element ? event.target : document));
+  document.addEventListener("htmx:after:process", (event) => reveal(event.target instanceof Element ? event.target : document));
 })();
