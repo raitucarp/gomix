@@ -285,10 +285,12 @@ func (page *Page) Render(lang element.LanguageCode) string {
 	for _, address := range page.ownStylesheets(theLayout) {
 		head = append(head, element.Link().Href(address).Rel("stylesheet"))
 	}
+	// The drawings move to sprites while their svg elements still say
+	// their width and height, which painting moves into classes.
+	shareDrawings(theLayout.Element().GetNode())
 	if paint := paintDrawings(theLayout.Element().GetNode()); paint != "" {
 		head = append(head, element.Link().Href(share(stylesheetAsset, paint)).Rel("stylesheet"))
 	}
-	shareDrawings(theLayout.Element().GetNode())
 
 	for _, s := range page.scripts {
 		if s.kind == scriptUrl {

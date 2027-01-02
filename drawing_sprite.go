@@ -28,8 +28,15 @@ const (
 const (
 	svgDefinitions = "defs"
 	svgGroup       = "g"
+	svgSymbol      = "symbol"
 	svgReference   = "use"
 )
+
+// drawingViewAttributes are the attributes of a drawing's svg element that
+// map its coordinates to its box. A drawing whose size the page fixes
+// gives them to its symbol in the sprite, which maps them the same way, so
+// the page need not repeat them on every copy.
+var drawingViewAttributes = []string{"viewBox", "preserveAspectRatio"}
 
 // unsharedDrawingParts are the parts that keep a drawing where it is: a
 // style or script belongs where it was written; a link, a foreign object
@@ -52,11 +59,13 @@ const paintServerReference = "url("
 
 // sharedDrawing is a drawing of the page that can be drawn from a sprite:
 // its svg element, which stays in the page with its size, colour and
-// labels; the parts that move; and the markup of those parts, which names
-// the drawing.
+// labels; the parts that move; the attributes that move with them, those
+// mapping its coordinates when the page fixes its size; and the markup of
+// all those, which names the drawing.
 type sharedDrawing struct {
 	place  *html.Node
 	parts  []*html.Node
+	view   []html.Attribute
 	markup string
 }
 
@@ -65,7 +74,9 @@ type sharedDrawing struct {
 // drawing there with <use>. The svg element stays in the page with its
 // attributes, so the drawing keeps its size, takes the colour of the text
 // around it, and keeps its labels or stays hidden from assistive
-// technology as it was.
+// technology as it was. A drawing whose width and height the page sets is
+// a symbol in the sprite, holding its view box, which the page then leaves
+// out.
 //
 // The drawings outside the page's main content, such as the icons of its
 // header and navigation, go in one sprite, which every page with the same
@@ -132,6 +143,16 @@ func sharedDrawingOf(place *html.Node) (sharedDrawing, bool) {
 	if len(drawing.markup) < smallestSharedDrawing || strings.Contains(drawing.markup, paintServerReference) {
 		return drawing, false
 	}
+	// Without its width and height, the svg could take its proportions
+	// from its view box, which must then stay in the page.
+	if hasAttribute(place, "width") && hasAttribute(place, "height") {
+		for _, key := range drawingViewAttributes {
+			if value := attributeOf(place, key); value != "" {
+				drawing.view = append(drawing.view, html.Attribute{Key: key, Val: value})
+				drawing.markup = key + "=" + value + " " + drawing.markup
+			}
+		}
+	}
 	return drawing, true
 }
 
@@ -147,7 +168,10 @@ func writeSprite(drawings []sharedDrawing, addresses map[string]string) {
 		addresses[drawing.markup] = ""
 		drawn = append(drawn, drawing.markup)
 		group := svgNode(svgGroup)
-		group.Attr = []html.Attribute{{Key: "id", Val: drawingId(drawing.markup)}}
+		if len(drawing.view) > 0 {
+			group = svgNode(svgSymbol)
+		}
+		group.Attr = append([]html.Attribute{{Key: "id", Val: drawingId(drawing.markup)}}, drawing.view...)
 		for _, part := range drawing.parts {
 			group.AppendChild(cloneTree(part))
 		}
@@ -166,10 +190,14 @@ func writeSprite(drawings []sharedDrawing, addresses map[string]string) {
 }
 
 // refer replaces the parts of the drawing that moved with a reference to
-// its drawing in the sprite at address.
+// its drawing in the sprite at address, and removes the attributes that
+// moved with them.
 func (drawing sharedDrawing) refer(address string) {
 	for _, part := range drawing.parts {
 		drawing.place.RemoveChild(part)
+	}
+	for _, attribute := range drawing.view {
+		removeAttribute(drawing.place, attribute.Key)
 	}
 	reference := svgNode(svgReference)
 	reference.Attr = []html.Attribute{{Key: "href", Val: address + "#" + drawingId(drawing.markup)}}

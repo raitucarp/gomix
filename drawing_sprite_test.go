@@ -134,3 +134,27 @@ func TestSomeDrawingsStay(t *testing.T) {
 		t.Errorf("a small drawing was shared:\n%s", rendered)
 	}
 }
+
+// A drawing whose width and height the page sets is a symbol in the sprite,
+// holding its view box, and the page leaves the view box out.
+func TestASizedDrawingKeepsItsViewBoxInTheSprite(t *testing.T) {
+	sized := strings.Replace(drawn, `<svg viewBox="0 0 24 24"`, `<svg width="24" height="24" viewBox="0 0 24 24"`, 1)
+	page := element.Div(drawing(t, sized, "sized"), drawing(t, drawn, "unsized")).Element()
+	shareDrawings(page.GetNode())
+	rendered := page.Render()
+
+	if strings.Count(rendered, `viewBox="0 0 24 24"`) != 1 || !strings.Contains(rendered, `data-place="unsized" aria-hidden="true"`) {
+		t.Errorf("want the view box only on the unsized drawing:\n%s", rendered)
+	}
+	references := spriteReference.FindAllStringSubmatch(rendered, -1)
+	if len(references) != 2 || references[0][2] == references[1][2] {
+		t.Fatalf("the sized and unsized drawings share a drawing:\n%s", rendered)
+	}
+	sprite := sharedSprite(t, references[0][1])
+	if !strings.Contains(sprite, `<symbol id="`+references[0][2]+`" viewBox="0 0 24 24">`) {
+		t.Errorf("the sized drawing is not a symbol with its view box:\n%s", sprite)
+	}
+	if !strings.Contains(sprite, `<g id="`+references[1][2]+`">`) {
+		t.Errorf("the unsized drawing is not a group:\n%s", sprite)
+	}
+}
