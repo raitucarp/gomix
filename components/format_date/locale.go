@@ -1,13 +1,14 @@
 package formatdate
 
-import "strings"
-
 // Locale is a BCP 47 language tag, such as "en-US" or "de-CH". Any tag is
-// accepted: the server formats tags it does not know in their language,
-// or in English.
+// accepted: the server writes a date in the closest language gomix speaks,
+// with the Unicode CLDR's data for that language, or in English when none
+// is close.
 type Locale string
 
-// The locales the server formats exactly.
+// Some of the locales the server formats exactly; a Locale of any other
+// language gomix speaks, such as Locale(i18n.Korean), is written exactly
+// as well.
 const (
 	English             Locale = "en-US"
 	BritishEnglish      Locale = "en-GB"
@@ -18,25 +19,3 @@ const (
 	Japanese            Locale = "ja-JP"
 	Indonesian          Locale = "id-ID"
 )
-
-// knownLocales are the locales above, the first of each language standing
-// for the whole language.
-var knownLocales = []Locale{English, BritishEnglish, German, French, Spanish, BrazilianPortuguese, Japanese, Indonesian}
-
-// resolve returns the known locale that formats locale: the same tag,
-// else the first known locale of its language, else English.
-func resolve(locale Locale) Locale {
-	tag := strings.ToLower(strings.ReplaceAll(string(locale), "_", "-"))
-	for _, known := range knownLocales {
-		if strings.ToLower(string(known)) == tag {
-			return known
-		}
-	}
-	language, _, _ := strings.Cut(tag, "-")
-	for _, known := range knownLocales {
-		if knownLanguage, _, _ := strings.Cut(strings.ToLower(string(known)), "-"); knownLanguage == language {
-			return known
-		}
-	}
-	return English
-}

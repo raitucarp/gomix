@@ -54,7 +54,7 @@ func spanBetween(moment time.Time, base time.Time) relativeSpan {
 
 // writeRelative writes span as locale does: with a word where numeric
 // allows and the language has one, else as a count in the form its plural
-// rules choose.
+// rules choose, in the digits of the language.
 func writeRelative(span relativeSpan, numeric Numeric, locale Locale) string {
 	relative := relativeOf(locale)
 	unit := relative.units[span.unit]
@@ -70,5 +70,6 @@ func writeRelative(span relativeSpan, numeric Numeric, locale Locale) string {
 		forms = unit.past
 	}
 	number := formatnumber.Root(float64(count)).Locale(formatnumber.Locale(locale)).String()
+	number = calendarOf(Locale(relative.language)).calendar.transliterate(number)
 	return strings.Replace(forms.forCount(relative.language, count), "{0}", number, 1)
 }
