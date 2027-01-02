@@ -24,7 +24,7 @@ func (page *Page) sharedStylesheets(root components.IsComponent, names *generate
 	var addresses []string
 	for _, stylesheet := range stylesheets {
 		if strings.TrimSpace(stylesheet) != "" {
-			addresses = append(addresses, share(stylesheetAsset, names.Rewrite(stylesheet)))
+			addresses = append(addresses, shareNamed(stylesheetAsset, stylesheet, names))
 		}
 	}
 	return addresses
@@ -58,7 +58,7 @@ func (page *Page) ownStylesheets(root components.IsComponent, names *generatedna
 	var addresses []string
 	for _, stylesheet := range stylesheets {
 		if strings.TrimSpace(stylesheet) != "" {
-			addresses = append(addresses, share(stylesheetAsset, names.Rewrite(stylesheet)))
+			addresses = append(addresses, shareNamed(stylesheetAsset, stylesheet, names))
 		}
 	}
 	return addresses

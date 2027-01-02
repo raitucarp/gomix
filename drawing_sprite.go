@@ -185,7 +185,7 @@ func writeSprite(drawings []sharedDrawing, addresses map[string]string) {
 	sprite := svgNode(atom.Svg.String())
 	sprite.Attr = []html.Attribute{{Key: "xmlns", Val: svgNamespace}, {Key: "xmlns:xlink", Val: xlinkNamespace}}
 	sprite.AppendChild(definitions)
-	address := share(spriteAsset, markupOf([]*html.Node{sprite}))
+	address := shareOnce(spriteAsset, markupOf([]*html.Node{sprite}))
 	for _, markup := range drawn {
 		addresses[markup] = address
 	}
