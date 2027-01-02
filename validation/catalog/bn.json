@@ -1,0 +1,15 @@
+{
+  "Required": "এই ঘরটি পূরণ করা আবশ্যক।",
+  "Invalid": "একটি সঠিক মান লিখুন।",
+  "MinimumLength": "ন্যূনতম দৈর্ঘ্য: {minimum:number}।",
+  "MaximumLength": "সর্বাধিক দৈর্ঘ্য: {maximum:number}।",
+  "MinimumCount": "ন্যূনতম আইটেম সংখ্যা: {minimum:number}।",
+  "MaximumCount": "সর্বাধিক আইটেম সংখ্যা: {maximum:number}।",
+  "Minimum": "ন্যূনতম মান: {minimum}।",
+  "Maximum": "সর্বাধিক মান: {maximum}।",
+  "Email": "একটি সঠিক ইমেল ঠিকানা লিখুন।",
+  "WebAddress": "একটি সঠিক ওয়েব ঠিকানা লিখুন।",
+  "OneOf": "দেওয়া বিকল্পগুলির একটি বেছে নিন।",
+  "Pattern": "চাওয়া বিন্যাস অনুসরণ করুন।",
+  "SameAs": "মানগুলি মিলছে না।"
+}

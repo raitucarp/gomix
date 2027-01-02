@@ -1,0 +1,15 @@
+{
+  "Required": "שדה זה הוא שדה חובה.",
+  "Invalid": "יש להזין ערך תקין.",
+  "MinimumLength": "אורך מינימלי: {minimum:number}.",
+  "MaximumLength": "אורך מרבי: {maximum:number}.",
+  "MinimumCount": "מספר פריטים מינימלי: {minimum:number}.",
+  "MaximumCount": "מספר פריטים מרבי: {maximum:number}.",
+  "Minimum": "ערך מינימלי: {minimum}.",
+  "Maximum": "ערך מרבי: {maximum}.",
+  "Email": "יש להזין כתובת אימייל תקינה.",
+  "WebAddress": "יש להזין כתובת אינטרנט תקינה.",
+  "OneOf": "יש לבחור אחת מהאפשרויות הנתונות.",
+  "Pattern": "יש להתאים לפורמט המבוקש.",
+  "SameAs": "הערכים אינם תואמים."
+}

@@ -1,0 +1,15 @@
+{
+  "Required": "Dette feltet er påkrevd.",
+  "Invalid": "Skriv inn en gyldig verdi.",
+  "MinimumLength": "Minste lengde: {minimum:number}.",
+  "MaximumLength": "Største lengde: {maximum:number}.",
+  "MinimumCount": "Minste antall elementer: {minimum:number}.",
+  "MaximumCount": "Største antall elementer: {maximum:number}.",
+  "Minimum": "Minste verdi: {minimum}.",
+  "Maximum": "Største verdi: {maximum}.",
+  "Email": "Skriv inn en gyldig e-postadresse.",
+  "WebAddress": "Skriv inn en gyldig nettadresse.",
+  "OneOf": "Velg ett av de oppgitte alternativene.",
+  "Pattern": "Følg formatet som kreves.",
+  "SameAs": "Verdiene stemmer ikke overens."
+}

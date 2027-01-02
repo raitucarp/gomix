@@ -1,0 +1,15 @@
+{
+  "Required": "Dit veld is verplicht.",
+  "Invalid": "Voer een geldige waarde in.",
+  "MinimumLength": "Minimale lengte: {minimum:number}.",
+  "MaximumLength": "Maximale lengte: {maximum:number}.",
+  "MinimumCount": "Minimaal aantal items: {minimum:number}.",
+  "MaximumCount": "Maximaal aantal items: {maximum:number}.",
+  "Minimum": "Minimale waarde: {minimum}.",
+  "Maximum": "Maximale waarde: {maximum}.",
+  "Email": "Voer een geldig e-mailadres in.",
+  "WebAddress": "Voer een geldig webadres in.",
+  "OneOf": "Kies een van de gegeven opties.",
+  "Pattern": "Volg de gevraagde notatie.",
+  "SameAs": "De waarden komen niet overeen."
+}

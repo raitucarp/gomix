@@ -1,0 +1,15 @@
+{
+  "Required": "پر کردن این فیلد الزامی است.",
+  "Invalid": "یک مقدار معتبر وارد کنید.",
+  "MinimumLength": "حداقل طول: {minimum:number}.",
+  "MaximumLength": "حداکثر طول: {maximum:number}.",
+  "MinimumCount": "حداقل تعداد موارد: {minimum:number}.",
+  "MaximumCount": "حداکثر تعداد موارد: {maximum:number}.",
+  "Minimum": "حداقل مقدار: {minimum}.",
+  "Maximum": "حداکثر مقدار: {maximum}.",
+  "Email": "یک نشانی ایمیل معتبر وارد کنید.",
+  "WebAddress": "یک نشانی وب معتبر وارد کنید.",
+  "OneOf": "یکی از گزینه‌های داده‌شده را انتخاب کنید.",
+  "Pattern": "از قالب خواسته‌شده پیروی کنید.",
+  "SameAs": "مقادیر با هم یکسان نیستند."
+}

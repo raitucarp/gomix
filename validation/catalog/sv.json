@@ -1,0 +1,15 @@
+{
+  "Required": "Det här fältet är obligatoriskt.",
+  "Invalid": "Ange ett giltigt värde.",
+  "MinimumLength": "Minsta längd: {minimum:number}.",
+  "MaximumLength": "Största längd: {maximum:number}.",
+  "MinimumCount": "Minsta antal objekt: {minimum:number}.",
+  "MaximumCount": "Största antal objekt: {maximum:number}.",
+  "Minimum": "Minsta värde: {minimum}.",
+  "Maximum": "Största värde: {maximum}.",
+  "Email": "Ange en giltig e-postadress.",
+  "WebAddress": "Ange en giltig webbadress.",
+  "OneOf": "Välj ett av de angivna alternativen.",
+  "Pattern": "Följ det begärda formatet.",
+  "SameAs": "Värdena stämmer inte överens."
+}

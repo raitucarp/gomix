@@ -1,0 +1,15 @@
+{
+  "Required": "A mező kitöltése kötelező.",
+  "Invalid": "Adjon meg érvényes értéket.",
+  "MinimumLength": "Minimális hossz: {minimum:number}.",
+  "MaximumLength": "Maximális hossz: {maximum:number}.",
+  "MinimumCount": "Elemek minimális száma: {minimum:number}.",
+  "MaximumCount": "Elemek maximális száma: {maximum:number}.",
+  "Minimum": "Minimális érték: {minimum}.",
+  "Maximum": "Maximális érték: {maximum}.",
+  "Email": "Adjon meg érvényes e-mail-címet.",
+  "WebAddress": "Adjon meg érvényes webcímet.",
+  "OneOf": "Válasszon a megadott lehetőségek közül.",
+  "Pattern": "Kövesse a kért formátumot.",
+  "SameAs": "Az értékek nem egyeznek."
+}

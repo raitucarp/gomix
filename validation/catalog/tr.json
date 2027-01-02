@@ -1,0 +1,15 @@
+{
+  "Required": "Bu alan zorunludur.",
+  "Invalid": "Geçerli bir değer girin.",
+  "MinimumLength": "En az uzunluk: {minimum:number}.",
+  "MaximumLength": "En fazla uzunluk: {maximum:number}.",
+  "MinimumCount": "En az öğe sayısı: {minimum:number}.",
+  "MaximumCount": "En fazla öğe sayısı: {maximum:number}.",
+  "Minimum": "En küçük değer: {minimum}.",
+  "Maximum": "En büyük değer: {maximum}.",
+  "Email": "Geçerli bir e-posta adresi girin.",
+  "WebAddress": "Geçerli bir web adresi girin.",
+  "OneOf": "Verilen seçeneklerden birini seçin.",
+  "Pattern": "İstenen biçime uyun.",
+  "SameAs": "Değerler eşleşmiyor."
+}

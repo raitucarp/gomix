@@ -1,0 +1,15 @@
+{
+  "Required": "Medan ini wajib diisi.",
+  "Invalid": "Masukkan nilai yang sah.",
+  "MinimumLength": "Panjang minimum: {minimum:number}.",
+  "MaximumLength": "Panjang maksimum: {maximum:number}.",
+  "MinimumCount": "Bilangan item minimum: {minimum:number}.",
+  "MaximumCount": "Bilangan item maksimum: {maximum:number}.",
+  "Minimum": "Nilai minimum: {minimum}.",
+  "Maximum": "Nilai maksimum: {maximum}.",
+  "Email": "Masukkan alamat e-mel yang sah.",
+  "WebAddress": "Masukkan alamat web yang sah.",
+  "OneOf": "Pilih salah satu pilihan yang diberikan.",
+  "Pattern": "Ikut format yang diminta.",
+  "SameAs": "Nilai tidak sepadan."
+}

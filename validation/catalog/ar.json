@@ -1,0 +1,15 @@
+{
+  "Required": "هذا الحقل مطلوب.",
+  "Invalid": "أدخل قيمة صالحة.",
+  "MinimumLength": "الحد الأدنى للطول: {minimum:number}.",
+  "MaximumLength": "الحد الأقصى للطول: {maximum:number}.",
+  "MinimumCount": "الحد الأدنى لعدد العناصر: {minimum:number}.",
+  "MaximumCount": "الحد الأقصى لعدد العناصر: {maximum:number}.",
+  "Minimum": "الحد الأدنى للقيمة: {minimum}.",
+  "Maximum": "الحد الأقصى للقيمة: {maximum}.",
+  "Email": "أدخل عنوان بريد إلكتروني صالحًا.",
+  "WebAddress": "أدخل عنوان ويب صالحًا.",
+  "OneOf": "اختر أحد الخيارات المعروضة.",
+  "Pattern": "اتبع التنسيق المطلوب.",
+  "SameAs": "القيمتان غير متطابقتين."
+}

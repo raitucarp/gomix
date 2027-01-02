@@ -1,0 +1,15 @@
+{
+  "Required": "此欄位為必填。",
+  "Invalid": "請輸入有效的值。",
+  "MinimumLength": "最小長度：{minimum:number}。",
+  "MaximumLength": "最大長度：{maximum:number}。",
+  "MinimumCount": "最少項目數：{minimum:number}。",
+  "MaximumCount": "最多項目數：{maximum:number}。",
+  "Minimum": "最小值：{minimum}。",
+  "Maximum": "最大值：{maximum}。",
+  "Email": "請輸入有效的電子郵件地址。",
+  "WebAddress": "請輸入有效的網址。",
+  "OneOf": "請從提供的選項中選擇一項。",
+  "Pattern": "請符合要求的格式。",
+  "SameAs": "兩個值不相符。"
+}

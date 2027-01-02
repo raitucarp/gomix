@@ -1,0 +1,15 @@
+{
+  "Required": "Acest câmp este obligatoriu.",
+  "Invalid": "Introduceți o valoare validă.",
+  "MinimumLength": "Lungime minimă: {minimum:number}.",
+  "MaximumLength": "Lungime maximă: {maximum:number}.",
+  "MinimumCount": "Număr minim de elemente: {minimum:number}.",
+  "MaximumCount": "Număr maxim de elemente: {maximum:number}.",
+  "Minimum": "Valoare minimă: {minimum}.",
+  "Maximum": "Valoare maximă: {maximum}.",
+  "Email": "Introduceți o adresă de e-mail validă.",
+  "WebAddress": "Introduceți o adresă web validă.",
+  "OneOf": "Alegeți una dintre opțiunile date.",
+  "Pattern": "Respectați formatul cerut.",
+  "SameAs": "Valorile nu se potrivesc."
+}

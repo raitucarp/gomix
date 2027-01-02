@@ -1,0 +1,15 @@
+{
+  "Required": "Kailangang punan ang field na ito.",
+  "Invalid": "Maglagay ng wastong value.",
+  "MinimumLength": "Pinakamaikling haba: {minimum:number}.",
+  "MaximumLength": "Pinakamahabang haba: {maximum:number}.",
+  "MinimumCount": "Pinakakaunting bilang ng item: {minimum:number}.",
+  "MaximumCount": "Pinakamaraming bilang ng item: {maximum:number}.",
+  "Minimum": "Pinakamababang value: {minimum}.",
+  "Maximum": "Pinakamataas na value: {maximum}.",
+  "Email": "Maglagay ng wastong email address.",
+  "WebAddress": "Maglagay ng wastong web address.",
+  "OneOf": "Pumili ng isa sa mga opsyong ibinigay.",
+  "Pattern": "Sundin ang hinihinging format.",
+  "SameAs": "Hindi magkatugma ang mga value."
+}

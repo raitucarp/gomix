@@ -1,0 +1,15 @@
+{
+  "Required": "ต้องกรอกช่องนี้",
+  "Invalid": "โปรดป้อนค่าที่ถูกต้อง",
+  "MinimumLength": "ความยาวขั้นต่ำ: {minimum:number}",
+  "MaximumLength": "ความยาวสูงสุด: {maximum:number}",
+  "MinimumCount": "จำนวนรายการขั้นต่ำ: {minimum:number}",
+  "MaximumCount": "จำนวนรายการสูงสุด: {maximum:number}",
+  "Minimum": "ค่าต่ำสุด: {minimum}",
+  "Maximum": "ค่าสูงสุด: {maximum}",
+  "Email": "โปรดป้อนที่อยู่อีเมลที่ถูกต้อง",
+  "WebAddress": "โปรดป้อนที่อยู่เว็บที่ถูกต้อง",
+  "OneOf": "โปรดเลือกหนึ่งในตัวเลือกที่ให้ไว้",
+  "Pattern": "โปรดใช้รูปแบบตามที่กำหนด",
+  "SameAs": "ค่าไม่ตรงกัน"
+}

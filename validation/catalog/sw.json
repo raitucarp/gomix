@@ -1,0 +1,15 @@
+{
+  "Required": "Sehemu hii inahitajika.",
+  "Invalid": "Weka thamani sahihi.",
+  "MinimumLength": "Urefu wa chini: {minimum:number}.",
+  "MaximumLength": "Urefu wa juu: {maximum:number}.",
+  "MinimumCount": "Idadi ya chini ya vipengee: {minimum:number}.",
+  "MaximumCount": "Idadi ya juu ya vipengee: {maximum:number}.",
+  "Minimum": "Thamani ya chini: {minimum}.",
+  "Maximum": "Thamani ya juu: {maximum}.",
+  "Email": "Weka anwani sahihi ya barua pepe.",
+  "WebAddress": "Weka anwani sahihi ya tovuti.",
+  "OneOf": "Chagua mojawapo ya chaguo zilizotolewa.",
+  "Pattern": "Fuata muundo ulioombwa.",
+  "SameAs": "Thamani hazilingani."
+}

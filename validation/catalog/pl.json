@@ -1,0 +1,15 @@
+{
+  "Required": "To pole jest wymagane.",
+  "Invalid": "Wpisz prawidłową wartość.",
+  "MinimumLength": "Minimalna długość: {minimum:number}.",
+  "MaximumLength": "Maksymalna długość: {maximum:number}.",
+  "MinimumCount": "Minimalna liczba elementów: {minimum:number}.",
+  "MaximumCount": "Maksymalna liczba elementów: {maximum:number}.",
+  "Minimum": "Minimalna wartość: {minimum}.",
+  "Maximum": "Maksymalna wartość: {maximum}.",
+  "Email": "Wpisz prawidłowy adres e-mail.",
+  "WebAddress": "Wpisz prawidłowy adres strony.",
+  "OneOf": "Wybierz jedną z podanych opcji.",
+  "Pattern": "Zachowaj wymagany format.",
+  "SameAs": "Wartości nie są zgodne."
+}
