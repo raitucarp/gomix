@@ -88,6 +88,7 @@ const (
 	fontStyleProp                Prop = "font-style"
 	fontVariantNumericProp       Prop = "font-variant-numeric"
 	fontWeightProp               Prop = "font-weight"
+	forcedColorAdjustProp        Prop = "forced-color-adjust"
 	gapProp                      Prop = "gap"
 	gapXProp                     Prop = "column-gap"
 	gapYProp                     Prop = "row-gap"
