@@ -60,3 +60,32 @@ func TestTailwindPalettesNameTheirSteps(t *testing.T) {
 		}
 	}
 }
+
+// TestMaskStopsTakeAPaletteStep checks that the mask gradients take a step
+// of a colour scale as their colour stop, in the place of black at the
+// start or of transparent at the end.
+func TestMaskStopsTakeAPaletteStep(t *testing.T) {
+	cases := []struct {
+		name string
+		prop ApplyProp
+		want string
+	}{
+		{"MaskLinearFromBlue(500)", MaskLinearFromBlue(500),
+			".c{--mask-linear-from-color:var(--color-blue-500);mask-image:linear-gradient(var(--mask-linear-position, 0deg), var(--mask-linear-from-color, black) var(--mask-linear-from, 0%), var(--mask-linear-to-color, transparent) var(--mask-linear-to, 100%))}"},
+		{"MaskLinearToEmerald(300)", MaskLinearToEmerald(300),
+			".c{--mask-linear-to-color:var(--color-emerald-300);mask-image:linear-gradient(var(--mask-linear-position, 0deg), var(--mask-linear-from-color, black) var(--mask-linear-from, 0%), var(--mask-linear-to-color, transparent) var(--mask-linear-to, 100%))}"},
+		{"MaskTopFromSkyAlpha(700)", MaskTopFromSkyAlpha(700),
+			".c{--mask-top-from-color:var(--color-sky-alpha-700);mask-image:linear-gradient(to top, var(--mask-top-from-color, black) var(--mask-top-from, 0%), var(--mask-top-to-color, transparent) var(--mask-top-to, 100%))}"},
+		{"MaskYToBlackAlpha(500)", MaskYToBlackAlpha(500),
+			".c{--mask-bottom-to-color:var(--color-black-alpha-500);--mask-top-to-color:var(--color-black-alpha-500);mask-composite:intersect;mask-image:linear-gradient(to top, var(--mask-top-from-color, black) var(--mask-top-from, 0%), var(--mask-top-to-color, transparent) var(--mask-top-to, 100%)), linear-gradient(to bottom, var(--mask-bottom-from-color, black) var(--mask-bottom-from, 0%), var(--mask-bottom-to-color, transparent) var(--mask-bottom-to, 100%))}"},
+		{"MaskRadialFromZinc(900)", MaskRadialFromZinc(900),
+			".c{--mask-radial-from-color:var(--color-zinc-900);mask-image:radial-gradient(var(--mask-radial-shape, ellipse) var(--mask-radial-size, farthest-corner) at var(--mask-radial-position, center), var(--mask-radial-from-color, black) var(--mask-radial-from, 0%), var(--mask-radial-to-color, transparent) var(--mask-radial-to, 100%))}"},
+		{"MaskConicToWhiteAlpha(200)", MaskConicToWhiteAlpha(200),
+			".c{--mask-conic-to-color:var(--color-white-alpha-200);mask-image:conic-gradient(from var(--mask-conic-position, 0deg), var(--mask-conic-from-color, black) var(--mask-conic-from, 0%), var(--mask-conic-to-color, transparent) var(--mask-conic-to, 100%))}"},
+	}
+	for _, c := range cases {
+		if css := renderCSS(t, ".c", c.prop); css != c.want {
+			t.Errorf("%s:\n got %s\nwant %s", c.name, css, c.want)
+		}
+	}
+}

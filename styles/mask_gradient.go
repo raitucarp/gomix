@@ -84,7 +84,7 @@ func setMaskStop(stop maskStop, val any, gradients ...maskGradient) ApplyProp {
 		images := make([]string, 0, len(gradients))
 		for _, gradient := range gradients {
 			switch color := val.(type) {
-			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor:
+			case *value.RgbaColor, *value.HslaColor, *value.Hexcolor, *paletteColor:
 				properties[gradient.color(s, stop)] = color.(value.Value).Value()
 			default:
 				properties[gradient.position(s, stop)] = spacingOf(val)
