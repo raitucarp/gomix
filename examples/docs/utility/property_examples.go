@@ -168,6 +168,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "InsetY(4)", Make: func() ApplyProp { return InsetY(4) }},
 		{Source: "Start(4)", Make: func() ApplyProp { return Start(4) }},
 		{Source: "End(4)", Make: func() ApplyProp { return End(4) }},
+		{Source: "InsetBlockStart(4)", Make: func() ApplyProp { return InsetBlockStart(4) }},
+		{Source: "InsetBlockEnd(4)", Make: func() ApplyProp { return InsetBlockEnd(4) }},
 		{Source: "Top(4)", Make: func() ApplyProp { return Top(4) }},
 		{Source: "Right(4)", Make: func() ApplyProp { return Right(4) }},
 		{Source: "Bottom(4)", Make: func() ApplyProp { return Bottom(4) }},
@@ -188,6 +190,7 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "BasisFraction(0.5)", Make: func() ApplyProp { return BasisFraction(0.5) }},
 		{Source: "BasisFull()", Make: func() ApplyProp { return BasisFull() }},
 		{Source: "BasisAuto()", Make: func() ApplyProp { return BasisAuto() }},
+		{Source: "BasisPx()", Make: func() ApplyProp { return BasisPx() }},
 		{Source: "Basis3xs()", Make: func() ApplyProp { return Basis3xs() }},
 		{Source: "Basis2xs()", Make: func() ApplyProp { return Basis2xs() }},
 		{Source: "BasisXs()", Make: func() ApplyProp { return BasisXs() }},
@@ -241,7 +244,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "GridColsNone()", Make: func() ApplyProp { return GridColsNone() }},
 		{Source: "GridColsSubgrid()", Make: func() ApplyProp { return GridColsSubgrid() }},
 		{Source: "GridColsAutoFit(Rem(12))", Make: func() ApplyProp { return GridColsAutoFit(Rem(12)) }},
-		{Source: "GridColsBy(Literal(\"12rem 1fr\"))", Make: func() ApplyProp { return GridColsBy(Literal("12rem 1fr")) }},
+		{Source: "GridColumnTracks(Rem(12), FreeSpace(1))", Make: func() ApplyProp { return GridColumnTracks(Rem(12), FreeSpace(1)) }},
+		{Source: "GridColsBy(RepeatTracks(2, FreeSpace(1)))", Make: func() ApplyProp { return GridColsBy(RepeatTracks(2, FreeSpace(1))) }},
 	},
 	"grid-column": {
 		{Source: "ColSpan(2)", Make: func() ApplyProp { return ColSpan(2) }},
@@ -264,7 +268,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "GridRows(3)", Make: func() ApplyProp { return GridRows(3) }},
 		{Source: "GridRowsNone()", Make: func() ApplyProp { return GridRowsNone() }},
 		{Source: "GridRowsSubgrid()", Make: func() ApplyProp { return GridRowsSubgrid() }},
-		{Source: "GridRowsBy(Literal(\"auto 1fr auto\"))", Make: func() ApplyProp { return GridRowsBy(Literal("auto 1fr auto")) }},
+		{Source: "GridRowTracks(Auto(), FreeSpace(1), Auto())", Make: func() ApplyProp { return GridRowTracks(Auto(), FreeSpace(1), Auto()) }},
+		{Source: "GridRowsBy(RepeatTracks(2, Auto()))", Make: func() ApplyProp { return GridRowsBy(RepeatTracks(2, Auto())) }},
 	},
 	"grid-row": {
 		{Source: "RowSpan(2)", Make: func() ApplyProp { return RowSpan(2) }},
@@ -291,25 +296,30 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "GridFlowColDense()", Make: func() ApplyProp { return GridFlowColDense() }},
 	},
 	"grid-auto-columns": {
+		{Source: "AutoCols(16)", Make: func() ApplyProp { return AutoCols(16) }},
 		{Source: "AutoColsAuto()", Make: func() ApplyProp { return AutoColsAuto() }},
 		{Source: "AutoColsMin()", Make: func() ApplyProp { return AutoColsMin() }},
 		{Source: "AutoColsMax()", Make: func() ApplyProp { return AutoColsMax() }},
 		{Source: "AutoColsFr()", Make: func() ApplyProp { return AutoColsFr() }},
-		{Source: "AutoColsBy(Literal(\"minmax(0, 1fr)\"))", Make: func() ApplyProp { return AutoColsBy(Literal("minmax(0, 1fr)")) }},
+		{Source: "AutoColsBy(Between(Rem(4), FreeSpace(1)))", Make: func() ApplyProp { return AutoColsBy(Between(Rem(4), FreeSpace(1))) }},
 	},
 	"grid-auto-rows": {
+		{Source: "AutoRows(8)", Make: func() ApplyProp { return AutoRows(8) }},
 		{Source: "AutoRowsAuto()", Make: func() ApplyProp { return AutoRowsAuto() }},
 		{Source: "AutoRowsMin()", Make: func() ApplyProp { return AutoRowsMin() }},
 		{Source: "AutoRowsMax()", Make: func() ApplyProp { return AutoRowsMax() }},
 		{Source: "AutoRowsFr()", Make: func() ApplyProp { return AutoRowsFr() }},
-		{Source: "AutoRowsBy(Literal(\"minmax(4rem, auto)\"))", Make: func() ApplyProp { return AutoRowsBy(Literal("minmax(4rem, auto)")) }},
+		{Source: "AutoRowsBy(Between(Rem(4), Auto()))", Make: func() ApplyProp { return AutoRowsBy(Between(Rem(4), Auto())) }},
 	},
 	"gap": {
 		{Source: "Gap(4)", Make: func() ApplyProp { return Gap(4) }},
+		{Source: "GapPx()", Make: func() ApplyProp { return GapPx() }},
 		{Source: "GapBy(Rem(1.5))", Make: func() ApplyProp { return GapBy(Rem(1.5)) }},
 		{Source: "GapX(4)", Make: func() ApplyProp { return GapX(4) }},
+		{Source: "GapXPx()", Make: func() ApplyProp { return GapXPx() }},
 		{Source: "GapXBy(Rem(1.5))", Make: func() ApplyProp { return GapXBy(Rem(1.5)) }},
 		{Source: "GapY(4)", Make: func() ApplyProp { return GapY(4) }},
+		{Source: "GapYPx()", Make: func() ApplyProp { return GapYPx() }},
 		{Source: "GapYBy(Rem(1.5))", Make: func() ApplyProp { return GapYBy(Rem(1.5)) }},
 	},
 	"justify-content": {
@@ -411,6 +421,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "Py(4)", Make: func() ApplyProp { return Py(4) }},
 		{Source: "Ps(4)", Make: func() ApplyProp { return Ps(4) }},
 		{Source: "Pe(4)", Make: func() ApplyProp { return Pe(4) }},
+		{Source: "PaddingBlockStart(4)", Make: func() ApplyProp { return PaddingBlockStart(4) }},
+		{Source: "PaddingBlockEnd(4)", Make: func() ApplyProp { return PaddingBlockEnd(4) }},
 		{Source: "Pt(4)", Make: func() ApplyProp { return Pt(4) }},
 		{Source: "Pr(4)", Make: func() ApplyProp { return Pr(4) }},
 		{Source: "Pb(4)", Make: func() ApplyProp { return Pb(4) }},
@@ -422,10 +434,26 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "My(4)", Make: func() ApplyProp { return My(4) }},
 		{Source: "Ms(4)", Make: func() ApplyProp { return Ms(4) }},
 		{Source: "Me(4)", Make: func() ApplyProp { return Me(4) }},
+		{Source: "MarginBlockStart(4)", Make: func() ApplyProp { return MarginBlockStart(4) }},
+		{Source: "MarginBlockEnd(4)", Make: func() ApplyProp { return MarginBlockEnd(4) }},
 		{Source: "Mt(4)", Make: func() ApplyProp { return Mt(4) }},
 		{Source: "Mr(4)", Make: func() ApplyProp { return Mr(4) }},
 		{Source: "Mb(4)", Make: func() ApplyProp { return Mb(4) }},
 		{Source: "Ml(4)", Make: func() ApplyProp { return Ml(4) }},
+	},
+	"space between children": {
+		{Source: "SpaceX(4)", Make: func() ApplyProp { return SpaceX(4) }},
+		{Source: "NegSpaceX(4)", Make: func() ApplyProp { return NegSpaceX(4) }},
+		{Source: "SpaceXPx()", Make: func() ApplyProp { return SpaceXPx() }},
+		{Source: "NegSpaceXPx()", Make: func() ApplyProp { return NegSpaceXPx() }},
+		{Source: "SpaceXBy(Rem(1.5))", Make: func() ApplyProp { return SpaceXBy(Rem(1.5)) }},
+		{Source: "SpaceXReverse()", Make: func() ApplyProp { return SpaceXReverse() }},
+		{Source: "SpaceY(4)", Make: func() ApplyProp { return SpaceY(4) }},
+		{Source: "NegSpaceY(4)", Make: func() ApplyProp { return NegSpaceY(4) }},
+		{Source: "SpaceYPx()", Make: func() ApplyProp { return SpaceYPx() }},
+		{Source: "NegSpaceYPx()", Make: func() ApplyProp { return NegSpaceYPx() }},
+		{Source: "SpaceYBy(Rem(1.5))", Make: func() ApplyProp { return SpaceYBy(Rem(1.5)) }},
+		{Source: "SpaceYReverse()", Make: func() ApplyProp { return SpaceYReverse() }},
 	},
 	"width": {
 		{Source: "W(4)", Make: func() ApplyProp { return W(4) }},
@@ -592,7 +620,158 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "SizeMin()", Make: func() ApplyProp { return SizeMin() }},
 		{Source: "SizeMax()", Make: func() ApplyProp { return SizeMax() }},
 		{Source: "SizeFit()", Make: func() ApplyProp { return SizeFit() }},
+		{Source: "SizeFull()", Make: func() ApplyProp { return SizeFull() }},
 		{Source: "SizeBy(Rem(4))", Make: func() ApplyProp { return SizeBy(Rem(4)) }},
+	},
+	"inline-size": {
+		{Source: "InlineSize(4)", Make: func() ApplyProp { return InlineSize(4) }},
+		{Source: "InlineSizeFraction(0.5)", Make: func() ApplyProp { return InlineSizeFraction(0.5) }},
+		{Source: "InlineSize3xs()", Make: func() ApplyProp { return InlineSize3xs() }},
+		{Source: "InlineSize2xs()", Make: func() ApplyProp { return InlineSize2xs() }},
+		{Source: "InlineSizeXs()", Make: func() ApplyProp { return InlineSizeXs() }},
+		{Source: "InlineSizeSm()", Make: func() ApplyProp { return InlineSizeSm() }},
+		{Source: "InlineSizeMd()", Make: func() ApplyProp { return InlineSizeMd() }},
+		{Source: "InlineSizeLg()", Make: func() ApplyProp { return InlineSizeLg() }},
+		{Source: "InlineSizeXl()", Make: func() ApplyProp { return InlineSizeXl() }},
+		{Source: "InlineSize2xl()", Make: func() ApplyProp { return InlineSize2xl() }},
+		{Source: "InlineSize3xl()", Make: func() ApplyProp { return InlineSize3xl() }},
+		{Source: "InlineSize4xl()", Make: func() ApplyProp { return InlineSize4xl() }},
+		{Source: "InlineSize5xl()", Make: func() ApplyProp { return InlineSize5xl() }},
+		{Source: "InlineSize6xl()", Make: func() ApplyProp { return InlineSize6xl() }},
+		{Source: "InlineSize7xl()", Make: func() ApplyProp { return InlineSize7xl() }},
+		{Source: "InlineSizeAuto()", Make: func() ApplyProp { return InlineSizeAuto() }},
+		{Source: "InlineSizePx()", Make: func() ApplyProp { return InlineSizePx() }},
+		{Source: "InlineSizeFull()", Make: func() ApplyProp { return InlineSizeFull() }},
+		{Source: "InlineSizeScreen()", Make: func() ApplyProp { return InlineSizeScreen() }},
+		{Source: "InlineSizeDvw()", Make: func() ApplyProp { return InlineSizeDvw() }},
+		{Source: "InlineSizeDvh()", Make: func() ApplyProp { return InlineSizeDvh() }},
+		{Source: "InlineSizeLvw()", Make: func() ApplyProp { return InlineSizeLvw() }},
+		{Source: "InlineSizeLvh()", Make: func() ApplyProp { return InlineSizeLvh() }},
+		{Source: "InlineSizeSvw()", Make: func() ApplyProp { return InlineSizeSvw() }},
+		{Source: "InlineSizeSvh()", Make: func() ApplyProp { return InlineSizeSvh() }},
+		{Source: "InlineSizeMin()", Make: func() ApplyProp { return InlineSizeMin() }},
+		{Source: "InlineSizeMax()", Make: func() ApplyProp { return InlineSizeMax() }},
+		{Source: "InlineSizeFit()", Make: func() ApplyProp { return InlineSizeFit() }},
+		{Source: "InlineSizeBy(Rem(20))", Make: func() ApplyProp { return InlineSizeBy(Rem(20)) }},
+	},
+	"min-inline-size": {
+		{Source: "MinInlineSize(4)", Make: func() ApplyProp { return MinInlineSize(4) }},
+		{Source: "MinInlineSizeFraction(0.5)", Make: func() ApplyProp { return MinInlineSizeFraction(0.5) }},
+		{Source: "MinInlineSize3xs()", Make: func() ApplyProp { return MinInlineSize3xs() }},
+		{Source: "MinInlineSize2xs()", Make: func() ApplyProp { return MinInlineSize2xs() }},
+		{Source: "MinInlineSizeXs()", Make: func() ApplyProp { return MinInlineSizeXs() }},
+		{Source: "MinInlineSizeSm()", Make: func() ApplyProp { return MinInlineSizeSm() }},
+		{Source: "MinInlineSizeMd()", Make: func() ApplyProp { return MinInlineSizeMd() }},
+		{Source: "MinInlineSizeLg()", Make: func() ApplyProp { return MinInlineSizeLg() }},
+		{Source: "MinInlineSizeXl()", Make: func() ApplyProp { return MinInlineSizeXl() }},
+		{Source: "MinInlineSize2xl()", Make: func() ApplyProp { return MinInlineSize2xl() }},
+		{Source: "MinInlineSize3xl()", Make: func() ApplyProp { return MinInlineSize3xl() }},
+		{Source: "MinInlineSize4xl()", Make: func() ApplyProp { return MinInlineSize4xl() }},
+		{Source: "MinInlineSize5xl()", Make: func() ApplyProp { return MinInlineSize5xl() }},
+		{Source: "MinInlineSize6xl()", Make: func() ApplyProp { return MinInlineSize6xl() }},
+		{Source: "MinInlineSize7xl()", Make: func() ApplyProp { return MinInlineSize7xl() }},
+		{Source: "MinInlineSizeAuto()", Make: func() ApplyProp { return MinInlineSizeAuto() }},
+		{Source: "MinInlineSizePx()", Make: func() ApplyProp { return MinInlineSizePx() }},
+		{Source: "MinInlineSizeFull()", Make: func() ApplyProp { return MinInlineSizeFull() }},
+		{Source: "MinInlineSizeScreen()", Make: func() ApplyProp { return MinInlineSizeScreen() }},
+		{Source: "MinInlineSizeDvw()", Make: func() ApplyProp { return MinInlineSizeDvw() }},
+		{Source: "MinInlineSizeDvh()", Make: func() ApplyProp { return MinInlineSizeDvh() }},
+		{Source: "MinInlineSizeLvw()", Make: func() ApplyProp { return MinInlineSizeLvw() }},
+		{Source: "MinInlineSizeLvh()", Make: func() ApplyProp { return MinInlineSizeLvh() }},
+		{Source: "MinInlineSizeSvw()", Make: func() ApplyProp { return MinInlineSizeSvw() }},
+		{Source: "MinInlineSizeSvh()", Make: func() ApplyProp { return MinInlineSizeSvh() }},
+		{Source: "MinInlineSizeMin()", Make: func() ApplyProp { return MinInlineSizeMin() }},
+		{Source: "MinInlineSizeMax()", Make: func() ApplyProp { return MinInlineSizeMax() }},
+		{Source: "MinInlineSizeFit()", Make: func() ApplyProp { return MinInlineSizeFit() }},
+		{Source: "MinInlineSizeBy(Rem(12))", Make: func() ApplyProp { return MinInlineSizeBy(Rem(12)) }},
+	},
+	"max-inline-size": {
+		{Source: "MaxInlineSize(4)", Make: func() ApplyProp { return MaxInlineSize(4) }},
+		{Source: "MaxInlineSizeFraction(0.5)", Make: func() ApplyProp { return MaxInlineSizeFraction(0.5) }},
+		{Source: "MaxInlineSize3xs()", Make: func() ApplyProp { return MaxInlineSize3xs() }},
+		{Source: "MaxInlineSize2xs()", Make: func() ApplyProp { return MaxInlineSize2xs() }},
+		{Source: "MaxInlineSizeXs()", Make: func() ApplyProp { return MaxInlineSizeXs() }},
+		{Source: "MaxInlineSizeSm()", Make: func() ApplyProp { return MaxInlineSizeSm() }},
+		{Source: "MaxInlineSizeMd()", Make: func() ApplyProp { return MaxInlineSizeMd() }},
+		{Source: "MaxInlineSizeLg()", Make: func() ApplyProp { return MaxInlineSizeLg() }},
+		{Source: "MaxInlineSizeXl()", Make: func() ApplyProp { return MaxInlineSizeXl() }},
+		{Source: "MaxInlineSize2xl()", Make: func() ApplyProp { return MaxInlineSize2xl() }},
+		{Source: "MaxInlineSize3xl()", Make: func() ApplyProp { return MaxInlineSize3xl() }},
+		{Source: "MaxInlineSize4xl()", Make: func() ApplyProp { return MaxInlineSize4xl() }},
+		{Source: "MaxInlineSize5xl()", Make: func() ApplyProp { return MaxInlineSize5xl() }},
+		{Source: "MaxInlineSize6xl()", Make: func() ApplyProp { return MaxInlineSize6xl() }},
+		{Source: "MaxInlineSize7xl()", Make: func() ApplyProp { return MaxInlineSize7xl() }},
+		{Source: "MaxInlineSizeNone()", Make: func() ApplyProp { return MaxInlineSizeNone() }},
+		{Source: "MaxInlineSizePx()", Make: func() ApplyProp { return MaxInlineSizePx() }},
+		{Source: "MaxInlineSizeFull()", Make: func() ApplyProp { return MaxInlineSizeFull() }},
+		{Source: "MaxInlineSizeScreen()", Make: func() ApplyProp { return MaxInlineSizeScreen() }},
+		{Source: "MaxInlineSizeDvw()", Make: func() ApplyProp { return MaxInlineSizeDvw() }},
+		{Source: "MaxInlineSizeDvh()", Make: func() ApplyProp { return MaxInlineSizeDvh() }},
+		{Source: "MaxInlineSizeLvw()", Make: func() ApplyProp { return MaxInlineSizeLvw() }},
+		{Source: "MaxInlineSizeLvh()", Make: func() ApplyProp { return MaxInlineSizeLvh() }},
+		{Source: "MaxInlineSizeSvw()", Make: func() ApplyProp { return MaxInlineSizeSvw() }},
+		{Source: "MaxInlineSizeSvh()", Make: func() ApplyProp { return MaxInlineSizeSvh() }},
+		{Source: "MaxInlineSizeMin()", Make: func() ApplyProp { return MaxInlineSizeMin() }},
+		{Source: "MaxInlineSizeMax()", Make: func() ApplyProp { return MaxInlineSizeMax() }},
+		{Source: "MaxInlineSizeFit()", Make: func() ApplyProp { return MaxInlineSizeFit() }},
+		{Source: "MaxInlineSizeBy(Rem(40))", Make: func() ApplyProp { return MaxInlineSizeBy(Rem(40)) }},
+	},
+	"block-size": {
+		{Source: "BlockSize(4)", Make: func() ApplyProp { return BlockSize(4) }},
+		{Source: "BlockSizeFraction(0.5)", Make: func() ApplyProp { return BlockSizeFraction(0.5) }},
+		{Source: "BlockSizeAuto()", Make: func() ApplyProp { return BlockSizeAuto() }},
+		{Source: "BlockSizePx()", Make: func() ApplyProp { return BlockSizePx() }},
+		{Source: "BlockSizeFull()", Make: func() ApplyProp { return BlockSizeFull() }},
+		{Source: "BlockSizeScreen()", Make: func() ApplyProp { return BlockSizeScreen() }},
+		{Source: "BlockSizeDvw()", Make: func() ApplyProp { return BlockSizeDvw() }},
+		{Source: "BlockSizeDvh()", Make: func() ApplyProp { return BlockSizeDvh() }},
+		{Source: "BlockSizeLvw()", Make: func() ApplyProp { return BlockSizeLvw() }},
+		{Source: "BlockSizeLvh()", Make: func() ApplyProp { return BlockSizeLvh() }},
+		{Source: "BlockSizeSvw()", Make: func() ApplyProp { return BlockSizeSvw() }},
+		{Source: "BlockSizeSvh()", Make: func() ApplyProp { return BlockSizeSvh() }},
+		{Source: "BlockSizeMin()", Make: func() ApplyProp { return BlockSizeMin() }},
+		{Source: "BlockSizeMax()", Make: func() ApplyProp { return BlockSizeMax() }},
+		{Source: "BlockSizeFit()", Make: func() ApplyProp { return BlockSizeFit() }},
+		{Source: "BlockSizeLh()", Make: func() ApplyProp { return BlockSizeLh() }},
+		{Source: "BlockSizeBy(Rem(6))", Make: func() ApplyProp { return BlockSizeBy(Rem(6)) }},
+	},
+	"min-block-size": {
+		{Source: "MinBlockSize(4)", Make: func() ApplyProp { return MinBlockSize(4) }},
+		{Source: "MinBlockSizeFraction(0.5)", Make: func() ApplyProp { return MinBlockSizeFraction(0.5) }},
+		{Source: "MinBlockSizeAuto()", Make: func() ApplyProp { return MinBlockSizeAuto() }},
+		{Source: "MinBlockSizePx()", Make: func() ApplyProp { return MinBlockSizePx() }},
+		{Source: "MinBlockSizeFull()", Make: func() ApplyProp { return MinBlockSizeFull() }},
+		{Source: "MinBlockSizeScreen()", Make: func() ApplyProp { return MinBlockSizeScreen() }},
+		{Source: "MinBlockSizeDvw()", Make: func() ApplyProp { return MinBlockSizeDvw() }},
+		{Source: "MinBlockSizeDvh()", Make: func() ApplyProp { return MinBlockSizeDvh() }},
+		{Source: "MinBlockSizeLvw()", Make: func() ApplyProp { return MinBlockSizeLvw() }},
+		{Source: "MinBlockSizeLvh()", Make: func() ApplyProp { return MinBlockSizeLvh() }},
+		{Source: "MinBlockSizeSvw()", Make: func() ApplyProp { return MinBlockSizeSvw() }},
+		{Source: "MinBlockSizeSvh()", Make: func() ApplyProp { return MinBlockSizeSvh() }},
+		{Source: "MinBlockSizeMin()", Make: func() ApplyProp { return MinBlockSizeMin() }},
+		{Source: "MinBlockSizeMax()", Make: func() ApplyProp { return MinBlockSizeMax() }},
+		{Source: "MinBlockSizeFit()", Make: func() ApplyProp { return MinBlockSizeFit() }},
+		{Source: "MinBlockSizeLh()", Make: func() ApplyProp { return MinBlockSizeLh() }},
+		{Source: "MinBlockSizeBy(Rem(4))", Make: func() ApplyProp { return MinBlockSizeBy(Rem(4)) }},
+	},
+	"max-block-size": {
+		{Source: "MaxBlockSize(4)", Make: func() ApplyProp { return MaxBlockSize(4) }},
+		{Source: "MaxBlockSizeFraction(0.5)", Make: func() ApplyProp { return MaxBlockSizeFraction(0.5) }},
+		{Source: "MaxBlockSizeNone()", Make: func() ApplyProp { return MaxBlockSizeNone() }},
+		{Source: "MaxBlockSizePx()", Make: func() ApplyProp { return MaxBlockSizePx() }},
+		{Source: "MaxBlockSizeFull()", Make: func() ApplyProp { return MaxBlockSizeFull() }},
+		{Source: "MaxBlockSizeScreen()", Make: func() ApplyProp { return MaxBlockSizeScreen() }},
+		{Source: "MaxBlockSizeDvw()", Make: func() ApplyProp { return MaxBlockSizeDvw() }},
+		{Source: "MaxBlockSizeDvh()", Make: func() ApplyProp { return MaxBlockSizeDvh() }},
+		{Source: "MaxBlockSizeLvw()", Make: func() ApplyProp { return MaxBlockSizeLvw() }},
+		{Source: "MaxBlockSizeLvh()", Make: func() ApplyProp { return MaxBlockSizeLvh() }},
+		{Source: "MaxBlockSizeSvw()", Make: func() ApplyProp { return MaxBlockSizeSvw() }},
+		{Source: "MaxBlockSizeSvh()", Make: func() ApplyProp { return MaxBlockSizeSvh() }},
+		{Source: "MaxBlockSizeMin()", Make: func() ApplyProp { return MaxBlockSizeMin() }},
+		{Source: "MaxBlockSizeMax()", Make: func() ApplyProp { return MaxBlockSizeMax() }},
+		{Source: "MaxBlockSizeFit()", Make: func() ApplyProp { return MaxBlockSizeFit() }},
+		{Source: "MaxBlockSizeLh()", Make: func() ApplyProp { return MaxBlockSizeLh() }},
+		{Source: "MaxBlockSizeBy(Rem(12))", Make: func() ApplyProp { return MaxBlockSizeBy(Rem(12)) }},
 	},
 	"font-family": {
 		{Source: "FontSans()", Make: func() ApplyProp { return FontSans() }},
@@ -661,6 +840,9 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "FontStretchUltraExpanded()", Make: func() ApplyProp { return FontStretchUltraExpanded() }},
 		{Source: "FontStretchPercentage(125)", Make: func() ApplyProp { return FontStretchPercentage(125) }},
 		{Source: "FontStretchBy(Percent(110))", Make: func() ApplyProp { return FontStretchBy(Percent(110)) }},
+	},
+	"font-feature-settings": {
+		{Source: "FontFeatureSettingsBy(Literal(\"\\\"smcp\\\"\"))", Make: func() ApplyProp { return FontFeatureSettingsBy(Literal("\"smcp\"")) }},
 	},
 	"font-variant-numeric": {
 		{Source: "NormalNums()", Make: func() ApplyProp { return NormalNums() }},
@@ -794,6 +976,10 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "TextShadowNone()", Make: func() ApplyProp { return TextShadowNone() }},
 		{Source: "TextShadow(Rem(2))", Make: func() ApplyProp { return TextShadow(Rem(2)) }},
 		{Source: "TextShadowColor(Rem(2))", Make: func() ApplyProp { return TextShadowColor(Rem(2)) }},
+	},
+	"tab-size": {
+		{Source: "TabSize(4)", Make: func() ApplyProp { return TabSize(4) }},
+		{Source: "TabSizeBy(ValuePx(24))", Make: func() ApplyProp { return TabSizeBy(ValuePx(24)) }},
 	},
 	"vertical-align": {
 		{Source: "AlignBaseline()", Make: func() ApplyProp { return AlignBaseline() }},
@@ -929,6 +1115,10 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "BorderS(Rem(2))", Make: func() ApplyProp { return BorderS(Rem(2)) }},
 		{Source: "BorderE()", Make: func() ApplyProp { return BorderE() }},
 		{Source: "BorderE(Rem(2))", Make: func() ApplyProp { return BorderE(Rem(2)) }},
+		{Source: "BorderBlockStart()", Make: func() ApplyProp { return BorderBlockStart() }},
+		{Source: "BorderBlockStart(Rem(2))", Make: func() ApplyProp { return BorderBlockStart(Rem(2)) }},
+		{Source: "BorderBlockEnd()", Make: func() ApplyProp { return BorderBlockEnd() }},
+		{Source: "BorderBlockEnd(Rem(2))", Make: func() ApplyProp { return BorderBlockEnd(Rem(2)) }},
 		{Source: "BorderT()", Make: func() ApplyProp { return BorderT() }},
 		{Source: "BorderT(Rem(2))", Make: func() ApplyProp { return BorderT(Rem(2)) }},
 		{Source: "BorderR()", Make: func() ApplyProp { return BorderR() }},
@@ -1228,6 +1418,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "BackdropBlur3xl()", Make: func() ApplyProp { return BackdropBlur3xl() }},
 		{Source: "BackdropBlurNone()", Make: func() ApplyProp { return BackdropBlurNone() }},
 		{Source: "BackdropBrightness(125)", Make: func() ApplyProp { return BackdropBrightness(125) }},
+		{Source: "BackdropOpacity(60)", Make: func() ApplyProp { return BackdropOpacity(60) }},
+		{Source: "BackdropOpacityBy(Number(0.6))", Make: func() ApplyProp { return BackdropOpacityBy(Number(0.6)) }},
 		{Source: "BackdropContrast(125)", Make: func() ApplyProp { return BackdropContrast(125) }},
 		{Source: "BackdropHueRotate(90)", Make: func() ApplyProp { return BackdropHueRotate(90) }},
 		{Source: "BackdropInvert()", Make: func() ApplyProp { return BackdropInvert() }},
@@ -1242,8 +1434,11 @@ var propertyCalls = map[string][]utilityCall{
 	},
 	"border-spacing": {
 		{Source: "BorderSpacing(2)", Make: func() ApplyProp { return BorderSpacing(2) }},
+		{Source: "BorderSpacingPx()", Make: func() ApplyProp { return BorderSpacingPx() }},
 		{Source: "BorderSpacingX(2)", Make: func() ApplyProp { return BorderSpacingX(2) }},
+		{Source: "BorderSpacingXPx()", Make: func() ApplyProp { return BorderSpacingXPx() }},
 		{Source: "BorderSpacingY(2)", Make: func() ApplyProp { return BorderSpacingY(2) }},
+		{Source: "BorderSpacingYPx()", Make: func() ApplyProp { return BorderSpacingYPx() }},
 	},
 	"table-layout": {
 		{Source: "TableAuto()", Make: func() ApplyProp { return TableAuto() }},
@@ -1355,7 +1550,7 @@ var propertyCalls = map[string][]utilityCall{
 	},
 	"transform-style": {
 		{Source: "Transform3d()", Make: func() ApplyProp { return Transform3d() }},
-		{Source: "TransformFkat()", Make: func() ApplyProp { return TransformFkat() }},
+		{Source: "TransformFlat()", Make: func() ApplyProp { return TransformFlat() }},
 	},
 	"translate": {
 		{Source: "Translate(4)", Make: func() ApplyProp { return Translate(4) }},
@@ -1364,6 +1559,10 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "TranslateZ(4)", Make: func() ApplyProp { return TranslateZ(4) }},
 		{Source: "TranslateXY(Rem(1), Rem(0.5))", Make: func() ApplyProp { return TranslateXY(Rem(1), Rem(0.5)) }},
 		{Source: "TranslateNone()", Make: func() ApplyProp { return TranslateNone() }},
+	},
+	"zoom": {
+		{Source: "Zoom(125)", Make: func() ApplyProp { return Zoom(125) }},
+		{Source: "ZoomBy(Number(1.1))", Make: func() ApplyProp { return ZoomBy(Number(1.1)) }},
 	},
 	"accent-color": {
 		{Source: "Accent(TokenPaletteFill)", Make: func() ApplyProp { return Accent(TokenPaletteFill) }},
@@ -1446,6 +1645,10 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "FieldSizingFixed()", Make: func() ApplyProp { return FieldSizingFixed() }},
 		{Source: "FieldSizingContent()", Make: func() ApplyProp { return FieldSizingContent() }},
 	},
+	"forced-color-adjust": {
+		{Source: "ForcedColorAdjustAuto()", Make: func() ApplyProp { return ForcedColorAdjustAuto() }},
+		{Source: "ForcedColorAdjustNone()", Make: func() ApplyProp { return ForcedColorAdjustNone() }},
+	},
 	"pointer-events": {
 		{Source: "PointerEventsAuto()", Make: func() ApplyProp { return PointerEventsAuto() }},
 		{Source: "PointerEventsNone()", Make: func() ApplyProp { return PointerEventsNone() }},
@@ -1466,6 +1669,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "ScrollMy(4)", Make: func() ApplyProp { return ScrollMy(4) }},
 		{Source: "ScrollMs(4)", Make: func() ApplyProp { return ScrollMs(4) }},
 		{Source: "ScrollMe(4)", Make: func() ApplyProp { return ScrollMe(4) }},
+		{Source: "ScrollMarginBlockStart(4)", Make: func() ApplyProp { return ScrollMarginBlockStart(4) }},
+		{Source: "ScrollMarginBlockEnd(4)", Make: func() ApplyProp { return ScrollMarginBlockEnd(4) }},
 		{Source: "ScrollMt(4)", Make: func() ApplyProp { return ScrollMt(4) }},
 		{Source: "ScrollMr(4)", Make: func() ApplyProp { return ScrollMr(4) }},
 		{Source: "ScrollMb(4)", Make: func() ApplyProp { return ScrollMb(4) }},
@@ -1477,6 +1682,8 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "ScrollPy(4)", Make: func() ApplyProp { return ScrollPy(4) }},
 		{Source: "ScrollPs(4)", Make: func() ApplyProp { return ScrollPs(4) }},
 		{Source: "ScrollPe(4)", Make: func() ApplyProp { return ScrollPe(4) }},
+		{Source: "ScrollPaddingBlockStart(4)", Make: func() ApplyProp { return ScrollPaddingBlockStart(4) }},
+		{Source: "ScrollPaddingBlockEnd(4)", Make: func() ApplyProp { return ScrollPaddingBlockEnd(4) }},
 		{Source: "ScrollPt(4)", Make: func() ApplyProp { return ScrollPt(4) }},
 		{Source: "ScrollPr(4)", Make: func() ApplyProp { return ScrollPr(4) }},
 		{Source: "ScrollPb(4)", Make: func() ApplyProp { return ScrollPb(4) }},
@@ -1545,6 +1752,7 @@ var propertyCalls = map[string][]utilityCall{
 	},
 	"fill": {
 		{Source: "Fill(TokenPaletteFill)", Make: func() ApplyProp { return Fill(TokenPaletteFill) }},
+		{Source: "FillNone()", Make: func() ApplyProp { return FillNone() }},
 		{Source: "FillInherit()", Make: func() ApplyProp { return FillInherit() }},
 		{Source: "FillCurrent()", Make: func() ApplyProp { return FillCurrent() }},
 		{Source: "FillTransparent()", Make: func() ApplyProp { return FillTransparent() }},
@@ -1555,6 +1763,7 @@ var propertyCalls = map[string][]utilityCall{
 	},
 	"stroke": {
 		{Source: "StrokeColor(TokenPaletteFill)", Make: func() ApplyProp { return StrokeColor(TokenPaletteFill) }},
+		{Source: "StrokeNone()", Make: func() ApplyProp { return StrokeNone() }},
 		{Source: "StrokeInherit()", Make: func() ApplyProp { return StrokeInherit() }},
 		{Source: "StrokeCurrent()", Make: func() ApplyProp { return StrokeCurrent() }},
 		{Source: "StrokeTransparent()", Make: func() ApplyProp { return StrokeTransparent() }},
@@ -2014,6 +2223,9 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 	"margin": func(utility ApplyProp) *HtmlElement {
 		return Div(Div(Text("Content")).Element().Style(BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)).Element().Style(FlowRoot(), Border(), BorderDashed(), BorderColor(TokenEdge))
 	},
+	"space between children": func(utility ApplyProp) *HtmlElement {
+		return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), utility)
+	},
 	"width": func(utility ApplyProp) *HtmlElement {
 		return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)
 	},
@@ -2035,6 +2247,24 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 	"width and height": func(utility ApplyProp) *HtmlElement {
 		return Div().Element().Style(RoundedMd(), BgColor(TokenPaletteFill), utility)
 	},
+	"inline-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)
+	},
+	"min-inline-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)
+	},
+	"max-inline-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)
+	},
+	"block-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)).Element().Style(H(32))
+	},
+	"min-block-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)).Element().Style(H(32))
+	},
+	"max-block-size": func(utility ApplyProp) *HtmlElement {
+		return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), utility)).Element().Style(H(32))
+	},
 	"font-family": func(utility ApplyProp) *HtmlElement {
 		return P(Text("Ferries cross the harbour at dawn.")).Element().Style(utility)
 	},
@@ -2051,6 +2281,9 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 		return P(Text("Ferries cross the harbour at dawn.")).Element().Style(utility)
 	},
 	"font-stretch": func(utility ApplyProp) *HtmlElement {
+		return P(Text("Ferries cross the harbour at dawn.")).Element().Style(utility)
+	},
+	"font-feature-settings": func(utility ApplyProp) *HtmlElement {
 		return P(Text("Ferries cross the harbour at dawn.")).Element().Style(utility)
 	},
 	"font-variant-numeric": func(utility ApplyProp) *HtmlElement {
@@ -2248,6 +2481,9 @@ var propertySamples = map[string]func(utility ApplyProp) *HtmlElement{
 	"translate": func(utility ApplyProp) *HtmlElement {
 		return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), utility)
 	},
+	"zoom": func(utility ApplyProp) *HtmlElement {
+		return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), utility)
+	},
 	"accent-color": func(utility ApplyProp) *HtmlElement {
 		return HtmlInput().TypeCheckbox().Checked().Element().Style(W(6), H(6), utility)
 	},
@@ -2308,6 +2544,7 @@ var propertyKinds = map[string]string{
 	"background-position":               "backgroundBox",
 	"background-repeat":                 "backgroundBox",
 	"background-size":                   "backgroundBox",
+	"block-size":                        "height",
 	"border-collapse":                   "none",
 	"border-color":                      "borderBox",
 	"border-radius":                     "box",
@@ -2345,12 +2582,14 @@ var propertyKinds = map[string]string{
 	"flex-wrap":                       "flex",
 	"float":                           "float",
 	"font-family":                     "text",
+	"font-feature-settings":           "text",
 	"font-size":                       "text",
 	"font-smoothing":                  "text",
 	"font-stretch":                    "text",
 	"font-style":                      "text",
 	"font-variant-numeric":            "text",
 	"font-weight":                     "text",
+	"forced-color-adjust":             "none",
 	"gap":                             "flex",
 	"gradient colour stops":           "gradient",
 	"grid-auto-columns":               "grid",
@@ -2362,6 +2601,7 @@ var propertyKinds = map[string]string{
 	"grid-template-rows":              "grid",
 	"height":                          "height",
 	"hyphens":                         "paragraph",
+	"inline-size":                     "width",
 	"inset box-shadow":                "box",
 	"inset, top, right, bottom, left": "none",
 	"isolation":                       "none",
@@ -2384,9 +2624,13 @@ var propertyKinds = map[string]string{
 	"mask-repeat":                     "none",
 	"mask-size":                       "box",
 	"mask-type":                       "none",
+	"max-block-size":                  "height",
 	"max-height":                      "height",
+	"max-inline-size":                 "width",
 	"max-width":                       "width",
+	"min-block-size":                  "height",
 	"min-height":                      "height",
+	"min-inline-size":                 "width",
 	"min-width":                       "width",
 	"mix-blend-mode":                  "box",
 	"object-fit":                      "image",
@@ -2419,8 +2663,10 @@ var propertyKinds = map[string]string{
 	"scroll-snap-stop":                "none",
 	"scroll-snap-type":                "none",
 	"scrollbar":                       "overflow",
+	"space between children":          "space",
 	"stroke":                          "svg",
 	"stroke-width":                    "svg",
+	"tab-size":                        "none",
 	"table-layout":                    "none",
 	"text-align":                      "paragraph",
 	"text-decoration-color":           "decoration",
@@ -2454,6 +2700,7 @@ var propertyKinds = map[string]string{
 	"will-change":      "none",
 	"word-break":       "paragraph",
 	"z-index":          "none",
+	"zoom":             "box",
 }
 
 // propertyExamples show each property in use, by the property: its first
@@ -2836,37 +3083,37 @@ var propertyExamples = map[string][]propertyExample{
 		}},
 	},
 	"grid-auto-columns": {
-		{Name: "basic", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoColsAuto(),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto())
+		{Name: "basic", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoCols(16),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto()}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16)}
 		}},
-		{Name: "hover", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoColsAuto(),\n\tHover(AutoColsMin()),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto(), Hover(AutoColsMin()))
+		{Name: "hover", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoCols(16),\n\tHover(AutoColsAuto()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16), Hover(AutoColsAuto()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto(), Hover(AutoColsMin())}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16), Hover(AutoColsAuto())}
 		}},
-		{Name: "responsive", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoColsAuto(),\n\tMd(AutoColsMin()),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto(), Md(AutoColsMin()))
+		{Name: "responsive", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoCols(16),\n\tMd(AutoColsAuto()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16), Md(AutoColsAuto()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoColsAuto(), Md(AutoColsMin())}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoCols(16), Md(AutoColsAuto())}
 		}},
 	},
 	"grid-auto-rows": {
-		{Name: "basic", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRowsAuto(),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto())
+		{Name: "basic", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRows(8),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto()}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8)}
 		}},
-		{Name: "hover", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRowsAuto(),\n\tHover(AutoRowsMin()),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto(), Hover(AutoRowsMin()))
+		{Name: "hover", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRows(8),\n\tHover(AutoRowsAuto()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8), Hover(AutoRowsAuto()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto(), Hover(AutoRowsMin())}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8), Hover(AutoRowsAuto())}
 		}},
-		{Name: "responsive", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRowsAuto(),\n\tMd(AutoRowsMin()),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto(), Md(AutoRowsMin()))
+		{Name: "responsive", Source: "Div(\n\tSpan(Text(\"1\")),\n\tSpan(Text(\"2\")),\n\tSpan(Text(\"3\")),\n\tSpan(Text(\"4\")),\n\tSpan(Text(\"5\")),\n).Element().Style(\n\tCssGrid(),\n\tGridCols(3),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tAutoRows(8),\n\tMd(AutoRowsAuto()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3")), Span(Text("4")), Span(Text("5"))).Element().Style(CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8), Md(AutoRowsAuto()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRowsAuto(), Md(AutoRowsMin())}
+			return []ApplyProp{CssGrid(), GridCols(3), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), AutoRows(8), Md(AutoRowsAuto())}
 		}},
 	},
 	"gap": {
@@ -2875,15 +3122,15 @@ var propertyExamples = map[string][]propertyExample{
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4)}
 		}},
-		{Name: "hover", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tGap(4),\n\tHover(GapBy(Rem(1.5))),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Hover(GapBy(Rem(1.5))))
+		{Name: "hover", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tGap(4),\n\tHover(GapPx()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Hover(GapPx()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Hover(GapBy(Rem(1.5)))}
+			return []ApplyProp{CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Hover(GapPx())}
 		}},
-		{Name: "responsive", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tGap(4),\n\tMd(GapBy(Rem(1.5))),\n)", Make: func() *HtmlElement {
-			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Md(GapBy(Rem(1.5))))
+		{Name: "responsive", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tGap(2),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tGap(4),\n\tMd(GapPx()),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Md(GapPx()))
 		}, Styles: func() []ApplyProp {
-			return []ApplyProp{CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Md(GapBy(Rem(1.5)))}
+			return []ApplyProp{CssFlex(), Gap(2), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), Gap(4), Md(GapPx())}
 		}},
 	},
 	"justify-content": {
@@ -3047,6 +3294,23 @@ var propertyExamples = map[string][]propertyExample{
 			return []ApplyProp{BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), M(4), Md(Mx(4))}
 		}},
 	},
+	"space between children": {
+		{Name: "basic", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tSpaceX(4),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4)}
+		}},
+		{Name: "hover", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tSpaceX(4),\n\tHover(NegSpaceX(4)),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4), Hover(NegSpaceX(4)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4), Hover(NegSpaceX(4))}
+		}},
+		{Name: "responsive", Source: "Div(Span(Text(\"1\")), Span(Text(\"2\")), Span(Text(\"3\"))).Element().Style(\n\tCssFlex(),\n\tDirectChildren(\n\t\tPx(4),\n\t\tPy(2),\n\t\tRoundedMd(),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t),\n\tSpaceX(4),\n\tMd(NegSpaceX(4)),\n)", Make: func() *HtmlElement {
+			return Div(Span(Text("1")), Span(Text("2")), Span(Text("3"))).Element().Style(CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4), Md(NegSpaceX(4)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{CssFlex(), DirectChildren(Px(4), Py(2), RoundedMd(), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill)), SpaceX(4), Md(NegSpaceX(4))}
+		}},
+	},
 	"width": {
 		{Name: "basic", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tW(4),\n)", Make: func() *HtmlElement {
 			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), W(4))
@@ -3162,6 +3426,108 @@ var propertyExamples = map[string][]propertyExample{
 			return []ApplyProp{RoundedMd(), BgColor(TokenPaletteFill), Size(4), Md(SizeFraction(0.5))}
 		}},
 	},
+	"inline-size": {
+		{Name: "basic", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tInlineSize(4),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4)}
+		}},
+		{Name: "hover", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tInlineSize(4),\n\tHover(InlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4), Hover(InlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4), Hover(InlineSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tInlineSize(4),\n\tMd(InlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4), Md(InlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), InlineSize(4), Md(InlineSizeFraction(0.5))}
+		}},
+	},
+	"min-inline-size": {
+		{Name: "basic", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMinInlineSize(4),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4)}
+		}},
+		{Name: "hover", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMinInlineSize(4),\n\tHover(MinInlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4), Hover(MinInlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4), Hover(MinInlineSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMinInlineSize(4),\n\tMd(MinInlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4), Md(MinInlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinInlineSize(4), Md(MinInlineSizeFraction(0.5))}
+		}},
+	},
+	"max-inline-size": {
+		{Name: "basic", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMaxInlineSize(4),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4)}
+		}},
+		{Name: "hover", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMaxInlineSize(4),\n\tHover(MaxInlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4), Hover(MaxInlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4), Hover(MaxInlineSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(Text(\"Width\")).Element().Style(\n\tPy(2),\n\tPx(2),\n\tBgColor(TokenPaletteFill),\n\tTextColor(TokenPaletteOnFill),\n\tMaxInlineSize(4),\n\tMd(MaxInlineSizeFraction(0.5)),\n)", Make: func() *HtmlElement {
+			return Div(Text("Width")).Element().Style(Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4), Md(MaxInlineSizeFraction(0.5)))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{Py(2), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxInlineSize(4), Md(MaxInlineSizeFraction(0.5))}
+		}},
+	},
+	"block-size": {
+		{Name: "basic", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tBlockSize(4),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4)}
+		}},
+		{Name: "hover", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tBlockSize(4),\n\t\tHover(BlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4), Hover(BlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4), Hover(BlockSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tBlockSize(4),\n\t\tMd(BlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4), Md(BlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), BlockSize(4), Md(BlockSizeFraction(0.5))}
+		}},
+	},
+	"min-block-size": {
+		{Name: "basic", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMinBlockSize(4),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4)}
+		}},
+		{Name: "hover", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMinBlockSize(4),\n\t\tHover(MinBlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4), Hover(MinBlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4), Hover(MinBlockSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMinBlockSize(4),\n\t\tMd(MinBlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4), Md(MinBlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MinBlockSize(4), Md(MinBlockSizeFraction(0.5))}
+		}},
+	},
+	"max-block-size": {
+		{Name: "basic", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMaxBlockSize(4),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4)}
+		}},
+		{Name: "hover", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMaxBlockSize(4),\n\t\tHover(MaxBlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4), Hover(MaxBlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4), Hover(MaxBlockSizeFraction(0.5))}
+		}},
+		{Name: "responsive", Source: "Div(\n\tDiv(Text(\"Height\")).Element().Style(\n\t\tW(24),\n\t\tPx(2),\n\t\tBgColor(TokenPaletteFill),\n\t\tTextColor(TokenPaletteOnFill),\n\t\tMaxBlockSize(4),\n\t\tMd(MaxBlockSizeFraction(0.5)),\n\t),\n).Element().Style(H(32))", Make: func() *HtmlElement {
+			return Div(Div(Text("Height")).Element().Style(W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4), Md(MaxBlockSizeFraction(0.5)))).Element().Style(H(32))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(24), Px(2), BgColor(TokenPaletteFill), TextColor(TokenPaletteOnFill), MaxBlockSize(4), Md(MaxBlockSizeFraction(0.5))}
+		}},
+	},
 	"font-family": {
 		{Name: "basic", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tFontSans(),\n)", Make: func() *HtmlElement { return P(Text("Ferries cross the harbour at dawn.")).Element().Style(FontSans()) }, Styles: func() []ApplyProp { return []ApplyProp{FontSans()} }},
 		{Name: "hover", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tFontSans(),\n\tHover(FontSerif()),\n)", Make: func() *HtmlElement {
@@ -3221,6 +3587,11 @@ var propertyExamples = map[string][]propertyExample{
 		{Name: "responsive", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tFontStretchUltraCondensed(),\n\tMd(FontStretchExtraCondensed()),\n)", Make: func() *HtmlElement {
 			return P(Text("Ferries cross the harbour at dawn.")).Element().Style(FontStretchUltraCondensed(), Md(FontStretchExtraCondensed()))
 		}, Styles: func() []ApplyProp { return []ApplyProp{FontStretchUltraCondensed(), Md(FontStretchExtraCondensed())} }},
+	},
+	"font-feature-settings": {
+		{Name: "basic", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tFontFeatureSettingsBy(Literal(\"\\\"smcp\\\"\")),\n)", Make: func() *HtmlElement {
+			return P(Text("Ferries cross the harbour at dawn.")).Element().Style(FontFeatureSettingsBy(Literal("\"smcp\"")))
+		}, Styles: func() []ApplyProp { return []ApplyProp{FontFeatureSettingsBy(Literal("\"smcp\""))} }},
 	},
 	"font-variant-numeric": {
 		{Name: "basic", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tNormalNums(),\n)", Make: func() *HtmlElement {
@@ -3430,6 +3801,15 @@ var propertyExamples = map[string][]propertyExample{
 		{Name: "responsive", Source: "P(Text(\"Ferries cross the harbour at dawn.\")).Element().Style(\n\tTextShadow2xs(),\n\tMd(TextShadowXs()),\n)", Make: func() *HtmlElement {
 			return P(Text("Ferries cross the harbour at dawn.")).Element().Style(TextShadow2xs(), Md(TextShadowXs()))
 		}, Styles: func() []ApplyProp { return []ApplyProp{TextShadow2xs(), Md(TextShadowXs())} }},
+	},
+	"tab-size": {
+		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(TabSize(4))", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(TabSize(4)) }, Styles: func() []ApplyProp { return []ApplyProp{TabSize(4)} }},
+		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTabSize(4),\n\tHover(TabSizeBy(ValuePx(24))),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(TabSize(4), Hover(TabSizeBy(ValuePx(24))))
+		}, Styles: func() []ApplyProp { return []ApplyProp{TabSize(4), Hover(TabSizeBy(ValuePx(24)))} }},
+		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTabSize(4),\n\tMd(TabSizeBy(ValuePx(24))),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(TabSize(4), Md(TabSizeBy(ValuePx(24))))
+		}, Styles: func() []ApplyProp { return []ApplyProp{TabSize(4), Md(TabSizeBy(ValuePx(24)))} }},
 	},
 	"vertical-align": {
 		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(AlignBaseline())", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(AlignBaseline()) }, Styles: func() []ApplyProp { return []ApplyProp{AlignBaseline()} }},
@@ -4064,12 +4444,12 @@ var propertyExamples = map[string][]propertyExample{
 	},
 	"border-spacing": {
 		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(BorderSpacing(2))", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(BorderSpacing(2)) }, Styles: func() []ApplyProp { return []ApplyProp{BorderSpacing(2)} }},
-		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tBorderSpacing(2),\n\tHover(BorderSpacingX(2)),\n)", Make: func() *HtmlElement {
-			return Div(Text("Harbour times")).Element().Style(BorderSpacing(2), Hover(BorderSpacingX(2)))
-		}, Styles: func() []ApplyProp { return []ApplyProp{BorderSpacing(2), Hover(BorderSpacingX(2))} }},
-		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tBorderSpacing(2),\n\tMd(BorderSpacingX(2)),\n)", Make: func() *HtmlElement {
-			return Div(Text("Harbour times")).Element().Style(BorderSpacing(2), Md(BorderSpacingX(2)))
-		}, Styles: func() []ApplyProp { return []ApplyProp{BorderSpacing(2), Md(BorderSpacingX(2))} }},
+		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tBorderSpacing(2),\n\tHover(BorderSpacingPx()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(BorderSpacing(2), Hover(BorderSpacingPx()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{BorderSpacing(2), Hover(BorderSpacingPx())} }},
+		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tBorderSpacing(2),\n\tMd(BorderSpacingPx()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(BorderSpacing(2), Md(BorderSpacingPx()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{BorderSpacing(2), Md(BorderSpacingPx())} }},
 	},
 	"table-layout": {
 		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(TableAuto())", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(TableAuto()) }, Styles: func() []ApplyProp { return []ApplyProp{TableAuto()} }},
@@ -4291,12 +4671,12 @@ var propertyExamples = map[string][]propertyExample{
 	},
 	"transform-style": {
 		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(Transform3d())", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(Transform3d()) }, Styles: func() []ApplyProp { return []ApplyProp{Transform3d()} }},
-		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTransform3d(),\n\tHover(TransformFkat()),\n)", Make: func() *HtmlElement {
-			return Div(Text("Harbour times")).Element().Style(Transform3d(), Hover(TransformFkat()))
-		}, Styles: func() []ApplyProp { return []ApplyProp{Transform3d(), Hover(TransformFkat())} }},
-		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTransform3d(),\n\tMd(TransformFkat()),\n)", Make: func() *HtmlElement {
-			return Div(Text("Harbour times")).Element().Style(Transform3d(), Md(TransformFkat()))
-		}, Styles: func() []ApplyProp { return []ApplyProp{Transform3d(), Md(TransformFkat())} }},
+		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTransform3d(),\n\tHover(TransformFlat()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(Transform3d(), Hover(TransformFlat()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{Transform3d(), Hover(TransformFlat())} }},
+		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tTransform3d(),\n\tMd(TransformFlat()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(Transform3d(), Md(TransformFlat()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{Transform3d(), Md(TransformFlat())} }},
 	},
 	"translate": {
 		{Name: "basic", Source: "Div().Element().Style(\n\tW(16),\n\tH(16),\n\tRoundedMd(),\n\tBgColor(TokenPaletteFill),\n\tTranslate(4),\n)", Make: func() *HtmlElement {
@@ -4313,6 +4693,23 @@ var propertyExamples = map[string][]propertyExample{
 			return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Translate(4), Md(TranslateX(4)))
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Translate(4), Md(TranslateX(4))}
+		}},
+	},
+	"zoom": {
+		{Name: "basic", Source: "Div().Element().Style(\n\tW(16),\n\tH(16),\n\tRoundedMd(),\n\tBgColor(TokenPaletteFill),\n\tZoom(125),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125)}
+		}},
+		{Name: "hover", Source: "Div().Element().Style(\n\tW(16),\n\tH(16),\n\tRoundedMd(),\n\tBgColor(TokenPaletteFill),\n\tZoom(125),\n\tHover(ZoomBy(Number(1.1))),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125), Hover(ZoomBy(Number(1.1))))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125), Hover(ZoomBy(Number(1.1)))}
+		}},
+		{Name: "responsive", Source: "Div().Element().Style(\n\tW(16),\n\tH(16),\n\tRoundedMd(),\n\tBgColor(TokenPaletteFill),\n\tZoom(125),\n\tMd(ZoomBy(Number(1.1))),\n)", Make: func() *HtmlElement {
+			return Div().Element().Style(W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125), Md(ZoomBy(Number(1.1))))
+		}, Styles: func() []ApplyProp {
+			return []ApplyProp{W(16), H(16), RoundedMd(), BgColor(TokenPaletteFill), Zoom(125), Md(ZoomBy(Number(1.1)))}
 		}},
 	},
 	"accent-color": {
@@ -4415,6 +4812,15 @@ var propertyExamples = map[string][]propertyExample{
 		}, Styles: func() []ApplyProp {
 			return []ApplyProp{Px(3), Py(2), Border(), BorderColor(TokenEdge), RoundedMd(), FieldSizingFixed(), Md(FieldSizingContent())}
 		}},
+	},
+	"forced-color-adjust": {
+		{Name: "basic", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tForcedColorAdjustAuto(),\n)", Make: func() *HtmlElement { return Div(Text("Harbour times")).Element().Style(ForcedColorAdjustAuto()) }, Styles: func() []ApplyProp { return []ApplyProp{ForcedColorAdjustAuto()} }},
+		{Name: "hover", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tForcedColorAdjustAuto(),\n\tHover(ForcedColorAdjustNone()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(ForcedColorAdjustAuto(), Hover(ForcedColorAdjustNone()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{ForcedColorAdjustAuto(), Hover(ForcedColorAdjustNone())} }},
+		{Name: "responsive", Source: "Div(Text(\"Harbour times\")).Element().Style(\n\tForcedColorAdjustAuto(),\n\tMd(ForcedColorAdjustNone()),\n)", Make: func() *HtmlElement {
+			return Div(Text("Harbour times")).Element().Style(ForcedColorAdjustAuto(), Md(ForcedColorAdjustNone()))
+		}, Styles: func() []ApplyProp { return []ApplyProp{ForcedColorAdjustAuto(), Md(ForcedColorAdjustNone())} }},
 	},
 	"pointer-events": {
 		{Name: "basic", Source: "Div(Text(\"Try it here\")).Element().Style(\n\tPx(4),\n\tPy(2),\n\tBorder(),\n\tBorderColor(TokenEdge),\n\tRoundedMd(),\n\tPointerEventsAuto(),\n)", Make: func() *HtmlElement {
