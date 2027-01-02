@@ -1052,7 +1052,9 @@ var propertyCalls = map[string][]utilityCall{
 		{Source: "BgLinearToBl()", Make: func() ApplyProp { return BgLinearToBl() }},
 		{Source: "BgLinearToL()", Make: func() ApplyProp { return BgLinearToL() }},
 		{Source: "BgLinearToTl()", Make: func() ApplyProp { return BgLinearToTl() }},
+		{Source: "BgRadial()", Make: func() ApplyProp { return BgRadial() }},
 		{Source: "BgRadial(Literal(\"circle at center\"))", Make: func() ApplyProp { return BgRadial(Literal("circle at center")) }},
+		{Source: "BgConic()", Make: func() ApplyProp { return BgConic() }},
 		{Source: "BgConic(Number(180))", Make: func() ApplyProp { return BgConic(Number(180)) }},
 	},
 	"gradient colour stops": {

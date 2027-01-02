@@ -276,7 +276,7 @@ var (
 	FontSemibold             = styles.FontSemibold
 	GridCols                 = styles.GridCols
 	GridColsAutoFit          = styles.GridColsAutoFit
-	GridColsBy               = styles.GridColsBy
+	GridColumnTracks         = styles.GridColumnTracks
 	Hover                    = styles.Hover
 	ItemsCenter              = styles.ItemsCenter
 	ItemsStart               = styles.ItemsStart
@@ -302,7 +302,6 @@ var (
 	TransitionColors         = styles.TransitionColors
 	WFull                    = styles.WFull
 	WrapBreakWord            = styles.WrapBreakWord
-	Literal                  = value.Literal
 )
 
 func DataTable[Said site.Words](p0 []Said, p1 ...[]string) *site.HtmlElement {
@@ -363,6 +362,10 @@ func Py[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func W[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.W[Step](p0)
+}
+
+func FreeSpace[T value.Numeric](p0 T) *value.Unit[T] {
+	return value.FreeSpace[T](p0)
 }
 
 func Rem[T value.Numeric](p0 T) *value.Unit[T] {

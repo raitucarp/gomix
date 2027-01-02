@@ -113,6 +113,8 @@ var (
 	AccentCrimson                  = styles.AccentCrimson
 	AccentCurrent                  = styles.AccentCurrent
 	AccentCyan                     = styles.AccentCyan
+	AccentEmerald                  = styles.AccentEmerald
+	AccentFuchsia                  = styles.AccentFuchsia
 	AccentGold                     = styles.AccentGold
 	AccentGrass                    = styles.AccentGrass
 	AccentGray                     = styles.AccentGray
@@ -124,17 +126,22 @@ var (
 	AccentLime                     = styles.AccentLime
 	AccentMauve                    = styles.AccentMauve
 	AccentMint                     = styles.AccentMint
+	AccentMist                     = styles.AccentMist
+	AccentNeutral                  = styles.AccentNeutral
 	AccentOlive                    = styles.AccentOlive
 	AccentOrange                   = styles.AccentOrange
 	AccentPink                     = styles.AccentPink
 	AccentPlum                     = styles.AccentPlum
 	AccentPurple                   = styles.AccentPurple
 	AccentRed                      = styles.AccentRed
+	AccentRose                     = styles.AccentRose
 	AccentRuby                     = styles.AccentRuby
 	AccentSage                     = styles.AccentSage
 	AccentSand                     = styles.AccentSand
 	AccentSky                      = styles.AccentSky
 	AccentSlate                    = styles.AccentSlate
+	AccentStone                    = styles.AccentStone
+	AccentTaupe                    = styles.AccentTaupe
 	AccentTeal                     = styles.AccentTeal
 	AccentTomato                   = styles.AccentTomato
 	AccentTransparent              = styles.AccentTransparent
@@ -142,6 +149,7 @@ var (
 	AccentWhite                    = styles.AccentWhite
 	AccentWhiteAlpha               = styles.AccentWhiteAlpha
 	AccentYellow                   = styles.AccentYellow
+	AccentZinc                     = styles.AccentZinc
 	Active                         = styles.Active
 	AlignBaseline                  = styles.AlignBaseline
 	AlignBottom                    = styles.AlignBottom
@@ -192,6 +200,8 @@ var (
 	BackdropFilterNone             = styles.BackdropFilterNone
 	BackdropHueRotate              = styles.BackdropHueRotate
 	BackdropInvert                 = styles.BackdropInvert
+	BackdropOpacity                = styles.BackdropOpacity
+	BackdropOpacityBy              = styles.BackdropOpacityBy
 	BackdropSaturate               = styles.BackdropSaturate
 	BackdropSepia                  = styles.BackdropSepia
 	BackfaceHidden                 = styles.BackfaceHidden
@@ -210,6 +220,7 @@ var (
 	BasisFull                      = styles.BasisFull
 	BasisLg                        = styles.BasisLg
 	BasisMd                        = styles.BasisMd
+	BasisPx                        = styles.BasisPx
 	BasisSm                        = styles.BasisSm
 	BasisXl                        = styles.BasisXl
 	BasisXs                        = styles.BasisXs
@@ -252,7 +263,9 @@ var (
 	BgCrimson                      = styles.BgCrimson
 	BgCurrent                      = styles.BgCurrent
 	BgCyan                         = styles.BgCyan
+	BgEmerald                      = styles.BgEmerald
 	BgFixed                        = styles.BgFixed
+	BgFuchsia                      = styles.BgFuchsia
 	BgGold                         = styles.BgGold
 	BgGrass                        = styles.BgGrass
 	BgGray                         = styles.BgGray
@@ -276,6 +289,8 @@ var (
 	BgLocal                        = styles.BgLocal
 	BgMauve                        = styles.BgMauve
 	BgMint                         = styles.BgMint
+	BgMist                         = styles.BgMist
+	BgNeutral                      = styles.BgNeutral
 	BgNoRepeat                     = styles.BgNoRepeat
 	BgNone                         = styles.BgNone
 	BgOlive                        = styles.BgOlive
@@ -295,6 +310,7 @@ var (
 	BgRepeatX                      = styles.BgRepeatX
 	BgRepeatY                      = styles.BgRepeatY
 	BgRight                        = styles.BgRight
+	BgRose                         = styles.BgRose
 	BgRuby                         = styles.BgRuby
 	BgSage                         = styles.BgSage
 	BgSand                         = styles.BgSand
@@ -302,6 +318,8 @@ var (
 	BgSize                         = styles.BgSize
 	BgSky                          = styles.BgSky
 	BgSlate                        = styles.BgSlate
+	BgStone                        = styles.BgStone
+	BgTaupe                        = styles.BgTaupe
 	BgTeal                         = styles.BgTeal
 	BgTomato                       = styles.BgTomato
 	BgTop                          = styles.BgTop
@@ -312,7 +330,24 @@ var (
 	BgWhite                        = styles.BgWhite
 	BgWhiteAlpha                   = styles.BgWhiteAlpha
 	BgYellow                       = styles.BgYellow
+	BgZinc                         = styles.BgZinc
 	Block                          = styles.Block
+	BlockSizeAuto                  = styles.BlockSizeAuto
+	BlockSizeBy                    = styles.BlockSizeBy
+	BlockSizeDvh                   = styles.BlockSizeDvh
+	BlockSizeDvw                   = styles.BlockSizeDvw
+	BlockSizeFit                   = styles.BlockSizeFit
+	BlockSizeFraction              = styles.BlockSizeFraction
+	BlockSizeFull                  = styles.BlockSizeFull
+	BlockSizeLh                    = styles.BlockSizeLh
+	BlockSizeLvh                   = styles.BlockSizeLvh
+	BlockSizeLvw                   = styles.BlockSizeLvw
+	BlockSizeMax                   = styles.BlockSizeMax
+	BlockSizeMin                   = styles.BlockSizeMin
+	BlockSizePx                    = styles.BlockSizePx
+	BlockSizeScreen                = styles.BlockSizeScreen
+	BlockSizeSvh                   = styles.BlockSizeSvh
+	BlockSizeSvw                   = styles.BlockSizeSvw
 	Blur                           = styles.Blur
 	Blur2xl                        = styles.Blur2xl
 	Blur3xl                        = styles.Blur3xl
@@ -327,6 +362,8 @@ var (
 	BorderB                        = styles.BorderB
 	BorderBlack                    = styles.BorderBlack
 	BorderBlackAlpha               = styles.BorderBlackAlpha
+	BorderBlockEnd                 = styles.BorderBlockEnd
+	BorderBlockStart               = styles.BorderBlockStart
 	BorderBlue                     = styles.BorderBlue
 	BorderBronze                   = styles.BorderBronze
 	BorderBrown                    = styles.BorderBrown
@@ -339,6 +376,8 @@ var (
 	BorderDotted                   = styles.BorderDotted
 	BorderDouble                   = styles.BorderDouble
 	BorderE                        = styles.BorderE
+	BorderEmerald                  = styles.BorderEmerald
+	BorderFuchsia                  = styles.BorderFuchsia
 	BorderGold                     = styles.BorderGold
 	BorderGrass                    = styles.BorderGrass
 	BorderGray                     = styles.BorderGray
@@ -352,6 +391,8 @@ var (
 	BorderLime                     = styles.BorderLime
 	BorderMauve                    = styles.BorderMauve
 	BorderMint                     = styles.BorderMint
+	BorderMist                     = styles.BorderMist
+	BorderNeutral                  = styles.BorderNeutral
 	BorderNone                     = styles.BorderNone
 	BorderOlive                    = styles.BorderOlive
 	BorderOrange                   = styles.BorderOrange
@@ -360,6 +401,7 @@ var (
 	BorderPurple                   = styles.BorderPurple
 	BorderR                        = styles.BorderR
 	BorderRed                      = styles.BorderRed
+	BorderRose                     = styles.BorderRose
 	BorderRuby                     = styles.BorderRuby
 	BorderS                        = styles.BorderS
 	BorderSage                     = styles.BorderSage
@@ -369,9 +411,14 @@ var (
 	BorderSlate                    = styles.BorderSlate
 	BorderSolid                    = styles.BorderSolid
 	BorderSpacing                  = styles.BorderSpacing
+	BorderSpacingPx                = styles.BorderSpacingPx
 	BorderSpacingX                 = styles.BorderSpacingX
+	BorderSpacingXPx               = styles.BorderSpacingXPx
 	BorderSpacingY                 = styles.BorderSpacingY
+	BorderSpacingYPx               = styles.BorderSpacingYPx
+	BorderStone                    = styles.BorderStone
 	BorderT                        = styles.BorderT
+	BorderTaupe                    = styles.BorderTaupe
 	BorderTeal                     = styles.BorderTeal
 	BorderTomato                   = styles.BorderTomato
 	BorderTransparent              = styles.BorderTransparent
@@ -381,6 +428,7 @@ var (
 	BorderX                        = styles.BorderX
 	BorderY                        = styles.BorderY
 	BorderYellow                   = styles.BorderYellow
+	BorderZinc                     = styles.BorderZinc
 	BoxBorder                      = styles.BoxBorder
 	BoxContent                     = styles.BoxContent
 	BoxDecorationClone             = styles.BoxDecorationClone
@@ -423,6 +471,8 @@ var (
 	CaretCrimson                   = styles.CaretCrimson
 	CaretCurrent                   = styles.CaretCurrent
 	CaretCyan                      = styles.CaretCyan
+	CaretEmerald                   = styles.CaretEmerald
+	CaretFuchsia                   = styles.CaretFuchsia
 	CaretGold                      = styles.CaretGold
 	CaretGrass                     = styles.CaretGrass
 	CaretGray                      = styles.CaretGray
@@ -434,17 +484,22 @@ var (
 	CaretLime                      = styles.CaretLime
 	CaretMauve                     = styles.CaretMauve
 	CaretMint                      = styles.CaretMint
+	CaretMist                      = styles.CaretMist
+	CaretNeutral                   = styles.CaretNeutral
 	CaretOlive                     = styles.CaretOlive
 	CaretOrange                    = styles.CaretOrange
 	CaretPink                      = styles.CaretPink
 	CaretPlum                      = styles.CaretPlum
 	CaretPurple                    = styles.CaretPurple
 	CaretRed                       = styles.CaretRed
+	CaretRose                      = styles.CaretRose
 	CaretRuby                      = styles.CaretRuby
 	CaretSage                      = styles.CaretSage
 	CaretSand                      = styles.CaretSand
 	CaretSky                       = styles.CaretSky
 	CaretSlate                     = styles.CaretSlate
+	CaretStone                     = styles.CaretStone
+	CaretTaupe                     = styles.CaretTaupe
 	CaretTeal                      = styles.CaretTeal
 	CaretTomato                    = styles.CaretTomato
 	CaretTransparent               = styles.CaretTransparent
@@ -452,6 +507,7 @@ var (
 	CaretWhite                     = styles.CaretWhite
 	CaretWhiteAlpha                = styles.CaretWhiteAlpha
 	CaretYellow                    = styles.CaretYellow
+	CaretZinc                      = styles.CaretZinc
 	ClearBoth                      = styles.ClearBoth
 	ClearEnd                       = styles.ClearEnd
 	ClearLeft                      = styles.ClearLeft
@@ -583,6 +639,8 @@ var (
 	DivideDashed                   = styles.DivideDashed
 	DivideDotted                   = styles.DivideDotted
 	DivideDouble                   = styles.DivideDouble
+	DivideEmerald                  = styles.DivideEmerald
+	DivideFuchsia                  = styles.DivideFuchsia
 	DivideGold                     = styles.DivideGold
 	DivideGrass                    = styles.DivideGrass
 	DivideGray                     = styles.DivideGray
@@ -595,6 +653,8 @@ var (
 	DivideLime                     = styles.DivideLime
 	DivideMauve                    = styles.DivideMauve
 	DivideMint                     = styles.DivideMint
+	DivideMist                     = styles.DivideMist
+	DivideNeutral                  = styles.DivideNeutral
 	DivideNone                     = styles.DivideNone
 	DivideOlive                    = styles.DivideOlive
 	DivideOrange                   = styles.DivideOrange
@@ -602,12 +662,15 @@ var (
 	DividePlum                     = styles.DividePlum
 	DividePurple                   = styles.DividePurple
 	DivideRed                      = styles.DivideRed
+	DivideRose                     = styles.DivideRose
 	DivideRuby                     = styles.DivideRuby
 	DivideSage                     = styles.DivideSage
 	DivideSand                     = styles.DivideSand
 	DivideSky                      = styles.DivideSky
 	DivideSlate                    = styles.DivideSlate
 	DivideSolid                    = styles.DivideSolid
+	DivideStone                    = styles.DivideStone
+	DivideTaupe                    = styles.DivideTaupe
 	DivideTeal                     = styles.DivideTeal
 	DivideTomato                   = styles.DivideTomato
 	DivideTransparent              = styles.DivideTransparent
@@ -619,6 +682,7 @@ var (
 	DivideY                        = styles.DivideY
 	DivideYReverse                 = styles.DivideYReverse
 	DivideYellow                   = styles.DivideYellow
+	DivideZinc                     = styles.DivideZinc
 	DropShadow                     = styles.DropShadow
 	DropShadow2xl                  = styles.DropShadow2xl
 	DropShadow2xs                  = styles.DropShadow2xs
@@ -650,6 +714,8 @@ var (
 	FillCrimson                    = styles.FillCrimson
 	FillCurrent                    = styles.FillCurrent
 	FillCyan                       = styles.FillCyan
+	FillEmerald                    = styles.FillEmerald
+	FillFuchsia                    = styles.FillFuchsia
 	FillGold                       = styles.FillGold
 	FillGrass                      = styles.FillGrass
 	FillGray                       = styles.FillGray
@@ -661,17 +727,23 @@ var (
 	FillLime                       = styles.FillLime
 	FillMauve                      = styles.FillMauve
 	FillMint                       = styles.FillMint
+	FillMist                       = styles.FillMist
+	FillNeutral                    = styles.FillNeutral
+	FillNone                       = styles.FillNone
 	FillOlive                      = styles.FillOlive
 	FillOrange                     = styles.FillOrange
 	FillPink                       = styles.FillPink
 	FillPlum                       = styles.FillPlum
 	FillPurple                     = styles.FillPurple
 	FillRed                        = styles.FillRed
+	FillRose                       = styles.FillRose
 	FillRuby                       = styles.FillRuby
 	FillSage                       = styles.FillSage
 	FillSand                       = styles.FillSand
 	FillSky                        = styles.FillSky
 	FillSlate                      = styles.FillSlate
+	FillStone                      = styles.FillStone
+	FillTaupe                      = styles.FillTaupe
 	FillTeal                       = styles.FillTeal
 	FillTomato                     = styles.FillTomato
 	FillTransparent                = styles.FillTransparent
@@ -679,6 +751,7 @@ var (
 	FillWhite                      = styles.FillWhite
 	FillWhiteAlpha                 = styles.FillWhiteAlpha
 	FillYellow                     = styles.FillYellow
+	FillZinc                       = styles.FillZinc
 	Filter                         = styles.Filter
 	FilterNone                     = styles.FilterNone
 	First                          = styles.First
@@ -707,6 +780,7 @@ var (
 	FontExtraBold                  = styles.FontExtraBold
 	FontExtraLight                 = styles.FontExtraLight
 	FontFamilyBy                   = styles.FontFamilyBy
+	FontFeatureSettingsBy          = styles.FontFeatureSettingsBy
 	FontLight                      = styles.FontLight
 	FontMedium                     = styles.FontMedium
 	FontMono                       = styles.FontMono
@@ -727,20 +801,27 @@ var (
 	FontStretchUltraExpanded       = styles.FontStretchUltraExpanded
 	FontThin                       = styles.FontThin
 	FontWeightBy                   = styles.FontWeightBy
+	ForcedColorAdjustAuto          = styles.ForcedColorAdjustAuto
+	ForcedColorAdjustNone          = styles.ForcedColorAdjustNone
 	From                           = styles.From
 	GapBy                          = styles.GapBy
+	GapPx                          = styles.GapPx
 	GapXBy                         = styles.GapXBy
+	GapXPx                         = styles.GapXPx
 	GapYBy                         = styles.GapYBy
+	GapYPx                         = styles.GapYPx
 	GridCols                       = styles.GridCols
 	GridColsAutoFit                = styles.GridColsAutoFit
 	GridColsBy                     = styles.GridColsBy
 	GridColsNone                   = styles.GridColsNone
 	GridColsSubgrid                = styles.GridColsSubgrid
+	GridColumnTracks               = styles.GridColumnTracks
 	GridFlowCol                    = styles.GridFlowCol
 	GridFlowColDense               = styles.GridFlowColDense
 	GridFlowDense                  = styles.GridFlowDense
 	GridFlowRow                    = styles.GridFlowRow
 	GridFlowRowDense               = styles.GridFlowRowDense
+	GridRowTracks                  = styles.GridRowTracks
 	GridRows                       = styles.GridRows
 	GridRowsBy                     = styles.GridRowsBy
 	GridRowsNone                   = styles.GridRowsNone
@@ -776,6 +857,34 @@ var (
 	InlineBlock                    = styles.InlineBlock
 	InlineFlex                     = styles.InlineFlex
 	InlineGrid                     = styles.InlineGrid
+	InlineSize2xl                  = styles.InlineSize2xl
+	InlineSize2xs                  = styles.InlineSize2xs
+	InlineSize3xl                  = styles.InlineSize3xl
+	InlineSize3xs                  = styles.InlineSize3xs
+	InlineSize4xl                  = styles.InlineSize4xl
+	InlineSize5xl                  = styles.InlineSize5xl
+	InlineSize6xl                  = styles.InlineSize6xl
+	InlineSize7xl                  = styles.InlineSize7xl
+	InlineSizeAuto                 = styles.InlineSizeAuto
+	InlineSizeBy                   = styles.InlineSizeBy
+	InlineSizeDvh                  = styles.InlineSizeDvh
+	InlineSizeDvw                  = styles.InlineSizeDvw
+	InlineSizeFit                  = styles.InlineSizeFit
+	InlineSizeFraction             = styles.InlineSizeFraction
+	InlineSizeFull                 = styles.InlineSizeFull
+	InlineSizeLg                   = styles.InlineSizeLg
+	InlineSizeLvh                  = styles.InlineSizeLvh
+	InlineSizeLvw                  = styles.InlineSizeLvw
+	InlineSizeMax                  = styles.InlineSizeMax
+	InlineSizeMd                   = styles.InlineSizeMd
+	InlineSizeMin                  = styles.InlineSizeMin
+	InlineSizePx                   = styles.InlineSizePx
+	InlineSizeScreen               = styles.InlineSizeScreen
+	InlineSizeSm                   = styles.InlineSizeSm
+	InlineSizeSvh                  = styles.InlineSizeSvh
+	InlineSizeSvw                  = styles.InlineSizeSvw
+	InlineSizeXl                   = styles.InlineSizeXl
+	InlineSizeXs                   = styles.InlineSizeXs
 	InlineTable                    = styles.InlineTable
 	InsetRing                      = styles.InsetRing
 	InsetRingColor                 = styles.InsetRingColor
@@ -923,6 +1032,22 @@ var (
 	MaskXTo                        = styles.MaskXTo
 	MaskYFrom                      = styles.MaskYFrom
 	MaskYTo                        = styles.MaskYTo
+	MaxBlockSizeBy                 = styles.MaxBlockSizeBy
+	MaxBlockSizeDvh                = styles.MaxBlockSizeDvh
+	MaxBlockSizeDvw                = styles.MaxBlockSizeDvw
+	MaxBlockSizeFit                = styles.MaxBlockSizeFit
+	MaxBlockSizeFraction           = styles.MaxBlockSizeFraction
+	MaxBlockSizeFull               = styles.MaxBlockSizeFull
+	MaxBlockSizeLh                 = styles.MaxBlockSizeLh
+	MaxBlockSizeLvh                = styles.MaxBlockSizeLvh
+	MaxBlockSizeLvw                = styles.MaxBlockSizeLvw
+	MaxBlockSizeMax                = styles.MaxBlockSizeMax
+	MaxBlockSizeMin                = styles.MaxBlockSizeMin
+	MaxBlockSizeNone               = styles.MaxBlockSizeNone
+	MaxBlockSizePx                 = styles.MaxBlockSizePx
+	MaxBlockSizeScreen             = styles.MaxBlockSizeScreen
+	MaxBlockSizeSvh                = styles.MaxBlockSizeSvh
+	MaxBlockSizeSvw                = styles.MaxBlockSizeSvw
 	MaxHBy                         = styles.MaxHBy
 	MaxHDvh                        = styles.MaxHDvh
 	MaxHDvw                        = styles.MaxHDvw
@@ -939,6 +1064,34 @@ var (
 	MaxHScreen                     = styles.MaxHScreen
 	MaxHSvh                        = styles.MaxHSvh
 	MaxHSvw                        = styles.MaxHSvw
+	MaxInlineSize2xl               = styles.MaxInlineSize2xl
+	MaxInlineSize2xs               = styles.MaxInlineSize2xs
+	MaxInlineSize3xl               = styles.MaxInlineSize3xl
+	MaxInlineSize3xs               = styles.MaxInlineSize3xs
+	MaxInlineSize4xl               = styles.MaxInlineSize4xl
+	MaxInlineSize5xl               = styles.MaxInlineSize5xl
+	MaxInlineSize6xl               = styles.MaxInlineSize6xl
+	MaxInlineSize7xl               = styles.MaxInlineSize7xl
+	MaxInlineSizeBy                = styles.MaxInlineSizeBy
+	MaxInlineSizeDvh               = styles.MaxInlineSizeDvh
+	MaxInlineSizeDvw               = styles.MaxInlineSizeDvw
+	MaxInlineSizeFit               = styles.MaxInlineSizeFit
+	MaxInlineSizeFraction          = styles.MaxInlineSizeFraction
+	MaxInlineSizeFull              = styles.MaxInlineSizeFull
+	MaxInlineSizeLg                = styles.MaxInlineSizeLg
+	MaxInlineSizeLvh               = styles.MaxInlineSizeLvh
+	MaxInlineSizeLvw               = styles.MaxInlineSizeLvw
+	MaxInlineSizeMax               = styles.MaxInlineSizeMax
+	MaxInlineSizeMd                = styles.MaxInlineSizeMd
+	MaxInlineSizeMin               = styles.MaxInlineSizeMin
+	MaxInlineSizeNone              = styles.MaxInlineSizeNone
+	MaxInlineSizePx                = styles.MaxInlineSizePx
+	MaxInlineSizeScreen            = styles.MaxInlineSizeScreen
+	MaxInlineSizeSm                = styles.MaxInlineSizeSm
+	MaxInlineSizeSvh               = styles.MaxInlineSizeSvh
+	MaxInlineSizeSvw               = styles.MaxInlineSizeSvw
+	MaxInlineSizeXl                = styles.MaxInlineSizeXl
+	MaxInlineSizeXs                = styles.MaxInlineSizeXs
 	MaxW2xl                        = styles.MaxW2xl
 	MaxW2xs                        = styles.MaxW2xs
 	MaxW3xl                        = styles.MaxW3xl
@@ -968,6 +1121,22 @@ var (
 	MaxWXl                         = styles.MaxWXl
 	MaxWXs                         = styles.MaxWXs
 	Md                             = styles.Md
+	MinBlockSizeAuto               = styles.MinBlockSizeAuto
+	MinBlockSizeBy                 = styles.MinBlockSizeBy
+	MinBlockSizeDvh                = styles.MinBlockSizeDvh
+	MinBlockSizeDvw                = styles.MinBlockSizeDvw
+	MinBlockSizeFit                = styles.MinBlockSizeFit
+	MinBlockSizeFraction           = styles.MinBlockSizeFraction
+	MinBlockSizeFull               = styles.MinBlockSizeFull
+	MinBlockSizeLh                 = styles.MinBlockSizeLh
+	MinBlockSizeLvh                = styles.MinBlockSizeLvh
+	MinBlockSizeLvw                = styles.MinBlockSizeLvw
+	MinBlockSizeMax                = styles.MinBlockSizeMax
+	MinBlockSizeMin                = styles.MinBlockSizeMin
+	MinBlockSizePx                 = styles.MinBlockSizePx
+	MinBlockSizeScreen             = styles.MinBlockSizeScreen
+	MinBlockSizeSvh                = styles.MinBlockSizeSvh
+	MinBlockSizeSvw                = styles.MinBlockSizeSvw
 	MinHAuto                       = styles.MinHAuto
 	MinHBy                         = styles.MinHBy
 	MinHDvh                        = styles.MinHDvh
@@ -984,6 +1153,34 @@ var (
 	MinHScreen                     = styles.MinHScreen
 	MinHSvh                        = styles.MinHSvh
 	MinHSvw                        = styles.MinHSvw
+	MinInlineSize2xl               = styles.MinInlineSize2xl
+	MinInlineSize2xs               = styles.MinInlineSize2xs
+	MinInlineSize3xl               = styles.MinInlineSize3xl
+	MinInlineSize3xs               = styles.MinInlineSize3xs
+	MinInlineSize4xl               = styles.MinInlineSize4xl
+	MinInlineSize5xl               = styles.MinInlineSize5xl
+	MinInlineSize6xl               = styles.MinInlineSize6xl
+	MinInlineSize7xl               = styles.MinInlineSize7xl
+	MinInlineSizeAuto              = styles.MinInlineSizeAuto
+	MinInlineSizeBy                = styles.MinInlineSizeBy
+	MinInlineSizeDvh               = styles.MinInlineSizeDvh
+	MinInlineSizeDvw               = styles.MinInlineSizeDvw
+	MinInlineSizeFit               = styles.MinInlineSizeFit
+	MinInlineSizeFraction          = styles.MinInlineSizeFraction
+	MinInlineSizeFull              = styles.MinInlineSizeFull
+	MinInlineSizeLg                = styles.MinInlineSizeLg
+	MinInlineSizeLvh               = styles.MinInlineSizeLvh
+	MinInlineSizeLvw               = styles.MinInlineSizeLvw
+	MinInlineSizeMax               = styles.MinInlineSizeMax
+	MinInlineSizeMd                = styles.MinInlineSizeMd
+	MinInlineSizeMin               = styles.MinInlineSizeMin
+	MinInlineSizePx                = styles.MinInlineSizePx
+	MinInlineSizeScreen            = styles.MinInlineSizeScreen
+	MinInlineSizeSm                = styles.MinInlineSizeSm
+	MinInlineSizeSvh               = styles.MinInlineSizeSvh
+	MinInlineSizeSvw               = styles.MinInlineSizeSvw
+	MinInlineSizeXl                = styles.MinInlineSizeXl
+	MinInlineSizeXs                = styles.MinInlineSizeXs
 	MinW2xl                        = styles.MinW2xl
 	MinW2xs                        = styles.MinW2xs
 	MinW3xl                        = styles.MinW3xl
@@ -1038,6 +1235,8 @@ var (
 	NegRow                         = styles.NegRow
 	NegRowEnd                      = styles.NegRowEnd
 	NegRowStart                    = styles.NegRowStart
+	NegSpaceXPx                    = styles.NegSpaceXPx
+	NegSpaceYPx                    = styles.NegSpaceYPx
 	NegUnderlineOffset             = styles.NegUnderlineOffset
 	NoUnderline                    = styles.NoUnderline
 	NormalCase                     = styles.NormalCase
@@ -1092,6 +1291,8 @@ var (
 	OutlineDashed                  = styles.OutlineDashed
 	OutlineDotted                  = styles.OutlineDotted
 	OutlineDouble                  = styles.OutlineDouble
+	OutlineEmerald                 = styles.OutlineEmerald
+	OutlineFuchsia                 = styles.OutlineFuchsia
 	OutlineGold                    = styles.OutlineGold
 	OutlineGrass                   = styles.OutlineGrass
 	OutlineGray                    = styles.OutlineGray
@@ -1104,6 +1305,8 @@ var (
 	OutlineLime                    = styles.OutlineLime
 	OutlineMauve                   = styles.OutlineMauve
 	OutlineMint                    = styles.OutlineMint
+	OutlineMist                    = styles.OutlineMist
+	OutlineNeutral                 = styles.OutlineNeutral
 	OutlineNone                    = styles.OutlineNone
 	OutlineOffset                  = styles.OutlineOffset
 	OutlineOlive                   = styles.OutlineOlive
@@ -1112,12 +1315,15 @@ var (
 	OutlinePlum                    = styles.OutlinePlum
 	OutlinePurple                  = styles.OutlinePurple
 	OutlineRed                     = styles.OutlineRed
+	OutlineRose                    = styles.OutlineRose
 	OutlineRuby                    = styles.OutlineRuby
 	OutlineSage                    = styles.OutlineSage
 	OutlineSand                    = styles.OutlineSand
 	OutlineSky                     = styles.OutlineSky
 	OutlineSlate                   = styles.OutlineSlate
 	OutlineSolid                   = styles.OutlineSolid
+	OutlineStone                   = styles.OutlineStone
+	OutlineTaupe                   = styles.OutlineTaupe
 	OutlineTeal                    = styles.OutlineTeal
 	OutlineTomato                  = styles.OutlineTomato
 	OutlineTransparent             = styles.OutlineTransparent
@@ -1125,6 +1331,7 @@ var (
 	OutlineWhite                   = styles.OutlineWhite
 	OutlineWhiteAlpha              = styles.OutlineWhiteAlpha
 	OutlineYellow                  = styles.OutlineYellow
+	OutlineZinc                    = styles.OutlineZinc
 	OverflowAuto                   = styles.OverflowAuto
 	OverflowClip                   = styles.OverflowClip
 	OverflowHidden                 = styles.OverflowHidden
@@ -1211,6 +1418,8 @@ var (
 	RingColor                      = styles.RingColor
 	RingCrimson                    = styles.RingCrimson
 	RingCyan                       = styles.RingCyan
+	RingEmerald                    = styles.RingEmerald
+	RingFuchsia                    = styles.RingFuchsia
 	RingGold                       = styles.RingGold
 	RingGrass                      = styles.RingGrass
 	RingGray                       = styles.RingGray
@@ -1221,21 +1430,27 @@ var (
 	RingLime                       = styles.RingLime
 	RingMauve                      = styles.RingMauve
 	RingMint                       = styles.RingMint
+	RingMist                       = styles.RingMist
+	RingNeutral                    = styles.RingNeutral
 	RingOlive                      = styles.RingOlive
 	RingOrange                     = styles.RingOrange
 	RingPink                       = styles.RingPink
 	RingPlum                       = styles.RingPlum
 	RingPurple                     = styles.RingPurple
 	RingRed                        = styles.RingRed
+	RingRose                       = styles.RingRose
 	RingRuby                       = styles.RingRuby
 	RingSage                       = styles.RingSage
 	RingSand                       = styles.RingSand
 	RingSky                        = styles.RingSky
 	RingSlate                      = styles.RingSlate
+	RingStone                      = styles.RingStone
+	RingTaupe                      = styles.RingTaupe
 	RingTeal                       = styles.RingTeal
 	RingTomato                     = styles.RingTomato
 	RingViolet                     = styles.RingViolet
 	RingYellow                     = styles.RingYellow
+	RingZinc                       = styles.RingZinc
 	Rotate                         = styles.Rotate
 	RotateNone                     = styles.RotateNone
 	RotateX                        = styles.RotateX
@@ -1307,7 +1522,18 @@ var (
 	ScrollbarGutterStableBothEdges = styles.ScrollbarGutterStableBothEdges
 	ScrollbarNone                  = styles.ScrollbarNone
 	ScrollbarThin                  = styles.ScrollbarThin
+	ScrollbarThumbBlack            = styles.ScrollbarThumbBlack
 	ScrollbarThumbColor            = styles.ScrollbarThumbColor
+	ScrollbarThumbCurrent          = styles.ScrollbarThumbCurrent
+	ScrollbarThumbInherit          = styles.ScrollbarThumbInherit
+	ScrollbarThumbTransparent      = styles.ScrollbarThumbTransparent
+	ScrollbarThumbWhite            = styles.ScrollbarThumbWhite
+	ScrollbarTrackBlack            = styles.ScrollbarTrackBlack
+	ScrollbarTrackColor            = styles.ScrollbarTrackColor
+	ScrollbarTrackCurrent          = styles.ScrollbarTrackCurrent
+	ScrollbarTrackInherit          = styles.ScrollbarTrackInherit
+	ScrollbarTrackTransparent      = styles.ScrollbarTrackTransparent
+	ScrollbarTrackWhite            = styles.ScrollbarTrackWhite
 	SelectAll                      = styles.SelectAll
 	SelectAuto                     = styles.SelectAuto
 	SelectNone                     = styles.SelectNone
@@ -1344,6 +1570,7 @@ var (
 	SizeDvw                        = styles.SizeDvw
 	SizeFit                        = styles.SizeFit
 	SizeFraction                   = styles.SizeFraction
+	SizeFull                       = styles.SizeFull
 	SizeLvh                        = styles.SizeLvh
 	SizeLvw                        = styles.SizeLvw
 	SizeMax                        = styles.SizeMax
@@ -1367,6 +1594,12 @@ var (
 	SnapStart                      = styles.SnapStart
 	SnapX                          = styles.SnapX
 	SnapY                          = styles.SnapY
+	SpaceXBy                       = styles.SpaceXBy
+	SpaceXPx                       = styles.SpaceXPx
+	SpaceXReverse                  = styles.SpaceXReverse
+	SpaceYBy                       = styles.SpaceYBy
+	SpaceYPx                       = styles.SpaceYPx
+	SpaceYReverse                  = styles.SpaceYReverse
 	SrOnly                         = styles.SrOnly
 	StackedFractions               = styles.StackedFractions
 	Sticky                         = styles.Sticky
@@ -1381,6 +1614,8 @@ var (
 	StrokeCrimson                  = styles.StrokeCrimson
 	StrokeCurrent                  = styles.StrokeCurrent
 	StrokeCyan                     = styles.StrokeCyan
+	StrokeEmerald                  = styles.StrokeEmerald
+	StrokeFuchsia                  = styles.StrokeFuchsia
 	StrokeGold                     = styles.StrokeGold
 	StrokeGrass                    = styles.StrokeGrass
 	StrokeGray                     = styles.StrokeGray
@@ -1392,17 +1627,23 @@ var (
 	StrokeLime                     = styles.StrokeLime
 	StrokeMauve                    = styles.StrokeMauve
 	StrokeMint                     = styles.StrokeMint
+	StrokeMist                     = styles.StrokeMist
+	StrokeNeutral                  = styles.StrokeNeutral
+	StrokeNone                     = styles.StrokeNone
 	StrokeOlive                    = styles.StrokeOlive
 	StrokeOrange                   = styles.StrokeOrange
 	StrokePink                     = styles.StrokePink
 	StrokePlum                     = styles.StrokePlum
 	StrokePurple                   = styles.StrokePurple
 	StrokeRed                      = styles.StrokeRed
+	StrokeRose                     = styles.StrokeRose
 	StrokeRuby                     = styles.StrokeRuby
 	StrokeSage                     = styles.StrokeSage
 	StrokeSand                     = styles.StrokeSand
 	StrokeSky                      = styles.StrokeSky
 	StrokeSlate                    = styles.StrokeSlate
+	StrokeStone                    = styles.StrokeStone
+	StrokeTaupe                    = styles.StrokeTaupe
 	StrokeTeal                     = styles.StrokeTeal
 	StrokeTomato                   = styles.StrokeTomato
 	StrokeTransparent              = styles.StrokeTransparent
@@ -1410,7 +1651,10 @@ var (
 	StrokeWhite                    = styles.StrokeWhite
 	StrokeWhiteAlpha               = styles.StrokeWhiteAlpha
 	StrokeYellow                   = styles.StrokeYellow
+	StrokeZinc                     = styles.StrokeZinc
 	SubPixelAntialiazed            = styles.SubPixelAntialiazed
+	TabSize                        = styles.TabSize
+	TabSizeBy                      = styles.TabSizeBy
 	TableAuto                      = styles.TableAuto
 	TableColumn                    = styles.TableColumn
 	TableColumnGroup               = styles.TableColumnGroup
@@ -1442,7 +1686,9 @@ var (
 	TextCurrent                    = styles.TextCurrent
 	TextCyan                       = styles.TextCyan
 	TextEllipsis                   = styles.TextEllipsis
+	TextEmerald                    = styles.TextEmerald
 	TextEnd                        = styles.TextEnd
+	TextFuchsia                    = styles.TextFuchsia
 	TextGold                       = styles.TextGold
 	TextGrass                      = styles.TextGrass
 	TextGray                       = styles.TextGray
@@ -1458,6 +1704,8 @@ var (
 	TextLime                       = styles.TextLime
 	TextMauve                      = styles.TextMauve
 	TextMint                       = styles.TextMint
+	TextMist                       = styles.TextMist
+	TextNeutral                    = styles.TextNeutral
 	TextNoWrap                     = styles.TextNoWrap
 	TextOlive                      = styles.TextOlive
 	TextOrange                     = styles.TextOrange
@@ -1467,6 +1715,7 @@ var (
 	TextPurple                     = styles.TextPurple
 	TextRed                        = styles.TextRed
 	TextRight                      = styles.TextRight
+	TextRose                       = styles.TextRose
 	TextRuby                       = styles.TextRuby
 	TextSage                       = styles.TextSage
 	TextSand                       = styles.TextSand
@@ -1485,6 +1734,8 @@ var (
 	TextSlate                      = styles.TextSlate
 	TextSm                         = styles.TextSm
 	TextStart                      = styles.TextStart
+	TextStone                      = styles.TextStone
+	TextTaupe                      = styles.TextTaupe
 	TextTeal                       = styles.TextTeal
 	TextTomato                     = styles.TextTomato
 	TextTransparent                = styles.TextTransparent
@@ -1495,6 +1746,7 @@ var (
 	TextXl                         = styles.TextXl
 	TextXs                         = styles.TextXs
 	TextYellow                     = styles.TextYellow
+	TextZinc                       = styles.TextZinc
 	To                             = styles.To
 	TouchAuto                      = styles.TouchAuto
 	TouchManipulation              = styles.TouchManipulation
@@ -1516,7 +1768,7 @@ var (
 	Transform                      = styles.Transform
 	Transform3d                    = styles.Transform3d
 	TransformCpu                   = styles.TransformCpu
-	TransformFkat                  = styles.TransformFkat
+	TransformFlat                  = styles.TransformFlat
 	TransformGpu                   = styles.TransformGpu
 	TransformNone                  = styles.TransformNone
 	Transition                     = styles.Transition
@@ -1587,8 +1839,13 @@ var (
 	Z                              = styles.Z
 	ZAuto                          = styles.ZAuto
 	ZBy                            = styles.ZBy
+	Zoom                           = styles.Zoom
+	ZoomBy                         = styles.ZoomBy
+	Auto                           = value.Auto
+	Between                        = value.Between
 	Literal                        = value.Literal
 	Percent                        = value.Percent
+	RepeatTracks                   = value.RepeatTracks
 	Url                            = value.Url
 )
 
@@ -1610,6 +1867,18 @@ func Paragraph[Said site.Words](p0 Said) *site.HtmlElement {
 
 func Subheading[Said site.Words](p0 Said) *site.HtmlElement {
 	return site.Subheading[Said](p0)
+}
+
+func AutoCols[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.AutoCols[Step](p0)
+}
+
+func AutoRows[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.AutoRows[Step](p0)
+}
+
+func BlockSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.BlockSize[Step](p0)
 }
 
 func Bottom[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1644,8 +1913,20 @@ func Indent[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Indent[Step](p0)
 }
 
+func InlineSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.InlineSize[Step](p0)
+}
+
 func Inset[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Inset[Step](p0)
+}
+
+func InsetBlockEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.InsetBlockEnd[Step](p0)
+}
+
+func InsetBlockStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.InsetBlockStart[Step](p0)
 }
 
 func InsetX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1668,8 +1949,24 @@ func M[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.M[Step](p0)
 }
 
+func MarginBlockEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MarginBlockEnd[Step](p0)
+}
+
+func MarginBlockStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MarginBlockStart[Step](p0)
+}
+
+func MaxBlockSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MaxBlockSize[Step](p0)
+}
+
 func MaxH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.MaxH[Step](p0)
+}
+
+func MaxInlineSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MaxInlineSize[Step](p0)
 }
 
 func MaxW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1684,8 +1981,16 @@ func Me[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Me[Step](p0)
 }
 
+func MinBlockSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MinBlockSize[Step](p0)
+}
+
 func MinH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.MinH[Step](p0)
+}
+
+func MinInlineSize[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.MinInlineSize[Step](p0)
 }
 
 func MinW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1718,6 +2023,22 @@ func My[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func NegIndent[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.NegIndent[Step](p0)
+}
+
+func NegSpaceX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegSpaceX[Step](p0)
+}
+
+func NegSpaceY[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.NegSpaceY[Step](p0)
+}
+
+func PaddingBlockEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.PaddingBlockEnd[Step](p0)
+}
+
+func PaddingBlockStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.PaddingBlockStart[Step](p0)
 }
 
 func Pb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1756,8 +2077,32 @@ func Right[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Right[Step](p0)
 }
 
+func ScrollMarginBlockEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.ScrollMarginBlockEnd[Step](p0)
+}
+
+func ScrollMarginBlockStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.ScrollMarginBlockStart[Step](p0)
+}
+
+func ScrollPaddingBlockEnd[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.ScrollPaddingBlockEnd[Step](p0)
+}
+
+func ScrollPaddingBlockStart[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.ScrollPaddingBlockStart[Step](p0)
+}
+
 func Size[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Size[Step](p0)
+}
+
+func SpaceX[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.SpaceX[Step](p0)
+}
+
+func SpaceY[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.SpaceY[Step](p0)
 }
 
 func Start[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
@@ -1770,6 +2115,10 @@ func Top[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func W[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.W[Step](p0)
+}
+
+func FreeSpace[T value.Numeric](p0 T) *value.Unit[T] {
+	return value.FreeSpace[T](p0)
 }
 
 func Number[T value.Numeric](p0 T) *value.NumberValue[T] {

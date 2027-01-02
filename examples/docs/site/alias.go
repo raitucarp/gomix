@@ -343,6 +343,7 @@ var (
 	LuArrowLeftRight                  = lu.LuArrowLeftRight
 	LuArrowRight                      = lu.LuArrowRight
 	LuArrowRightLeft                  = lu.LuArrowRightLeft
+	LuArrowRightToLine                = lu.LuArrowRightToLine
 	LuArrowUp                         = lu.LuArrowUp
 	LuArrowUpDown                     = lu.LuArrowUpDown
 	LuArrowUpToLine                   = lu.LuArrowUpToLine
@@ -357,6 +358,7 @@ var (
 	LuBell                            = lu.LuBell
 	LuBellDot                         = lu.LuBellDot
 	LuBellRing                        = lu.LuBellRing
+	LuBetweenHorizontalStart          = lu.LuBetweenHorizontalStart
 	LuBinary                          = lu.LuBinary
 	LuBlend                           = lu.LuBlend
 	LuBlocks                          = lu.LuBlocks
@@ -480,6 +482,7 @@ var (
 	LuLayoutPanelTop                  = lu.LuLayoutPanelTop
 	LuLayoutTemplate                  = lu.LuLayoutTemplate
 	LuLibrary                         = lu.LuLibrary
+	LuLigature                        = lu.LuLigature
 	LuLineSquiggle                    = lu.LuLineSquiggle
 	LuLink                            = lu.LuLink
 	LuLink2                           = lu.LuLink2
@@ -653,13 +656,17 @@ var (
 	LuWrench                          = lu.LuWrench
 	LuX                               = lu.LuX
 	LuZap                             = lu.LuZap
+	LuZoomIn                          = lu.LuZoomIn
 	SchemaBreadcrumbs                 = schema.Breadcrumbs
 	SchemaStep                        = schema.Step
 	Absolute                          = styles.Absolute
+	AlignMiddle                       = styles.AlignMiddle
 	AlignTop                          = styles.AlignTop
+	AllDescendants                    = styles.AllDescendants
 	ApplyStyle                        = styles.ApplyStyle
 	Aria                              = styles.Aria
 	AspectVideo                       = styles.AspectVideo
+	Before                            = styles.Before
 	Bg                                = styles.Bg
 	BgColor                           = styles.BgColor
 	BgFixed                           = styles.BgFixed
@@ -704,7 +711,9 @@ var (
 	Hover                             = styles.Hover
 	In                                = styles.In
 	Inline                            = styles.Inline
+	InlineBlock                       = styles.InlineBlock
 	InlineFlex                        = styles.InlineFlex
+	Is                                = styles.Is
 	ItemsBaseline                     = styles.ItemsBaseline
 	ItemsCenter                       = styles.ItemsCenter
 	ItemsEnd                          = styles.ItemsEnd
@@ -835,6 +844,10 @@ func MaxW[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 
 func Mb[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
 	return styles.Mb[Step](p0)
+}
+
+func Me[Step styles.SpacingStep](p0 Step) styles.ApplyProp {
+	return styles.Me[Step](p0)
 }
 
 func MinH[Step styles.SpacingStep](p0 Step) styles.ApplyProp {

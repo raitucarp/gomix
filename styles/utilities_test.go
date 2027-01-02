@@ -3057,6 +3057,7 @@ var utilities = map[string]ApplyProp{
 	"FontWeightBy(value.Px(3))":              FontWeightBy(value.Px(3)),
 	"ForcedColorAdjustAuto()":                ForcedColorAdjustAuto(),
 	"ForcedColorAdjustNone()":                ForcedColorAdjustNone(),
+	"ForcedColorAdjustPreserveParentColor()": ForcedColorAdjustPreserveParentColor(),
 	"From(value.Number(2))":                  From(value.Number(2)),
 	"From(value.Px(3))":                      From(value.Px(3)),
 	"FromAmber(500)":                         FromAmber(500),
