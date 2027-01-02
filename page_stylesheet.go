@@ -29,23 +29,27 @@ func (page *Page) sharedStylesheets(root components.IsComponent) []string {
 }
 
 // ownStylesheets returns the addresses of the page's own CSS, the classes
-// of its elements' utility styles, which it links after the shared
-// stylesheets. It is cut in two files: one for the frame around the page's
-// main content, which every page with the same frame shares, and one for
-// the main content, which the page shares with its copies in other
-// languages. A page with no main element has one file. It turns those
-// styles into classes.
+// of its elements' utility styles and the drawings it draws from the
+// stylesheet, which it links after the shared stylesheets. It is cut in two
+// files: one for the frame around the page's main content, which every
+// page with the same frame shares, and one for the main content, which the
+// page shares with its copies in other languages. A page with no main
+// element has one file. It turns those styles into classes, and those
+// drawings into classes too.
 func (page *Page) ownStylesheets(root components.IsComponent) []string {
 	node := root.Element().GetNode()
 	var stylesheets []string
 	if content := mainContent(node); content != nil {
 		parent, next := content.Parent, content.NextSibling
 		parent.RemoveChild(content)
-		stylesheets = append(stylesheets, components.ExtractCSS(root))
+		drawings := drawFromStylesheet(node)
+		stylesheets = append(stylesheets, joinNonBlank([]string{components.ExtractCSS(root), drawings}))
 		parent.InsertBefore(content, next)
-		stylesheets = append(stylesheets, components.ExtractCSS(element.CreateElementByNode(content)))
+		drawings = drawFromStylesheet(content)
+		stylesheets = append(stylesheets, joinNonBlank([]string{components.ExtractCSS(element.CreateElementByNode(content)), drawings}))
 	} else {
-		stylesheets = append(stylesheets, components.ExtractCSS(root))
+		drawings := drawFromStylesheet(node)
+		stylesheets = append(stylesheets, joinNonBlank([]string{components.ExtractCSS(root), drawings}))
 	}
 
 	var addresses []string

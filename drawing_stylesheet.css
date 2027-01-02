@@ -1,0 +1,54 @@
+{{- /*
+The rules that draw a page's drawings from its stylesheet, a text/template.
+Each drawing is a mask over a box painted in the colour of the text. A
+drawing in place is its own box; a drawing before its parent is the parent's
+::before. Every rule sits in the paint layer, under every other style, so a
+component or a utility can size the box. In forced colours mode the box
+takes a system colour, since the colour of the text no longer reaches a
+background there: the colour of links inside a link, of buttons inside a
+button, and of text elsewhere.
+*/ -}}
+@layer {{.Layer}} {
+{{- with .InPlace}}
+:is({{.}}) {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: var(--gomix-drawing) center / contain no-repeat;
+  mask: var(--gomix-drawing) center / contain no-repeat;
+}
+{{- end}}
+{{- with .BeforeParent}}
+:is({{.}})::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: var(--gomix-drawing) center / contain no-repeat;
+  mask: var(--gomix-drawing) center / contain no-repeat;
+}
+{{- end}}
+{{- range .Drawings}}
+{{.Selector}} {
+  --gomix-drawing: url("{{.Address}}");
+}
+{{- end}}
+@media (forced-colors: active) {
+  {{.Boxes ""}} {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+  {{.Boxes "a"}} {
+    background-color: LinkText;
+  }
+  {{.Boxes "button"}} {
+    background-color: ButtonText;
+  }
+}
+}

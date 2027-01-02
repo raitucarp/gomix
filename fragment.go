@@ -48,7 +48,7 @@ type fragmentComponent func(fragment *Fragment) components.IsComponent
 
 // Render writes the fragment's markup, led by a style element with the
 // styles it needs: those of the components it renders, in the page's cascade
-// layers, and its utility styles. The page it is swapped into has the layer
+// layers, the drawings it draws from the stylesheet, and its utility styles. The page it is swapped into has the layer
 // order and the theme's variables already.
 func (fragment *Fragment) Render() {
 	io.WriteString(fragment.response, fragment.markup())
@@ -59,6 +59,7 @@ func (fragment *Fragment) markup() string {
 	translate(root.Element().GetNode(), fragment.Language(), fragment.languages, fragment.addressLanguages)
 	stylesheet := joinNonBlank([]string{
 		components.PageStyles(fragment.theme, root.Element().GetNode()),
+		drawFromStylesheet(root.Element().GetNode()),
 		components.ExtractCSS(root),
 	})
 	if stylesheet == "" {
