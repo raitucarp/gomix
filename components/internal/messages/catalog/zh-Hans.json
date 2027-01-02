@@ -101,6 +101,50 @@
   "GoToSlide": "转到第 {slide:number} 张幻灯片",
   "SlideOf": "第 {slide:number} 张，共 {total:number} 张",
   "StepOf": "第 {step:number} 步，共 {total:number} 步",
+  "SortBy": "按 {column} 排序",
+  "FilterBy": "按 {column} 筛选",
+  "ApplyFilters": "应用筛选",
+  "ShowingRange": "显示第 {from:number} 至 {to:number} 项，共 {total:number} 项",
+  "LoadMore": "加载更多",
+  "LoadingMore": "正在加载更多",
+  "NothingMoreToLoad": "没有更多内容了",
+  "RowsLoaded": {
+    "other": "已加载 {count:number} 行"
+  },
+  "MoveCard": "移动 {card}",
+  "MoveTo": "移至 {column}",
+  "CardPickedUp": "已拿起 {card}。使用方向键移动，按 Enter 或空格键放下，按 Esc 取消。",
+  "CardMoved": "{card} 已移至 {column}，第 {position:number} 个位置，共 {total:number} 个",
+  "MoveCancelled": "已取消移动 {card}",
+  "UnreadNotifications": {
+    "other": "{count:number} 条未读通知"
+  },
+  "MarkAllAsRead": "全部标记为已读",
+  "NoNotifications": "没有通知",
+  "NewNotification": "新通知：{title}",
+  "Today": "今天",
+  "Week": "周",
+  "PreviousDay": "前一天",
+  "NextDay": "后一天",
+  "PreviousWeek": "上一周",
+  "NextWeek": "下一周",
+  "CalendarView": "日历视图",
+  "AllDay": "全天",
+  "MoreEvents": {
+    "other": "还有 {count:number} 个日程"
+  },
+  "Review": "确认",
+  "Submit": "提交",
+  "EditStep": "编辑 {step}",
+  "FieldRequired": "{label} 为必填项",
+  "AtLeastCharacters": {
+    "other": "{label} 至少需要 {count:number} 个字符"
+  },
+  "AtMostCharacters": {
+    "other": "{label} 最多 {count:number} 个字符"
+  },
+  "AtLeastValue": "{label} 不能小于 {minimum}",
+  "AtMostValue": "{label} 不能大于 {maximum}",
   "Conversation": "对话",
   "Message": "消息",
   "SendMessage": "发送消息",

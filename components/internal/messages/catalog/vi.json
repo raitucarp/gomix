@@ -101,6 +101,50 @@
   "GoToSlide": "Đến trang chiếu {slide:number}",
   "SlideOf": "{slide:number} / {total:number}",
   "StepOf": "Bước {step:number} / {total:number}",
+  "SortBy": "Sắp xếp theo {column}",
+  "FilterBy": "Lọc theo {column}",
+  "ApplyFilters": "Áp dụng bộ lọc",
+  "ShowingRange": "Đang hiển thị {from:number}–{to:number} trên tổng số {total:number}",
+  "LoadMore": "Tải thêm",
+  "LoadingMore": "Đang tải thêm",
+  "NothingMoreToLoad": "Không còn gì để tải",
+  "RowsLoaded": {
+    "other": "Đã tải {count:number} hàng"
+  },
+  "MoveCard": "Di chuyển {card}",
+  "MoveTo": "Di chuyển đến {column}",
+  "CardPickedUp": "Đã nhấc {card}. Dùng phím mũi tên để di chuyển, Enter hoặc phím cách để thả, Escape để hủy.",
+  "CardMoved": "Đã chuyển {card} đến {column}, vị trí {position:number} / {total:number}",
+  "MoveCancelled": "Đã hủy di chuyển {card}",
+  "UnreadNotifications": {
+    "other": "{count:number} thông báo chưa đọc"
+  },
+  "MarkAllAsRead": "Đánh dấu tất cả là đã đọc",
+  "NoNotifications": "Không có thông báo",
+  "NewNotification": "Thông báo mới: {title}",
+  "Today": "Hôm nay",
+  "Week": "Tuần",
+  "PreviousDay": "Ngày trước",
+  "NextDay": "Ngày sau",
+  "PreviousWeek": "Tuần trước",
+  "NextWeek": "Tuần sau",
+  "CalendarView": "Chế độ xem lịch",
+  "AllDay": "Cả ngày",
+  "MoreEvents": {
+    "other": "Thêm {count:number} sự kiện"
+  },
+  "Review": "Xem lại",
+  "Submit": "Gửi",
+  "EditStep": "Chỉnh sửa {step}",
+  "FieldRequired": "{label} là bắt buộc",
+  "AtLeastCharacters": {
+    "other": "{label} phải có ít nhất {count:number} ký tự"
+  },
+  "AtMostCharacters": {
+    "other": "{label} chỉ được có tối đa {count:number} ký tự"
+  },
+  "AtLeastValue": "{label} phải ít nhất là {minimum}",
+  "AtMostValue": "{label} chỉ được tối đa là {maximum}",
   "Conversation": "Cuộc trò chuyện",
   "Message": "Tin nhắn",
   "SendMessage": "Gửi tin nhắn",

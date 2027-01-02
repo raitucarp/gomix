@@ -104,6 +104,55 @@
   "GoToSlide": "Naar dia {slide:number}",
   "SlideOf": "{slide:number} van {total:number}",
   "StepOf": "Stap {step:number} van {total:number}",
+  "SortBy": "Sorteren op {column}",
+  "FilterBy": "Filteren op {column}",
+  "ApplyFilters": "Filters toepassen",
+  "ShowingRange": "{from:number} tot {to:number} van {total:number} weergegeven",
+  "LoadMore": "Meer laden",
+  "LoadingMore": "Meer wordt geladen",
+  "NothingMoreToLoad": "Niets meer te laden",
+  "RowsLoaded": {
+    "one": "{count:number} rij geladen",
+    "other": "{count:number} rijen geladen"
+  },
+  "MoveCard": "{card} verplaatsen",
+  "MoveTo": "Verplaatsen naar {column}",
+  "CardPickedUp": "{card} opgepakt. Gebruik de pijltoetsen om te verplaatsen, Enter of spatie om neer te zetten en Escape om te annuleren.",
+  "CardMoved": "{card} verplaatst naar {column}, positie {position:number} van {total:number}",
+  "MoveCancelled": "Verplaatsen van {card} geannuleerd",
+  "UnreadNotifications": {
+    "one": "{count:number} ongelezen melding",
+    "other": "{count:number} ongelezen meldingen"
+  },
+  "MarkAllAsRead": "Alles als gelezen markeren",
+  "NoNotifications": "Geen meldingen",
+  "NewNotification": "Nieuwe melding: {title}",
+  "Today": "Vandaag",
+  "Week": "Week",
+  "PreviousDay": "Vorige dag",
+  "NextDay": "Volgende dag",
+  "PreviousWeek": "Vorige week",
+  "NextWeek": "Volgende week",
+  "CalendarView": "Kalenderweergave",
+  "AllDay": "Hele dag",
+  "MoreEvents": {
+    "one": "Nog {count:number} afspraak",
+    "other": "Nog {count:number} afspraken"
+  },
+  "Review": "Controleren",
+  "Submit": "Verzenden",
+  "EditStep": "{step} bewerken",
+  "FieldRequired": "{label} is verplicht",
+  "AtLeastCharacters": {
+    "one": "{label} moet minstens {count:number} teken bevatten",
+    "other": "{label} moet minstens {count:number} tekens bevatten"
+  },
+  "AtMostCharacters": {
+    "one": "{label} mag maximaal {count:number} teken bevatten",
+    "other": "{label} mag maximaal {count:number} tekens bevatten"
+  },
+  "AtLeastValue": "{label} moet minstens {minimum} zijn",
+  "AtMostValue": "{label} mag maximaal {maximum} zijn",
   "Conversation": "Gesprek",
   "Message": "Bericht",
   "SendMessage": "Bericht versturen",

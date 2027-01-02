@@ -104,6 +104,55 @@
   "GoToSlide": "سلائیڈ {slide:number} پر جائیں",
   "SlideOf": "{slide:number} از {total:number}",
   "StepOf": "مرحلہ {step:number} از {total:number}",
+  "SortBy": "{column} کے لحاظ سے ترتیب دیں",
+  "FilterBy": "{column} کے لحاظ سے فلٹر کریں",
+  "ApplyFilters": "فلٹرز لاگو کریں",
+  "ShowingRange": "{total:number} میں سے {from:number} تا {to:number} دکھائے جا رہے ہیں",
+  "LoadMore": "مزید لوڈ کریں",
+  "LoadingMore": "مزید لوڈ ہو رہا ہے",
+  "NothingMoreToLoad": "لوڈ کرنے کے لیے مزید کچھ نہیں",
+  "RowsLoaded": {
+    "one": "{count:number} قطار لوڈ ہوئی",
+    "other": "{count:number} قطاریں لوڈ ہوئیں"
+  },
+  "MoveCard": "{card} منتقل کریں",
+  "MoveTo": "{column} میں منتقل کریں",
+  "CardPickedUp": "{card} اٹھا لیا گیا۔ منتقل کرنے کے لیے تیر والی کلیدیں، چھوڑنے کے لیے Enter یا Space، اور منسوخ کرنے کے لیے Escape استعمال کریں۔",
+  "CardMoved": "{card} کو {column} میں منتقل کر دیا گیا، مقام {position:number} از {total:number}",
+  "MoveCancelled": "{card} کی منتقلی منسوخ کر دی گئی",
+  "UnreadNotifications": {
+    "one": "{count:number} غیر پڑھی اطلاع",
+    "other": "{count:number} غیر پڑھی اطلاعات"
+  },
+  "MarkAllAsRead": "سب کو پڑھا ہوا نشان زد کریں",
+  "NoNotifications": "کوئی اطلاع نہیں",
+  "NewNotification": "نئی اطلاع: {title}",
+  "Today": "آج",
+  "Week": "ہفتہ",
+  "PreviousDay": "پچھلا دن",
+  "NextDay": "اگلا دن",
+  "PreviousWeek": "پچھلا ہفتہ",
+  "NextWeek": "اگلا ہفتہ",
+  "CalendarView": "کیلنڈر منظر",
+  "AllDay": "سارا دن",
+  "MoreEvents": {
+    "one": "{count:number} مزید ایونٹ",
+    "other": "{count:number} مزید ایونٹس"
+  },
+  "Review": "جائزہ لیں",
+  "Submit": "جمع کرائیں",
+  "EditStep": "{step} میں ترمیم کریں",
+  "FieldRequired": "{label} لازمی ہے",
+  "AtLeastCharacters": {
+    "one": "{label} کم از کم {count:number} حرف کا ہونا چاہیے",
+    "other": "{label} کم از کم {count:number} حروف کا ہونا چاہیے"
+  },
+  "AtMostCharacters": {
+    "one": "{label} زیادہ سے زیادہ {count:number} حرف کا ہونا چاہیے",
+    "other": "{label} زیادہ سے زیادہ {count:number} حروف کا ہونا چاہیے"
+  },
+  "AtLeastValue": "{label} کم از کم {minimum} ہونا چاہیے",
+  "AtMostValue": "{label} زیادہ سے زیادہ {maximum} ہونا چاہیے",
   "Conversation": "گفتگو",
   "Message": "پیغام",
   "SendMessage": "پیغام بھیجیں",

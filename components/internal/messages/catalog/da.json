@@ -104,6 +104,55 @@
   "GoToSlide": "Gå til dias {slide:number}",
   "SlideOf": "{slide:number} af {total:number}",
   "StepOf": "Trin {step:number} af {total:number}",
+  "SortBy": "Sortér efter {column}",
+  "FilterBy": "Filtrér efter {column}",
+  "ApplyFilters": "Anvend filtre",
+  "ShowingRange": "Viser {from:number} til {to:number} af {total:number}",
+  "LoadMore": "Indlæs flere",
+  "LoadingMore": "Indlæser flere",
+  "NothingMoreToLoad": "Der er ikke mere at indlæse",
+  "RowsLoaded": {
+    "one": "{count:number} række indlæst",
+    "other": "{count:number} rækker indlæst"
+  },
+  "MoveCard": "Flyt {card}",
+  "MoveTo": "Flyt til {column}",
+  "CardPickedUp": "{card} er samlet op. Brug piletasterne til at flytte det, Enter eller mellemrum til at slippe det og Escape til at annullere.",
+  "CardMoved": "{card} flyttet til {column}, position {position:number} af {total:number}",
+  "MoveCancelled": "Flytning af {card} annulleret",
+  "UnreadNotifications": {
+    "one": "{count:number} ulæst notifikation",
+    "other": "{count:number} ulæste notifikationer"
+  },
+  "MarkAllAsRead": "Markér alle som læst",
+  "NoNotifications": "Ingen notifikationer",
+  "NewNotification": "Ny notifikation: {title}",
+  "Today": "I dag",
+  "Week": "Uge",
+  "PreviousDay": "Forrige dag",
+  "NextDay": "Næste dag",
+  "PreviousWeek": "Forrige uge",
+  "NextWeek": "Næste uge",
+  "CalendarView": "Kalendervisning",
+  "AllDay": "Hele dagen",
+  "MoreEvents": {
+    "one": "{count:number} begivenhed mere",
+    "other": "{count:number} begivenheder mere"
+  },
+  "Review": "Gennemse",
+  "Submit": "Send",
+  "EditStep": "Rediger {step}",
+  "FieldRequired": "{label} er påkrævet",
+  "AtLeastCharacters": {
+    "one": "{label} skal være på mindst {count:number} tegn",
+    "other": "{label} skal være på mindst {count:number} tegn"
+  },
+  "AtMostCharacters": {
+    "one": "{label} må højst være på {count:number} tegn",
+    "other": "{label} må højst være på {count:number} tegn"
+  },
+  "AtLeastValue": "{label} skal være mindst {minimum}",
+  "AtMostValue": "{label} må højst være {maximum}",
   "Conversation": "Samtale",
   "Message": "Besked",
   "SendMessage": "Send besked",

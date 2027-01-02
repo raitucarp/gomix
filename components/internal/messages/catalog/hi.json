@@ -104,6 +104,55 @@
   "GoToSlide": "स्लाइड {slide:number} पर जाएँ",
   "SlideOf": "{slide:number} / {total:number}",
   "StepOf": "चरण {step:number} / {total:number}",
+  "SortBy": "{column} के अनुसार क्रमबद्ध करें",
+  "FilterBy": "{column} के अनुसार फ़िल्टर करें",
+  "ApplyFilters": "फ़िल्टर लागू करें",
+  "ShowingRange": "{total:number} में से {from:number} से {to:number} तक दिखाए जा रहे हैं",
+  "LoadMore": "और लोड करें",
+  "LoadingMore": "और लोड हो रहा है",
+  "NothingMoreToLoad": "लोड करने के लिए और कुछ नहीं है",
+  "RowsLoaded": {
+    "one": "{count:number} पंक्ति लोड हुई",
+    "other": "{count:number} पंक्तियाँ लोड हुईं"
+  },
+  "MoveCard": "{card} को ले जाएँ",
+  "MoveTo": "{column} में ले जाएँ",
+  "CardPickedUp": "{card} उठाया गया। इसे ले जाने के लिए तीर कुंजियों, छोड़ने के लिए Enter या Space और रद्द करने के लिए Escape का उपयोग करें।",
+  "CardMoved": "{card} को {column} में ले जाया गया, स्थान {position:number} / {total:number}",
+  "MoveCancelled": "{card} को ले जाना रद्द किया गया",
+  "UnreadNotifications": {
+    "one": "{count:number} अपठित सूचना",
+    "other": "{count:number} अपठित सूचनाएँ"
+  },
+  "MarkAllAsRead": "सभी को पढ़ा हुआ चिह्नित करें",
+  "NoNotifications": "कोई सूचना नहीं",
+  "NewNotification": "नई सूचना: {title}",
+  "Today": "आज",
+  "Week": "सप्ताह",
+  "PreviousDay": "पिछला दिन",
+  "NextDay": "अगला दिन",
+  "PreviousWeek": "पिछला सप्ताह",
+  "NextWeek": "अगला सप्ताह",
+  "CalendarView": "कैलेंडर व्यू",
+  "AllDay": "पूरे दिन",
+  "MoreEvents": {
+    "one": "{count:number} और इवेंट",
+    "other": "{count:number} और इवेंट"
+  },
+  "Review": "समीक्षा करें",
+  "Submit": "सबमिट करें",
+  "EditStep": "{step} संपादित करें",
+  "FieldRequired": "{label} आवश्यक है",
+  "AtLeastCharacters": {
+    "one": "{label} कम से कम {count:number} वर्ण का होना चाहिए",
+    "other": "{label} कम से कम {count:number} वर्णों का होना चाहिए"
+  },
+  "AtMostCharacters": {
+    "one": "{label} अधिकतम {count:number} वर्ण का होना चाहिए",
+    "other": "{label} अधिकतम {count:number} वर्णों का होना चाहिए"
+  },
+  "AtLeastValue": "{label} कम से कम {minimum} होना चाहिए",
+  "AtMostValue": "{label} अधिकतम {maximum} होना चाहिए",
   "Conversation": "बातचीत",
   "Message": "संदेश",
   "SendMessage": "संदेश भेजें",

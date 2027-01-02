@@ -104,6 +104,55 @@
   "GoToSlide": "Gå til lysbilde {slide:number}",
   "SlideOf": "{slide:number} av {total:number}",
   "StepOf": "Trinn {step:number} av {total:number}",
+  "SortBy": "Sorter etter {column}",
+  "FilterBy": "Filtrer etter {column}",
+  "ApplyFilters": "Bruk filtre",
+  "ShowingRange": "Viser {from:number} til {to:number} av {total:number}",
+  "LoadMore": "Last inn flere",
+  "LoadingMore": "Laster inn flere",
+  "NothingMoreToLoad": "Ikke mer å laste inn",
+  "RowsLoaded": {
+    "one": "{count:number} rad lastet inn",
+    "other": "{count:number} rader lastet inn"
+  },
+  "MoveCard": "Flytt {card}",
+  "MoveTo": "Flytt til {column}",
+  "CardPickedUp": "{card} er plukket opp. Bruk piltastene for å flytte, Enter eller mellomrom for å slippe og Escape for å avbryte.",
+  "CardMoved": "{card} flyttet til {column}, plassering {position:number} av {total:number}",
+  "MoveCancelled": "Flytting av {card} avbrutt",
+  "UnreadNotifications": {
+    "one": "{count:number} ulest varsel",
+    "other": "{count:number} uleste varsler"
+  },
+  "MarkAllAsRead": "Merk alle som lest",
+  "NoNotifications": "Ingen varsler",
+  "NewNotification": "Nytt varsel: {title}",
+  "Today": "I dag",
+  "Week": "Uke",
+  "PreviousDay": "Forrige dag",
+  "NextDay": "Neste dag",
+  "PreviousWeek": "Forrige uke",
+  "NextWeek": "Neste uke",
+  "CalendarView": "Kalendervisning",
+  "AllDay": "Hele dagen",
+  "MoreEvents": {
+    "one": "{count:number} hendelse til",
+    "other": "{count:number} hendelser til"
+  },
+  "Review": "Se over",
+  "Submit": "Send inn",
+  "EditStep": "Rediger {step}",
+  "FieldRequired": "{label} er påkrevd",
+  "AtLeastCharacters": {
+    "one": "{label} må være minst {count:number} tegn",
+    "other": "{label} må være minst {count:number} tegn"
+  },
+  "AtMostCharacters": {
+    "one": "{label} kan være maks {count:number} tegn",
+    "other": "{label} kan være maks {count:number} tegn"
+  },
+  "AtLeastValue": "{label} må være minst {minimum}",
+  "AtMostValue": "{label} kan være maks {maximum}",
   "Conversation": "Samtale",
   "Message": "Melding",
   "SendMessage": "Send melding",

@@ -104,6 +104,55 @@
   "GoToSlide": "স্লাইড {slide:number}-এ যান",
   "SlideOf": "{slide:number}, মোট {total:number}",
   "StepOf": "ধাপ {step:number}, মোট {total:number}",
+  "SortBy": "{column} অনুযায়ী সাজান",
+  "FilterBy": "{column} অনুযায়ী ফিল্টার করুন",
+  "ApplyFilters": "ফিল্টার প্রয়োগ করুন",
+  "ShowingRange": "মোট {total:number}টির মধ্যে {from:number} থেকে {to:number} দেখানো হচ্ছে",
+  "LoadMore": "আরও লোড করুন",
+  "LoadingMore": "আরও লোড হচ্ছে",
+  "NothingMoreToLoad": "লোড করার মতো আর কিছু নেই",
+  "RowsLoaded": {
+    "one": "{count:number}টি সারি লোড হয়েছে",
+    "other": "{count:number}টি সারি লোড হয়েছে"
+  },
+  "MoveCard": "{card} সরান",
+  "MoveTo": "{column}-এ সরান",
+  "CardPickedUp": "{card} তোলা হয়েছে। সরাতে তীর কী, নামাতে Enter বা Space এবং বাতিল করতে Escape ব্যবহার করুন।",
+  "CardMoved": "{card} {column}-এ সরানো হয়েছে, অবস্থান {position:number}, মোট {total:number}",
+  "MoveCancelled": "{card} সরানো বাতিল হয়েছে",
+  "UnreadNotifications": {
+    "one": "{count:number}টি অপঠিত বিজ্ঞপ্তি",
+    "other": "{count:number}টি অপঠিত বিজ্ঞপ্তি"
+  },
+  "MarkAllAsRead": "সবগুলো পঠিত হিসেবে চিহ্নিত করুন",
+  "NoNotifications": "কোনো বিজ্ঞপ্তি নেই",
+  "NewNotification": "নতুন বিজ্ঞপ্তি: {title}",
+  "Today": "আজ",
+  "Week": "সপ্তাহ",
+  "PreviousDay": "আগের দিন",
+  "NextDay": "পরের দিন",
+  "PreviousWeek": "আগের সপ্তাহ",
+  "NextWeek": "পরের সপ্তাহ",
+  "CalendarView": "ক্যালেন্ডার ভিউ",
+  "AllDay": "সারাদিন",
+  "MoreEvents": {
+    "one": "আরও {count:number}টি ইভেন্ট",
+    "other": "আরও {count:number}টি ইভেন্ট"
+  },
+  "Review": "পর্যালোচনা",
+  "Submit": "জমা দিন",
+  "EditStep": "{step} সম্পাদনা করুন",
+  "FieldRequired": "{label} আবশ্যক",
+  "AtLeastCharacters": {
+    "one": "{label} কমপক্ষে {count:number} অক্ষরের হতে হবে",
+    "other": "{label} কমপক্ষে {count:number} অক্ষরের হতে হবে"
+  },
+  "AtMostCharacters": {
+    "one": "{label} সর্বাধিক {count:number} অক্ষরের হতে হবে",
+    "other": "{label} সর্বাধিক {count:number} অক্ষরের হতে হবে"
+  },
+  "AtLeastValue": "{label} কমপক্ষে {minimum} হতে হবে",
+  "AtMostValue": "{label} সর্বাধিক {maximum} হতে হবে",
   "Conversation": "কথোপকথন",
   "Message": "বার্তা",
   "SendMessage": "বার্তা পাঠান",

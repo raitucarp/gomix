@@ -104,6 +104,55 @@
   "GoToSlide": "Gå till bild {slide:number}",
   "SlideOf": "{slide:number} av {total:number}",
   "StepOf": "Steg {step:number} av {total:number}",
+  "SortBy": "Sortera efter {column}",
+  "FilterBy": "Filtrera efter {column}",
+  "ApplyFilters": "Använd filter",
+  "ShowingRange": "Visar {from:number} till {to:number} av {total:number}",
+  "LoadMore": "Läs in fler",
+  "LoadingMore": "Läser in fler",
+  "NothingMoreToLoad": "Inget mer att läsa in",
+  "RowsLoaded": {
+    "one": "{count:number} rad inläst",
+    "other": "{count:number} rader inlästa"
+  },
+  "MoveCard": "Flytta {card}",
+  "MoveTo": "Flytta till {column}",
+  "CardPickedUp": "{card} har plockats upp. Använd piltangenterna för att flytta, Enter eller blanksteg för att släppa och Escape för att avbryta.",
+  "CardMoved": "{card} flyttades till {column}, position {position:number} av {total:number}",
+  "MoveCancelled": "Flytten av {card} avbröts",
+  "UnreadNotifications": {
+    "one": "{count:number} oläst avisering",
+    "other": "{count:number} olästa aviseringar"
+  },
+  "MarkAllAsRead": "Markera alla som lästa",
+  "NoNotifications": "Inga aviseringar",
+  "NewNotification": "Ny avisering: {title}",
+  "Today": "Idag",
+  "Week": "Vecka",
+  "PreviousDay": "Föregående dag",
+  "NextDay": "Nästa dag",
+  "PreviousWeek": "Föregående vecka",
+  "NextWeek": "Nästa vecka",
+  "CalendarView": "Kalendervy",
+  "AllDay": "Heldag",
+  "MoreEvents": {
+    "one": "{count:number} händelse till",
+    "other": "{count:number} händelser till"
+  },
+  "Review": "Granska",
+  "Submit": "Skicka",
+  "EditStep": "Redigera {step}",
+  "FieldRequired": "{label} är obligatoriskt",
+  "AtLeastCharacters": {
+    "one": "{label} måste vara minst {count:number} tecken",
+    "other": "{label} måste vara minst {count:number} tecken"
+  },
+  "AtMostCharacters": {
+    "one": "{label} får vara högst {count:number} tecken",
+    "other": "{label} får vara högst {count:number} tecken"
+  },
+  "AtLeastValue": "{label} måste vara minst {minimum}",
+  "AtMostValue": "{label} får vara högst {maximum}",
   "Conversation": "Konversation",
   "Message": "Meddelande",
   "SendMessage": "Skicka meddelande",

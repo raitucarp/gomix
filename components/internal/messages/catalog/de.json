@@ -104,6 +104,55 @@
   "GoToSlide": "Zu Folie {slide:number}",
   "SlideOf": "{slide:number} von {total:number}",
   "StepOf": "Schritt {step:number} von {total:number}",
+  "SortBy": "Nach {column} sortieren",
+  "FilterBy": "Nach {column} filtern",
+  "ApplyFilters": "Filter anwenden",
+  "ShowingRange": "{from:number} bis {to:number} von {total:number} werden angezeigt",
+  "LoadMore": "Mehr laden",
+  "LoadingMore": "Weitere werden geladen",
+  "NothingMoreToLoad": "Keine weiteren Einträge",
+  "RowsLoaded": {
+    "one": "{count:number} Zeile geladen",
+    "other": "{count:number} Zeilen geladen"
+  },
+  "MoveCard": "{card} verschieben",
+  "MoveTo": "Nach {column} verschieben",
+  "CardPickedUp": "{card} aufgenommen. Mit den Pfeiltasten verschieben, mit der Eingabe- oder Leertaste ablegen, mit Escape abbrechen.",
+  "CardMoved": "{card} nach {column} verschoben, Position {position:number} von {total:number}",
+  "MoveCancelled": "Verschieben von {card} abgebrochen",
+  "UnreadNotifications": {
+    "one": "{count:number} ungelesene Benachrichtigung",
+    "other": "{count:number} ungelesene Benachrichtigungen"
+  },
+  "MarkAllAsRead": "Alle als gelesen markieren",
+  "NoNotifications": "Keine Benachrichtigungen",
+  "NewNotification": "Neue Benachrichtigung: {title}",
+  "Today": "Heute",
+  "Week": "Woche",
+  "PreviousDay": "Vorheriger Tag",
+  "NextDay": "Nächster Tag",
+  "PreviousWeek": "Vorherige Woche",
+  "NextWeek": "Nächste Woche",
+  "CalendarView": "Kalenderansicht",
+  "AllDay": "Ganztägig",
+  "MoreEvents": {
+    "one": "{count:number} weiterer Termin",
+    "other": "{count:number} weitere Termine"
+  },
+  "Review": "Überprüfen",
+  "Submit": "Absenden",
+  "EditStep": "{step} bearbeiten",
+  "FieldRequired": "{label} ist erforderlich",
+  "AtLeastCharacters": {
+    "one": "{label} muss mindestens {count:number} Zeichen lang sein",
+    "other": "{label} muss mindestens {count:number} Zeichen lang sein"
+  },
+  "AtMostCharacters": {
+    "one": "{label} darf höchstens {count:number} Zeichen lang sein",
+    "other": "{label} darf höchstens {count:number} Zeichen lang sein"
+  },
+  "AtLeastValue": "{label} muss mindestens {minimum} sein",
+  "AtMostValue": "{label} darf höchstens {maximum} sein",
   "Conversation": "Unterhaltung",
   "Message": "Nachricht",
   "SendMessage": "Nachricht senden",

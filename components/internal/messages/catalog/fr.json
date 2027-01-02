@@ -104,6 +104,55 @@
   "GoToSlide": "Aller à la diapositive {slide:number}",
   "SlideOf": "{slide:number} sur {total:number}",
   "StepOf": "Étape {step:number} sur {total:number}",
+  "SortBy": "Trier par {column}",
+  "FilterBy": "Filtrer par {column}",
+  "ApplyFilters": "Appliquer les filtres",
+  "ShowingRange": "Affichage de {from:number} à {to:number} sur {total:number}",
+  "LoadMore": "Charger plus",
+  "LoadingMore": "Chargement de la suite",
+  "NothingMoreToLoad": "Plus rien à charger",
+  "RowsLoaded": {
+    "one": "{count:number} ligne chargée",
+    "other": "{count:number} lignes chargées"
+  },
+  "MoveCard": "Déplacer {card}",
+  "MoveTo": "Déplacer vers {column}",
+  "CardPickedUp": "{card} saisi. Utilisez les flèches pour le déplacer, Entrée ou Espace pour le déposer, Échap pour annuler.",
+  "CardMoved": "{card} déplacé vers {column}, position {position:number} sur {total:number}",
+  "MoveCancelled": "Déplacement de {card} annulé",
+  "UnreadNotifications": {
+    "one": "{count:number} notification non lue",
+    "other": "{count:number} notifications non lues"
+  },
+  "MarkAllAsRead": "Tout marquer comme lu",
+  "NoNotifications": "Aucune notification",
+  "NewNotification": "Nouvelle notification : {title}",
+  "Today": "Aujourd’hui",
+  "Week": "Semaine",
+  "PreviousDay": "Jour précédent",
+  "NextDay": "Jour suivant",
+  "PreviousWeek": "Semaine précédente",
+  "NextWeek": "Semaine suivante",
+  "CalendarView": "Vue du calendrier",
+  "AllDay": "Toute la journée",
+  "MoreEvents": {
+    "one": "{count:number} autre événement",
+    "other": "{count:number} autres événements"
+  },
+  "Review": "Vérifier",
+  "Submit": "Envoyer",
+  "EditStep": "Modifier {step}",
+  "FieldRequired": "{label} est obligatoire",
+  "AtLeastCharacters": {
+    "one": "{label} doit contenir au moins {count:number} caractère",
+    "other": "{label} doit contenir au moins {count:number} caractères"
+  },
+  "AtMostCharacters": {
+    "one": "{label} doit contenir au plus {count:number} caractère",
+    "other": "{label} doit contenir au plus {count:number} caractères"
+  },
+  "AtLeastValue": "{label} doit être d’au moins {minimum}",
+  "AtMostValue": "{label} ne doit pas dépasser {maximum}",
   "Conversation": "Conversation",
   "Message": "Message",
   "SendMessage": "Envoyer le message",

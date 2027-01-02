@@ -104,6 +104,55 @@
   "GoToSlide": "Ir para o slide {slide:number}",
   "SlideOf": "{slide:number} de {total:number}",
   "StepOf": "Etapa {step:number} de {total:number}",
+  "SortBy": "Ordenar por {column}",
+  "FilterBy": "Filtrar por {column}",
+  "ApplyFilters": "Aplicar filtros",
+  "ShowingRange": "Mostrando {from:number} a {to:number} de {total:number}",
+  "LoadMore": "Carregar mais",
+  "LoadingMore": "Carregando mais",
+  "NothingMoreToLoad": "Não há mais nada para carregar",
+  "RowsLoaded": {
+    "one": "{count:number} linha carregada",
+    "other": "{count:number} linhas carregadas"
+  },
+  "MoveCard": "Mover {card}",
+  "MoveTo": "Mover para {column}",
+  "CardPickedUp": "{card} selecionado. Use as setas para mover, Enter ou Espaço para soltar e Esc para cancelar.",
+  "CardMoved": "{card} movido para {column}, posição {position:number} de {total:number}",
+  "MoveCancelled": "Movimentação de {card} cancelada",
+  "UnreadNotifications": {
+    "one": "{count:number} notificação não lida",
+    "other": "{count:number} notificações não lidas"
+  },
+  "MarkAllAsRead": "Marcar todas como lidas",
+  "NoNotifications": "Nenhuma notificação",
+  "NewNotification": "Nova notificação: {title}",
+  "Today": "Hoje",
+  "Week": "Semana",
+  "PreviousDay": "Dia anterior",
+  "NextDay": "Próximo dia",
+  "PreviousWeek": "Semana anterior",
+  "NextWeek": "Próxima semana",
+  "CalendarView": "Visualização do calendário",
+  "AllDay": "Dia inteiro",
+  "MoreEvents": {
+    "one": "Mais {count:number} evento",
+    "other": "Mais {count:number} eventos"
+  },
+  "Review": "Revisar",
+  "Submit": "Enviar",
+  "EditStep": "Editar {step}",
+  "FieldRequired": "{label} é obrigatório",
+  "AtLeastCharacters": {
+    "one": "{label} deve ter pelo menos {count:number} caractere",
+    "other": "{label} deve ter pelo menos {count:number} caracteres"
+  },
+  "AtMostCharacters": {
+    "one": "{label} deve ter no máximo {count:number} caractere",
+    "other": "{label} deve ter no máximo {count:number} caracteres"
+  },
+  "AtLeastValue": "{label} deve ser pelo menos {minimum}",
+  "AtMostValue": "{label} deve ser no máximo {maximum}",
   "Conversation": "Conversa",
   "Message": "Mensagem",
   "SendMessage": "Enviar mensagem",

@@ -101,6 +101,50 @@
   "GoToSlide": "ไปยังสไลด์ {slide:number}",
   "SlideOf": "{slide:number} จาก {total:number}",
   "StepOf": "ขั้นตอนที่ {step:number} จาก {total:number}",
+  "SortBy": "เรียงตาม {column}",
+  "FilterBy": "กรองตาม {column}",
+  "ApplyFilters": "ใช้ตัวกรอง",
+  "ShowingRange": "แสดง {from:number} ถึง {to:number} จาก {total:number}",
+  "LoadMore": "โหลดเพิ่มเติม",
+  "LoadingMore": "กำลังโหลดเพิ่มเติม",
+  "NothingMoreToLoad": "ไม่มีรายการให้โหลดเพิ่มแล้ว",
+  "RowsLoaded": {
+    "other": "โหลดแล้ว {count:number} แถว"
+  },
+  "MoveCard": "ย้าย {card}",
+  "MoveTo": "ย้ายไปที่ {column}",
+  "CardPickedUp": "หยิบ {card} แล้ว ใช้ปุ่มลูกศรเพื่อย้าย กด Enter หรือ Space เพื่อวาง กด Escape เพื่อยกเลิก",
+  "CardMoved": "ย้าย {card} ไปที่ {column} แล้ว ตำแหน่งที่ {position:number} จาก {total:number}",
+  "MoveCancelled": "ยกเลิกการย้าย {card} แล้ว",
+  "UnreadNotifications": {
+    "other": "การแจ้งเตือนที่ยังไม่ได้อ่าน {count:number} รายการ"
+  },
+  "MarkAllAsRead": "ทำเครื่องหมายว่าอ่านแล้วทั้งหมด",
+  "NoNotifications": "ไม่มีการแจ้งเตือน",
+  "NewNotification": "การแจ้งเตือนใหม่: {title}",
+  "Today": "วันนี้",
+  "Week": "สัปดาห์",
+  "PreviousDay": "วันก่อนหน้า",
+  "NextDay": "วันถัดไป",
+  "PreviousWeek": "สัปดาห์ก่อนหน้า",
+  "NextWeek": "สัปดาห์ถัดไป",
+  "CalendarView": "มุมมองปฏิทิน",
+  "AllDay": "ทั้งวัน",
+  "MoreEvents": {
+    "other": "อีก {count:number} กิจกรรม"
+  },
+  "Review": "ตรวจทาน",
+  "Submit": "ส่ง",
+  "EditStep": "แก้ไข {step}",
+  "FieldRequired": "ต้องระบุ {label}",
+  "AtLeastCharacters": {
+    "other": "{label} ต้องมีอย่างน้อย {count:number} อักขระ"
+  },
+  "AtMostCharacters": {
+    "other": "{label} ต้องมีไม่เกิน {count:number} อักขระ"
+  },
+  "AtLeastValue": "{label} ต้องไม่น้อยกว่า {minimum}",
+  "AtMostValue": "{label} ต้องไม่เกิน {maximum}",
   "Conversation": "การสนทนา",
   "Message": "ข้อความ",
   "SendMessage": "ส่งข้อความ",

@@ -104,6 +104,55 @@
   "GoToSlide": "Nenda kwenye slaidi {slide:number}",
   "SlideOf": "{slide:number} kati ya {total:number}",
   "StepOf": "Hatua {step:number} kati ya {total:number}",
+  "SortBy": "Panga kwa {column}",
+  "FilterBy": "Chuja kwa {column}",
+  "ApplyFilters": "Tumia vichujio",
+  "ShowingRange": "Inaonyesha {from:number} hadi {to:number} kati ya {total:number}",
+  "LoadMore": "Pakia zaidi",
+  "LoadingMore": "Inapakia zaidi",
+  "NothingMoreToLoad": "Hakuna zaidi cha kupakia",
+  "RowsLoaded": {
+    "one": "Safu {count:number} imepakiwa",
+    "other": "Safu {count:number} zimepakiwa"
+  },
+  "MoveCard": "Hamisha {card}",
+  "MoveTo": "Hamishia {column}",
+  "CardPickedUp": "{card} imeshikwa. Tumia vitufe vya mishale kuihamisha, Enter au Space kuiachia, na Escape kughairi.",
+  "CardMoved": "{card} imehamishiwa {column}, nafasi {position:number} kati ya {total:number}",
+  "MoveCancelled": "Kuhamisha {card} kumeghairiwa",
+  "UnreadNotifications": {
+    "one": "Arifa {count:number} ambayo haijasomwa",
+    "other": "Arifa {count:number} ambazo hazijasomwa"
+  },
+  "MarkAllAsRead": "Weka zote kuwa zimesomwa",
+  "NoNotifications": "Hakuna arifa",
+  "NewNotification": "Arifa mpya: {title}",
+  "Today": "Leo",
+  "Week": "Wiki",
+  "PreviousDay": "Siku iliyopita",
+  "NextDay": "Siku inayofuata",
+  "PreviousWeek": "Wiki iliyopita",
+  "NextWeek": "Wiki ijayo",
+  "CalendarView": "Mwonekano wa kalenda",
+  "AllDay": "Siku nzima",
+  "MoreEvents": {
+    "one": "Tukio {count:number} zaidi",
+    "other": "Matukio {count:number} zaidi"
+  },
+  "Review": "Kagua",
+  "Submit": "Wasilisha",
+  "EditStep": "Hariri {step}",
+  "FieldRequired": "{label} inahitajika",
+  "AtLeastCharacters": {
+    "one": "{label} lazima iwe na angalau herufi {count:number}",
+    "other": "{label} lazima iwe na angalau herufi {count:number}"
+  },
+  "AtMostCharacters": {
+    "one": "{label} isizidi herufi {count:number}",
+    "other": "{label} isizidi herufi {count:number}"
+  },
+  "AtLeastValue": "{label} lazima iwe angalau {minimum}",
+  "AtMostValue": "{label} isizidi {maximum}",
   "Conversation": "Mazungumzo",
   "Message": "Ujumbe",
   "SendMessage": "Tuma ujumbe",

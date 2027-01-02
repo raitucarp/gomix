@@ -43,6 +43,16 @@ func (templateSet) Actions() i18n.Template {
 	return messageCatalog.Template("Actions")
 }
 
+// AllDay says “All day”.
+func (messageSet) AllDay() i18n.Phrase {
+	return messageCatalog.Phrase("AllDay")
+}
+
+// AllDay is the template of “All day”, for a browser to finish.
+func (templateSet) AllDay() i18n.Template {
+	return messageCatalog.Template("AllDay")
+}
+
 // AllFilesRemoved says “All files removed”.
 func (messageSet) AllFilesRemoved() i18n.Phrase {
 	return messageCatalog.Phrase("AllFilesRemoved")
@@ -163,6 +173,46 @@ func (templateSet) ApiReferenceVersion() i18n.Template {
 	return messageCatalog.Template("ApiReferenceVersion")
 }
 
+// ApplyFilters says “Apply filters”.
+func (messageSet) ApplyFilters() i18n.Phrase {
+	return messageCatalog.Phrase("ApplyFilters")
+}
+
+// ApplyFilters is the template of “Apply filters”, for a browser to finish.
+func (templateSet) ApplyFilters() i18n.Template {
+	return messageCatalog.Template("ApplyFilters")
+}
+
+// AtLeastCharacters says “{label} must be at least {count} characters long”.
+func (messageSet) AtLeastCharacters(label string, count int) i18n.Phrase {
+	return messageCatalog.Phrase("AtLeastCharacters", i18n.Text("label", label), i18n.Number("count", count))
+}
+
+// AtLeastCharacters is the template of “{label} must be at least {count} characters long”, for a browser to finish.
+func (templateSet) AtLeastCharacters() i18n.Template {
+	return messageCatalog.Template("AtLeastCharacters")
+}
+
+// AtLeastValue says “{label} must be at least {minimum}”.
+func (messageSet) AtLeastValue(label string, minimum string) i18n.Phrase {
+	return messageCatalog.Phrase("AtLeastValue", i18n.Text("label", label), i18n.Text("minimum", minimum))
+}
+
+// AtLeastValue is the template of “{label} must be at least {minimum}”, for a browser to finish.
+func (templateSet) AtLeastValue() i18n.Template {
+	return messageCatalog.Template("AtLeastValue")
+}
+
+// AtMostCharacters says “{label} must be at most {count} characters long”.
+func (messageSet) AtMostCharacters(label string, count int) i18n.Phrase {
+	return messageCatalog.Phrase("AtMostCharacters", i18n.Text("label", label), i18n.Number("count", count))
+}
+
+// AtMostCharacters is the template of “{label} must be at most {count} characters long”, for a browser to finish.
+func (templateSet) AtMostCharacters() i18n.Template {
+	return messageCatalog.Template("AtMostCharacters")
+}
+
 // AtMostFiles says “at most {count} files”.
 func (messageSet) AtMostFiles(count int) i18n.Phrase {
 	return messageCatalog.Phrase("AtMostFiles", i18n.Number("count", count))
@@ -183,6 +233,16 @@ func (templateSet) AtMostTags() i18n.Template {
 	return messageCatalog.Template("AtMostTags")
 }
 
+// AtMostValue says “{label} must be at most {maximum}”.
+func (messageSet) AtMostValue(label string, maximum string) i18n.Phrase {
+	return messageCatalog.Phrase("AtMostValue", i18n.Text("label", label), i18n.Text("maximum", maximum))
+}
+
+// AtMostValue is the template of “{label} must be at most {maximum}”, for a browser to finish.
+func (templateSet) AtMostValue() i18n.Template {
+	return messageCatalog.Template("AtMostValue")
+}
+
 // Back says “Back”.
 func (messageSet) Back() i18n.Phrase {
 	return messageCatalog.Phrase("Back")
@@ -201,6 +261,36 @@ func (messageSet) Breadcrumb() i18n.Phrase {
 // Breadcrumb is the template of “Breadcrumb”, for a browser to finish.
 func (templateSet) Breadcrumb() i18n.Template {
 	return messageCatalog.Template("Breadcrumb")
+}
+
+// CalendarView says “Calendar view”.
+func (messageSet) CalendarView() i18n.Phrase {
+	return messageCatalog.Phrase("CalendarView")
+}
+
+// CalendarView is the template of “Calendar view”, for a browser to finish.
+func (templateSet) CalendarView() i18n.Template {
+	return messageCatalog.Template("CalendarView")
+}
+
+// CardMoved says “{card} moved to {column}, position {position} of {total}”.
+func (messageSet) CardMoved(card string, column string, position int, total int) i18n.Phrase {
+	return messageCatalog.Phrase("CardMoved", i18n.Text("card", card), i18n.Text("column", column), i18n.Number("position", position), i18n.Number("total", total))
+}
+
+// CardMoved is the template of “{card} moved to {column}, position {position} of {total}”, for a browser to finish.
+func (templateSet) CardMoved() i18n.Template {
+	return messageCatalog.Template("CardMoved")
+}
+
+// CardPickedUp says “{card} picked up. Use the arrow keys to move it, Enter or Space to drop it, Escape to cancel.”.
+func (messageSet) CardPickedUp(card string) i18n.Phrase {
+	return messageCatalog.Phrase("CardPickedUp", i18n.Text("card", card))
+}
+
+// CardPickedUp is the template of “{card} picked up. Use the arrow keys to move it, Enter or Space to drop it, Escape to cancel.”, for a browser to finish.
+func (templateSet) CardPickedUp() i18n.Template {
+	return messageCatalog.Template("CardPickedUp")
 }
 
 // Carousel says “Carousel”.
@@ -413,6 +503,16 @@ func (templateSet) DropFilesHere() i18n.Template {
 	return messageCatalog.Template("DropFilesHere")
 }
 
+// EditStep says “Edit {step}”.
+func (messageSet) EditStep(step string) i18n.Phrase {
+	return messageCatalog.Phrase("EditStep", i18n.Text("step", step))
+}
+
+// EditStep is the template of “Edit {step}”, for a browser to finish.
+func (templateSet) EditStep() i18n.Template {
+	return messageCatalog.Template("EditStep")
+}
+
 // Empty says “Empty”.
 func (messageSet) Empty() i18n.Phrase {
 	return messageCatalog.Phrase("Empty")
@@ -443,6 +543,16 @@ func (templateSet) Fair() i18n.Template {
 	return messageCatalog.Template("Fair")
 }
 
+// FieldRequired says “{label} is required”.
+func (messageSet) FieldRequired(label string) i18n.Phrase {
+	return messageCatalog.Phrase("FieldRequired", i18n.Text("label", label))
+}
+
+// FieldRequired is the template of “{label} is required”, for a browser to finish.
+func (templateSet) FieldRequired() i18n.Template {
+	return messageCatalog.Template("FieldRequired")
+}
+
 // FileRejected says “{name}: {reason}.”.
 func (messageSet) FileRejected(name string, reason string) i18n.Phrase {
 	return messageCatalog.Phrase("FileRejected", i18n.Text("name", name), i18n.Text("reason", reason))
@@ -461,6 +571,16 @@ func (messageSet) FilesChosen(count int) i18n.Phrase {
 // FilesChosen is the template of “{count} files chosen”, for a browser to finish.
 func (templateSet) FilesChosen() i18n.Template {
 	return messageCatalog.Template("FilesChosen")
+}
+
+// FilterBy says “Filter by {column}”.
+func (messageSet) FilterBy(column string) i18n.Phrase {
+	return messageCatalog.Phrase("FilterBy", i18n.Text("column", column))
+}
+
+// FilterBy is the template of “Filter by {column}”, for a browser to finish.
+func (templateSet) FilterBy() i18n.Template {
+	return messageCatalog.Template("FilterBy")
 }
 
 // Finish says “Finish”.
@@ -543,6 +663,16 @@ func (templateSet) LargerThan() i18n.Template {
 	return messageCatalog.Template("LargerThan")
 }
 
+// LoadMore says “Load more”.
+func (messageSet) LoadMore() i18n.Phrase {
+	return messageCatalog.Phrase("LoadMore")
+}
+
+// LoadMore is the template of “Load more”, for a browser to finish.
+func (templateSet) LoadMore() i18n.Template {
+	return messageCatalog.Template("LoadMore")
+}
+
 // Loading says “Loading”.
 func (messageSet) Loading() i18n.Phrase {
 	return messageCatalog.Phrase("Loading")
@@ -553,6 +683,16 @@ func (templateSet) Loading() i18n.Template {
 	return messageCatalog.Template("Loading")
 }
 
+// LoadingMore says “Loading more”.
+func (messageSet) LoadingMore() i18n.Phrase {
+	return messageCatalog.Phrase("LoadingMore")
+}
+
+// LoadingMore is the template of “Loading more”, for a browser to finish.
+func (templateSet) LoadingMore() i18n.Template {
+	return messageCatalog.Template("LoadingMore")
+}
+
 // Main says “Main”.
 func (messageSet) Main() i18n.Phrase {
 	return messageCatalog.Phrase("Main")
@@ -561,6 +701,16 @@ func (messageSet) Main() i18n.Phrase {
 // Main is the template of “Main”, for a browser to finish.
 func (templateSet) Main() i18n.Template {
 	return messageCatalog.Template("Main")
+}
+
+// MarkAllAsRead says “Mark all as read”.
+func (messageSet) MarkAllAsRead() i18n.Phrase {
+	return messageCatalog.Phrase("MarkAllAsRead")
+}
+
+// MarkAllAsRead is the template of “Mark all as read”, for a browser to finish.
+func (templateSet) MarkAllAsRead() i18n.Template {
+	return messageCatalog.Template("MarkAllAsRead")
 }
 
 // Maximize says “Maximize”.
@@ -683,6 +833,16 @@ func (templateSet) MonthPlaceholder() i18n.Template {
 	return messageCatalog.Template("MonthPlaceholder")
 }
 
+// MoreEvents says “{count} more events”.
+func (messageSet) MoreEvents(count int) i18n.Phrase {
+	return messageCatalog.Phrase("MoreEvents", i18n.Number("count", count))
+}
+
+// MoreEvents is the template of “{count} more events”, for a browser to finish.
+func (templateSet) MoreEvents() i18n.Template {
+	return messageCatalog.Template("MoreEvents")
+}
+
 // MoreInformation says “More information”.
 func (messageSet) MoreInformation() i18n.Phrase {
 	return messageCatalog.Phrase("MoreInformation")
@@ -691,6 +851,36 @@ func (messageSet) MoreInformation() i18n.Phrase {
 // MoreInformation is the template of “More information”, for a browser to finish.
 func (templateSet) MoreInformation() i18n.Template {
 	return messageCatalog.Template("MoreInformation")
+}
+
+// MoveCancelled says “Move of {card} cancelled”.
+func (messageSet) MoveCancelled(card string) i18n.Phrase {
+	return messageCatalog.Phrase("MoveCancelled", i18n.Text("card", card))
+}
+
+// MoveCancelled is the template of “Move of {card} cancelled”, for a browser to finish.
+func (templateSet) MoveCancelled() i18n.Template {
+	return messageCatalog.Template("MoveCancelled")
+}
+
+// MoveCard says “Move {card}”.
+func (messageSet) MoveCard(card string) i18n.Phrase {
+	return messageCatalog.Phrase("MoveCard", i18n.Text("card", card))
+}
+
+// MoveCard is the template of “Move {card}”, for a browser to finish.
+func (templateSet) MoveCard() i18n.Template {
+	return messageCatalog.Template("MoveCard")
+}
+
+// MoveTo says “Move to {column}”.
+func (messageSet) MoveTo(column string) i18n.Phrase {
+	return messageCatalog.Phrase("MoveTo", i18n.Text("column", column))
+}
+
+// MoveTo is the template of “Move to {column}”, for a browser to finish.
+func (templateSet) MoveTo() i18n.Template {
+	return messageCatalog.Template("MoveTo")
 }
 
 // NamedDate says “{label}, date”.
@@ -743,6 +933,16 @@ func (templateSet) NamedStartDate() i18n.Template {
 	return messageCatalog.Template("NamedStartDate")
 }
 
+// NewNotification says “New notification: {title}”.
+func (messageSet) NewNotification(title string) i18n.Phrase {
+	return messageCatalog.Phrase("NewNotification", i18n.Text("title", title))
+}
+
+// NewNotification is the template of “New notification: {title}”, for a browser to finish.
+func (templateSet) NewNotification() i18n.Template {
+	return messageCatalog.Template("NewNotification")
+}
+
 // Next says “Next”.
 func (messageSet) Next() i18n.Phrase {
 	return messageCatalog.Phrase("Next")
@@ -751,6 +951,16 @@ func (messageSet) Next() i18n.Phrase {
 // Next is the template of “Next”, for a browser to finish.
 func (templateSet) Next() i18n.Template {
 	return messageCatalog.Template("Next")
+}
+
+// NextDay says “Next day”.
+func (messageSet) NextDay() i18n.Phrase {
+	return messageCatalog.Phrase("NextDay")
+}
+
+// NextDay is the template of “Next day”, for a browser to finish.
+func (templateSet) NextDay() i18n.Template {
+	return messageCatalog.Template("NextDay")
 }
 
 // NextMonth says “Next month”.
@@ -783,6 +993,26 @@ func (templateSet) NextSlide() i18n.Template {
 	return messageCatalog.Template("NextSlide")
 }
 
+// NextWeek says “Next week”.
+func (messageSet) NextWeek() i18n.Phrase {
+	return messageCatalog.Phrase("NextWeek")
+}
+
+// NextWeek is the template of “Next week”, for a browser to finish.
+func (templateSet) NextWeek() i18n.Template {
+	return messageCatalog.Template("NextWeek")
+}
+
+// NoNotifications says “No notifications”.
+func (messageSet) NoNotifications() i18n.Phrase {
+	return messageCatalog.Phrase("NoNotifications")
+}
+
+// NoNotifications is the template of “No notifications”, for a browser to finish.
+func (templateSet) NoNotifications() i18n.Template {
+	return messageCatalog.Template("NoNotifications")
+}
+
 // NoResults says “No results found”.
 func (messageSet) NoResults() i18n.Phrase {
 	return messageCatalog.Phrase("NoResults")
@@ -801,6 +1031,16 @@ func (messageSet) NotValid(name string) i18n.Phrase {
 // NotValid is the template of “{name} is not valid”, for a browser to finish.
 func (templateSet) NotValid() i18n.Template {
 	return messageCatalog.Template("NotValid")
+}
+
+// NothingMoreToLoad says “Nothing more to load”.
+func (messageSet) NothingMoreToLoad() i18n.Phrase {
+	return messageCatalog.Phrase("NothingMoreToLoad")
+}
+
+// NothingMoreToLoad is the template of “Nothing more to load”, for a browser to finish.
+func (templateSet) NothingMoreToLoad() i18n.Template {
+	return messageCatalog.Template("NothingMoreToLoad")
 }
 
 // Notifications says “Notifications”.
@@ -883,6 +1123,16 @@ func (templateSet) Presets() i18n.Template {
 	return messageCatalog.Template("Presets")
 }
 
+// PreviousDay says “Previous day”.
+func (messageSet) PreviousDay() i18n.Phrase {
+	return messageCatalog.Phrase("PreviousDay")
+}
+
+// PreviousDay is the template of “Previous day”, for a browser to finish.
+func (templateSet) PreviousDay() i18n.Template {
+	return messageCatalog.Template("PreviousDay")
+}
+
 // PreviousMonth says “Previous month”.
 func (messageSet) PreviousMonth() i18n.Phrase {
 	return messageCatalog.Phrase("PreviousMonth")
@@ -911,6 +1161,16 @@ func (messageSet) PreviousSlide() i18n.Phrase {
 // PreviousSlide is the template of “Previous slide”, for a browser to finish.
 func (templateSet) PreviousSlide() i18n.Template {
 	return messageCatalog.Template("PreviousSlide")
+}
+
+// PreviousWeek says “Previous week”.
+func (messageSet) PreviousWeek() i18n.Phrase {
+	return messageCatalog.Phrase("PreviousWeek")
+}
+
+// PreviousWeek is the template of “Previous week”, for a browser to finish.
+func (templateSet) PreviousWeek() i18n.Template {
+	return messageCatalog.Template("PreviousWeek")
 }
 
 // Rating says “Rating”.
@@ -961,6 +1221,26 @@ func (messageSet) Restore() i18n.Phrase {
 // Restore is the template of “Restore”, for a browser to finish.
 func (templateSet) Restore() i18n.Template {
 	return messageCatalog.Template("Restore")
+}
+
+// Review says “Review”.
+func (messageSet) Review() i18n.Phrase {
+	return messageCatalog.Phrase("Review")
+}
+
+// Review is the template of “Review”, for a browser to finish.
+func (templateSet) Review() i18n.Template {
+	return messageCatalog.Template("Review")
+}
+
+// RowsLoaded says “{count} rows loaded”.
+func (messageSet) RowsLoaded(count int) i18n.Phrase {
+	return messageCatalog.Phrase("RowsLoaded", i18n.Number("count", count))
+}
+
+// RowsLoaded is the template of “{count} rows loaded”, for a browser to finish.
+func (templateSet) RowsLoaded() i18n.Template {
+	return messageCatalog.Template("RowsLoaded")
 }
 
 // SaturationAndBrightness says “Saturation and brightness”.
@@ -1023,6 +1303,16 @@ func (templateSet) ShowSuggestions() i18n.Template {
 	return messageCatalog.Template("ShowSuggestions")
 }
 
+// ShowingRange says “Showing {from} to {to} of {total}”.
+func (messageSet) ShowingRange(from int, to int, total int) i18n.Phrase {
+	return messageCatalog.Phrase("ShowingRange", i18n.Number("from", from), i18n.Number("to", to), i18n.Number("total", total))
+}
+
+// ShowingRange is the template of “Showing {from} to {to} of {total}”, for a browser to finish.
+func (templateSet) ShowingRange() i18n.Template {
+	return messageCatalog.Template("ShowingRange")
+}
+
 // SkipToContent says “Skip to content”.
 func (messageSet) SkipToContent() i18n.Phrase {
 	return messageCatalog.Phrase("SkipToContent")
@@ -1071,6 +1361,16 @@ func (messageSet) SomeoneIsTyping() i18n.Phrase {
 // SomeoneIsTyping is the template of “Someone is typing”, for a browser to finish.
 func (templateSet) SomeoneIsTyping() i18n.Template {
 	return messageCatalog.Template("SomeoneIsTyping")
+}
+
+// SortBy says “Sort by {column}”.
+func (messageSet) SortBy(column string) i18n.Phrase {
+	return messageCatalog.Phrase("SortBy", i18n.Text("column", column))
+}
+
+// SortBy is the template of “Sort by {column}”, for a browser to finish.
+func (templateSet) SortBy() i18n.Template {
+	return messageCatalog.Template("SortBy")
 }
 
 // StartDate says “Start date”.
@@ -1123,6 +1423,16 @@ func (templateSet) Strong() i18n.Template {
 	return messageCatalog.Template("Strong")
 }
 
+// Submit says “Submit”.
+func (messageSet) Submit() i18n.Phrase {
+	return messageCatalog.Phrase("Submit")
+}
+
+// Submit is the template of “Submit”, for a browser to finish.
+func (templateSet) Submit() i18n.Template {
+	return messageCatalog.Template("Submit")
+}
+
 // Swatches says “Swatches”.
 func (messageSet) Swatches() i18n.Phrase {
 	return messageCatalog.Phrase("Swatches")
@@ -1131,6 +1441,16 @@ func (messageSet) Swatches() i18n.Phrase {
 // Swatches is the template of “Swatches”, for a browser to finish.
 func (templateSet) Swatches() i18n.Template {
 	return messageCatalog.Template("Swatches")
+}
+
+// Today says “Today”.
+func (messageSet) Today() i18n.Phrase {
+	return messageCatalog.Phrase("Today")
+}
+
+// Today is the template of “Today”, for a browser to finish.
+func (templateSet) Today() i18n.Template {
+	return messageCatalog.Template("Today")
 }
 
 // TooWeak says “Too weak”.
@@ -1153,6 +1473,16 @@ func (templateSet) TypeNotAccepted() i18n.Template {
 	return messageCatalog.Template("TypeNotAccepted")
 }
 
+// UnreadNotifications says “{count} unread notifications”.
+func (messageSet) UnreadNotifications(count int) i18n.Phrase {
+	return messageCatalog.Phrase("UnreadNotifications", i18n.Number("count", count))
+}
+
+// UnreadNotifications is the template of “{count} unread notifications”, for a browser to finish.
+func (templateSet) UnreadNotifications() i18n.Template {
+	return messageCatalog.Template("UnreadNotifications")
+}
+
 // Weak says “Weak”.
 func (messageSet) Weak() i18n.Phrase {
 	return messageCatalog.Phrase("Weak")
@@ -1161,6 +1491,16 @@ func (messageSet) Weak() i18n.Phrase {
 // Weak is the template of “Weak”, for a browser to finish.
 func (templateSet) Weak() i18n.Template {
 	return messageCatalog.Template("Weak")
+}
+
+// Week says “Week”.
+func (messageSet) Week() i18n.Phrase {
+	return messageCatalog.Phrase("Week")
+}
+
+// Week is the template of “Week”, for a browser to finish.
+func (templateSet) Week() i18n.Template {
+	return messageCatalog.Template("Week")
 }
 
 // Year says “Year”.

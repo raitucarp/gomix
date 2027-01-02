@@ -101,6 +101,50 @@
   "GoToSlide": "スライド{slide:number}へ移動",
   "SlideOf": "{total:number}枚中{slide:number}枚目",
   "StepOf": "{total:number}ステップ中{step:number}ステップ目",
+  "SortBy": "{column}で並べ替え",
+  "FilterBy": "{column}で絞り込み",
+  "ApplyFilters": "フィルターを適用",
+  "ShowingRange": "{total:number}件中{from:number}～{to:number}件を表示",
+  "LoadMore": "さらに読み込む",
+  "LoadingMore": "さらに読み込み中",
+  "NothingMoreToLoad": "これ以上読み込む項目はありません",
+  "RowsLoaded": {
+    "other": "{count:number}行を読み込みました"
+  },
+  "MoveCard": "{card}を移動",
+  "MoveTo": "{column}に移動",
+  "CardPickedUp": "{card}を持ち上げました。矢印キーで移動、EnterキーまたはSpaceキーでドロップ、Escapeキーでキャンセルします。",
+  "CardMoved": "{card}を{column}の{total:number}件中{position:number}番目に移動しました",
+  "MoveCancelled": "{card}の移動をキャンセルしました",
+  "UnreadNotifications": {
+    "other": "未読の通知{count:number}件"
+  },
+  "MarkAllAsRead": "すべて既読にする",
+  "NoNotifications": "通知はありません",
+  "NewNotification": "新しい通知: {title}",
+  "Today": "今日",
+  "Week": "週",
+  "PreviousDay": "前の日",
+  "NextDay": "次の日",
+  "PreviousWeek": "前の週",
+  "NextWeek": "次の週",
+  "CalendarView": "カレンダー表示",
+  "AllDay": "終日",
+  "MoreEvents": {
+    "other": "他{count:number}件"
+  },
+  "Review": "確認",
+  "Submit": "送信",
+  "EditStep": "{step}を編集",
+  "FieldRequired": "{label}は必須です",
+  "AtLeastCharacters": {
+    "other": "{label}は{count:number}文字以上で入力してください"
+  },
+  "AtMostCharacters": {
+    "other": "{label}は{count:number}文字以内で入力してください"
+  },
+  "AtLeastValue": "{label}は{minimum}以上にしてください",
+  "AtMostValue": "{label}は{maximum}以下にしてください",
   "Conversation": "会話",
   "Message": "メッセージ",
   "SendMessage": "メッセージを送信",

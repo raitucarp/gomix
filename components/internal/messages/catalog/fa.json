@@ -104,6 +104,55 @@
   "GoToSlide": "رفتن به اسلاید {slide:number}",
   "SlideOf": "{slide:number} از {total:number}",
   "StepOf": "گام {step:number} از {total:number}",
+  "SortBy": "مرتب‌سازی بر اساس {column}",
+  "FilterBy": "فیلتر بر اساس {column}",
+  "ApplyFilters": "اعمال فیلترها",
+  "ShowingRange": "نمایش {from:number} تا {to:number} از {total:number}",
+  "LoadMore": "بارگذاری بیشتر",
+  "LoadingMore": "در حال بارگذاری موارد بیشتر",
+  "NothingMoreToLoad": "مورد دیگری برای بارگذاری نیست",
+  "RowsLoaded": {
+    "one": "{count:number} ردیف بارگذاری شد",
+    "other": "{count:number} ردیف بارگذاری شد"
+  },
+  "MoveCard": "جابه‌جایی {card}",
+  "MoveTo": "انتقال به {column}",
+  "CardPickedUp": "{card} برداشته شد. برای جابه‌جایی از کلیدهای جهت‌نما، برای رها کردن از Enter یا Space و برای لغو از Escape استفاده کنید.",
+  "CardMoved": "{card} به {column} منتقل شد، جایگاه {position:number} از {total:number}",
+  "MoveCancelled": "جابه‌جایی {card} لغو شد",
+  "UnreadNotifications": {
+    "one": "{count:number} اعلان خوانده‌نشده",
+    "other": "{count:number} اعلان خوانده‌نشده"
+  },
+  "MarkAllAsRead": "علامت‌گذاری همه به‌عنوان خوانده‌شده",
+  "NoNotifications": "اعلانی وجود ندارد",
+  "NewNotification": "اعلان جدید: {title}",
+  "Today": "امروز",
+  "Week": "هفته",
+  "PreviousDay": "روز قبل",
+  "NextDay": "روز بعد",
+  "PreviousWeek": "هفته قبل",
+  "NextWeek": "هفته بعد",
+  "CalendarView": "نمای تقویم",
+  "AllDay": "تمام روز",
+  "MoreEvents": {
+    "one": "{count:number} رویداد دیگر",
+    "other": "{count:number} رویداد دیگر"
+  },
+  "Review": "بازبینی",
+  "Submit": "ارسال",
+  "EditStep": "ویرایش {step}",
+  "FieldRequired": "{label} الزامی است",
+  "AtLeastCharacters": {
+    "one": "{label} باید حداقل {count:number} نویسه داشته باشد",
+    "other": "{label} باید حداقل {count:number} نویسه داشته باشد"
+  },
+  "AtMostCharacters": {
+    "one": "{label} باید حداکثر {count:number} نویسه داشته باشد",
+    "other": "{label} باید حداکثر {count:number} نویسه داشته باشد"
+  },
+  "AtLeastValue": "{label} باید حداقل {minimum} باشد",
+  "AtMostValue": "{label} باید حداکثر {maximum} باشد",
   "Conversation": "گفتگو",
   "Message": "پیام",
   "SendMessage": "ارسال پیام",

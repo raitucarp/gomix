@@ -104,6 +104,55 @@
   "GoToSlide": "ஸ்லைடு {slide:number} க்குச் செல்",
   "SlideOf": "{slide:number} / {total:number}",
   "StepOf": "படி {step:number} / {total:number}",
+  "SortBy": "{column} படி வரிசைப்படுத்து",
+  "FilterBy": "{column} படி வடிகட்டு",
+  "ApplyFilters": "வடிப்பான்களைப் பயன்படுத்து",
+  "ShowingRange": "{total:number} இல் {from:number} முதல் {to:number} வரை காட்டப்படுகிறது",
+  "LoadMore": "மேலும் ஏற்று",
+  "LoadingMore": "மேலும் ஏற்றுகிறது",
+  "NothingMoreToLoad": "ஏற்றுவதற்கு வேறு எதுவும் இல்லை",
+  "RowsLoaded": {
+    "one": "{count:number} வரிசை ஏற்றப்பட்டது",
+    "other": "{count:number} வரிசைகள் ஏற்றப்பட்டன"
+  },
+  "MoveCard": "{card} ஐ நகர்த்து",
+  "MoveTo": "{column} க்கு நகர்த்து",
+  "CardPickedUp": "{card} எடுக்கப்பட்டது. நகர்த்த அம்புக்குறி விசைகளையும், வைக்க Enter அல்லது Space ஐயும், ரத்துசெய்ய Escape ஐயும் பயன்படுத்தவும்.",
+  "CardMoved": "{card} {column} க்கு நகர்த்தப்பட்டது, நிலை {position:number} / {total:number}",
+  "MoveCancelled": "{card} நகர்த்துதல் ரத்துசெய்யப்பட்டது",
+  "UnreadNotifications": {
+    "one": "படிக்காத {count:number} அறிவிப்பு",
+    "other": "படிக்காத {count:number} அறிவிப்புகள்"
+  },
+  "MarkAllAsRead": "அனைத்தையும் படித்ததாகக் குறி",
+  "NoNotifications": "அறிவிப்புகள் எதுவும் இல்லை",
+  "NewNotification": "புதிய அறிவிப்பு: {title}",
+  "Today": "இன்று",
+  "Week": "வாரம்",
+  "PreviousDay": "முந்தைய நாள்",
+  "NextDay": "அடுத்த நாள்",
+  "PreviousWeek": "முந்தைய வாரம்",
+  "NextWeek": "அடுத்த வாரம்",
+  "CalendarView": "நாள்காட்டிக் காட்சி",
+  "AllDay": "நாள் முழுவதும்",
+  "MoreEvents": {
+    "one": "மேலும் {count:number} நிகழ்வு",
+    "other": "மேலும் {count:number} நிகழ்வுகள்"
+  },
+  "Review": "மதிப்பாய்வு",
+  "Submit": "சமர்ப்பி",
+  "EditStep": "{step} ஐத் திருத்து",
+  "FieldRequired": "{label} தேவை",
+  "AtLeastCharacters": {
+    "one": "{label} குறைந்தது {count:number} எழுத்து இருக்க வேண்டும்",
+    "other": "{label} குறைந்தது {count:number} எழுத்துகள் இருக்க வேண்டும்"
+  },
+  "AtMostCharacters": {
+    "one": "{label} அதிகபட்சம் {count:number} எழுத்து இருக்கலாம்",
+    "other": "{label} அதிகபட்சம் {count:number} எழுத்துகள் இருக்கலாம்"
+  },
+  "AtLeastValue": "{label} குறைந்தது {minimum} ஆக இருக்க வேண்டும்",
+  "AtMostValue": "{label} அதிகபட்சம் {maximum} ஆக இருக்கலாம்",
   "Conversation": "உரையாடல்",
   "Message": "செய்தி",
   "SendMessage": "செய்தியை அனுப்பு",

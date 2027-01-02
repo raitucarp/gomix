@@ -104,6 +104,55 @@
   "GoToSlide": "Go to slide {slide:number}",
   "SlideOf": "{slide:number} of {total:number}",
   "StepOf": "Step {step:number} of {total:number}",
+  "SortBy": "Sort by {column}",
+  "FilterBy": "Filter by {column}",
+  "ApplyFilters": "Apply filters",
+  "ShowingRange": "Showing {from:number} to {to:number} of {total:number}",
+  "LoadMore": "Load more",
+  "LoadingMore": "Loading more",
+  "NothingMoreToLoad": "Nothing more to load",
+  "RowsLoaded": {
+    "one": "{count:number} row loaded",
+    "other": "{count:number} rows loaded"
+  },
+  "MoveCard": "Move {card}",
+  "MoveTo": "Move to {column}",
+  "CardPickedUp": "{card} picked up. Use the arrow keys to move it, Enter or Space to drop it, Escape to cancel.",
+  "CardMoved": "{card} moved to {column}, position {position:number} of {total:number}",
+  "MoveCancelled": "Move of {card} cancelled",
+  "UnreadNotifications": {
+    "one": "{count:number} unread notification",
+    "other": "{count:number} unread notifications"
+  },
+  "MarkAllAsRead": "Mark all as read",
+  "NoNotifications": "No notifications",
+  "NewNotification": "New notification: {title}",
+  "Today": "Today",
+  "Week": "Week",
+  "PreviousDay": "Previous day",
+  "NextDay": "Next day",
+  "PreviousWeek": "Previous week",
+  "NextWeek": "Next week",
+  "CalendarView": "Calendar view",
+  "AllDay": "All day",
+  "MoreEvents": {
+    "one": "{count:number} more event",
+    "other": "{count:number} more events"
+  },
+  "Review": "Review",
+  "Submit": "Submit",
+  "EditStep": "Edit {step}",
+  "FieldRequired": "{label} is required",
+  "AtLeastCharacters": {
+    "one": "{label} must be at least {count:number} character long",
+    "other": "{label} must be at least {count:number} characters long"
+  },
+  "AtMostCharacters": {
+    "one": "{label} must be at most {count:number} character long",
+    "other": "{label} must be at most {count:number} characters long"
+  },
+  "AtLeastValue": "{label} must be at least {minimum}",
+  "AtMostValue": "{label} must be at most {maximum}",
   "Conversation": "Conversation",
   "Message": "Message",
   "SendMessage": "Send message",
