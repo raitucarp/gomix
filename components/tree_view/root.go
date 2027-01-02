@@ -75,8 +75,8 @@ func (view *RootComponent) update() {
 			item.element.TabIndex(0)
 		}
 		selected := !view.options.Checkboxes && slices.Contains(view.options.Value, item.value)
-		item.element.RemoveAttribute("aria-selected")
-		item.element.RemoveAttribute("aria-checked")
+		item.element.AriaSelectedUndefined()
+		item.element.AriaCheckedUndefined()
 		item.row.RemoveAttribute("data-selected")
 		if view.options.Checkboxes {
 			state := checkState(item, checked)

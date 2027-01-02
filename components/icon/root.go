@@ -38,7 +38,7 @@ func decorate(tag *element.HtmlElement) *RootComponent {
 // icon keeps its svg, even when FromStylesheet asked otherwise.
 func (icon *RootComponent) Label(text string) *RootComponent {
 	icon.element.RemoveAttribute(components.StylesheetDrawingAttribute)
-	icon.element.RemoveAttribute("aria-hidden")
+	icon.element.AriaHiddenUndefined()
 	icon.element.RoleImage()
 	icon.element.AriaLabel(text)
 	return icon
